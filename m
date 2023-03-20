@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tesserocr: 2.5.2 -> 2.6.0
+Subject: Re: [PATCH 0/1] linux-firmware: remove fod usage
 Date: Mon, 20 Mar 2023 13:08:26 +0000
-Message-ID: <222138.merged.1679317706@nixpkgs.nixlore.dev>
-In-Reply-To: <222138@nixpkgs.nixlore.dev>
-References: <222138@nixpkgs.nixlore.dev>
+Message-ID: <222187.c1476205086@nixpkgs.nixlore.dev>
+In-Reply-To: <222187@nixpkgs.nixlore.dev>
+References: <222187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222138
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222187#issuecomment-1476205086
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dcc6710181ab8a46174fdf4171456c4b24d5ec2.
+I'm not sure how I feel about this. The entire derivation is just copying a bunch of files over, with little to no extra processing - we're not even compressing it here. I'd like to at least get some idea of the rebuild count impact before we do this.
