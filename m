@@ -1,28 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dweipert-3138720606" <dweipert-3138720606@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.CryptOpenSSLRandom: unbreak on aarch64-darwin
-Date: Mon, 20 Mar 2023 12:42:21 +0000
-Message-ID: <222011.c1476163889@nixpkgs.nixlore.dev>
-In-Reply-To: <222011@nixpkgs.nixlore.dev>
-References: <222011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpDocumentor: init at 3.3.1
+Date: Mon, 20 Mar 2023 13:06:55 +0000
+Message-ID: <221985.rc1142085754@nixpkgs.nixlore.dev>
+In-Reply-To: <221985.rc1141315873@nixpkgs.nixlore.dev>
+References: <221985@nixpkgs.nixlore.dev> <221985.rc1141315873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222011#issuecomment-1476163889
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221985#discussion_r1142085754
+X-GitHub-Login: dweipert-3138720606
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is reproducible on my machine:
+> diff --git a/pkgs/tools/misc/phpDocumentor/default.nix b/pkgs/tools/misc/phpDocumentor/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchurl, makeWrapper, lib, php }:
+> +let
+> +  pname = "phpDocumentor";
 
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.3.0, macOS 13.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(weijiawang): `"darwin, home-manager, nixpkgs, nur-packages"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/Users/weijiawang/.nix-defexpr/channels/nixpkgs`
-```
-
-Maybe macOS 13.3 makes a difference? I don't know.
+Did you mean to reference another package here? Because there's no `rec` keyword there.
