@@ -1,41 +1,45 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpicker: Fix eval with aliases disabled
-Date: Mon, 20 Mar 2023 17:15:58 +0000
-Message-ID: <222225.patch.0112d0bdfa02@nixpkgs.nixlore.dev>
-In-Reply-To: <222225@nixpkgs.nixlore.dev>
-References: <222225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: 2.12.1 -> 2.13.0
+Date: Mon, 20 Mar 2023 17:18:00 +0000
+Message-ID: <222213.c1476637265@nixpkgs.nixlore.dev>
+In-Reply-To: <222213@nixpkgs.nixlore.dev>
+References: <222213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222225/commits/0112d0bdfa02c635c341cb09264648ef8a935700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222213#issuecomment-1476637265
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utillinux -> util-linux, aliased 2020-11-24
----
- .../window-managers/hyprwm/hyprpicker/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+-- Checking for module 'wayland-eglstream'
+--   Found wayland-eglstream, version 1.1.11
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-index 176b0de54e0b..dcc6ea9c1cf3 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpicker/default.nix
-@@ -13,7 +13,7 @@
- , libthai
- , pango
- , pcre
--, utillinux
-+, util-linux
- , wayland
- , wayland-protocols
- , wayland-scanner
-@@ -55,7 +55,7 @@ stdenv.mkDerivation {
-     wayland-scanner
-     wlroots
-     libXdmcp
--    utillinux
-+    util-linux
-   ];
- 
-   configurePhase = ''
+...
+
+CMake Error in src/platforms/eglstream-kms/server/CMakeLists.txt:
+  Imported target "PkgConfig::WAYLAND_EGLSTREAM" includes non-existent path
+
+    "/nix/store/ccq99g0bgd45zp625drrpf7n9l7sdpvc-egl-wayland-1.1.11-dev/include"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+```
+
+So
+
+- `egl-wayland`'s `wayland-eglstream.pc` has an `includedir` variable and includes it in its `Cflags`
+- `egl-wayland` doesn't actually install any headers though
+- CMake sees this discrepancy, and complains about it
+
+1. Is the `includedir` a mistake? In which case, we should remove the `includedir` & `Cflags`.
+2. Is `egl-wayland` supposed to install some headers but doesn't? In which case, we should fix the install.
+3. Is it trying to point at `eglexternalplatform`'s includes? In which case, we should do the same thing as 1. + revert the second half of this patching to propagate the dependency again.
+https://github.com/NixOS/nixpkgs/blob/1603d11595a232205f03d46e635d919d1e1ec5b9/pkgs/development/libraries/egl-wayland/default.nix#L76-L81
