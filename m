@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 2.89 -> 3.16
-Date: Fri, 17 Mar 2023 15:36:14 +0000
-Message-ID: <193815.closed.1679067374@nixpkgs.nixlore.dev>
-In-Reply-To: <193815@nixpkgs.nixlore.dev>
-References: <193815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwaku: init at 0.16.0
+Date: Mon, 20 Mar 2023 09:59:16 +0000
+Message-ID: <193679.c1475930404@nixpkgs.nixlore.dev>
+In-Reply-To: <193679@nixpkgs.nixlore.dev>
+References: <193679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193679#issuecomment-1475930404
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Actually, since this PR was just merged:
+
+* https://github.com/NixOS/nixpkgs/pull/220540
+
+We get Nimx 1.6.12 by default, and that means the build works without having to compile the compiler again for this package.
