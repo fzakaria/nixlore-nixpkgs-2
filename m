@@ -1,21 +1,41 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive: 2022 -> 2023
-Date: Mon, 20 Mar 2023 22:17:19 +0000
-Message-ID: <222142.c1477015726@nixpkgs.nixlore.dev>
-In-Reply-To: <222142@nixpkgs.nixlore.dev>
-References: <222142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corrosion: 0.3.4 -> 0.3.5
+Date: Mon, 20 Mar 2023 22:17:38 +0000
+Message-ID: <222257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222142#issuecomment-1477015726
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222257
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe that breaks find-tarballs, which only tries the first mirror and gives up if it doesn't work. And this is where find-tarballs would be most useful! Otherwise I would have proposed to always keep CTAN before texlive.info. The right answer, of course, would be to fix find-tarballs (and maybe it is already fixed, I haven't checked!).
+###### Description of changes
+Diff: https://github.com/corrosion-rs/corrosion/compare/v0.3.4...v0.3.5
 
-You're right, find-tarballls still only checks the first url.
+Changelog: https://github.com/corrosion-rs/corrosion/blob/v0.3.5/RELEASES.md
 
-> This is also an important point. Just today, there were three reports of TL2023 breakage on the tex-live mailing lists, so we should probably skip 2023 for 23.05 at least.
+###### Things done
 
-Let's just update to texlive-2022-final for now until we figure out a better way to do this. I'd still very much appreciate a somewhat modern version of texlive in nixpkgs. There must be a better solution than almost waiting a full year.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222257
+base-commit: 88bd1e59f8c3d98c5df7462829a8c7b9b1a28ce5
