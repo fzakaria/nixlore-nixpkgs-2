@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebview: add bottle to dependencies
-Date: Mon, 20 Mar 2023 10:52:57 +0000
-Message-ID: <222097.merged.1679309577@nixpkgs.nixlore.dev>
-In-Reply-To: <222097@nixpkgs.nixlore.dev>
-References: <222097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: move underscore-prefixed extension identifiers to quoted ones
+Date: Mon, 20 Mar 2023 10:55:10 +0000
+Message-ID: <222091.c1476011006@nixpkgs.nixlore.dev>
+In-Reply-To: <222091@nixpkgs.nixlore.dev>
+References: <222091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222091#issuecomment-1476011006
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd41c4513036da7b15561e340cc13496830c885d.
+OK
