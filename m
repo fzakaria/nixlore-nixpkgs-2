@@ -1,33 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php82: 8.2.3 -> 8.2.4
-Date: Mon, 20 Mar 2023 21:35:49 +0000
-Message-ID: <222253.patch.64362896c88f@nixpkgs.nixlore.dev>
-In-Reply-To: <222253@nixpkgs.nixlore.dev>
-References: <222253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 1.7.1 -> 1.7.2
+Date: Mon, 20 Mar 2023 21:45:19 +0000
+Message-ID: <222250.rc1142708016@nixpkgs.nixlore.dev>
+In-Reply-To: <222250.patch.dfd50ba07b82@nixpkgs.nixlore.dev>
+References: <222250@nixpkgs.nixlore.dev> <222250.patch.dfd50ba07b82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222253/commits/64362896c88f761a30d4012151e410e1765fbc66
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222250#discussion_r1142708016
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+> @@ -1,7 +1,7 @@
+> [...]
+> -  "serverCargoSha256": "sha256-uVqRuOSr5Smjpe/HUhIebrBaxJNdMOzHrtQkzTKsLC8=",
+> -  "uiSha256": "sha256-JehU0Bk0S1qjYRlQSQzQOYSLUScDAAbKp8O9zH40XRc=",
+> -  "uiYarnDepsSha256": "sha256-AeY6k1qkubTefUofq9ISzXq3huNWHoSpQFFRgCMdFhQ="
+> +  "version": "0.17.2",
+> +  "serverSha256": "sha256-QhInIdDMz6XRM4WlWk2TV3sutv7cqhLYM7Cbqy7+FRc=",
+> +  "serverCargoSha256": "sha256-AC6EP612uaeGfqHbrHrz89h0tsNlMceEg6GxEsm1QMA=",
+> +  "uiSha256": "sha256-MZ9zrosVNGI2O09s4Ov7P2uxvznftaidmQ3/Wm82PNY=",
+> +  "uiYarnDepsSha256": "       For full logs, run 'nix log /nix/store/19qj807ibi36y5mvz8p6rdby49a846kc-offline.drv'."
 
-diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
-index 6dea1c8f9076..3b990e61bf5b 100644
---- a/pkgs/development/interpreters/php/8.2.nix
-+++ b/pkgs/development/interpreters/php/8.2.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.2.3";
--    hash = "sha256-h7tYhl849eKUGBMCkVLOohAv4pYbtNaLiPgx3dBUjQ8=";
-+    version = "8.2.4";
-+    hash = "sha256-eRhvlL1RDbhuMeU13USCd6Hrkqh4eDA6Hq1EYC2LEZc=";
-   });
- 
- in
+error: unknown hash algorithm '       For full logs, run 'nix log /nix/store/19qj807ibi36y5mvz8p6rdby49a846kc'
