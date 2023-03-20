@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: 2023.301.0 -> 2023.305.0
-Date: Mon, 20 Mar 2023 16:19:19 +0000
-Message-ID: <222118.r1348947315@nixpkgs.nixlore.dev>
-In-Reply-To: <222118@nixpkgs.nixlore.dev>
-References: <222118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfStable: revert "0.15.0 -> 0.17.2"
+Date: Mon, 20 Mar 2023 16:20:07 +0000
+Message-ID: <222207.c1476544179@nixpkgs.nixlore.dev>
+In-Reply-To: <222207@nixpkgs.nixlore.dev>
+References: <222207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222118#pullrequestreview-1348947315
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222207#issuecomment-1476544179
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 2 commits for "adding support for darwin systems".
-
-Can you squash both in the same one? If you want to keep credits you can use something like Co-Authored-By.
+Done in ce15577ab4d0
