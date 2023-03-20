@@ -1,31 +1,19 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: enable parallel building
-Date: Mon, 20 Mar 2023 21:14:52 +0000
-Message-ID: <222251.patch.bcdb108d0604@nixpkgs.nixlore.dev>
-In-Reply-To: <222251@nixpkgs.nixlore.dev>
-References: <222251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebird-emu: 1.5 -> 1.6
+Date: Mon, 20 Mar 2023 21:18:44 +0000
+Message-ID: <222247.c1476948988@nixpkgs.nixlore.dev>
+In-Reply-To: <222247@nixpkgs.nixlore.dev>
+References: <222247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222251/commits/bcdb108d06045852c306ab166ffe3bedebb5c4f5
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222247#issuecomment-1476948988
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 222247` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 690cf3d97013..7e447b4a9be6 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withDoH [ libnghttp2 ]
-     ++ lib.optionals withPythonModule [ python ];
- 
-+  enableParallelBuilding = true;
-+
-   configureFlags = [
-     "--with-ssl=${openssl.dev}"
-     "--with-libexpat=${expat.dev}"
+  1 package built:
+
+- firebird-emu
