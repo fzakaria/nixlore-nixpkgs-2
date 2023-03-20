@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Mon, 20 Mar 2023 19:27:13 +0000
-Message-ID: <222236.c1476816161@nixpkgs.nixlore.dev>
-In-Reply-To: <222236@nixpkgs.nixlore.dev>
-References: <222236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] librewolf-unwrapped: 111.0-2 -> 111.0-3
+Date: Mon, 20 Mar 2023 19:29:37 +0000
+Message-ID: <222241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1476816161
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222241
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kernel should pick a bigger font as of the current unstable, though we might want to set it higher on a per-device basis if it's still not big enough.
+Bot-based backport to `release-22.11`, triggered by a label in #221790.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222241
+base-commit: 448db6f9987e95a5fc4abc022be005ec8355b452
