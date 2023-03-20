@@ -1,76 +1,42 @@
-From: "mwdomino" <mdominey@equinix.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aichat: init at 0.8.0
-Date: Mon, 20 Mar 2023 18:03:30 +0000
-Message-ID: <222232.patch.4b2d66b7be52@nixpkgs.nixlore.dev>
-In-Reply-To: <222232@nixpkgs.nixlore.dev>
-References: <222232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] mastodon: 4.0.2 -> 4.0.3
+Date: Mon, 20 Mar 2023 18:06:03 +0000
+Message-ID: <222233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232/commits/4b2d66b7be5273ddbd26cece8433980b34cb8d5c
-X-GitHub-Login: mwdomino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222233
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/aichat/default.nix | 37 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/misc/aichat/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/aichat/default.nix b/pkgs/tools/misc/aichat/default.nix
-new file mode 100644
-index 000000000000..945abf1f23b9
---- /dev/null
-+++ b/pkgs/tools/misc/aichat/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, darwin
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "aichat";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sigoden";
-+    repo = "aichat";
-+    rev = "v${version}";
-+    hash = "sha256-E/QslRDeifFHlHUELv9rYHjfCAB1yXXiXlWOyPNkfps=";
-+  };
-+
-+  cargoHash = "sha256-7TTHBeZ68G6k5eHBL1zDGsYiTyx27fBbN7Rl9AiZTng=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreFoundation
-+    darwin.apple_sdk.frameworks.Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "Chat with gpt-3.5/chatgpt in terminal.";
-+    homepage = "https://github.com/sigoden/aichat";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mwdomino ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a20a18d9f9d2..39e312e74e7e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1380,6 +1380,8 @@ with pkgs;
- 
-   ahcpd = callPackage ../tools/networking/ahcpd { };
- 
-+  aichat = callPackage ../tools/misc/aichat { };
-+
-   aide = callPackage ../tools/security/aide { };
- 
-   aioblescan = with python3Packages; toPythonApplication aioblescan;
+[Changelog](https://github.com/mastodon/mastodon/releases/tag/v4.0.3)
+
+As we didn't backport the 4.1.x releases, this should be applied to the stable channel.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222233
+base-commit: e2c97799da5f5cd87adfa5017fba971771e123ef
