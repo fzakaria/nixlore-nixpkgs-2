@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/../rust.section.md: fix incorrect header depths
-Date: Sun, 19 Mar 2023 09:30:15 +0000
-Message-ID: <187919.merged.1679218215@nixpkgs.nixlore.dev>
-In-Reply-To: <187919@nixpkgs.nixlore.dev>
-References: <187919@nixpkgs.nixlore.dev>
+Subject: Re: plex on aarch64-linux: error: i686 Linux package set can only be used with the x86 family
+Date: Mon, 20 Mar 2023 13:09:38 +0000
+Message-ID: <187904.c1476207017@nixpkgs.nixlore.dev>
+In-Reply-To: <187904@nixpkgs.nixlore.dev>
+References: <187904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187919
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187904#issuecomment-1476207017
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 812b74cf0bc5b0d127b6c8f37ad3993497ec5981.
+yeah, this also happens with everything under the cross compilation set like wine and steam, even when using pkgsCross. Any ideas about the rest?
