@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxManualConfig: install GDB scripts
-Date: Mon, 20 Mar 2023 23:11:21 +0000
-Message-ID: <221707.c1477071501@nixpkgs.nixlore.dev>
-In-Reply-To: <221707@nixpkgs.nixlore.dev>
-References: <221707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Mon, 20 Mar 2023 23:11:58 +0000
+Message-ID: <221862.c1477072017@nixpkgs.nixlore.dev>
+In-Reply-To: <221862@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221707#issuecomment-1477071501
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#issuecomment-1477072017
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might have been worth waiting to merge at the same time as some kernel updates to minimise rebuilds, but maybe it doesn't matter.
+I think it's good, builds to the same result on aarch64 and x86-64 :)
