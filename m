@@ -1,44 +1,37 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbox: Apply crash fix for GLib 2.76
-Date: Mon, 20 Mar 2023 14:44:50 +0000
-Message-ID: <222202.patch.24976f381615@nixpkgs.nixlore.dev>
-In-Reply-To: <222202@nixpkgs.nixlore.dev>
-References: <222202@nixpkgs.nixlore.dev>
+Subject: Documentation: Nixpkgs Porting Guide
+Date: Mon, 20 Mar 2023 14:45:24 +0000
+Message-ID: <222203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222202/commits/24976f3816158497b7a137d011907fec3fb13a59
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222203
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://bugs.archlinux.org/task/77853
-ref: https://bugzilla.icculus.org/show_bug.cgi?id=6669
----
- pkgs/applications/window-managers/openbox/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## Problem
 
-diff --git a/pkgs/applications/window-managers/openbox/default.nix b/pkgs/applications/window-managers/openbox/default.nix
-index 093b6d1884c2..c5f6886c6590 100644
---- a/pkgs/applications/window-managers/openbox/default.nix
-+++ b/pkgs/applications/window-managers/openbox/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, python3
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, pkg-config, python3
- , libxml2, libXinerama, libXcursor, libXau, libXrandr, libICE, libSM
- , imlib2, pango, libstartup_notification, makeWrapper }:
- 
-@@ -45,6 +45,13 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/archlinux/svntogit-community/90cb57ef53d952bb6ab4c33a184f815bbe1791c0/openbox/trunk/py3.patch";
-       sha256 = "1ks99awlkhd5ph9kz94s1r6m1bfvh42g4rmxd14dyg5b421p1ljc";
-     })
-+
-+    # Fix crash with GLib 2.76. This is proposed on https://bugzilla.icculus.org/show_bug.cgi?id=6669
-+    # and commited to a work branch in the upstream repo. See https://bugs.archlinux.org/task/77853.
-+    (fetchpatch {
-+      url = "https://github.com/Mikachu/openbox/commit/d41128e5a1002af41c976c8860f8299cfcd3cd72.patch";
-+      sha256 = "sha256-4/aoI4y98JPybZ1MNI7egOhkroQgh/oeGnYrhNGX4t4=";
-+    })
-   ];
- 
-   postBuild = "gcc -O2 -o setlayout $(pkg-config --cflags --libs x11) $setlayoutSrc";
+Nix / Nixpkgs has a powerful frmework to cross-compile and even build natively on plenty of platforms. We have gone as far as cross-compiling to WebAssemly and RedoxOS. However, the way how we port Nixpkgs to a new platform is left undocumented. As new platforms arise from time to time.
+
+Cc: @NixOS/darwin-maintainers @NixOS/exotic-platform-maintainers
+
+## Proposal
+
+Document in the Nixpkgs manual the general procedure to port Nixpkgs to a new platform. Maybe maintainers working on exotic platforms would be interested in it.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222203
