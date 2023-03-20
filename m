@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: 1.11.0 -> 1.12.4
-Date: Mon, 20 Mar 2023 18:40:55 +0000
-Message-ID: <218157.c1476751111@nixpkgs.nixlore.dev>
-In-Reply-To: <218157@nixpkgs.nixlore.dev>
-References: <218157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
+Date: Mon, 20 Mar 2023 19:47:20 +0000
+Message-ID: <218171.r1349288237@nixpkgs.nixlore.dev>
+In-Reply-To: <218171@nixpkgs.nixlore.dev>
+References: <218171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218157#issuecomment-1476751111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#pullrequestreview-1349288237
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/871
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
