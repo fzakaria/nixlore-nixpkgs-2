@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 111.0-2 -> 111.0-3
-Date: Mon, 20 Mar 2023 19:29:39 +0000
-Message-ID: <221790.c1476818910@nixpkgs.nixlore.dev>
-In-Reply-To: <221790@nixpkgs.nixlore.dev>
-References: <221790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 112.0b2 -> 112.0b3
+Date: Mon, 20 Mar 2023 19:30:13 +0000
+Message-ID: <221648.merged.1679340613@nixpkgs.nixlore.dev>
+In-Reply-To: <221648@nixpkgs.nixlore.dev>
+References: <221648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221790#issuecomment-1476818910
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221648
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #222241
+Merged into master as 03eb129e7e564656390fcfb0d63a1713fb9aa308.
