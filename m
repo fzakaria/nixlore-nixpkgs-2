@@ -1,63 +1,25 @@
-From: "figsoda" <figsoda@pm.me>
+From: "kalebpace" <kalebpace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: 2.7.0 -> 2.9.0
-Date: Mon, 20 Mar 2023 15:22:54 +0000
-Message-ID: <222214.patch.a7958e4be088@nixpkgs.nixlore.dev>
-In-Reply-To: <222214@nixpkgs.nixlore.dev>
-References: <222214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: fix linux binary with patchelf
+Date: Mon, 20 Mar 2023 15:28:04 +0000
+Message-ID: <222139.c1476443246@nixpkgs.nixlore.dev>
+In-Reply-To: <222139@nixpkgs.nixlore.dev>
+References: <222139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222214/commits/a7958e4be0885cd862d28ea3524889c0af7022a8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222139#issuecomment-1476443246
+X-GitHub-Login: kalebpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nixpkgs-review/compare/2.7.0...2.9.0
----
- .../package-management/nixpkgs-review/default.nix    | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> Would be nice to add a version test because as version was failing before (I tried to test it). So if something changes, that is a simple way to have some testing going on to warn.
 
-diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
-index e65d28a6af9b..06c3ca310063 100644
---- a/pkgs/tools/package-management/nixpkgs-review/default.nix
-+++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
-@@ -3,31 +3,35 @@
- , fetchFromGitHub
+Absolutely!
  
- , bubblewrap
-+, nix-output-monitor
- , cacert
- , git
- , nix
- 
- , withSandboxSupport ? false
-+, withNom ? false
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "nixpkgs-review";
--  version = "2.7.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
-     rev = version;
--    sha256 = "sha256-hGOcLrVPb+bSNA72ZfKE9Mjm2dr/qnuaCkjveHXPcws=";
-+    sha256 = "sha256-SNAroKkPXiX5baGPRYnzqiVwPwko/Uari/tvjIU7/4k=";
-   };
- 
-   makeWrapperArgs =
-     let
--      binPath = [ nix git ] ++ lib.optional withSandboxSupport bubblewrap;
-+      binPath = [ nix git ]
-+        ++ lib.optional withSandboxSupport bubblewrap
-+        ++ lib.optional withNom nix-output-monitor;
-     in
-     [
-       "--prefix PATH : ${lib.makeBinPath binPath}"
--      "--set NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
-+      "--set-default NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
-       # we don't have any runtime deps but nix-review shells might inject unwanted dependencies
-       "--unset PYTHONPATH"
-     ];
+Would it be best to include this as a `passthru.tests` using
+https://ryantm.github.io/nixpkgs/contributing/coding-conventions/#ssec-inline-package-tests-writing
+https://ryantm.github.io/nixpkgs/builders/testers/#chap-testers
+
+Or should it be included as a `postInstallCheck`?
+
+I'm inclined towards the former, but while I have been experimenting, it seems that `passthru` does not prevent the package from building if the version fails
