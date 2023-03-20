@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.subliminal: enable tests
-Date: Mon, 20 Mar 2023 00:02:15 +0000
-Message-ID: <222108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.subliminal: enable tests
+Date: Mon, 20 Mar 2023 00:02:16 +0000
+Message-ID: <222108.patch.69dfa612cc27@nixpkgs.nixlore.dev>
+In-Reply-To: <222108@nixpkgs.nixlore.dev>
+References: <222108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222108/commits/69dfa612cc27b3495b766239dec31facb1df66b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,136 @@ Content-Transfer-Encoding: 8bit
 
 - disable on unpoorted Python releases
 - add changelog
-- add pythonImportsCheck
+- add format
 - remove linting and coverage
 - clean-up inputs
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222108
-base-commit: 31254120db53fe07d9f1f05fa8ff41af8feaac03
+ .../python-modules/subliminal/default.nix     | 92 +++++++++++++------
+ 1 file changed, 66 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
+index 8c904808be25..0b6d801c8ed0 100644
+--- a/pkgs/development/python-modules/subliminal/default.nix
++++ b/pkgs/development/python-modules/subliminal/default.nix
+@@ -1,55 +1,95 @@
+ { lib
+-, fetchPypi
+-, buildPythonPackage
+-, guessit
++, appdirs
+ , babelfish
+-, enzyme
+ , beautifulsoup4
+-, requests
++, buildPythonPackage
++, chardet
+ , click
+ , dogpile-cache
+-, stevedore
+-, chardet
++, enzyme
++, fetchFromGitHub
++, guessit
+ , pysrt
+-, six
+-, appdirs
+-, rarfile
++, pytestCheckHook
++, pythonOlder
+ , pytz
++, rarfile
++, requests
++, six
++, stevedore
+ , sympy
+ , vcrpy
+-, pytest
+-, pytest-flakes
+-, pytest-cov
+-, pytest-runner
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "subliminal";
+   version = "2.1.0";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "12v2clnbic8320fjsvkg3xfxfa7x8inhjk61z00pzwx46g3rqhy6";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "Diaoul";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-P4gVxKKCGKS3MC4F3yTAaOSv36TtdoYfrf61tBHg8VY=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --pep8 --flakes" ""
++  '';
++
+   propagatedBuildInputs = [
+-    guessit babelfish enzyme beautifulsoup4 requests
+-    click dogpile-cache stevedore chardet pysrt six
+-    appdirs rarfile pytz
++    appdirs
++    babelfish
++    beautifulsoup4
++    chardet
++    click
++    dogpile-cache
++    enzyme
++    guessit
++    pysrt
++    pytz
++    rarfile
++    requests
++    six
++    stevedore
+   ];
+ 
+   nativeCheckInputs = [
+-    sympy vcrpy pytest pytest-flakes
+-    pytest-cov pytest-runner
++    sympy
++    vcrpy
++    pytestCheckHook
+   ];
+ 
+-  # https://github.com/Diaoul/subliminal/pull/963
+-  doCheck = false;
+-  pythonImportsCheck = [ "subliminal" ];
++  pythonImportsCheck = [
++    "subliminal"
++  ];
++
++  disabledTests = [
++    # Tests rewuire network access
++    "test_refine_video_metadata"
++    "test_scan"
++    "test_hash"
++    "test_provider_pool_list_subtitles"
++    "test_async_provider_pool_list_subtitles"
++    "test_list_subtitles"
++    "test_download_bad_subtitle"
++    # Not implemented
++    "test_save_subtitles"
++  ];
++
++  disabledTestPaths = [
++    # AttributeError: module 'rarfile' has no attribute 'custom_check'
++    "tests/test_legendastv.py"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/Diaoul/subliminal";
+     description = "Python library to search and download subtitles";
++    homepage = "https://github.com/Diaoul/subliminal";
++    changelog = "https://github.com/Diaoul/subliminal/blob/${version}/HISTORY.rst";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
