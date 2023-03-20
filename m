@@ -1,154 +1,48 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eglexternalplatform: init at 1.1
-Date: Mon, 20 Mar 2023 18:30:56 +0000
-Message-ID: <222235.patch.da2aa5a0db47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] egl-wayland: Remove includedir from pkg-config file
+Date: Mon, 20 Mar 2023 18:30:57 +0000
+Message-ID: <222235.patch.e2ef5b81fb47@nixpkgs.nixlore.dev>
 In-Reply-To: <222235@nixpkgs.nixlore.dev>
 References: <222235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222235/commits/da2aa5a0db476cdf76acdf101f48173821138264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222235/commits/e2ef5b81fb470eded7c53c2863b8dbbb4172c40c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/egl-wayland/default.nix         | 39 ++++--------------
- .../libraries/eglexternalplatform/default.nix | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 49 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/libraries/eglexternalplatform/default.nix
+ pkgs/development/libraries/egl-wayland/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-index a833ebe3e60c..fbef69f3cda1 100644
+index fbef69f3cda1..d3ff8a8af0fd 100644
 --- a/pkgs/development/libraries/egl-wayland/default.nix
 +++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , fetchpatch
-+, eglexternalplatform
- , pkg-config
- , meson
- , ninja
-@@ -13,35 +14,7 @@
- , wayland-protocols
- }:
- 
--let
--  eglexternalplatform = stdenv.mkDerivation {
--    pname = "eglexternalplatform";
--    version = "1.1";
--
--    src = fetchFromGitHub {
--      owner = "Nvidia";
--      repo = "eglexternalplatform";
--      rev = "7c8f8e2218e46b1a4aa9538520919747f1184d86";
--      sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
--    };
--
--    installPhase = ''
--      mkdir -p "$out/include/"
--      cp interface/eglexternalplatform.h "$out/include/"
--      cp interface/eglexternalplatformversion.h "$out/include/"
--
--      substituteInPlace eglexternalplatform.pc \
--        --replace "/usr/include/EGL" "$out/include"
--      mkdir -p "$out/share/pkgconfig"
--      cp eglexternalplatform.pc "$out/share/pkgconfig/"
--    '';
--
--    meta = with lib; {
--      license = licenses.mit;
--    };
--  };
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "egl-wayland";
-   version = "1.1.11";
- 
-@@ -75,7 +48,6 @@ in stdenv.mkDerivation rec {
+@@ -36,6 +36,12 @@ stdenv.mkDerivation rec {
+     })
    ];
  
-   buildInputs = [
--    eglexternalplatform
-     libGL
-     libX11
-     libdrm
-@@ -83,11 +55,14 @@ in stdenv.mkDerivation rec {
-     wayland-protocols
-   ];
- 
-+  propagatedBuildInputs = [
-+    eglexternalplatform
-+  ];
-+
-   postFixup = ''
-     # Doubled prefix in pc file after postbuild hook replaces includedir prefix variable with dev output path
-     substituteInPlace $dev/lib/pkgconfig/wayland-eglstream.pc \
--      --replace "=$dev/$dev" "=$dev" \
--      --replace "Requires:" "Requires.private:"
-+      --replace "=$dev/$dev" "=$dev"
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/development/libraries/eglexternalplatform/default.nix b/pkgs/development/libraries/eglexternalplatform/default.nix
-new file mode 100644
-index 000000000000..2845faa9d088
---- /dev/null
-+++ b/pkgs/development/libraries/eglexternalplatform/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "eglexternalplatform";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nvidia";
-+    repo = "eglexternalplatform";
-+    rev = "7c8f8e2218e46b1a4aa9538520919747f1184d86";
-+    sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/include/
-+    cp interface/* $out/include/
-+
-+    substituteInPlace eglexternalplatform.pc \
-+      --replace "/usr/include/EGL" "$out/include"
-+    install -Dm644 {.,$out/share/pkgconfig}/eglexternalplatform.pc
-+
-+    runHook postInstall
++  postPatch = ''
++    # Declares an includedir but doesn't install any headers
++    # CMake's `pkg_check_modules(NAME wayland-eglstream IMPORTED_TARGET)` considers this an error
++    sed -i -e '/includedir/d' wayland-eglstream.pc.in
 +  '';
 +
-+  meta = with lib; {
-+    description = "The EGL External Platform interface";
-+    homepage = "https://github.com/NVIDIA/eglexternalplatform";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ hedning ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4dfc61801353..e1abbe0b5a5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19874,6 +19874,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-   };
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -59,12 +65,6 @@ stdenv.mkDerivation rec {
+     eglexternalplatform
+   ];
  
-+  eglexternalplatform = callPackage ../development/libraries/eglexternalplatform { };
-+
-   egl-wayland = callPackage ../development/libraries/egl-wayland { };
- 
-   elastix = callPackage ../development/libraries/science/biology/elastix {
+-  postFixup = ''
+-    # Doubled prefix in pc file after postbuild hook replaces includedir prefix variable with dev output path
+-    substituteInPlace $dev/lib/pkgconfig/wayland-eglstream.pc \
+-      --replace "=$dev/$dev" "=$dev"
+-  '';
+-
+   meta = with lib; {
+     description = "The EGLStream-based Wayland external platform";
+     homepage = "https://github.com/NVIDIA/egl-wayland/";
