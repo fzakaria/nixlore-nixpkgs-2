@@ -1,40 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miriway: unstable-2023-02-18 -> unstable-2023-03-17
-Date: Mon, 20 Mar 2023 15:08:22 +0000
-Message-ID: <222209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miriway: unstable-2023-02-18 -> unstable-2023-03-17
+Date: Mon, 20 Mar 2023 15:08:23 +0000
+Message-ID: <222209.patch.0de9026953c1@nixpkgs.nixlore.dev>
+In-Reply-To: <222209@nixpkgs.nixlore.dev>
+References: <222209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222209/commits/0de9026953c195a29681ddba7526faf652271a27
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mostly just adding an example config to the repo, except https://github.com/Miriway/Miriway/pull/24/commits/5b505845418efa8d20bc5ad9543774b278bfd1c9 which enables another Wayland extension by default. Untested cuz my Miriway system is busy with Lomiri stuff, but the test should do.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222209
-base-commit: 8501a1645abcc4ad91c9eadd53061124f5bebb3b
+ pkgs/applications/window-managers/miriway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/miriway/default.nix b/pkgs/applications/window-managers/miriway/default.nix
+index fd3e82e43aa5..3b9f483bb917 100644
+--- a/pkgs/applications/window-managers/miriway/default.nix
++++ b/pkgs/applications/window-managers/miriway/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "miriway";
+-  version = "unstable-2023-02-18";
++  version = "unstable-2023-03-17";
+ 
+   src = fetchFromGitHub {
+     owner = "Miriway";
+     repo = "Miriway";
+-    rev = "1363ae0452c5093f84418bc65354e93796caec65";
+-    hash = "sha256-hQ2z3GlTJG9qewJLkPpoRMSn0D7xCLyl+1O+G4NnedA=";
++    rev = "f4c52fee6c1aeba40fc3e8cb1d6ec7354da0765b";
++    hash = "sha256-/Av/gRTK3y0TlW3BqS+LPj8nS/4SXQpavYDpdvHwPqI=";
+   };
+ 
+   strictDeps = true;
