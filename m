@@ -1,37 +1,40 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] texlive: generate context formats and "ls-R" files
-Date: Mon, 20 Mar 2023 06:47:20 +0000
-Message-ID: <222142.patch.7401e71d8c34@nixpkgs.nixlore.dev>
-In-Reply-To: <222142@nixpkgs.nixlore.dev>
-References: <222142@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.csv:_fix_for_OCaml_=E2=89=A5_5.0?=
+Date: Mon, 20 Mar 2023 06:51:01 +0000
+Message-ID: <222143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222142/commits/7401e71d8c3410063c804cf4fa3975f6e06aa677
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222143
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 03a38b4cc9ef..7b8fdd8cc5e8 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -302,7 +302,14 @@ in (buildEnv {
-       # we intentionally don't use the scripts.lst-mechanism here since we don't want to strip the suffix or wrap the scripts here.
-       # This block must be below bin.cleanBrokenLinks since this would remove the scripts (which don't have +x)
-       ln -s $TEXMFDIST/scripts/context/lua/{context,mtxrun}.lua "$out"/bin
-+
-+      # generates the "ls-R replacements"
-       mtxrun --generate
-+      context --luatex --generate
-+
-+      # builds the formats
-+      context --make
-+      context --luatex --make
-     fi
-   '' +
-   # Get rid of all log files. They are not needed, but take up space
+Remove legacy version and fix `csv` for OCaml ≥ 5.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222143
+base-commit: 8276a165b9fa3db1a7a4f29ee29b680e0799b9dc
