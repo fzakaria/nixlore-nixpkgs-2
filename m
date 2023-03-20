@@ -1,26 +1,23 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rt_6_1: init at 6.1.19-rt8
-Date: Mon, 20 Mar 2023 13:36:11 +0000
-Message-ID: <222174.rc1142132961@nixpkgs.nixlore.dev>
-In-Reply-To: <222174.patch.330a0b686c8c@nixpkgs.nixlore.dev>
-References: <222174@nixpkgs.nixlore.dev> <222174.patch.330a0b686c8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: allow substitutions and remote building.
+Date: Mon, 20 Mar 2023 13:36:36 +0000
+Message-ID: <222136.rc1142133514@nixpkgs.nixlore.dev>
+In-Reply-To: <222136.patch.e929a99848b6@nixpkgs.nixlore.dev>
+References: <222136@nixpkgs.nixlore.dev> <222136.patch.e929a99848b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222174#discussion_r1142132961
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222136#discussion_r1142133514
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -169,6 +169,14 @@ in {
->        ];
->      };
->  
-> +    linux_rt_6_1 = callPackage ../os-specific/linux/kernel/linux-rt-6.1.nix {
-> +      kernelPatches = [
-> +        kernelPatches.bridge_stp_helper
-> +        kernelPatches.request_key_helper
-> +        kernelPatches.export-rt-sched-migrate
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -132,13 +132,12 @@ rec {
+>      , destination ? ""   # relative path appended to $out eg "/bin/foo"
+>      , checkPhase ? ""    # syntax checks, e.g. for scripts
+>      , meta ? { }
+> +    , allowSubstitutes ? false
+> +    , preferLocalBuild ? true
 
-Please add kernelPatches.fix-em-ice-bonding as in linux_6_1
+Those are unused.
