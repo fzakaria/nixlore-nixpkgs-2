@@ -1,51 +1,74 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kelszo" <kelszo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/gitea: add nginx configuration
-Date: Mon, 20 Mar 2023 10:12:44 +0000
-Message-ID: <218020.rc1141891775@nixpkgs.nixlore.dev>
-In-Reply-To: <218020.rc1141474910@nixpkgs.nixlore.dev>
-References: <218020@nixpkgs.nixlore.dev> <218020.rc1141474910@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Vuescan
+Date: Mon, 20 Mar 2023 10:55:10 +0000
+Message-ID: <217996.c1476011005@nixpkgs.nixlore.dev>
+In-Reply-To: <217996@nixpkgs.nixlore.dev>
+References: <217996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218020#discussion_r1141891775
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217996#issuecomment-1476011005
+X-GitHub-Login: kelszo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -454,6 +479,47 @@ in
-> [...]
->  
-> +    services.nginx = lib.mkIf cfg.configureNginx {
-> +      enable = true;
-> +      virtualHosts."${cfg.domain}" = {
-> +        root = "/var/empty";
-> +
-> +        locations."/" = {
-> +          proxyPass = (if cfg.enableUnixSocket then "http://unix:/run/gitea/gitea.sock" else "http://127.0.0.1:${toString cfg.httpPort}");
+@amnnku, sorry about that. I had made some changes to include a desktop item. 
 
-Update to:
-```
-proxyPass = if cfg.enableUnixSocket then "http://unix:${cfg.settings.server.HTTP_ADD}" else "http://127.0.0.1:${toString cfg.httpPort}";
-```
+Two things:
+1. You will have to frequently update the hash due to the author updating the package on the same URL.
+2. Once your license expires, and you don't plan on updating it, download the latest version that your license supports and replace `src = ...` with `src = ./vuex64.tgz`.
 
-> And if we go down that route, it might also be worth setting `cfg.httpAddress = "127.0.0.1"` (which in turn sets `cfg.settings.server.HTTP_ADDR`) when `cfg.configureNginx` is enabled to further deduplicate the addresses used and allow something like:
+Here is the full package you can use:
+```nixos
+{ lib, stdenv, fetchurl, gnutar, autoPatchelfHook, glibc, gtk2, xorg, libgudev
+, makeDesktopItem }:
+let
+  pname = "vuescan";
+  version = "9.7";
+  desktopItem = makeDesktopItem {
+    name = "VueScan";
+    desktopName = "VueScan";
+    genericName = "Scanning Program";
+    comment = "Scanning Program";
+    icon = "vuescan";
+    terminal = false;
+    type = "Application";
+    startupNotify = true;
+    categories = [ "Graphics" "Utility" ];
+    keywords = [ "scan" "scanner" ];
 
-By default `HTTP_ADDR = "0.0.0.0";`, not `127.0.0.1`.
+    exec = "vuescan";
+  };
+in stdenv.mkDerivation rec {
+  name = "${pname}-${version}";
 
-> Or assert `cfg.enableUnixSocket = true` when `cfg.configureNginx = true` instead of just setting the default for it.
-> That would at least simplify the logic /shrug
+   src = fetchurl {
+     url = "https://www.hamrick.com/files/vuex6497.tgz";
+     hash = "sha256-jIpYBBOi7JnlT79iaV/dz9coS3Vq1sxkKdlEqQ768Fo=";
+   };
 
-Change to:
+  # Stripping breaks the program
+  dontStrip = true;
+
+  nativeBuildInputs = [ gnutar autoPatchelfHook ];
+
+  buildInputs = [ glibc gtk2 xorg.libSM libgudev ];
+
+  unpackPhase = ''
+    tar xfz $src
+  '';
+
+  installPhase = ''
+    install -m755 -D VueScan/vuescan $out/bin/vuescan
+
+    mkdir -p $out/share/icons/hicolor/scalable/apps/
+    cp VueScan/vuescan.svg $out/share/icons/hicolor/scalable/apps/vuescan.svg 
+
+    mkdir -p $out/lib/udev/rules.d/
+    cp VueScan/vuescan.rul $out/lib/udev/rules.d/60-vuescan.rules
+
+    mkdir -p $out/share/applications/
+    ln -s ${desktopItem}/share/applications/* $out/share/applications
+  '';
+}
 ```
-     enableUnixSocket = mkOption {
-        type = types.bool;
-        default = cfg.configureNginx;
-```
-or:
-```
-     enableUnixSocket = mkOption {
-        type = types.bool;
-        default = true;
-```
-?
