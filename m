@@ -1,15 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 113.0.5638.0 -> 113.0.5653.0
-Date: Mon, 20 Mar 2023 22:27:16 +0000
-Message-ID: <222107.merged.1679351236@nixpkgs.nixlore.dev>
-In-Reply-To: <222107@nixpkgs.nixlore.dev>
-References: <222107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
+Date: Mon, 20 Mar 2023 22:32:04 +0000
+Message-ID: <222229.r1349487952@nixpkgs.nixlore.dev>
+In-Reply-To: <222229@nixpkgs.nixlore.dev>
+References: <222229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222107
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#pullrequestreview-1349487952
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a0459837b98e76102623b3727573eb3ad0509ae.
+Changes requested.
+
+Thanks, note that the same thing applies for `cfg.subpixel.rgba` and `10-sub-pixel-$(PREFERRED_SUB_PIXEL_RENDERING).conf`:
+
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/7861a719616b4b132b9cac089c6c64f47832edb1/conf.d/10-sub-pixel-bgr.conf
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/7861a719616b4b132b9cac089c6c64f47832edb1/conf.d/10-sub-pixel-none.conf
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/7861a719616b4b132b9cac089c6c64f47832edb1/conf.d/10-sub-pixel-rgb.conf
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/7861a719616b4b132b9cac089c6c64f47832edb1/conf.d/10-sub-pixel-vbgr.conf
+- https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/7861a719616b4b132b9cac089c6c64f47832edb1/conf.d/10-sub-pixel-vrgb.conf
