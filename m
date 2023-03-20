@@ -1,15 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
-Date: Mon, 20 Mar 2023 19:11:29 +0000
-Message-ID: <221716.c1476795727@nixpkgs.nixlore.dev>
-In-Reply-To: <221716@nixpkgs.nixlore.dev>
-References: <221716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Mon, 20 Mar 2023 19:11:52 +0000
+Message-ID: <221862.c1476796262@nixpkgs.nixlore.dev>
+In-Reply-To: <221862@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#issuecomment-1476795727
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#issuecomment-1476796262
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this is still pretty big, this approach sounds fine to me as a (perhaps temporary) solution to not have to update the hashes every time! Would also like the other NAT members to take a look (ping @aakropotkin, can't request a review from you since you don't have the commit bit :P)
+I found an aarch64 device, but sadly without any graphical output. As it is, the package builds on aarch64, but I have no way of testing if it runs like intended. Here is the output when running on an headless machine:
+
+```
+root@anunnaki:~/nixpkgs# ./result/opt/Pulsar/pulsar --no-sandbox
+Fontconfig error: Cannot load default config file: No such file: (null)
+Segmentation fault (core dumped)
+```
+
+This fontconfig doesn't surprise me, but I can't really test if this segfault is caused by a lack of fontconfig, or by something else.
+
+No behaviour change on x86_64.
