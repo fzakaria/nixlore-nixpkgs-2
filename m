@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: fix linux binary with patchelf
-Date: Mon, 20 Mar 2023 15:33:19 +0000
-Message-ID: <222139.c1476456393@nixpkgs.nixlore.dev>
-In-Reply-To: <222139@nixpkgs.nixlore.dev>
-References: <222139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: allow substitutions and remote building.
+Date: Mon, 20 Mar 2023 15:34:27 +0000
+Message-ID: <222136.c1476459602@nixpkgs.nixlore.dev>
+In-Reply-To: <222136@nixpkgs.nixlore.dev>
+References: <222136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222139#issuecomment-1476456393
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222136#issuecomment-1476459602
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Would be nice to add a version test because as version was failing before (I tried to test it). So if something changes, that is a simple way to have some testing going on to warn.
-> 
-> Absolutely!
-> 
-> Would it be best to include this as a `passthru.tests` using https://ryantm.github.io/nixpkgs/contributing/coding-conventions/#ssec-inline-package-tests-writing https://ryantm.github.io/nixpkgs/builders/testers/#chap-testers
-> 
-> Or should it be included as a `postInstallCheck`?
-> 
-> I'm inclined towards the former, but while I have been experimenting, it seems that `passthru` does not prevent the package from building if the version fails
+> please read the CONTRIBUTING guide to change the target of this PR to staging without mass pinging everyone. In the meantime, I will convert it to draft.
 
-Version test is added to `passthru.tests`. It won't affect builds. (for good reasons) But nixpkgs-review and hydra runs it.
+I did these in the wrong order and I now understand why you instructed me in that exact order 😅 Sorry to anyone who was pinged (maybe the draft status helped prevent notifications?).
 
-https://nixos.org/manual/nixpkgs/stable/#tester-testVersion
+Anyways, I think I have everything fixed up, converting back to a regular PR.
