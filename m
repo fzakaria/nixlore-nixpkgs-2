@@ -1,120 +1,62 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/fontconfig: refactor antialias option for fontconfig 2.14.1
-Date: Mon, 20 Mar 2023 17:42:16 +0000
-Message-ID: <222229.patch.87d7375ffa35@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/fontconfig: Change default antialiasing style to greyscale instead of subpixel
+Date: Mon, 20 Mar 2023 17:42:17 +0000
+Message-ID: <222229.patch.1910f7465bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <222229@nixpkgs.nixlore.dev>
 References: <222229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229/commits/87d7375ffa356665bc11173e4b32c9b2b2a6c0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229/commits/1910f7465bb317771343854729509d550f8d8b17
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sub-pixel` has been enabled by default since 2.14.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/2b6afa02ab2b7dd3796a48cf47896c4c6de4d6ba
-`antialias` since 2.14.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/0825a178e82c58ae97e908d49e5ad7abe88ed7f5
-`lcdfilter` since 2.13.95: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/e1c7c6d7442ace9c20c424265880ff57c23881f8
-`hintstyle` since 2.12.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/98434b3392172233094cac25ade7225c93da9f1c
+fontconfig before version 2.13.1 was apparently implicitly not using
+subpixel antialiasing. The fontconfig NixOS module deviated from this,
+using subpixel antialiasing with `rgb` layout by default. In fontconfig
+2.14.1, subpixel antialiasing was inadvertently enabled as the default:
+https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/2b6afa02ab2b7dd3796a48cf47896c4c6de4d6ba
 
+According to https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337,
+that deviates from GNOME/GTK’s defaults, which resulted in apps taking the
+settings directly from fontconfig (e.g. Firefox) from diverging from GNOME
+programs.
+
+The change was subsequently reverted in 2.14.2, choosing the greyscale
+antialiasing explicitly: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/030759b74f5b3ce7fab6d17bbda6377444e82841
+Let’s reflect this default setting in the NixOS module.
+
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- nixos/modules/config/fonts/fontconfig.nix | 59 ++++++++++++++++-------
- 1 file changed, 41 insertions(+), 18 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ nixos/modules/config/fonts/fontconfig.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 516e903954b3..f4614064263c 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -24,6 +24,8 @@
+ 
+ - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
+ 
++- `fontconfig` now defaults to using greyscale antialiasing instead of subpixel antialiasing because of a [recommendation from one of the downstreams](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337). You can change this value by configuring [](#opt-fonts.fontconfig.subpixel.rgba) accordingly.
++
+ - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
+ 
+ - `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
 diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-index 5781679241ef..a49595c58e1c 100644
+index a49595c58e1c..95b1529e2a11 100644
 --- a/nixos/modules/config/fonts/fontconfig.nix
 +++ b/nixos/modules/config/fonts/fontconfig.nix
-@@ -77,18 +77,6 @@ let
-         <edit mode="append" name="autohint">
-           ${fcBool cfg.hinting.autohint}
-         </edit>
--        <edit mode="append" name="hintstyle">
--          <const>${cfg.hinting.style}</const>
--        </edit>
--        <edit mode="append" name="antialias">
--          ${fcBool cfg.antialias}
--        </edit>
--        <edit mode="append" name="rgba">
--          <const>${cfg.subpixel.rgba}</const>
--        </edit>
--        <edit mode="append" name="lcdfilter">
--          <const>lcd${cfg.subpixel.lcdfilter}</const>
--        </edit>
-       </match>
+@@ -417,7 +417,7 @@ in
+         subpixel = {
  
-     </fontconfig>
-@@ -177,6 +165,13 @@ let
-     </fontconfig>
-   '';
- 
-+  # Replace default linked config with a different variant
-+  replaceDefaultConfig = defaultConfig: newConfig: ''
-+    rm $dst/${defaultConfig}
-+    ln -s ${pkg.out}/share/fontconfig/conf.avail/${newConfig} \
-+          dst/
-+  '';
-+
-   # fontconfig configuration package
-   confPkg = pkgs.runCommand "fontconfig-conf" {
-     preferLocalBuild = true;
-@@ -196,6 +191,26 @@ let
-     ln -s ${pkg.out}/etc/fonts/conf.d/*.conf \
-           $dst/
- 
-+    ${optionalString (!cfg.antialias)
-+      (replaceDefaultConfig "10-yes-antialias.conf"
-+        "10-no-antialias.conf")
-+    }
-+
-+    ${optionalString (cfg.hinting.style != "slight")
-+      (replaceDefaultConfig "10-hinting-slight.conf"
-+        "10-hinting-${cfg.hinting.style}.conf")
-+    }
-+
-+    ${optionalString (cfg.subpixel.rgba != "none")
-+      (replaceDefaultConfig "10-sub-pixel-none.conf"
-+        "10-sub-pixel-${cfg.subpixel.rgba}.conf")
-+    }
-+
-+    ${optionalString (cfg.subpixel.lcdfilter != "default")
-+      (replaceDefaultConfig "11-lcdfilter-default.conf"
-+        "11-lcdfilter-${cfg.subpixel.lcdfilter}.conf")
-+    }
-+
-     # 00-nixos-cache.conf
-     ln -s ${cacheConf}  $dst/00-nixos-cache.conf
- 
-@@ -367,17 +382,25 @@ in
-           };
- 
-           style = mkOption {
--            type = types.enum [ "hintnone" "hintslight" "hintmedium" "hintfull" ];
--            default = "hintslight";
-+            type = types.enum ["none" "slight" "medium" "full"];
-+            default = "slight";
+           rgba = mkOption {
+-            default = "rgb";
++            default = "none";
+             type = types.enum ["rgb" "bgr" "vrgb" "vbgr" "none"];
              description = lib.mdDoc ''
-               Hintstyle is the amount of font reshaping done to line up
-               to the grid.
- 
--              hintslight will make the font more fuzzy to line up to the grid
--              but will be better in retaining font shape, while hintfull will
--              be a crisp font that aligns well to the pixel grid but will lose
--              a greater amount of font shape.
-+              slight will make the font more fuzzy to line up to the grid but
-+              will be better in retaining font shape, while full will be a
-+              crisp font that aligns well to the pixel grid but will lose a
-+              greater amount of font shape.
-             '';
-+            apply =
-+              val:
-+              let
-+                from = "fonts.fontconfig.hinting.style";
-+                val' = lib.removePrefix "hint" val;
-+                warning = "The option `${from}` contains a deprecated value `${val}`. Use `${val'}` instead.";
-+              in
-+              lib.warnIf (lib.hasPrefix "hint" val) warning val';
-           };
-         };
- 
+               Subpixel order. The overwhelming majority of displays are
