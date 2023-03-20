@@ -1,15 +1,21 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] R: 4.2.2 -> 4.2.3
-Date: Mon, 20 Mar 2023 04:07:04 +0000
-Message-ID: <221546.c1475592076@nixpkgs.nixlore.dev>
-In-Reply-To: <221546@nixpkgs.nixlore.dev>
-References: <221546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/regreet: init
+Date: Mon, 20 Mar 2023 05:16:42 +0000
+Message-ID: <221075.c1475638156@nixpkgs.nixlore.dev>
+In-Reply-To: <221075@nixpkgs.nixlore.dev>
+References: <221075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221546#issuecomment-1475592076
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1475638156
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HDF5 is quite integral to a lot of stuff. If possible I'd recommend making sure it works.
+> Would adding a line in the docs saying you can explicitly opt-out with `services.greetd.enable = false` help?
+
+Now that the default config is generated for greetd, and any newcomer to Nix should be reading the source code for modules, I think such instruction is unnecessary.
+
+But I only say this because the scope of the module has shifted slightly, as it now provides a default configuration for `default_session`.
+
+All looks good to me, this PR is ready for merge.
