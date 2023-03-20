@@ -1,36 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarr: 3.0.9.1549 -> 3.0.10.1567
-Date: Mon, 20 Mar 2023 15:30:41 +0000
-Message-ID: <222216.patch.9180097c4148@nixpkgs.nixlore.dev>
-In-Reply-To: <222216@nixpkgs.nixlore.dev>
-References: <222216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: remove fod usage
+Date: Mon, 20 Mar 2023 15:31:28 +0000
+Message-ID: <222187.c1476451680@nixpkgs.nixlore.dev>
+In-Reply-To: <222187@nixpkgs.nixlore.dev>
+References: <222187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222216/commits/9180097c41486bed157f73327be0ba772b21e659
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222187#issuecomment-1476451680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sonarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> With overlays you mean people overriding the derivation also needing to update the hash? That's a valid UX concern.
 
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-index d47ea4c544a0..ac5ae80cdc26 100644
---- a/pkgs/servers/sonarr/default.nix
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sonarr";
--  version = "3.0.9.1549";
-+  version = "3.0.10.1567";
- 
-   src = fetchurl {
-     url = "https://download.sonarr.tv/v3/main/${version}/Sonarr.main.${version}.linux.tar.gz";
--    sha256 = "sha256-Ba1nrvnlmVkPI+OEpwShNxfNLrpxS+N7wsx3ajkcGoQ=";
-+    hash = "sha256-6zdp/Bg+9pcrElW5neB+BC16Vn1VhTjhMRRIxGrKhxc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+We observed that today on the matrix channel and I took this as an opportunity to remove it.
+
+> I don't have an opinion either way since overriding linux-firmware shouldn't be necessary as one can simply add new firmware packages to `hardware.firmware`.
+
+I could see recommending that to someone on stable who needs newer firmware for a new laptop and would be very confused why it would not work.
