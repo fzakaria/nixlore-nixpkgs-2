@@ -1,54 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rake: 12.3.2 -> 13.0.6
-Date: Mon, 20 Mar 2023 03:07:38 +0000
-Message-ID: <222131.patch.ad33f1800f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <222131@nixpkgs.nixlore.dev>
-References: <222131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/system/boot/systemd: add Ultrablue remote attestation in initrd
+Date: Mon, 20 Mar 2023 03:07:39 +0000
+Message-ID: <222068.rc1141578884@nixpkgs.nixlore.dev>
+In-Reply-To: <222068.patch.232ddb33f5f5@nixpkgs.nixlore.dev>
+References: <222068@nixpkgs.nixlore.dev> <222068.patch.232ddb33f5f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222131/commits/ad33f1800f2b2352d74ead11af39a0297875071e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222068#discussion_r1141578884
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/rake/Gemfile.lock | 4 ++--
- pkgs/development/tools/build-managers/rake/gemset.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/tests/systemd-initrd-luks-ultrablue.nix b/nixos/tests/systemd-initrd-luks-ultrablue.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    };
+> +    boot.loader.systemd-boot.enable = true;
+> +
+> +    environment.systemPackages = with pkgs; [ cryptsetup ];
+> +    boot.initrd.systemd = {
+> +      enable = true;
+> +      emergencyAccess = true;
+> +      ultrablue.enable = true;
 
-diff --git a/pkgs/development/tools/build-managers/rake/Gemfile.lock b/pkgs/development/tools/build-managers/rake/Gemfile.lock
-index f89ceae93442..a8c82c508bd9 100644
---- a/pkgs/development/tools/build-managers/rake/Gemfile.lock
-+++ b/pkgs/development/tools/build-managers/rake/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    rake (12.3.2)
-+    rake (13.0.6)
- 
- PLATFORMS
-   ruby
-@@ -10,4 +10,4 @@ DEPENDENCIES
-   rake
- 
- BUNDLED WITH
--   2.1.4
-+   2.4.6
-diff --git a/pkgs/development/tools/build-managers/rake/gemset.nix b/pkgs/development/tools/build-managers/rake/gemset.nix
-index 534c5efcfb13..b389469840d0 100644
---- a/pkgs/development/tools/build-managers/rake/gemset.nix
-+++ b/pkgs/development/tools/build-managers/rake/gemset.nix
-@@ -4,9 +4,9 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1sy5a7nh6xjdc9yhcw31jji7ssrf9v5806hn95gbrzr998a2ydjn";
-+      sha256 = "15whn7p9nrkxangbs9hh75q585yfn66lv0v2mhj6q6dl6x8bzr2w";
-       type = "gem";
-     };
--    version = "12.3.2";
-+    version = "13.0.6";
-   };
- }
+What is ultrablue actually doing in this test? As far as I can tell, this test just creates an encrypted drive and reboots with it as the `bootDevice`.
