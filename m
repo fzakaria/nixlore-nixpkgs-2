@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: fix start cgroup-network-helper.sh
-Date: Sun, 19 Mar 2023 18:09:43 +0000
-Message-ID: <218749.merged.1679249383@nixpkgs.nixlore.dev>
-In-Reply-To: <218749@nixpkgs.nixlore.dev>
-References: <218749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CrystFEL: support aarch64-linux and HDF5 on Darwin
+Date: Mon, 20 Mar 2023 07:30:21 +0000
+Message-ID: <218968.c1475745597@nixpkgs.nixlore.dev>
+In-Reply-To: <218968@nixpkgs.nixlore.dev>
+References: <218968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218749
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218968#issuecomment-1475745597
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16e41c5199d14295be573887abaaa04c9d7e2fdd.
+@SuperSandro2000 Any further changes?
