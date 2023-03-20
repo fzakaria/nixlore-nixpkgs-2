@@ -1,23 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: remove fod usage
-Date: Mon, 20 Mar 2023 14:12:30 +0000
-Message-ID: <222187.c1476309949@nixpkgs.nixlore.dev>
-In-Reply-To: <222187@nixpkgs.nixlore.dev>
-References: <222187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.18.5 -> 1.19.0
+Date: Mon, 20 Mar 2023 14:14:15 +0000
+Message-ID: <222193.r1348646730@nixpkgs.nixlore.dev>
+In-Reply-To: <222193@nixpkgs.nixlore.dev>
+References: <222193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222187#issuecomment-1476309949
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222193#pullrequestreview-1348646730
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removing FOD makes using overlays easier and avoids potential issues when something in the inputs changes which causes a FOD change.
+Approved.
 
-Well, the idea is that even if the hash changes because the inputs change, the FOD doesn't have to be rebuilt because the actual output doesn't change (what @K900 said). The idea back then was to save resources on rebuilds, space and traffic both on NixOS infrastructure and on NixOS installations.
+The patch and access token change obviously breaks `nixosTests.forgejo`, but I would argue that's perfectly fine, considering forgejo's v1.19.0-2 release is scheduled for tomorrow.
 
-> Removing FOD makes using overlays easier and avoids potential issues when something in the inputs changes which causes a FOD change.
+`pkgs.gitea{,data,tests}` build and run fine for me on x86_64-linux :+1:
 
-With overlays you mean people overriding the derivation also needing to update the hash? That's a valid UX concern.
-
-I don't have an opinion either way since overriding linux-firmware shouldn't be necessary as one can simply add new firmware packages to `hardware.firmware`.
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
