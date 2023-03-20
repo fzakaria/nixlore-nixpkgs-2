@@ -1,18 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tutanota: unexpected error
-Date: Mon, 20 Mar 2023 17:44:16 +0000
-Message-ID: <221379.c1476674219@nixpkgs.nixlore.dev>
-In-Reply-To: <221379@nixpkgs.nixlore.dev>
-References: <221379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: support extra registries
+Date: Mon, 20 Mar 2023 18:47:21 +0000
+Message-ID: <221381.rc1142551000@nixpkgs.nixlore.dev>
+In-Reply-To: <221381.rc1141226293@nixpkgs.nixlore.dev>
+References: <221381@nixpkgs.nixlore.dev> <221381.rc1141226293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221379#issuecomment-1476674219
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221381#discussion_r1142551000
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @WolfangAukang Please see the response in tutanota repo [tutao/tutanota#5273 (comment)](https://github.com/tutao/tutanota/issues/5273#issuecomment-1475897347)
-> > this is a problem with nix package (of which there are plenty and we don't want to track them here)
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -89,18 +93,23 @@ let
+> [...]
+>        name = "crate-${pkg.name}-${pkg.version}.tar.gz";
+> -      url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
+> +      url = "${downloadUrl}/v1/crates/${pkg.name}/${pkg.version}/download";
+>        sha256 = checksum;
+>      };
+>  
+> +  registries = {
+> +    "https://github.com/rust-lang/crates.io-index" = "https://crates.io/api";
 
-We've come full circle :). No specifics on why this issue is happening to you.
+#222238
