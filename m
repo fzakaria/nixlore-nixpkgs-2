@@ -1,53 +1,44 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fontforge: 20220308 -> 20230101
-Date: Mon, 20 Mar 2023 17:56:35 +0000
-Message-ID: <222230.patch.a02ac1d2e8cf@nixpkgs.nixlore.dev>
-In-Reply-To: <222230@nixpkgs.nixlore.dev>
-References: <222230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchman: add version to binary
+Date: Mon, 20 Mar 2023 17:58:51 +0000
+Message-ID: <222231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222230/commits/a02ac1d2e8cf76931a1344b6eed75bc0491aad14
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222231
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fontforge/default.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+###### Description of changes
+Currently, watchman in nixpkgs has no version:
+```
+watchman version
+version: 0.0.0
+```
+This PR fixes that.
 
-diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
-index 6aee2be9118c..f82da495662a 100644
---- a/pkgs/tools/misc/fontforge/default.nix
-+++ b/pkgs/tools/misc/fontforge/default.nix
-@@ -14,28 +14,15 @@ assert withGTK -> withGUI;
- 
- stdenv.mkDerivation rec {
-   pname = "fontforge";
--  version = "20220308";
-+  version = "20230101";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-q+71PDPODl5fEEy3d1icRl+rBGY7AhH+2dMUKeBWGgI=";
-+    sha256 = "sha256-/RYhvL+Z4n4hJ8dmm+jbA1Ful23ni2DbCRZC5A3+pP0=";
-   };
- 
--  patches = [
--    # Allow installing contrib files (e.g. extras and tools).
--    # Taken from https://salsa.debian.org/fonts-team/fontforge/-/blob/master/debian/patches/0001-add-extra-cmake-install-rules.patch
--    (fetchpatch {
--      url = "https://salsa.debian.org/fonts-team/fontforge/raw/76bffe6ccf8ab20a0c81476a80a87ad245e2fd1c/debian/patches/0001-add-extra-cmake-install-rules.patch";
--      excludes = [
--        # Already handled upstream: https://github.com/fontforge/fontforge/commit/f97a2cd7b344ec8fcb9f8bfb908e1b6f36326d20
--        "contrib/cidmap/CMakeLists.txt"
--      ];
--      sha256 = "iQwaGeBHUais979hGVbU2NxKozQSQkpYXjApxPuLI/4=";
--    })
--  ];
--
-   # use $SOURCE_DATE_EPOCH instead of non-deterministic timestamps
-   postPatch = ''
-     find . -type f -name '*.c' -exec sed -r -i 's#\btime\(&(.+)\)#if (getenv("SOURCE_DATE_EPOCH")) \1=atol(getenv("SOURCE_DATE_EPOCH")); else &#g' {} \;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222231
+base-commit: 49fd723a693feb3277cad752dd56f789d071c8cf
