@@ -1,19 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanjuuni: 0.3 -> 0.4
-Date: Mon, 20 Mar 2023 11:04:41 +0000
-Message-ID: <218516.r1348287497@nixpkgs.nixlore.dev>
-In-Reply-To: <218516@nixpkgs.nixlore.dev>
-References: <218516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
+Date: Mon, 20 Mar 2023 17:28:38 +0000
+Message-ID: <218171.c1476651996@nixpkgs.nixlore.dev>
+In-Reply-To: <218171@nixpkgs.nixlore.dev>
+References: <218171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218516#pullrequestreview-1348287497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#issuecomment-1476651996
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+~~I tested this on my gitea installation and noticed that patches to the assets through overlays where ignored. Since buildGoModules has no finalAttrs support I went with an older ``let self = ... in self`` cosntruct.~~ 🤦🏼 my patching is just to brittle. Sorry for the noise.
 
-```
-error: Function called without required argument "opencl" at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/ofborg-evaluator-2/pkgs/tools/graphics/sanjuuni/default.nix:7, did you mean "openal", "opencc" or "openct"?
-```
+LGTM from me now. Thanks for the patience!
