@@ -1,40 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tdesktop: 4.6.5 -> 4.7.1
-Date: Mon, 20 Mar 2023 02:48:11 +0000
-Message-ID: <222129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tdesktop: 4.6.5 -> 4.7.1
+Date: Mon, 20 Mar 2023 02:48:12 +0000
+Message-ID: <222129.patch.baee1005c9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <222129@nixpkgs.nixlore.dev>
+References: <222129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222129/commits/baee1005c9d5cf320d52be41e9ad905b2de7397b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.6.5...v4.7.1
 
-Also updates glibmm to 2.76.0 because it is needed in https://github.com/desktop-app/lib_base/commit/0d37d47eca896005eb0a645e0db461f4dafb317b
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.7.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222129
-base-commit: 8bdead55075dbfe3403d5aa71113e11885c98dff
+ .../instant-messengers/telegram/tdesktop/default.nix        | 4 ++--
+ .../instant-messengers/telegram/tdesktop/tg_owt.nix         | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 648af9a92dec..835e2197e181 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -73,7 +73,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.6.5";
++  version = "4.7.1";
+   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+ 
+   # Telegram-Desktop with submodules
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0c65ry82ffmh1qzc2lnsyjs78r9jllv62p9vglpz0ikg86zf36sk";
++    sha256 = "1qv8029xzp2j1j58b1lkw3q53cwaaazvp2la80mfbjv348c29iyk";
+   };
+ 
+   patches = [
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+index 713069ff95a3..6e57a81dc296 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "unstable-2023-01-05";
++  version = "unstable-2023-03-14";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "5098730b9eb6173f0b52068fe2555b7c1015123a";
+-    sha256 = "0dnh0l9qb9q43cvm4wfgmgqp48grqqz9fb7f48nvys1b6pzhh3pk";
++    rev = "1a18da2ed4d5ce134e984d1586b915738e0da257";
++    sha256 = "18srnl688ng8grfpmgcjpdyr4cw87yjdvyw94b2jjq5jmnq9n3a3";
+     fetchSubmodules = true;
+   };
+ 
