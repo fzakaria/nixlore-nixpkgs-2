@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linuxManualConfig: install GDB scripts
-Date: Mon, 20 Mar 2023 16:23:34 +0000
-Message-ID: <221707.rc1142387889@nixpkgs.nixlore.dev>
-In-Reply-To: <221707.patch.d57568fcad7e@nixpkgs.nixlore.dev>
-References: <221707@nixpkgs.nixlore.dev> <221707.patch.d57568fcad7e@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2023 16:35:49 +0000
+Message-ID: <221707.rc1142404940@nixpkgs.nixlore.dev>
+In-Reply-To: <221707.rc1142387889@nixpkgs.nixlore.dev>
+References: <221707@nixpkgs.nixlore.dev> <221707.rc1142387889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221707#discussion_r1142387889
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221707#discussion_r1142404940
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        buildFlags = [
 > +        "DTC_FLAGS=-@"
 
-Can you add a comment on what this does and what `-@` means?
+I don't know any more than you.  All I did with this line is move it.
