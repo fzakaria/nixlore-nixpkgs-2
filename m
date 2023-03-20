@@ -1,42 +1,55 @@
-From: "mxkrsv" <mxkrsv@users.noreply.github.com>
+From: "Maxim Karasev" <mxkrsv@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonotic: fix some "library not found" errors
-Date: Mon, 20 Mar 2023 18:39:30 +0000
-Message-ID: <222237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonotic: fix libraries not found error
+Date: Mon, 20 Mar 2023 18:39:31 +0000
+Message-ID: <222237.patch.783acd81236e@nixpkgs.nixlore.dev>
+In-Reply-To: <222237@nixpkgs.nixlore.dev>
+References: <222237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222237/commits/783acd81236e0a5b04f6ffe0a0217edcf4ed6aef
 X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed some "library not found" errors, mainly inability to find FreeType which caused Xonotic to fall back to ugly font.
-
-See #214550.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #214550.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222237
-base-commit: 8d86d5b7e098f8e0c9bc7ebe76c00c2eb2511ecb
+ pkgs/games/xonotic/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
+index cad021ff5705..56f1336db8da 100644
+--- a/pkgs/games/xonotic/default.nix
++++ b/pkgs/games/xonotic/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, fetchzip, makeWrapper, runCommand, makeDesktopItem
+ , xonotic-data, copyDesktopItems
+ , # required for both
+-  unzip, libjpeg, zlib, libvorbis, curl
++  unzip, libjpeg, zlib, libvorbis, curl, freetype, libpng, libtheora
+ , # glx
+   libX11, libGLU, libGL, libXpm, libXext, libXxf86vm, alsa-lib
+ , # sdl
+@@ -121,14 +121,22 @@ let
+       patchelf \
+           --add-needed ${curl.out}/lib/libcurl.so \
+           --add-needed ${libvorbis}/lib/libvorbisfile.so \
++          --add-needed ${libvorbis}/lib/libvorbisenc.so \
+           --add-needed ${libvorbis}/lib/libvorbis.so \
+           --add-needed ${libGL.out}/lib/libGL.so \
++          --add-needed ${freetype}/lib/libfreetype.so \
++          --add-needed ${libpng}/lib/libpng.so \
++          --add-needed ${libtheora}/lib/libtheora.so \
+           $out/bin/xonotic-glx
+     '' + lib.optionalString withSDL ''
+       patchelf \
+           --add-needed ${curl.out}/lib/libcurl.so \
+           --add-needed ${libvorbis}/lib/libvorbisfile.so \
++          --add-needed ${libvorbis}/lib/libvorbisenc.so \
+           --add-needed ${libvorbis}/lib/libvorbis.so \
++          --add-needed ${freetype}/lib/libfreetype.so \
++          --add-needed ${libpng}/lib/libpng.so \
++          --add-needed ${libtheora}/lib/libtheora.so \
+           $out/bin/xonotic-sdl
+     '';
+   };
