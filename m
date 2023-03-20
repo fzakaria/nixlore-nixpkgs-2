@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive: 2022 -> 2023
-Date: Mon, 20 Mar 2023 11:48:14 +0000
-Message-ID: <222142.c1476081574@nixpkgs.nixlore.dev>
-In-Reply-To: <222142@nixpkgs.nixlore.dev>
-References: <222142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.11.1 -> 3.11.2
+Date: Mon, 20 Mar 2023 11:51:19 +0000
+Message-ID: <222175.r1348358713@nixpkgs.nixlore.dev>
+In-Reply-To: <222175@nixpkgs.nixlore.dev>
+References: <222175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222142#issuecomment-1476081574
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222175#pullrequestreview-1348358713
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I always assumed that the benefit of the final snapshot was not as much the reliable mirroring, but more that those are most debugged states)
+Approved.
+
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
