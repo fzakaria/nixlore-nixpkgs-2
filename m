@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
-Date: Mon, 20 Mar 2023 22:46:44 +0000
-Message-ID: <221318.r1349500622@nixpkgs.nixlore.dev>
-In-Reply-To: <221318@nixpkgs.nixlore.dev>
-References: <221318@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2023 22:50:33 +0000
+Message-ID: <221318.rc1142749166@nixpkgs.nixlore.dev>
+In-Reply-To: <221318.rc1137422482@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev> <221318.rc1137422482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#pullrequestreview-1349500622
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1142749166
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -158,12 +174,33 @@ in {
+> [...]
+> +          "user-search"
+> +          # Provide the JournalHandler for the default log_config
+> +          "systemd"
+> +        ];
+> +        example = literalExpression ''
+> +          [
+> +            # Provide statistics about caching memory consumption
+> +            "cache-memory"
 
-Working fine for me. Also, :+1: on the overall approach.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+This seems to require a nested lookup for certain listener resources, which makes this a bit annoying to discover. Would like to consider it out of scope for now.
