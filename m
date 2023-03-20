@@ -1,40 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] got: 0.83 -> 0.86
-Date: Mon, 20 Mar 2023 10:51:41 +0000
-Message-ID: <222170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] got: 0.83 -> 0.86
+Date: Mon, 20 Mar 2023 10:51:42 +0000
+Message-ID: <222170.patch.36b0252c0e55@nixpkgs.nixlore.dev>
+In-Reply-To: <222170@nixpkgs.nixlore.dev>
+References: <222170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222170/commits/36b0252c0e55f0952684a03be701197fad4c3e21
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #220891.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222170
-base-commit: 3b24c67adcd68df102fd82406602b388aced81a3
+ .../version-management/got/default.nix          | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
+index e601b1165f5d..be57a4cf5bb1 100644
+--- a/pkgs/applications/version-management/got/default.nix
++++ b/pkgs/applications/version-management/got/default.nix
+@@ -1,28 +1,37 @@
+ { lib, stdenv, fetchurl
+ , pkg-config, openssl, libbsd, libevent, libuuid, libossp_uuid, libmd, zlib, ncurses, bison
++, autoPatchelfHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "got";
+-  version = "0.83";
++  version = "0.86";
+ 
+   src = fetchurl {
+     url = "https://gameoftrees.org/releases/portable/got-portable-${version}.tar.gz";
+-    sha256 = "sha256-kNhU6OR9IUNPL72D90nhq2X5vmVW7YUmpnq/EOUvG/8=";
++    hash = "sha256-FHjLEkxsvkYz4tK1k/pEUfDT9rfvN+K68gRc8fPVp7A=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config bison ];
++  nativeBuildInputs = [ pkg-config bison ]
++    ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+ 
+   buildInputs = [ openssl libbsd libevent libuuid libmd zlib ncurses ]
+   ++ lib.optionals stdenv.isDarwin [ libossp_uuid ];
+ 
+-  preConfigure = lib.optionals stdenv.isDarwin ''
++  preConfigure = lib.optionalString stdenv.isDarwin ''
+     # The configure script assumes dependencies on Darwin are install via
+     # Homebrew or MacPorts and hardcodes assumptions about the paths of
+     # dependencies which fails the nixpkgs configurePhase.
+     substituteInPlace configure --replace 'xdarwin' 'xhomebrew'
+   '';
+ 
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
++    # error: conflicting types for 'strmode'
++    "-DHAVE_STRMODE=1"
++    # Undefined symbols for architecture arm64: "_bsd_getopt"
++    "-include getopt.h"
++  ]);
++
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
