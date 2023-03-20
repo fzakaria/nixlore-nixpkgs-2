@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wxPython_4_{0,1}: drop
-Date: Mon, 20 Mar 2023 13:03:42 +0000
-Message-ID: <222069.merged.1679317422@nixpkgs.nixlore.dev>
-In-Reply-To: <222069@nixpkgs.nixlore.dev>
-References: <222069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tesserocr: 2.5.2 -> 2.6.0
+Date: Mon, 20 Mar 2023 13:04:28 +0000
+Message-ID: <222138.c1476198218@nixpkgs.nixlore.dev>
+In-Reply-To: <222138@nixpkgs.nixlore.dev>
+References: <222138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222069
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222138#issuecomment-1476198218
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 773e1504f60dcdfb2e1bb952ac91a245c1cf97c3.
+Result of `nixpkgs-review pr 222138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.tesserocr
+- python311Packages.tesserocr
