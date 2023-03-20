@@ -1,15 +1,21 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.1.0 -> 4.1.1
-Date: Mon, 20 Mar 2023 18:49:23 +0000
-Message-ID: <221709.c1476760645@nixpkgs.nixlore.dev>
-In-Reply-To: <221709@nixpkgs.nixlore.dev>
-References: <221709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: add update script
+Date: Mon, 20 Mar 2023 18:52:11 +0000
+Message-ID: <221694.rc1142555460@nixpkgs.nixlore.dev>
+In-Reply-To: <221694.rc1142028518@nixpkgs.nixlore.dev>
+References: <221694@nixpkgs.nixlore.dev> <221694.rc1142028518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221709#issuecomment-1476760645
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221694#discussion_r1142555460
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small update - remove execute permissions for svg files.
+> diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
+> @@ -8,34 +8,7 @@
+>  # than the latest, because flutter might want
+>  # another version
+>  , version ? "2.19.3"
+
+done
