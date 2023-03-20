@@ -1,17 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prometheus.alertmanagerIrcRelay: init
-Date: Mon, 20 Mar 2023 14:58:56 +0000
-Message-ID: <171276.c1476388855@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2023 16:52:20 +0000
+Message-ID: <171276.merged.1679331140@nixpkgs.nixlore.dev>
 In-Reply-To: <171276@nixpkgs.nixlore.dev>
 References: <171276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171276#issuecomment-1476388855
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171276
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your findings in the documentation. I committed the changes, squashed them back into one commit and force pushed.
-
-Right now, GitHub seems to be a bit slow for me. For example, it takes up to two minutes after force pushing until this PR gets updated.
+Merged into master as a7412811e8f8dca135a7715eb6f76a341d474c72.
