@@ -1,108 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rigsofrods-bin: init at 2022.12
-Date: Mon, 20 Mar 2023 15:11:07 +0000
-Message-ID: <222210.patch.e727287d6975@nixpkgs.nixlore.dev>
-In-Reply-To: <222210@nixpkgs.nixlore.dev>
-References: <222210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-review: 2.8.0 -> 2.9.0
+Date: Mon, 20 Mar 2023 15:15:32 +0000
+Message-ID: <222211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222210/commits/e727287d69759f55029e2642eaf46d33edcdb628
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222211
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/rigsofrods-bin/default.nix | 69 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/games/rigsofrods-bin/default.nix
+Diff: https://github.com/Mic92/nixpkgs-review/compare/2.8.0...2.9.0
 
-diff --git a/pkgs/games/rigsofrods-bin/default.nix b/pkgs/games/rigsofrods-bin/default.nix
-new file mode 100644
-index 000000000000..fa9edfe72f45
---- /dev/null
-+++ b/pkgs/games/rigsofrods-bin/default.nix
-@@ -0,0 +1,69 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, makeWrapper
-+, unzip
-+, libGL
-+, libICE
-+, libSM
-+, libX11
-+, libXrandr
-+, zlib
-+, alsa-lib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rigsofrods-bin";
-+  version = "2022.12";
-+
-+  src = fetchurl {
-+    url = "https://update.rigsofrods.org/rigs-of-rods-linux-2022-12.zip";
-+    hash = "sha256-jj152fd4YHlU6YCVCnN6DKRfmi5+ORpMQVDacy/TPeE=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    libGL
-+    libICE
-+    libSM
-+    libX11
-+    libXrandr
-+    stdenv.cc.cc
-+    zlib
-+  ];
-+
-+  runtimeDependencies = [
-+    alsa-lib
-+  ];
-+
-+  noDumpEnvVars = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/rigsofrods
-+    cp -a . $out/share/rigsofrods
-+    for f in RoR RunRoR; do
-+      makeWrapper $out/share/rigsofrods/$f $out/bin/$f \
-+        --chdir $out/share/rigsofrods
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A free/libre soft-body physics simulator mainly targeted at simulating vehicle physics";
-+    homepage = "https://www.rigsofrods.org";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ raskin wegank ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7afeef86bd2c..52c351633880 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36068,6 +36068,8 @@ with pkgs;
-     };
-   };
- 
-+  rigsofrods-bin = callPackage ../games/rigsofrods-bin { };
-+
-   riko4 = callPackage ../games/riko4 { };
- 
-   rili = callPackage ../games/rili { };
+Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/2.9.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222211
+base-commit: 8501a1645abcc4ad91c9eadd53061124f5bebb3b
