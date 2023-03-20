@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Mark broken non-mainline kernels
-Date: Mon, 20 Mar 2023 11:10:50 +0000
-Message-ID: <222035.c1476035917@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2023 12:09:26 +0000
+Message-ID: <222035.r1348388123@nixpkgs.nixlore.dev>
 In-Reply-To: <222035@nixpkgs.nixlore.dev>
 References: <222035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222035#issuecomment-1476035917
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222035#pullrequestreview-1348388123
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out linux_testing_bcachefs wasn't actually setting its metadata properly, so that's why OfBorg was trying to build it on aarch64 despite it being marked broken.  Should be fixed now.
+Approved.
+
+No problem, LGTM (bcachefs).
+
+Note that I won't try fixing bcachefs on aarch64 right now since it's supposed to be replaced with https://github.com/NixOS/nixpkgs/pull/219446, once I'm able to update the encryption key loading of `nixosTests.bcachefs` to a working version of the new mount helper tool.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
