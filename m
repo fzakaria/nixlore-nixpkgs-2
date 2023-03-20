@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.genieai.chatgpt-vscode: init at 0.0.2
-Date: Mon, 20 Mar 2023 13:35:27 +0000
-Message-ID: <221830.c1476248092@nixpkgs.nixlore.dev>
-In-Reply-To: <221830@nixpkgs.nixlore.dev>
-References: <221830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b4: 0.12.1 -> 0.12.2
+Date: Mon, 20 Mar 2023 13:38:03 +0000
+Message-ID: <221622.merged.1679319483@nixpkgs.nixlore.dev>
+In-Reply-To: <221622@nixpkgs.nixlore.dev>
+References: <221622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221830#issuecomment-1476248092
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221622
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It has been rebased against `master` just before pushing the latest changes.
-
-I believe in you.
-
-(But I wasn't saying you hadn't. Just that, when eval gets stuck, rebase (again) can be helpful in getting it unstuck. Specially when someone broke eval as I just did [this night](https://github.com/NixOS/nixpkgs/pull/222091#issuecomment-1475425011).)
+Merged into master as 238d4c33349143212f7ae925750ac09e8633463f.
