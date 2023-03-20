@@ -1,56 +1,72 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colloid-gtk-theme: 2022-07-18 -> 2022.11.11
-Date: Mon, 20 Mar 2023 00:56:32 +0000
-Message-ID: <222115.patch.ef5f86f54d71@nixpkgs.nixlore.dev>
-In-Reply-To: <222115@nixpkgs.nixlore.dev>
-References: <222115@nixpkgs.nixlore.dev>
+Subject: FileNotFoundError: [Errno 2] No such file or directory: '/boot/efi/nixos'
+Date: Mon, 20 Mar 2023 01:06:42 +0000
+Message-ID: <222116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222115/commits/ef5f86f54d715b373bc561d90ff0f545a33394f7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222116
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/colloid-gtk-theme/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+/boot is a FAT partition for EFI.
+If it is being mounted with `iocharset=utf8`, the following error occurs during `nixos-rebuild switch`
+```
+Copied "/nix/store/hhp5rgz71srhcpfh9l3kxal5yh0k4bd4-systemd-252.5/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
+Random seed file /boot/loader/random-seed successfully written (32 bytes).
+Traceback (most recent call last):
+  File "/nix/store/x0mpg5c5q97xji3vx0x1vxvmidqac37s-systemd-boot", line 337, in <module>
+    main()
+  File "/nix/store/x0mpg5c5q97xji3vx0x1vxvmidqac37s-systemd-boot", line 289, in main
+    mkdir_p("/boot/efi/nixos")
+  File "/nix/store/x0mpg5c5q97xji3vx0x1vxvmidqac37s-systemd-boot", line 153, in mkdir_p
+    os.makedirs(path)
+  File "/nix/store/0n4y44dnaxafqs7cg625aldrb152x7bx-python3-3.10.10/lib/python3.10/os.py", line 225, in makedirs
+    mkdir(name, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/boot/efi/nixos'
+warning: error(s) occurred while switching to the new configuration
 
-diff --git a/pkgs/data/themes/colloid-gtk-theme/default.nix b/pkgs/data/themes/colloid-gtk-theme/default.nix
-index 641100488036..ccb224f5986c 100644
---- a/pkgs/data/themes/colloid-gtk-theme/default.nix
-+++ b/pkgs/data/themes/colloid-gtk-theme/default.nix
-@@ -23,13 +23,13 @@ lib.checkListOfEnum "${pname}: tweaks" [ "nord" "black" "dracula" "rimless" "nor
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2022-07-18";
-+  version = "2022.11.11";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-dWYRTwfQRMBdg+htxpWatF325rToaovF/43LxX6I1GI=";
-+    hash = "sha256-3uiQYiseNEKDahjurjnDj9pakx1p94BfsR3LBO2dd/s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation rec {
-   ];
- 
-   postPatch = ''
--    patchShebangs install.sh clean-old-theme.sh
-+    patchShebangs install.sh
-   '';
- 
-   installPhase = ''
-@@ -59,7 +59,7 @@ stdenvNoCC.mkDerivation rec {
-       ${lib.optionalString (tweaks != []) "--tweaks " + builtins.toString tweaks} \
-       --dest $out/share/themes
- 
--    jdupes --link-soft --recurse $out/share
-+    jdupes --quiet --link-soft --recurse $out/share
- 
-     runHook postInstall
-   '';
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Mount boot with `iocharset=utf8`
+```
+sudo umount /boot
+sudo mount -o iocharset=utf8 /dev/sda1 /boot
+```
+2. Run `nixos-rebuild switch --install-bootloader`
+
+### Expected behavior
+/boot should be able to have `utf8` charset
+
+### Screenshots
+-
+
+### Additional context
+In `configuration.nix`
+```
+boot.loader.efi.efiSysMountPoint="/boot";
+```
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ * nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/a2mfyh90szmc055ivfnv182b5a4naq90-nix-info
+copying path '/nix/store/a2mfyh90szmc055ivfnv182b5a4naq90-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.0-rc3, NixOS, 23.05 (Stoat), 23.05.20230318.1603d11`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(a): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222116
