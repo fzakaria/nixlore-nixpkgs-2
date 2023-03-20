@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.torchvision: switch to `backendStdenv.cc` from `cudatoolkit.cc`
-Date: Mon, 20 Mar 2023 21:35:32 +0000
-Message-ID: <221898.closed.1679348132@nixpkgs.nixlore.dev>
-In-Reply-To: <221898@nixpkgs.nixlore.dev>
-References: <221898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxManualConfig: install GDB scripts
+Date: Mon, 20 Mar 2023 23:11:21 +0000
+Message-ID: <221707.c1477071501@nixpkgs.nixlore.dev>
+In-Reply-To: <221707@nixpkgs.nixlore.dev>
+References: <221707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221898
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221707#issuecomment-1477071501
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Might have been worth waiting to merge at the same time as some kernel updates to minimise rebuilds, but maybe it doesn't matter.
