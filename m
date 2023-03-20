@@ -1,30 +1,40 @@
-From: "Krzysztof Nazarewski" <gpg@kdn.im>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supergfxd: add missing kmod to PATH
-Date: Mon, 20 Mar 2023 08:46:10 +0000
-Message-ID: <222151.patch.ed4ce1663796@nixpkgs.nixlore.dev>
-In-Reply-To: <222151@nixpkgs.nixlore.dev>
-References: <222151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python310Packages.pysigma: 0.9.4 -> 0.9.5
+Date: Mon, 20 Mar 2023 08:48:40 +0000
+Message-ID: <222152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222151/commits/ed4ce16637968970b529b61e354b1c3ae0d58993
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/supergfxd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v0.9.5
 
-diff --git a/nixos/modules/services/hardware/supergfxd.nix b/nixos/modules/services/hardware/supergfxd.nix
-index df339e4ba011..5ea05ac27716 100644
---- a/nixos/modules/services/hardware/supergfxd.nix
-+++ b/nixos/modules/services/hardware/supergfxd.nix
-@@ -32,6 +32,7 @@ in
- 
-     systemd.packages = [ pkgs.supergfxctl ];
-     systemd.services.supergfxd.wantedBy = [ "multi-user.target" ];
-+    systemd.services.supergfxd.path = [ pkgs.kmod ];
- 
-     services.dbus.packages = [ pkgs.supergfxctl ];
-     services.udev.packages = [ pkgs.supergfxctl ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222152
+base-commit: dcf6d2029c23d150e140d150adcb8a9c1ef82680
