@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use more lib.optionalString
-Date: Mon, 20 Mar 2023 16:12:32 +0000
-Message-ID: <222080.r1348931438@nixpkgs.nixlore.dev>
-In-Reply-To: <222080@nixpkgs.nixlore.dev>
-References: <222080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.88.1 -> 8.0.1
+Date: Mon, 20 Mar 2023 16:16:06 +0000
+Message-ID: <222172.merged.1679328966@nixpkgs.nixlore.dev>
+In-Reply-To: <222172@nixpkgs.nixlore.dev>
+References: <222172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222080#pullrequestreview-1348931438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looked through the div and didn't find something obvious
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging-next as 1b3ad28ae93543f2ac1c40eb35284915e717e2df.
