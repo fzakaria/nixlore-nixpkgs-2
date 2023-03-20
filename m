@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Mon, 20 Mar 2023 09:54:06 +0000
-Message-ID: <218171.rc1141868163@nixpkgs.nixlore.dev>
-In-Reply-To: <218171.rc1141497213@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev> <218171.rc1141497213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanjuuni: 0.3 -> 0.4
+Date: Mon, 20 Mar 2023 11:01:34 +0000
+Message-ID: <218516.c1476020687@nixpkgs.nixlore.dev>
+In-Reply-To: <218516@nixpkgs.nixlore.dev>
+References: <218516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171#discussion_r1141868163
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218516#issuecomment-1476020687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -66,46 +70,61 @@ buildGoModule rec {
-> [...]
-> +    data-compressed = runCommand "data-compressed" {
-> +      nativeBuildInputs = [ brotli xorg.lndir ];
-> +    } ''
-> +      mkdir $out
-> +      lndir ${forgejo.data}/ $out/
-> +
-> +      # Create static gzip and brotli files
-> +      find -L $out -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' | while read file; do
-
-Fixed.
+@ofborg build sanjuuni
