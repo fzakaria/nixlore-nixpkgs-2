@@ -1,69 +1,40 @@
 From: "Lyle Mantooth" <lyle@menteeth.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] elixir: cross compile support
-Date: Tue, 21 Mar 2023 18:32:34 +0000
-Message-ID: <222407.patch.86fa7216d5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] rebar: cross compile support
+Date: Tue, 21 Mar 2023 18:32:35 +0000
+Message-ID: <222407.patch.2fb41673d5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <222407@nixpkgs.nixlore.dev>
 References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407/commits/86fa7216d5dd0d838dc56cf4862b4770cd5aa723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407/commits/2fb41673d5d2c3e369bfb61baf11047499eb4b9b
 X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/elixir/generic-builder.nix      | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/rebar/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index 5b7da9856fe1..20b92009fc5e 100644
---- a/pkgs/development/interpreters/elixir/generic-builder.nix
-+++ b/pkgs/development/interpreters/elixir/generic-builder.nix
-@@ -15,6 +15,7 @@
-   lib,
-   makeWrapper,
-   nix-update-script,
-+  pkgsBuildHost,
+diff --git a/pkgs/development/tools/build-managers/rebar/default.nix b/pkgs/development/tools/build-managers/rebar/default.nix
+index 5d27f273d85b..febb2ff6ced9 100644
+--- a/pkgs/development/tools/build-managers/rebar/default.nix
++++ b/pkgs/development/tools/build-managers/rebar/default.nix
+@@ -3,6 +3,7 @@
    stdenv,
+   fetchFromGitHub,
+   erlang,
++  pkgsBuildHost,
  }:
  
-@@ -31,17 +32,22 @@ let
-     versionOlder
-     ;
+ stdenv.mkDerivation rec {
+@@ -18,7 +19,8 @@ stdenv.mkDerivation rec {
  
-+  otpVersion = getVersion erlang;
+   buildInputs = [ erlang ];
+ 
+-  buildPhase = "escript bootstrap";
++  buildPhase = "${pkgsBuildHost.beam_minimal.interpreters.erlang}/bin/escript bootstrap";
 +
-   compatibilityMsg = ''
-     Unsupported elixir and erlang OTP combination.
- 
-     elixir ${version}
--    erlang OTP ${getVersion erlang} is not >= ${minimumOTPVersion} ${
-+    erlang OTP ${otpVersion} is not >= ${minimumOTPVersion} ${
-       optionalString (maximumOTPVersion != null) "and <= ${maximumOTPVersion}"
-     }
- 
-     See https://hexdocs.pm/elixir/${version}/compatibility-and-deprecations.html
-   '';
- 
-+  erlBuilder = pkgsBuildHost.beam_minimal.interpreters."erlang_${versions.major otpVersion}";
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-+
-   maxShiftMajor = toString ((toInt (versions.major maximumOTPVersion)) + 1);
-   maxAssert =
-     if (maximumOTPVersion == null) then
-@@ -80,7 +86,13 @@ else
- 
-     inherit version debugInfo;
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    strictDeps = true;
-+
-+    nativeBuildInputs = [
-+      makeWrapper
-+    ]
-+    ++ (optionals isCross [ erlBuilder ])
-+    ++ (optionals (!isCross) [ erlang ]);
-     buildInputs = [ erlang ];
- 
-     env = {
+   installPhase = ''
+     mkdir -p $out/bin
+     cp rebar $out/bin/rebar
