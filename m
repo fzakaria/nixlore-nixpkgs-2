@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baget: remove due to upstream being unmaintained
-Date: Tue, 21 Mar 2023 00:39:55 +0000
-Message-ID: <222006.merged.1679359195@nixpkgs.nixlore.dev>
-In-Reply-To: <222006@nixpkgs.nixlore.dev>
-References: <222006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: scalr-cli
+Date: Tue, 21 Mar 2023 06:07:44 +0000
+Message-ID: <222030.closed.1679378864@nixpkgs.nixlore.dev>
+In-Reply-To: <222030@nixpkgs.nixlore.dev>
+References: <222030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222030
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 680e4d75b0bc959dbea6132501bcbc26f1802a25.
+Closed.
