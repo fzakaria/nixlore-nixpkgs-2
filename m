@@ -1,47 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ocamlPackages.xtmpl: use Dune 3
-Date: Tue, 21 Mar 2023 12:07:44 +0000
-Message-ID: <222345.patch.4263071ee06a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.iri: use Dune 3
+Date: Tue, 21 Mar 2023 12:07:45 +0000
+Message-ID: <222345.patch.48549020fca7@nixpkgs.nixlore.dev>
 In-Reply-To: <222345@nixpkgs.nixlore.dev>
 References: <222345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222345/commits/4263071ee06a020e950ad0023f6c5ba74c898835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222345/commits/48549020fca766a9330c88e70e8627e0efccb599
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/xtmpl/default.nix | 2 +-
- pkgs/development/ocaml-modules/xtmpl/ppx.nix     | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/iri/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/xtmpl/default.nix b/pkgs/development/ocaml-modules/xtmpl/default.nix
-index 6b4771fe1ff4..47e153e53c2d 100644
---- a/pkgs/development/ocaml-modules/xtmpl/default.nix
-+++ b/pkgs/development/ocaml-modules/xtmpl/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/development/ocaml-modules/iri/default.nix b/pkgs/development/ocaml-modules/iri/default.nix
+index 22f106975868..0ea05cb7b9ba 100644
+--- a/pkgs/development/ocaml-modules/iri/default.nix
++++ b/pkgs/development/ocaml-modules/iri/default.nix
+@@ -5,7 +5,7 @@
  buildDunePackage rec {
-   pname = "xtmpl";
-   version = "0.19.0";
+   pname = "iri";
+   version = "0.6.0";
 -  useDune2 = true;
 +  duneVersion = "3";
+ 
    src = fetchFromGitLab {
      domain = "framagit.org";
-     owner = "zoggy";
-diff --git a/pkgs/development/ocaml-modules/xtmpl/ppx.nix b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
-index b6f5bd65000f..0e23cdc48f70 100644
---- a/pkgs/development/ocaml-modules/xtmpl/ppx.nix
-+++ b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
-@@ -3,8 +3,9 @@
- buildDunePackage {
-   pname = "xtmpl_ppx";
-   minimalOCamlVersion = "4.11";
-+  duneVersion = "3";
- 
--  inherit (xtmpl) src version useDune2;
-+  inherit (xtmpl) src version;
- 
-   buildInputs = [ ppxlib xtmpl ];
- 
