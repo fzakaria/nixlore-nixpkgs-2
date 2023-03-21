@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.54.0 -> 2.55.0
-Date: Tue, 21 Mar 2023 12:36:37 +0000
-Message-ID: <222222.merged.1679402197@nixpkgs.nixlore.dev>
-In-Reply-To: <222222@nixpkgs.nixlore.dev>
-References: <222222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pygls: fix darwin on hydra
+Date: Tue, 21 Mar 2023 12:37:20 +0000
+Message-ID: <222291.merged.1679402240@nixpkgs.nixlore.dev>
+In-Reply-To: <222291@nixpkgs.nixlore.dev>
+References: <222291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222222
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222291
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67fd140200d104f8fa6fcbd782bef562ec37cdf6.
+Merged into master as 9cc171df4617329f2c776fefe3ee83f1a0ffa046.
