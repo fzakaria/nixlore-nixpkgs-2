@@ -1,38 +1,41 @@
-From: "ajs124" <git@ajs124.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nftables: 1.0.6 -> 1.0.7
-Date: Tue, 21 Mar 2023 10:48:20 +0000
-Message-ID: <222329.patch.b17e280afe75@nixpkgs.nixlore.dev>
-In-Reply-To: <222329@nixpkgs.nixlore.dev>
-References: <222329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.8.1 -> 0.8.3
+Date: Tue, 21 Mar 2023 10:48:32 +0000
+Message-ID: <222330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222329/commits/b17e280afe75308fc94a4310cad1570ebc60e549
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222330
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.spinics.net/lists/netfilter/msg61018.html
----
- pkgs/os-specific/linux/nftables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-------
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index 340ad619ecb6..26c7b6a9ea34 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.6";
-+  version = "1.0.7";
-   pname = "nftables";
- 
-   src = fetchurl {
-     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
--    hash = "sha256-JAdDDd2CmHZw5I3C/anigLqoMHq+wEqxjWCd89sAXkw=";
-+    hash = "sha256-wSrJQf/5ra7fFzZ9XOITeJuYoNMUJ3vCKz1x4QiR9BI=";
-   };
- 
-   nativeBuildInputs = [
+###### Description of changes
+https://github.com/azdavis/millet/blob/v0.8.3/docs/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222330
+base-commit: d7bcb445eba64a299c3d694e587cdff67bbb115e
