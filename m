@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
-Date: Tue, 21 Mar 2023 22:03:42 +0000
-Message-ID: <222372.rc1144035024@nixpkgs.nixlore.dev>
-In-Reply-To: <222372.patch.cbc539c19fb9@nixpkgs.nixlore.dev>
-References: <222372@nixpkgs.nixlore.dev> <222372.patch.cbc539c19fb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 21 Mar 2023 22:09:25 +0000
+Message-ID: <222359.rc1144038424@nixpkgs.nixlore.dev>
+In-Reply-To: <222359.patch.695a3c582ed8@nixpkgs.nixlore.dev>
+References: <222359@nixpkgs.nixlore.dev> <222359.patch.695a3c582ed8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#discussion_r1144035024
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1144038424
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/openssl-sse.nix b/nixos/tests/nextcloud/openssl-sse.nix
-> @@ -71,12 +72,15 @@ in {
-> [...]
-> +        read_existing_file_test = nextcloudwithopenssl1.fail if nextcloud_version < 26 else nextcloudwithopenssl1.succeed
-> +        read_existing_file_test("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file >&2")
->          nextcloudwithopenssl1.succeed("nextcloud-occ encryption:disable")
->          nextcloudwithopenssl1.succeed("${copySharedFile3}")
->          nextcloudwithopenssl1.succeed("grep bye /var/lib/nextcloud/data/root/files/test-shared-file2")
->          nextcloudwithopenssl1.succeed("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file2 | grep bye")
-> 
-> +
+> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+> @@ -70,6 +74,6 @@ stdenv.mkDerivation rec {
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+>      license = licenses.unfree;
+>      platforms = [ "x86_64-linux" ]; # TODO Mac support
+> -    maintainers = [ maintainers.mausch ];
+> +    maintainers = with maintainers; [ mausch dylanmtaylor ]
 
-Why the random newline?
+```suggestion
+    maintainers = with maintainers; [ mausch dylanmtaylor ];
+```
+
+I missed that semicolon before :man_facepalming:
