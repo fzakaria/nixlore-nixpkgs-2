@@ -1,36 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Tue, 21 Mar 2023 07:54:29 +0000
-Message-ID: <222236.c1477403727@nixpkgs.nixlore.dev>
-In-Reply-To: <222236@nixpkgs.nixlore.dev>
-References: <222236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [backport: release-22.11] PHP: Bumps March 2023
+Date: Tue, 21 Mar 2023 08:04:26 +0000
+Message-ID: <222313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1477403727
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222313
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The kernel should pick a bigger font as of the current unstable, though we might want to set it higher on a per-device basis if it's still not big enough.
+This PR:
 
-The kernel does but by default nixos provides a font in `/etc/vconsole.conf`, so while in early boot I get large fonts, those get downgraded after the configuration file is processed.
-So just now having the high dpi option actually put a better font in place. After this pull request it will regress unless we have something like that:
+- Is a backport of #222253
 
-```
-diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-index 7c8a45bc531..3fd03f0ad15 100644
---- a/nixos/modules/config/console.nix
-+++ b/nixos/modules/config/console.nix
-@@ -46,8 +46,8 @@ in
- 
-     font = mkOption {
-       type = with types; nullOr (either str path);
--      default = "Lat2-Terminus16";
--      example = "LatArCyrHeb-16";
-+      default = null;
-+      example = "Lat2-Terminus16";
-       description = mdDoc ''
-         The font used for the virtual consoles.  Leave empty to use
-         whatever the {command}`setfont` program considers the
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222313
+base-commit: 64dbcec8b8d3092beb219f17908a8094797210ce
