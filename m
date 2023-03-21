@@ -1,15 +1,16 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs.pkgs.project: Use project from elpa
-Date: Tue, 21 Mar 2023 16:38:57 +0000
-Message-ID: <221386.c1478192762@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 16:48:20 +0000
+Message-ID: <221386.c1478233196@nixpkgs.nixlore.dev>
 In-Reply-To: <221386@nixpkgs.nixlore.dev>
 References: <221386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221386#issuecomment-1478192762
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221386#issuecomment-1478233196
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be backported to 22.11? As a person on the latest release, I would love if eglot kept working on it...
+Successfully created backport PR for `release-22.11`:
+- #222385
