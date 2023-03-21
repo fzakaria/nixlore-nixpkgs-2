@@ -1,48 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_ocamlPackages.gen:_1.0_=E2=86=92_1.1?=
-Date: Tue, 21 Mar 2023 12:07:48 +0000
-Message-ID: <222345.patch.5350e7282db3@nixpkgs.nixlore.dev>
-In-Reply-To: <222345@nixpkgs.nixlore.dev>
-References: <222345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxManualConfig: add pahole to moduleBuildDependencies
+Date: Tue, 21 Mar 2023 12:13:38 +0000
+Message-ID: <222337.c1477734200@nixpkgs.nixlore.dev>
+In-Reply-To: <222337@nixpkgs.nixlore.dev>
+References: <222337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222345/commits/5350e7282db35f6ece665906b36bce84277a550f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222337#issuecomment-1477734200
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/gen/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/gen/default.nix b/pkgs/development/ocaml-modules/gen/default.nix
-index ee932bffd5e6..86dbc61f6faf 100644
---- a/pkgs/development/ocaml-modules/gen/default.nix
-+++ b/pkgs/development/ocaml-modules/gen/default.nix
-@@ -1,22 +1,21 @@
- { lib, buildDunePackage, fetchFromGitHub, ocaml
--, dune-configurator
- , seq
- , qcheck, ounit2
- }:
- 
- buildDunePackage rec {
--  version = "1.0";
-+  version = "1.1";
-   pname = "gen";
-   minimalOCamlVersion = "4.03";
-+  duneVersion = "3";
- 
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = "gen";
-     rev = "v${version}";
--    hash = "sha256-YWoVcl2TQoMIgU1LoKL16ia31zJjwAMwuphtSXnhtvw=";
-+    hash = "sha256-ZytPPGhmt/uANaSgkgsUBOwyQ9ka5H4J+5CnJpEdrNk=";
-   };
- 
--  buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ seq ];
-   checkInputs = [ qcheck ounit2 ];
- 
+@ofborg build linuxPackages.zfs
