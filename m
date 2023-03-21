@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/hidpi: Harmonise default with documented recommendations
-Date: Mon, 20 Mar 2023 22:49:38 +0000
-Message-ID: <194594.c1477046137@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 08:31:43 +0000
+Message-ID: <194594.c1477441758@nixpkgs.nixlore.dev>
 In-Reply-To: <194594@nixpkgs.nixlore.dev>
 References: <194594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1477046137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1477441758
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like we want to revert this right now to prevent bigger breakages in nixos-unstable unless the linked PR is merged really soon.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnome-font-antialiasing/26554/3
