@@ -1,90 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.py-serializable: init at 0.12.0
-Date: Tue, 21 Mar 2023 09:08:02 +0000
-Message-ID: <222318.patch.f765fb1adc3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.cyclonedx-python-lib: 3.1.5 -> 4.0.0
+Date: Tue, 21 Mar 2023 09:08:03 +0000
+Message-ID: <222318.patch.d4656dc8492f@nixpkgs.nixlore.dev>
 In-Reply-To: <222318@nixpkgs.nixlore.dev>
 References: <222318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222318/commits/f765fb1adc3f86eea09be88d20160e5d588be8c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222318/commits/d4656dc8492f2b2b7173660d57c438dc030cfc5d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../py-serializable/default.nix               | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-serializable/default.nix
+Diff: https://github.com/CycloneDX/cyclonedx-python-lib/compare/refs/tags/v3.1.5...v4.0.0
 
-diff --git a/pkgs/development/python-modules/py-serializable/default.nix b/pkgs/development/python-modules/py-serializable/default.nix
-new file mode 100644
-index 000000000000..c27296e851c6
---- /dev/null
-+++ b/pkgs/development/python-modules/py-serializable/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildPythonPackage
-+, defusedxml
-+, fetchFromGitHub
-+, lxml
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+, xmldiff
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "py-serializable";
-+  version = "0.12.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "madpah";
-+    repo = "serializable";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-TnO8mkRJfdTO1sA26bqh46EMes2TpLXJwpDdrvPPC9g=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    defusedxml
-+  ];
-+
-+  nativeCheckInputs = [
-+    lxml
-+    pytestCheckHook
-+    xmldiff
-+  ];
-+
-+  pythonImportsCheck = [
-+    "serializable"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Pythonic library to aid with serialisation and deserialisation to/from JSON and XML";
-+    homepage = "https://github.com/madpah/serializable";
-+    changelog = "https://github.com/madpah/serializable/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f24f353537b6..4e7f2e055eed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7820,6 +7820,8 @@ self: super: with self; {
+Changelog: https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v4.0.0
+---
+ .../cyclonedx-python-lib/default.nix               | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+index c2340dbced0e..7aa71368d13a 100644
+--- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
++++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+@@ -7,12 +7,14 @@
+ , lxml
+ , packageurl-python
+ , poetry-core
++, py-serializable
+ , pytestCheckHook
+ , python
+ , pythonOlder
++, pythonRelaxDepsHook
+ , requirements-parser
+-, sortedcontainers
+ , setuptools
++, sortedcontainers
+ , toml
+ , types-setuptools
+ , types-toml
+@@ -21,7 +23,7 @@
  
-   py-nightscout = callPackage ../development/python-modules/py-nightscout { };
+ buildPythonPackage rec {
+   pname = "cyclonedx-python-lib";
+-  version = "3.1.5";
++  version = "4.0.0";
+   format = "pyproject";
  
-+  py-serializable = callPackage ../development/python-modules/py-serializable { };
+   disabled = pythonOlder "3.9";
+@@ -30,16 +32,22 @@ buildPythonPackage rec {
+     owner = "CycloneDX";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4lA8OdmvQD94jTeDf+Iz7ZyEQ9fZzCxnXQG9Ir8FKhk=";
++    hash = "sha256-xXtUEunPYiuVh+1o4xoFutGstZ918ju5xK5zLvgbLHc=";
+   };
+ 
++  pythonRelaxDeps = [
++    "py-serializable"
++  ];
 +
-   py-synologydsm-api = callPackage ../development/python-modules/py-synologydsm-api { };
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
+   ];
  
-   py-sneakers = callPackage ../development/python-modules/py-sneakers { };
+   propagatedBuildInputs = [
+     importlib-metadata
+     packageurl-python
++    py-serializable
+     requirements-parser
+     setuptools
+     sortedcontainers
