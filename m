@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.clintermission: 0.2.0 -> 0.3.0
-Date: Tue, 21 Mar 2023 05:34:10 +0000
-Message-ID: <222298.patch.13076d8e3c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.clintermission: add changelog to meta
+Date: Tue, 21 Mar 2023 05:34:11 +0000
+Message-ID: <222298.patch.0ffa7103858d@nixpkgs.nixlore.dev>
 In-Reply-To: <222298@nixpkgs.nixlore.dev>
 References: <222298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222298/commits/13076d8e3c19f59086faa9fb3cb1e3e60918dd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222298/commits/0ffa7103858d41d801d0cd5b0c17deb9f11ed034
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clintermission/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/clintermission/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/clintermission/default.nix b/pkgs/development/python-modules/clintermission/default.nix
-index b5df005978c4..a577e0b23c9c 100644
+index a577e0b23c9c..8f6fea89d3e9 100644
 --- a/pkgs/development/python-modules/clintermission/default.nix
 +++ b/pkgs/development/python-modules/clintermission/default.nix
-@@ -6,7 +6,7 @@
- 
- buildPythonPackage rec {
-   pname = "clintermission";
--  version = "0.2.0";
-+  version = "0.3.0";
-   format = "setuptools";
- 
-   disabled = !isPy3k;
-@@ -14,8 +14,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sebageek";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "09wl0rpw6c9hab51rs957z64b0v9j4fcbqbn726wnapf4z5w6yxv";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-HPeO9K91a0MacSUN0SR0lPEWRTQgP/cF1FZaNvZLxAg=";
+@@ -32,6 +32,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Non-fullscreen command-line selection menu";
+     homepage = "https://github.com/sebageek/clintermission";
++    changelog = "https://github.com/sebageek/clintermission/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
