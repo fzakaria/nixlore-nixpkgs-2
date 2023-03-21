@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: unstable-2023-02-03 -> unstable-2023-02-20
-Date: Fri, 17 Mar 2023 10:55:06 +0000
-Message-ID: <216899.merged.1679050506@nixpkgs.nixlore.dev>
-In-Reply-To: <216899@nixpkgs.nixlore.dev>
-References: <216899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add prependConfig option
+Date: Tue, 21 Mar 2023 18:08:53 +0000
+Message-ID: <216829.c1478369008@nixpkgs.nixlore.dev>
+In-Reply-To: <216829@nixpkgs.nixlore.dev>
+References: <216829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216899
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216829#issuecomment-1478369008
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a09cf2a5402e25bc1a9f0239ecd446bbfff1253a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1975
