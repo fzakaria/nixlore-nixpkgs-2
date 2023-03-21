@@ -1,38 +1,28 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_teams-for-linux:_1.0.53_=E2=86=92_1.0.59?=
-Date: Tue, 21 Mar 2023 23:42:27 +0000
-Message-ID: <222440.patch.2a2dfe539aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <222440@nixpkgs.nixlore.dev>
-References: <222440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Tue, 21 Mar 2023 23:43:45 +0000
+Message-ID: <222376.rc1144093095@nixpkgs.nixlore.dev>
+In-Reply-To: <222376.rc1143990843@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev> <222376.rc1143990843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222440/commits/2a2dfe539aa719cfd488710952dc3fed437c9db6
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#discussion_r1144093095
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teams-for-linux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -972,6 +972,15 @@
+>      "spdx": "MPL-2.0",
+>      "vendorHash": "sha256-kh1wv7cuWCC1rP0WBQW95pFg53gZTakqGoMIDMDSmt0="
+>    },
+> +  "scalr": {
+> +    "hash": "sha256-you7ohHHLbTAzwkEiErPSgf8Ppuw+EoZ+CDfOi35J4w=",
+> +    "homepage": "https://registry.scalr.io/scalr/scalr",
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index 16887e900c0f..2ea2de235bb2 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "teams-for-linux";
--  version = "1.0.53";
-+  version = "1.0.59";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zigcOshtRQuQxJBXPWVmTjj5+4AorR5WW8lHVInUKFg=";
-+    sha256 = "sha256-82uRZEktKHMQhozG5Zpa2DFu1VZOEDBWpsbfgMzoXY8=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+Not very easily. The packaging, scripts/automation assume or hardcode registry.terraform.io in multiple places, also other registries all seem to be just different enough that that they each require special handling.
+
+TBH I'm not enthusiastic about adding support for other registries, it is rather a maintenance burden, especially when they only seem to host a single provider.
+
+cc @zimbatm
