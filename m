@@ -1,34 +1,31 @@
 From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rhendric
-Date: Tue, 21 Mar 2023 05:32:37 +0000
-Message-ID: <222297.patch.fcc22effb090@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imagemagick: add rhendric to maintainers
+Date: Tue, 21 Mar 2023 05:32:38 +0000
+Message-ID: <222297.patch.3e1c90207af2@nixpkgs.nixlore.dev>
 In-Reply-To: <222297@nixpkgs.nixlore.dev>
 References: <222297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222297/commits/fcc22effb0906cc59ff3167ab52dae6f3a79f853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222297/commits/3e1c90207af2202db2490e5ea775b0a2f5582332
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/ImageMagick/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6f3a6a7562f9..dd5682329265 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12730,6 +12730,11 @@
-     githubId = 12279531;
-     name = "Ricardo Guevara";
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index be7eefddd44d..46c5c0a64156 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "A software suite to create, edit, compose, or convert bitmap images";
+     pkgConfigModules = [ "ImageMagick" "MagickWand" ];
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ erictapen dotlambda ];
++    maintainers = with maintainers; [ erictapen dotlambda rhendric ];
+     license = licenses.asl20;
+     mainProgram = "magick";
    };
-+  rhendric = {
-+    name = "Ryan Hendrickson";
-+    github = "rhendric";
-+    githubId = 1570964;
-+  };
-   rhoriguchi = {
-     email = "ryan.horiguchi@gmail.com";
-     github = "rhoriguchi";
