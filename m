@@ -1,38 +1,17 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: 7.5.0 -> 7.6.0
-Date: Tue, 21 Mar 2023 16:23:31 +0000
-Message-ID: <222379.patch.c96165bf6437@nixpkgs.nixlore.dev>
-In-Reply-To: <222379@nixpkgs.nixlore.dev>
-References: <222379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.0.9 -> 7.0.10
+Date: Tue, 21 Mar 2023 16:24:16 +0000
+Message-ID: <222276.c1478166611@nixpkgs.nixlore.dev>
+In-Reply-To: <222276@nixpkgs.nixlore.dev>
+References: <222276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222379/commits/c96165bf64376212b5a816828c9a3a36affd94d0
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222276#issuecomment-1478166611
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tauon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>Can you add something like "Fixes CVE-2023-28425" to the commit message?
 
-diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 984938a7b4e2..937404ebddf1 100644
---- a/pkgs/applications/audio/tauon/default.nix
-+++ b/pkgs/applications/audio/tauon/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tauon";
--  version = "7.5.0";
-+  version = "7.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "TauonMusicBox";
-     rev = "v${version}";
--    hash = "sha256-9/mzh8lRBjd7d9oEyG1XGWmOdgPEFCVjHZxDnAhYDwc=";
-+    hash = "sha256-oQ3mcDrWWIT/2fu4MBw+0GjxWGFw1aLSTvmaKSDsdz4=";
-   };
- 
-   postUnpack = ''
+Good idea! I added the CVE reference. Thanks!
