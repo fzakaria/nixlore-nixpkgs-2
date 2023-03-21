@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erdtree: 1.3.0 -> 1.6.0, add figsoda as a maintainer
-Date: Tue, 21 Mar 2023 10:49:16 +0000
-Message-ID: <222244.merged.1679395756@nixpkgs.nixlore.dev>
-In-Reply-To: <222244@nixpkgs.nixlore.dev>
-References: <222244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.133.0 -> 0.134.0
+Date: Tue, 21 Mar 2023 10:50:12 +0000
+Message-ID: <222307.merged.1679395812@nixpkgs.nixlore.dev>
+In-Reply-To: <222307@nixpkgs.nixlore.dev>
+References: <222307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222307
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69522382d30c3be7629b3f6cf9b570ca641e57c1.
+Merged into master as 7259108c2e7dd90de698aacd385e599a1a84a565.
