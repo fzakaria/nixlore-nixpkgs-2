@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ldid: init at 2.1.5
-Date: Tue, 21 Mar 2023 16:09:12 +0000
-Message-ID: <195467.rc1143646641@nixpkgs.nixlore.dev>
-In-Reply-To: <195467.patch.2b0dc508d7b5@nixpkgs.nixlore.dev>
-References: <195467@nixpkgs.nixlore.dev> <195467.patch.2b0dc508d7b5@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 16:11:42 +0000
+Message-ID: <195467.rc1143652329@nixpkgs.nixlore.dev>
+In-Reply-To: <195467.rc1143646641@nixpkgs.nixlore.dev>
+References: <195467@nixpkgs.nixlore.dev> <195467.rc1143646641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195467#discussion_r1143646641
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195467#discussion_r1143652329
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, libxml2
 > +, openssl_1_1
 
-why does this explicitly use `openssl_1_1`? seems to build just fine with `openssl`.
+Let's migrate to `openssl` then. Would you like to open the PR?
