@@ -1,40 +1,82 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-exporters: support nftables
-Date: Tue, 21 Mar 2023 20:27:42 +0000
-Message-ID: <222415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-exporters: support nftables
+Date: Tue, 21 Mar 2023 20:27:43 +0000
+Message-ID: <222415.patch.eddd1e46e627@nixpkgs.nixlore.dev>
+In-Reply-To: <222415@nixpkgs.nixlore.dev>
+References: <222415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222415/commits/eddd1e46e627cfcb138461d443d0ef7ec827a58e
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Modifies the `openFirewall` option to support nftables-based firewall.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222415
-base-commit: 441cbfcfd284298efc1123f2431b42763ec8a437
+ .../services/monitoring/prometheus/exporters.md  |  1 +
+ .../services/monitoring/prometheus/exporters.nix | 16 +++++++++++++++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.md b/nixos/modules/services/monitoring/prometheus/exporters.md
+index c085e46d20d7..0758ac2f53fc 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.md
++++ b/nixos/modules/services/monitoring/prometheus/exporters.md
+@@ -68,6 +68,7 @@ example:
+       - `extraFlags`
+       - `openFirewall`
+       - `firewallFilter`
++      - `firewallRules`
+       - `user`
+       - `group`
+   - As there is already a package available, the module can now be added. This
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index fd40dce1410c..6ef9b182cbba 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -127,6 +127,17 @@ let
+         is true. It is used as `ip46tables -I nixos-fw firewallFilter -j nixos-fw-accept`.
+       '';
+     };
++    firewallRules = mkOption {
++      type = types.nullOr types.lines;
++      default = null;
++      example = literalExpression ''
++        iifname "eth0" tcp dport ${toString port} counter accept
++      '';
++      description = lib.mdDoc ''
++        Specify rules for nftables to add to the input chain
++        when {option}`services.prometheus.exporters.${name}.openFirewall` is true.
++      '';
++    };
+     user = mkOption {
+       type = types.str;
+       default = "${name}-exporter";
+@@ -152,6 +163,7 @@ let
+         } // extraOpts);
+       } ({ config, ... }: mkIf config.openFirewall {
+         firewallFilter = mkDefault "-p tcp -m tcp --dport ${toString config.port}";
++        firewallRules = mkDefault ''tcp dport ${toString config.port} accept comment "${name}-exporter"'';
+       })];
+       internal = true;
+       default = {};
+@@ -170,6 +182,7 @@ let
+   mkExporterConf = { name, conf, serviceOpts }:
+     let
+       enableDynamicUser = serviceOpts.serviceConfig.DynamicUser or true;
++      nftables = config.networking.nftables.enable;
+     in
+     mkIf conf.enable {
+       warnings = conf.warnings or [];
+@@ -181,10 +194,11 @@ let
+       users.groups = (mkIf (conf.group == "${name}-exporter" && !enableDynamicUser) {
+         "${name}-exporter" = {};
+       });
+-      networking.firewall.extraCommands = mkIf conf.openFirewall (concatStrings [
++      networking.firewall.extraCommands = mkIf (conf.openFirewall && !nftables) (concatStrings [
+         "ip46tables -A nixos-fw ${conf.firewallFilter} "
+         "-m comment --comment ${name}-exporter -j nixos-fw-accept"
+       ]);
++      networking.firewall.extraInputRules = mkIf (conf.openFirewall && nftables) conf.firewallRules;
+       systemd.services."prometheus-${name}-exporter" = mkMerge ([{
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" ];
