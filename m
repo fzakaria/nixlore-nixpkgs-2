@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ps-rs: init at 6.5.0
-Date: Mon, 20 Mar 2023 23:55:11 +0000
-Message-ID: <221183.c1477099287@nixpkgs.nixlore.dev>
-In-Reply-To: <221183@nixpkgs.nixlore.dev>
-References: <221183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsndfile: enable MP3 support, fix sndfile-play, 1.1.0 -> 1.2.0
+Date: Tue, 21 Mar 2023 00:37:10 +0000
+Message-ID: <221184.merged.1679359030@nixpkgs.nixlore.dev>
+In-Reply-To: <221184@nixpkgs.nixlore.dev>
+References: <221184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221183#issuecomment-1477099287
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221184
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into staging as de80fd06c5c63b6bff9fc79fa0374e4fc6627e52.
