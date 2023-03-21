@@ -1,40 +1,77 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epoll-shim: init at unstable-2023-02-05
-Date: Tue, 21 Mar 2023 16:28:05 +0000
-Message-ID: <222380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epoll-shim: init at unstable-2023-02-05
+Date: Tue, 21 Mar 2023 16:28:06 +0000
+Message-ID: <222380.patch.5a0236306ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <222380@nixpkgs.nixlore.dev>
+References: <222380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222380/commits/5a0236306ab051c2c13692ce43675a17334a44fc
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tests are really flaky on macOS 13, so `doCheck = !stdenv.isDarwin`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222380
-base-commit: 8b7b6bac2c9cc5fd2888362f284a67271d29c4f1
+ .../libraries/epoll-shim/default.nix          | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/epoll-shim/default.nix
+
+diff --git a/pkgs/development/libraries/epoll-shim/default.nix b/pkgs/development/libraries/epoll-shim/default.nix
+new file mode 100644
+index 000000000000..311496fe07b4
+--- /dev/null
++++ b/pkgs/development/libraries/epoll-shim/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "epoll-shim";
++  version = "unstable-2023-02-05";
++
++  src = fetchFromGitHub {
++    owner = "jiixyj";
++    repo = finalAttrs.pname;
++    rev = "702e845d7850e30a7b9e29f759c9c8f7bb40784b";
++    hash = "sha256-QfBnF0/P2KjQggEdJCdqVJDeV/+iaN0OZIwIGyIyr68=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PKGCONFIGDIR=${placeholder "out"}/lib/pkgconfig"
++    "-DBUILD_TESTING=${lib.boolToString finalAttrs.doCheck}"
++  ];
++
++  # https://github.com/jiixyj/epoll-shim/issues/41
++  # https://github.com/jiixyj/epoll-shim/pull/34
++  doCheck = !stdenv.isDarwin;
++
++  meta = with lib; {
++    description = "Small epoll implementation using kqueue";
++    homepage = "https://github.com/jiixyj/epoll-shim";
++    license = licenses.mit;
++    platforms = platforms.darwin ++ platforms.freebsd ++ platforms.netbsd ++ platforms.openbsd;
++    maintainers = with maintainers; [ wegank ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08240819d6c4..079600cc4541 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19810,6 +19810,8 @@ with pkgs;
+ 
+   entt = callPackage ../development/libraries/entt { };
+ 
++  epoll-shim = callPackage ../development/libraries/epoll-shim { };
++
+   libepoxy = callPackage ../development/libraries/libepoxy {
+     inherit (darwin.apple_sdk.frameworks) Carbon OpenGL;
+   };
