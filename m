@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "janydoe" <janydoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-plugin-git: init at 1.4.0
-Date: Sat, 18 Mar 2023 16:40:20 +0000
-Message-ID: <190927.c1474905068@nixpkgs.nixlore.dev>
-In-Reply-To: <190927@nixpkgs.nixlore.dev>
-References: <190927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
+Date: Tue, 21 Mar 2023 10:13:57 +0000
+Message-ID: <190921.c1477575795@nixpkgs.nixlore.dev>
+In-Reply-To: <190921@nixpkgs.nixlore.dev>
+References: <190921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190927#issuecomment-1474905068
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1477575795
+X-GitHub-Login: janydoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should live in `pkgs/development/tools/continuous-integration/` since it's not part of the main `woodpecker` repository.
+I'm waiting this package too!
