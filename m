@@ -1,40 +1,73 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.meraki: init at 1.30.0
-Date: Tue, 21 Mar 2023 00:50:06 +0000
-Message-ID: <222268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.meraki: init at 1.30.0
+Date: Tue, 21 Mar 2023 00:50:07 +0000
+Message-ID: <222268.patch.c15de9948fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <222268@nixpkgs.nixlore.dev>
+References: <222268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268/commits/c15de9948fa65c366ac8ed323244694325ce0fc7
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add Meraki Python development API library. This closes #222267.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Lily Foster <lily@lily.flowers>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222268
-base-commit: cc5bde408572508efd1273852862d418bb313443
+ .../python-modules/meraki/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meraki/default.nix
+
+diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
+new file mode 100644
+index 000000000000..4e748e013198
+--- /dev/null
++++ b/pkgs/development/python-modules/meraki/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "meraki";
++  version = "1.30.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-s26xGwWSWB+qpOTUe8IYo53ywYOaaUWjDznFqpmRlak=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "meraki"
++  ];
++
++  meta = with lib; {
++    description = "Provides all current Meraki dashboard API calls to interface with the Cisco Meraki cloud-managed platform";
++    homepage = "https://github.com/meraki/dashboard-api-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dylanmtaylor ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ea03a7473a19..b8baf650d449 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5949,6 +5949,8 @@ self: super: with self; {
+ 
+   memory_profiler = callPackage ../development/python-modules/memory_profiler { };
+ 
++  meraki = callPackage ../development/python-modules/meraki { };
++
+   mercantile = callPackage ../development/python-modules/mercantile { };
+ 
+   mercurial = toPythonModule (pkgs.mercurial.override {
