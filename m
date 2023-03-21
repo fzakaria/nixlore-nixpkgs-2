@@ -1,15 +1,37 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: add keyd service and test
-Date: Tue, 21 Mar 2023 21:49:14 +0000
-Message-ID: <221321.c1478631002@nixpkgs.nixlore.dev>
-In-Reply-To: <221321@nixpkgs.nixlore.dev>
-References: <221321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 7.2.0 -> 8.0.0
+Date: Tue, 21 Mar 2023 22:46:50 +0000
+Message-ID: <221547.c1478693868@nixpkgs.nixlore.dev>
+In-Reply-To: <221547@nixpkgs.nixlore.dev>
+References: <221547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221321#issuecomment-1478631002
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221547#issuecomment-1478693868
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we've had a look out of curiosity on the hunch that your `DeviceAllow` settings weren't quite right, and also found out that keyd is a bit *strange* in how it writes its runtime files. managed to fix both and added another commit if you want to have it.
+> @alyssais have you ever done bisecting using this derivation? Subbing in the source archive with a `fetchFromGitHub` fails because QEMU gets mad if you try to do the official build process from a git repo.
+
+Oh right, yeah.  What I do is run `bash scripts/archive-source.sh /tmp/qemu.tar` in my QEMU checkout in between each bisect iteration, and build the package with this diff:
+
+```diff
+diff --git i/pkgs/applications/virtualization/qemu/default.nix w/pkgs/applications/virtualization/qemu/default.nix
+index c20a2c53d60..797b8da2385 100644
+--- i/pkgs/applications/virtualization/qemu/default.nix
++++ w/pkgs/applications/virtualization/qemu/default.nix
+@@ -44,10 +44,8 @@ stdenv.mkDerivation rec {
+     + lib.optionalString nixosTestRunner "-for-vm-tests";
+   version = "7.2.0";
+ 
+-  src = fetchurl {
+-    url = "https://download.qemu.org/qemu-${version}.tar.xz";
+-    sha256 = "sha256-W0nOJod0Ta1JSukKiYxSIEo0BuhNBySCoeG+hU7rIVc=";
+-  };
++  src = /tmp/qemu.tar;
++  sourceRoot = ".";
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+```
