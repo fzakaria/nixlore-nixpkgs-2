@@ -1,15 +1,17 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.31.0 -> 10.12.0
-Date: Tue, 21 Mar 2023 20:18:52 +0000
-Message-ID: <222113.c1478528385@nixpkgs.nixlore.dev>
-In-Reply-To: <222113@nixpkgs.nixlore.dev>
-References: <222113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chefdk: remove due to being deprecated upstream by Chef Workstation
+Date: Tue, 21 Mar 2023 20:25:12 +0000
+Message-ID: <222412.r1351329387@nixpkgs.nixlore.dev>
+In-Reply-To: <222412@nixpkgs.nixlore.dev>
+References: <222412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222113#issuecomment-1478528385
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222412#pullrequestreview-1351329387
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johnrichardrinehart Any time
+Approved.
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
