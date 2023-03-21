@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlang: normalize version name
-Date: Tue, 21 Mar 2023 19:03:13 +0000
-Message-ID: <222402.rc1143873641@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 19:05:06 +0000
+Message-ID: <222402.rc1143875307@nixpkgs.nixlore.dev>
 In-Reply-To: <222402.rc1143869593@nixpkgs.nixlore.dev>
 References: <222402@nixpkgs.nixlore.dev> <222402.rc1143869593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222402#discussion_r1143873641
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222402#discussion_r1143875307
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  - `packages`: a set of package builders (Mix and rebar3), each compiled with a specific Erlang/OTP version, e.g. `beam.packages.erlang22`.
 
-You mean: `beam.packages.erlangR22`. I'm not aware of `erlang22`.
+Yes.
