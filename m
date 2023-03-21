@@ -1,16 +1,16 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop-launcher: mark linux-only
-Date: Tue, 21 Mar 2023 05:27:55 +0000
-Message-ID: <222295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop-launcher: mark linux-only
+Date: Tue, 21 Mar 2023 05:27:56 +0000
+Message-ID: <222295.patch.6a6bed8f9bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <222295@nixpkgs.nixlore.dev>
+References: <222295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222295/commits/6a6bed8f9bd18ba8a616343cdc743875efef5cc6
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Based on:
 ```
@@ -21,27 +21,19 @@ error: pidfd only works on Linux
 106 | compile_error!("pidfd only works on Linux");
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222295
-base-commit: 0697e87a5396813aa833134d63632edfed79266d
+ pkgs/applications/misc/pop-launcher/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/pop-launcher/default.nix b/pkgs/applications/misc/pop-launcher/default.nix
+index ca4a1742e1e1..24bcd9ab89e4 100644
+--- a/pkgs/applications/misc/pop-launcher/default.nix
++++ b/pkgs/applications/misc/pop-launcher/default.nix
+@@ -54,6 +54,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Modular IPC-based desktop launcher service";
+     homepage = "https://github.com/pop-os/launcher";
++    platforms = platforms.linux;
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ samhug ];
+   };
