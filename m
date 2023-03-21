@@ -1,40 +1,27 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] newlib: add meta
-Date: Tue, 21 Mar 2023 18:07:00 +0000
-Message-ID: <222401.patch.eca3d38d188d@nixpkgs.nixlore.dev>
-In-Reply-To: <222401@nixpkgs.nixlore.dev>
-References: <222401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 21 Mar 2023 18:07:02 +0000
+Message-ID: <222359.rc1143812840@nixpkgs.nixlore.dev>
+In-Reply-To: <222359.rc1143699267@nixpkgs.nixlore.dev>
+References: <222359@nixpkgs.nixlore.dev> <222359.rc1143699267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401/commits/eca3d38d188dd9d9ebb60a502ba42a6ca92d550d
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1143812840
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/newlib/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+> @@ -5,15 +5,15 @@
+> [...]
+>    src = fetchurl {
+> -    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
+> +    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/Packages
+>      urls = [
+> -      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+> -      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+> +      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+> +      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
 
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index e515ef540aab..4ec603f250d5 100644
---- a/pkgs/development/misc/newlib/default.nix
-+++ b/pkgs/development/misc/newlib/default.nix
-@@ -82,4 +82,17 @@ stdenv.mkDerivation (finalAttrs: {
-     incdir = "/${stdenv.targetPlatform.config}/include";
-     libdir = "/${stdenv.targetPlatform.config}/lib";
-   };
-+
-+  meta = with lib; {
-+    description = "a C library intended for use on embedded systems";
-+    homepage = "https://sourceware.org/newlib/";
-+    # arch has "bsd" while gentoo has "NEWLIB LIBGLOSS GPL-2" while COPYING has "gpl2"
-+    # there are 5 copying files in total
-+    # COPYING
-+    # COPYING.LIB
-+    # COPYING.LIBGLOSS
-+    # COPYING.NEWLIB
-+    # COPYING3
-+    license = licenses.gpl2Plus;
-+  };
- })
+It is now captured, I chose the option on their site to crawl it.
