@@ -1,38 +1,41 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldid: openssl_1_1 -> openssl
-Date: Tue, 21 Mar 2023 16:20:18 +0000
-Message-ID: <222378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldid: openssl_1_1 -> openssl
+Date: Tue, 21 Mar 2023 16:20:19 +0000
+Message-ID: <222378.patch.99d924f1c345@nixpkgs.nixlore.dev>
+In-Reply-To: <222378@nixpkgs.nixlore.dev>
+References: <222378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222378/commits/99d924f1c3453e87b833d884e899e159870f2c62
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 does not depend on older openssl
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222378
-base-commit: 8b7b6bac2c9cc5fd2888362f284a67271d29c4f1
+ pkgs/development/tools/ldid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ldid/default.nix b/pkgs/development/tools/ldid/default.nix
+index 6b3b2b9470ac..40cfc1e53ff5 100644
+--- a/pkgs/development/tools/ldid/default.nix
++++ b/pkgs/development/tools/ldid/default.nix
+@@ -4,7 +4,7 @@
+ , fetchgit
+ , libplist
+ , libxml2
+-, openssl_1_1
++, openssl
+ , CoreFoundation
+ , Security
+ }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libplist
+     libxml2
+-    openssl_1_1
++    openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     CoreFoundation
+     Security
