@@ -1,17 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 7.2.0 -> 8.0.0
-Date: Tue, 21 Mar 2023 16:59:03 +0000
-Message-ID: <221547.c1478258355@nixpkgs.nixlore.dev>
-In-Reply-To: <221547@nixpkgs.nixlore.dev>
-References: <221547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
+Date: Tue, 21 Mar 2023 17:00:37 +0000
+Message-ID: <221347.rc1143726625@nixpkgs.nixlore.dev>
+In-Reply-To: <221347.rc1137999172@nixpkgs.nixlore.dev>
+References: <221347@nixpkgs.nixlore.dev> <221347.rc1137999172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221547#issuecomment-1478258355
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1143726625
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais on the other hand, on aarch64-darwin we also had 1 test failure with 7.2.0, which now appears fixed on 8.0.0, so while the specific test changed, we're trading one SIGABRT for another, so the overall level of failure isn't actually increasing...
+> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+> @@ -1,7 +1,8 @@
+> -{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen
+> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
+> +, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin, pkgconfig
 
-Yeah, but since we're still in early RC phase, there's a good chance we could get a report upstream and get to **zero** test failures on aarch64-darwin.
+Sorry, I committed too quickly from the github interface without verifying. I just made a force push from my local repository to fix that.
