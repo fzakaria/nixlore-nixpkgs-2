@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonelib-metal: 1.1.0 -> 1.2.6
-Date: Tue, 21 Mar 2023 01:42:38 +0000
-Message-ID: <222122.merged.1679362958@nixpkgs.nixlore.dev>
-In-Reply-To: <222122@nixpkgs.nixlore.dev>
-References: <222122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
+Date: Tue, 21 Mar 2023 01:43:06 +0000
+Message-ID: <222254.c1477168321@nixpkgs.nixlore.dev>
+In-Reply-To: <222254@nixpkgs.nixlore.dev>
+References: <222254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222122
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1477168321
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f6277bdd3d35c3ab77ea3d5b2f6c2d695bb6058.
+Just did a quick test, it still builds and runs with it as Application instead of Package.
+
+![image](https://user-images.githubusercontent.com/277927/226500492-c5a480f1-c5df-4b93-9fd5-cd75d50d4039.png)
