@@ -1,30 +1,49 @@
-From: "ajs124" <git@ajs124.de>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lvm2: 2.03.19 -> 2.03.20
-Date: Tue, 21 Mar 2023 17:30:59 +0000
-Message-ID: <222393.patch.eee96956f821@nixpkgs.nixlore.dev>
-In-Reply-To: <222393@nixpkgs.nixlore.dev>
-References: <222393@nixpkgs.nixlore.dev>
+Subject: Wifite2 requires iw to function
+Date: Tue, 21 Mar 2023 17:31:45 +0000
+Message-ID: <222394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222393/commits/eee96956f821a921910792d59f69a1919341eb32
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222394
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lvmteam/lvm2/blob/v2_03_20/WHATS_NEW
----
- pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `wifit2` package needs `iw` to function, and recommends also having `pyrit` (which isn't packaged so far as I can tell) and `macchanger` (which is packaged)
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index 0237a0555abb..4cc62ae1b900 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.19";
--  hash = "sha256-7J/58dmYzisF8a0i3c+UAdIC0CFYEdxGjXjLprCyaHk=";
-+  version = "2.03.20";
-+  hash = "sha256-kKGHmzZ1rql4RUNYHM0hKMJl7GesBGsYVucG/Ar1w8c=";
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p wifite2` or install it as normal
+2. Attempt to use it
+3. It fails, saying it needs `iw`
+
+### Expected behavior
+The application should ideally function.
+
+### Screenshots
+![Screenshot from 2023-03-21 13-28-33](https://user-images.githubusercontent.com/3945538/226692717-5a757f37-f0f2-4246-bdcd-40d4690fbfa6.png)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.10-zen2, NixOS, 22.11 (Raccoon), 22.11.20230319.eac7da7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(krutonium): `"nixos-22.11, nixos-22.11-22.11"`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/xa3bhqwgzvil3s5zgiypv7bjy5jn69ri-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222394
