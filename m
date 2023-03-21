@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2022.20221227 -> 2022-final
-Date: Tue, 21 Mar 2023 22:51:40 +0000
-Message-ID: <222258.merged.1679439100@nixpkgs.nixlore.dev>
-In-Reply-To: <222258@nixpkgs.nixlore.dev>
-References: <222258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 21 Mar 2023 23:03:50 +0000
+Message-ID: <222359.r1351503432@nixpkgs.nixlore.dev>
+In-Reply-To: <222359@nixpkgs.nixlore.dev>
+References: <222359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222258
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#pullrequestreview-1351503432
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a06641ba73b5901b2925ec086e76d360870541f8.
+Approved.
+
+Reviewed-by: mausch <mausch@users.noreply.github.com>
