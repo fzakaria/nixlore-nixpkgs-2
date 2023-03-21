@@ -1,40 +1,58 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "Ian McFarlane" <i.mcfarlane2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] spotifywm: behave as patch with same binary name as spotify
-Date: Tue, 21 Mar 2023 12:41:06 +0000
-Message-ID: <222348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] spotifywm: make behave as patch instead of separate package
+Date: Tue, 21 Mar 2023 12:41:07 +0000
+Message-ID: <222348.patch.b98d314b4a44@nixpkgs.nixlore.dev>
+In-Reply-To: <222348@nixpkgs.nixlore.dev>
+References: <222348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222348/commits/b98d314b4a449a40677de813f353d60b5c4ab170
 X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change serves to make spotifywm behave as a wrapper/patch instead of being its own separate package using ``bin/spotifywm`` instead of ``bin/spotify``.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222348
-base-commit: 05b1a97381588ba98d98f8725b2137fce0ab45cb
+ pkgs/applications/audio/spotifywm/default.nix | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotifywm/default.nix b/pkgs/applications/audio/spotifywm/default.nix
+index 0d03e74b623a..7a37efe80aca 100644
+--- a/pkgs/applications/audio/spotifywm/default.nix
++++ b/pkgs/applications/audio/spotifywm/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, spotify, xorg, runtimeShell }:
++{ lib, stdenv, fetchFromGitHub, spotify, xorg, makeWrapper }:
+ stdenv.mkDerivation {
+   pname = "spotifywm-unstable";
+   version = "2022-10-26";
+@@ -10,15 +10,25 @@ stdenv.mkDerivation {
+     sha256 = "sha256-AsXqcoqUXUFxTG+G+31lm45gjP6qGohEnUSUtKypew0=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   buildInputs = [ xorg.libX11 ];
+ 
+   propagatedBuildInputs = [ spotify ];
+ 
+   installPhase = ''
+-    echo "#!${runtimeShell}" > spotifywm
+-    echo "LD_PRELOAD="$out/lib/spotifywm.so" ${spotify}/bin/spotify \$*" >> spotifywm
+-    install -Dm644 spotifywm.so $out/lib/spotifywm.so
+-    install -Dm755 spotifywm $out/bin/spotifywm
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib}
++    install -Dm644 spotifywm.so $out/lib/
++    ln -sf ${spotify}/bin/spotify $out/bin/spotify
++
++    # wrap spotify to use spotifywm.so
++    wrapProgram $out/bin/spotify --set LD_PRELOAD "$out/lib/spotifywm.so"
++    # backwards compatibility for people who are using the "spotifywm" binary
++    ln -sf $out/bin/spotify $out/bin/spotifywm
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
