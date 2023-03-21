@@ -1,29 +1,32 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
-Date: Tue, 21 Mar 2023 12:17:14 +0000
-Message-ID: <222229.rc1143287034@nixpkgs.nixlore.dev>
-In-Reply-To: <222229.rc1143152367@nixpkgs.nixlore.dev>
-References: <222229@nixpkgs.nixlore.dev> <222229.rc1143152367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove
+Date: Tue, 21 Mar 2023 12:19:16 +0000
+Message-ID: <222236.rc1143289203@nixpkgs.nixlore.dev>
+In-Reply-To: <222236.rc1143274908@nixpkgs.nixlore.dev>
+References: <222236@nixpkgs.nixlore.dev> <222236.rc1143274908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1143287034
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#discussion_r1143289203
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-> @@ -67,12 +67,6 @@ let
+> diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
+> @@ -69,13 +43,30 @@ in
 > [...]
-> -        <edit mode="append" name="antialias">
-> -          ${fcBool cfg.antialias}
-> -        </edit>
-> -        <edit mode="append" name="rgba">
-> -          <const>${cfg.subpixel.rgba}</const>
-> -        </edit>
->          <edit mode="append" name="lcdfilter">
->            <const>lcd${cfg.subpixel.lcdfilter}</const>
+> -    { fonts.fonts = mkIf config.services.xserver.enable defaultXFonts; }
+> +    { fonts.fonts = mkIf cfg.enableDefaultFonts defaultFonts; }
+> +    (mkIf cfg.optimizeForVeryHighDPI {
+> +      services.xserver.upscaleDefaultCursor = mkDefault true;
+> +      fonts.fontconfig = {
+> +        antialias = mkDefault false;
+> +        hinting.enable = mkDefault false;
+> +        subpixel.lcdfilter = mkDefault "none";
 
-Hmm. The latter will require a breaking change, as the files are named `10-hinting-{full,medium,none,slight}.conf` while the enum for `hinting.style` has the following values `[ "hintnone" "hintslight" "hintmedium" "hintfull" ]`
+It's the recommended default (both in the NixOS manual and various online sources, see original PR discussion) and it seems to work best for *most* users.
 
-Alternatively, we could create a substring of these values to avoid a breaking change, which would be less clean in my opinion.
+At the end of the day, font rendering must conform to individual users' needs and subjective experiences (no two persons see and interpret written text quite the same way) so making it an easily-overridden default was pretty deliberate.
+Of course if there's good evidence antialiasing is better for most users, we should have it on.
+
+A good value for `lcdfilter` is harder to "guess" : something other than `none` should match the LCD panel's orientation, and even panels integrated into laptops etc. may be mounted sideways; it seems not to be uncommon, since designers can then use panels originally meant for use in tablets.  :grimacing:
