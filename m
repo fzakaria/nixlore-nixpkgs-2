@@ -1,27 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
-Date: Tue, 21 Mar 2023 17:06:34 +0000
-Message-ID: <221347.rc1143739885@nixpkgs.nixlore.dev>
-In-Reply-To: <221347.rc1139065161@nixpkgs.nixlore.dev>
-References: <221347@nixpkgs.nixlore.dev> <221347.rc1139065161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
+Date: Tue, 21 Mar 2023 17:26:33 +0000
+Message-ID: <221192.c1478308870@nixpkgs.nixlore.dev>
+In-Reply-To: <221192@nixpkgs.nixlore.dev>
+References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1143739885
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1478308870
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-> @@ -1,7 +1,10 @@
-> [...]
-> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
-> +, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin, pkgconfig
->  , enableCuda ? false
->  , cudatoolkit
-> +, enableRocm ? false
-> +, rocm-core, rocm-runtime, rocm-device-libs, hip
-> +, enableRocm ? false
+Finally all tests that are not disabled pass. Anyone have an idea what to do regarding the following build error reported by ofborg?
 
-Sorry, I just forced-pushed to fix that
+```
+error: cycle detected in build of '/nix/store/ify4hkrn7qvfd8flijshwkbim8xsdkvh-libreoffice-7.5.2.1.drv' in the references of output 'dev' from output 'out'
+```
