@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea/forgejo: create static gzip and brotli files
-Date: Mon, 20 Mar 2023 22:35:18 +0000
-Message-ID: <218171.merged.1679351718@nixpkgs.nixlore.dev>
-In-Reply-To: <218171@nixpkgs.nixlore.dev>
-References: <218171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] baresip: use cmake for configurePhase, fixes cross
+Date: Tue, 21 Mar 2023 02:52:02 +0000
+Message-ID: <218525.merged.1679367122@nixpkgs.nixlore.dev>
+In-Reply-To: <218525@nixpkgs.nixlore.dev>
+References: <218525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218525
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36cf3d89f7a701dea483ba2b1ba839b94b45d15a.
+Merged into master as b405738fa03795fd24dfd35af050a0d32367366f.
