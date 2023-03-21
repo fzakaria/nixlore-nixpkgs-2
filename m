@@ -1,32 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
+Subject: =?utf-8?q?[PATCH_2/2]_teams-for-linux:_1.0.53_=E2=86=92_1.0.59?=
 Date: Tue, 21 Mar 2023 23:42:27 +0000
-Message-ID: <222155.rc1144092447@nixpkgs.nixlore.dev>
-In-Reply-To: <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
-References: <222155@nixpkgs.nixlore.dev> <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
+Message-ID: <222440.patch.2a2dfe539aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <222440@nixpkgs.nixlore.dev>
+References: <222440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#discussion_r1144092447
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222440/commits/2a2dfe539aa719cfd488710952dc3fed437c9db6
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flakeModule.nix b/flakeModule.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    name = "nixpkgsOverlay";
-> +    description = "A nixpkgs overlay function";
-> +    descriptionClass = "noun";
-> +    check = lib.isFunction;
-> +    merge = _loc: defs:
-> +      let
-> +        logWarning =
-> +          if builtins.length defs > 1
+---
+ .../networking/instant-messengers/teams-for-linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-If you could implement support for `mkOrder`, that'd be awesome, but otherwise, I'd be ok to just note this and consider this to be MVP.
-
-```suggestion
-          # TODO: do not warn when lib.mkOrder/mkBefore/mkAfter are used unambiguously
-          if builtins.length defs > 1
-```
+diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+index 16887e900c0f..2ea2de235bb2 100644
+--- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams-for-linux";
+-  version = "1.0.53";
++  version = "1.0.59";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-zigcOshtRQuQxJBXPWVmTjj5+4AorR5WW8lHVInUKFg=";
++    sha256 = "sha256-82uRZEktKHMQhozG5Zpa2DFu1VZOEDBWpsbfgMzoXY8=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
