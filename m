@@ -1,32 +1,49 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "olebedev" <olebedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nethack-qt: fix darwin build
-Date: Tue, 21 Mar 2023 03:01:19 +0000
-Message-ID: <222283.patch.c4ee55d6617a@nixpkgs.nixlore.dev>
-In-Reply-To: <222283@nixpkgs.nixlore.dev>
-References: <222283@nixpkgs.nixlore.dev>
+Subject: Build failure: findimagedupes
+Date: Tue, 21 Mar 2023 03:09:40 +0000
+Message-ID: <222284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222283/commits/c4ee55d6617a9c8e6bd7a5e66356a38ae211e8f0
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222284
+X-GitHub-Login: olebedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/nethack/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
-index 08599cccb212..46e4dc9ca20b 100644
---- a/pkgs/games/nethack/default.nix
-+++ b/pkgs/games/nethack/default.nix
-@@ -85,6 +85,9 @@ in stdenv.mkDerivation rec {
-       -i sys/unix/Makefile.*
-     ''}
-     sed -i -e '/rm -f $(MAKEDEFS)/d' sys/unix/Makefile.src
-+    # Fix building on darwin where otherwise __has_attribute fails with an empty parameter
-+    sed -e 's/define __warn_unused_result__ .*/define __warn_unused_result__ __unused__/' -i include/tradstdc.h
-+    sed -e 's/define warn_unused_result .*/define warn_unused_result __unused__/' -i include/tradstdc.h
-   '';
- 
-   configurePhase = ''
+Steps to reproduce the behavior:
+1. install `findimagedupes`:
+    ```
+    $ nix profile install nixpkgs#findimagedupes
+    ```
+2. run  it with help option:
+    ```
+    $ findimagedupes --help
+    [...]
+    ```
+    For some reasons it tries build some stuff after the main package has been built and installed into the profile, I don't understand this behaviour. 
+
+### Build log
+
+https://gist.github.com/olebedev/bed511344d2fa8b0d1f2f8b0677aaf2e
+
+### Notify maintainers
+
+@Stunkymonkey 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.3.0, macOS 13.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222284
