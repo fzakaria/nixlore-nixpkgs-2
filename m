@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
-Date: Tue, 21 Mar 2023 23:48:48 +0000
-Message-ID: <222155.rc1144095398@nixpkgs.nixlore.dev>
-In-Reply-To: <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
-References: <222155@nixpkgs.nixlore.dev> <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
+Subject: Re: Package dmenu-rs fails to build on NixOS 23.05
+Date: Tue, 21 Mar 2023 23:48:55 +0000
+Message-ID: <222351.reopened.1679442535@nixpkgs.nixlore.dev>
+In-Reply-To: <222351@nixpkgs.nixlore.dev>
+References: <222351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#discussion_r1144095398
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222351
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flakeModule.nix b/flakeModule.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  nixpkgsSubmodule = with types; submodule {
-> +    options = {
-> +      overlays = mkOption {
-> +        type = listOf nixpkgsOverlaySubmodule;
-> +        description = "Nixpkgs overlays";
-> +        default = [ ];
-> +      };
-> +
-
-You could add the Nixpkgs `config` parameter if you like.
+Reopened.
