@@ -1,25 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cimg,gmic,gmic-qt: 3.2.1 -> 3.2.2
-Date: Tue, 21 Mar 2023 16:53:24 +0000
-Message-ID: <221713.c1478247740@nixpkgs.nixlore.dev>
-In-Reply-To: <221713@nixpkgs.nixlore.dev>
-References: <221713@nixpkgs.nixlore.dev>
+Subject: Re: phoronix-test-suite: the test did not produce a result
+Date: Tue, 21 Mar 2023 17:03:39 +0000
+Message-ID: <221910.c1478271645@nixpkgs.nixlore.dev>
+In-Reply-To: <221910@nixpkgs.nixlore.dev>
+References: <221910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221713#issuecomment-1478247740
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221910#issuecomment-1478271645
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> > In phoronix-test-suite at least the test unigine-heaven fails, probably others too.
+> 
+> Yes, many tests fail. Often because they need additional dependencies. I don't think it's a good idea to add many dependencies, so every test works.
+> 
+> Instead, i think it would make sense to document how to run tests that need specific dependencies.
+> 
+> What do you think?
+> 
+> Would you rather download many dependencies, even if you don't need them or have to look up documentation to get specific tests working?
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-221713-to-release-22.11 origin/release-22.11
-cd .worktree/backport-221713-to-release-22.11
-git checkout -b backport-221713-to-release-22.11
-ancref=$(git merge-base 00c794a0f46ed3cc32f4700468a2e4f9ba089a90 8cb818fef2be49596223fe8c443ce4b513f776b4)
-git cherry-pick -x $ancref..8cb818fef2be49596223fe8c443ce4b513f776b4
+I think documentation is a good option.
+
+Another one would be to make the package modular, as in it can take arguments depending on which benchmark we want to have like `phoronix-test-suite { unigine-heaven }`. Or it could be a plugin-like type of package, such as we have for other software:
 ```
+(unstable.wrapOBS {
+      plugins = [
+        obs-studio-plugins.obs-backgroundremoval
+        #obs-ndi
+      ];
+})
+```
+or
+```
+(rstudioWrapper.override { packages = with rPackages;
+    [
+      rsm # response surface methodology
+      Rcmdr # a gui for R
+      RcmdrPlugin_DoE # Design of Experiements plugin
+      sem rmarkdown rgl multcomp markdown lmtest leaps aplpack # Rcmdr optional dependencies
+    ]; })
+```
+What do you think?
