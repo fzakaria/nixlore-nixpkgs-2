@@ -1,15 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
-Date: Tue, 21 Mar 2023 22:47:16 +0000
-Message-ID: <222359.c1478694209@nixpkgs.nixlore.dev>
-In-Reply-To: <222359@nixpkgs.nixlore.dev>
-References: <222359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] firefox-{,bin-}unwrapped: Update 111.0.1 hash
+Date: Tue, 21 Mar 2023 22:48:04 +0000
+Message-ID: <222429.merged.1679438884@nixpkgs.nixlore.dev>
+In-Reply-To: <222429@nixpkgs.nixlore.dev>
+References: <222429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#issuecomment-1478694209
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222429
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that I missed your comment to change the archive URL. I'm fixing that now.
+Merged into release-22.11 as 3268859e68c056725359ebc8315695d26c95fb6b.
