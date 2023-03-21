@@ -1,15 +1,20 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "teor2345" <teor2345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion: General Global DotNet Tools Mechanism
-Date: Mon, 20 Mar 2023 08:53:33 +0000
-Message-ID: <216285.c1475839995@nixpkgs.nixlore.dev>
-In-Reply-To: <216285@nixpkgs.nixlore.dev>
-References: <216285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
+Date: Tue, 21 Mar 2023 03:34:55 +0000
+Message-ID: <216422.c1477235764@nixpkgs.nixlore.dev>
+In-Reply-To: <216422@nixpkgs.nixlore.dev>
+References: <216422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216285#issuecomment-1475839995
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#issuecomment-1477235764
+X-GitHub-Login: teor2345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree on the duplication part, but not sure how to approach abstraction for both `tools` built from source and  `nuget` packages in a single `buildDotnetTool` closure. We absolutely need both though as some of the `tools` might have `unfree` license without access to `source` (as in the `pbm` above). As to the usefulness of having global tools I can point to this https://github.com/tweag/jupyenv/issues/393 which requires global `interactive` tool as mentioned [here](https://github.com/dotnet/interactive/blob/main/docs/NotebookswithJupyter.md). On a side note, there is also a concept of `workloads` (evolution of xamarin tooling) which works similarly to `tools` by pulling some binaries from `nuget` and placing them in `~/.dotnet/...` and in my opinion should be aligned with implementation of `buildDotnetTool` ([PoC for workloads](https://github.com/Smaug123/nix-maui)).
+~~@centromere are you able to make whatever changes are needed here?~~
+
+`zcashd` has released a security update recently, we should probably use that:
+https://github.com/zcash/zcash/releases/tag/v5.4.2
+
+Edit: I have updated this PR to the version with the security update.
