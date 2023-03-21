@@ -1,27 +1,27 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
-Date: Tue, 21 Mar 2023 22:46:30 +0000
-Message-ID: <222359.rc1144062409@nixpkgs.nixlore.dev>
-In-Reply-To: <222359.rc1143699267@nixpkgs.nixlore.dev>
-References: <222359@nixpkgs.nixlore.dev> <222359.rc1143699267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
+Date: Tue, 21 Mar 2023 22:46:36 +0000
+Message-ID: <222372.rc1144062474@nixpkgs.nixlore.dev>
+In-Reply-To: <222372.rc1144035024@nixpkgs.nixlore.dev>
+References: <222372@nixpkgs.nixlore.dev> <222372.rc1144035024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1144062409
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#discussion_r1144062474
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-> @@ -5,15 +5,15 @@
+> diff --git a/nixos/tests/nextcloud/openssl-sse.nix b/nixos/tests/nextcloud/openssl-sse.nix
+> @@ -71,12 +72,15 @@ in {
 > [...]
->    src = fetchurl {
-> -    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
-> +    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/Packages
->      urls = [
-> -      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> -      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+> +        read_existing_file_test = nextcloudwithopenssl1.fail if nextcloud_version < 26 else nextcloudwithopenssl1.succeed
+> +        read_existing_file_test("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file >&2")
+>          nextcloudwithopenssl1.succeed("nextcloud-occ encryption:disable")
+>          nextcloudwithopenssl1.succeed("${copySharedFile3}")
+>          nextcloudwithopenssl1.succeed("grep bye /var/lib/nextcloud/data/root/files/test-shared-file2")
+>          nextcloudwithopenssl1.succeed("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file2 | grep bye")
+> 
+> +
 
-Can you show me how to do this upload?
+sorri
