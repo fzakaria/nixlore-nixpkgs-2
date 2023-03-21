@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mellowplayer: mark broken on darwin
-Date: Tue, 21 Mar 2023 09:03:28 +0000
-Message-ID: <222280.merged.1679389408@nixpkgs.nixlore.dev>
-In-Reply-To: <222280@nixpkgs.nixlore.dev>
-References: <222280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform-providers: update 2023-03-21
+Date: Tue, 21 Mar 2023 09:04:25 +0000
+Message-ID: <222286.merged.1679389465@nixpkgs.nixlore.dev>
+In-Reply-To: <222286@nixpkgs.nixlore.dev>
+References: <222286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222280
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222286
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01f6f169226dfa2d4d907fa528551b4f758aa7f4.
+Merged into master as db935a7eaf28e47649431b205ab78b5a3159058d.
