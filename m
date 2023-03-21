@@ -1,47 +1,39 @@
 From: "Lyle Mantooth" <lyle@menteeth.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] rebar3: use erlang from pkgsBuildHost to build
-Date: Tue, 21 Mar 2023 18:32:36 +0000
-Message-ID: <222407.patch.c121b3ce0024@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] hex: use mix from pkgsBuildHost to build
+Date: Tue, 21 Mar 2023 18:32:37 +0000
+Message-ID: <222407.patch.8ffccc068a7b@nixpkgs.nixlore.dev>
 In-Reply-To: <222407@nixpkgs.nixlore.dev>
 References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407/commits/c121b3ce0024da3894aefa0abc237dda030efeb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407/commits/8ffccc068a7ba2fb9cb5c8714391595cdc814428
 X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/rebar3/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/beam-modules/hex/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index e9b6b2870376..188d4b9467e2 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -12,6 +12,7 @@
-   git,
-   gnused,
-   nix,
+diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
+index 75d44154d76e..10f95d12a02e 100644
+--- a/pkgs/development/beam-modules/hex/default.nix
++++ b/pkgs/development/beam-modules/hex/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   writeText,
+   elixir,
 +  pkgsBuildHost,
-   rebar3-nix,
  }:
  
-@@ -19,6 +20,7 @@ let
-   version = "3.26.0";
-   owner = "erlang";
-   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchgit fetchHex; };
-+  escript = "${pkgsBuildHost.beam_minimal.interpreters.erlang}/bin/escript";
-   rebar3 = stdenv.mkDerivation rec {
-     pname = "rebar3";
-     inherit version erlang;
-@@ -51,7 +53,7 @@ let
-     '';
+ let
+@@ -40,7 +41,7 @@ let
+         export HEX_OFFLINE=1
+         export HEX_HOME=./
+         export MIX_ENV=prod
+-        mix compile
++        ${pkgsBuildHost.beam_minimal.packages.erlang.elixir}/bin/mix compile
+         runHook postBuild
+       '';
  
-     buildPhase = ''
--      HOME=. escript bootstrap
-+      HOME=. ${escript} bootstrap
-     '';
- 
-     checkPhase = ''
