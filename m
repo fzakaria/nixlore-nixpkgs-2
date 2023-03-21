@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaaaxy: init at 1.3.372
-Date: Tue, 21 Mar 2023 15:52:52 +0000
-Message-ID: <220361.c1478089214@nixpkgs.nixlore.dev>
-In-Reply-To: <220361@nixpkgs.nixlore.dev>
-References: <220361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.59 -> 0.67
+Date: Tue, 21 Mar 2023 19:10:53 +0000
+Message-ID: <220144.c1478446646@nixpkgs.nixlore.dev>
+In-Reply-To: <220144@nixpkgs.nixlore.dev>
+References: <220144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220361#issuecomment-1478089214
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220144#issuecomment-1478446646
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/872
+I built and tested this on x86_64-darwin and it works well.
