@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Tue, 21 Mar 2023 12:36:03 +0000
-Message-ID: <222236.c1477764262@nixpkgs.nixlore.dev>
-In-Reply-To: <222236@nixpkgs.nixlore.dev>
-References: <222236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.54.0 -> 2.55.0
+Date: Tue, 21 Mar 2023 12:36:37 +0000
+Message-ID: <222222.merged.1679402197@nixpkgs.nixlore.dev>
+In-Reply-To: <222222@nixpkgs.nixlore.dev>
+References: <222222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1477764262
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222222
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @RaitoBezarius OK by me. We can work on improving the documentation/naming/etc. later.
-> 
-> I'll be unreachable for the next ~2h anyhow, due to medical appointments
-
-Take care!
+Merged into master as 67fd140200d104f8fa6fcbd782bef562ec37cdf6.
