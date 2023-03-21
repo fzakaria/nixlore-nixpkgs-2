@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Tue, 21 Mar 2023 21:31:04 +0000
-Message-ID: <221775.rc1144009491@nixpkgs.nixlore.dev>
-In-Reply-To: <221775.rc1142805801@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev> <221775.rc1142805801@nixpkgs.nixlore.dev>
+Subject: Re: Change default nixpkgs' cudaCapabilities
+Date: Tue, 21 Mar 2023 23:13:15 +0000
+Message-ID: <221564.c1478714027@nixpkgs.nixlore.dev>
+In-Reply-To: <221564@nixpkgs.nixlore.dev>
+References: <221564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1144009491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221564#issuecomment-1478714027
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -28,16 +34,25 @@ buildPythonPackage rec {
-> [...]
->      scipy
->      scikit-learn
->    ];
->  
-> +  buildPhase = concatStringsSep " " ([
-> +    python.pythonForBuild.interpreter
-> +    "setup.py bdist_wheel"
-> +  ] ++ optionals gpuSupport ["--gpu"]);
+Hmm I have a number of questions,
+* What is the motivation for this change? What aspects of the current CUDA experience are we hoping to improve? I'm guessing it's a compute/download thing, but I would argue that UX is more important. Giving users an experience that "just works" should be of paramount importance IMHO. Power users can always build and cache their own packages if necessary.
+* We currently have to maintain two flavors of packages: `cudaSupport = false` and `= true`. IIUC this suggestion would result in us having to support 1 + N flavors, since there may be drift between master, what maintainers build with, and what is cached on cuda-maintainers.cachix.org. Is that correct? How many possible variations are looking at?
+* Concretely which capabilities are we considering removing/adding support for? If there are capabilities that are very old, eg for hardware that is >=5 years old, then I say yeah let's totally get rid of them. 
+* If cuda-maintainers.cachix.org caches packages for a capability set that differs from master, what impact will this have on UX? 
 
-Probably one of the last ones here https://github.com/NixOS/nixpkgs/blob/8dc1ebbfa66faa822140c07dc7b146f810e67109/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+So I'm a little skeptical, but honestly this aspect of the codebase is not really my expertise so ofc open to hearing other perspectives.
