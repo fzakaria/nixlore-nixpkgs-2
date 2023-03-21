@@ -1,22 +1,27 @@
-From: "Jiehong" <Jiehong@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: remove no-op and default compilation flags
-Date: Tue, 21 Mar 2023 22:17:48 +0000
-Message-ID: <222428.rc1144044210@nixpkgs.nixlore.dev>
-In-Reply-To: <222428.patch.84aee5190289@nixpkgs.nixlore.dev>
-References: <222428@nixpkgs.nixlore.dev> <222428.patch.84aee5190289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] newlib: improve the nano version
+Date: Tue, 21 Mar 2023 22:18:43 +0000
+Message-ID: <222401.rc1144045136@nixpkgs.nixlore.dev>
+In-Reply-To: <222401.patch.eca3d38d188d@nixpkgs.nixlore.dev>
+References: <222401@nixpkgs.nixlore.dev> <222401.patch.eca3d38d188d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222428#discussion_r1144044210
-X-GitHub-Login: Jiehong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401#discussion_r1144045136
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -39,7 +38,6 @@ stdenv.mkDerivation rec {
->    env.NIX_CFLAGS_COMPILE = toString ([
->      "-DSQLITE_ENABLE_COLUMN_METADATA"
->      "-DSQLITE_ENABLE_DBSTAT_VTAB"
-> -    "-DSQLITE_ENABLE_JSON1"
+> diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
+> @@ -45,8 +54,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    )
+> +  '';
+> +
+>    passthru = {
+>      incdir = "/${stdenv.targetPlatform.config}/include";
+>      libdir = "/${stdenv.targetPlatform.config}/lib";
+>    };
+> -}
 
-this is now a no-op, and is default (https://sqlite.org/compile.html)
+Where is meta?
