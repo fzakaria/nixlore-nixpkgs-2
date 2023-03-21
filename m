@@ -1,40 +1,44 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] woob: 3.0->3.3
-Date: Tue, 21 Mar 2023 15:42:57 +0000
-Message-ID: <222370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] woob: add tests.version
+Date: Tue, 21 Mar 2023 15:42:58 +0000
+Message-ID: <222370.patch.4d59df09de51@nixpkgs.nixlore.dev>
+In-Reply-To: <222370@nixpkgs.nixlore.dev>
+References: <222370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222370/commits/4d59df09de5136f5c6ffed8d6ef6b2ad78648cad
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.com/woob/woob/-/releases/3.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222370
-base-commit: 08e3ef6f79c72e92bbfa996ee83e5137707c49bc
+ pkgs/development/python-modules/woob/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
+index ee71b7cae4f1..9130ebdd346b 100644
+--- a/pkgs/development/python-modules/woob/default.nix
++++ b/pkgs/development/python-modules/woob/default.nix
+@@ -23,7 +23,9 @@
+ , requests
+ , simplejson
+ , termcolor
++, testers
+ , unidecode
++, woob
+ }:
+ 
+ buildPythonPackage rec {
+@@ -86,6 +88,11 @@ buildPythonPackage rec {
+     "woob"
+   ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = woob;
++    version = "v${version}";
++  };
++
+   meta = with lib; {
+     description = "Collection of applications and APIs to interact with websites";
+     homepage = "https://woob.tech";
