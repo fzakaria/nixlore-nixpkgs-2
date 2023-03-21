@@ -1,27 +1,23 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
-Date: Tue, 21 Mar 2023 18:07:02 +0000
-Message-ID: <222359.rc1143812840@nixpkgs.nixlore.dev>
-In-Reply-To: <222359.rc1143699267@nixpkgs.nixlore.dev>
-References: <222359@nixpkgs.nixlore.dev> <222359.rc1143699267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: normalize version name
+Date: Tue, 21 Mar 2023 18:08:28 +0000
+Message-ID: <222402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1143812840
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222402
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-> @@ -5,15 +5,15 @@
-> [...]
->    src = fetchurl {
-> -    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
-> +    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/Packages
->      urls = [
-> -      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> -      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+erlang: normalize version name
 
-It is now captured, I chose the option on their site to crawl it.
+* Turns `erlangR25` into an alias of `erlang_25`.
+  - Only change is `R` -> `_`, but everywhere.
+    - Does not change any other suffix.
+  - Applies same logic to all variations.
+  - See code for more details.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222402
+base-commit: 9745d185b08ff323c9535e2f6429a87ff65f20a5
