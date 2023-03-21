@@ -1,63 +1,54 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] newlib: sync configure flags with upstream
-Date: Tue, 21 Mar 2023 18:06:58 +0000
-Message-ID: <222401.patch.13e3b51c9983@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] newlib: 4.1.0 -> 4.3.0.20230120
+Date: Tue, 21 Mar 2023 18:06:59 +0000
+Message-ID: <222401.patch.116dd693ca46@nixpkgs.nixlore.dev>
 In-Reply-To: <222401@nixpkgs.nixlore.dev>
 References: <222401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401/commits/13e3b51c998383df221e8c489a3c8192dff50297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401/commits/116dd693ca46b6bff0f44c714a94175d0e5b6b88
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed the common flags to improve the future diffs
 ---
- pkgs/development/misc/newlib/default.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/development/misc/newlib/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index 9983d2f9ab91..e44f087d7f8e 100644
+index e44f087d7f8e..e515ef540aab 100644
 --- a/pkgs/development/misc/newlib/default.nix
 +++ b/pkgs/development/misc/newlib/default.nix
-@@ -31,25 +31,32 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, buildPackages, lib, fetchpatch
++{ stdenv, fetchurl, buildPackages, lib, fetchpatch, texinfo
+ , # "newlib-nano" is what the official ARM embedded toolchain calls this build
+   # configuration that prioritizes low space usage. We include it as a preset
+   # for embedded projects striving for a similar configuration.
+@@ -7,11 +7,11 @@
  
-   configurePlatforms = [ "build" "target" ];
-+  # flags copied from https://community.arm.com/support-forums/f/compilers-and-libraries-forum/53310/gcc-arm-none-eabi-what-were-the-newlib-compilation-options
-+  # sort alphabetically
-   configureFlags = [
-     "--host=${stdenv.buildPlatform.config}"
--
-+  ] ++ (if !nanoizeNewlib then [
-     "--disable-newlib-supplied-syscalls"
-     "--disable-nls"
--    "--enable-newlib-retargetable-locking"
--  ] ++ (if !nanoizeNewlib then [
-+    "--enable-newlib-io-c99-formats"
-     "--enable-newlib-io-long-long"
-+    "--enable-newlib-reent-check-verify"
-     "--enable-newlib-register-fini"
-+    "--enable-newlib-retargetable-locking"
-   ] else [
--    "--enable-newlib-reent-small"
--    "--disable-newlib-fvwrite-in-streamio"
-     "--disable-newlib-fseek-optimization"
--    "--disable-newlib-wide-orient"
--    "--enable-newlib-nano-malloc"
-+    "--disable-newlib-fvwrite-in-streamio"
-+    "--disable-newlib-supplied-syscalls"
-     "--disable-newlib-unbuf-stream-opt"
-+    "--disable-newlib-wide-orient"
-+    "--disable-nls"
-     "--enable-lite-exit"
-     "--enable-newlib-global-atexit"
-     "--enable-newlib-nano-formatted-io"
-+    "--enable-newlib-nano-malloc"
-+    "--enable-newlib-reent-check-verify"
-+    "--enable-newlib-reent-small"
-+    "--enable-newlib-retargetable-locking"
-   ]);
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "newlib";
+-  version = "4.1.0";
++  version = "4.3.0.20230120";
  
-   dontDisableStatic = true;
+   src = fetchurl {
+     url = "ftp://sourceware.org/pub/newlib/newlib-${finalAttrs.version}.tar.gz";
+-    sha256 = "0m01sjjyj0ib7bwlcrvmk1qkkgd66zf1dhbw716j490kymrf75pj";
++    sha256 = "sha256-g6Yqma9Z4465sMWO0JLuJNcA//Q6IsA+QzlVET7zUVA=";
+   };
+ 
+   patches = lib.optionals nanoizeNewlib [
+@@ -23,7 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++    texinfo # for makeinfo
++  ];
+ 
+   # newlib expects CC to build for build platform, not host platform
+   preConfigure = ''
