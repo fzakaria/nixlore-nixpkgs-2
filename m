@@ -1,25 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: fix signing key path in fix-permissions script
-Date: Tue, 21 Mar 2023 13:49:52 +0000
-Message-ID: <222336.rc1143409414@nixpkgs.nixlore.dev>
-In-Reply-To: <222336.rc1143383532@nixpkgs.nixlore.dev>
-References: <222336@nixpkgs.nixlore.dev> <222336.rc1143383532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.glualint: init at 1.24.1
+Date: Tue, 21 Mar 2023 13:57:29 +0000
+Message-ID: <222356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222336#discussion_r1143409414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222356
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-> @@ -755,8 +755,8 @@ in {
->          Group = "matrix-synapse";
->          WorkingDirectory = cfg.dataDir;
->          ExecStartPre = [ ("+" + (pkgs.writeShellScript "matrix-synapse-fix-permissions" ''
-> -          chown matrix-synapse:matrix-synapse ${cfg.dataDir}/homeserver.signing.key
-> -          chmod 0600 ${cfg.dataDir}/homeserver.signing.key
-> +          chown matrix-synapse:matrix-synapse ${cfg.settings.signing_key_path}
-> +          chmod 0600 ${cfg.settings.signing_key_path}
+###### Description of changes
+**new PR: #233112**
 
-I don't feel strongly about disallowing write access to the signing key for the homeserver user itself. It probably is sufficient to make it read-only, once it does indeed exist.
+[glualint](https://github.com/FPtje/GLuaFixer) is a linter and pretty printer for Garry's Mod's variant of Lua.
+The derivation pretty much just uses the project's own [default.nix](https://github.com/FPtje/GLuaFixer/blob/1.24.1/default.nix).
+
+The package is not available on hackage and the version stated in its cabal file is a constant 0.1.0.0 (even though the github release is at version 1.24.1). The derivation uses the github release version.
+
+Note: Currently based on an older commit because uuagc-cabal is broken on master.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222356
+base-commit: 9745d185b08ff323c9535e2f6429a87ff65f20a5
