@@ -1,35 +1,62 @@
 From: "Abhishek Sharma" <abhishekbiyala@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add abhishekbiyala
-Date: Tue, 21 Mar 2023 01:09:06 +0000
-Message-ID: <222270.patch.9e68068429f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tfupdate: init at 0.6.7
+Date: Tue, 21 Mar 2023 01:09:07 +0000
+Message-ID: <222270.patch.2bc8c3668cbb@nixpkgs.nixlore.dev>
 In-Reply-To: <222270@nixpkgs.nixlore.dev>
 References: <222270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222270/commits/9e68068429f089f8320839ce53b1f26ea12d73eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222270/commits/2bc8c3668cbb344956bb8d13b8eba4414c09f08e
 X-GitHub-Login: abhishekbiyala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/cluster/tfupdate/default.nix   | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/tfupdate/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6f3a6a7562f9..49c4cad177b2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -271,6 +271,12 @@
-     githubId = 12799326;
-     name = "Abhinav Sharma";
-   };
-+  abhishekbiyala = {
-+    email = "abhishekbiyala@gmail.com";
-+    github = "abhishekbiyala";
-+    githubId = 1491408;
-+    name = "Abhishek Sharma";
+diff --git a/pkgs/applications/networking/cluster/tfupdate/default.nix b/pkgs/applications/networking/cluster/tfupdate/default.nix
+new file mode 100644
+index 000000000000..3a701d47f48c
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tfupdate/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++buildGoModule rec {
++  pname = "tfupdate";
++  version = "0.6.7";
++
++  src = fetchFromGitHub {
++    owner = "minamijoyo";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-zDrmzubk5ScqZapp58U8NsyKl9yZ48VtWafamDdlWK0=";
 +  };
-   abigailbuccaneer = {
-     email = "abigailbuccaneer@gmail.com";
-     github = "AbigailBuccaneer";
++
++  vendorSha256 = "sha256-nhAeN/UXLR0QBb7PT9hdtNSz1whfXxt6SYejpLJbDbk=";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "A utility to update version constraints in your Terraform configurations";
++    homepage = "https://github.com/minamijoyo/tfupdate/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ abhishekbiyala ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 461bf0846cf6..c8bc7283bcd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38858,6 +38858,8 @@ with pkgs;
+ 
+   tfswitch = callPackage ../applications/networking/cluster/tfswitch { };
+ 
++  tfupdate = callPackage ../applications/networking/cluster/tfupdate {};
++
+   tgswitch = callPackage ../applications/networking/cluster/tgswitch { };
+ 
+   tilt = callPackage ../applications/networking/cluster/tilt { };
