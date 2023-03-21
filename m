@@ -1,27 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
-Date: Tue, 21 Mar 2023 12:31:09 +0000
-Message-ID: <222229.rc1143303444@nixpkgs.nixlore.dev>
-In-Reply-To: <222229.rc1143152367@nixpkgs.nixlore.dev>
-References: <222229@nixpkgs.nixlore.dev> <222229.rc1143152367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove
+Date: Tue, 21 Mar 2023 12:34:03 +0000
+Message-ID: <222236.c1477761549@nixpkgs.nixlore.dev>
+In-Reply-To: <222236@nixpkgs.nixlore.dev>
+References: <222236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1143303444
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1477761549
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-> @@ -67,12 +67,6 @@ let
-> [...]
-> -        <edit mode="append" name="antialias">
-> -          ${fcBool cfg.antialias}
-> -        </edit>
-> -        <edit mode="append" name="rgba">
-> -          <const>${cfg.subpixel.rgba}</const>
-> -        </edit>
->          <edit mode="append" name="lcdfilter">
->            <const>lcd${cfg.subpixel.lcdfilter}</const>
+@RaitoBezarius OK by me.  We can work on improving the documentation/naming/etc. later.
 
-Actually. We will have the worst of both worlds here, as we would need to create a substring for `stateVersion` <= 23.05 anyway
+I'll be unreachable for the next ~2h anyhow, due to medical appointments
