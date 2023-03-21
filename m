@@ -1,52 +1,27 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parsec-bin: vulkan renderer dependency
-Date: Tue, 21 Mar 2023 17:39:56 +0000
-Message-ID: <222396.patch.bf9b01b302c1@nixpkgs.nixlore.dev>
-In-Reply-To: <222396@nixpkgs.nixlore.dev>
-References: <222396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: avoid unnecessary dependency on texlinks
+Date: Tue, 21 Mar 2023 17:40:50 +0000
+Message-ID: <222323.rc1143782005@nixpkgs.nixlore.dev>
+In-Reply-To: <222323.rc1143285009@nixpkgs.nixlore.dev>
+References: <222323@nixpkgs.nixlore.dev> <222323.rc1143285009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222396/commits/bf9b01b302c13c9d692d4579150f721a99365ee6
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222323#discussion_r1143782005
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/parsec/bin.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -121,8 +121,11 @@ core = stdenv.mkDerivation rec {
+> [...]
+>    # TODO: perhaps improve texmf.cnf search locations
+> -  postInstall = /* links format -> engine will be regenerated in texlive.combine */ ''
+> -    PATH="$out/bin:$PATH" ${buildPackages.texlive.bin.texlinks}/bin/texlinks --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
+> +  postInstall =
+> +    /* links format -> engine will be regenerated in texlive.combine
+> +       note: for unlinking, the texlinks patch is irrelevant, so we use
+> +       the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
+> +    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
 
-diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
-index a52729d52c77..1be4fa58a34c 100644
---- a/pkgs/applications/misc/parsec/bin.nix
-+++ b/pkgs/applications/misc/parsec/bin.nix
-@@ -20,6 +20,9 @@
- , libpng
- , libjpeg8
- , curl
-+, vulkan-loader
-+, gnome
-+, zenity ? gnome.zenity
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -64,6 +67,11 @@ stdenvNoCC.mkDerivation {
-     libXi
-     libXrandr
-     libXfixes
-+    vulkan-loader
-+  ];
-+
-+  binPath = lib.makeBinPath [
-+    zenity
-   ];
- 
-   prepareParsec = ''
-@@ -80,6 +88,7 @@ stdenvNoCC.mkDerivation {
-     mv usr/* $out
- 
-     wrapProgram $out/bin/parsecd \
-+      --prefix PATH : "$binPath" \
-       --prefix LD_LIBRARY_PATH : "$runtimeDependenciesPath" \
-       --run "$prepareParsec"
- 
+The patch changes the behaviour of the code that installs the link, whereas here we are doing the opposite, so the patch is irrelevant. As far as I know, `texlive.bin.texlinks` is still needed in patched form for `texlive.combine` to work properly. Although it's one of the many things that need improving in `texlive.combine`, the whole `texlinks` (which spits out lots of errors) and `cleanbrokenlinks` (why are there broken links in the first place?) is not very convincing.
