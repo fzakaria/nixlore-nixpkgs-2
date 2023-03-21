@@ -1,12 +1,12 @@
 From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Tue, 21 Mar 2023 08:31:42 +0000
-Message-ID: <219815.rc1143027959@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 09:25:35 +0000
+Message-ID: <219815.rc1143088508@nixpkgs.nixlore.dev>
 In-Reply-To: <219815.rc1141160585@nixpkgs.nixlore.dev>
 References: <219815@nixpkgs.nixlore.dev> <219815.rc1141160585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1143027959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1143088508
 X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,35 @@ Content-Transfer-Encoding: 8bit
 > +, cudaSupport ? false
 > +, cudatoolkit
 
-hey @ConnorBaker , thanks a lot for the advices and examples. thanks @bcdarwin  for raising this. I am thinking about using torch.cudaCapabilities as well. but I think there is a valid usecase for people who want to overwrite with torch-bin (doesn't require compilation), but doesn't have passthru for cudaCapabilities. would you suggest that I copy the same pattern from torch/default.nix to get cudaCababilities?
+also. with following nix-shell, the torchvision now fails to build with cuda on latest master @ConnorBaker. i assume gcc 12.2 is from stdenv
+```
+with import ../nixpkgs {
+  config.allowUnfree = true;
+ };
+let
+  mypthon =
+    let
+      packageOverrides = self: super: {
+        # packagesOverride, will affect all packages that uses the resulted packages as deps
+        torch = super.torch.override{ magma = magma-cuda; cudaSupport = true; };
+        # opencv4 = super.opencv4.override {
+        #   enableBlas = false;
+        # };
+      };
+    in
+    python3.override { inherit packageOverrides; self = mypthon; };
+in
+let
+  pythonEnv = mypthon.withPackages (ps: with ps; [ torchvision ]);
+in
+mkShell {
+  packages = [ pythonEnv  ];
+}
+    
 
-as for the odd symbol error, I am already getting that with opencv4, as it is compiled with stdenv.cc  gcc 12, and cudatoolkit uses gcc 11. I will give it another go.
+
+ raise RuntimeError(
+RuntimeError: The current installed version of g++ (12.2.0) is greater than the maximum required version by CUDA 11.7 (11.5.0). Please make sure to use an adequate version of g++ (>=6.0.0, <=11.5.0).
+/nix/store/c3f4jdwzn8fm9lp72m91ffw524bakp6v-stdenv-linux/setup: line 1593: pop_var_context: head of shell_variables not a function context
+        
+```
