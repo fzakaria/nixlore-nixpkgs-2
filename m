@@ -1,31 +1,27 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
-Date: Tue, 21 Mar 2023 22:17:06 +0000
-Message-ID: <222359.rc1144043394@nixpkgs.nixlore.dev>
-In-Reply-To: <222359.rc1143699267@nixpkgs.nixlore.dev>
-References: <222359@nixpkgs.nixlore.dev> <222359.rc1143699267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add pointer to related nix option
+Date: Tue, 21 Mar 2023 22:17:09 +0000
+Message-ID: <222405.rc1144043422@nixpkgs.nixlore.dev>
+In-Reply-To: <222405.patch.136e3dbdae82@nixpkgs.nixlore.dev>
+References: <222405@nixpkgs.nixlore.dev> <222405.patch.136e3dbdae82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1144043394
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222405#discussion_r1144043422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
-> @@ -5,15 +5,15 @@
-> [...]
->    src = fetchurl {
-> -    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
-> +    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/Packages
->      urls = [
-> -      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> -      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-> +      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
-
-Unfortunately it has to be uploaded manually. I just did that (I don't know why the URL is different now :man_shrugging: )
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -254,6 +254,11 @@ rec {
+>      meta = with lib; {
+>        homepage = "https://www.docker.com/";
+>        description = "An open source project to pack, ship and run any application as a lightweight container";
+> +      longDescription = ''
+> +        Docker is a platform designed to help developers build, share, and run modern applications.
+> +
+> +        To enable a docker daemon on NixOS, please use the option `virtualisation.docker.enable = true`.
 
 ```suggestion
-      "https://archive.org/download/workspacesclient_4.5.0.2006_amd64/workspacesclient_4.5.0.2006_amd64.deb"
+        To enable the docker daemon on NixOS, set the `virtualisation.docker.enable` to `true`.
 ```
