@@ -1,26 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
-Date: Tue, 21 Mar 2023 19:10:57 +0000
-Message-ID: <221861.rc1143880977@nixpkgs.nixlore.dev>
-In-Reply-To: <221861.rc1143804170@nixpkgs.nixlore.dev>
-References: <221861@nixpkgs.nixlore.dev> <221861.rc1143804170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: unstable-2022-12-07 -> unstable-2023-03-15
+Date: Tue, 21 Mar 2023 19:20:50 +0000
+Message-ID: <221917.r1351238240@nixpkgs.nixlore.dev>
+In-Reply-To: <221917@nixpkgs.nixlore.dev>
+References: <221917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1143880977
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221917#pullrequestreview-1351238240
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -3,7 +3,8 @@
->  , e2fsprogs, enjarify, file, findutils, fontforge-fonttools, ffmpeg, fpc, gettext, ghc, ghostscriptX, giflib, gnumeric, gnupg, gnutar
->  , gzip, html2text, hdf5, imagemagick, jdk, libarchive, libcaca, llvm, lz4, mono, ocaml, oggvideotools, openssh, openssl, pdftk, pgpdump, poppler_utils, procyon, qemu, R
->  , radare2, sng, sqlite, squashfsTools, tcpdump, ubootTools, odt2txt, unzip, wabt, xmlbeans, xxd, xz, zip, zstd
-> -, enableBloat ? false
-> +, enableBloat ? !stdenv.isDarwin
-> +, enableUnfree ? false
+Approved.
 
-> there probably is no policy, but shouldn't this default to `nixpkgs.config.allowUnfree`?
+Gui works. Tested changing data with Kenwood TH-D72
 
-As far as I can tell, we 100% consistently do not do this in Nixpkgs.
+Reviewed-by: hax404 <hax404@users.noreply.github.com>
