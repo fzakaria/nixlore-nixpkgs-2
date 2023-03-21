@@ -1,33 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.10.3 -> 1.13.12
-Date: Tue, 21 Mar 2023 00:48:39 +0000
-Message-ID: <222154.r1349575530@nixpkgs.nixlore.dev>
-In-Reply-To: <222154@nixpkgs.nixlore.dev>
-References: <222154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.meraki: init at 1.30.0
+Date: Tue, 21 Mar 2023 00:50:06 +0000
+Message-ID: <222268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222154#pullrequestreview-1349575530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-a test wants to connect to the internet 
+Add Meraki Python development API library. This closes #222267.
 
-```
---- FAIL: TestConflictWithPluginCommand (0.00s)
-    resources_test.go:29: 
-                Error Trace:    /build/source/pkg/cmd/resources_test.go:29
-                Error:          Received unexpected error:
-                                Get "https://stripe.jfrog.io/artifactory/stripe-cli-plugins-local/plugins.toml": dial tcp: lookup stripe.jfrog.io on [::1]:53: read udp [::1]:46227->[::1]:53: read: connection refused
-                Test:           TestConflictWithPluginCommand
-stripe version master
-stripe version master
-stripe version master
-FAIL
-FAIL    github.com/stripe/stripe-cli/pkg/cmd    0.070s
-FAIL
-error: builder for '/nix/store/a02rxdpizq5y7r42lxhlpwqg87p89ipa-stripe-cli-1.13.12.drv' failed with exit code 1;
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222268
+base-commit: cc5bde408572508efd1273852862d418bb313443
