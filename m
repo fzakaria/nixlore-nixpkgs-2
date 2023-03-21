@@ -1,31 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docs/stdenv: Document updateScript features
-Date: Tue, 21 Mar 2023 02:26:01 +0000
-Message-ID: <200951.rc1142836727@nixpkgs.nixlore.dev>
-In-Reply-To: <200951.rc1020822213@nixpkgs.nixlore.dev>
-References: <200951@nixpkgs.nixlore.dev> <200951.rc1020822213@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 10:31:23 +0000
+Message-ID: <200951.rc1143173327@nixpkgs.nixlore.dev>
+In-Reply-To: <200951.patch.90074803e6bb@nixpkgs.nixlore.dev>
+References: <200951@nixpkgs.nixlore.dev> <200951.patch.90074803e6bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200951#discussion_r1142836727
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200951#discussion_r1143173327
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -309,13 +309,51 @@ The attribute can also contain a list, a script followed by arguments to be pass
+> @@ -283,39 +283,107 @@ Values inside it are not passed to the builder, so you can change them without t
 > [...]
->  The script will be usually run from the root of the Nixpkgs repository but you should not rely on that. Also note that the update scripts will be run in parallel by default; you should avoid running `git commit` or any other commands that cannot handle that.
->  :::
->  
-> -For information about how to run the updates, execute `nix-shell maintainers/scripts/update.nix`.
-> +`maintainers/scripts/update.nix` also supports automatically creating commits when running it with `--argstr commit true`. Update scripts can opt to override the commit contents by adding `commit` to `supportedFeatures` and [modifying the script accordingly](#var-passthru-updateScript-commit). It might be useful, for example, for including news link in the commit message.
+> +    attrPath = pname;
+> +    supportedFeatures = [ … ];
+> +  };
+> +  ```
 > +
-> +##### Supported features {#var-passthru-updateScript-supported-features}
-> +###### `commit` {#var-passthru-updateScript-commit}
+> +##### How update scripts are executed? {#var-passthru-updateScript-execution}
+> +
+> +Update scripts are to be invoked by `maintainers/scripts/update.nix` script. You can run `nix-shell maintainers/scripts/update.nix` in the root of Nixpkgs repository for information on how to use it. `update.nix` offers several modes for selecting packages to update (e.g. select by attribute path, traverse Nixpkgs and filter by maintainer…), and it will execute update scripts for all matched packages that have an `updateScript` attribute.
 
-@romildo I have added a introductory sentence:
-
-> This feature allows update scripts to *ask* `update.nix` to create Git commits.
-
-And mentioned again in the tip that update scripts should not actually create commits.
+```suggestion
+Update scripts are to be invoked by `maintainers/scripts/update.nix` script.
+You can run `nix-shell maintainers/scripts/update.nix` in the root of Nixpkgs repository for information on how to use it.
+`update.nix` offers several modes for selecting packages to update (e.g. select by attribute path, traverse Nixpkgs and filter by maintainer, etc.), and it will execute update scripts for all matched packages that have an `updateScript` attribute.
+```
