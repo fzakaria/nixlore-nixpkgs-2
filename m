@@ -1,29 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoll-shim: init at unstable-2023-02-05
-Date: Tue, 21 Mar 2023 22:20:21 +0000
-Message-ID: <222380.rc1144046209@nixpkgs.nixlore.dev>
-In-Reply-To: <222380.rc1143718446@nixpkgs.nixlore.dev>
-References: <222380@nixpkgs.nixlore.dev> <222380.rc1143718446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 21 Mar 2023 22:21:04 +0000
+Message-ID: <222359.rc1144046686@nixpkgs.nixlore.dev>
+In-Reply-To: <222359.rc1144038424@nixpkgs.nixlore.dev>
+References: <222359@nixpkgs.nixlore.dev> <222359.rc1144038424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222380#discussion_r1144046209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#discussion_r1144046686
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/epoll-shim/default.nix b/pkgs/development/libraries/epoll-shim/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_INSTALL_PKGCONFIGDIR=${placeholder "out"}/lib/pkgconfig"
-> +    "-DBUILD_TESTING=${lib.boolToString finalAttrs.doCheck}"
-> +  ];
+> diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+> @@ -70,6 +74,6 @@ stdenv.mkDerivation rec {
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+>      license = licenses.unfree;
+>      platforms = [ "x86_64-linux" ]; # TODO Mac support
+> -    maintainers = [ maintainers.mausch ];
+> +    maintainers = with maintainers; [ mausch dylanmtaylor ]
 
-> I've got `ALLOWS_ONESHOT_TIMERS_WITH_TIMEOUT_ZERO` evaluated to true on my builds, but they are clearly not cross compiled, so I can't say much.
-
-That's what I was looking for! When natively compiling, it can run a test program, but when cross compiling, it can't do that, so we have to check in advance what value it produces for native compilation on each platform.
+No worries at all, I'll add it.
