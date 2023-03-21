@@ -1,52 +1,73 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "Someone" <newkozlukov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] ocamlPackages.torch: patch for pytorch 2.0.0 compatibility
-Date: Tue, 21 Mar 2023 01:29:58 +0000
-Message-ID: <222273.patch.91f24957262e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.openai-triton: inline bash comments
+Date: Tue, 21 Mar 2023 01:29:59 +0000
+Message-ID: <222273.patch.24d20fefbf96@nixpkgs.nixlore.dev>
 In-Reply-To: <222273@nixpkgs.nixlore.dev>
 References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273/commits/91f24957262e76a6cff959ce49867703349d839d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273/commits/24d20fefbf967ce83126098a1c788ca9866c4570
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/torch/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+The drawback of this is that the comments now affect outPath's. Hopefully, though, we'll remove this preFixup soon anyway
 
-diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
-index e46374ee1c27..9ba356fa9399 100644
---- a/pkgs/development/ocaml-modules/torch/default.nix
-+++ b/pkgs/development/ocaml-modules/torch/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildDunePackage
- , fetchFromGitHub
-+, fetchpatch
- , cmdliner
- , ctypes
- , dune-configurator
-@@ -24,11 +25,19 @@ buildDunePackage rec {
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+---
+ .../python-modules/openai-triton/default.nix  | 37 ++++++++-----------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+index 9340aad3a954..90c973d63b6e 100644
+--- a/pkgs/development/python-modules/openai-triton/default.nix
++++ b/pkgs/development/python-modules/openai-triton/default.nix
+@@ -163,31 +163,26 @@ buildPythonPackage {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "LaurentMazare";
--    repo   = "ocaml-${pname}";
--    rev    = version;
-+    repo = "ocaml-${pname}";
-+    rev = version;
-     hash = "sha256-z/9NUBjeFWE63Z/e8OyzDiy8hrn6qzjaiBH8G9MPeos=";
-   };
- 
-+  patches = [
-+    # Pytorch 2.0 support. Drop when it reaches a release
-+    (fetchpatch {
-+      url = "https://github.com/LaurentMazare/ocaml-torch/commit/ef7ef30cafecb09e45ec1ed8ce4bedae5947cfa5.patch";
-+      hash = "sha256-smdwKy40iIISp/25L2J4az6KmqFS1soeChBElUyhl5A=";
-+    })
-+  ];
+   # Avoid GLIBCXX mismatch with other cuda-enabled python packages
+-  preConfigure =
+-    ''
+-      export CC="${backendStdenv.cc}/bin/cc";
+-      export CXX="${backendStdenv.cc}/bin/c++";
+-    ''
++  preConfigure = ''
++    export CC="${backendStdenv.cc}/bin/cc";
++    export CXX="${backendStdenv.cc}/bin/c++";
 +
-   buildInputs = [ dune-configurator ];
+     # Upstream's setup.py tries to write cache somewhere in ~/
+-    + ''
+-      export HOME=$TMPDIR
+-    ''
++    export HOME=$TMPDIR
++
+     # Upstream's github actions patch setup.cfg to write base-dir. May be redundant
+-    + ''
+-      echo "" >> python/setup.cfg
+-      echo "[build_ext]" >> python/setup.cfg
+-      echo "base-dir=$PWD" >> python/setup.cfg
+-    ''
++    echo "
++    [build_ext]
++    base-dir=$PWD" >> python/setup.cfg
++
+     # The rest (including buildPhase) is relative to ./python/
+-    + ''
+-      cd python/
+-    ''
++    cd python/
++
+     # Work around download_and_copy_ptxas()
+-    + ''
+-      dst_cuda="$PWD/triton/third_party/cuda/bin"
+-      mkdir -p "$dst_cuda"
+-      ln -s "${ptxas}" "$dst_cuda/"
+-    '';
++    dst_cuda="$PWD/triton/third_party/cuda/bin"
++    mkdir -p "$dst_cuda"
++    ln -s "${ptxas}" "$dst_cuda/"
++  '';
  
-   propagatedBuildInputs = [
+   # CMake is run by setup.py instead
+   dontUseCmakeConfigure = true;
