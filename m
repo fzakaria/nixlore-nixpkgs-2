@@ -1,27 +1,27 @@
-From: "chmod222" <chmod222@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: Adjust Go tags to dynamically link against sqlite
-Date: Tue, 21 Mar 2023 14:47:40 +0000
-Message-ID: <222339.rc1143508783@nixpkgs.nixlore.dev>
-In-Reply-To: <222339.rc1143390854@nixpkgs.nixlore.dev>
-References: <222339@nixpkgs.nixlore.dev> <222339.rc1143390854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
+Date: Tue, 21 Mar 2023 14:48:52 +0000
+Message-ID: <222229.rc1143510547@nixpkgs.nixlore.dev>
+In-Reply-To: <222229.patch.1910f7465bb3@nixpkgs.nixlore.dev>
+References: <222229@nixpkgs.nixlore.dev> <222229.patch.1910f7465bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222339#discussion_r1143508783
-X-GitHub-Login: chmod222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1143510547
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/1_23/default.nix b/pkgs/applications/networking/cluster/k3s/1_23/default.nix
-> @@ -174,11 +175,15 @@ let
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -183,6 +178,26 @@ let
 > [...]
-> +    buildInputs = [ libseccomp sqlite.dev ];
->  
->      subPackages = [ "cmd/server" ];
->      ldflags = versionldflags;
->  
-> +    preBuild = ''
-> +      export GOFLAGS="-tags=libsqlite3,linux $GOFLAGS"
-> +    '';
+> +      (replaceDefaultConfig "10-sub-pixel.conf" "10-sub-pixel-${cfg.subpixel.rgba}.conf")
+> +    }
+> +
+> +    ${optionalString (cfg.subpixel.lcdfilter != "default" && cfg.subpixel.lcdfilter != "none")
+> +      (replaceDefaultConfig "11-lcdfilter-default.conf" "11-lcdfilter-${cfg.subpixel.rgba}.conf")
+> +    }
+> +
+> +    ${optionalString (cfg.subpixel.lcdfilter == "none") ''
 
-Look good, commits incoming
+Hmm, it’s weird that there is no `11-lcdfilter-none.conf`. I wonder if it is fine to not define it.
