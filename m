@@ -1,28 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Tue, 21 Mar 2023 00:56:38 +0000
-Message-ID: <221775.rc1142805970@nixpkgs.nixlore.dev>
-In-Reply-To: <221775.patch.5fbdef572082@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev> <221775.patch.5fbdef572082@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to open
+Date: Tue, 21 Mar 2023 01:09:51 +0000
+Message-ID: <221698.c1477151165@nixpkgs.nixlore.dev>
+In-Reply-To: <221698@nixpkgs.nixlore.dev>
+References: <221698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1142805970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221698#issuecomment-1477151165
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -8,8 +8,14 @@
->  , scikit-learn
->  , llvmPackages ? null
->  , pythonOlder
-> +, python
-> +, ocl-icd
-> +, opencl-headers
-> +, boost
-> +, gpuSupport ? true
+> Can an indication to use that be in the long description of [the steam package](https://search.nixos.org/packages?channel=22.11&show=steam&from=0&size=50&sort=relevance&type=packages&query=steam) please?
+Just like [solaar indicates appropriate option in longDescription](https://search.nixos.org/packages?channel=22.11&show=solaar&from=0&size=50&sort=relevance&type=packages&query=solaar)
 
-```suggestion
-```
-we want to avoid package variants in python as much as possible
+Sounds wonderful, as @SuperSandro2000 suggested, if you open a PR we would be happy to merge :)
