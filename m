@@ -1,61 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.easyenergy: 0.2.1 -> 0.2.2
-Date: Tue, 21 Mar 2023 23:39:46 +0000
-Message-ID: <222439.patch.8d4f793fe987@nixpkgs.nixlore.dev>
-In-Reply-To: <222439@nixpkgs.nixlore.dev>
-References: <222439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
+Date: Tue, 21 Mar 2023 23:40:51 +0000
+Message-ID: <222155.rc1144091703@nixpkgs.nixlore.dev>
+In-Reply-To: <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
+References: <222155@nixpkgs.nixlore.dev> <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222439/commits/8d4f793fe98715d88a66d92726ce3153a499fd27
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#discussion_r1144091703
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/easyenergy/default.nix      | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+> diff --git a/flake.nix b/flake.nix
+> @@ -58,5 +58,7 @@
+>        nixosModules = {
+>          notDetected = ./nixos/modules/installer/scan/not-detected.nix;
+>        };
+> +
+> +      flakeModule = import ./flakeModule.nix;
 
-diff --git a/pkgs/development/python-modules/easyenergy/default.nix b/pkgs/development/python-modules/easyenergy/default.nix
-index 99a6a72d499b..a77cd77b05ca 100644
---- a/pkgs/development/python-modules/easyenergy/default.nix
-+++ b/pkgs/development/python-modules/easyenergy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "easyenergy";
--  version = "0.2.1";
-+  version = "0.2.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "klaasnicolaas";
-     repo = "python-easyenergy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FjqkePMD55LWLwL6ZWzKwCI0tcYACPdRuci5fy6n02s=";
-+    hash = "sha256-jo9Gn5ZPm9jSTB4m1yy779hqzby9abFFDSnKLxYqccg=";
-   };
- 
-   postPatch = ''
-@@ -51,6 +51,20 @@ buildPythonPackage rec {
-     "easyenergy"
-   ];
- 
-+  disabledTests = [
-+    # Tests require network access
-+    "test_json_request"
-+    "test_internal_session"
-+    "test_electricity_model_usage"
-+    "test_electricity_model_return"
-+    "test_electricity_none_data"
-+    "test_no_electricity_data"
-+    "test_gas_morning_model"
-+    "test_gas_model"
-+    "test_gas_none_data"
-+    "test_no_gas_data"
-+  ];
-+
-   meta = with lib; {
-     description = "Module for getting energy/gas prices from easyEnergy";
-     homepage = "https://github.com/klaasnicolaas/python-easyenergy";
+```suggestion
+      flakeModule = ./flakeModule.nix;
+```
+
+This way it can be used in `disabledModules` if needed.
