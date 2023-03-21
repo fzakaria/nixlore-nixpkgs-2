@@ -1,20 +1,24 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfupdate: init at 0.6.7
-Date: Tue, 21 Mar 2023 13:13:55 +0000
-Message-ID: <222288.rc1143354463@nixpkgs.nixlore.dev>
-In-Reply-To: <222288.patch.96126b3a33bc@nixpkgs.nixlore.dev>
-References: <222288@nixpkgs.nixlore.dev> <222288.patch.96126b3a33bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
+Date: Tue, 21 Mar 2023 13:17:33 +0000
+Message-ID: <222229.c1477822792@nixpkgs.nixlore.dev>
+In-Reply-To: <222229@nixpkgs.nixlore.dev>
+References: <222229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222288#discussion_r1143354463
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#issuecomment-1477822792
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1,4 +1,4 @@
-> -/* The top-level package collection of nixpkgs.
-> +/* The top-level package collection of nixpkgs./tfw
+And would be nice to include the info in commit message for posterity (issue trackers come and go and this is a thing that people will investigate with `git blame` in the future).
 
-Why is there a /tfw here?/
+```
+https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.14.0...2.14.2
+
+`sub-pixel` has been enabled by default since 2.14.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/2b6afa02ab2b7dd3796a48cf47896c4c6de4d6ba
+`antialias` since 2.14.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/0825a178e82c58ae97e908d49e5ad7abe88ed7f5
+`lcdfilter` since 2.13.95: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/e1c7c6d7442ace9c20c424265880ff57c23881f8
+`hintstyle` since 2.12.1: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/98434b3392172233094cac25ade7225c93da9f1c
+```
