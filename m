@@ -1,17 +1,20 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: unstable-2023-02-08 -> unstable-2023-03-18
-Date: Tue, 21 Mar 2023 16:47:10 +0000
-Message-ID: <222217.r1350967073@nixpkgs.nixlore.dev>
-In-Reply-To: <222217@nixpkgs.nixlore.dev>
-References: <222217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] emacs.pkgs.project: Use project from elpa
+Date: Tue, 21 Mar 2023 16:48:19 +0000
+Message-ID: <222385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222217#pullrequestreview-1350967073
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222385
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #221386.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222385
+base-commit: 17dbc4a9814081be1d56b1bd3f2a8735fbfc6301
