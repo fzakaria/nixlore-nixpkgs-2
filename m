@@ -1,38 +1,65 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yewtube: 2.9.2 -> 2.10.1
-Date: Tue, 21 Mar 2023 16:32:35 +0000
-Message-ID: <222381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yewtube: 2.9.2 -> 2.10.1
+Date: Tue, 21 Mar 2023 16:32:36 +0000
+Message-ID: <222381.patch.bfcb48388aae@nixpkgs.nixlore.dev>
+In-Reply-To: <222381@nixpkgs.nixlore.dev>
+References: <222381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222381/commits/bfcb48388aae477c065bf0e194fe7513148a5a03
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222381
-base-commit: 8b7b6bac2c9cc5fd2888362f284a67271d29c4f1
+ pkgs/applications/misc/yewtube/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/yewtube/default.nix b/pkgs/applications/misc/yewtube/default.nix
+index c7dc0b6071b0..13dabe296b3d 100644
+--- a/pkgs/applications/misc/yewtube/default.nix
++++ b/pkgs/applications/misc/yewtube/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "yewtube";
+-  version = "2.9.2";
++  version = "2.10.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "iamtalhaasghar";
++    owner = "mps-youtube";
+     repo = "yewtube";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-5+0OaoUan9IFEqtMvpvtkfpd7IbFJhG52oROER5TY20=";
++    hash = "sha256-1qYHgMp9OZQuKDycvVwp0ADvF8xNY668JvRMVIE/dko=";
+   };
+ 
+   postPatch = ''
+@@ -16,8 +16,6 @@ python3Packages.buildPythonApplication rec {
+     substituteInPlace mps_youtube/__init__.py \
+       --replace "from pip._vendor import pkg_resources" "" \
+       --replace "__version__ =" "__version__ = '${version}' #"
+-    # https://github.com/iamtalhaasghar/yewtube/pull/105
+-    sed -ie '/pyreadline/d' requirements.txt
+   '';
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -25,6 +23,7 @@ python3Packages.buildPythonApplication rec {
+     requests
+     youtube-search-python
+     yt-dlp
++    pylast
+   ];
+ 
+   checkInputs = with python3Packages; [
+@@ -41,7 +40,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "Terminal based YouTube player and downloader, forked from mps-youtube";
+-    homepage = "https://github.com/iamtalhaasghar/yewtube";
++    homepage = "https://github.com/mps-youtube/yewtube";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fgaz koral ];
+   };
