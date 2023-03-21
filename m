@@ -1,17 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: Adjust Go tags to dynamically link against sqlite
-Date: Tue, 21 Mar 2023 13:32:55 +0000
-Message-ID: <222339.r1350477416@nixpkgs.nixlore.dev>
-In-Reply-To: <222339@nixpkgs.nixlore.dev>
-References: <222339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: fix signing key path in fix-permissions script
+Date: Tue, 21 Mar 2023 13:33:02 +0000
+Message-ID: <222336.r1350477632@nixpkgs.nixlore.dev>
+In-Reply-To: <222336@nixpkgs.nixlore.dev>
+References: <222336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222339#pullrequestreview-1350477416
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222336#pullrequestreview-1350477632
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
