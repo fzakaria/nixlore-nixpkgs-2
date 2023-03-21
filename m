@@ -1,19 +1,28 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cimg,gmic,gmic-qt: 3.2.1 -> 3.2.2
-Date: Tue, 21 Mar 2023 17:34:27 +0000
-Message-ID: <221713.c1478319729@nixpkgs.nixlore.dev>
-In-Reply-To: <221713@nixpkgs.nixlore.dev>
-References: <221713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
+Date: Tue, 21 Mar 2023 17:59:19 +0000
+Message-ID: <221861.rc1143804170@nixpkgs.nixlore.dev>
+In-Reply-To: <221861.patch.43957dc1501d@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev> <221861.patch.43957dc1501d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221713#issuecomment-1478319729
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#discussion_r1143804170
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we backport this to 22.11 since the update includes a critical bug fix?
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -3,7 +3,8 @@
+>  , e2fsprogs, enjarify, file, findutils, fontforge-fonttools, ffmpeg, fpc, gettext, ghc, ghostscriptX, giflib, gnumeric, gnupg, gnutar
+>  , gzip, html2text, hdf5, imagemagick, jdk, libarchive, libcaca, llvm, lz4, mono, ocaml, oggvideotools, openssh, openssl, pdftk, pgpdump, poppler_utils, procyon, qemu, R
+>  , radare2, sng, sqlite, squashfsTools, tcpdump, ubootTools, odt2txt, unzip, wabt, xmlbeans, xxd, xz, zip, zstd
+> -, enableBloat ? false
+> +, enableBloat ? !stdenv.isDarwin
+> +, enableUnfree ? false
 
-Actually I just noticed 22.11 is still on G'MIC 3.1 (and so 3.1 -> 3.2 would be a bigger upgrade than 3.2.1 -> 3.2.2). I don't see any specific mentions of breaking or incompatible changes at <https://discuss.pixls.us/t/release-of-gmic-3-2/30567>, though, so I think it can still be a candidate for backporting
+there probably is no policy, but shouldn't this default to `nixpkgs.config.allowUnfree`?
 
-I'll make a manual backport shortly
+and in a good UX, shouldn't it also work when allowing the specific dependency with `allowUnfreePredicate` or `allowlistedLicenses` etc?
+
+maybe this needs more design and a proper implementation and policy for nixpkgs
