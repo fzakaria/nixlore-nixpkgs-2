@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/starship: add interactiveOnly option
-Date: Tue, 21 Mar 2023 17:50:54 +0000
-Message-ID: <220928.merged.1679421054@nixpkgs.nixlore.dev>
-In-Reply-To: <220928@nixpkgs.nixlore.dev>
-References: <220928@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia drivers with linuxPackages_latest
+Date: Tue, 21 Mar 2023 17:55:06 +0000
+Message-ID: <221035.c1478347669@nixpkgs.nixlore.dev>
+In-Reply-To: <221035@nixpkgs.nixlore.dev>
+References: <221035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220928
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221035#issuecomment-1478347669
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dd5f6227dbf3032016edb787f6b35d22c7657f4.
+Thanks for the feedback. I haven't had the time to try applying the patches, I'll do so as soon as I can.
+
+Am I correct in understanding that never versions of the Nvidia drivers have already fixed this issue?
