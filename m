@@ -1,15 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: Make update script atomic
-Date: Tue, 21 Mar 2023 16:56:21 +0000
-Message-ID: <222383.c1478253711@nixpkgs.nixlore.dev>
-In-Reply-To: <222383@nixpkgs.nixlore.dev>
-References: <222383@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.gen:_1.0_=E2=86=92_1.1?=
+Date: Tue, 21 Mar 2023 17:01:24 +0000
+Message-ID: <222345.c1478265681@nixpkgs.nixlore.dev>
+In-Reply-To: <222345@nixpkgs.nixlore.dev>
+References: <222345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222383#issuecomment-1478253711
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222345#issuecomment-1478265681
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes I think
+Yes. As you can see in that log, it builds fine. Then tests fail because `ounit2` is not yet compatible with OCaml 5.
