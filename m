@@ -1,20 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/hidpi: Harmonise default with documented recommendations
-Date: Tue, 21 Mar 2023 09:08:11 +0000
-Message-ID: <194594.c1477487535@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 09:49:23 +0000
+Message-ID: <194594.c1477539511@nixpkgs.nixlore.dev>
 In-Reply-To: <194594@nixpkgs.nixlore.dev>
 References: <194594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1477487535
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1477539511
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius 
-> The fix is being cooked https://github.com/NixOS/nixpkgs/pull/222236 here.
+> Sounds like we want to revert this right now to prevent bigger breakages in nixos-unstable unless the linked PR is merged really soon.
 
-WRT font rendering issues reported here, #222236 is not a fix.  It just renames the option.
-
-I guess changing the default value of `fonts.fontconfig.antialias` causes this issue.  Users affected by this can try to enable antialias.
+Can we pls revert this asap until linked PR is finalized? This is causing huge pain for desktop users on unstable.
