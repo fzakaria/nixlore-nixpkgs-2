@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 7.0.9 -> 7.0.10
-Date: Tue, 21 Mar 2023 18:01:45 +0000
-Message-ID: <222276.c1478358197@nixpkgs.nixlore.dev>
-In-Reply-To: <222276@nixpkgs.nixlore.dev>
-References: <222276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: avoid unnecessary dependency on texlinks
+Date: Tue, 21 Mar 2023 18:05:08 +0000
+Message-ID: <222323.rc1143810756@nixpkgs.nixlore.dev>
+In-Reply-To: <222323.rc1143285009@nixpkgs.nixlore.dev>
+References: <222323@nixpkgs.nixlore.dev> <222323.rc1143285009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222276#issuecomment-1478358197
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222323#discussion_r1143810756
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #222400
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -121,8 +121,11 @@ core = stdenv.mkDerivation rec {
+> [...]
+>    # TODO: perhaps improve texmf.cnf search locations
+> -  postInstall = /* links format -> engine will be regenerated in texlive.combine */ ''
+> -    PATH="$out/bin:$PATH" ${buildPackages.texlive.bin.texlinks}/bin/texlinks --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
+> +  postInstall =
+> +    /* links format -> engine will be regenerated in texlive.combine
+> +       note: for unlinking, the texlinks patch is irrelevant, so we use
+> +       the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
+> +    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
+
+Oh, it's even in the comment that you add to the code. Here we do unlinking, understood.
