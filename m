@@ -1,18 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_git.llvm: run the tests on macOS
-Date: Tue, 21 Mar 2023 23:13:16 +0000
-Message-ID: <222220.c1478714043@nixpkgs.nixlore.dev>
-In-Reply-To: <222220@nixpkgs.nixlore.dev>
-References: <222220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] erlang_21: remove, erlang_22: remove
+Date: Tue, 21 Mar 2023 23:13:52 +0000
+Message-ID: <222436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220#issuecomment-1478714043
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222436
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading https://reviews.llvm.org/D67216 seems to indicate that `.debug_frame` should always be present on ARM toolchain.
-(Potentially relevant: https://reviews.llvm.org/D87011).
+* erlang_22: remove
+* erlang_21: remove
 
-I will investigate more tomorrow.
+CC @wegank @happysalada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222436
+base-commit: b9dfd915f366c9e2ad7c782673bd2f0809822d0d
