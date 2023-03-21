@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] newlib: improve the nano version
-Date: Tue, 21 Mar 2023 18:15:55 +0000
-Message-ID: <222401.rc1143822224@nixpkgs.nixlore.dev>
-In-Reply-To: <222401.rc1143818460@nixpkgs.nixlore.dev>
-References: <222401@nixpkgs.nixlore.dev> <222401.rc1143818460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: avoid unnecessary dependency on texlinks
+Date: Tue, 21 Mar 2023 18:16:07 +0000
+Message-ID: <222323.c1478378940@nixpkgs.nixlore.dev>
+In-Reply-To: <222323@nixpkgs.nixlore.dev>
+References: <222323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401#discussion_r1143822224
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222323#issuecomment-1478378940
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-> @@ -45,6 +54,18 @@ stdenv.mkDerivation rec {
-> [...]
->    dontDisableStatic = true;
->  
-> +  # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
-> +  postInstall = lib.optionalString nanoizeNewlib ''
-> +    mkdir -p $out/${stdenv.targetPlatform.config}/include/newlib-nano
-> +    cp $out/${stdenv.targetPlatform.config}/include/newlib.h $out/${stdenv.hostPlatform.config}/include/newlib-nano/
-> +
-> +    cd $out/${stdenv.targetPlatform.config}/lib
+> to hash texdoc, you need bin.core
 
-changed to a subshell to be safe
+Is that hash even reproducible then?
