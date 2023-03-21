@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 3.7.3 -> 3.7.5
-Date: Tue, 21 Mar 2023 11:23:48 +0000
-Message-ID: <222287.merged.1679397828@nixpkgs.nixlore.dev>
-In-Reply-To: <222287@nixpkgs.nixlore.dev>
-References: <222287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: fix signing key path in fix-permissions script
+Date: Tue, 21 Mar 2023 11:24:49 +0000
+Message-ID: <222336.c1477667917@nixpkgs.nixlore.dev>
+In-Reply-To: <222336@nixpkgs.nixlore.dev>
+References: <222336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222287
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222336#issuecomment-1477667917
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d50e8355068c139197870753528954887656ccf.
+cc @pennae
