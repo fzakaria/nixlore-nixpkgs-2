@@ -1,30 +1,40 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Tue, 21 Mar 2023 12:06:08 +0000
-Message-ID: <222236.rc1143274908@nixpkgs.nixlore.dev>
-In-Reply-To: <222236.patch.4787ebf7ae2a@nixpkgs.nixlore.dev>
-References: <222236@nixpkgs.nixlore.dev> <222236.patch.4787ebf7ae2a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.gen:_1.0_=E2=86=92_1.1?=
+Date: Tue, 21 Mar 2023 12:07:42 +0000
+Message-ID: <222345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#discussion_r1143274908
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222345
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
-> @@ -69,13 +43,30 @@ in
-> [...]
-> -    { fonts.fonts = mkIf config.services.xserver.enable defaultXFonts; }
-> +    { fonts.fonts = mkIf cfg.enableDefaultFonts defaultFonts; }
-> +    (mkIf cfg.optimizeForVeryHighDPI {
-> +      services.xserver.upscaleDefaultCursor = mkDefault true;
-> +      fonts.fontconfig = {
-> +        antialias = mkDefault false;
-> +        hinting.enable = mkDefault false;
-> +        subpixel.lcdfilter = mkDefault "none";
+###### Description of changes
 
-FYI, my laptop's screen has 282 ppi (3840x2160, 15.6 inch, calculated using https://www.sven.de/dpi/), but I still need to set `antialias = true` and `subpixel.lcdfilter = "default"` to get a good font rendering. I cannot see the differences of different values of `hinting` and `rgba` though.
+Support for OCaml 5.0: https://github.com/c-cube/gen/blob/v1.1/CHANGELOG.md
 
-So I have the same question as @trofi https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1477665631:
-> Are you sure disabling aliasing is a reasonable thing to do?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222345
+base-commit: 4825fd43ae295358590cead2c94a98b49d85b156
