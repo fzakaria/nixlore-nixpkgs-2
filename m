@@ -1,15 +1,17 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.glualint: init at 1.24.1
-Date: Tue, 21 Mar 2023 13:54:41 +0000
-Message-ID: <220153.closed.1679406881@nixpkgs.nixlore.dev>
-In-Reply-To: <220153@nixpkgs.nixlore.dev>
-References: <220153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: init at 1.3.372
+Date: Tue, 21 Mar 2023 15:52:52 +0000
+Message-ID: <220361.c1478089214@nixpkgs.nixlore.dev>
+In-Reply-To: <220361@nixpkgs.nixlore.dev>
+References: <220361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220153
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220361#issuecomment-1478089214
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/872
