@@ -1,89 +1,32 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teams-for-linux: add updateScript
-Date: Tue, 21 Mar 2023 23:42:26 +0000
-Message-ID: <222440.patch.5113be658481@nixpkgs.nixlore.dev>
-In-Reply-To: <222440@nixpkgs.nixlore.dev>
-References: <222440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
+Date: Tue, 21 Mar 2023 23:42:27 +0000
+Message-ID: <222155.rc1144092447@nixpkgs.nixlore.dev>
+In-Reply-To: <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
+References: <222155@nixpkgs.nixlore.dev> <222155.patch.2613e69a8342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222440/commits/5113be6584810b63ae9be37f3d887bc09e7c1334
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#discussion_r1144092447
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../teams-for-linux/default.nix               |  2 +
- .../teams-for-linux/update.sh                 | 50 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100755 pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh
+> diff --git a/flakeModule.nix b/flakeModule.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    name = "nixpkgsOverlay";
+> +    description = "A nixpkgs overlay function";
+> +    descriptionClass = "noun";
+> +    check = lib.isFunction;
+> +    merge = _loc: defs:
+> +      let
+> +        logWarning =
+> +          if builtins.length defs > 1
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index 705f1ffe66b0..16887e900c0f 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -89,6 +89,8 @@ stdenv.mkDerivation rec {
-     categories = [ "Network" "InstantMessaging" "Chat" ];
-   })];
- 
-+  passthru.updateScript = ./update.sh;
-+
-   meta = with lib; {
-     description = "Unofficial Microsoft Teams client for Linux";
-     homepage = "https://github.com/IsmaelMartinez/teams-for-linux";
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh b/pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh
-new file mode 100755
-index 000000000000..650edf188611
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh
-@@ -0,0 +1,50 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix jq common-updater-scripts
-+
-+set -euo pipefail
-+
-+nixpkgs="$(git rev-parse --show-toplevel || (printf 'Could not find root of nixpkgs repo\nAre we running from within the nixpkgs git repo?\n' >&2; exit 1))"
-+
-+stripwhitespace() {
-+    sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
-+}
-+
-+nixeval() {
-+    nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1" | jq -r .
-+}
-+
-+vendorhash() {
-+    (nix --extra-experimental-features nix-command build --impure --argstr nixpkgs "$nixpkgs" --argstr attr "$1" --expr '{ nixpkgs, attr }: let pkgs = import nixpkgs {}; in with pkgs.lib; (getAttrFromPath (splitString "." attr) pkgs).overrideAttrs (attrs: { outputHash = fakeHash; })' --no-link 2>&1 >/dev/null | tail -n3 | grep -F got: | cut -d: -f2- | stripwhitespace) 2>/dev/null || true
-+}
-+
-+findpath() {
-+    path="$(nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1.meta.position" | jq -r . | cut -d: -f1)"
-+    outpath="$(nix --extra-experimental-features nix-command eval --json --impure --expr "builtins.fetchGit \"$nixpkgs\"")"
-+
-+    if [ -n "$outpath" ]; then
-+        path="${path/$(echo "$outpath" | jq -r .)/$nixpkgs}"
-+    fi
-+
-+    echo "$path"
-+}
-+
-+attr="${UPDATE_NIX_ATTR_PATH:-teams-for-linux}"
-+version="$(cd "$nixpkgs" && list-git-tags --pname="$(nixeval "$attr".pname)" --attr-path="$attr" | grep '^v' | sed -e 's|^v||' | sort -V | tail -n1)"
-+
-+pkgpath="$(findpath "$attr")"
-+
-+updated="$(cd "$nixpkgs" && update-source-version "$attr" "$version" --file="$pkgpath" --print-changes | jq -r length)"
-+
-+if [ "$updated" -eq 0 ]; then
-+    echo 'update.sh: Package version not updated, nothing to do.'
-+    exit 0
-+fi
-+
-+curhash="$(nixeval "$attr.offlineCache.outputHash")"
-+newhash="$(vendorhash "$attr.offlineCache")"
-+
-+if [ -n "$newhash" ] && [ "$curhash" != "$newhash" ]; then
-+    sed -i -e "s|\"$curhash\"|\"$newhash\"|" "$pkgpath"
-+else
-+    echo 'update.sh: New vendorHash same as old vendorHash, nothing to do.'
-+fi
+If you could implement support for `mkOrder`, that'd be awesome, but otherwise, I'd be ok to just note this and consider this to be MVP.
+
+```suggestion
+          # TODO: do not warn when lib.mkOrder/mkBefore/mkAfter are used unambiguously
+          if builtins.length defs > 1
+```
