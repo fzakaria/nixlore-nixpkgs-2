@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libsndfile: enable MP3 support, fix sndfile-play, 1.1.0 -> 1.2.0
-Date: Tue, 21 Mar 2023 00:37:10 +0000
-Message-ID: <221184.merged.1679359030@nixpkgs.nixlore.dev>
-In-Reply-To: <221184@nixpkgs.nixlore.dev>
-References: <221184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
+Date: Tue, 21 Mar 2023 02:12:41 +0000
+Message-ID: <221090.r1349614285@nixpkgs.nixlore.dev>
+In-Reply-To: <221090@nixpkgs.nixlore.dev>
+References: <221090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#pullrequestreview-1349614285
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as de80fd06c5c63b6bff9fc79fa0374e4fc6627e52.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
