@@ -1,40 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxManualConfig: add pahole to moduleBuildDependencies
-Date: Tue, 21 Mar 2023 11:22:58 +0000
-Message-ID: <222337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxManualConfig: add pahole to moduleBuildDependencies
+Date: Tue, 21 Mar 2023 11:22:59 +0000
+Message-ID: <222337.patch.993e83123fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <222337@nixpkgs.nixlore.dev>
+References: <222337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222337/commits/993e83123fd4df61e60bf44ed3382543f7103e4a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This seems to be needed for out-of-tree module builds since d57568fcad7.
+We do not yet understand why, but this will unblock the channels while
+we figure it out.
 
-This seems to be needed for out-of-tree module builds since #221707. We do not yet understand why, but this will unblock the channels while we figure it out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: d57568fcad7 ("linuxManualConfig: install GDB scripts")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222337
-base-commit: 3d50e8355068c139197870753528954887656ccf
+ pkgs/os-specific/linux/kernel/manual-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 4c5ec86b1e6a..46407eccf057 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -58,6 +58,7 @@ let
+ 
+   # Dependencies that are required to build kernel modules
+   moduleBuildDependencies = [
++    pahole
+     perl
+     libelf
+     # module makefiles often run uname commands to find out the kernel version
