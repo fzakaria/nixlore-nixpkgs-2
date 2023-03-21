@@ -1,31 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
-Date: Tue, 21 Mar 2023 09:53:57 +0000
-Message-ID: <222229.rc1143125535@nixpkgs.nixlore.dev>
-In-Reply-To: <222229.patch.6d9ff660f5e0@nixpkgs.nixlore.dev>
-References: <222229@nixpkgs.nixlore.dev> <222229.patch.6d9ff660f5e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim-unwrapped: add darwin.Security build input
+Date: Tue, 21 Mar 2023 10:01:47 +0000
+Message-ID: <222243.c1477557127@nixpkgs.nixlore.dev>
+In-Reply-To: <222243@nixpkgs.nixlore.dev>
+References: <222243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1143125535
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222243#issuecomment-1477557127
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-> @@ -14,13 +14,13 @@
-> [...]
-> +  version = "2.14.2";
->  
->    outputs = [ "bin" "dev" "lib" "out" ]; # $out contains all the config
->  
->    src = fetchurl {
->      url = "https://www.freedesktop.org/software/fontconfig/release/${pname}-${version}.tar.xz";
-> -    sha256 = "3L64TJx0u/2xM9U1/hx77cnyIhqNrzkUuYTETFIOm6w=";
-> +    sha256 = "sha256-26aVtXvOFQI9LO7e+CBiwrkl5R9dTMSu9zbPE/YKRos=";
+Just tried building the downstream packages. It looks like Security is not passed down by default. `cbor` fails at linking, `tempfile` fails at `#include <Security/SecRandom.h>`, `vmath` fails at linking, etc. But also, Security as a dependency in the source is not being passed on to everything - many packages build just fine.
 
-Slightly redundant:
-
-```suggestion
-    hash = "sha256-26aVtXvOFQI9LO7e+CBiwrkl5R9dTMSu9zbPE/YKRos=";
+Without propagating:
 ```
+10 packages failed to build:
+nimPackages.bumpy nimPackages.cbor nimPackages.eris nimPackages.pixie nimPackages.rocksdb nimPackages.spry nimPackages.tempfile nimPackages.vmath nitter tridactyl-native
+
+36 packages built: ...
+```
+With propagating - exactly the same.
+
+Adding `Security` to `cbor` explicitly allows it to build.
+
+So if I understand it correctly, only packages which use that library will need to add the framework explicitly, just like (for example) Rust packages. I hope @ehmry can confirm one way or another from this test...
