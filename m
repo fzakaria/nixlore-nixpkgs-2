@@ -1,16 +1,14 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] amass: 3.22.1 -> 3.22.2
-Date: Tue, 21 Mar 2023 07:50:29 +0000
-Message-ID: <222310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt6.qtbase: add patch to fix handling of variable fonts
+Date: Tue, 21 Mar 2023 07:53:25 +0000
+Message-ID: <222311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222311
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Changelog: https://github.com/OWASP/Amass/releases/tag/v3.22.2
 
 ###### Description of changes
 
@@ -36,5 +34,5 @@ Changelog: https://github.com/OWASP/Amass/releases/tag/v3.22.2
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222310
-base-commit: 8dc1ebbfa66faa822140c07dc7b146f810e67109
+GitHub: https://github.com/NixOS/nixpkgs/pull/222311
+base-commit: e6701db34c73bbc2262f5c15a86c0f1f97be719e
