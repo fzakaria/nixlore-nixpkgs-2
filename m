@@ -1,32 +1,42 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_syslogng_3.38.1_=E2=86=92_4.1.1?=
-Date: Tue, 21 Mar 2023 00:27:56 +0000
-Message-ID: <222265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meraki-cli: init at 1.5.0
+Date: Tue, 21 Mar 2023 00:30:26 +0000
+Message-ID: <222266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222265
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to update it, but it seems like it wants to build a virtualenv and fetch dependencies.
-Not sure how to to properly fix it. Maybe just customizing the python and adding the deps will be enough.
+###### Description of changes
 
-- Package name: syslogng
-- Latest released version: 4.1.1
+Adds the meraki-cli package. Closes #222264.
 
-- Current version on the unstable channel: 3.38.1
-- Current version on the stable/release channel: 3.38.1
+~~This depends on the Meraki Python module being packaged first.~~
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+###### Things done
 
-**Notify maintainers**
-
-@ryantm @tobim
------
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222265
+GitHub: https://github.com/NixOS/nixpkgs/pull/222266
+base-commit: 144133c526040a5140e89366ff72ac2d387e9bbb
