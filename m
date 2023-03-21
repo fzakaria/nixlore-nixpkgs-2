@@ -1,15 +1,27 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Tue, 21 Mar 2023 09:33:42 +0000
-Message-ID: <221229.c1477520497@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Tue, 21 Mar 2023 10:38:09 +0000
+Message-ID: <221318.rc1143180991@nixpkgs.nixlore.dev>
+In-Reply-To: <221318.rc1137192377@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev> <221318.rc1137192377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1477520497
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1143180991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed the PR down to the expected two commits, and at this point I'm hopeful that this is in a mergable state. Either way, I'll keep using it myself
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -44,47 +46,93 @@ buildPythonApplication rec {
+> [...]
+> +      pysaml2
+> +    ];
+> +    oidc = [
+> +      authlib
+> +    ];
+> +    systemd = lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemd) [
+> +      systemd
+> +    ];
+
+How about extraFeatures?
