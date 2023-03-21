@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.1.0 -> 4.1.1
-Date: Mon, 20 Mar 2023 23:46:15 +0000
-Message-ID: <221709.merged.1679355975@nixpkgs.nixlore.dev>
-In-Reply-To: <221709@nixpkgs.nixlore.dev>
-References: <221709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux-sessionizer: init at 0.2.0
+Date: Tue, 21 Mar 2023 00:19:38 +0000
+Message-ID: <221798.c1477120508@nixpkgs.nixlore.dev>
+In-Reply-To: <221798@nixpkgs.nixlore.dev>
+References: <221798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221709
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221798#issuecomment-1477120508
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56c62c8ffb676ec4a193a30dc25b29a40173e89d.
+Result of `nixpkgs-review pr 221798` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tmux-sessionizer
