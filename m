@@ -1,38 +1,38 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnftnl: 1.2.4 -> 1.2.5
-Date: Tue, 21 Mar 2023 10:48:19 +0000
-Message-ID: <222329.patch.d5a1ebd648d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nftables: 1.0.6 -> 1.0.7
+Date: Tue, 21 Mar 2023 10:48:20 +0000
+Message-ID: <222329.patch.b17e280afe75@nixpkgs.nixlore.dev>
 In-Reply-To: <222329@nixpkgs.nixlore.dev>
 References: <222329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222329/commits/d5a1ebd648d7be1e8d58a9b3bcdecbea25abcfea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222329/commits/b17e280afe75308fc94a4310cad1570ebc60e549
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.spinics.net/lists/netfilter/msg61018.html
 ---
- pkgs/development/libraries/libnftnl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nftables/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-index 10ef8e5395a3..afbfa5349522 100644
---- a/pkgs/development/libraries/libnftnl/default.nix
-+++ b/pkgs/development/libraries/libnftnl/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, pkg-config, libmnl }:
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index 340ad619ecb6..26c7b6a9ea34 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -9,12 +9,12 @@
+ }:
  
  stdenv.mkDerivation rec {
--  version = "1.2.4";
-+  version = "1.2.5";
-   pname = "libnftnl";
+-  version = "1.0.6";
++  version = "1.0.7";
+   pname = "nftables";
  
    src = fetchurl {
--    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    hash = "sha256-wP4jO+TN/XA+fVl37462P8vx0AUrYEThsj1HyjViR38=";
-+    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
-+    hash = "sha256-lm3gqBIMilPbhZiJdJNov7LLoMTwtMGjDSZOzMRfEiY=";
+     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
+-    hash = "sha256-JAdDDd2CmHZw5I3C/anigLqoMHq+wEqxjWCd89sAXkw=";
++    hash = "sha256-wSrJQf/5ra7fFzZ9XOITeJuYoNMUJ3vCKz1x4QiR9BI=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   nativeBuildInputs = [
