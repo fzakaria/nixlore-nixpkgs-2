@@ -1,38 +1,64 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt6.qtbase: add patch to fix handling of variable fonts
-Date: Tue, 21 Mar 2023 07:53:25 +0000
-Message-ID: <222311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt6.qtbase: add patch to fix handling of variable fonts
+Date: Tue, 21 Mar 2023 07:53:26 +0000
+Message-ID: <222311.patch.25c1820914c4@nixpkgs.nixlore.dev>
+In-Reply-To: <222311@nixpkgs.nixlore.dev>
+References: <222311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222311/commits/25c1820914c4b336042daf2d2c79c92453d51e7e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222311
-base-commit: e6701db34c73bbc2262f5c15a86c0f1f97be719e
+ pkgs/development/libraries/qt-6/default.nix   |  1 +
+ .../qt-6/patches/qtbase-variable-fonts.patch  | 26 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/patches/qtbase-variable-fonts.patch
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 2577806b5c43..f0cfc91ac014 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -59,6 +59,7 @@ let
+           ./patches/qtbase-qmake-mkspecs-mac.patch
+           ./patches/qtbase-qmake-pkg-config.patch
+           ./patches/qtbase-tzdir.patch
++          ./patches/qtbase-variable-fonts.patch
+           # Remove symlink check causing build to bail out and fail.
+           # https://gitlab.kitware.com/cmake/cmake/-/issues/23251
+           (fetchpatch {
+diff --git a/pkgs/development/libraries/qt-6/patches/qtbase-variable-fonts.patch b/pkgs/development/libraries/qt-6/patches/qtbase-variable-fonts.patch
+new file mode 100644
+index 000000000000..96952d1ad160
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/patches/qtbase-variable-fonts.patch
+@@ -0,0 +1,26 @@
++From 9ba9c690fb16188ff524b53def104e68e45cf5c3 Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Tue, 21 Mar 2023 15:48:49 +0800
++Subject: [PATCH] Deal with a font face at index 0 as Regular for Variable
++ fonts
++
++Reference: https://bugreports.qt.io/browse/QTBUG-111994
++---
++ src/gui/text/unix/qfontconfigdatabase.cpp | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/src/gui/text/unix/qfontconfigdatabase.cpp b/src/gui/text/unix/qfontconfigdatabase.cpp
++index 9b60cf2963..5a42ef6a68 100644
++--- a/src/gui/text/unix/qfontconfigdatabase.cpp
+++++ b/src/gui/text/unix/qfontconfigdatabase.cpp
++@@ -554,6 +554,7 @@ void QFontconfigDatabase::populateFontDatabase()
++             FcObjectSetAdd(os, *p);
++             ++p;
++         }
+++        FcPatternAddBool(pattern, FC_VARIABLE, FcFalse);
++         fonts = FcFontList(nullptr, pattern, os);
++         FcObjectSetDestroy(os);
++         FcPatternDestroy(pattern);
++-- 
++2.39.2
++
