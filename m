@@ -1,39 +1,17 @@
 From: "vaci" <vaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aeron: init at 1.40.0
-Date: Tue, 21 Mar 2023 10:44:47 +0000
-Message-ID: <191663.rc1143188334@nixpkgs.nixlore.dev>
-In-Reply-To: <191663.rc1142806254@nixpkgs.nixlore.dev>
-References: <191663@nixpkgs.nixlore.dev> <191663.rc1142806254@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 10:49:07 +0000
+Message-ID: <191663.c1477621453@nixpkgs.nixlore.dev>
+In-Reply-To: <191663@nixpkgs.nixlore.dev>
+References: <191663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191663#discussion_r1143188334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191663#issuecomment-1477621453
 X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/aeron/default.nix b/pkgs/servers/aeron/default.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D --mode=0444 --target-directory="$out/share/java" \
+> Can you tell us how to test this PR? I am unfamiliar with this server/IPC protocol, and I don't know of any program that uses it.
 
-The default mode is 0755, at least according to install --help:
-
-`  -m, --mode=MODE     set permission mode (as in chmod), instead of rwxr-xr-x`
-
-Existing practice seems to be to set the mode on jar files to 0444:
-
-```
-nix-env -iA nixpkgs.javaPackages.jogl_2_3_2
-ls -al ~/.nix-profile/share/java/jogl-all.jar
--r--r--r-- 2 root root 3401119 Jan  1  1970 /home/vaci/.nix-profile/share/java/jogl-all.jar
-```
-
-Would installed jars typically include the version in the jar filename, or not?
+What would be the approach for testing, say, kafka, which is a fairly similar service? There are test binaries in the upstream distribution, is it worth invoking those in the check phase, or just running "prog --version" to ensure that the binaries are complete and valid?
