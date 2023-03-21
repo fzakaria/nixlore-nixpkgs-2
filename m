@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlang: normalize version name
-Date: Tue, 21 Mar 2023 18:59:01 +0000
-Message-ID: <222402.rc1143869593@nixpkgs.nixlore.dev>
-In-Reply-To: <222402.patch.974790b6897f@nixpkgs.nixlore.dev>
-References: <222402@nixpkgs.nixlore.dev> <222402.patch.974790b6897f@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 19:03:13 +0000
+Message-ID: <222402.rc1143873641@nixpkgs.nixlore.dev>
+In-Reply-To: <222402.rc1143869593@nixpkgs.nixlore.dev>
+References: <222402@nixpkgs.nixlore.dev> <222402.rc1143869593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222402#discussion_r1143869593
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222402#discussion_r1143873641
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  - `packages`: a set of package builders (Mix and rebar3), each compiled with a specific Erlang/OTP version, e.g. `beam.packages.erlang22`.
 
-`beam.packages.erlang22` clearly doesn't work.
-
-Moreover, the whole document really needs to be updated, since Erlang <=22 (so LFE 1.3) is marked as insecure in nixpkgs. The Erlang maintainers should consider fixing #221426, then dropping the insecure releases.
+You mean: `beam.packages.erlangR22`. I'm not aware of `erlang22`.
