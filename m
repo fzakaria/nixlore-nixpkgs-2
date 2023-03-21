@@ -1,27 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
-Date: Tue, 21 Mar 2023 14:17:37 +0000
-Message-ID: <222229.rc1143458573@nixpkgs.nixlore.dev>
-In-Reply-To: <222229.rc1143152367@nixpkgs.nixlore.dev>
-References: <222229@nixpkgs.nixlore.dev> <222229.rc1143152367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: fix signing key path in fix-permissions script
+Date: Tue, 21 Mar 2023 14:19:06 +0000
+Message-ID: <222336.rc1143461064@nixpkgs.nixlore.dev>
+In-Reply-To: <222336.rc1143383532@nixpkgs.nixlore.dev>
+References: <222336@nixpkgs.nixlore.dev> <222336.rc1143383532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1143458573
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222336#discussion_r1143461064
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-> @@ -67,12 +67,6 @@ let
-> [...]
-> -        <edit mode="append" name="antialias">
-> -          ${fcBool cfg.antialias}
-> -        </edit>
-> -        <edit mode="append" name="rgba">
-> -          <const>${cfg.subpixel.rgba}</const>
-> -        </edit>
->          <edit mode="append" name="lcdfilter">
->            <const>lcd${cfg.subpixel.lcdfilter}</const>
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -755,8 +755,8 @@ in {
+>          Group = "matrix-synapse";
+>          WorkingDirectory = cfg.dataDir;
+>          ExecStartPre = [ ("+" + (pkgs.writeShellScript "matrix-synapse-fix-permissions" ''
+> -          chown matrix-synapse:matrix-synapse ${cfg.dataDir}/homeserver.signing.key
+> -          chmod 0600 ${cfg.dataDir}/homeserver.signing.key
+> +          chown matrix-synapse:matrix-synapse ${cfg.settings.signing_key_path}
+> +          chmod 0600 ${cfg.settings.signing_key_path}
 
-Yep. That apply function is a nicer solution :D
+Can we leave the write bit as a separate issue?
+
+In my environment the file does not exist at all (it's a symlink to ${CREDENTIALS_DIRECTORY}), so as far as I am concerned, the write bit can be anything.
