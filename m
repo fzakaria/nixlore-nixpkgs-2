@@ -1,27 +1,27 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Tue, 21 Mar 2023 01:40:41 +0000
-Message-ID: <222254.rc1142820880@nixpkgs.nixlore.dev>
-In-Reply-To: <222254.rc1142820430@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev> <222254.rc1142820430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: init at 0.4.0
+Date: Tue, 21 Mar 2023 01:42:01 +0000
+Message-ID: <222123.rc1142821318@nixpkgs.nixlore.dev>
+In-Reply-To: <222123.patch.c0baa0ddf2f2@nixpkgs.nixlore.dev>
+References: <222123@nixpkgs.nixlore.dev> <222123.patch.c0baa0ddf2f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1142820880
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222123#discussion_r1142821318
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/misc/wit-bindgen/default.nix b/pkgs/tools/misc/wit-bindgen/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
+> +    repo = "wit-bindgen";
+> +    rev = "wit-bindgen-cli-${version}";
+> +    hash = "sha256-OLBuzYAeUaJrn9cUqw6nStE468TqTUXeUnfkdMO0D3w=";
+> +  };
 > +
-> +  pythonImportsCheck = [
-> +    "gnome_extensions_cli"
-> +  ];
+> +  cargoHash = "sha256-blaSgQZweDmkiU0Tck9qmIgpQGDZhgxb1+hs6a4D6Qg=";
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/essembeh/gnome-extensions-cli";
-> +    description = "Command line tool to manage your Gnome Shell extensions";
+> +  # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
 
-Consider it done. I'll edit it with the buildPythonApplication change.
+We can skip specific tests with `checkFlags`
