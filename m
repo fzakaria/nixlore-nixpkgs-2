@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
-Date: Tue, 21 Mar 2023 22:46:36 +0000
-Message-ID: <222372.rc1144062474@nixpkgs.nixlore.dev>
-In-Reply-To: <222372.rc1144035024@nixpkgs.nixlore.dev>
-References: <222372@nixpkgs.nixlore.dev> <222372.rc1144035024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 21 Mar 2023 22:47:16 +0000
+Message-ID: <222359.c1478694209@nixpkgs.nixlore.dev>
+In-Reply-To: <222359@nixpkgs.nixlore.dev>
+References: <222359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#discussion_r1144062474
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222359#issuecomment-1478694209
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/openssl-sse.nix b/nixos/tests/nextcloud/openssl-sse.nix
-> @@ -71,12 +72,15 @@ in {
-> [...]
-> +        read_existing_file_test = nextcloudwithopenssl1.fail if nextcloud_version < 26 else nextcloudwithopenssl1.succeed
-> +        read_existing_file_test("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file >&2")
->          nextcloudwithopenssl1.succeed("nextcloud-occ encryption:disable")
->          nextcloudwithopenssl1.succeed("${copySharedFile3}")
->          nextcloudwithopenssl1.succeed("grep bye /var/lib/nextcloud/data/root/files/test-shared-file2")
->          nextcloudwithopenssl1.succeed("${withRcloneEnv3} ${pkgs.rclone}/bin/rclone cat nextcloud:test-shared-file2 | grep bye")
-> 
-> +
-
-sorri
+I just noticed that I missed your comment to change the archive URL. I'm fixing that now.
