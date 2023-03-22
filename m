@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.77.0 -> 0.77.1
-Date: Wed, 22 Mar 2023 22:37:39 +0000
-Message-ID: <222616.patch.b78034469849@nixpkgs.nixlore.dev>
-In-Reply-To: <222616@nixpkgs.nixlore.dev>
-References: <222616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/esphome: init module
+Date: Wed, 22 Mar 2023 22:46:03 +0000
+Message-ID: <222617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222616/commits/b780344698497b99f44dd46d6c14ddccc0f50ed0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222617
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index f07d17e00fbd..69957209cf24 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -26,7 +26,7 @@
- 
- rustPlatform.buildRustPackage (
-   let
--    version =  "0.77.0";
-+    version =  "0.77.1";
-     pname = "nushell";
-   in {
-   inherit version pname;
-@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage (
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-cffAxuM12wdd7IeLbKSpL6dpvpZVscA8nMOh3jFqY3E=";
-+    sha256 = "sha256-MheKGfm72cxFtMIDj8VxEN4VFB1+tLoj+ujzL/7n8YI=";
-   };
- 
--  cargoSha256 = "sha256-OcYE9d3hO3JtxF3REWev0Rz97Kr9l7P7nUxhIb5fhi0=";
-+  cargoSha256 = "sha256-oUeoCAeVP2MBAhJfMptK+Z3n050cqpIIgnUroRVBYjg=";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
+Add a NixOS module for [esphome](https://esphome.io)'s dashboard, which is a web server that used to configure ESP devices for use with Home Automation such as Home Assistant. The corresponding packages is already available, and this module just exposes options to start the server. The systemd service is hardened.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222617
+base-commit: 27e517373d27f7aadd8b858af61b1875e16ebea1
