@@ -1,75 +1,38 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river-luatile: init at v0.1.1
-Date: Wed, 22 Mar 2023 09:48:20 +0000
-Message-ID: <222509.patch.532a2b35ed43@nixpkgs.nixlore.dev>
-In-Reply-To: <222509@nixpkgs.nixlore.dev>
-References: <222509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-archive-all: init at 1.23.1
+Date: Wed, 22 Mar 2023 09:51:50 +0000
+Message-ID: <222510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222509/commits/532a2b35ed4341c24d5b2cf7507d6c97b97be499
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222510
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/river-luatile/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/river-luatile/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/river-luatile/default.nix b/pkgs/applications/misc/river-luatile/default.nix
-new file mode 100644
-index 000000000000..6d803490564a
---- /dev/null
-+++ b/pkgs/applications/misc/river-luatile/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, luajit
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "river-luatile";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "MaxVerevkin";
-+    repo = "river-luatile";
-+    rev = "v${version}";
-+    hash = "sha256-eZgoFbat7X/jh5udlNyIuTheBUCHpaVRbsojYLATO18=";
-+  };
-+
-+  cargoHash = "sha256-Vqyt5bL1lVhy/Wxd+zF7Wugvb7dW1N9Kq2TTFSaodnE=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    luajit
-+  ];
-+
-+  meta = with lib; {
-+    description = "Write your own river layout generator in lua";
-+    homepage = "https://github.com/MaxVerevkin/river-luatile";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pinpox ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f135e31d6c5f..b5c7ddaac7e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5562,6 +5562,8 @@ with pkgs;
-     zig = zig_0_9;
-   };
- 
-+  river-luatile = callPackage ../applications/misc/river-luatile{ };
-+
-   rmapi = callPackage ../applications/misc/remarkable/rmapi { };
- 
-   rmate-sh = callPackage ../tools/misc/rmate-sh { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222510
+base-commit: 101bc33b43fc36ca5fc831f09b74270a8f0ad63a
