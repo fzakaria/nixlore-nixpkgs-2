@@ -1,19 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_git.llvm: run the tests on macOS
-Date: Wed, 22 Mar 2023 18:39:18 +0000
-Message-ID: <222220.c1480078742@nixpkgs.nixlore.dev>
-In-Reply-To: <222220@nixpkgs.nixlore.dev>
-References: <222220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
+Date: Wed, 22 Mar 2023 18:43:26 +0000
+Message-ID: <222372.rc1145262559@nixpkgs.nixlore.dev>
+In-Reply-To: <222372.rc1143691063@nixpkgs.nixlore.dev>
+References: <222372@nixpkgs.nixlore.dev> <222372.rc1143691063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220#issuecomment-1480078742
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#discussion_r1145262559
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @RaitoBezarius I just skipped that test on Darwin in #194634: [0ee5251](https://github.com/NixOS/nixpkgs/commit/0ee52512f0fd4f5b675ba9f742a300b50adf27d3) (this commit also has a fix for the `HostTest/getMacOSHostVersion` failure you're seeing).
-> 
-> Upstream has indeed correctly gated this test in LLVM16+: [llvm/llvm-project@3716851](https://github.com/llvm/llvm-project/commit/3716851a84f2b4aac8afa08b2003b19cab166100).
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -747,7 +748,8 @@ in {
+>                `pkgs.nextcloud`.
+>              ''
+>            else if versionOlder stateVersion "22.11" then nextcloud24
+> -          else nextcloud25
+> +          else if versionOlder stateVersion "23.05" then nextcloud25
 
-Thanks for the details. We only need to do the same then, @alyssais.
+Agreed.
