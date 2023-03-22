@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: better error for invalid option declarations
-Date: Wed, 22 Mar 2023 11:29:07 +0000
-Message-ID: <222516.r1352336816@nixpkgs.nixlore.dev>
-In-Reply-To: <222516@nixpkgs.nixlore.dev>
-References: <222516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: init at 22.03.21.2
+Date: Wed, 22 Mar 2023 11:30:43 +0000
+Message-ID: <222523.c1479394161@nixpkgs.nixlore.dev>
+In-Reply-To: <222523@nixpkgs.nixlore.dev>
+References: <222523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222516#pullrequestreview-1352336816
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222523#issuecomment-1479394161
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good find!
+Duplicate of #222437
