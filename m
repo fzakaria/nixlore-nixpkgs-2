@@ -1,46 +1,42 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gptfdisk: fix darwin build
-Date: Wed, 22 Mar 2023 10:27:28 +0000
-Message-ID: <222514.patch.f0d2d3cb9e03@nixpkgs.nixlore.dev>
-In-Reply-To: <222514@nixpkgs.nixlore.dev>
-References: <222514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: add extraConfigBeforePlugins
+Date: Wed, 22 Mar 2023 10:28:41 +0000
+Message-ID: <222515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222514/commits/f0d2d3cb9e036442095344cee36aeccbe9446591
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222515
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gptfdisk/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
-index 436aec4c552f..dbce7316303b 100644
---- a/pkgs/tools/system/gptfdisk/default.nix
-+++ b/pkgs/tools/system/gptfdisk/default.nix
-@@ -30,10 +30,14 @@ stdenv.mkDerivation rec {
-       "-mmacosx-version-min=10.4" "-mmacosx-version-min=10.6"
-     substituteInPlace Makefile.mac --replace \
-       " -arch i386" ""
-+    substituteInPlace Makefile.mac --replace \
-+      "-arch x86_64" ""
-+    substituteInPlace Makefile.mac --replace \
-+      "-arch arm64" ""
-     substituteInPlace Makefile.mac --replace \
-       " -I/opt/local/include -I /usr/local/include -I/opt/local/include" ""
-     substituteInPlace Makefile.mac --replace \
--      "/opt/local/lib/libncurses.a" "${ncurses.out}/lib/libncurses.dylib"
-+      "/usr/local/Cellar/ncurses/6.2/lib/libncurses.dylib" "${ncurses.out}/lib/libncurses.dylib"
-   '';
- 
-   buildPhase = lib.optionalString stdenv.isDarwin "make -f Makefile.mac";
-@@ -54,7 +58,6 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Set of text-mode partitioning tools for Globally Unique Identifier (GUID) Partition Table (GPT) disks";
-     license = licenses.gpl2;
-     homepage = "https://www.rodsbooks.com/gdisk/";
+Be able to run extra Tmux config before sourcing plugins.
+
+This is needed to be able to use plugins like [tmux-plugin-sysstat](https://github.com/samoshkin/tmux-plugin-sysstat) properly. It expects you to customize the `status-right` variable in your Tmux config with some interpolated values *before* the plugin is sourced, and then it fills in those values once the plugin is sourced. If you don't do it in this order, you end up with permanent empty values in your status bar.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222515
+base-commit: 4265f1803dcf555f89690a8fb5dee50abc1c8089
