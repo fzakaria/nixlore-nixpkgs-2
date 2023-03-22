@@ -1,40 +1,20 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honk: 0.9.8 -> 0.9.91
-Date: Wed, 22 Mar 2023 19:11:56 +0000
-Message-ID: <222594.patch.319f623d4178@nixpkgs.nixlore.dev>
-In-Reply-To: <222594@nixpkgs.nixlore.dev>
-References: <222594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.gvm-tools: 23.2.0 -> 23.3.0
+Date: Wed, 22 Mar 2023 19:14:42 +0000
+Message-ID: <222591.c1480123689@nixpkgs.nixlore.dev>
+In-Reply-To: <222591@nixpkgs.nixlore.dev>
+References: <222591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222594/commits/319f623d417867171b5abe7980c2930218a976c6
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222591#issuecomment-1480123689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://humungus.tedunangst.com/r/honk/v/v0.9.91/f/docs/changelog.txt
+Result of `nixpkgs-review pr 222591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For existing installations the database schema must be manually updated
-by executing `honk upgrade`.
----
- pkgs/servers/honk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/servers/honk/default.nix b/pkgs/servers/honk/default.nix
-index 913b607ac843..cdcc0ddb63ac 100644
---- a/pkgs/servers/honk/default.nix
-+++ b/pkgs/servers/honk/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGoModule rec {
-   pname = "honk";
--  version = "0.9.8";
-+  version = "0.9.91";
- 
-   src = fetchurl {
-     url = "https://humungus.tedunangst.com/r/honk/d/honk-${version}.tgz";
--    sha256 = "0vh8y1aj2w0y2zxmybhik4iv7myyldfzkd75nzgmlz3vycr60rh6";
-+    hash = "sha256-+NFWTTMVdngWsC8/EIN2xJC/5C4naaAekk/YoA17wFk=";
-   };
-   vendorHash = null;
- 
+- gvm-tools (python310Packages.gvm-tools)
+- python311Packages.gvm-tools
