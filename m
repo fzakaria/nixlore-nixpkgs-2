@@ -1,31 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sevenautumns" <sevenautumns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 22 Mar 2023 14:52:35 +0000
-Message-ID: <222536.rc1144943888@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
+Date: Wed, 22 Mar 2023 14:52:53 +0000
+Message-ID: <222537.c1479713005@nixpkgs.nixlore.dev>
+In-Reply-To: <222537@nixpkgs.nixlore.dev>
+References: <222537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144943888
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#issuecomment-1479713005
+X-GitHub-Login: sevenautumns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1007 @@
-> [...]
-> +
-> +    services.udev.packages = optionals (any (i: i.countryCode != null) (attrValues cfg.interfaces)) [pkgs.crda];
-> +
-> +    systemd.services.hostapd = {
-> +      description = "Hostapd IEEE 802.11 AP Daemon";
-> +
-> +      path = [pkgs.hostapd];
-> +      after = mapAttrsToList (interface: _: "sys-subsystem-net-devices-${utils.escapeSystemdPath interface}.device") cfg.interfaces;
+> Sadly I don't own any ADEPT DRM protected files, so I can't confirm all binaries are working as intended. The PR looks fine otherwise.
 
-```suggestion
-      after = concatMap (interface: "sys-subsystem-net-devices-${utils.escapeSystemdPath interface}.device") (lib.attrNames cfg.interfaces);
+This can easily be tested with adobe's [free sample books](https://www.adobe.com/solutions/ebook/digital-editions/sample-ebook-library.html)  
+Here simply download any ebook provided as an `acsm` file. 
+(For example "The Adventures of Sherlock Holmes")
+
+```sh
+# Use an anonymous user and generate .adept folder
+adept_activate --anonymous
+# Download epub file through acsm
+acsmdownloader ~/Downloads/URLLink.acsm
+# Remove DRM
+adept_remove The\ Adventures\ of\ Sherlock\ Holmes.epub
+# Next remove will fail
+adept_remove The\ Adventures\ of\ Sherlock\ Holmes.epub
 ```
-
-I think this is a simpler construction. Same for `bindsTo`.
