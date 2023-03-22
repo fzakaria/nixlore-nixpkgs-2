@@ -1,19 +1,17 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: obs-backgroundremoval
-Date: Tue, 21 Mar 2023 18:46:55 +0000
-Message-ID: <219332.c1478417376@nixpkgs.nixlore.dev>
-In-Reply-To: <219332@nixpkgs.nixlore.dev>
-References: <219332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "logseq: Fix publishing graph"
+Date: Wed, 22 Mar 2023 07:23:53 +0000
+Message-ID: <219281.c1479031360@nixpkgs.nixlore.dev>
+In-Reply-To: <219281@nixpkgs.nixlore.dev>
+References: <219281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219332#issuecomment-1478417376
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219281#issuecomment-1479031360
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer of the project has been active lately and there are a few new releases.
-Also see https://github.com/royshil/obs-backgroundremoval/issues/124
-And https://github.com/royshil/obs-backgroundremoval/issues/118
+> Works for me and [logseq/logseq#6880](https://github.com/logseq/logseq/issues/6880) is broken again (as expected). I can't merge it, but hopefully somebody else can.
 
-@puffnfresh @SebTM
+@LoveIsGrief Would you like to take over as the maintainer this case? I barely touch Logseq these days and am going to retire this github account soon.
