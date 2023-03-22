@@ -1,42 +1,81 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa-demos: 8.5.0 -> 9.0.0
-Date: Wed, 22 Mar 2023 15:37:51 +0000
-Message-ID: <222555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa-demos: 8.5.0 -> 9.0.0
+Date: Wed, 22 Mar 2023 15:37:52 +0000
+Message-ID: <222555.patch.2607d40e5812@nixpkgs.nixlore.dev>
+In-Reply-To: <222555@nixpkgs.nixlore.dev>
+References: <222555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222555/commits/2607d40e5812f2d3fed91c4e115d475ef9f04b50
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Now with vkgears!
-
-###### Description of changes
-
-https://lists.freedesktop.org/archives/mesa-dev/2023-March/225945.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222555
-base-commit: 07513e2c6bd7dc08ac7c189d89aa1563db3ded1e
+ pkgs/tools/graphics/mesa-demos/default.nix    | 23 ++++++-------------
+ .../graphics/mesa-demos/demos-data-dir.patch  | 13 -----------
+ 2 files changed, 7 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/mesa-demos/demos-data-dir.patch
+
+diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
+index efc58c370736..558e9d5d92f9 100644
+--- a/pkgs/tools/graphics/mesa-demos/default.nix
++++ b/pkgs/tools/graphics/mesa-demos/default.nix
+@@ -1,29 +1,20 @@
+-{ lib, stdenv, fetchurl, fetchpatch
++{ lib, stdenv, fetchurl
+ , freeglut, glew, libGL, libGLU, libX11, libXext, mesa
+-, meson, ninja, pkg-config, wayland, wayland-protocols }:
++, meson, ninja, pkg-config, wayland, wayland-protocols
++, vulkan-loader, libxkbcommon, libdecor, glslang }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mesa-demos";
+-  version = "8.5.0";
++  version = "9.0.0";
+ 
+   src = fetchurl {
+-    url = "https://archive.mesa3d.org/demos/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-zqLfCoDwmjD2NcTrGmcr+Qxd3uC4539NcAQWaO9xqsE=";
++    url = "https://archive.mesa3d.org/demos/${pname}-${version}.tar.xz";
++    sha256 = "sha256-MEaj0mp7BRr3690lel8jv+sWDK1u2VIynN/x6fHtSWs=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.freedesktop.org/mesa/demos/-/merge_requests/83
+-    ./demos-data-dir.patch
+-
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/mesa/demos/-/commit/b6d183f9943a275990aef7f08773e54c597572e5.patch";
+-      sha256 = "4UdV+cxvNRqoT+Pdy0gkCPXJbhFr6CSCw/UOOB+rvuw=";
+-    })
+-  ];
+-
+   buildInputs = [
+     freeglut glew libX11 libXext libGL libGLU mesa wayland
+-    wayland-protocols
++    wayland-protocols vulkan-loader libxkbcommon libdecor glslang
+   ] ++ lib.optional (mesa ? osmesa) mesa.osmesa ;
+   nativeBuildInputs = [ meson ninja pkg-config ];
+ 
+diff --git a/pkgs/tools/graphics/mesa-demos/demos-data-dir.patch b/pkgs/tools/graphics/mesa-demos/demos-data-dir.patch
+deleted file mode 100644
+index d2f22a675ce3..000000000000
+--- a/pkgs/tools/graphics/mesa-demos/demos-data-dir.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/meson.build b/meson.build
+-index 282c39629da54ba6d7e1e380ffcf70da15e48d83..0c15274bff62b43f95ca7d7c5e29cc2dbd3cc42f 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -29,7 +29,7 @@ null_dep = dependency('', required : false)
+- 
+- demos_data_dir = '../data/'
+- if get_option('with-system-data-files')
+--  demos_data_dir = get_option('datadir') / 'mesa-demos'
+-+  demos_data_dir = get_option('prefix') / get_option('datadir') / 'mesa-demos/'
+- endif
+- add_project_arguments(
+-   '-DDEMOS_DATA_DIR="@0@"'.format(demos_data_dir),
