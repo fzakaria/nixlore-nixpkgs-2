@@ -1,15 +1,28 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
-Date: Wed, 22 Mar 2023 16:43:58 +0000
-Message-ID: <216422.r1353060106@nixpkgs.nixlore.dev>
-In-Reply-To: <216422@nixpkgs.nixlore.dev>
-References: <216422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: add option for experimental settings
+Date: Wed, 22 Mar 2023 19:25:10 +0000
+Message-ID: <216256.c1480135424@nixpkgs.nixlore.dev>
+In-Reply-To: <216256@nixpkgs.nixlore.dev>
+References: <216256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#pullrequestreview-1353060106
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216256#issuecomment-1480135424
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you for your change, apologies for the delay.
+
+> ###### Description of changes
+> `bluetoothd` uses the flag `-E` or `--experimental` to enable experimental interfaces.
+> 
+> Unknown:
+> 
+> * Does this require a package built with experimental flags? (`bluez5-experimental`)
+
+Probably.
+
+> * If so, should we change the default package if this configuration option is `true`?
+
+If so, yes.
