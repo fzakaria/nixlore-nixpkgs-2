@@ -1,15 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: init at 1.31
-Date: Wed, 22 Mar 2023 11:48:30 +0000
-Message-ID: <206472.c1479413520@nixpkgs.nixlore.dev>
-In-Reply-To: <206472@nixpkgs.nixlore.dev>
-References: <206472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prevent `self-deploy` infinite reboot loop
+Date: Wed, 22 Mar 2023 20:10:43 +0000
+Message-ID: <206096.c1480199497@nixpkgs.nixlore.dev>
+In-Reply-To: <206096@nixpkgs.nixlore.dev>
+References: <206096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#issuecomment-1479413520
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096#issuecomment-1480199497
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the package to 1.14. Also rebased it on top of 216f9f413df39aa04ae49c66ed9b83483871d6ee.
+I feel like this PR is ready, @ncfavier @roberth do you consent to a merge?
