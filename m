@@ -1,15 +1,21 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Wed, 22 Mar 2023 17:55:54 +0000
-Message-ID: <221652.c1480018762@nixpkgs.nixlore.dev>
-In-Reply-To: <221652@nixpkgs.nixlore.dev>
-References: <221652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
+Date: Wed, 22 Mar 2023 19:08:28 +0000
+Message-ID: <221851.c1480116572@nixpkgs.nixlore.dev>
+In-Reply-To: <221851@nixpkgs.nixlore.dev>
+References: <221851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221652#issuecomment-1480018762
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#issuecomment-1480116572
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~ptxas links to /lib64/ld-linux-x86-64.so.2, so I'll fix it.~~ Fixed.
+If I'm not wrong, all is left in this PR:
+
+- [x] Fix Darwin.
+- [x] Retarget staging (I believe)?
+- [ ] Last thorough review
+
+Then we go for the merge?
