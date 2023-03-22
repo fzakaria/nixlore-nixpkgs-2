@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 20.0 -> 20.1
-Date: Wed, 22 Mar 2023 00:33:02 +0000
-Message-ID: <222150.merged.1679445182@nixpkgs.nixlore.dev>
-In-Reply-To: <222150@nixpkgs.nixlore.dev>
-References: <222150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: init at 22-03-21-2
+Date: Wed, 22 Mar 2023 00:38:26 +0000
+Message-ID: <222437.rc1144116834@nixpkgs.nixlore.dev>
+In-Reply-To: <222437.rc1144108312@nixpkgs.nixlore.dev>
+References: <222437@nixpkgs.nixlore.dev> <222437.rc1144108312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222150
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222437#discussion_r1144116834
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9dfd915f366c9e2ad7c782673bd2f0809822d0d.
+> diff --git a/pkgs/tools/typesetting/typst/default.nix b/pkgs/tools/typesetting/typst/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      "comemo-macros-0.1.0" = "sha256-zg056kUc8sVLQ8vvT4uOuRJnyrCORsGYUvsjBJEkFPg=";
+> +      "hayagriva-0.1.1" = "sha256-HGQ+jNAnejxUBQNaqXPw57zfAC3qNXSWUVzDALZTXg0=";
+> +      "iai-0.1.1" = "sha256-EdNzCPht5chg7uF9O8CtPWR/bzSYyfYIXNdLltqdlR0=";
+> +      "lipsum-0.8.2" = "sha256-deIbpn4YM7/NeuJ5Co48ivJmxwrcsbLl6c3cP3JZxAQ=";
+> +      "pixglyph-0.1.0" = "sha256-8veNF3rzV21ayzk9gh2x0mQA8nHGM662ohvh084a0vk=";
+> +      "unicode-math-class-0.1.0" = "sha256-NkwDzj1SfUe570UcfotmVP6bIEYwiegZd0j8TPEWoOk=";
+> +    };
+> +  };
+
+this is intentional: https://github.com/NixOS/nixpkgs/pull/221716
