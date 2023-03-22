@@ -1,22 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
-Date: Sun, 19 Mar 2023 21:08:05 +0000
-Message-ID: <213510.rc1141468833@nixpkgs.nixlore.dev>
-In-Reply-To: <213510.rc1141454668@nixpkgs.nixlore.dev>
-References: <213510@nixpkgs.nixlore.dev> <213510.rc1141454668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steam: add extraEnv argument
+Date: Wed, 22 Mar 2023 19:40:39 +0000
+Message-ID: <213378.r1353362940@nixpkgs.nixlore.dev>
+In-Reply-To: <213378@nixpkgs.nixlore.dev>
+References: <213378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1141468833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378#pullrequestreview-1353362940
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -174,6 +174,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - `services.mastodon` gained a tootctl wrapped named `mastodon-tootctl` similar to `nextcloud-occ` which can be executed from any user and switches to the configured mastodon user with sudo and sources the environment variables.
-> 
-> +- `services.nginx` gained a `defaultListen` option at server-level with support for PROXY protocol listeners, also `proxyProtocol` is now exposed in `services.nginx.virtualHosts.<name>.listen` option. It is now possible to run PROXY listeners and non-PROXY listeners at a server-level, see [#213510](https://github.com/NixOS/nixpkgs/pull/213510/) for more details.
+Approved.
 
-Got it
+Untested; but it will probably be tested after merge very well. :)
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
