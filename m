@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
-Date: Wed, 22 Mar 2023 21:24:38 +0000
-Message-ID: <222372.c1480280283@nixpkgs.nixlore.dev>
-In-Reply-To: <222372@nixpkgs.nixlore.dev>
-References: <222372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: init at 22-03-21-2
+Date: Wed, 22 Mar 2023 21:26:42 +0000
+Message-ID: <222437.merged.1679520402@nixpkgs.nixlore.dev>
+In-Reply-To: <222437@nixpkgs.nixlore.dev>
+References: <222437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#issuecomment-1480280283
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222437
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. @RaitoBezarius would merge soonish if that's OK :)
-
-Completely fine to merge it once CI is green. :)
+Merged into master as b444876f9eaf02bc16cea6eb431ea78787377c4f.
