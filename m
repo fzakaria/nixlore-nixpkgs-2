@@ -1,29 +1,15 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: init at 22-03-21-2
-Date: Wed, 22 Mar 2023 00:19:59 +0000
-Message-ID: <222437.rc1144108992@nixpkgs.nixlore.dev>
-In-Reply-To: <222437.patch.4ba1d74fac5c@nixpkgs.nixlore.dev>
-References: <222437@nixpkgs.nixlore.dev> <222437.patch.4ba1d74fac5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Wed, 22 Mar 2023 00:21:37 +0000
+Message-ID: <222376.c1478756583@nixpkgs.nixlore.dev>
+In-Reply-To: <222376@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222437#discussion_r1144108992
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1478756583
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/typst/default.nix b/pkgs/tools/typesetting/typst/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    rm cli/build.rs
-> +  '';
-> +
-> +  TYPST_VERSION = src.rev;
-> +
-> +  meta = with lib; {
-> +    description = "A new markup-based typesetting system that is powerful and easy to learn";
-> +    homepage = "https://github.com/typst/typst";
-
-```suggestion
-    homepage = "https://typst.app";
-```
+Using https://api.github.com/repos/Scalr/terraform-provider-scalr/releases/latest - we can grab the `tag_name` attribute to get the version. Perhaps with jq.
