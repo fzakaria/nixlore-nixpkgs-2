@@ -1,25 +1,33 @@
-From: "sevenautumns" <sevenautumns@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
-Date: Wed, 22 Mar 2023 14:39:32 +0000
-Message-ID: <222537.rc1144923113@nixpkgs.nixlore.dev>
-In-Reply-To: <222537.rc1144861898@nixpkgs.nixlore.dev>
-References: <222537@nixpkgs.nixlore.dev> <222537.rc1144861898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
+Date: Wed, 22 Mar 2023 14:43:00 +0000
+Message-ID: <222536.rc1144928434@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1144923113
-X-GitHub-Login: sevenautumns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144928434
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgourou/default.nix b/pkgs/development/libraries/libgourou/default.nix
-> @@ -0,0 +1,48 @@
-> +{ lib, stdenv, fetchurl, pugixml, updfparser, curl, openssl, libzip, unzip }:
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1,222 +1,1007 @@
+> [...]
+> +            message = ''hostapd interface ${interface} uses WPA2-SHA256 which requires defining a wpa password option'';
+> +          }
+> +        ])
+> +        cfg.interfaces));
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "libgourou";
-> +  version = "0.8.1";
+> +    environment.systemPackages = [pkgs.hostapd];
 > +
-> +  src = fetchurl {
+> +    services.udev.packages = optionals (any (i: i.countryCode != null) (attrValues cfg.interfaces)) [pkgs.crda];
 
-That did the trick. Thank you
+```suggestion
+    services.udev.packages = with pkgs; [
+      crda
+    ];
+```
+
+I think having regulatory domain data available should be a no-brainer. The closure is 34 MB and running hostapd without a proper country code should be the outlier.
