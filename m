@@ -1,43 +1,44 @@
-From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
+From: "Erin van der Veen" <erin@erinvanderveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gegl: add patch to pass test gegl_tile
-Date: Wed, 22 Mar 2023 20:11:11 +0000
-Message-ID: <222605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gegl: add patch to pass test gegl_tile
+Date: Wed, 22 Mar 2023 20:11:12 +0000
+Message-ID: <222605.patch.26bb5c568a6e@nixpkgs.nixlore.dev>
+In-Reply-To: <222605@nixpkgs.nixlore.dev>
+References: <222605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222605/commits/26bb5c568a6e8d9be4b6d622c0ce37a137cf5238
 X-GitHub-Login: ErinvanderVeen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-gegl failed to build with me with an error during check phase. I noticed a recent commit to the repository that addresses it. This PR incorporates that commit into our nix expression to resolve this error.
-
-For: #218143 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested in combination with gnome-photos.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222605
-base-commit: df6e1552c0e7912a96a3f253345748fe2fc8f6f9
+ pkgs/development/libraries/gegl/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index ecf9090864dd..05424ece91b9 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , vala
+ , gobject-introspection
+@@ -47,6 +48,13 @@ stdenv.mkDerivation rec {
+     sha256 = "q6g6DLqmxW7cKeoi8ugXKVClO5bapRWSCD1ZIivd4C0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/f2f2cea219f2265e152e3308004dc98d2fd48f33.patch";
++      hash = "sha256-5GR8zHvuiH9eapPDnIEGr/ksYw6feKqMaJlmj83R4XY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     gettext
