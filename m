@@ -1,30 +1,30 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] k3s_1_23: remove
-Date: Wed, 22 Mar 2023 20:08:17 +0000
-Message-ID: <222604.patch.ead5dc433890@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] k3s_1_24: remove
+Date: Wed, 22 Mar 2023 20:08:18 +0000
+Message-ID: <222604.patch.9d5471ba0631@nixpkgs.nixlore.dev>
 In-Reply-To: <222604@nixpkgs.nixlore.dev>
 References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/ead5dc433890e8a25615502187f4236cb5a540ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/9d5471ba0631950710de45bba312e423bef46f47
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/k3s/1_23/chart-versions.nix       |  10 -
- .../networking/cluster/k3s/1_23/default.nix   | 331 ------------------
+ .../cluster/k3s/1_24/chart-versions.nix       |  10 -
+ .../networking/cluster/k3s/1_24/default.nix   | 329 ------------------
  pkgs/top-level/aliases.nix                    |   1 +
  pkgs/top-level/all-packages.nix               |   1 -
- 4 files changed, 1 insertion(+), 342 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix
- delete mode 100644 pkgs/applications/networking/cluster/k3s/1_23/default.nix
+ 4 files changed, 1 insertion(+), 340 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_24/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
 deleted file mode 100644
 index 8c40604d0f1c..000000000000
---- a/pkgs/applications/networking/cluster/k3s/1_23/chart-versions.nix
+--- a/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
 +++ /dev/null
 @@ -1,10 +0,0 @@
 -{
@@ -37,12 +37,12 @@ index 8c40604d0f1c..000000000000
 -        sha256 = "1rj0f0n0vgjcbzfwzhqmsd501i2f6vw145w9plbp8gwdyzmg2nc6";
 -    };
 -}
-diff --git a/pkgs/applications/networking/cluster/k3s/1_23/default.nix b/pkgs/applications/networking/cluster/k3s/1_23/default.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_24/default.nix b/pkgs/applications/networking/cluster/k3s/1_24/default.nix
 deleted file mode 100644
-index d19ae321ad65..000000000000
---- a/pkgs/applications/networking/cluster/k3s/1_23/default.nix
+index 8ead6e5fc82a..000000000000
+--- a/pkgs/applications/networking/cluster/k3s/1_24/default.nix
 +++ /dev/null
-@@ -1,331 +0,0 @@
+@@ -1,329 +0,0 @@
 -{ stdenv
 -, lib
 -, makeWrapper
@@ -73,8 +73,6 @@ index d19ae321ad65..000000000000
 -, pkgsBuildBuild
 -}:
 -
--with lib;
--
 -# k3s is a kinda weird derivation. One of the main points of k3s is the
 -# simplicity of it being one binary that can perform several tasks.
 -# However, when you have a good package manager (like nix), that doesn't
@@ -95,33 +93,33 @@ index d19ae321ad65..000000000000
 -# Those pieces of software we entirely ignore upstream's handling of, and just
 -# make sure they're in the path if desired.
 -let
--  k3sVersion = "1.23.16+k3s1";     # k3s git tag
--  k3sCommit = "64b0feeb36c2a26976a364a110f23ebcf971f976"; # k3s git commit at the above version
--  k3sRepoSha256 = "sha256-H6aaYa5OYAaD5hjSi8+RNXiP1zhRZCgKXQA6eU7AWBk=";
--  k3sVendorSha256 = "sha256-+xygljXp27NahsHSgoigMANBQCRwGFYwGHQEwlI9YsQ=";
+-  k3sVersion = "1.24.10+k3s1";     # k3s git tag
+-  k3sCommit = "546a94e9ae1c3be6f9c0dcde32a6e6672b035bc8"; # k3s git commit at the above version
+-  k3sRepoSha256 = "sha256-HfkGb3GtR2wQkVIze26aFh6A6W0fegr8ovpSel7oujQ=";
+-  k3sVendorSha256 = "sha256-YAerisDr/knlKPaO2fVMZA4FUpwshFmkpi3mJAmLqKM=";
 -
--  # Based on the traefik charts here: https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/scripts/download#L29-L32
--  # see also https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/manifests/traefik.yaml#L8-L16
+-  # Based on the traefik charts here: https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/download#L29-L32
+-  # see also https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/manifests/traefik.yaml#L8-L16
 -  # At the time of writing, there are two traefik charts, and that's it
 -  charts = import ./chart-versions.nix;
 -
--  # taken from ./scripts/version.sh VERSION_ROOT https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/scripts/version.sh#L54
+-  # taken from ./scripts/version.sh VERSION_ROOT https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/version.sh#L56
 -  k3sRootVersion = "0.12.1";
 -  k3sRootSha256 = "sha256-xCXbarWztnvW2xn3cGa84hie3OevVZeGEDWh+Uf3RBw=";
 -
--  # taken from ./scripts/version.sh VERSION_CNIPLUGINS https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/scripts/version.sh#L47
+-  # taken from ./scripts/version.sh VERSION_CNIPLUGINS https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/version.sh#L49
 -  k3sCNIVersion = "1.1.1-k3s1";
--  k3sCNISha256 = "sha256-1Br7s+iMtfiPjM0EcNPuFdSlp9dVPjSG1UGuiPUfq5I=";
+-  k3sCNISha256 = "14mb3zsqibj1sn338gjmsyksbm0mxv9p016dij7zidccx2rzn6nl";
 -
 -  # taken from go.mod, the 'github.com/containerd/containerd' line
 -  # run `grep github.com/containerd/containerd go.mod | head -n1 | awk '{print $4}'`
--  # https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/go.mod#L9
--  containerdVersion = "1.5.16-k3s2-1-22";
--  containerdSha256 = "sha256-PRrp05Jgx368Ox4hTC66lbCInWuex0OtAuCY4l8geqA=";
+-  # https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/go.mod#L10
+-  containerdVersion = "1.5.16-k3s1";
+-  containerdSha256 = "sha256-dxC44qE1A20Hd2j77Ir9Sla8xncttswWIuGGM/5FWi8=";
 -
 -  # run `grep github.com/kubernetes-sigs/cri-tools go.mod | head -n1 | awk '{print $4}'` in the k3s repo at the tag
--  # https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/go.mod#L19
--  criCtlVersion = "1.22.0-k3s1";
+-  # https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/go.mod#L18
+-  criCtlVersion = "1.24.0-k3s1";
 -
 -  baseMeta = k3s.meta;
 -
@@ -231,7 +229,7 @@ index d19ae321ad65..000000000000
 -    postInstall = ''
 -      mv $out/bin/server $out/bin/k3s
 -      pushd $out
--      # taken verbatim from https://github.com/k3s-io/k3s/blob/v1.23.16%2Bk3s1/scripts/build#L123-L131
+-      # taken verbatim from https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/build#L123-L131
 -      ln -s k3s ./bin/k3s-agent
 -      ln -s k3s ./bin/k3s-server
 -      ln -s k3s ./bin/k3s-etcd-snapshot
@@ -367,7 +365,7 @@ index d19ae321ad65..000000000000
 -    $out/bin/k3s --version | grep -F "v${k3sVersion}" >/dev/null
 -  '';
 -
--  # Fix-Me: Needs to be adapted specifically for 1.23
+-  # Fix-Me: Needs to be adapted specifically for 1.24
 -  # passthru.updateScript = ./update.sh;
 -
 -  passthru.tests = k3s.passthru.mkTests k3sVersion;
@@ -375,26 +373,26 @@ index d19ae321ad65..000000000000
 -  meta = baseMeta;
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d6108f66e25b..bd1230c513e6 100644
+index bd1230c513e6..5ca68b7c03ee 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -741,6 +741,7 @@ mapAliases ({
-   ### K ###
+@@ -742,6 +742,7 @@ mapAliases ({
  
    k3d = throw "k3d has been removed because it was broken and has seen no release since 2016"; # Added 2022-01-04
-+  k3s_1_23 = throw "k3s_1_23 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
+   k3s_1_23 = throw "k3s_1_23 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
++  k3s_1_24 = throw "k3s_1_24 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
    k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # Added 2020-11-06
    kafkacat = kcat; # Added 2021-10-07
    kbdKeymaps = throw "kbdKeymaps is not needed anymore since dvp and neo are now part of kbd"; # Added 2021-04-11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 679c5ff1ec78..96cb668ebed8 100644
+index 96cb668ebed8..9e6505292eef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -31137,7 +31137,6 @@ with pkgs;
  
    jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
  
--  k3s_1_23 = callPackage ../applications/networking/cluster/k3s/1_23 { };
-   k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
+-  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
    k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
    k3s_1_26 = callPackage ../applications/networking/cluster/k3s/1_26 { };
+   k3s = k3s_1_26;
