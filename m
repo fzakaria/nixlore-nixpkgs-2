@@ -1,15 +1,20 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "abhishekbiyala" <abhishekbiyala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
-Date: Wed, 22 Mar 2023 00:21:37 +0000
-Message-ID: <222376.c1478756583@nixpkgs.nixlore.dev>
-In-Reply-To: <222376@nixpkgs.nixlore.dev>
-References: <222376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tfupdate: init at 0.6.7
+Date: Wed, 22 Mar 2023 00:22:54 +0000
+Message-ID: <222288.rc1144110193@nixpkgs.nixlore.dev>
+In-Reply-To: <222288.rc1143354463@nixpkgs.nixlore.dev>
+References: <222288@nixpkgs.nixlore.dev> <222288.rc1143354463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1478756583
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222288#discussion_r1144110193
+X-GitHub-Login: abhishekbiyala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using https://api.github.com/repos/Scalr/terraform-provider-scalr/releases/latest - we can grab the `tag_name` attribute to get the version. Perhaps with jq.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1,4 +1,4 @@
+> -/* The top-level package collection of nixpkgs.
+> +/* The top-level package collection of nixpkgs./tfw
+
+fixed
