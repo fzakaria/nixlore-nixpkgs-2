@@ -1,28 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Wed, 22 Mar 2023 14:20:45 +0000
-Message-ID: <222254.rc1144892999@nixpkgs.nixlore.dev>
-In-Reply-To: <222254.rc1142820270@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev> <222254.rc1142820270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemtap: remove hack, fix build
+Date: Wed, 22 Mar 2023 14:21:02 +0000
+Message-ID: <222522.merged.1679494862@nixpkgs.nixlore.dev>
+In-Reply-To: <222522@nixpkgs.nixlore.dev>
+References: <222522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1144892999
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222522
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-> @@ -0,0 +1,45 @@
-> +{ lib
-> +, python3
-> +, fetchFromGitHub
-> +}:
-> +
-> +with python3.pkgs;
-> +
-> +buildPythonPackage rec {
-
-@jtojnar I changed this in the latest commit. Looks like either would have worked, but buildPythonApplication is more appropriate. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function-buildpythonapplication-function
-
-Can you review this PR, please?
+Merged into master as 396918ad019dc1f84fa65d3c548bc9c22f84a73b.
