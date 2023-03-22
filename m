@@ -1,47 +1,31 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/80] mpdevil: 1.10.1 -> 1.10.2
-Date: Wed, 22 Mar 2023 09:06:12 +0000
-Message-ID: <222506.patch.f518c0c09992@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/80] ocamlPackages.uecc: use Dune 3
+Date: Wed, 22 Mar 2023 09:06:13 +0000
+Message-ID: <222506.patch.b34716334fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/f518c0c099921465d40a4ceb1aac392663d6cc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/b34716334fd4def65a7394890938cce201cdc166
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add self to maintainers
 ---
- pkgs/applications/audio/mpdevil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/uecc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/audio/mpdevil/default.nix b/pkgs/applications/audio/mpdevil/default.nix
-index 394812a586b8..35fe314958c7 100644
---- a/pkgs/applications/audio/mpdevil/default.nix
-+++ b/pkgs/applications/audio/mpdevil/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/ocaml-modules/uecc/default.nix b/pkgs/development/ocaml-modules/uecc/default.nix
+index efb86d862476..1185977132dd 100644
+--- a/pkgs/development/ocaml-modules/uecc/default.nix
++++ b/pkgs/development/ocaml-modules/uecc/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "uecc";
+   version = "0.4";
  
- python3Packages.buildPythonApplication rec {
-   pname = "mpdevil";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "SoongNoonien";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-w31e8cJvdep/ZzmDBCfdCZotrPunQBl1cTTWjs3sE1w=";
-+    sha256 = "sha256-zLCL64yX7i/mtUf8CkgrSwb6zZ7vhR1Dw8eUH/vgFT4=";
-   };
- 
-   format = "other";
-@@ -50,6 +50,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/SoongNoonien/mpdevil";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ apfelkuchen6 ];
-   };
- }
++  duneVersion = "3";
++
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "ocaml-uecc";
