@@ -1,48 +1,79 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] k3s_1_24: remove
-Date: Wed, 22 Mar 2023 20:08:18 +0000
-Message-ID: <222604.patch.9d5471ba0631@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] k3s_1_25: remove
+Date: Wed, 22 Mar 2023 20:08:19 +0000
+Message-ID: <222604.patch.32fdde110a80@nixpkgs.nixlore.dev>
 In-Reply-To: <222604@nixpkgs.nixlore.dev>
 References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/9d5471ba0631950710de45bba312e423bef46f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/32fdde110a806eae582a536ec38aed26e8c55728
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/k3s/1_24/chart-versions.nix       |  10 -
- .../networking/cluster/k3s/1_24/default.nix   | 329 ------------------
+ ...d-strip-downloading-just-package-CRD.patch |  41 ---
+ .../networking/cluster/k3s/1_25/default.nix   | 333 ------------------
  pkgs/top-level/aliases.nix                    |   1 +
  pkgs/top-level/all-packages.nix               |   1 -
- 4 files changed, 1 insertion(+), 340 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
- delete mode 100644 pkgs/applications/networking/cluster/k3s/1_24/default.nix
+ 4 files changed, 1 insertion(+), 375 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_25/0001-script-download-strip-downloading-just-package-CRD.patch
+ delete mode 100644 pkgs/applications/networking/cluster/k3s/1_25/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_25/0001-script-download-strip-downloading-just-package-CRD.patch b/pkgs/applications/networking/cluster/k3s/1_25/0001-script-download-strip-downloading-just-package-CRD.patch
 deleted file mode 100644
-index 8c40604d0f1c..000000000000
---- a/pkgs/applications/networking/cluster/k3s/1_24/chart-versions.nix
+index 115fd6824772..000000000000
+--- a/pkgs/applications/networking/cluster/k3s/1_25/0001-script-download-strip-downloading-just-package-CRD.patch
 +++ /dev/null
-@@ -1,10 +0,0 @@
--{
--    traefik-crd  = {
--        url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-20.3.1+up20.3.0.tgz";
--        sha256 = "1775vjldvqvhzdbzanxhbaqbmkih09yb91im651q8bc7z5sb9ckn";
--    };
--    traefik = {
--        url = "https://k3s.io/k3s-charts/assets/traefik/traefik-20.3.1+up20.3.0.tgz";
--        sha256 = "1rj0f0n0vgjcbzfwzhqmsd501i2f6vw145w9plbp8gwdyzmg2nc6";
--    };
--}
-diff --git a/pkgs/applications/networking/cluster/k3s/1_24/default.nix b/pkgs/applications/networking/cluster/k3s/1_24/default.nix
+@@ -1,41 +0,0 @@
+-From 6f53bd36a40da4c71486e3b79f6e32d53d6eea5d Mon Sep 17 00:00:00 2001
+-From: Euan Kemp <euank@euank.com>
+-Date: Thu, 3 Feb 2022 23:50:40 -0800
+-Subject: [PATCH 2/2] scrips/download: strip downloading, just package CRD
+-
+-The CRD packaging is a complicated set of commands, so let's reuse it.
+----
+- scripts/download | 10 ++--------
+- 1 file changed, 2 insertions(+), 8 deletions(-)
+-
+-diff --git a/scripts/download b/scripts/download
+-index 5effc0562a..82361803ee 100755
+---- a/scripts/download
+-+++ b/scripts/download
+-@@ -24,12 +24,6 @@ rm -rf ${CONTAINERD_DIR}
+- mkdir -p ${CHARTS_DIR}
+- mkdir -p ${DATA_DIR}
+- 
+--curl --compressed -sfL https://github.com/k3s-io/k3s-root/releases/download/${VERSION_ROOT}/k3s-root-${ARCH}.tar | tar xf - --exclude=bin/socat
+--
+--git clone --single-branch --branch=${VERSION_RUNC} --depth=1 https://github.com/opencontainers/runc ${RUNC_DIR}
+--
+--git clone --single-branch --branch=${VERSION_CONTAINERD} --depth=1 https://github.com/k3s-io/containerd ${CONTAINERD_DIR}
+--
+- setup_tmp() {
+-     TMP_DIR=$(mktemp -d --tmpdir=${CHARTS_DIR})
+-     cleanup() {
+-@@ -44,8 +38,8 @@ setup_tmp() {
+- 
+- download_and_package_traefik () {
+-   echo "Downloading Traefik Helm chart from ${TRAEFIK_URL}"
+--  curl -sfL ${TRAEFIK_URL} -o ${TMP_DIR}/${TRAEFIK_FILE}
+--  code=$?
+-+  # nixpkgs: copy in our known traefik chart instead
+-+  cp $TRAEFIK_CHART_FILE ${TMP_DIR}/${TRAEFIK_FILE}
+- 
+-   if [ $code -ne 0 ]; then
+-     echo "Error: Failed to download Traefik Helm chart!"
+--- 
+-2.34.1
+-
+diff --git a/pkgs/applications/networking/cluster/k3s/1_25/default.nix b/pkgs/applications/networking/cluster/k3s/1_25/default.nix
 deleted file mode 100644
-index 8ead6e5fc82a..000000000000
---- a/pkgs/applications/networking/cluster/k3s/1_24/default.nix
+index 25234f1d4423..000000000000
+--- a/pkgs/applications/networking/cluster/k3s/1_25/default.nix
 +++ /dev/null
-@@ -1,329 +0,0 @@
+@@ -1,333 +0,0 @@
 -{ stdenv
 -, lib
 -, makeWrapper
@@ -69,8 +100,8 @@ index 8ead6e5fc82a..000000000000
 -, yq-go
 -, sqlite
 -, nixosTests
--, k3s
 -, pkgsBuildBuild
+-, k3s
 -}:
 -
 -# k3s is a kinda weird derivation. One of the main points of k3s is the
@@ -93,33 +124,31 @@ index 8ead6e5fc82a..000000000000
 -# Those pieces of software we entirely ignore upstream's handling of, and just
 -# make sure they're in the path if desired.
 -let
--  k3sVersion = "1.24.10+k3s1";     # k3s git tag
--  k3sCommit = "546a94e9ae1c3be6f9c0dcde32a6e6672b035bc8"; # k3s git commit at the above version
--  k3sRepoSha256 = "sha256-HfkGb3GtR2wQkVIze26aFh6A6W0fegr8ovpSel7oujQ=";
--  k3sVendorSha256 = "sha256-YAerisDr/knlKPaO2fVMZA4FUpwshFmkpi3mJAmLqKM=";
+-  k3sVersion = "1.25.3+k3s1";     # k3s git tag
+-  k3sCommit = "f2585c1671b31b4b34bddbb3bf4e7d69662b0821"; # k3s git commit at the above version
+-  k3sRepoSha256 = "0zwf3iwjcidx14zw36s1hr0q8wmmbfc0rfqwd7fmpjq597h8zkms";
+-  k3sVendorSha256 = "sha256-U67tJRGqPFk5AfRe7I50zKGC9HJ2oh+iI/C7qF/76BQ=";
 -
--  # Based on the traefik charts here: https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/download#L29-L32
--  # see also https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/manifests/traefik.yaml#L8-L16
--  # At the time of writing, there are two traefik charts, and that's it
--  charts = import ./chart-versions.nix;
+-  # taken from ./manifests/traefik.yaml, extracted from '.spec.chart' https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/download#L9
+-  # The 'patch' and 'minor' versions are currently hardcoded as single digits only, so ignore the trailing two digits. Weird, I know.
+-  traefikChartVersion = "12.0.0";
+-  traefikChartSha256 = "1sqmi71fi3ad5dh5fmsp9mv80x6pkgqwi4r9fr8l6i9sdnai6f1a";
 -
--  # taken from ./scripts/version.sh VERSION_ROOT https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/version.sh#L56
--  k3sRootVersion = "0.12.1";
--  k3sRootSha256 = "sha256-xCXbarWztnvW2xn3cGa84hie3OevVZeGEDWh+Uf3RBw=";
+-  # taken from ./scripts/version.sh VERSION_ROOT https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/version.sh#L47
+-  k3sRootVersion = "0.11.0";
+-  k3sRootSha256 = "016n56vi09xkvjph7wgzb2m86mhd5x65fs4d11pmh20hl249r620";
 -
--  # taken from ./scripts/version.sh VERSION_CNIPLUGINS https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/version.sh#L49
+-  # taken from ./scripts/version.sh VERSION_CNIPLUGINS https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/version.sh#L45
 -  k3sCNIVersion = "1.1.1-k3s1";
 -  k3sCNISha256 = "14mb3zsqibj1sn338gjmsyksbm0mxv9p016dij7zidccx2rzn6nl";
 -
 -  # taken from go.mod, the 'github.com/containerd/containerd' line
 -  # run `grep github.com/containerd/containerd go.mod | head -n1 | awk '{print $4}'`
--  # https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/go.mod#L10
--  containerdVersion = "1.5.16-k3s1";
--  containerdSha256 = "sha256-dxC44qE1A20Hd2j77Ir9Sla8xncttswWIuGGM/5FWi8=";
+-  containerdVersion = "1.5.13-k3s2";
+-  containerdSha256 = "1pfr2ji4aij9js90gf4a3hqnhyw5hshcjdccm62l700j68gs5z97";
 -
 -  # run `grep github.com/kubernetes-sigs/cri-tools go.mod | head -n1 | awk '{print $4}'` in the k3s repo at the tag
--  # https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/go.mod#L18
--  criCtlVersion = "1.24.0-k3s1";
+-  criCtlVersion = "1.25.0-k3s1";
 -
 -  baseMeta = k3s.meta;
 -
@@ -141,9 +170,10 @@ index 8ead6e5fc82a..000000000000
 -  ];
 -
 -  # bundled into the k3s binary
--  traefikChart = fetchurl charts.traefik;
--  traefik-crdChart = fetchurl charts.traefik-crd;
--
+-  traefikChart = fetchurl {
+-    url = "https://helm.traefik.io/traefik/traefik-${traefikChartVersion}.tgz";
+-    sha256 = traefikChartSha256;
+-  };
 -  # so, k3s is a complicated thing to package
 -  # This derivation attempts to avoid including any random binaries from the
 -  # internet. k3s-root is _mostly_ binaries built to be bundled in k3s (which
@@ -229,13 +259,12 @@ index 8ead6e5fc82a..000000000000
 -    postInstall = ''
 -      mv $out/bin/server $out/bin/k3s
 -      pushd $out
--      # taken verbatim from https://github.com/k3s-io/k3s/blob/v1.24.10%2Bk3s1/scripts/build#L123-L131
+-      # taken verbatim from https://github.com/k3s-io/k3s/blob/v1.23.3%2Bk3s1/scripts/build#L105-L113
 -      ln -s k3s ./bin/k3s-agent
 -      ln -s k3s ./bin/k3s-server
 -      ln -s k3s ./bin/k3s-etcd-snapshot
 -      ln -s k3s ./bin/k3s-secrets-encrypt
 -      ln -s k3s ./bin/k3s-certificate
--      ln -s k3s ./bin/k3s-completion
 -      ln -s k3s ./bin/kubectl
 -      ln -s k3s ./bin/crictl
 -      ln -s k3s ./bin/ctr
@@ -267,6 +296,10 @@ index 8ead6e5fc82a..000000000000
 -
 -  src = k3sRepo;
 -  vendorSha256 = k3sVendorSha256;
+-
+-  patches = [
+-    ./0001-script-download-strip-downloading-just-package-CRD.patch
+-  ];
 -
 -  postPatch = ''
 -    # Nix prefers dynamically linked binaries over static binary.
@@ -336,9 +369,11 @@ index 8ead6e5fc82a..000000000000
 -    ln -vsf ${k3sContainerd}/bin/* ./bin/
 -    rsync -a --no-perms --chmod u=rwX ${k3sRoot}/etc/ ./etc/
 -    mkdir -p ./build/static/charts
--
--    cp ${traefikChart} ./build/static/charts
--    cp ${traefik-crdChart} ./build/static/charts
+-    # Note, upstream's chart has a 00 suffix. This seems to not matter though, so we're ignoring that naming detail.
+-    export TRAEFIK_CHART_FILE=${traefikChart}
+-    # place the traefik chart using their code since it's complicated
+-    # We trim the actual download, see patches
+-    ./scripts/download
 -
 -    export ARCH=$GOARCH
 -    export DRONE_TAG="v${k3sVersion}"
@@ -365,7 +400,7 @@ index 8ead6e5fc82a..000000000000
 -    $out/bin/k3s --version | grep -F "v${k3sVersion}" >/dev/null
 -  '';
 -
--  # Fix-Me: Needs to be adapted specifically for 1.24
+-  # Fix-Me: Needs to be adapted specifically for 1.25
 -  # passthru.updateScript = ./update.sh;
 -
 -  passthru.tests = k3s.passthru.mkTests k3sVersion;
@@ -373,26 +408,26 @@ index 8ead6e5fc82a..000000000000
 -  meta = baseMeta;
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bd1230c513e6..5ca68b7c03ee 100644
+index 5ca68b7c03ee..5c127962ef06 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -742,6 +742,7 @@ mapAliases ({
- 
+@@ -743,6 +743,7 @@ mapAliases ({
    k3d = throw "k3d has been removed because it was broken and has seen no release since 2016"; # Added 2022-01-04
    k3s_1_23 = throw "k3s_1_23 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
-+  k3s_1_24 = throw "k3s_1_24 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
+   k3s_1_24 = throw "k3s_1_24 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
++  k3s_1_25 = throw "k3s_1_25 has been deprecated in favor of the latest stable version"; # Added 2023-04-29
    k9copy = throw "k9copy has been removed from nixpkgs, as there is no upstream activity"; # Added 2020-11-06
    kafkacat = kcat; # Added 2021-10-07
    kbdKeymaps = throw "kbdKeymaps is not needed anymore since dvp and neo are now part of kbd"; # Added 2021-04-11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96cb668ebed8..9e6505292eef 100644
+index 9e6505292eef..fb9612186533 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -31137,7 +31137,6 @@ with pkgs;
  
    jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
  
--  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
-   k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
+-  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
    k3s_1_26 = callPackage ../applications/networking/cluster/k3s/1_26 { };
    k3s = k3s_1_26;
+ 
