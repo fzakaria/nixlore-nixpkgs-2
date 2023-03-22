@@ -1,91 +1,87 @@
 From: "Sven Friedrich" <sven@autumnal.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] updfparser: init at unstable-2023-01-10
-Date: Wed, 22 Mar 2023 13:02:05 +0000
-Message-ID: <222537.patch.958836a059a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libgourou: init at 0.8.1
+Date: Wed, 22 Mar 2023 13:02:06 +0000
+Message-ID: <222537.patch.4e637df751af@nixpkgs.nixlore.dev>
 In-Reply-To: <222537@nixpkgs.nixlore.dev>
 References: <222537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537/commits/958836a059a136118769bc1f0b411548f5e062f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537/commits/4e637df751af873db0a4ea05599a03f186bb6efc
 X-GitHub-Login: sevenautumns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  9 ++++++
- .../libraries/updfparser/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/updfparser/default.nix
+ .../libraries/libgourou/default.nix           | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/libraries/libgourou/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 18343ccaee4f..e9ecf0a3ea01 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1469,6 +1469,15 @@
-     githubId = 12958979;
-     name = "Mika Naylor";
-   };
-+  autumnal = {
-+    name = "Sven Friedrich";
-+    email = "sven@autumnal.de";
-+    github = "sevenautumns";
-+    githubId = 20627275;
-+    keys = [{
-+      fingerprint = "6A2E 7FDD 1037 11A8 B996  E28E B051 064E 2FCA B71B";
-+    }];
-+  };
-   avakhrenev = {
-     email = "avakhrenev@gmail.com";
-     github = "avakhrenev";
-diff --git a/pkgs/development/libraries/updfparser/default.nix b/pkgs/development/libraries/updfparser/default.nix
+diff --git a/pkgs/development/libraries/libgourou/default.nix b/pkgs/development/libraries/libgourou/default.nix
 new file mode 100644
-index 000000000000..1eae1782b77c
+index 000000000000..2d1b90675590
 --- /dev/null
-+++ b/pkgs/development/libraries/updfparser/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchzip }:
++++ b/pkgs/development/libraries/libgourou/default.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, fetchzip, pugixml, updfparser, curl, openssl, libzip
++, installShellFiles }:
 +
 +stdenv.mkDerivation rec {
-+  name = "updfparser";
-+  version = "unstable-2023-01-10";
-+  rev = "a421098092ba600fb1686a7df8fc58cd67429f59";
++  name = "libgourou";
++  version = "0.8.1";
 +
 +  src = fetchzip {
-+    url = "https://indefero.soutade.fr/p/updfparser/source/download/${rev}/";
-+    sha256 = "sha256-Kt1QDj7E0GaT615kJW2MQKF9BeU5U7/95TQKODpxgNI=";
++    url = "https://indefero.soutade.fr/p/${name}/source/download/v${version}/";
++    sha256 = "sha256-X56K4z1+k62Q9pxnN8kx35oc7+uJJN/o/tpnKx1FjwE=";
 +    extension = "zip";
 +  };
++
++  postPatch = ''
++    patchShebangs scripts/setup.sh
++  '';
++
++  postConfigure = ''
++    mkdir lib
++    ln -s ${updfparser}/lib lib/updfparser
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = [ pugixml updfparser curl openssl libzip ];
 +
 +  makeFlags = [ "BUILD_STATIC=1" "BUILD_SHARED=1" ];
 +
 +  installPhase = ''
 +    runHook preInstall
-+    install -Dt $out/include include/*.h
-+    install -Dt $out/lib libupdfparser.so
-+    install -Dt $out/lib libupdfparser.a
++    install -Dt $out/include include/libgourou*.h
++    install -Dt $out/lib libgourou.so
++    install -Dt $out/lib libgourou.so.${version}
++    install -Dt $out/lib libgourou.a
++    install -Dt $out/bin utils/acsmdownloader
++    install -Dt $out/bin utils/adept_{activate,loan_mgt,remove}
++    installManPage utils/man/*.1
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "A very simple PDF parser";
-+    homepage = "https://indefero.soutade.fr/p/updfparser";
++    description = "Implementation of Adobe's ADEPT protocol for ePub/PDF DRM";
++    homepage = "https://indefero.soutade.fr/p/libgourou";
 +    license = licenses.lgpl3Plus;
 +    maintainers = with maintainers; [ autumnal ];
 +    platforms = platforms.all;
++    broken = stdenv.isDarwin;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc1a1c14e145..dd309fddce15 100644
+index dd309fddce15..38638bf9bfa7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23904,6 +23904,8 @@ with pkgs;
+@@ -21347,6 +21347,8 @@ with pkgs;
  
-   unicon-lang = callPackage ../development/interpreters/unicon-lang { };
+   libgnurl = callPackage ../development/libraries/libgnurl { };
  
-+  updfparser = callPackage ../development/libraries/updfparser { };
++  libgourou = callPackage ../development/libraries/libgourou { };
 +
-   tsocks = callPackage ../development/libraries/tsocks { };
+   libgringotts = callPackage ../development/libraries/libgringotts { };
  
-   unixODBC = callPackage ../development/libraries/unixODBC { };
+   libgrss = callPackage ../development/libraries/libgrss {
