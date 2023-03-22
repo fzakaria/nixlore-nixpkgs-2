@@ -1,23 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2023-02-27
-Date: Wed, 22 Mar 2023 12:43:16 +0000
-Message-ID: <218614.rc1144749894@nixpkgs.nixlore.dev>
-In-Reply-To: <218614.rc1144529139@nixpkgs.nixlore.dev>
-References: <218614@nixpkgs.nixlore.dev> <218614.rc1144529139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Wed, 22 Mar 2023 20:10:06 +0000
+Message-ID: <218870.rc1145355749@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1144394593@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1144394593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218614#discussion_r1144749894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1145355749
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -12,14 +12,14 @@ buildPythonPackage rec {
->    pname = "blis";
->    # Do not update to BLIS 0.9.x until the following issue is resolved:
->    # https://github.com/explosion/thinc/issues/771#issuecomment-1255825935
-> -  version = "0.7.9";
-> +  version = "0.9.1";
+> diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+> @@ -1,4 +1,4 @@
+> -{lib, stdenv, fetchurl, ant, jre, jdk}:
+> +{lib, stdenv, fetchurl, ant, jre, jdk, ...}:
 
-Feel free to set `passthru.skipBulkUpdate` until that is resolved.
+leftover - rolled it back [c2d2e82](https://github.com/NixOS/nixpkgs/pull/218870/commits/c2d2e8272acad408deb0c66a7b03d67b9f602dfe)
