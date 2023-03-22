@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.twentemilieu: update disabled
-Date: Wed, 22 Mar 2023 19:19:48 +0000
-Message-ID: <222596.patch.ab302b53cc52@nixpkgs.nixlore.dev>
-In-Reply-To: <222596@nixpkgs.nixlore.dev>
-References: <222596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: accept non-\w* filenames
+Date: Wed, 22 Mar 2023 19:20:14 +0000
+Message-ID: <222557.rc1145298180@nixpkgs.nixlore.dev>
+In-Reply-To: <222557.rc1145223813@nixpkgs.nixlore.dev>
+References: <222557@nixpkgs.nixlore.dev> <222557.rc1145223813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222596/commits/ab302b53cc52cad8c8d3597ca6383ebc1f3c50e5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222557#discussion_r1145298180
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twentemilieu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -737,9 +737,10 @@ def connect(self) -> None:
+> [...]
+>      def screenshot(self, filename: str) -> None:
+> -        word_pattern = re.compile(r"^\w+$")
+> -        if word_pattern.match(filename):
+> -            filename = os.path.join(self.out_dir, f"{filename}.png")
+> +        if "." not in filename:
+> +            filename += ".png"
+> +        if "/" not in filename:
+> +            filename = os.path.join(self.out_dir, filename)
 
-diff --git a/pkgs/development/python-modules/twentemilieu/default.nix b/pkgs/development/python-modules/twentemilieu/default.nix
-index 165a8fe0ff56..aa91f01686c7 100644
---- a/pkgs/development/python-modules/twentemilieu/default.nix
-+++ b/pkgs/development/python-modules/twentemilieu/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "1.0.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
+I assume there's a reason it's possible to use a path that isn't in `out_dir`? Like maybe you want to use a different output?  Otherwise there's no reason for the code having been this way to begin with.
