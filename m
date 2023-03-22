@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
-Date: Wed, 22 Mar 2023 20:31:22 +0000
-Message-ID: <222372.c1480222037@nixpkgs.nixlore.dev>
-In-Reply-To: <222372@nixpkgs.nixlore.dev>
-References: <222372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] newlib: improve the nano version
+Date: Wed, 22 Mar 2023 20:34:43 +0000
+Message-ID: <222401.rc1145380605@nixpkgs.nixlore.dev>
+In-Reply-To: <222401.rc1144045136@nixpkgs.nixlore.dev>
+References: <222401@nixpkgs.nixlore.dev> <222401.rc1144045136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#issuecomment-1480222037
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222401#discussion_r1145380605
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also needs a manual backport (i.e. backport pf `pkgs.nextcloud26`), but without the breaking stuff (i.e. changed defaults). Happy to take care of that soonisherer (what's it called if it's soon, but after the soonish from the latest comment? :thinking: )
+> diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
+> @@ -45,8 +54,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    )
+> +  '';
+> +
+>    passthru = {
+>      incdir = "/${stdenv.targetPlatform.config}/include";
+>      libdir = "/${stdenv.targetPlatform.config}/lib";
+>    };
+> -}
+
+added meta
