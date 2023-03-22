@@ -1,48 +1,90 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/80]_ocamlPackages.gen:_1.0_=E2=86=92_1.1?=
-Date: Wed, 22 Mar 2023 09:05:59 +0000
-Message-ID: <222506.patch.5350e7282db3@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/80] httplz: 1.12.5 -> 1.12.6
+Date: Wed, 22 Mar 2023 09:06:00 +0000
+Message-ID: <222506.patch.8ade2218efcb@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/5350e7282db35f6ece665906b36bce84277a550f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/8ade2218efcb5077bc730012929b9e6eb835a1e9
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gen/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/httplz/default.nix | 22 +++++-----------------
+ pkgs/top-level/all-packages.nix          |  4 +---
+ 2 files changed, 6 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gen/default.nix b/pkgs/development/ocaml-modules/gen/default.nix
-index ee932bffd5e6..86dbc61f6faf 100644
---- a/pkgs/development/ocaml-modules/gen/default.nix
-+++ b/pkgs/development/ocaml-modules/gen/default.nix
-@@ -1,22 +1,21 @@
- { lib, buildDunePackage, fetchFromGitHub, ocaml
--, dune-configurator
- , seq
- , qcheck, ounit2
+diff --git a/pkgs/tools/networking/httplz/default.nix b/pkgs/tools/networking/httplz/default.nix
+index d32792149974..db2663bc54c9 100644
+--- a/pkgs/tools/networking/httplz/default.nix
++++ b/pkgs/tools/networking/httplz/default.nix
+@@ -1,37 +1,26 @@
+ { lib
+ , rustPlatform
+ , fetchCrate
+-, fetchpatch
+ , installShellFiles
+ , makeWrapper
+ , pkg-config
+ , ronn
+ , openssl
+ , stdenv
+-, libiconv
+-, Security
++, darwin
  }:
  
- buildDunePackage rec {
--  version = "1.0";
-+  version = "1.1";
-   pname = "gen";
-   minimalOCamlVersion = "4.03";
-+  duneVersion = "3";
+ rustPlatform.buildRustPackage rec {
+   pname = "httplz";
+-  version = "1.12.5";
++  version = "1.12.6";
  
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = "gen";
-     rev = "v${version}";
--    hash = "sha256-YWoVcl2TQoMIgU1LoKL16ia31zJjwAMwuphtSXnhtvw=";
-+    hash = "sha256-ZytPPGhmt/uANaSgkgsUBOwyQ9ka5H4J+5CnJpEdrNk=";
+   src = fetchCrate {
+     inherit version;
+     pname = "https";
+-    sha256 = "sha256-+nCqMTLrBYNQvoKo1PzkyzRCkKdlE88+NYoJcIlAJts=";
++    sha256 = "sha256-qkhou4Rmv31zwyL8aM7U0YUZwOb3KQMHdOQsOrRI1TA=";
    };
  
--  buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ seq ];
-   checkInputs = [ qcheck ounit2 ];
+-  patches = [
+-    # https://github.com/thecoshman/http/pull/151
+-    (fetchpatch {
+-      name = "fix-rust-1.65-compile.patch";
+-      url = "https://github.com/thecoshman/http/commit/6e4c8e97cce09d0d18d4936f90aa643659d813fc.patch";
+-      hash = "sha256-mXclXfp2Nzq6Pr9VFmxiOzECGZEQRNOAcXoKhiOyuFs=";
+-    })
+-  ];
+-
+-  cargoSha256 = "sha256-odiVIfNJPpagoASnYvdOosHXa37gbQM8Zmvtnao0pAs=";
++  cargoSha256 = "sha256-BuNCKtK9ePV0d9o/DlW098Y4DWTIl0YKyryXMv09Woc=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -41,8 +30,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
+-    libiconv
+-    Security
++    darwin.apple_sdk.frameworks.Security
+   ];
+ 
+   cargoBuildFlags = [ "--bin" "httplz" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db2f3cb8a31a..4ebb957f2052 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8454,9 +8454,7 @@ with pkgs;
+ 
+   httping = callPackage ../tools/networking/httping { };
+ 
+-  httplz = callPackage ../tools/networking/httplz {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  httplz = callPackage ../tools/networking/httplz { };
+ 
+   httpfs2 = callPackage ../tools/filesystems/httpfs { };
  
