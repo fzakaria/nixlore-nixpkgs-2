@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fst: 0.4.2 -> 0.4.3
-Date: Wed, 22 Mar 2023 02:11:31 +0000
-Message-ID: <222454.patch.00bf4e5a9b23@nixpkgs.nixlore.dev>
-In-Reply-To: <222454@nixpkgs.nixlore.dev>
-References: <222454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbox: Apply crash fix for GLib 2.76
+Date: Wed, 22 Mar 2023 02:17:15 +0000
+Message-ID: <222202.c1478829779@nixpkgs.nixlore.dev>
+In-Reply-To: <222202@nixpkgs.nixlore.dev>
+References: <222202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222454/commits/00bf4e5a9b234bcecfc79a7fbbdd34ba026f3010
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222202#issuecomment-1478829779
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/fst/default.nix b/pkgs/tools/text/fst/default.nix
-index fbd81fbbdbd9..d08d29376b74 100644
---- a/pkgs/tools/text/fst/default.nix
-+++ b/pkgs/tools/text/fst/default.nix
-@@ -7,15 +7,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fst";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "fst-bin";
--    sha256 = "sha256-m9JDVHy+o4RYLGkYnhOpTuLyJjXtOwwl2SQpzRuz1m0=";
-+    sha256 = "sha256-x2rvLMOhatMWU2u5GAdpYy2uuwZLi3apoE6aaTF+M1g=";
-   };
- 
--  cargoSha256 = "sha256-RMjNk8tE7AYBYgys4IjCCfgPdDgwbYVmrWpWNBOf70E=";
-+  cargoHash = "sha256-yTbEaw+BbjVks3j7/b75kGoUjVftLaVYvYIdI/bbfdk=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
- 
+Tested on this branch & cherry-picked to gnome.
