@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
-Date: Wed, 22 Mar 2023 11:47:22 +0000
-Message-ID: <222376.c1479412341@nixpkgs.nixlore.dev>
-In-Reply-To: <222376@nixpkgs.nixlore.dev>
-References: <222376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhdl-ls: init at 0.64.0
+Date: Wed, 22 Mar 2023 11:56:36 +0000
+Message-ID: <222395.c1479422271@nixpkgs.nixlore.dev>
+In-Reply-To: <222395@nixpkgs.nixlore.dev>
+References: <222395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1479412341
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222395#issuecomment-1479422271
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I said earlier, I'm happy to be the maintainer of my changes.
-
-And as I said earlier, I'll end up having to maintain it regardless.
+Commit name: `vhdl-ls` (because that is the package name at top-level)
