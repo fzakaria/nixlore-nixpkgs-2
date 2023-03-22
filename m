@@ -1,44 +1,42 @@
-From: "Dave Nicponski" <dave.nicponski@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabula: pin jre version
-Date: Wed, 22 Mar 2023 18:15:44 +0000
-Message-ID: <222581.patch.5087747ec43a@nixpkgs.nixlore.dev>
-In-Reply-To: <222581@nixpkgs.nixlore.dev>
-References: <222581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
+Date: Wed, 22 Mar 2023 18:16:26 +0000
+Message-ID: <222582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581/commits/5087747ec43acf8e245bb8d6b6c75901ba4213b4
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packaged (latest) release of `tabula` is quite old, and bundles a very
-old version of `jruby` which is incapable of running on modern JREs.
+###### Description of changes
 
-See https://github.com/tabulapdf/tabula/blob/v1.2.1/.ruby-version#L1 for package version, and
-https://github.com/tabulapdf/tabula/blob/master/.ruby-version#L1 for current (but unpackaged)
-version.
+Add a package.
 
-The `jruby` bug which prevents use on modern JREs was apparently fixed in version 9.2.8.0
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@cfhammill
+
 ---
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93ce980bee16..8690021069bd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33651,7 +33651,12 @@ with pkgs;
- 
-   taskjuggler = callPackage ../applications/misc/taskjuggler { };
- 
--  tabula = callPackage ../applications/misc/tabula { };
-+  tabula = callPackage ../applications/misc/tabula {
-+    # Bundled jruby version in "latest" release won't run on modern JRE
-+    # https://github.com/jruby/jruby/pull/5731
-+    # https://github.com/tabulapdf/tabula/blob/v1.2.1/.ruby-version#L1
-+    jre = jre8;
-+  };
- 
-   tabula-java = callPackage ../applications/misc/tabula-java { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/222582
+base-commit: 3d4dead3d5b4ac521cd0f959f6f17ec48e4b68ef
