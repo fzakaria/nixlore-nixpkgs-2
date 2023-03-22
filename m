@@ -1,42 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.bigstring: use Dune 3 & fix for OCaml 5
-Date: Wed, 22 Mar 2023 05:15:33 +0000
-Message-ID: <222474.patch.8ede16564f54@nixpkgs.nixlore.dev>
-In-Reply-To: <222474@nixpkgs.nixlore.dev>
-References: <222474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtbase: add patch to fix handling of variable fonts
+Date: Wed, 22 Mar 2023 05:18:07 +0000
+Message-ID: <222311.rc1144238280@nixpkgs.nixlore.dev>
+In-Reply-To: <222311.patch.f4385d6010a6@nixpkgs.nixlore.dev>
+References: <222311@nixpkgs.nixlore.dev> <222311.patch.f4385d6010a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222474/commits/8ede16564f5479675b60cd3a82a2a59edb0c2184
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222311#discussion_r1144238280
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/bigstring/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/noto-fonts-cjk-qt-default-weight.nix b/nixos/tests/noto-fonts-cjk-qt-default-weight.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  meta.maintainers = with lib.maintainers; [ oxalica ];
+> +
+> +  nodes.machine = {
+> +    imports = [ ./common/x11.nix ];
+> +    fonts = {
+> +      enableDefaultFonts = false;
+> +      fonts = [ pkgs.noto-fonts-cjk-sans ];
+> +      fontconfig.defaultFonts.sansSerif = [ "Noto Sans CJK SC Regular" ];
 
-diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
-index f966e0b90b1b..650522363d31 100644
---- a/pkgs/development/ocaml-modules/bigstring/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstring/default.nix
-@@ -1,12 +1,16 @@
--{ lib, fetchFromGitHub, buildDunePackage }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml }:
- 
- buildDunePackage rec {
-   pname = "bigstring";
-   version = "0.3";
- 
--  useDune2 = true;
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.03";
- 
--  minimumOCamlVersion = "4.03";
-+  # Ensure compatibility with OCaml ≥ 5.0
-+  preConfigure = lib.optional (lib.versionAtLeast ocaml.version "4.08") ''
-+    substituteInPlace src/dune --replace '(libraries bytes bigarray)' ""
-+  '';
- 
-   src = fetchFromGitHub {
-     owner = "c-cube";
+```suggestion
+```
+
+Seems I forget to remove this. The script below doesn't use "default fonts" now.
