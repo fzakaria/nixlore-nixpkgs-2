@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 22 Mar 2023 13:58:23 +0000
-Message-ID: <222536.rc1144859048@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Subject: Re: elfutils: 0.188 -> 0.189 breaks cgo golang builds
+Date: Wed, 22 Mar 2023 13:59:45 +0000
+Message-ID: <222528.c1479618398@nixpkgs.nixlore.dev>
+In-Reply-To: <222528@nixpkgs.nixlore.dev>
+References: <222528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144859048
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222528#issuecomment-1479618398
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+I'm not sure it's an `elfutils` bug. `ZSTD_decompress` symbol is an external symbol from `zstd` package. It's explicitly listed in `libelf.pc` and `libdw.pc`:
 
-I'm not sure about making all these configs explicit vs implicit. I feel it makes it harder to get an overview, of where we differ from upstream, if we do at all. The upstream defconfig is pretty reasonable IMO.
+```
+/nix/store/yhvgkbm7y4iv69qyxcsxazgd7ymixqm2-elfutils-0.189-dev/lib/pkgconfig/libdw.pc:Requires.private: zlib liblzma libzstd
+/nix/store/yhvgkbm7y4iv69qyxcsxazgd7ymixqm2-elfutils-0.189-dev/lib/pkgconfig/libelf.pc:Requires.private: zlib libzstd
+```
+
+You might want to:
+1. explore what pulls in incomplete list of libraries for linking
+2. pull in `zstd`
+3. [optional] explore `pkgsStatic.*` package set as a consistent set of packages for static linking.
