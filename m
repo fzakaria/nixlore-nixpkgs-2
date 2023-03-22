@@ -1,39 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/80] python310Packages.rst2pdf: 0.99 -> 0.100
-Date: Wed, 22 Mar 2023 09:05:43 +0000
-Message-ID: <222506.patch.6077061bb563@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/80] rst2pdf: add top level alias
+Date: Wed, 22 Mar 2023 09:05:44 +0000
+Message-ID: <222506.patch.2ae0a53efc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/6077061bb563603bdecc389462980cf5fdb77e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/2ae0a53efc7d01d8b98d16adecae94b3691edd60
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rst2pdf/rst2pdf/releases/tag/0.100
 ---
- pkgs/development/python-modules/rst2pdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rst2pdf/default.nix b/pkgs/development/python-modules/rst2pdf/default.nix
-index ecf06468f7c8..7bb8ac8545a0 100644
---- a/pkgs/development/python-modules/rst2pdf/default.nix
-+++ b/pkgs/development/python-modules/rst2pdf/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9076a08fd744..7fcac314fdea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11626,6 +11626,8 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "rst2pdf";
--  version = "0.99";
-+  version = "0.100";
+   rst2html5 = callPackage ../tools/text/rst2html5 { };
  
-   format = "pyproject";
++  rst2pdf = with python3Packages; toPythonApplication rst2pdf;
++
+   rstcheck = with python3Packages; toPythonApplication rstcheck;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8fa23fa93bddd1f52d058ceaeab6582c145546d80f2f8a95974f3703bd6c8152";
-+    sha256 = "sha256-Zkw8FubT3qJ06ECkNurE26bLUKtq8xYvydVxa+PLe0I=";
-   };
- 
-   outputs = [ "out" "man" ];
+   rt = callPackage ../servers/rt { };
