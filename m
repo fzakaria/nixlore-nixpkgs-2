@@ -1,30 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/80] python310Packages.clintermission: add changelog to meta
-Date: Wed, 22 Mar 2023 09:05:50 +0000
-Message-ID: <222506.patch.0ffa7103858d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/80] python310Packages.clintermission: update disabled
+Date: Wed, 22 Mar 2023 09:05:51 +0000
+Message-ID: <222506.patch.e1e99e710ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/0ffa7103858d41d801d0cd5b0c17deb9f11ed034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/e1e99e710ef2163cb00235c7e8366d9f00e6d3dd
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clintermission/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/clintermission/default.nix            | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/clintermission/default.nix b/pkgs/development/python-modules/clintermission/default.nix
-index a577e0b23c9c..8f6fea89d3e9 100644
+index 8f6fea89d3e9..c4bf46135aa8 100644
 --- a/pkgs/development/python-modules/clintermission/default.nix
 +++ b/pkgs/development/python-modules/clintermission/default.nix
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Non-fullscreen command-line selection menu";
-     homepage = "https://github.com/sebageek/clintermission";
-+    changelog = "https://github.com/sebageek/clintermission/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+@@ -1,21 +1,22 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy3k
+-, prompt-toolkit }:
++, pythonOlder
++, prompt-toolkit
++}:
+ 
+ buildPythonPackage rec {
+   pname = "clintermission";
+   version = "0.3.0";
+   format = "setuptools";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "sebageek";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-HPeO9K91a0MacSUN0SR0lPEWRTQgP/cF1FZaNvZLxAg=";
++    hash = "sha256-HPeO9K91a0MacSUN0SR0lPEWRTQgP/cF1FZaNvZLxAg=";
    };
+ 
+   propagatedBuildInputs = [
