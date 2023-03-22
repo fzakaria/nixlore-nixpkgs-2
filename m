@@ -1,35 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config should not create fileSystems entries for non-legacy ZFS mounts, unless needed by initrd
-Date: Wed, 22 Mar 2023 12:35:09 +0000
-Message-ID: <219772.c1479495986@nixpkgs.nixlore.dev>
-In-Reply-To: <219772@nixpkgs.nixlore.dev>
-References: <219772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: init at 3.1.3
+Date: Wed, 22 Mar 2023 12:57:52 +0000
+Message-ID: <220006.rc1144770196@nixpkgs.nixlore.dev>
+In-Reply-To: <220006.rc1141485603@nixpkgs.nixlore.dev>
+References: <220006@nixpkgs.nixlore.dev> <220006.rc1141485603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219772#issuecomment-1479495986
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220006#discussion_r1144770196
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And as long as you do not attempt to use any other distro on the same
-pool, which I did.  I successfully migrated an remote system, previously
-RHEL, to NixOS, with legacy mountpoints, on the same ZFS file system.
-This would not be possible if I used non-legacy mountpoints instead.  I
-know this because I also maintain the RHEL guide.
+> diff --git a/pkgs/tools/package-management/ciel/default.nix b/pkgs/tools/package-management/ciel/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    patchShebangs --build ./install-assets.sh
+> +  '';
+> +
+> +  postInstall = ''
+> +    mv -v "$out/bin/ciel-rs" "$out/bin/ciel"
+> +    env PREFIX="$out/" ./install-assets.sh
+> +    # FIXME: remove line below after https://github.com/AOSC-Dev/ciel-rs/pull/15 merged
+> +    mv -v $out/share/fish/completions $out/share/fish/vendor_completions.d
 
-Yeah, I know, referring to *my experience* is cheap and meaningless, but
-just my two cents.
-
-Will Fancher ***@***.***> writes:
-
-> @ne9z That's immaterial to whether or  not `nixos-generate-config` should add `fstab` entries for non-legacy mountpoints. It objectively shouldn't, regardless of your opinion on non-legacy mountpoints.
->
-> And FWIW, in *my experience*, non-legacy mountpoints are perfectly fine as long as you keep them out of `fstab`.
->
-> -- 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/219772#issuecomment-1479480925
-> You are receiving this because you were mentioned.
->
-> Message ID: ***@***.***>
+I'm switching to `installShellCompletion`. However, now I can't use `./install-assets.sh` anymore and is manually copying plugins.
