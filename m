@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-keyvault-administration: 4.2.0 -> 4.3.0
-Date: Wed, 22 Mar 2023 10:11:55 +0000
-Message-ID: <222513.patch.da984a5bcf83@nixpkgs.nixlore.dev>
-In-Reply-To: <222513@nixpkgs.nixlore.dev>
-References: <222513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove
+Date: Wed, 22 Mar 2023 10:14:57 +0000
+Message-ID: <222236.c1479275659@nixpkgs.nixlore.dev>
+In-Reply-To: <222236@nixpkgs.nixlore.dev>
+References: <222236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222513/commits/da984a5bcf83eb635e9cf2ce3f9fc1cc62aa9346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1479275659
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-keyvault-administration/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-keyvault-administration/default.nix b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-index eddb6f05ad0d..07d608dfa56f 100644
---- a/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-administration";
--  version = "4.2.0";
-+  version = "4.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-2Xuyx1dAJRgiDEetQu1qnzTua7l/G5eSWOTI/UI/z00=";
-+    hash = "sha256-PuKjui0OP0ODNErjbjJ90hOgee97JDrVT2sh+MufxWY=";
-   };
- 
-   propagatedBuildInputs = [
+There is a more low-level doRename function I think. Not sure if this gets exposed.
