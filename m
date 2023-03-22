@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KensoDev" <KensoDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.teslajsonpy: 3.7.4 -> 3.7.5
-Date: Wed, 22 Mar 2023 19:46:42 +0000
-Message-ID: <222602.patch.d0a0946dc3ff@nixpkgs.nixlore.dev>
-In-Reply-To: <222602@nixpkgs.nixlore.dev>
-References: <222602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade to the latest version of Node18
+Date: Wed, 22 Mar 2023 19:52:21 +0000
+Message-ID: <222603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222602/commits/d0a0946dc3ffe62d9e0bfd7c1f829c57e8da703b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222603
+X-GitHub-Login: KensoDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zabuldon/teslajsonpy/releases/tag/v3.7.5
----
- pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index 96a96c50504e..fda171a9bd87 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "3.7.4";
-+  version = "3.7.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "zabuldon";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-A/UliJWJ1gSDNG1IMcJup33elyxTxuGK/y/001WJnV8=";
-+    hash = "sha256-MOFC8jMJsBernY1/aFobgBNsnt7MYjSUPVoum0e4hUg=";
-   };
- 
-   nativeBuildInputs = [
+Upgrade node 18 to the latest version available.
+
+## Things done
+```
+nix-build -E 'with import <nixpkgs> { }; callPackage ./pkgs/development/web/nodejs/update.nix { majorVersion = "18"; }' 
+/nix/store/ll82slvlqahf27wk65xabdnxv02cldj3-update-nodejs
+```
+This is the output from that command sequence.
+
+I searched the pulls and could not find a pull that does the same thing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222603
+base-commit: 7bd3cc447c52b3f3786174b362c6da63c796d387
