@@ -1,30 +1,17 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] python3Packages.commoncode: orphan
-Date: Wed, 22 Mar 2023 14:44:38 +0000
-Message-ID: <222544.patch.9a5fcebd6e71@nixpkgs.nixlore.dev>
-In-Reply-To: <222544@nixpkgs.nixlore.dev>
-References: <222544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Wed, 22 Mar 2023 14:44:39 +0000
+Message-ID: <222273.c1479699503@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222544/commits/9a5fcebd6e71f12360e6ed3d1839ce2705d80f2a
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1479699503
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commoncode/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@SomeoneSerge not sure how relevant these are to you (I'll probably throw them in issues at some point) but I was in the process of rewriting the 1.13 derivation to fix some stuff. You may be interested in some of the changes (I included a list of things I changed):
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index acc8093b74f2..b5400b185f31 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -84,6 +84,6 @@ buildPythonPackage rec {
-     description = "A set of common utilities, originally split from ScanCode";
-     homepage = "https://github.com/nexB/commoncode";
-     license = licenses.asl20;
--    maintainers = teams.determinatesystems.members;
-+    maintainers = [ ];
-   };
- }
+https://gist.github.com/ConnorBaker/15df60d501eab2ca9a48072ea54d2786
