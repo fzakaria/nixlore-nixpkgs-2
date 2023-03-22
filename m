@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chefdk: remove due to being deprecated upstream by Chef Workstation
-Date: Wed, 22 Mar 2023 17:06:41 +0000
-Message-ID: <222412.c1479948825@nixpkgs.nixlore.dev>
-In-Reply-To: <222412@nixpkgs.nixlore.dev>
-References: <222412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
+Date: Wed, 22 Mar 2023 17:09:36 +0000
+Message-ID: <222536.rc1145159174@nixpkgs.nixlore.dev>
+In-Reply-To: <222536.rc1144901744@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev> <222536.rc1144901744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222412#issuecomment-1479948825
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1145159174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add a throw alias to top-level/aliases.nix
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -1,222 +1,1007 @@
+> [...]
+> +        # Finally append extraConfig if necessary.
+> +        ++ optional (ifcfg.extraConfig != "") ''
+> +          cat >> "$hostapd_config_file" <<EOF
+> +
+> +          ##### User-provided extra configuration ##########################################
+> +
+> +          EOF
+> +          cat ${escapeShellArg (pkgs.writeText ifcfg.extraConfig)} >> "$hostapd_config_file"
+
+I'm thinking about having the entire config in /etc.
