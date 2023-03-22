@@ -1,20 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
-Date: Wed, 22 Mar 2023 21:15:45 +0000
-Message-ID: <222537.r1353489422@nixpkgs.nixlore.dev>
-In-Reply-To: <222537@nixpkgs.nixlore.dev>
-References: <222537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Wed, 22 Mar 2023 21:19:04 +0000
+Message-ID: <222273.rc1145420180@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1145409066@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1145409066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#pullrequestreview-1353489422
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1145420180
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please introduce each package in separate commits:
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    filelock
+> +  ];
+> +
+> +
+> +  # Avoid GLIBCXX mismatch with other cuda-enabled python packages
+> +  env.CC = "${backendStdenv.cc}/bin/cc";
+> +  env.CXX = "${backendStdenv.cc}/bin/c++";
 
-```
-updfparser: init at unstable-2023-01-10
-libgourou: init at 0.8.1
-```
+UPD: apparently, variables set via `env` are not exported. Moving to `preConfigure` with `export ...=...` helps
