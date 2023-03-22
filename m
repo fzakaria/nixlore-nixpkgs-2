@@ -1,17 +1,56 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "GrabbenD" <GrabbenD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jna: 4.5.2 -> 5.13.0
-Date: Tue, 21 Mar 2023 17:55:41 +0000
-Message-ID: <208008.r1351103583@nixpkgs.nixlore.dev>
-In-Reply-To: <208008@nixpkgs.nixlore.dev>
-References: <208008@nixpkgs.nixlore.dev>
+Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
+Date: Wed, 22 Mar 2023 11:14:49 +0000
+Message-ID: <207984.c1479372832@nixpkgs.nixlore.dev>
+In-Reply-To: <207984@nixpkgs.nixlore.dev>
+References: <207984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208008#pullrequestreview-1351103583
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1479372832
+X-GitHub-Login: GrabbenD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@silasdavis I experimented with various settings and here's some new discoveries with my ultrawide 3840x1600 monitor:
+* `hardware.video.hidpi.enable = true;` makes fonts pixelated on unstable branch  (upcoming 23.xx release), this can be fixed with: `fonts.fontconfig.antialias = true`
+* I noticed that without `fonts.fontconfig.hinting.enable = true` I get blurry fonts just like you
+* `fonts.fontconfig.subpixel.rgba = "rgb";` gives my fonts the right height
 
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+In summary this works extremely well on my end:
+```
+# .nix
+nixpkgs.config.allowUnfree = true;
+services.xserver.videoDrivers = [ "nvidia" ]; # Wayland
+hardware.opengl.enable = true;
+
+# Ultrawide 4K Monitor
+hardware.video.hidpi.enable = false; # Breaks TTY font size & antialiasing
+
+# Styling
+fonts = {
+  fonts = with pkgs; [
+    noto-fonts
+    noto-fonts-emoji
+  ];
+
+  fontconfig = {
+    # Fixes pixelation
+    antialias = true;
+
+    # Fixes antialiasing blur
+    hinting = {
+      enable = true;
+      style = "hintfull"; # no difference
+      autohint = true; # no difference
+    };
+
+    subpixel = {
+      # Makes it bolder
+      rgba = "rgb";
+      lcdfilter = "default"; # no difference
+    };
+  };
+};
+```
+(hinting.style, hinting.autohint & subpixel.lcdfilter didn't make any difference with noto fonts on my end).
