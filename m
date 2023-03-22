@@ -1,23 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
-Date: Wed, 22 Mar 2023 11:21:49 +0000
-Message-ID: <219825.rc1144647018@nixpkgs.nixlore.dev>
-In-Reply-To: <219825.rc1140098946@nixpkgs.nixlore.dev>
-References: <219825@nixpkgs.nixlore.dev> <219825.rc1140098946@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config should not create fileSystems entries for non-legacy ZFS mounts, unless needed by initrd
+Date: Wed, 22 Mar 2023 12:22:42 +0000
+Message-ID: <219772.c1479480925@nixpkgs.nixlore.dev>
+In-Reply-To: <219772@nixpkgs.nixlore.dev>
+References: <219772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1144647018
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219772#issuecomment-1479480925
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -2,7 +2,7 @@
->  , buildGoModule
->  , fetchFromGitHub
->  , installShellFiles
-> -, k3sVersion ? null
-> +, k3sVersion ? "1.25.6-k3s1"
+@ne9z That's immaterial to whether or  not `nixos-generate-config` should add `fstab` entries for non-legacy mountpoints. It objectively shouldn't, regardless of your opinion on non-legacy mountpoints.
 
-Can you update comment so we merge this as it is and then later you file a new PR for update script?
+And FWIW, in *my experience*, non-legacy mountpoints are perfectly fine as long as you keep them out of `fstab`.
