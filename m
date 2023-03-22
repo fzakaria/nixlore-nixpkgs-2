@@ -1,17 +1,30 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Subject: [PATCH 37/43] python3Packages.pyimpfuzzy: orphan
 Date: Wed, 22 Mar 2023 14:44:39 +0000
-Message-ID: <222273.c1479699503@nixpkgs.nixlore.dev>
-In-Reply-To: <222273@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev>
+Message-ID: <222544.patch.28f7bab28cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <222544@nixpkgs.nixlore.dev>
+References: <222544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1479699503
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222544/commits/28f7bab28cf11b462fcb64bcf5703be9cd2428de
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge not sure how relevant these are to you (I'll probably throw them in issues at some point) but I was in the process of rewriting the 1.13 derivation to fix some stuff. You may be interested in some of the changes (I included a list of things I changed):
+---
+ pkgs/development/python-modules/pyimpfuzzy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-https://gist.github.com/ConnorBaker/15df60d501eab2ca9a48072ea54d2786
+diff --git a/pkgs/development/python-modules/pyimpfuzzy/default.nix b/pkgs/development/python-modules/pyimpfuzzy/default.nix
+index 43e1a1a2b82f..18ebf3231e37 100644
+--- a/pkgs/development/python-modules/pyimpfuzzy/default.nix
++++ b/pkgs/development/python-modules/pyimpfuzzy/default.nix
+@@ -32,6 +32,6 @@ buildPythonPackage rec {
+     description = "A Python module which calculates and compares the impfuzzy (import fuzzy hashing)";
+     homepage = "https://github.com/JPCERTCC/impfuzzy";
+     license = licenses.gpl2Only;
+-    maintainers = teams.determinatesystems.members;
++    maintainers = [ ];
+   };
+ }
