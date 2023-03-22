@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/80] seqkit: 2.3.1 -> 2.4.0
-Date: Wed, 22 Mar 2023 09:05:53 +0000
-Message-ID: <222506.patch.a6f33bd62fcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/80] ocamlPackages.higlo: use Dune 3
+Date: Wed, 22 Mar 2023 09:05:54 +0000
+Message-ID: <222506.patch.afd961fa809d@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/a6f33bd62fcda1c18089d4898191d9e534033b3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/afd961fa809d8fce6cee21f65ae96d9eebcd95e2
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/seqkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/higlo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/biology/seqkit/default.nix b/pkgs/applications/science/biology/seqkit/default.nix
-index 27ba07481f0e..598c8248bfb4 100644
---- a/pkgs/applications/science/biology/seqkit/default.nix
-+++ b/pkgs/applications/science/biology/seqkit/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "seqkit";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "shenwei356";
-     repo = "seqkit";
-     rev = "v${version}";
--    sha256 = "sha256-2DWb6PIYT9VfJeqbZ9+E1jk/xJ2+h0GARKF6XWdMhkI=";
-+    sha256 = "sha256-v2Z94UDuXnT7eVFX+uLSxXR34eIBzRm1bHwD7gO9SVA=";
-   };
- 
--  vendorSha256 = "sha256-RQNthtPYuOSCenA0hs5EhybimrftjEJlQNkfnKGXTiM=";
-+  vendorHash = "sha256-dDMSwZnTWC60zvPDvUT+9T/mUUrhW0Itn87XO/+Ef2Q=";
- 
-   meta = with lib; {
-     description = "cross-platform and ultrafast toolkit for FASTA/Q file manipulation";
+diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
+index 87a4186a68c3..da843fe15112 100644
+--- a/pkgs/development/ocaml-modules/higlo/default.nix
++++ b/pkgs/development/ocaml-modules/higlo/default.nix
+@@ -3,7 +3,7 @@
+ buildDunePackage rec {
+   pname = "higlo";
+   version = "0.8";
+-  useDune2 = true;
++  duneVersion = "3";
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "zoggy";
