@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom-stable: init at v1.1
-Date: Wed, 22 Mar 2023 19:23:08 +0000
-Message-ID: <217250.c1480132933@nixpkgs.nixlore.dev>
-In-Reply-To: <217250@nixpkgs.nixlore.dev>
-References: <217250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgsCross.emscripten, replacing hand-crafted emscriptenPackages
+Date: Wed, 22 Mar 2023 19:24:55 +0000
+Message-ID: <217428.rc1145303357@nixpkgs.nixlore.dev>
+In-Reply-To: <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
+References: <217428@nixpkgs.nixlore.dev> <217428.patch.de01f1579dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217250#issuecomment-1480132933
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217428#discussion_r1145303357
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you fix the `Init` into `init` (I'm not sure if we have programs that are sensible to this) in your commit message please? Thank you for your PR!
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -331,4 +331,9 @@ rec {
+>    ghcjs = {
+>      config = "js-unknown-ghcjs";
+>    };
+> +
+> +  # Emscripten
+> +  emscripten = {
+> +    config = "wasm32-emscripten";
+
+```suggestion
+    config = "wasm32-unknown-emscripten";
+```
