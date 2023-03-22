@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] tutanota-desktop: 3.108.12 -> 3.110.0
-Date: Wed, 22 Mar 2023 08:04:02 +0000
-Message-ID: <222399.merged.1679472242@nixpkgs.nixlore.dev>
-In-Reply-To: <222399@nixpkgs.nixlore.dev>
-References: <222399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuckr: 0.7.0 -> 0.7.1
+Date: Wed, 22 Mar 2023 08:04:34 +0000
+Message-ID: <222392.merged.1679472274@nixpkgs.nixlore.dev>
+In-Reply-To: <222392@nixpkgs.nixlore.dev>
+References: <222392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222392
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9ef6e7727f4c31507627815d4f8679c5841efb00.
+Merged into master as e9ce5420397998d2c96d980c15b73aaafa0386d7.
