@@ -1,27 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 22 Mar 2023 14:26:05 +0000
-Message-ID: <222536.rc1144901744@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
+Date: Wed, 22 Mar 2023 14:27:37 +0000
+Message-ID: <222537.rc1144904159@nixpkgs.nixlore.dev>
+In-Reply-To: <222537.rc1144861898@nixpkgs.nixlore.dev>
+References: <222537@nixpkgs.nixlore.dev> <222537.rc1144861898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144901744
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1144904159
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1007 @@
-> [...]
-> +        # Finally append extraConfig if necessary.
-> +        ++ optional (ifcfg.extraConfig != "") ''
-> +          cat >> "$hostapd_config_file" <<EOF
+> diff --git a/pkgs/development/libraries/libgourou/default.nix b/pkgs/development/libraries/libgourou/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv, fetchurl, pugixml, updfparser, curl, openssl, libzip, unzip }:
 > +
-> +          ##### User-provided extra configuration ##########################################
+> +stdenv.mkDerivation rec {
+> +  name = "libgourou";
+> +  version = "0.8.1";
 > +
-> +          EOF
-> +          cat ${escapeShellArg (pkgs.writeText ifcfg.extraConfig)} >> "$hostapd_config_file"
+> +  src = fetchurl {
 
-Instead of redirecting this into the runtime directory using a shell script, we should probably be using `environment.etc."hostapd/foo.conf"`.
+Try `extension = "zip"`. Also, the download resulted in a different hash for me. I have `sha256-X56K4z1+k62Q9pxnN8kx35oc7+uJJN/o/tpnKx1FjwE=`
