@@ -1,40 +1,80 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bundle: init at unstable-2023-03-17
-Date: Wed, 22 Mar 2023 02:52:01 +0000
-Message-ID: <222461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bundle: init at unstable-2023-03-17
+Date: Wed, 22 Mar 2023 02:52:02 +0000
+Message-ID: <222461.patch.880d20ffed3c@nixpkgs.nixlore.dev>
+In-Reply-To: <222461@nixpkgs.nixlore.dev>
+References: <222461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222461/commits/880d20ffed3c841b1e1896c40b63559c125c17b8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/burtonageo/cargo-bundle
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222461
-base-commit: d8e15938cb543fa9cd9002740bb32d6073e87174
+ .../tools/rust/cargo-bundle/default.nix       | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-bundle/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-bundle/default.nix b/pkgs/development/tools/rust/cargo-bundle/default.nix
+new file mode 100644
+index 000000000000..f29d9aba8294
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-bundle/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, stdenv
++, darwin
++, libxkbcommon
++, wayland
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "cargo-bundle";
++  # the latest stable release fails to build on darwin
++  version = "unstable-2023-03-17";
++
++  src = fetchFromGitHub {
++    owner = "burtonageo";
++    repo = "cargo-bundle";
++    rev = "eb9fe1b0880c7c0e929a93edaddcb0a61cd3f0d4";
++    hash = "sha256-alO+Q9IK5Hz09+TqHWsbjuokxISKQfQTM6QnLlUNydw=";
++  };
++
++  cargoHash = "sha256-h+QPbwYTJk6dieta/Q+VAhYe8/YH/Nik6gslzUn0YxI=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
++  ] ++ lib.optionals stdenv.isLinux [
++    libxkbcommon
++    wayland
++  ];
++
++  meta = with lib; {
++    description = "Wrap rust executables in OS-specific app bundles";
++    homepage = "https://github.com/burtonageo/cargo-bundle";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b31acb068c1..8b016f0d466f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16016,6 +16016,7 @@ with pkgs;
+   cargo-binutils = callPackage ../development/tools/rust/cargo-binutils { };
+   cargo-bloat = callPackage ../development/tools/rust/cargo-bloat { };
+   cargo-bolero = callPackage ../development/tools/rust/cargo-bolero { };
++  cargo-bundle = callPackage ../development/tools/rust/cargo-bundle { };
+   cargo-cache = callPackage ../development/tools/rust/cargo-cache {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
