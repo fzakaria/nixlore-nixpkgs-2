@@ -1,21 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Tue, 21 Mar 2023 17:39:15 +0000
-Message-ID: <190129.c1478327262@nixpkgs.nixlore.dev>
-In-Reply-To: <190129@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev>
+Subject: Re: nokogiri build failure when building ruby+rails environment
+Date: Wed, 22 Mar 2023 23:32:21 +0000
+Message-ID: <190084.c1480386149@nixpkgs.nixlore.dev>
+In-Reply-To: <190084@nixpkgs.nixlore.dev>
+References: <190084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1478327262
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190084#issuecomment-1480386149
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GGG-KILLER thanks for the heads up on that. I'm sure some of the work here will still be useful.
-> 
-> I'm not sure I'll have time to play with this any time soon, but if you (or anyone else) want to have a go, I'd be happy to walk you through what I've done so far.
-
-@corngood thanks! I'll try to look into how .NET 8 builds will work using the VMR and see if we can use it ourselves
-
-I think this will be specially relevant for #217587 considering we'd be able to patch it to change the ICU path (although the VRM currently only does Linux builds, but since we can't use patchelf in macOS land it'd be nice to be able to have a source build).
+@kirillrdy thanks for your input! I worked around with `BUNDLE_FORCE_RUBY_PLATFORM=true nix run nixpkgs#bundix -- --lock` as detailed in <https://discourse.nixos.org/t/issues-with-nix-reproducibility-on-macos-trying-to-build-nokogiri-ruby-error-unknown-warning-option/22019/9>, has been working fine since then.
