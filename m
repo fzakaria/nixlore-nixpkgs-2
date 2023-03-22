@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/10]_terraform-providers.aiven:_4.1.1_=E2=86=92_4.1.2?=
-Date: Wed, 22 Mar 2023 03:19:05 +0000
-Message-ID: <222466.patch.c73fa05b9801@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/10]_terraform-providers.brightbox:_3.2.1_=E2=86=92_3.?= =?utf-8?q?3.0?=
+Date: Wed, 22 Mar 2023 03:19:06 +0000
+Message-ID: <222466.patch.649d1c1a6c80@nixpkgs.nixlore.dev>
 In-Reply-To: <222466@nixpkgs.nixlore.dev>
 References: <222466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222466/commits/c73fa05b98016b7e90f56e34baf781f82cd078d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222466/commits/649d1c1a6c80dbf4e4df9a5d7bfa4a50e8e6f23f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 27f9e1b3505a..b54dda52ae1e 100644
+index b54dda52ae1e..ccd7ca13f9e7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -28,13 +28,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
+@@ -173,13 +173,13 @@
+     "vendorHash": "sha256-rtPbHItqsgHoHs85QO6Uix2yvJkHE6B2XYMOdcJvoGc="
    },
-   "aiven": {
--    "hash": "sha256-unOLrWai4oMd+1Jc+s6OHLEZLew7HM+zVyZkIprBN7k=",
-+    "hash": "sha256-MKxLfR2yV4/LYqQ/yZt44JAHIEinO8078ikWPBD/HXo=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.1.1",
-+    "rev": "v4.1.2",
-     "spdx": "MIT",
--    "vendorHash": "sha256-VAYCx0DHG+J8zzYFP2UyZ+W6cOgi8G+PQktEBOWbjSk="
-+    "vendorHash": "sha256-wz1Wy/4GI8/Wlu828RX7OE+XJHzCS/X45tW3Jb7Tx3E="
+   "brightbox": {
+-    "hash": "sha256-YmgzzDLNJg7zm8smboI0gE2kOgjb2RwPf5v1CbzgvGA=",
++    "hash": "sha256-e4WvQKtf6zVEZ74c+lE3ZkbX24rPazp8MrJCNQDTz2c=",
+     "homepage": "https://registry.terraform.io/providers/brightbox/brightbox",
+     "owner": "brightbox",
+     "repo": "terraform-provider-brightbox",
+-    "rev": "v3.2.1",
++    "rev": "v3.3.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-IiP1LvAX8fknB56gJoI75kGGkRIIoSfpmPkoTxujVDU="
++    "vendorHash": "sha256-dm+2SseBeS49/QoepRwJ1VFwPCtU+6VymvyEH/sLkvI="
    },
-   "akamai": {
-     "hash": "sha256-j9KQWgcBjZiQrWjRdhQp82GawF/U6Y469MKN5V2R6xU=",
+   "buildkite": {
+     "hash": "sha256-H9kVHGnIzOHViTAuJnLJqcxDjSRXVqyKBAFfOd8fkHo=",
