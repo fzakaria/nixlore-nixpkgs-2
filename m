@@ -1,20 +1,17 @@
-From: "abhishekbiyala" <abhishekbiyala@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfupdate: init at 0.6.7
-Date: Wed, 22 Mar 2023 00:22:54 +0000
-Message-ID: <222288.rc1144110193@nixpkgs.nixlore.dev>
-In-Reply-To: <222288.rc1143354463@nixpkgs.nixlore.dev>
-References: <222288@nixpkgs.nixlore.dev> <222288.rc1143354463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Wed, 22 Mar 2023 00:23:35 +0000
+Message-ID: <222376.c1478757753@nixpkgs.nixlore.dev>
+In-Reply-To: <222376@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222288#discussion_r1144110193
-X-GitHub-Login: abhishekbiyala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1478757753
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1,4 +1,4 @@
-> -/* The top-level package collection of nixpkgs.
-> +/* The top-level package collection of nixpkgs./tfw
+> Scalr is a special case here because Scalr will almost certainly never be in the official registry due to the fact that they compete with Terraform Cloud.
 
-fixed
+Every provider that can't or won't publish on the official registry is a "special case". Doesn't change the fact that each one we add is a maintenance burden and once we add one we have no grounds to reject others.
