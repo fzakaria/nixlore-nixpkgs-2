@@ -1,40 +1,36 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubo: 0.18.1 -> 0.19.0
-Date: Wed, 22 Mar 2023 19:07:10 +0000
-Message-ID: <222592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kubo: add QUICv1 and WebTransport to Addresses.Swarm list
+Date: Wed, 22 Mar 2023 19:07:11 +0000
+Message-ID: <222592.patch.ef9c99a035ae@nixpkgs.nixlore.dev>
+In-Reply-To: <222592@nixpkgs.nixlore.dev>
+References: <222592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222592/commits/ef9c99a035aea4b828324abe686210460a8cfd9e
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/ipfs/kubo/releases/tag/v0.19.0
-Also add QUICv1 and WebTransport to the Addresses.Swarm list of the NixOS module, which I missed on the last update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+According to https://github.com/ipfs/kubo/blob/v0.18.0/docs/config.md#addressesswarm, the default list of swarm multiaddrs includes QUICv1 and WebTransport since v0.18.0.
+More information can be found in the release notes at https://github.com/ipfs/kubo/releases/tag/v0.18.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222592
-base-commit: 5e21661aedf8a54e73825c5c901930000e539c77
+ nixos/modules/services/network-filesystems/kubo.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+index 4d423c905986..0cb0e126d4c5 100644
+--- a/nixos/modules/services/network-filesystems/kubo.nix
++++ b/nixos/modules/services/network-filesystems/kubo.nix
+@@ -171,7 +171,11 @@ in
+                 "/ip4/0.0.0.0/tcp/4001"
+                 "/ip6/::/tcp/4001"
+                 "/ip4/0.0.0.0/udp/4001/quic"
++                "/ip4/0.0.0.0/udp/4001/quic-v1"
++                "/ip4/0.0.0.0/udp/4001/quic-v1/webtransport"
+                 "/ip6/::/udp/4001/quic"
++                "/ip6/::/udp/4001/quic-v1"
++                "/ip6/::/udp/4001/quic-v1/webtransport"
+               ];
+               description = lib.mdDoc "Where Kubo listens for incoming p2p connections";
+             };
