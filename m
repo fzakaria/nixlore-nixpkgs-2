@@ -1,15 +1,23 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciel: init at 3.1.3
-Date: Wed, 22 Mar 2023 11:07:13 +0000
-Message-ID: <220006.c1479363164@nixpkgs.nixlore.dev>
-In-Reply-To: <220006@nixpkgs.nixlore.dev>
-References: <220006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
+Date: Wed, 22 Mar 2023 11:21:49 +0000
+Message-ID: <219825.rc1144647018@nixpkgs.nixlore.dev>
+In-Reply-To: <219825.rc1140098946@nixpkgs.nixlore.dev>
+References: <219825@nixpkgs.nixlore.dev> <219825.rc1140098946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220006#issuecomment-1479363164
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1144647018
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash these commits as one.
+> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+> @@ -2,7 +2,7 @@
+>  , buildGoModule
+>  , fetchFromGitHub
+>  , installShellFiles
+> -, k3sVersion ? null
+> +, k3sVersion ? "1.25.6-k3s1"
+
+Can you update comment so we merge this as it is and then later you file a new PR for update script?
