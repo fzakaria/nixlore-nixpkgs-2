@@ -1,22 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: Fix compilation w/ newer glib/gcc
-Date: Wed, 22 Mar 2023 02:51:16 +0000
-Message-ID: <220751.rc1144177086@nixpkgs.nixlore.dev>
-In-Reply-To: <220751.patch.bd8b42504713@nixpkgs.nixlore.dev>
-References: <220751@nixpkgs.nixlore.dev> <220751.patch.bd8b42504713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite: 2023.1.2 -> 2023.2.3
+Date: Wed, 22 Mar 2023 13:54:21 +0000
+Message-ID: <221044.c1479609690@nixpkgs.nixlore.dev>
+In-Reply-To: <221044@nixpkgs.nixlore.dev>
+References: <221044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220751#discussion_r1144177086
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221044#issuecomment-1479609690
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-> @@ -74,6 +75,28 @@ stdenv.mkDerivation rec {
->      ./0003-remove-valgrind.patch
->      # this patch makes gnucash exec the Finance::Quote helpers directly
->      ./0004-exec-fq-helpers.patch
-> +    # the next two patches fix compilation with gcc 13 and glib > 2.76
-
-Also no longer two patches :-)
+LGTM. Ran it from 288a5b33a26b639c72881a7a8cb9e512d7715651 and was able to use the integrated browser and proxy a desktop application with it.
