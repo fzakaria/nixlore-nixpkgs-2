@@ -1,43 +1,74 @@
-From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
+From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/80] go2tv: 1.13.0 -> 1.14.0
-Date: Wed, 22 Mar 2023 09:06:05 +0000
-Message-ID: <222506.patch.52b2d5f42262@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/80] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Wed, 22 Mar 2023 09:06:06 +0000
+Message-ID: <222506.patch.695a3c582ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/52b2d5f42262a47310cd77544cd4611f70d25951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/695a3c582ed86e15aba60bdd6d1f64aac4aa6493
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexballas/go2tv/releases/tag/v1.14.0
 ---
- pkgs/applications/video/go2tv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../remote/aws-workspaces/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
-index 1137193ef41c..7a163040f9ee 100644
---- a/pkgs/applications/video/go2tv/default.nix
-+++ b/pkgs/applications/video/go2tv/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/applications/networking/remote/aws-workspaces/default.nix b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+index 71a3080a4951..984dd3e90958 100644
+--- a/pkgs/applications/networking/remote/aws-workspaces/default.nix
++++ b/pkgs/applications/networking/remote/aws-workspaces/default.nix
+@@ -1,19 +1,19 @@
+ { stdenv, lib
+ , makeWrapper, dpkg, fetchurl, autoPatchelfHook
+-, curl, libkrb5, lttng-ust, libpulseaudio, gtk3, openssl_1_1, icu70, webkitgtk, librsvg, gdk-pixbuf, libsoup, glib-networking, graphicsmagick_q16
++, curl, libkrb5, lttng-ust, libpulseaudio, gtk3, openssl_1_1, icu70, webkitgtk, librsvg, gdk-pixbuf, libsoup, glib-networking, graphicsmagick_q16, libva, libusb, hiredis
+ }:
  
- buildGoModule rec {
-   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
--  version = "1.13.0";
-+  version = "1.14.0";
+ stdenv.mkDerivation rec {
+   pname = "aws-workspaces";
+-  version = "4.1.0.1523";
++  version = "4.5.0.2006";
  
-   src = fetchFromGitHub {
-     owner = "alexballas";
-     repo = "go2tv";
-     rev = "v${version}";
--    sha256 = "sha256-ZHKfBKOX3/kVR6Nc+jSmLgfmpihc6QMb6NvTFlsBr5E=";
-+    sha256 = "sha256-jzQLQCD5kAl7G8S8ihW52JuQ/d5Ma+LQwznBGLI3+Ac=";
+   src = fetchurl {
+-    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/Packages
++    # ref https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/Packages
+     urls = [
+-      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
+-      "https://web.archive.org/web/20220709124028/https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/bionic/main/binary-amd64/workspacesclient_${version}_amd64.deb"
++      "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/focal/main/binary-amd64/workspacesclient_${version}_amd64.deb"
++      "https://archive.org/download/workspacesclient_${version}_amd64/workspacesclient_${version}_amd64.deb"
+     ];
+-    sha256 = "sha256-nOrIOPZ0yOBGOQgNQxnm1cVR9NJ+BTEC12UB7Ux1yuk=";
++    sha256 = "sha256-1ysj020fYOmIRvZR27+7ZNqdzqkA2QbrCwDU18ouxaI=";
    };
  
--  vendorSha256 = "sha256-msXfXFWXyZeT6zrRPZkBV7PEyPqYkx+JlpTWUwgFavI=";
-+  vendorHash = null;
+   nativeBuildInputs = [
+@@ -40,6 +40,9 @@ stdenv.mkDerivation rec {
+     libsoup
+     glib-networking
+     graphicsmagick_q16
++    hiredis
++    libusb
++    libva
+   ];
  
-   nativeBuildInputs = [ pkg-config ];
+   unpackPhase = ''
+@@ -49,6 +52,7 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/lib/libcoreclrtraceptprovider.so
+     patchelf --replace-needed libGraphicsMagick++-Q16.so.12 libGraphicsMagick++.so.12 $out/usr/lib/x86_64-linux-gnu/pcoip-client/vchan_plugins/libvchan-plugin-clipboard.so
++    patchelf --replace-needed libhiredis.so.0.14 libhiredis.so $out/lib/libpcoip_core.so
+   '';
  
+   installPhase = ''
+@@ -70,6 +74,6 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ]; # TODO Mac support
+-    maintainers = [ maintainers.mausch ];
++    maintainers = with maintainers; [ mausch dylanmtaylor ];
+   };
+ }
