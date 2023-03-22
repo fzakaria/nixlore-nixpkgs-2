@@ -1,22 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_git.llvm: run the tests on macOS
-Date: Wed, 22 Mar 2023 18:49:16 +0000
-Message-ID: <222220.c1480091193@nixpkgs.nixlore.dev>
-In-Reply-To: <222220@nixpkgs.nixlore.dev>
-References: <222220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
+Date: Wed, 22 Mar 2023 18:54:51 +0000
+Message-ID: <222372.c1480100103@nixpkgs.nixlore.dev>
+In-Reply-To: <222372@nixpkgs.nixlore.dev>
+References: <222372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220#issuecomment-1480091193
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#issuecomment-1480100103
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Haven't tested locally (ofborg timed out) yet but I expect we'll also need parts of [eafb8fb](https://github.com/NixOS/nixpkgs/commit/eafb8fbd3215f0fe6b1d4a0360a9c4f761677179) to get the tests to pass on `x86_64-darwin`.
+> @Ma27 do you think we should remove NC24?
 
-Got it.
+Let's await the final patch release. Reason is quite simple: we can automatically backport all updates on the next updates and we don't have to fix up the backport.
 
-> 
-> Has anyone looked into the [`aarch64-linux` failure](https://logs.nix.ci/?key=nixos/nixpkgs.222220&attempt_id=74c86bde-9bac-46ee-9d82-04ed77788ee6) already?
-
-Not yet.
+Btw, I'd resolve the review comments and drop the nextcloud23 references (this makes the module simpler on some occasions) and deploy the changes to my setup. Would it be OK if I push the changes after that to your branch? :)
