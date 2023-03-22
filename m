@@ -1,44 +1,39 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnftnl: 1.2.4 -> 1.2.5
-Date: Wed, 22 Mar 2023 12:51:05 +0000
-Message-ID: <222535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnftnl: 1.2.4 -> 1.2.5
+Date: Wed, 22 Mar 2023 12:51:06 +0000
+Message-ID: <222535.patch.da684f18156c@nixpkgs.nixlore.dev>
+In-Reply-To: <222535@nixpkgs.nixlore.dev>
+References: <222535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222535/commits/da684f18156cad6d6bca2d00c8c951de2ac6e101
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update libnftnl to current latest version, see: https://www.netfilter.org/news.html#2023-03-09.
-
-r-ryantm update [failed](https://r.ryantm.com/log/libnftnl/2023-03-19.log) probably because the archive format seems to have changed to 'tar.xz" for release 1.2.5: https://www.netfilter.org/projects/libnftnl/downloads.html#libnftnl-1.2.5.
-
-This change was motivated by manual test run of https://github.com/tiiuae/sbomnix/tree/main/scripts/nixupdate, which pointed out that libnftnl is currently not up-to-date in nix unstable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222535
-base-commit: c81880f0a497d99661895a99cb413f5f783843f9
+ pkgs/development/libraries/libnftnl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
+index 10ef8e5395a3..afbfa5349522 100644
+--- a/pkgs/development/libraries/libnftnl/default.nix
++++ b/pkgs/development/libraries/libnftnl/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, pkg-config, libmnl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.4";
++  version = "1.2.5";
+   pname = "libnftnl";
+ 
+   src = fetchurl {
+-    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
+-    hash = "sha256-wP4jO+TN/XA+fVl37462P8vx0AUrYEThsj1HyjViR38=";
++    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
++    hash = "sha256-lm3gqBIMilPbhZiJdJNov7LLoMTwtMGjDSZOzMRfEiY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
