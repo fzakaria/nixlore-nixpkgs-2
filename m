@@ -1,27 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sevenautumns" <sevenautumns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 22 Mar 2023 14:35:26 +0000
-Message-ID: <222536.rc1144916789@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
+Date: Wed, 22 Mar 2023 14:39:32 +0000
+Message-ID: <222537.rc1144923113@nixpkgs.nixlore.dev>
+In-Reply-To: <222537.rc1144861898@nixpkgs.nixlore.dev>
+References: <222537@nixpkgs.nixlore.dev> <222537.rc1144861898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144916789
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1144923113
+X-GitHub-Login: sevenautumns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-> @@ -1,222 +1,1007 @@
-> [...]
-> +        hostapd_config_file=/run/hostapd/${escapeShellArg interface}.hostapd.conf
+> diff --git a/pkgs/development/libraries/libgourou/default.nix b/pkgs/development/libraries/libgourou/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv, fetchurl, pugixml, updfparser, curl, openssl, libzip, unzip }:
 > +
-> +        rm -f "$mac_allow_file"
-> +        touch "$mac_allow_file"
-> +        rm -f "$mac_deny_file"
-> +        touch "$mac_deny_file"
-> +        rm -f "$hostapd_config_file"
-> +        cp ${configFileForInterface interface ifcfg} "$hostapd_config_file"
+> +stdenv.mkDerivation rec {
+> +  name = "libgourou";
+> +  version = "0.8.1";
+> +
+> +  src = fetchurl {
 
-If they are really config files, they should probably also use `environment.etc` instead of being removed, touched, copied, etc.
+That did the trick. Thank you
