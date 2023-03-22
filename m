@@ -1,19 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cinnamon updates 2023-03-22
-Date: Wed, 22 Mar 2023 01:34:29 +0000
-Message-ID: <222449.c1478802294@nixpkgs.nixlore.dev>
-In-Reply-To: <222449@nixpkgs.nixlore.dev>
-References: <222449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovide-bin: init at 0.10.3
+Date: Wed, 22 Mar 2023 01:39:04 +0000
+Message-ID: <222451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222449#issuecomment-1478802294
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222451
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test [failure](https://logs.nix.ci/?attempt_id=1b2a4e98-fbe7-4f33-ade4-e9a22c6402e6&key=nixos%2Fnixpkgs.222449) is https://github.com/NixOS/nixpkgs/pull/222258 probably?
+###### Description of changes
 
-Edit: Saw some `curl: (67) Access denied: 530`, edited the above comment to re-try.
-Edit 2: Now it's webkitgtk using too much RAM, I will be back when this is built on hydra.
-Edit 3: All good this time.
+The [`neovide`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/editors/neovim/neovide/default.nix) package cannot be used as a MacOS application and cannot be added to "Home Manager Apps" managed by `nix-darwin`.
+
+I'm adding `neovide-bin` specifically for darwin systems and it uses Neovide binary provided in original repo's [release](https://github.com/neovide/neovide/releases) section.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222451
+base-commit: 0c2971de9df09775761fa1d94fc7851a65af0682
