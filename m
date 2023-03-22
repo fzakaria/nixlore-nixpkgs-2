@@ -1,44 +1,62 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-c-common: 0.8.9 -> 0.8.14
-Date: Wed, 22 Mar 2023 07:54:47 +0000
-Message-ID: <222493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-c-common: 0.8.9 -> 0.8.14
+Date: Wed, 22 Mar 2023 07:54:48 +0000
+Message-ID: <222493.patch.98ffc25d923b@nixpkgs.nixlore.dev>
+In-Reply-To: <222493@nixpkgs.nixlore.dev>
+References: <222493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222493/commits/98ffc25d923b01bfeaaf03093d04c01e52115b52
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- aws-c-common update to 0.8.14 depends-on aws-c-http update
 
-Update aws-c-common to current latest version, see: https://github.com/awslabs/aws-c-common/releases/tag/v0.8.14. This PR also includes update of aws-c-http to version 0.7.5, since aws-c-common depends-on newer version of aws-c-http.
-
-This change was motivated by manual test run of https://github.com/tiiuae/sbomnix/tree/main/scripts/nixupdate, which pointed out that aws-c-common is currently not up-to-date in nix unstable.
-
-r-ryantm PR for 0.8.14 update is also pending here: https://github.com/NixOS/nixpkgs/pull/220588, but it does not include the aws-c-http update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222493
-base-commit: 346423fdcd6f561f968bef16b704c69a74a1e934
+ pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-http/default.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
+index b7d1eb244ea8..e11ebe0a49fb 100644
+--- a/pkgs/development/libraries/aws-c-common/default.nix
++++ b/pkgs/development/libraries/aws-c-common/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-common";
+-  version = "0.8.9";
++  version = "0.8.14";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-zaX97qFJ/YcjEq6mQqtT6SHIEeRxGgDkAvN72Vjxe98=";
++    sha256 = "sha256-5lNKr/RVxHtEZpfDCA4g3yRZFp2Y7JrAhDRdD4HJXHU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+diff --git a/pkgs/development/libraries/aws-c-http/default.nix b/pkgs/development/libraries/aws-c-http/default.nix
+index 08ce799ffbe6..dfca777daac2 100644
+--- a/pkgs/development/libraries/aws-c-http/default.nix
++++ b/pkgs/development/libraries/aws-c-http/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-http";
+-  version = "0.7.3";
++  version = "0.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-http";
+     rev = "v${version}";
+-    sha256 = "sha256-n4BTiqxFz9eOTgh4o78TN2QgCIUbE2Z4jDq27HNORLo=";
++    sha256 = "sha256-ZvUFiZQ220Fr+iarzL4zaIG7jtDWWA1YMnvnw2JxWwY=";
+   };
+ 
+   nativeBuildInputs = [
