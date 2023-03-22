@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbmate: 2.0.1 -> 2.1.0
-Date: Wed, 22 Mar 2023 00:57:49 +0000
-Message-ID: <222445.patch.97f7e8dbc524@nixpkgs.nixlore.dev>
-In-Reply-To: <222445@nixpkgs.nixlore.dev>
-References: <222445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome.mutter42:_42.7_=E2=86=92_42.9?=
+Date: Wed, 22 Mar 2023 01:01:43 +0000
+Message-ID: <222374.c1478779605@nixpkgs.nixlore.dev>
+In-Reply-To: <222374@nixpkgs.nixlore.dev>
+References: <222374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222445/commits/97f7e8dbc524f836487b2f5771fd698a4cf932a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222374#issuecomment-1478779605
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/dbmate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I want a backport for https://gitlab.gnome.org/GNOME/mutter/-/issues/2566 as well, I managed to reproduce the log spam when testing GNOME 44 PR (the log is available in the upstream issue) :sweat:
 
-diff --git a/pkgs/development/tools/database/dbmate/default.nix b/pkgs/development/tools/database/dbmate/default.nix
-index 385be71d82a5..89a12d52dfc9 100644
---- a/pkgs/development/tools/database/dbmate/default.nix
-+++ b/pkgs/development/tools/database/dbmate/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dbmate";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "amacneil";
-     repo = "dbmate";
-     rev = "v${version}";
--    sha256 = "sha256-zARaxjzVTi90BkwPOyfGYk3mBHRoAGMOe2LPlJB4Mvo=";
-+    sha256 = "sha256-yqxFty6nguYpl/7HYuLLUAkKrxD4ICg5bh+StEocL7s=";
-   };
- 
-   vendorHash = "sha256-NZ2HVFViU8Vzwyo33cueNJwdCT4exZlB7g4WgoWKZBE=";
+![](https://user-images.githubusercontent.com/20080233/226779550-5c4dc116-6781-42e2-8fdd-f58181bd79a0.png)
+
+
+(For cinnamon there is a new muffin release to address that - #222449)
