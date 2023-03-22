@@ -1,61 +1,60 @@
 From: "Martin Puppe" <dev@mpuppe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/yggdrasil: support HJSON files as configFile
-Date: Wed, 22 Mar 2023 19:19:11 +0000
-Message-ID: <222595.patch.7e6cfa526cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/yggdrasil: correct documentation
+Date: Wed, 22 Mar 2023 19:19:12 +0000
+Message-ID: <222595.patch.65f3a6c743ff@nixpkgs.nixlore.dev>
 In-Reply-To: <222595@nixpkgs.nixlore.dev>
 References: <222595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222595/commits/7e6cfa526cee9f0fa8e7ef960d9ddefc666e2db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222595/commits/65f3a6c743ff2ae7409833953b424550372a7026
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yggdrasil uses HJSON as its configuration file format. The NixOS module
-meanwhile only supports pure JSON. This commit adds support for HJSON
-files.
+The option `LinkLocalTCPPort` does not exist anymore in recent versions
+of Yggdrasil. The port for incoming link-local connections is now
+configured as part of the `MulticastInterfaces` option. Our
+documentation should reflect that.
 
-(cherry picked from commit cf8b1fb85ecf75b836b881dc5a50dd1f88926d2a)
+(cherry picked from commit 8bc615d0e089f302f787a115f907105a367f0300)
 ---
- nixos/modules/services/networking/yggdrasil.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../modules/services/networking/yggdrasil.nix  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-index ba588812fe33..c5ef4d9bad61 100644
+index c5ef4d9bad61..31378914a064 100644
 --- a/nixos/modules/services/networking/yggdrasil.nix
 +++ b/nixos/modules/services/networking/yggdrasil.nix
-@@ -62,8 +62,8 @@ in
-         default = null;
-         example = "/run/keys/yggdrasil.conf";
+@@ -46,7 +46,7 @@ in
+ 
+           If no keys are specified then ephemeral keys are generated
+           and the Yggdrasil interface will have a random IPv6 address
+-          each time the service is started, this is the default.
++          each time the service is started. This is the default.
+ 
+           If both {option}`configFile` and {option}`settings`
+           are supplied, they will be combined, with values from
+@@ -83,14 +83,14 @@ in
+         type = bool;
+         default = false;
          description = lib.mdDoc ''
--          A file which contains JSON configuration for yggdrasil.
--          See the {option}`settings` option for more information.
-+          A file which contains JSON or HJSON configuration for yggdrasil. See
-+          the {option}`settings` option for more information.
+-          Whether to open the UDP port used for multicast peer
+-          discovery. The NixOS firewall blocks link-local
+-          communication, so in order to make local peering work you
+-          will also need to set `LinkLocalTCPPort` in your
+-          yggdrasil configuration ({option}`settings` or
+-          {option}`configFile`) to a port number other than 0,
+-          and then add that port to
+-          {option}`networking.firewall.allowedTCPPorts`.
++          Whether to open the UDP port used for multicast peer discovery. The
++          NixOS firewall blocks link-local communication, so in order to make
++          incoming local peering work you will also need to configure
++          `MulticastInterfaces` in your Yggdrasil configuration
++          ({option}`settings` or {option}`configFile`). You will then have to
++          add the ports that you configure there to your firewall configuration
++          ({option}`networking.firewall.allowedTCPPorts` or
++          {option}`networking.firewall.interfaces.<name>.allowedTCPPorts`).
+         '';
+       };
  
-           Note: This file must not be larger than 1 MB because it is passed to
-           the yggdrasil process via systemd‘s LoadCredential mechanism. For
-@@ -125,8 +125,11 @@ in
-   };
- 
-   config = mkIf cfg.enable (
--    let binYggdrasil = cfg.package + "/bin/yggdrasil";
--    in {
-+    let
-+      binYggdrasil = "${cfg.package}/bin/yggdrasil";
-+      binHjson = "${pkgs.hjson-go}/bin/hjson-cli";
-+    in
-+    {
-       assertions = [{
-         assertion = config.networking.enableIPv6;
-         message = "networking.enableIPv6 must be true for yggdrasil to work";
-@@ -171,7 +174,7 @@ in
-             + (lib.optionalString settingsProvided
-               "'${builtins.toJSON cfg.settings}'")
-             + (lib.optionalString configFileProvided
--              "$(cat \"$CREDENTIALS_DIRECTORY/yggdrasil.conf\")")
-+              "$(${binHjson} -c \"$CREDENTIALS_DIRECTORY/yggdrasil.conf\")")
-             + (lib.optionalString cfg.persistentKeys "$(cat ${keysPath})")
-             + " | ${pkgs.jq}/bin/jq -s add | ${binYggdrasil} -normaliseconf -useconf"
-           else
