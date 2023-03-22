@@ -1,55 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemtap: remove hack, fix build
-Date: Wed, 22 Mar 2023 11:06:07 +0000
-Message-ID: <222522.patch.53539903ff69@nixpkgs.nixlore.dev>
-In-Reply-To: <222522@nixpkgs.nixlore.dev>
-References: <222522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Wed, 22 Mar 2023 11:08:21 +0000
+Message-ID: <222376.c1479364732@nixpkgs.nixlore.dev>
+In-Reply-To: <222376@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222522/commits/53539903ff6924fc3cf48205746f367dfd9cfa8d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1479364732
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/profiling/systemtap/default.nix        | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+I don't view things exactly as zowoq. nixpkgs is here to provide utility, and Scalr is an important player in the Terraform ecosystem. Because we have a flat namespace here, there are some restrictions around name clashes, but we'll unlikely hit that with this provider.
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index 8b186b9be439..db94092e36da 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -22,22 +22,10 @@ let
-     env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=deprecated-declarations" ]; # Needed with GCC 12
-   };
- 
--  ## a kernel build dir as expected by systemtap
--  kernelBuildDir = runCommand "kbuild-${kernel.version}-merged" { } ''
--    mkdir -p $out
--    for f in \
--        ${kernel}/System.map \
--        ${kernel.dev}/vmlinux \
--        ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/{*,.*}
--    do
--      ln -s $(readlink -f $f) $out
--    done
--  '';
--
-   pypkgs = with python3.pkgs; makePythonPath [ pyparsing ];
- 
- in runCommand "systemtap-${kernel.version}-${version}" {
--  inherit stapBuild kernelBuildDir;
-+  inherit stapBuild;
-   nativeBuildInputs = [ makeWrapper ];
-   meta = {
-     homepage = "https://sourceware.org/systemtap/";
-@@ -52,7 +40,7 @@ in runCommand "systemtap-${kernel.version}-${version}" {
-   done
-   rm $out/bin/stap $out/bin/dtrace
-   makeWrapper $stapBuild/bin/stap $out/bin/stap \
--    --add-flags "-r $kernelBuildDir" \
-+    --add-flags "-r ${kernel.dev}" \
-     --prefix PATH : ${lib.makeBinPath [ stdenv.cc.cc stdenv.cc.bintools elfutils gnumake ]}
-   makeWrapper $stapBuild/bin/dtrace $out/bin/dtrace \
-     --prefix PYTHONPATH : ${pypkgs}
+Since we are building from source, it might be interesting to explore how we can scan the github tags on all the providers instead of querying the registry. That way it reduces the number of branches in the update code, and we could start supporting more registries.
+
+@dylanmtaylor if the registry supports the same query methods as the official one, I'm happy to accept a PR at https://github.com/nix-community/nixpkgs-terraform-providers-bin
