@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Wed, 22 Mar 2023 21:19:04 +0000
-Message-ID: <222273.rc1145420180@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.rc1145409066@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.rc1145409066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
+Date: Wed, 22 Mar 2023 21:20:01 +0000
+Message-ID: <222537.rc1145420995@nixpkgs.nixlore.dev>
+In-Reply-To: <222537.rc1145411262@nixpkgs.nixlore.dev>
+References: <222537@nixpkgs.nixlore.dev> <222537.rc1145411262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1145420180
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1145420995
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -0,0 +1,199 @@
+> diff --git a/pkgs/development/libraries/libgourou/default.nix b/pkgs/development/libraries/libgourou/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    filelock
-> +  ];
+> +  postPatch = ''
+> +    patchShebangs scripts/setup.sh
+> +  '';
 > +
-> +
-> +  # Avoid GLIBCXX mismatch with other cuda-enabled python packages
-> +  env.CC = "${backendStdenv.cc}/bin/cc";
-> +  env.CXX = "${backendStdenv.cc}/bin/c++";
+> +  configurePhase = ''
+> +    mkdir lib
+> +    ln -s ${updfparser}/lib lib/updfparser
+> +  '';
 
-UPD: apparently, variables set via `env` are not exported. Moving to `preConfigure` with `export ...=...` helps
+No it doesn't.
