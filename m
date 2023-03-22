@@ -1,42 +1,42 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_ocamlPackages.secp256k1-internal:_0.3_=E2=86=92_0.4?=
-Date: Wed, 22 Mar 2023 05:15:32 +0000
-Message-ID: <222474.patch.213349f3ad34@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ocamlPackages.bigstring: use Dune 3 & fix for OCaml 5
+Date: Wed, 22 Mar 2023 05:15:33 +0000
+Message-ID: <222474.patch.8ede16564f54@nixpkgs.nixlore.dev>
 In-Reply-To: <222474@nixpkgs.nixlore.dev>
 References: <222474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222474/commits/213349f3ad345ed5893717e5d9c60dddda79e4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222474/commits/8ede16564f5479675b60cd3a82a2a59edb0c2184
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/secp256k1-internal/default.nix           | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/bigstring/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/secp256k1-internal/default.nix b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
-index 4a9a761ab30c..b403b997027b 100644
---- a/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
-+++ b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
-@@ -11,15 +11,16 @@
+diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
+index f966e0b90b1b..650522363d31 100644
+--- a/pkgs/development/ocaml-modules/bigstring/default.nix
++++ b/pkgs/development/ocaml-modules/bigstring/default.nix
+@@ -1,12 +1,16 @@
+-{ lib, fetchFromGitHub, buildDunePackage }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml }:
  
  buildDunePackage rec {
-   pname = "secp256k1-internal";
--  version = "0.3";
-+  version = "0.4";
-   src = fetchFromGitLab {
-     owner = "nomadic-labs";
-     repo = "ocaml-secp256k1-internal";
--    rev = version;
--    sha256 = "sha256-1wvQ4RW7avcGsIc0qgDzhGrwOBY0KHrtNVHCj2cgNzo=";
-+    rev = "v${version}";
-+    hash = "sha256-amVtp94cE1NxClWJgcJvRmilnQlC7z44mORUaxvPn00=";
-   };
+   pname = "bigstring";
+   version = "0.3";
  
-   minimalOCamlVersion = "4.08";
+-  useDune2 = true;
 +  duneVersion = "3";
++  minimalOCamlVersion = "4.03";
  
-   propagatedBuildInputs = [
-     gmp
+-  minimumOCamlVersion = "4.03";
++  # Ensure compatibility with OCaml ≥ 5.0
++  preConfigure = lib.optional (lib.versionAtLeast ocaml.version "4.08") ''
++    substituteInPlace src/dune --replace '(libraries bytes bigarray)' ""
++  '';
+ 
+   src = fetchFromGitHub {
+     owner = "c-cube";
