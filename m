@@ -1,27 +1,30 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: init at 0.4.0
-Date: Wed, 22 Mar 2023 19:12:59 +0000
-Message-ID: <222123.rc1145291440@nixpkgs.nixlore.dev>
-In-Reply-To: <222123.rc1142821318@nixpkgs.nixlore.dev>
-References: <222123@nixpkgs.nixlore.dev> <222123.rc1142821318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: init at 22-03-21-2
+Date: Wed, 22 Mar 2023 19:25:46 +0000
+Message-ID: <222437.rc1145304394@nixpkgs.nixlore.dev>
+In-Reply-To: <222437.patch.4ba1d74fac5c@nixpkgs.nixlore.dev>
+References: <222437@nixpkgs.nixlore.dev> <222437.patch.4ba1d74fac5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222123#discussion_r1145291440
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222437#discussion_r1145304394
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/wit-bindgen/default.nix b/pkgs/tools/misc/wit-bindgen/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/typesetting/typst/default.nix b/pkgs/tools/typesetting/typst/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    repo = "wit-bindgen";
-> +    rev = "wit-bindgen-cli-${version}";
-> +    hash = "sha256-OLBuzYAeUaJrn9cUqw6nStE468TqTUXeUnfkdMO0D3w=";
-> +  };
 > +
-> +  cargoHash = "sha256-blaSgQZweDmkiU0Tck9qmIgpQGDZhgxb1+hs6a4D6Qg=";
+> +  # the build script tries to get the revision using git
+> +  # which overwrites the environment variable set below
+> +  postPatch = ''
+> +    rm cli/build.rs
+> +  '';
 > +
-> +  # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
+> +  # git rivision used for `--version`
 
-Hi, @NickCao. Is there any improvement we could do for this PR? Thank you!
+```suggestion
+  # git revision used for `--version`
+```
+:rofl:
