@@ -1,41 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pontos: 23.3.5 -> 23.3.6
-Date: Wed, 22 Mar 2023 18:32:51 +0000
-Message-ID: <222587.patch.8289a8f04df1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pontos: update disabled
+Date: Wed, 22 Mar 2023 18:32:52 +0000
+Message-ID: <222587.patch.4697b9b09a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <222587@nixpkgs.nixlore.dev>
 References: <222587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222587/commits/8289a8f04df1d6af3d044481c6192d64034cf523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222587/commits/4697b9b09a9fa3f91aae817032c6d231cb7d1930
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/greenbone/pontos/releases/tag/v23.3.6
 ---
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pontos/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 65d9ea010e64..a907f6484a08 100644
+index a907f6484a08..81250bf2f90d 100644
 --- a/pkgs/development/python-modules/pontos/default.nix
 +++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "23.3.5";
-+  version = "23.3.6";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "23.3.6";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Eb9mX04ws+FhiRw5j1XsEhjm5ZdYFCbA5pntgb4z//M=";
-+    hash = "sha256-cs+UeE5QRL/yzFABpMQ4masbLHwG++Ipu5GidXJ1Y0E=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "greenbone";
