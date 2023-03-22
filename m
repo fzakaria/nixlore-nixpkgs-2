@@ -1,42 +1,62 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-c-auth: 0.6.22 -> 0.6.26
-Date: Wed, 22 Mar 2023 10:06:35 +0000
-Message-ID: <222512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-c-auth: 0.6.22 -> 0.6.26
+Date: Wed, 22 Mar 2023 10:06:36 +0000
+Message-ID: <222512.patch.9629f72eb20f@nixpkgs.nixlore.dev>
+In-Reply-To: <222512@nixpkgs.nixlore.dev>
+References: <222512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222512/commits/9629f72eb20f9234d5f73e4720edead197d3abf7
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- aws-c-auth update to 0.6.26 depends-on aws-c-sdkutils update
 
-Update aws-c-auth to current latest version, see: https://github.com/awslabs/aws-c-auth/releases/tag/v0.6.26. This PR also includes update of aws-c-sdkutils to version 0.1.8, since aws-c-auth depends-on newer version of aws-c-sdkutils.
-
-This change was motivated by manual test run of https://github.com/tiiuae/sbomnix/tree/main/scripts/nixupdate, which pointed out that aws-c-auth is currently not up-to-date in nix unstable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222512
-base-commit: 346423fdcd6f561f968bef16b704c69a74a1e934
+ pkgs/development/libraries/aws-c-auth/default.nix     | 4 ++--
+ pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
+index 2a7bc10304c1..fa170ba2b969 100644
+--- a/pkgs/development/libraries/aws-c-auth/default.nix
++++ b/pkgs/development/libraries/aws-c-auth/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-auth";
+-  version = "0.6.22";
++  version = "0.6.26";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-auth";
+     rev = "v${version}";
+-    sha256 = "sha256-crqoUXPf+2/bhKvvw6fiKNqozVqczbf+aSlK390/w/Q=";
++    sha256 = "sha256-PvdkTw5JydJT0TbXLB2C9tk4T+ho+fAbaw4jU9m5KuU=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
+index 298ea5cb946c..49b584e5add8 100644
+--- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
++++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-sdkutils";
+-  version = "0.1.7";
++  version = "0.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-sdkutils";
+     rev = "v${version}";
+-    sha256 = "sha256-qu/+xYorB+QXP5Ixj5ZFP9ZenVYV6hcmxHnH14DEgrU=";
++    sha256 = "sha256-7aLupTbKC2I7+ylySe1xq3q6YDP9ogLlsWSKBk+jI+Q=";
+   };
+ 
+   nativeBuildInputs = [
