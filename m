@@ -1,79 +1,40 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchance: init at 1.0.0
-Date: Wed, 22 Mar 2023 23:39:26 +0000
-Message-ID: <222623.patch.3b0ac793ee0b@nixpkgs.nixlore.dev>
-In-Reply-To: <222623@nixpkgs.nixlore.dev>
-References: <222623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/steam: do not override extraLibraries in default package
+Date: Wed, 22 Mar 2023 23:40:39 +0000
+Message-ID: <222624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222623/commits/3b0ac793ee0b9db02d4113a0d3e14e9d8b95e5b0
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222624
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #194023
----
- pkgs/applications/audio/patchance/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/audio/patchance/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/patchance/default.nix b/pkgs/applications/audio/patchance/default.nix
-new file mode 100644
-index 000000000000..accba200e37f
---- /dev/null
-+++ b/pkgs/applications/audio/patchance/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, fetchurl, buildPythonApplication, pyqt5, qttools, which }:
-+
-+buildPythonApplication rec {
-+  pname = "patchance";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Houston4444/Patchance/releases/download/v${version}/Patchance-${version}-source.tar.gz";
-+    sha256 = "sha256-8Zn6xcDv4hBFXnaXK9xslYEB8uHEfIP+1NKvcPAyHj0=";
-+  };
-+
-+  format = "other";
-+
-+  nativeBuildInputs = [
-+    pyqt5   # pyuic5 and pyrcc5 to build resources.
-+    qttools # lrelease to build translations.
-+    which   # which to find lrelease.
-+  ];
-+
-+  propagatedBuildInputs = [ pyqt5 ];
-+
-+  dontWrapQtApps = true; # The program is a python script.
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn "$out/share/patchance/src" "$out $pythonPath"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Houston4444/Patchance";
-+    description = "JACK Patchbay GUI";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ orivej ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a454d9730f8..d2833c15683b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10953,6 +10953,10 @@ with pkgs;
- 
-   patchage = callPackage ../applications/audio/patchage { };
- 
-+  patchance = python3Packages.callPackage ../applications/audio/patchance {
-+    inherit (qt5) qttools;
-+  };
-+
-   patatt = callPackage ../development/tools/patatt { };
- 
-   pcapfix = callPackage ../tools/networking/pcapfix { };
+Append `hardware.opengl` packages to `extraLibraries` and don't drop all previous overrides.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222624
+base-commit: 5a14c3026691eec4b0e6618a48d7957c2e6d4c3f
