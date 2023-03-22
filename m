@@ -1,15 +1,15 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: 4.0-stable -> 4.0.1-stable
-Date: Wed, 22 Mar 2023 22:20:37 +0000
-Message-ID: <222613.c1480333024@nixpkgs.nixlore.dev>
-In-Reply-To: <222613@nixpkgs.nixlore.dev>
-References: <222613@nixpkgs.nixlore.dev>
+Subject: Re: Wrong data type for users.users.<name>.pamMount?
+Date: Wed, 22 Mar 2023 22:21:39 +0000
+Message-ID: <222611.c1480333885@nixpkgs.nixlore.dev>
+In-Reply-To: <222611@nixpkgs.nixlore.dev>
+References: <222611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222613#issuecomment-1480333024
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222611#issuecomment-1480333885
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would make sense to merge #215829 first. Once that's done, I'll update the hash in this PR. Otherwise, I'll update the hash in #215829.
+The intention of that option was just a generalized version of `cryptHomeLuks` to mount the user's home directory. You shouldn't really be specifying `user` or `mountpoint` there, they're implicit. If you want more arbitrary entries, just add them to `security.pam.mount.extraVolumes`.
