@@ -1,80 +1,37 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] itk: enable SimpleITKFilters; minor refactor
-Date: Wed, 22 Mar 2023 18:16:27 +0000
-Message-ID: <222582.patch.39fb426da55f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] simpleitk: collapse `out` and `dev` outputs
+Date: Wed, 22 Mar 2023 18:16:28 +0000
+Message-ID: <222582.patch.9e182deb290b@nixpkgs.nixlore.dev>
 In-Reply-To: <222582@nixpkgs.nixlore.dev>
 References: <222582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582/commits/39fb426da55f30b021844f0e8bddd5f2ffb76b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582/commits/9e182deb290b2602dc86630810818d5e0e4ae9dd
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for the SimpleITK Python package to import successfully
-rather than throw an error due to missing symbols.
+Splitting the outputs confuses downstream CMake configure.
 ---
- pkgs/development/libraries/itk/generic.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/simpleitk/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
-index 78f4d56bfac6..3a6b2afee0d9 100644
---- a/pkgs/development/libraries/itk/generic.nix
-+++ b/pkgs/development/libraries/itk/generic.nix
-@@ -3,10 +3,7 @@
- { lib, stdenv, fetchFromGitHub, cmake, makeWrapper
- , pkg-config, libX11, libuuid, xz, vtk, Cocoa }:
+diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
+index a09ac168ba46..88b1d1ade174 100644
+--- a/pkgs/development/libraries/simpleitk/default.nix
++++ b/pkgs/development/libraries/simpleitk/default.nix
+@@ -4,12 +4,10 @@ stdenv.mkDerivation rec {
+   pname = "simpleitk";
+   version = "2.2.1";
  
--stdenv.mkDerivation rec {
--  pname = "itk";
--  inherit version;
+-  outputs = [ "out" "dev" ];
 -
-+let
-   itkGenericLabelInterpolatorSrc = fetchFromGitHub {
-     owner = "InsightSoftwareConsortium";
-     repo = "ITKGenericLabelInterpolator";
-@@ -21,6 +18,18 @@ stdenv.mkDerivation rec {
-     hash = "sha256-deJbza36c0Ohf9oKpO2T4po37pkyI+2wCSeGL4r17Go=";
-   };
- 
-+  itkSimpleITKFiltersSrc = fetchFromGitHub {
-+    owner = "InsightSoftwareConsortium";
-+    repo = "ITKSimpleITKFilters";
-+    rev = "bb896868fc6480835495d0da4356d5db009592a6";
-+    hash = "sha256-MfaIA0xxA/pzUBSwnAevr17iR23Bo5iQO2cSyknS3o4=";
-+  };
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "itk";
-+  inherit version;
-+
    src = fetchFromGitHub {
-     owner = "InsightSoftwareConsortium";
-     repo = "ITK";
-@@ -36,6 +45,7 @@ stdenv.mkDerivation rec {
-       --replace "@OPENJPEG_INSTALL_LIB_DIR@" "@OPENJPEG_INSTALL_FULL_LIB_DIR@"
-     ln -sr ${itkGenericLabelInterpolatorSrc} Modules/External/ITKGenericLabelInterpolator
-     ln -sr ${itkAdaptiveDenoisingSrc} Modules/External/ITKAdaptiveDenoising
-+    ln -sr ${itkSimpleITKFiltersSrc} Modules/External/ITKSimpleITKFilters
-   '';
- 
-   cmakeFlags = [
-@@ -45,6 +55,7 @@ stdenv.mkDerivation rec {
-     "-DModule_ITKMINC=ON"
-     "-DModule_ITKIOMINC=ON"
-     "-DModule_ITKIOTransformMINC=ON"
-+    "-DModule_SimpleITKFilters=ON"
-     "-DModule_ITKVtkGlue=ON"
-     "-DModule_ITKReview=ON"
-     "-DModule_MGHIO=ON"
-@@ -69,7 +80,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Insight Segmentation and Registration Toolkit";
--    homepage = "https://www.itk.org/";
-+    homepage = "https://www.itk.org";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [viric];
+     owner = "SimpleITK";
+     repo = "SimpleITK";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-0YxmixUTXpjegZQv7DDCNTWFTH8QEWqQQszee7aQ5EI=";
    };
+ 
