@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] R: 4.2.2 -> 4.2.3
-Date: Wed, 22 Mar 2023 19:02:54 +0000
-Message-ID: <221546.c1480110250@nixpkgs.nixlore.dev>
-In-Reply-To: <221546@nixpkgs.nixlore.dev>
-References: <221546@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config suggests invalid Nix
+Date: Wed, 22 Mar 2023 19:10:45 +0000
+Message-ID: <221510.closed.1679512245@nixpkgs.nixlore.dev>
+In-Reply-To: <221510@nixpkgs.nixlore.dev>
+References: <221510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221546#issuecomment-1480110250
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221510
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the posit mirror work as expected?
+Closed.
