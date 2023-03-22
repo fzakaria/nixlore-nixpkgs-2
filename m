@@ -1,45 +1,49 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grafanaPlugins.redis*: init
-Date: Wed, 22 Mar 2023 10:37:56 +0000
-Message-ID: <222519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grafanaPlugins.redis-datasource: init at 2.1.1
+Date: Wed, 22 Mar 2023 10:37:57 +0000
+Message-ID: <222519.patch.7c48c824bd59@nixpkgs.nixlore.dev>
+In-Reply-To: <222519@nixpkgs.nixlore.dev>
+References: <222519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222519/commits/7c48c824bd594dcc90bcb22e4246a09ba7bf8117
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- grafanaPlugins.redis-datasource: init at 2.1.1
-- grafanaPlugins.redis-app: init at 2.2.1
-- grafanaPlugins.redis-explorer-app: init at 2.1.1
-
-I've tested it out on my Grafana instance and it works fine.
-![image](https://user-images.githubusercontent.com/22211000/226881098-49c2f18c-6eec-4704-9ab1-216c484b752a.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222519
-base-commit: 4a3d90135ba8d31ef4d5a19de23f7e74b9914d08
+ pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
+ .../grafana/plugins/redis-datasource/default.nix    | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/redis-datasource/default.nix
+
+diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+index a99a71cffd1c..68a5d6ec1934 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+@@ -10,4 +10,5 @@
+   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
+   grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
+   grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
++  redis-datasource = callPackage ./redis-datasource { };
+ }
+diff --git a/pkgs/servers/monitoring/grafana/plugins/redis-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/redis-datasource/default.nix
+new file mode 100644
+index 000000000000..c5b9823d015a
+--- /dev/null
++++ b/pkgs/servers/monitoring/grafana/plugins/redis-datasource/default.nix
+@@ -0,0 +1,13 @@
++{ grafanaPlugin, lib }:
++
++grafanaPlugin rec {
++  pname = "redis-datasource";
++  version = "2.1.1";
++  zipHash = "sha256-Qhdh2UYOq/El08jTheKRa3f971QKeVmMWiA6rnXNUi4=";
++  meta = with lib; {
++    description = "Redis Data Source for Grafana";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.unix;
++  };
++}
