@@ -1,13 +1,13 @@
-From: "MaxVerevkin" <MaxVerevkin@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] river-luatile: init at v0.1.1
-Date: Wed, 22 Mar 2023 09:57:00 +0000
-Message-ID: <222509.rc1144516929@nixpkgs.nixlore.dev>
-In-Reply-To: <222509.patch.532a2b35ed43@nixpkgs.nixlore.dev>
-References: <222509@nixpkgs.nixlore.dev> <222509.patch.532a2b35ed43@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2023 09:59:06 +0000
+Message-ID: <222509.rc1144519658@nixpkgs.nixlore.dev>
+In-Reply-To: <222509.rc1144516929@nixpkgs.nixlore.dev>
+References: <222509@nixpkgs.nixlore.dev> <222509.rc1144516929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222509#discussion_r1144516929
-X-GitHub-Login: MaxVerevkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222509#discussion_r1144519658
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    homepage = "https://git.sr.ht/~novakane/rivercarro";
 
-Copy-paste error?
+Oops, sorry, you're totally right. Fixed.
