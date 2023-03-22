@@ -1,40 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/80] v2ray-domain-list-community: 20230311145412 -> 20230320093818
-Date: Wed, 22 Mar 2023 09:05:47 +0000
-Message-ID: <222506.patch.d1156e3ca9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/80] postgresqlPackages.pgvector: 0.4.0 -> 0.4.1
+Date: Wed, 22 Mar 2023 09:05:48 +0000
+Message-ID: <222506.patch.8a449b274a37@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/d1156e3ca9f05f1733d7dc3f650512727b0a1571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/8a449b274a372d72d8689c3ab45f7778b7070b37
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index adbbbb201e3e..3ecc56cec5d4 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,14 +3,14 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20230311145412";
-+    version = "20230320093818";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-dHXfj1f/wnv7W8e1jTclt7qaag5OzP4zCZflN8p0v3M=";
-+      hash = "sha256-KEA3hsrlDs+GpxBrc6CeNwoyXvu1OBJJ8UaB6iwFyyg=";
-     };
--    vendorHash = "sha256-wqOpZ5MSWN3L+rVKdA2E/Zbwqb/KHwMKoGlSIPBKgv0=";
-+    vendorHash = "sha256-zkf2neI1HiPkCrcw+cYoZ2L/OGkM8HPIv5gUqc05Wak=";
-     meta = with lib; {
-       description = "community managed domain list";
-       homepage = "https://github.com/v2fly/domain-list-community";
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index 8eb0cb7f42f8..e2e49f528fc4 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pgvector";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pgvector";
+     repo = "pgvector";
+     rev = "v${version}";
+-    hash = "sha256-bOckX7zvHhgJDDhoAm+VZVIeVIf2hG/3oWZWuTtnZPo=";
++    hash = "sha256-1mFHjHGB9KVZfPvuaC3sZzyzJvX49PjADVVJn1fSjgs=";
+   };
+ 
+   buildInputs = [ postgresql ];
