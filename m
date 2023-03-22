@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Wed, 22 Mar 2023 16:38:05 +0000
-Message-ID: <222236.c1479905965@nixpkgs.nixlore.dev>
-In-Reply-To: <222236@nixpkgs.nixlore.dev>
-References: <222236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/python: use callPackage from the python scope
+Date: Wed, 22 Mar 2023 16:43:51 +0000
+Message-ID: <222413.c1479914226@nixpkgs.nixlore.dev>
+In-Reply-To: <222413@nixpkgs.nixlore.dev>
+References: <222413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1479905965
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222413#issuecomment-1479914226
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those settings don't "break" anything, they change font rendering in a way that may look better or worse depending on personal preference on high density displays but pretty much universally looks worse on low-density ones.
+> I don't know what the intention is here, but I absolutely want us to avoid calling from one scope in another scope, so _no_ `python38Packages.callPackage` in `all-packages.nix` for example.
+
+To fix https://github.com/NixOS/nixpkgs/issues/72167
