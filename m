@@ -1,29 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhdl-ls: init at 0.64.0
-Date: Wed, 22 Mar 2023 12:15:21 +0000
-Message-ID: <222395.rc1144715237@nixpkgs.nixlore.dev>
-In-Reply-To: <222395.patch.b6a8afe44838@nixpkgs.nixlore.dev>
-References: <222395@nixpkgs.nixlore.dev> <222395.patch.b6a8afe44838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Wed, 22 Mar 2023 12:17:11 +0000
+Message-ID: <222376.c1479474046@nixpkgs.nixlore.dev>
+In-Reply-To: <222376@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222395#discussion_r1144715237
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1479474046
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/vhdl-ls/default.nix b/pkgs/development/tools/language-servers/vhdl-ls/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    mkdir -p $out/lib/rust_hdl
-> +    cp -r vhdl_libraries $out/lib/rust_hdl
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "a fast VHDL language server";
-> +    homepage = "https://github.com/VHDL-LS/rust_hdl";
-> +    license = licenses.mpl20;
-
-```suggestion
-    license = lib.licenses.mpl20;
-```
+I imagine that as established maintainers in the NixOS community, you have a large maintenance burden already, whereas I am fresh to the community and only have/want to have a handful of things that I maintain. Right now, this is just aws-workspaces and scalr-cli, but I am also hoping to take on gnome-extensions-cli and a couple of meraki packages as well as possibly chef-workstation. As they say in the development industry, I 'have the bandwidth' to take on (co-)maintainership of something like this Terraform provider script. I feel like what you have already is incredibly well designed, and adding the logic to pull the special providers from GitHub isn't a huge undertaking. I also have extensive experience with GitHub actions and wouldn't mind troubleshooting that. I'm happy to work alongside you on this. Let me know what you're receptive too here - I don't plan to just merge in my PR and disappear.
