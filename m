@@ -1,19 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
-Date: Wed, 22 Mar 2023 11:08:21 +0000
-Message-ID: <222376.c1479364732@nixpkgs.nixlore.dev>
-In-Reply-To: <222376@nixpkgs.nixlore.dev>
-References: <222376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: Adjust Go tags to dynamically link against sqlite
+Date: Wed, 22 Mar 2023 11:11:07 +0000
+Message-ID: <222339.c1479368312@nixpkgs.nixlore.dev>
+In-Reply-To: <222339@nixpkgs.nixlore.dev>
+References: <222339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1479364732
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222339#issuecomment-1479368312
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't view things exactly as zowoq. nixpkgs is here to provide utility, and Scalr is an important player in the Terraform ecosystem. Because we have a flat namespace here, there are some restrictions around name clashes, but we'll unlikely hit that with this provider.
+If you are wondering why the merge is delaying...
 
-Since we are building from source, it might be interesting to explore how we can scan the github tags on all the providers instead of querying the registry. That way it reduces the number of branches in the update code, and we could start supporting more registries.
+Can anyone else try `nixpkgs-review` in this PR?
 
-@dylanmtaylor if the registry supports the same query methods as the official one, I'm happy to accept a PR at https://github.com/nix-community/nixpkgs-terraform-providers-bin
+I'm having issues like these:
+![image](https://user-images.githubusercontent.com/5861043/226886941-07723894-f0b8-46e6-8386-5e0715e5966c.png)
+
+/nix/store/ipdjv17xnqrq0bfik9aj7x08sb6w4zkr-k3s-server-1.25.3+k3s1.drv
+Logs: https://termbin.com/5c4n
+
+I have used this:
+> nix run github:mic92/nixpkgs-review pr 222339
