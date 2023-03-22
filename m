@@ -1,27 +1,18 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhdl-ls: init at 0.64.0
-Date: Wed, 22 Mar 2023 15:45:10 +0000
-Message-ID: <222395.rc1145028599@nixpkgs.nixlore.dev>
-In-Reply-To: <222395.patch.b6a8afe44838@nixpkgs.nixlore.dev>
-References: <222395@nixpkgs.nixlore.dev> <222395.patch.b6a8afe44838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_6: init at 6.0
+Date: Wed, 22 Mar 2023 15:45:29 +0000
+Message-ID: <222549.c1479812178@nixpkgs.nixlore.dev>
+In-Reply-To: <222549@nixpkgs.nixlore.dev>
+References: <222549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222395#discussion_r1145028599
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222549#issuecomment-1479812178
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/vhdl-ls/default.nix b/pkgs/development/tools/language-servers/vhdl-ls/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  ''
-> +  # Also make it look up vhdl_libraries in an expected location
-> +  + ''
+I'm not sure which is preferable:
 
-I don't see the point of the concatenation here but otherwise it looks good.
+- fix sunshine and jellyfin-ffmpeg to no longer need the override
+- keep the argument name nv-codec-headers and keep their overrides intact, then pass `nv-codec-headers = nv-codec-headers-11;` in all-packages.nix
