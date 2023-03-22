@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: init at 22-03-21-2
-Date: Wed, 22 Mar 2023 00:40:14 +0000
-Message-ID: <222437.rc1144117638@nixpkgs.nixlore.dev>
-In-Reply-To: <222437.rc1144108473@nixpkgs.nixlore.dev>
-References: <222437@nixpkgs.nixlore.dev> <222437.rc1144108473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: cross compile support
+Date: Wed, 22 Mar 2023 00:41:56 +0000
+Message-ID: <222407.c1478768430@nixpkgs.nixlore.dev>
+In-Reply-To: <222407@nixpkgs.nixlore.dev>
+References: <222407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222437#discussion_r1144117638
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-1478768430
+X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/typst/default.nix b/pkgs/tools/typesetting/typst/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.CoreServices
-> +  ];
-> +
-> +  cargoBuildFlags = [ "-p" "typst-cli" ];
-> +  cargoTestFlags = [ "-p" "typst-cli" ];
-
-I don't think that's an improvement
+What's the nixpkgs policy on removing Erlang versions? Just whatever the last 5 versions of Elixir need?
