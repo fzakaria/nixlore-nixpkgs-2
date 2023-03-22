@@ -1,40 +1,30 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: override test for curl version
-Date: Wed, 22 Mar 2023 00:12:35 +0000
-Message-ID: <222442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] override test for curl version
+Date: Wed, 22 Mar 2023 00:12:36 +0000
+Message-ID: <222442.patch.bfbc0f56e55b@nixpkgs.nixlore.dev>
+In-Reply-To: <222442@nixpkgs.nixlore.dev>
+References: <222442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222442/commits/bfbc0f56e55b1351423ebc4845cfd4f8e432a667
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-override the test for whether curl is version 7 and >= 7.28.0 as curl is now at version 8.0.1 on the staging-next branch [pr](https://github.com/NixOS/nixpkgs/pull/221461)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222442
-base-commit: 209875d860d0e8e8e10ed7968082fa5e00ef207b
+ pkgs/applications/science/math/R/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 580de87bdb23..c1c23616fc25 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+       FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
+       JAVA_HOME="${jdk}"
+       RANLIB=$(type -p ranlib)
++      r_cv_have_curl728=yes
+       R_SHELL="${stdenv.shell}"
+   '' + lib.optionalString stdenv.isDarwin ''
+       --disable-R-framework
