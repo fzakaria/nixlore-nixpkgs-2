@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libgourou: init at 0.8.1
-Date: Wed, 22 Mar 2023 21:20:01 +0000
-Message-ID: <222537.rc1145420995@nixpkgs.nixlore.dev>
-In-Reply-To: <222537.rc1145411262@nixpkgs.nixlore.dev>
-References: <222537@nixpkgs.nixlore.dev> <222537.rc1145411262@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2023 21:20:24 +0000
+Message-ID: <222537.rc1145421312@nixpkgs.nixlore.dev>
+In-Reply-To: <222537.patch.4e637df751af@nixpkgs.nixlore.dev>
+References: <222537@nixpkgs.nixlore.dev> <222537.patch.4e637df751af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1145420995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222537#discussion_r1145421312
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s ${updfparser}/lib lib/updfparser
 > +  '';
 
-No it doesn't.
+```suggestion
+  postConfigure = ''
+    mkdir lib
+    ln -s ${updfparser}/lib lib/updfparser
+  '';
+```
