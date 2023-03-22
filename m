@@ -1,40 +1,62 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/steam: do not override extraLibraries in default package
-Date: Wed, 22 Mar 2023 23:40:39 +0000
-Message-ID: <222624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/steam: do not override extraLibraries in default package
+Date: Wed, 22 Mar 2023 23:40:40 +0000
+Message-ID: <222624.patch.f573f08fb450@nixpkgs.nixlore.dev>
+In-Reply-To: <222624@nixpkgs.nixlore.dev>
+References: <222624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222624/commits/f573f08fb45029eed528f5b876422b4e325d1ccd
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Append `hardware.opengl` packages to `extraLibraries` and don't drop all previous overrides.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222624
-base-commit: 5a14c3026691eec4b0e6618a48d7957c2e6d4c3f
+ nixos/modules/programs/steam.nix | 32 +++++++++++++++++++-------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 98269f6250db..0fc8f39dce81 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -9,20 +9,26 @@ in {
+     enable = mkEnableOption (lib.mdDoc "steam");
+ 
+     package = mkOption {
+-      type        = types.package;
+-      default     = pkgs.steam.override {
+-        extraLibraries = pkgs: with config.hardware.opengl;
+-          if pkgs.stdenv.hostPlatform.is64bit
+-          then [ package ] ++ extraPackages
+-          else [ package32 ] ++ extraPackages32;
+-      };
++      type = types.package;
++      default = pkgs.steam.override ({ extraLibraries ? pkgs': [], ... }: {
++        extraLibraries = pkgs': (extraLibraries pkgs') ++ (
++          with config.hardware.opengl;
++          if pkgs'.stdenv.hostPlatform.is64bit then
++            [ package ] ++ extraPackages
++          else
++            [ package32 ] ++ extraPackages32
++        );
++      });
+       defaultText = literalExpression ''
+-        pkgs.steam.override {
+-          extraLibraries = pkgs: with config.hardware.opengl;
+-            if pkgs.stdenv.hostPlatform.is64bit
+-            then [ package ] ++ extraPackages
+-            else [ package32 ] ++ extraPackages32;
+-        }
++        pkgs.steam.override ({ extraLibraries ? pkgs': [], ... }: {
++          extraLibraries = pkgs': (extraLibraries pkgs') ++ (
++            with config.hardware.opengl;
++            if pkgs'.stdenv.hostPlatform.is64bit then
++              [ package ] ++ extraPackages
++            else
++              [ package32 ] ++ extraPackages32
++          );
++        })
+       '';
+       description = lib.mdDoc ''
+         steam package to use.
