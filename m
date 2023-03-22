@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
-Date: Wed, 22 Mar 2023 11:46:35 +0000
-Message-ID: <221347.merged.1679485595@nixpkgs.nixlore.dev>
-In-Reply-To: <221347@nixpkgs.nixlore.dev>
-References: <221347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: 1.14.4 -> 1.14.6
+Date: Wed, 22 Mar 2023 12:02:24 +0000
+Message-ID: <221422.r1352396435@nixpkgs.nixlore.dev>
+In-Reply-To: <221422@nixpkgs.nixlore.dev>
+References: <221422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221422#pullrequestreview-1352396435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3014c296041d9c693bf2258b7319a50f2bce3c49.
+Approved.
+
+Just bugfixes, seems more than safe enough for `staging`.
+
+https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.14.6/NEWS
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
