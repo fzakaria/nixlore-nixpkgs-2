@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhs: unbreak on darwin
-Date: Wed, 22 Mar 2023 20:14:05 +0000
-Message-ID: <222568.merged.1679516045@nixpkgs.nixlore.dev>
-In-Reply-To: <222568@nixpkgs.nixlore.dev>
-References: <222568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghauri: init at 1.1.8
+Date: Wed, 22 Mar 2023 20:20:12 +0000
+Message-ID: <222606.c1480209755@nixpkgs.nixlore.dev>
+In-Reply-To: <222606@nixpkgs.nixlore.dev>
+References: <222606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222568
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222606#issuecomment-1480209755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8be838254badb578300520f61091a86fd0c7d328.
+Result of `nixpkgs-review pr 222606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ghauri
