@@ -1,31 +1,20 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6.qtbase: add patch to fix handling of variable fonts
-Date: Wed, 22 Mar 2023 05:19:04 +0000
-Message-ID: <222311.rc1144238893@nixpkgs.nixlore.dev>
-In-Reply-To: <222311.patch.f4385d6010a6@nixpkgs.nixlore.dev>
-References: <222311@nixpkgs.nixlore.dev> <222311.patch.f4385d6010a6@nixpkgs.nixlore.dev>
+Subject: Re: Proposal: Non-TFC Terraform Providers in NixOS
+Date: Wed, 22 Mar 2023 05:23:58 +0000
+Message-ID: <222462.c1478935041@nixpkgs.nixlore.dev>
+In-Reply-To: <222462@nixpkgs.nixlore.dev>
+References: <222462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222311#discussion_r1144238893
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222462#issuecomment-1478935041
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/noto-fonts-cjk-qt-default-weight.nix b/nixos/tests/noto-fonts-cjk-qt-default-weight.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      } ''
-> +        from PyQt6.QtWidgets import QApplication
-> +        from PyQt6.QtGui import QFont, QRawFont
-> +
-> +        app = QApplication([])
-> +        f = QRawFont.fromFont(QFont("Noto Sans CJK SC", 20))
-> +
-> +        assert f.styleName() == "Regular"
+> Dear NixOS developers
 
-```suggestion
-        assert f.styleName() == "Regular", f.styleName()
-```
+Basically it's just zimbatm and myself that are the maintainers of the terraform providers.
+___
 
-So that it can print the value got when the assertion fails.
+I'm closing this as the discussion on the PR has mostly superseded what is proposed here and it's easier to keep the discussion in one place. Can always reopen it or make another if needed when the discussion on the PR is concluded.
