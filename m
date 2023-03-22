@@ -1,20 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Wed, 22 Mar 2023 21:28:21 +0000
-Message-ID: <222273.c1480284765@nixpkgs.nixlore.dev>
-In-Reply-To: <222273@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nextcloud26: init at 26.0.0
+Date: Wed, 22 Mar 2023 21:37:49 +0000
+Message-ID: <222372.c1480293989@nixpkgs.nixlore.dev>
+In-Reply-To: <222372@nixpkgs.nixlore.dev>
+References: <222372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1480284765
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222372#issuecomment-1480293989
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-❯ patchelf --print-rpath /nix/store/d6n4mdxssvf596n1rvmvmll0dxqixykw-python3.10-triton-2.0.0/lib/python3.10/site-packages/triton/_C/libtriton.so
-/nix/store/rg9b3w1rqm7b5cwr9g8d0z6jii1g462n-zlib-1.2.13/lib:/nix/store/q75826qw95k82qkmqnj3haw63zp73w2g-ncurses-6.4/lib:/nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib:/nix/store/yiflcg7zmirny3654g8l8f85sz958gqk-gcc-11.3.0-lib/lib
-```
+> @RaitoBezarius btw, why does [881efdb](https://github.com/NixOS/nixpkgs/commit/881efdb55e1480f0c0fef905874ce1d7c1c118a3) state that the stateVersion logic is broken? The change seems OK to me :)
 
-CC @katanallama can you give this another try?
+Fixed, excessive amount of carefulness. :)
