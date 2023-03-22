@@ -1,38 +1,19 @@
-From: "Lein Matsumaru" <appleprincess@appleprincess.io>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2023-03-17 -> 2023-03-22
-Date: Wed, 22 Mar 2023 13:42:45 +0000
-Message-ID: <222540.patch.c955672b19bc@nixpkgs.nixlore.dev>
-In-Reply-To: <222540@nixpkgs.nixlore.dev>
-References: <222540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-22.11] curl: Backport fixes from 8.0.0
+Date: Wed, 22 Mar 2023 13:44:45 +0000
+Message-ID: <222195.r1352621202@nixpkgs.nixlore.dev>
+In-Reply-To: <222195@nixpkgs.nixlore.dev>
+References: <222195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222540/commits/c955672b19bce055384437d82b9bf371f757f278
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222195#pullrequestreview-1352621202
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 9bce40e1f686..0c513dad0dde 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2023-03-17";
-+  version = "2023-03-22";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-mqGNwyFmTTY8ITzom4GDvZXXI1YUkVKdfIHRqnVLuMs=";
-+    hash = "sha256-8kh4m27KU7drAXmpBTp34YvSmZ5cqFPSaXqedyGOwuY=";
-   };
- 
-   nativeBuildInputs = [
+I rebuilt my x86_64 NixOS 22.11 machines with this and I didn't see issues with curl.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
