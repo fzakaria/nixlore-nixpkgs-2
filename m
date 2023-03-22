@@ -1,46 +1,63 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 9.4.3 -> 9.4.7
-Date: Wed, 22 Mar 2023 22:32:44 +0000
-Message-ID: <222615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 9.4.3 -> 9.4.7
+Date: Wed, 22 Mar 2023 22:32:45 +0000
+Message-ID: <222615.patch.841417745c50@nixpkgs.nixlore.dev>
+In-Reply-To: <222615@nixpkgs.nixlore.dev>
+References: <222615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222615/commits/841417745c50099ae55a26042ecd40c82ca715be
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Sadly, upstream doesn't publish proper changelogs anymore[1] and there's
+also quite a gap - this is the first time a release was published for
+9.4.x since 9.4.3, so I decided to skim through the commit log on my own[2].
 
-###### Description of changes
-Sadly, upstream doesn't publish proper changelogs anymore[1] and there's also quite a gap - this is the first time a release was published for 9.4.x since 9.4.3, so I decided to skim through the commit log on my own[2].
-
-While there are no apparent problematic changes for us, but only bugfixes, internal changes and a few doc fixes, I found at least one security patch[3] fixing XSS in the graphite datasource settings, hence the corresponding PR will get a security label.
+While there are no apparent problematic changes for us, but only
+bugfixes, internal changes and a few doc fixes, I found at least one
+security patch[3] fixing XSS in the graphite datasource settings, hence
+the corresponding PR will get a security label.
 
 [1] https://github.com/grafana/grafana/releases/tag/v9.4.7
     / https://github.com/grafana/grafana/commit/adcdf190bbf5c1972a01388a334756617185ac7a
-[2] https://github.com/grafana/grafana/compare/v9.4.3...v9.4.7 [3] https://github.com/grafana/grafana/commit/ef2eb2b6bf1d7c0fb781e3e05d0d1aecd6dd438a
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[2] https://github.com/grafana/grafana/compare/v9.4.3...v9.4.7
+[3] https://github.com/grafana/grafana/commit/ef2eb2b6bf1d7c0fb781e3e05d0d1aecd6dd438a
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222615
-base-commit: 1a27b69f74755740020f6500a96ee953bfb4cc6e
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 24813af5a29d..b3162a4c6791 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "9.4.3";
++  version = "9.4.7";
+ 
+   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "sha256-LYUbypPXoWwWA4u2JxhUS/lozQNo2DCFGDPCmNP3GoE=";
++    sha256 = "sha256-vhGFZjxO20M3fQhXlEDDkad/yOyFOu48sHZ63MEnWIA=";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "sha256-aq6/sMfYVebxh46+zxphfWttFN4vBpUgCLXobLWVozk=";
++    sha256 = "sha256-HiKr1ier13xUlrwsJrxo60wwqmiPcza2oOLIfMgFWc0=";
+   };
+ 
+-  vendorSha256 = "sha256-atnlEdGDiUqQkslvRlPSi6VC5rEvRVV6R2Wxur3geew=";
++  vendorSha256 = "sha256-sUvjZTg2/6UGjc2Qv8YO4IWlS4Y/FzGRVOQ9I/wp/aM=";
+ 
+   nativeBuildInputs = [ wire ];
+ 
