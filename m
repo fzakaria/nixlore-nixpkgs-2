@@ -1,50 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cinnamon.cinnamon-common: 5.6.7 -> 5.6.8
-Date: Wed, 22 Mar 2023 01:21:18 +0000
-Message-ID: <222449.patch.6aeea7045d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cinnamon.cinnamon-settings-daemon: 5.6.1 -> 5.6.2
+Date: Wed, 22 Mar 2023 01:21:19 +0000
+Message-ID: <222449.patch.f0e5ad300fb2@nixpkgs.nixlore.dev>
 In-Reply-To: <222449@nixpkgs.nixlore.dev>
 References: <222449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222449/commits/6aeea7045d4ffa527bf778ccd416eb2bfcabe320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222449/commits/f0e5ad300fb2508fea47111991ab030e2b88cc34
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/5.6.7...5.6.8
-
-One of the substitutions has been upstreamed.
+https://github.com/linuxmint/cinnamon-settings-daemon/compare/5.6.1...5.6.2
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index ef3013f2e404..e50e14ea8d94 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -72,13 +72,13 @@ let
- in
+diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+index 1fcc9fb6a29a..5f7ad87d83cb 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+@@ -32,13 +32,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "5.6.7";
-+  version = "5.6.8";
+   pname = "cinnamon-settings-daemon";
+-  version = "5.6.1";
++  version = "5.6.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = pname;
      rev = version;
--    hash = "sha256-oBD9jpZSOB7R3bbMv1qOQkkQyFTKkNnNagJ1INeA0s4=";
-+    hash = "sha256-qL8GaEH/0d4yEwwdaR55fTp0RitbyptoxKOBO3nmbic=";
+-    hash = "sha256-QR77O3rFfY0+6cKoS75xoFRplNo4nvTMtR2rNKZERYE=";
++    hash = "sha256-IqYfHMjKe7gVsM6HgihQMNkcXSYBOft1lamXOLa1Y8k=";
    };
  
    patches = [
-@@ -159,8 +159,6 @@ stdenv.mkDerivation rec {
- 
-     sed "s|'python3'|'${pythonEnv.interpreter}'|g" -i ./files/usr/share/cinnamon/cinnamon-settings/bin/CinnamonGtkSettings.py
- 
--    sed "s|/usr/share/%s|/run/current-system/sw/share/%s|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_themes.py
--
-     sed "s|/usr/bin/cinnamon-screensaver-command|/run/current-system/sw/bin/cinnamon-screensaver-command|g" \
-       -i ./files/usr/share/cinnamon/applets/menu@cinnamon.org/applet.js -i ./files/usr/share/cinnamon/applets/user@cinnamon.org/applet.js
- 
