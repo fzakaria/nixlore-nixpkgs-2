@@ -1,31 +1,36 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] fluxcd: remove superherointj as maintainer
-Date: Wed, 22 Mar 2023 20:08:22 +0000
-Message-ID: <222604.patch.787e57fe8a00@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] maintainers: remove superherointj
+Date: Wed, 22 Mar 2023 20:08:23 +0000
+Message-ID: <222604.patch.edf9e0ee946c@nixpkgs.nixlore.dev>
 In-Reply-To: <222604@nixpkgs.nixlore.dev>
 References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/787e57fe8a0054e229cf78e578dc8d11faa837fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604/commits/edf9e0ee946c19992f489be9d354e4367ddcf973
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/fluxcd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index a6d04ad7005e..1497876c3845 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -66,7 +66,7 @@ in buildGoModule rec {
-     '';
-     homepage = "https://fluxcd.io";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ bryanasdev000 jlesquembre superherointj ];
-+    maintainers = with maintainers; [ bryanasdev000 jlesquembre ];
-     mainProgram = "flux";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b7f414317c3d..b9ccd3c4284f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14570,13 +14570,6 @@
+     githubId = 2666479;
+     name = "Y Nguyen";
    };
- }
+-  superherointj = {
+-    name = "Sérgio Marcelo";
+-    email = "sergiomarcelo+nixpkgs@ya.ru";
+-    matrix = "@superherointj:matrix.org";
+-    github = "superherointj";
+-    githubId = 5861043;
+-  };
+   SuperSandro2000 = {
+     email = "sandro.jaeckel@gmail.com";
+     matrix = "@sandro:supersandro.de";
