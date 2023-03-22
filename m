@@ -1,64 +1,42 @@
-From: "clerie" <git@clerie.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghosttohugo: init at v0.5.3
-Date: Wed, 22 Mar 2023 08:32:01 +0000
-Message-ID: <222502.patch.727f92f6af82@nixpkgs.nixlore.dev>
-In-Reply-To: <222502@nixpkgs.nixlore.dev>
-References: <222502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 2.9.8 -> 2.9.9
+Date: Wed, 22 Mar 2023 08:35:47 +0000
+Message-ID: <222503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222502/commits/727f92f6af8292d0893d8c8bc808ca253973a135
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222503
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/ghosttohugo/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/misc/ghosttohugo/default.nix
+Diff: https://github.com/traefik/traefik/compare/v2.9.8...v2.9.9
 
-diff --git a/pkgs/applications/misc/ghosttohugo/default.nix b/pkgs/applications/misc/ghosttohugo/default.nix
-new file mode 100644
-index 000000000000..29091a8447c2
---- /dev/null
-+++ b/pkgs/applications/misc/ghosttohugo/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "ghosttohugo";
-+  version = "0.5.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "jbarone";
-+    repo = "ghostToHugo";
-+    rev = "v${version}";
-+    hash = "sha256-lYqjwLPvSX9/HaFvSwtkvxbCToTwfDPeVivNfazZwQA=";
-+  };
-+
-+  vendorHash = "sha256-/7MsVLVek2nQwf8rVJQywBKiIOCGe72L45CkAElXrMo=";
-+
-+  meta = with lib; {
-+    description = "Convert Ghost export to Hugo posts";
-+    homepage = "https://github.com/jbarone/ghostToHugo";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ clerie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11ac14eed425..1bfdd03e1ed9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30980,6 +30980,8 @@ with pkgs;
- 
-   hugo = callPackage ../applications/misc/hugo { };
- 
-+  ghosttohugo = callPackage ../applications/misc/ghosttohugo {};
-+
-   gatekeeper = callPackage ../applications/networking/cluster/gatekeeper { };
- 
-   go-org = callPackage ../applications/misc/go-org { };
+Changelog: https://github.com/traefik/traefik/raw/v2.9.9/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222503
+base-commit: e6701db34c73bbc2262f5c15a86c0f1f97be719e
