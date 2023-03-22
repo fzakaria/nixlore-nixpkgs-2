@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Wed, 22 Mar 2023 00:53:58 +0000
-Message-ID: <220373.c1478774797@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
+Date: Wed, 22 Mar 2023 01:27:25 +0000
+Message-ID: <220366.r1351597020@nixpkgs.nixlore.dev>
+In-Reply-To: <220366@nixpkgs.nixlore.dev>
+References: <220366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1478774797
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#pullrequestreview-1351597020
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or we can set the environment variable `CARGO_REGISTRIES_CRATES_IO_PROTOCOL`
+Approved.
 
-Opened a PR for this: https://github.com/NixOS/nixpkgs/pull/222444
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
