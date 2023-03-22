@@ -1,36 +1,41 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/kubo: add QUICv1 and WebTransport to Addresses.Swarm list
-Date: Wed, 22 Mar 2023 19:07:11 +0000
-Message-ID: <222592.patch.ef9c99a035ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubo: 0.18.1 -> 0.19.0
+Date: Wed, 22 Mar 2023 19:07:12 +0000
+Message-ID: <222592.patch.2235dd4616b3@nixpkgs.nixlore.dev>
 In-Reply-To: <222592@nixpkgs.nixlore.dev>
 References: <222592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222592/commits/ef9c99a035aea4b828324abe686210460a8cfd9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222592/commits/2235dd4616b3e228e9811ebc6892c08b6a97f500
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/ipfs/kubo/blob/v0.18.0/docs/config.md#addressesswarm, the default list of swarm multiaddrs includes QUICv1 and WebTransport since v0.18.0.
-More information can be found in the release notes at https://github.com/ipfs/kubo/releases/tag/v0.18.0.
+https://github.com/ipfs/kubo/releases/tag/v0.19.0
 ---
- nixos/modules/services/network-filesystems/kubo.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/networking/kubo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-index 4d423c905986..0cb0e126d4c5 100644
---- a/nixos/modules/services/network-filesystems/kubo.nix
-+++ b/nixos/modules/services/network-filesystems/kubo.nix
-@@ -171,7 +171,11 @@ in
-                 "/ip4/0.0.0.0/tcp/4001"
-                 "/ip6/::/tcp/4001"
-                 "/ip4/0.0.0.0/udp/4001/quic"
-+                "/ip4/0.0.0.0/udp/4001/quic-v1"
-+                "/ip4/0.0.0.0/udp/4001/quic-v1/webtransport"
-                 "/ip6/::/udp/4001/quic"
-+                "/ip6/::/udp/4001/quic-v1"
-+                "/ip6/::/udp/4001/quic-v1/webtransport"
-               ];
-               description = lib.mdDoc "Where Kubo listens for incoming p2p connections";
-             };
+diff --git a/pkgs/applications/networking/kubo/default.nix b/pkgs/applications/networking/kubo/default.nix
+index d3debb243a44..9e6e87aca07f 100644
+--- a/pkgs/applications/networking/kubo/default.nix
++++ b/pkgs/applications/networking/kubo/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "kubo";
+-  version = "0.18.1"; # When updating, also check if the repo version changed and adjust repoVersion below
++  version = "0.19.0"; # When updating, also check if the repo version changed and adjust repoVersion below
+   rev = "v${version}";
+ 
+   passthru.repoVersion = "13"; # Also update kubo-migrator when changing the repo version
+@@ -10,7 +10,7 @@ buildGoModule rec {
+   # Kubo makes changes to it's source tarball that don't match the git source.
+   src = fetchurl {
+     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
+-    hash = "sha256-xAOx4QOdD5MfFLqKTQRGMOnTZt14H523/quOLY5gBMk=";
++    hash = "sha256-PAxWijTAGOJKRDIKaulNPr/4uOJkm+vqNWAY7AjhFUw=";
+   };
+ 
+   # tarball contains multiple files/directories
