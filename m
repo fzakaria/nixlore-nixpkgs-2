@@ -1,21 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
-Date: Wed, 22 Mar 2023 13:30:57 +0000
-Message-ID: <222536.rc1144816525@nixpkgs.nixlore.dev>
-In-Reply-To: <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
-References: <222536@nixpkgs.nixlore.dev> <222536.patch.1fa9f03eecdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skippy-xd: richardgv/skippy-xd unstable-2023-03-10 -> dreamcat4 0.6.0
+Date: Wed, 22 Mar 2023 13:31:14 +0000
+Message-ID: <222117.c1479572826@nixpkgs.nixlore.dev>
+In-Reply-To: <222117@nixpkgs.nixlore.dev>
+References: <222117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#discussion_r1144816525
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222117#issuecomment-1479572826
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-> @@ -1,5 +1,7 @@
->  { lib, stdenv, fetchurl, pkg-config, libnl, openssl, sqlite ? null }:
->  
-> +let
-
-empty let
+Leaving a link here: https://github.com/richardgv/skippy-xd/issues/78
