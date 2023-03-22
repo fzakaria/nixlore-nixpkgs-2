@@ -1,31 +1,51 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.uecc: use Dune 3
-Date: Wed, 22 Mar 2023 05:15:30 +0000
-Message-ID: <222474.patch.b34716334fd4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_ocamlPackages.hidapi:_1.1.1_=E2=86=92_1.1.2?=
+Date: Wed, 22 Mar 2023 05:15:31 +0000
+Message-ID: <222474.patch.9e37176f0619@nixpkgs.nixlore.dev>
 In-Reply-To: <222474@nixpkgs.nixlore.dev>
 References: <222474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222474/commits/b34716334fd4def65a7394890938cce201cdc166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222474/commits/9e37176f06195a9d2480b95496ce7262dbb44efb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/uecc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../development/ocaml-modules/hidapi/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uecc/default.nix b/pkgs/development/ocaml-modules/uecc/default.nix
-index efb86d862476..1185977132dd 100644
---- a/pkgs/development/ocaml-modules/uecc/default.nix
-+++ b/pkgs/development/ocaml-modules/uecc/default.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "uecc";
-   version = "0.4";
+diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
+index 68fc506222de..b47c153a4974 100644
+--- a/pkgs/development/ocaml-modules/hidapi/default.nix
++++ b/pkgs/development/ocaml-modules/hidapi/default.nix
+@@ -1,19 +1,21 @@
+-{ pkgs, lib, fetchurl, buildDunePackage, pkg-config, dune-configurator
++{ pkgs, lib, fetchFromGitHub, buildDunePackage, pkg-config, dune-configurator
+ , bigstring,
+ }:
  
+ buildDunePackage rec {
+   pname = "hidapi";
+-  version = "1.1.1";
++  version = "1.1.2";
+ 
+-  useDune2 = true;
 +  duneVersion = "3";
-+
-   src = fetchFromGitLab {
-     owner = "nomadic-labs";
-     repo = "ocaml-uecc";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/vbmithr/ocaml-hidapi/releases/download/${version}/${pname}-${version}.tbz";
+-    sha256 = "1j7rd7ajrzla76r3sxljx6fb18f4f4s3jd7vhv59l2ilxyxycai2";
++  src = fetchFromGitHub {
++    owner = "vbmithr";
++    repo = "ocaml-hidapi";
++    rev = version;
++    hash = "sha256-SNQ1/i5wJJgcslIUBe+z5QgHns/waHnILyMUJ46cUwg=";
+   };
+ 
+-  minimumOCamlVersion = "4.03";
++  minimalOCamlVersion = "4.03";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ pkgs.hidapi dune-configurator ];
