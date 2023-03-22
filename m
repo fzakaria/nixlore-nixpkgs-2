@@ -1,42 +1,61 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/80] ocamlPackages.bigstring: use Dune 3 & fix for OCaml 5
-Date: Wed, 22 Mar 2023 09:06:16 +0000
-Message-ID: <222506.patch.8ede16564f54@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/80] python310Packages.easyenergy: 0.2.1 -> 0.2.2
+Date: Wed, 22 Mar 2023 09:06:17 +0000
+Message-ID: <222506.patch.8d4f793fe987@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/8ede16564f5479675b60cd3a82a2a59edb0c2184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/8d4f793fe98715d88a66d92726ce3153a499fd27
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bigstring/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/easyenergy/default.nix      | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
-index f966e0b90b1b..650522363d31 100644
---- a/pkgs/development/ocaml-modules/bigstring/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstring/default.nix
-@@ -1,12 +1,16 @@
--{ lib, fetchFromGitHub, buildDunePackage }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml }:
+diff --git a/pkgs/development/python-modules/easyenergy/default.nix b/pkgs/development/python-modules/easyenergy/default.nix
+index 99a6a72d499b..a77cd77b05ca 100644
+--- a/pkgs/development/python-modules/easyenergy/default.nix
++++ b/pkgs/development/python-modules/easyenergy/default.nix
+@@ -13,7 +13,7 @@
  
- buildDunePackage rec {
-   pname = "bigstring";
-   version = "0.3";
+ buildPythonPackage rec {
+   pname = "easyenergy";
+-  version = "0.2.1";
++  version = "0.2.2";
+   format = "pyproject";
  
--  useDune2 = true;
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.03";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "klaasnicolaas";
+     repo = "python-easyenergy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FjqkePMD55LWLwL6ZWzKwCI0tcYACPdRuci5fy6n02s=";
++    hash = "sha256-jo9Gn5ZPm9jSTB4m1yy779hqzby9abFFDSnKLxYqccg=";
+   };
  
--  minimumOCamlVersion = "4.03";
-+  # Ensure compatibility with OCaml ≥ 5.0
-+  preConfigure = lib.optional (lib.versionAtLeast ocaml.version "4.08") ''
-+    substituteInPlace src/dune --replace '(libraries bytes bigarray)' ""
-+  '';
+   postPatch = ''
+@@ -51,6 +51,20 @@ buildPythonPackage rec {
+     "easyenergy"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "c-cube";
++  disabledTests = [
++    # Tests require network access
++    "test_json_request"
++    "test_internal_session"
++    "test_electricity_model_usage"
++    "test_electricity_model_return"
++    "test_electricity_none_data"
++    "test_no_electricity_data"
++    "test_gas_morning_model"
++    "test_gas_model"
++    "test_gas_none_data"
++    "test_no_gas_data"
++  ];
++
+   meta = with lib; {
+     description = "Module for getting energy/gas prices from easyEnergy";
+     homepage = "https://github.com/klaasnicolaas/python-easyenergy";
