@@ -1,21 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add graphite-cli package
-Date: Wed, 22 Mar 2023 01:52:42 +0000
-Message-ID: <211604.r1351610910@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2023 18:56:08 +0000
+Message-ID: <211604.c1480101589@nixpkgs.nixlore.dev>
 In-Reply-To: <211604@nixpkgs.nixlore.dev>
 References: <211604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211604#pullrequestreview-1351610910
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211604#issuecomment-1480101589
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 211604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reword the commit title:
+  1 package built:
 
-`nodePackages.graphite-cli: bring to top-level`
-
-Besides, LGTM
+- graphite-cli
