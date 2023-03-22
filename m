@@ -1,56 +1,17 @@
-From: "GrabbenD" <GrabbenD@users.noreply.github.com>
+From: "silasdavis" <silasdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
-Date: Wed, 22 Mar 2023 11:14:49 +0000
-Message-ID: <207984.c1479372832@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2023 11:16:10 +0000
+Message-ID: <207984.c1479374981@nixpkgs.nixlore.dev>
 In-Reply-To: <207984@nixpkgs.nixlore.dev>
 References: <207984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1479372832
-X-GitHub-Login: GrabbenD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1479374981
+X-GitHub-Login: silasdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@silasdavis I experimented with various settings and here's some new discoveries with my ultrawide 3840x1600 monitor:
-* `hardware.video.hidpi.enable = true;` makes fonts pixelated on unstable branch  (upcoming 23.xx release), this can be fixed with: `fonts.fontconfig.antialias = true`
-* I noticed that without `fonts.fontconfig.hinting.enable = true` I get blurry fonts just like you
-* `fonts.fontconfig.subpixel.rgba = "rgb";` gives my fonts the right height
+Sorry for long delay on this.
 
-In summary this works extremely well on my end:
-```
-# .nix
-nixpkgs.config.allowUnfree = true;
-services.xserver.videoDrivers = [ "nvidia" ]; # Wayland
-hardware.opengl.enable = true;
-
-# Ultrawide 4K Monitor
-hardware.video.hidpi.enable = false; # Breaks TTY font size & antialiasing
-
-# Styling
-fonts = {
-  fonts = with pkgs; [
-    noto-fonts
-    noto-fonts-emoji
-  ];
-
-  fontconfig = {
-    # Fixes pixelation
-    antialias = true;
-
-    # Fixes antialiasing blur
-    hinting = {
-      enable = true;
-      style = "hintfull"; # no difference
-      autohint = true; # no difference
-    };
-
-    subpixel = {
-      # Makes it bolder
-      rgba = "rgb";
-      lcdfilter = "default"; # no difference
-    };
-  };
-};
-```
-(hinting.style, hinting.autohint & subpixel.lcdfilter didn't make any difference with noto fonts on my end).
+I can joyously report that https://github.com/NixOS/nixpkgs/pull/222236 seems to have fixed _everything_ for me. Just removing this and now fonts are not burning my eyes. Thanks to @K900 .
