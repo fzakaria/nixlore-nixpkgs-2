@@ -1,30 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.wled: add changelog to meta
-Date: Wed, 22 Mar 2023 19:24:19 +0000
-Message-ID: <222598.patch.227284a8adc3@nixpkgs.nixlore.dev>
-In-Reply-To: <222598@nixpkgs.nixlore.dev>
-References: <222598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.twentemilieu: 0.6.1 -> 1.0.0
+Date: Wed, 22 Mar 2023 19:28:42 +0000
+Message-ID: <222596.c1480139247@nixpkgs.nixlore.dev>
+In-Reply-To: <222596@nixpkgs.nixlore.dev>
+References: <222596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222598/commits/227284a8adc315a41beb723371c63037b4cf7a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222596#issuecomment-1480139247
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wled/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 222596` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index f2fcadd78eab..3e9e35edeea8 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -59,6 +59,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Asynchronous Python client for WLED";
-     homepage = "https://github.com/frenck/python-wled";
-+    changelog = "https://github.com/frenck/python-wled/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-   };
+  3 packages built:
+
+- home-assistant-component-tests.twentemilieu
+- python310Packages.twentemilieu
+- python311Packages.twentemilieu
