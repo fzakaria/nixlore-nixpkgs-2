@@ -1,84 +1,40 @@
-From: "Anurag" <contact.anurag7@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/80] kubectl-gadget: init at 0.14.0
-Date: Wed, 22 Mar 2023 09:05:46 +0000
-Message-ID: <222506.patch.94c11d33343d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/80] v2ray-domain-list-community: 20230311145412 -> 20230320093818
+Date: Wed, 22 Mar 2023 09:05:47 +0000
+Message-ID: <222506.patch.d1156e3ca9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/94c11d33343df7772a83388bc0c4f5fb7da8559f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/d1156e3ca9f05f1733d7dc3f650512727b0a1571
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anurag <contact.anurag7@gmail.com>
 ---
- maintainers/maintainer-list.nix               |  2 +-
- .../cluster/kubectl-gadget/default.nix        | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/networking/cluster/kubectl-gadget/default.nix
+ pkgs/data/misc/v2ray-domain-list-community/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 19474bd4bbd8..0635961375ef 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8189,7 +8189,7 @@
-   kranurag7 = {
-     email = "contact.anurag7@gmail.com";
-     github = "kranurag7";
--    githubId = "81210977";
-+    githubId = 81210977;
-     name = "Anurag";
-   };
-   kranzes = {
-diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-new file mode 100644
-index 000000000000..f6642588a939
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubectl-gadget";
-+  version = "0.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "inspektor-gadget";
-+    repo = "inspektor-gadget";
-+    rev = "v${version}";
-+    hash = "sha256:16i9biyvzkpgxyfb41afaarnlm59vy02nspln5zq69prg6mp8rwa";
-+  };
-+
-+  vendorHash = "sha256-Kj8gP5393++nPeX38TX6duB9OO/ql7hpRA5gTTtTl+M=";
-+
-+  CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-X main.version=v${version}"
-+  ];
-+
-+  subPackages = [ "cmd/kubectl-gadget" ];
-+
-+  meta = with lib; {
-+    description = "A collection of gadgets for troubleshooting Kubernetes applications using eBPF";
-+    homepage = "https://inspektor-gadget.io";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ kranurag7 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 298703f74cd2..43a4ce86ea59 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31218,6 +31218,8 @@ with pkgs;
- 
-   kubectl-example = callPackage ../applications/networking/cluster/kubectl-example { };
- 
-+  kubectl-gadget = callPackage ../applications/networking/cluster/kubectl-gadget { };
-+
-   kubectl-images = callPackage ../applications/networking/cluster/kubectl-images { };
- 
-   kubectl-node-shell = callPackage ../applications/networking/cluster/kubectl-node-shell { };
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+index adbbbb201e3e..3ecc56cec5d4 100644
+--- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
++++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+@@ -3,14 +3,14 @@
+ let
+   generator = pkgsBuildBuild.buildGoModule rec {
+     pname = "v2ray-domain-list-community";
+-    version = "20230311145412";
++    version = "20230320093818";
+     src = fetchFromGitHub {
+       owner = "v2fly";
+       repo = "domain-list-community";
+       rev = version;
+-      hash = "sha256-dHXfj1f/wnv7W8e1jTclt7qaag5OzP4zCZflN8p0v3M=";
++      hash = "sha256-KEA3hsrlDs+GpxBrc6CeNwoyXvu1OBJJ8UaB6iwFyyg=";
+     };
+-    vendorHash = "sha256-wqOpZ5MSWN3L+rVKdA2E/Zbwqb/KHwMKoGlSIPBKgv0=";
++    vendorHash = "sha256-zkf2neI1HiPkCrcw+cYoZ2L/OGkM8HPIv5gUqc05Wak=";
+     meta = with lib; {
+       description = "community managed domain list";
+       homepage = "https://github.com/v2fly/domain-list-community";
