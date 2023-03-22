@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchipfs: support api/v0/get
-Date: Wed, 22 Feb 2023 06:18:44 +0000
-Message-ID: <136688.closed.1677046724@nixpkgs.nixlore.dev>
-In-Reply-To: <136688@nixpkgs.nixlore.dev>
-References: <136688@nixpkgs.nixlore.dev>
+Subject: Re: Integrating jigasi into jitsi-meet
+Date: Wed, 22 Mar 2023 02:18:34 +0000
+Message-ID: <136911.c1478830539@nixpkgs.nixlore.dev>
+In-Reply-To: <136911@nixpkgs.nixlore.dev>
+References: <136911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136688
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136911#issuecomment-1478830539
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-03-20-nixpkgs-architecture-team-meeting-33/26547/2
