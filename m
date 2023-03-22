@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: init at 22.03.21.2
-Date: Wed, 22 Mar 2023 14:01:12 +0000
-Message-ID: <222523.closed.1679493672@nixpkgs.nixlore.dev>
-In-Reply-To: <222523@nixpkgs.nixlore.dev>
-References: <222523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 0.15.1 -> 0.16.0
+Date: Wed, 22 Mar 2023 14:02:00 +0000
+Message-ID: <222511.r1352659942@nixpkgs.nixlore.dev>
+In-Reply-To: <222511@nixpkgs.nixlore.dev>
+References: <222511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222523
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222511#pullrequestreview-1352659942
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
