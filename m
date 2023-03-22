@@ -1,19 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
-Date: Wed, 22 Mar 2023 03:30:56 +0000
-Message-ID: <222376.c1478873529@nixpkgs.nixlore.dev>
-In-Reply-To: <222376@nixpkgs.nixlore.dev>
-References: <222376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spsdk: relax version constraints
+Date: Wed, 22 Mar 2023 03:38:12 +0000
+Message-ID: <222465.c1478876846@nixpkgs.nixlore.dev>
+In-Reply-To: <222465@nixpkgs.nixlore.dev>
+References: <222465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1478873529
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222465#issuecomment-1478876846
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This wouldn't actually change anything, they'd still need to use mkProvider so they can be in the `terraform-provider` namespace.
-> 
-> Offering to maintain it is appreciated but doesn't change that _I'd_ still have to maintain it regardless as couldn't make changes to one and not the other.
-
-That's actually an extremely good point. So there'd be no benefits from splitting them out into different folders. I feel like I need to brainstorm on this some more. The burden of maintaining workarounds is largely due to conditional logic in the update script, right? What if we could somehow keep all the conditional logic for github packages separate and keep the existing logic intact, perhaps with some sort of wrapper that called common functions but overrode the few things that are special to github repo packages?
+This is a duplicate of my PR #222465
