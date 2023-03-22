@@ -1,17 +1,30 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Wed, 22 Mar 2023 16:46:33 +0000
-Message-ID: <222524.c1479918102@nixpkgs.nixlore.dev>
-In-Reply-To: <222524@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_6: init at 6.0
+Date: Wed, 22 Mar 2023 16:51:09 +0000
+Message-ID: <222549.rc1145136565@nixpkgs.nixlore.dev>
+In-Reply-To: <222549.patch.c6c2c7a293cb@nixpkgs.nixlore.dev>
+References: <222549@nixpkgs.nixlore.dev> <222549.patch.c6c2c7a293cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#issuecomment-1479918102
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222549#discussion_r1145136565
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think `nixpkgs` is not ready for this change.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19890,6 +19890,18 @@ with pkgs;
+>      ffmpegVariant = "full";
+>    };
+>  
+> +  ffmpeg_6 = callPackage ../development/libraries/ffmpeg/6.nix {
+> +     inherit (darwin.apple_sdk.frameworks)
+> +      Cocoa CoreServices CoreAudio CoreMedia AVFoundation MediaToolbox
+> +      VideoDecodeAcceleration VideoToolbox;
 
-Either we could have 2 versions, so if we're on OCaml 5 we get this version and otherwise we get the previous version?
+I think it'd be cleaner and more expressive if `generic.nix` wouldn't change, and instead here you'd use:
+
+```suggestion
+      VideoDecodeAcceleration VideoToolbox;
+    nv-codec-headers = nv-codec-headers-11;
+```
