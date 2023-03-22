@@ -1,17 +1,29 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.15.0 -> 2.15.1
-Date: Wed, 22 Mar 2023 18:34:58 +0000
-Message-ID: <220183.c1480073950@nixpkgs.nixlore.dev>
-In-Reply-To: <220183@nixpkgs.nixlore.dev>
-References: <220183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pipewire 0.3.67 + big module cleanup
+Date: Wed, 22 Mar 2023 19:11:10 +0000
+Message-ID: <220332.c1480119470@nixpkgs.nixlore.dev>
+In-Reply-To: <220332@nixpkgs.nixlore.dev>
+References: <220332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220183#issuecomment-1480073950
-X-GitHub-Login: star-szr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220332#issuecomment-1480119470
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm reviewing this, and it builds and runs well on `x86_64-darwin`.
+Thank you! I think I was misled by the warning message. Bellow config did the trick:
 
-I noticed there are not currently any maintainers of this package, and [the docs on reviewing](https://nixos.org/manual/nixpkgs/unstable/#reviewing-contributions-package-updates) mention that a maintainer must be set.
+```nix
+  environment.etc."pipewire/pipewire-pulse.conf.d/pulse-for-all.conf".text = ''
+    pulse.properties = {
+      # the addresses this server listens on
+      server.address = [
+        # default:
+        "unix:native"
+        # extension:
+        "unix:/tmp/pulse-for-all"
+      ]
+    }
+  '';
+```
