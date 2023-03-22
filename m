@@ -1,49 +1,108 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/80] python310Packages.clintermission: update disabled
-Date: Wed, 22 Mar 2023 09:05:51 +0000
-Message-ID: <222506.patch.e1e99e710ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/80] rigsofrods-bin: init at 2022.12
+Date: Wed, 22 Mar 2023 09:05:52 +0000
+Message-ID: <222506.patch.e727287d6975@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/e1e99e710ef2163cb00235c7e8366d9f00e6d3dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/e727287d69759f55029e2642eaf46d33edcdb628
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clintermission/default.nix            | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/games/rigsofrods-bin/default.nix | 69 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/games/rigsofrods-bin/default.nix
 
-diff --git a/pkgs/development/python-modules/clintermission/default.nix b/pkgs/development/python-modules/clintermission/default.nix
-index 8f6fea89d3e9..c4bf46135aa8 100644
---- a/pkgs/development/python-modules/clintermission/default.nix
-+++ b/pkgs/development/python-modules/clintermission/default.nix
-@@ -1,21 +1,22 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, isPy3k
--, prompt-toolkit }:
-+, pythonOlder
-+, prompt-toolkit
+diff --git a/pkgs/games/rigsofrods-bin/default.nix b/pkgs/games/rigsofrods-bin/default.nix
+new file mode 100644
+index 000000000000..fa9edfe72f45
+--- /dev/null
++++ b/pkgs/games/rigsofrods-bin/default.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, makeWrapper
++, unzip
++, libGL
++, libICE
++, libSM
++, libX11
++, libXrandr
++, zlib
++, alsa-lib
 +}:
- 
- buildPythonPackage rec {
-   pname = "clintermission";
-   version = "0.3.0";
-   format = "setuptools";
- 
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "sebageek";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-HPeO9K91a0MacSUN0SR0lPEWRTQgP/cF1FZaNvZLxAg=";
-+    hash = "sha256-HPeO9K91a0MacSUN0SR0lPEWRTQgP/cF1FZaNvZLxAg=";
++
++stdenv.mkDerivation rec {
++  pname = "rigsofrods-bin";
++  version = "2022.12";
++
++  src = fetchurl {
++    url = "https://update.rigsofrods.org/rigs-of-rods-linux-2022-12.zip";
++    hash = "sha256-jj152fd4YHlU6YCVCnN6DKRfmi5+ORpMQVDacy/TPeE=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++    unzip
++  ];
++
++  buildInputs = [
++    libGL
++    libICE
++    libSM
++    libX11
++    libXrandr
++    stdenv.cc.cc
++    zlib
++  ];
++
++  runtimeDependencies = [
++    alsa-lib
++  ];
++
++  noDumpEnvVars = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/rigsofrods
++    cp -a . $out/share/rigsofrods
++    for f in RoR RunRoR; do
++      makeWrapper $out/share/rigsofrods/$f $out/bin/$f \
++        --chdir $out/share/rigsofrods
++    done
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A free/libre soft-body physics simulator mainly targeted at simulating vehicle physics";
++    homepage = "https://www.rigsofrods.org";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ raskin wegank ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7afeef86bd2c..52c351633880 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36068,6 +36068,8 @@ with pkgs;
+     };
    };
  
-   propagatedBuildInputs = [
++  rigsofrods-bin = callPackage ../games/rigsofrods-bin { };
++
+   riko4 = callPackage ../games/riko4 { };
+ 
+   rili = callPackage ../games/rili { };
