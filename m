@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpicker: init at unstable-2022-11-06
-Date: Fri, 17 Mar 2023 18:57:34 +0000
-Message-ID: <199917.closed.1679079454@nixpkgs.nixlore.dev>
-In-Reply-To: <199917@nixpkgs.nixlore.dev>
-References: <199917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
+Date: Wed, 22 Mar 2023 15:28:26 +0000
+Message-ID: <199965.c1479780488@nixpkgs.nixlore.dev>
+In-Reply-To: <199965@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199917
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#issuecomment-1479780488
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In case someone is running NixOS in servers in production and needs to keep old containers with dnsname running without recreating it: https://gist.github.com/PedroHLC/6634f606100296628a5adb8f79da2e01
