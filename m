@@ -1,47 +1,15 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "LiGoldragon" <LiGoldragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpdevil: 1.10.1 -> 1.10.2
-Date: Wed, 22 Mar 2023 04:42:11 +0000
-Message-ID: <222472.patch.f518c0c09992@nixpkgs.nixlore.dev>
-In-Reply-To: <222472@nixpkgs.nixlore.dev>
-References: <222472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
+Date: Wed, 22 Mar 2023 04:42:47 +0000
+Message-ID: <222155.c1478910617@nixpkgs.nixlore.dev>
+In-Reply-To: <222155@nixpkgs.nixlore.dev>
+References: <222155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222472/commits/f518c0c099921465d40a4ceb1aac392663d6cc23
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#issuecomment-1478910617
+X-GitHub-Login: LiGoldragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add self to maintainers
----
- pkgs/applications/audio/mpdevil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/audio/mpdevil/default.nix b/pkgs/applications/audio/mpdevil/default.nix
-index 394812a586b8..35fe314958c7 100644
---- a/pkgs/applications/audio/mpdevil/default.nix
-+++ b/pkgs/applications/audio/mpdevil/default.nix
-@@ -7,13 +7,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mpdevil";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "SoongNoonien";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-w31e8cJvdep/ZzmDBCfdCZotrPunQBl1cTTWjs3sE1w=";
-+    sha256 = "sha256-zLCL64yX7i/mtUf8CkgrSwb6zZ7vhR1Dw8eUH/vgFT4=";
-   };
- 
-   format = "other";
-@@ -50,6 +50,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/SoongNoonien/mpdevil";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ apfelkuchen6 ];
-   };
- }
+The review done at this time were done in a [live on youtube](https://youtube.com/live/IwtcGxHBBvo?feature=share) around 1:30:00
