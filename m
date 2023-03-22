@@ -1,24 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: 1.13.1 -> 1.14.0 and optional ROCm support
-Date: Wed, 22 Mar 2023 08:48:41 +0000
-Message-ID: <221347.rc1144416309@nixpkgs.nixlore.dev>
-In-Reply-To: <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
-References: <221347@nixpkgs.nixlore.dev> <221347.patch.8f1c68db169b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
+Date: Wed, 22 Mar 2023 11:19:02 +0000
+Message-ID: <221192.c1479380715@nixpkgs.nixlore.dev>
+In-Reply-To: <221192@nixpkgs.nixlore.dev>
+References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221347#discussion_r1144416309
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1479380715
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-> @@ -1,7 +1,9 @@
-> -{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen
-> -, numactl, rdma-core, libbfd, libiberty, perl, zlib, symlinkJoin
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, doxygen, numactl
-
-Please remove the `fetchpatch`. It is not used anymore.
-```suggestion
-{ lib, stdenv, fetchFromGitHub, autoreconfHook, doxygen, numactl
-```
+I'm afraid it seems to be a problem with the unwrapped derivation. The wrapped derivation doesn't have split outputs..
