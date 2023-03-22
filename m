@@ -1,27 +1,30 @@
-From: "JeroenKnoops" <JeroenKnoops@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Gitx
-Date: Wed, 22 Mar 2023 12:48:28 +0000
-Message-ID: <222533@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_swayws_unstable-2022-03-10_=E2=86=92_1.2.0?=
+Date: Wed, 22 Mar 2023 12:50:09 +0000
+Message-ID: <222534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222533
-X-GitHub-Login: JeroenKnoops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222534
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+- Package name: swayws
+- Latest released version: 1.2.0
 
-GitX is an OS X (MacOS) native graphical client for the git version control system.
+- Current version on the unstable channel: 2022-03-10
+- Current version on the stable/release channel: 2022-03-10
 
-**Metadata**
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-* homepage URL: https://github.com/gitx/gitx
-* source URL: https://github.com/gitx/gitx
-* license: GPL version 2
-* platforms: darwin
+**Notify maintainers**
 
-Maybe this is too restricted, because it is MacOs only, then please ignore.
+@AtilaSaraiva
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222533
+GitHub: https://github.com/NixOS/nixpkgs/issues/222534
