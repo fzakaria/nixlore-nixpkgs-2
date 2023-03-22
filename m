@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bc-detect-secrets: 1.4.14 -> 1.4.15
-Date: Wed, 22 Mar 2023 19:39:38 +0000
-Message-ID: <222600.patch.bd0ec2e61b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <222600@nixpkgs.nixlore.dev>
-References: <222600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.wled: 0.15.0 -> 0.16.0
+Date: Wed, 22 Mar 2023 19:42:56 +0000
+Message-ID: <222598.c1480155867@nixpkgs.nixlore.dev>
+In-Reply-To: <222598@nixpkgs.nixlore.dev>
+References: <222598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222600/commits/bd0ec2e61b2a3163f751aabd3df4827753a755d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222598#issuecomment-1480155867
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bc-detect-secrets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 222598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bc-detect-secrets/default.nix b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-index 8efa3f375a61..98a14ade57c3 100644
---- a/pkgs/development/python-modules/bc-detect-secrets/default.nix
-+++ b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "bc-detect-secrets";
--  version = "1.4.14";
-+  version = "1.4.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "bridgecrewio";
-     repo = "detect-secrets";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WgUbVpn5KoayiWv3sYp+hZxqfQg73k0pXkxgUK8wrPg=";
-+    hash = "sha256-zTRrWgbuSRK1zRurv3a2G1gZ6LCzmVQh8eFFa3g6eSE=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package failed to build:
+
+- home-assistant-component-tests.wled
+
+  2 packages built:
+
+- python310Packages.wled
+- python311Packages.wled
