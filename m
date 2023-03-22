@@ -1,15 +1,16 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium juggles command line arguments
-Date: Sat, 11 Mar 2023 06:02:59 +0000
-Message-ID: <185203.c1464837146@nixpkgs.nixlore.dev>
-In-Reply-To: <185203@nixpkgs.nixlore.dev>
-References: <185203@nixpkgs.nixlore.dev>
+Subject: Re: about iso \EFI\boot\grub.cfg
+Date: Wed, 22 Mar 2023 08:18:17 +0000
+Message-ID: <185543.c1479086376@nixpkgs.nixlore.dev>
+In-Reply-To: <185543@nixpkgs.nixlore.dev>
+References: <185543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185203#issuecomment-1464837146
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185543#issuecomment-1479086376
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I edited the vscodium scripts to have `set -x` and print out what commands are run, and they don't seem to mess with the order of arguments. I also tested with `vscode` and that seems to mess up the argument order in the same way, with --enable-crashpad between --enable-proposed-api and GitHub.vscode-pull-request-github. So I suspect it's an upstream thing in [vscode](https://github.com/microsoft/vscode).
+LiveCD GRUB EFI boot works for me, as of NixOS `22.11.20230318.08ef7dc (Raccoon)
+`.
