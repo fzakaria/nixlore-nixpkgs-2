@@ -1,115 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/80] tuckr: 0.7.0 -> 0.7.1
-Date: Wed, 22 Mar 2023 09:06:04 +0000
-Message-ID: <222506.patch.b5bf60dfab71@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/80] go2tv: 1.13.0 -> 1.14.0
+Date: Wed, 22 Mar 2023 09:06:05 +0000
+Message-ID: <222506.patch.52b2d5f42262@nixpkgs.nixlore.dev>
 In-Reply-To: <222506@nixpkgs.nixlore.dev>
 References: <222506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/b5bf60dfab7186974f327ce3061cc895f48a3027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222506/commits/52b2d5f42262a47310cd77544cd4611f70d25951
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RaphGL/Tuckr/compare/0.7.0...0.7.1
-
-Changelog: https://github.com/RaphGL/Tuckr/releases/tag/0.7.1
+https://github.com/alexballas/go2tv/releases/tag/v1.14.0
 ---
- pkgs/applications/misc/tuckr/default.nix      | 12 +++--
- .../misc/tuckr/update-cargo-lock.diff         | 49 -------------------
- 2 files changed, 8 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/misc/tuckr/update-cargo-lock.diff
+ pkgs/applications/video/go2tv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/tuckr/default.nix b/pkgs/applications/misc/tuckr/default.nix
-index e3daca956c44..4223d6d9b44d 100644
---- a/pkgs/applications/misc/tuckr/default.nix
-+++ b/pkgs/applications/misc/tuckr/default.nix
-@@ -2,24 +2,28 @@
+diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
+index 1137193ef41c..7a163040f9ee 100644
+--- a/pkgs/applications/video/go2tv/default.nix
++++ b/pkgs/applications/video/go2tv/default.nix
+@@ -14,16 +14,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "tuckr";
--  version = "0.7.0";
-+  version = "0.7.1";
+ buildGoModule rec {
+   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
+-  version = "1.13.0";
++  version = "1.14.0";
  
    src = fetchFromGitHub {
-     owner = "RaphGL";
-     repo = "Tuckr";
-     rev = version;
--    sha256 = "sha256-mpI0iAGMIzGGdObH5bfyA3iioNdquzLDZoSWxbAOsJ0=";
-+    sha256 = "sha256-47qnBGCiPWJGF4QcqjzmDIZWlCO3xE3QyIF6nSPGWAc=";
+     owner = "alexballas";
+     repo = "go2tv";
+     rev = "v${version}";
+-    sha256 = "sha256-ZHKfBKOX3/kVR6Nc+jSmLgfmpihc6QMb6NvTFlsBr5E=";
++    sha256 = "sha256-jzQLQCD5kAl7G8S8ihW52JuQ/d5Ma+LQwznBGLI3+Ac=";
    };
  
--  cargoPatches = [ ./update-cargo-lock.diff ];
-+  cargoHash = "sha256-IX7ZX4fKBK0wS7nlSdf/bVGzXl2GU7qwwmtPMoOe/m8=";
+-  vendorSha256 = "sha256-msXfXFWXyZeT6zrRPZkBV7PEyPqYkx+JlpTWUwgFavI=";
++  vendorHash = null;
  
--  cargoSha256 = "sha256-tm8fS8IWxWF4Vh+3QaCiruglZijdOic34vfAyxflDNM=";
-+  # Cargo.lock is outdated
-+  preConfigure = ''
-+    cargo update --offline
-+  '';
+   nativeBuildInputs = [ pkg-config ];
  
-   doCheck = false; # test result: FAILED. 5 passed; 3 failed;
- 
-   meta = with lib; {
-     description = "A super powered replacement for GNU Stow";
-     homepage = "https://github.com/RaphGL/Tuckr";
-+    changelog = "https://github.com/RaphGL/Tuckr/releases/tag/${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ mimame ];
-   };
-diff --git a/pkgs/applications/misc/tuckr/update-cargo-lock.diff b/pkgs/applications/misc/tuckr/update-cargo-lock.diff
-deleted file mode 100644
-index 45fe445042fb..000000000000
---- a/pkgs/applications/misc/tuckr/update-cargo-lock.diff
-+++ /dev/null
-@@ -1,49 +0,0 @@
--diff --git i/Cargo.lock w/Cargo.lock
--index 5f5dd43..d7c8370 100644
----- i/Cargo.lock
--+++ w/Cargo.lock
--@@ -107,9 +107,9 @@ dependencies = [
-- 
-- [[package]]
-- name = "clap"
---version = "4.1.4"
--+version = "4.1.6"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "f13b9c79b5d1dd500d20ef541215a6423c75829ef43117e1b4d17fd8af0b5d76"
--+checksum = "ec0b0588d44d4d63a87dbd75c136c166bbfd9a86a31cb89e09906521c7d3f5e3"
-- dependencies = [
--  "bitflags",
--  "clap_derive",
--@@ -248,9 +248,9 @@ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
-- 
-- [[package]]
-- name = "hermit-abi"
---version = "0.3.0"
--+version = "0.3.1"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "856b5cb0902c2b6d65d5fd97dfa30f9b70c7538e770b98eab5ed52d8db923e01"
--+checksum = "fed44880c466736ef9a5c5b5facefb5ed0785676d0c02d612db14e54f0d84286"
-- 
-- [[package]]
-- name = "inout"
--@@ -319,9 +319,9 @@ dependencies = [
-- 
-- [[package]]
-- name = "once_cell"
---version = "1.17.0"
--+version = "1.17.1"
-- source = "registry+https://github.com/rust-lang/crates.io-index"
---checksum = "6f61fba1741ea2b3d6a1e3178721804bb716a68a6aeba1149b5d52e3d464ea66"
--+checksum = "b7e5500299e16ebb147ae15a00a942af264cf3688f47923b8fc2cd5858f23ad3"
-- 
-- [[package]]
-- name = "opaque-debug"
--@@ -597,7 +597,7 @@ dependencies = [
-- 
-- [[package]]
-- name = "tuckr"
---version = "0.6.1"
--+version = "0.7.0"
-- dependencies = [
--  "chacha20poly1305",
--  "clap",
