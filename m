@@ -1,17 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "t-gebauer" <t-gebauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reportlab: Move Pillow into propagatedBuildInputs
-Date: Wed, 22 Mar 2023 14:22:39 +0000
-Message-ID: <216761.c1479655476@nixpkgs.nixlore.dev>
-In-Reply-To: <216761@nixpkgs.nixlore.dev>
-References: <216761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdk11_webkit: init
+Date: Thu, 23 Mar 2023 18:19:25 +0000
+Message-ID: <216611.c1481687292@nixpkgs.nixlore.dev>
+In-Reply-To: <216611@nixpkgs.nixlore.dev>
+References: <216611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216761#issuecomment-1479655476
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216611#issuecomment-1481687292
+X-GitHub-Login: t-gebauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checks now pass (great!), but wouldn't it be better to squash the two commits into a single one?
+Related issue: [libjfxwebkit.so missing in jdk #162064](https://github.com/NixOS/nixpkgs/issues/162064)
 
-Also, I think the commit message "Add trailing newline to default.nix" is misleading, because the complaint from the bot was not because of newlines, but because of whitespace from indentation on an empty line. Just your initial commit without the indentation on the empty line would be enough.
+~This should probably target `staging`~: https://github.com/NixOS/nixpkgs/pull/206643 has already made some of the same changes there.
+
+Personally, I am not sure about adding a separate `jdk11_webkit` package, but we should definitely fix `openjfx.override { withWebKit = true; }`
