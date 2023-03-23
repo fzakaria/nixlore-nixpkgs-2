@@ -1,22 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{beta,devedition}-unwrapped: init at 112.0b6
-Date: Thu, 23 Mar 2023 17:58:01 +0000
-Message-ID: <222701.rc1146595778@nixpkgs.nixlore.dev>
-In-Reply-To: <222701.patch.a74f2234b4ac@nixpkgs.nixlore.dev>
-References: <222701@nixpkgs.nixlore.dev> <222701.patch.a74f2234b4ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: Add support for the X Security extension
+Date: Thu, 23 Mar 2023 17:59:55 +0000
+Message-ID: <222764.r1355230707@nixpkgs.nixlore.dev>
+In-Reply-To: <222764@nixpkgs.nixlore.dev>
+References: <222764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222701#discussion_r1146595778
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222764#pullrequestreview-1355230707
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -5,6 +5,8 @@
->  , binaryName ? "firefox"
->  , application ? "browser"
->  , applicationName ? "Mozilla Firefox"
-> +# Optional path of which branding should be used
+Approved.
 
-The comment here is redundant, given the name and the `? null` setup.
+Checked some other distros and found that they do the same thing
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
