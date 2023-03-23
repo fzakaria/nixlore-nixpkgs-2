@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.gvm-tools: 23.2.0 -> 23.3.0
-Date: Thu, 23 Mar 2023 19:14:06 +0000
-Message-ID: <222591.merged.1679598846@nixpkgs.nixlore.dev>
-In-Reply-To: <222591@nixpkgs.nixlore.dev>
-References: <222591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pvo: 0.2.2 -> 1.0.0
+Date: Thu, 23 Mar 2023 19:14:18 +0000
+Message-ID: <222589.merged.1679598858@nixpkgs.nixlore.dev>
+In-Reply-To: <222589@nixpkgs.nixlore.dev>
+References: <222589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222589
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2cb995a2d7dd48712fa19fa68ab8e512de01831.
+Merged into master as 8c8e32f1b1ca565353362bb89bc0d8f234c55ac5.
