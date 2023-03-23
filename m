@@ -1,27 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hidpi: remove harder
-Date: Thu, 23 Mar 2023 19:03:43 +0000
-Message-ID: <222689.rc1146696910@nixpkgs.nixlore.dev>
-In-Reply-To: <222689.rc1146696253@nixpkgs.nixlore.dev>
-References: <222689@nixpkgs.nixlore.dev> <222689.rc1146696253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xjump-sdl: init at 3.0.4
+Date: Thu, 23 Mar 2023 19:04:22 +0000
+Message-ID: <222775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222689#discussion_r1146696910
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222775
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-> @@ -7,6 +7,19 @@ This module generates a package containing configuration files and link it in /e
-> [...]
-> +See prior art:
-> +- https://github.com/NixOS/nixpkgs/pull/194594
-> +- https://github.com/NixOS/nixpkgs/pull/222236
-> +- https://github.com/NixOS/nixpkgs/pull/222689
-> +
-> +And do not repeat our mistakes.
-> +
-> +- @K900, March 2022
+###### Description of changes
 
-Dammit. Thanks.
+Added game `xjump-sdl`, version `3.0.4`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222775
+base-commit: 9991aeece8d9ecb7ae9b3d97d92c3e815b94a66a
