@@ -1,55 +1,85 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: Fix launching flatpaks with `DBusActivatable=true`
-Date: Thu, 23 Mar 2023 06:10:49 +0000
-Message-ID: <222678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: Fix flatpak path in launchers
+Date: Thu, 23 Mar 2023 06:10:50 +0000
+Message-ID: <222678.patch.81b2e15c2cec@nixpkgs.nixlore.dev>
+In-Reply-To: <222678@nixpkgs.nixlore.dev>
+References: <222678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222678/commits/81b2e15c2cec67b87e9e52a3ab6e1760e260161c
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #138956
-
-At the moment, flatpak packages containing the line `DBusActivatable=true` fail to launch from both the app menu or via the `gtk-launch` command. (For example [`org.gnome.design.Palette`](https://flathub.org/apps/details/org.gnome.design.Palette))
-
-`journalctl` output:
-```
-Mar 22 13:06:49 snowflakeos systemd[10420]: dbus-:1.1-org.gnome.design.Palette@0.service: Failed at step EXEC spawning flatpak: No such file or directory
-░░ Subject: Process flatpak could not be executed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ The process flatpak could not be executed and failed.
-░░ 
-░░ The error number returned by this process is ERRNO.
-```
-###### Things done
-
-Added a patch to flatpak that defaults to `/run/current-system/sw/bin/flatpak` if the `FLATPAK_BINARY` variable is not found.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222678
-base-commit: 5d20a2b99a586c6611b30b12a684df96f8f95c1c
+ .../libraries/flatpak/binary-path.patch       | 29 +++++++++++++++++++
+ .../development/libraries/flatpak/default.nix | 12 ++++----
+ 2 files changed, 34 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/libraries/flatpak/binary-path.patch
+
+diff --git a/pkgs/development/libraries/flatpak/binary-path.patch b/pkgs/development/libraries/flatpak/binary-path.patch
+new file mode 100644
+index 000000000000..9da437df91b7
+--- /dev/null
++++ b/pkgs/development/libraries/flatpak/binary-path.patch
+@@ -0,0 +1,29 @@
++diff --git a/common/flatpak-dir.c b/common/flatpak-dir.c
++index eba81fef..134024e2 100644
++--- a/common/flatpak-dir.c
+++++ b/common/flatpak-dir.c
++@@ -7532,8 +7532,13 @@ export_desktop_file (const char         *app,
++       g_key_file_remove_key (keyfile, groups[i], "X-GNOME-Bugzilla-ExtraInfoScript", NULL);
++ 
++       new_exec = g_string_new ("");
++-      if ((flatpak = g_getenv ("FLATPAK_BINARY")) == NULL)
++-        flatpak = FLATPAK_BINDIR "/flatpak";
+++      if (g_str_has_suffix (name, ".service"))
+++      {
+++        flatpak = "/run/current-system/sw/bin/flatpak";
+++      } else {
+++        if ((flatpak = g_getenv ("FLATPAK_BINARY")) == NULL)
+++          flatpak = "flatpak";
+++      }
++ 
++       g_string_append_printf (new_exec,
++                               "%s run --branch=%s --arch=%s",
++@@ -8867,7 +8872,7 @@ flatpak_dir_deploy (FlatpakDir          *self,
++                                        error))
++         return FALSE;
++       if ((flatpak = g_getenv ("FLATPAK_BINARY")) == NULL)
++-        flatpak = FLATPAK_BINDIR "/flatpak";
+++        flatpak = "flatpak";
++ 
++       bin_data = g_strdup_printf ("#!/bin/sh\nexec %s run --branch=%s --arch=%s %s \"$@\"\n",
++                                   flatpak, escaped_branch, escaped_arch, escaped_app);
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index 69dca4c50446..0c44b99db8d9 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -89,6 +89,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/NixOS/nixpkgs/issues/53441
+     ./unset-env-vars.patch
+ 
++    # Use flatpak from PATH to avoid references to `/nix/store` in `/desktop` files.
++    # Applications containing `DBusActivatable` entries should be able to find the flatpak binary.
++    # https://github.com/NixOS/nixpkgs/issues/138956
++    ./binary-path.patch
++
+     # The icon validator needs to access the gdk-pixbuf loaders in the Nix store
+     # and cannot bind FHS paths since those are not available on NixOS.
+     finalAttrs.passthru.icon-validator-patch
+@@ -176,13 +181,6 @@ stdenv.mkDerivation (finalAttrs: {
+     PATH=${lib.makeBinPath [vsc-py]}:$PATH patchShebangs --build subprojects/variant-schema-compiler/variant-schema-compiler
+   '';
+ 
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      # Use flatpak from PATH in exported assets (e.g. desktop files).
+-      --set FLATPAK_BINARY flatpak
+-    )
+-  '';
+-
+   passthru = {
+     icon-validator-patch = substituteAll {
+       src = ./fix-icon-validation.patch;
