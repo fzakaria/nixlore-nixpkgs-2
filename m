@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redpanda: 23.1.1 -> 23.1.3
-Date: Thu, 23 Mar 2023 11:05:52 +0000
-Message-ID: <222707.patch.56376c515a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <222707@nixpkgs.nixlore.dev>
-References: <222707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.1.2 -> 2.1.2
+Date: Thu, 23 Mar 2023 11:08:56 +0000
+Message-ID: <222663.c1480997315@nixpkgs.nixlore.dev>
+In-Reply-To: <222663@nixpkgs.nixlore.dev>
+References: <222663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222707/commits/56376c515a7bb0d1b7f42ff69ab006f87458de8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222663#issuecomment-1480997315
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/redpanda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
-index fde3454dd310..ef8335c56ccc 100644
---- a/pkgs/servers/redpanda/default.nix
-+++ b/pkgs/servers/redpanda/default.nix
-@@ -7,12 +7,12 @@
- , stdenv
- }:
- let
--  version = "23.1.1";
-+  version = "23.1.3";
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "redpanda";
-     rev = "v${version}";
--    sha256 = "sha256-3IRhr+XQLZXCeKhUHOlE8REwUkxLw1jcHYIataG3BaM=";
-+    sha256 = "sha256-tqQl7Elslcdw0hNjayYShj19KYmVskJG0qtaijGTzm0=";
-   };
-   server = callPackage ./server.nix { inherit src version; };
- in
+I've been trying to update `ntfy-sh` to 2.2.0, but failed so far. Apparently @r-ryantm also fails. :)
+`nix-update` fails with the following error, which I haven't been able to fix yet:
+```
+nix_update.errors.UpdateError: empty hash when trying to update ntfy-sh.go-modules
+```
+This PR specifically doesn't seem very useful as it is, because the current build of 2.1.2 works just fine.
