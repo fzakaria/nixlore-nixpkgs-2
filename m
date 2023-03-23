@@ -1,64 +1,42 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: sparrow
-Date: Thu, 23 Mar 2023 09:48:30 +0000
-Message-ID: <222691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages_8_{5,6}: drop
+Date: Thu, 23 Mar 2023 09:49:10 +0000
+Message-ID: <222692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222691
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222692
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. build *sparrow*
+This is the minimal PR for dropping Coq 8.5 and 8.6 from nixpkgs, after Coq 8.4 was dropped in 2017 (#32250). These are the only two packages that explicitly depend on OCaml <=4.08 in nixpkgs.
 
-### Build log
-```
-error: builder for '/nix/store/gi4ws8hh7d7r1mpl1id1v2d46j6fyh04-sparrow-modules-1.7.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > error: auto-patchelf could not satisfy dependency libGL.so.1 wanted by /nix/store/89g7v0drv1dk749rf2jj6n1lw85c1hg3-sparrow-modules-1.7.1/modules/javafx.graphics/libprism_es2.so
-       > error: auto-patchelf could not satisfy dependency libpangoft2-1.0.so.0 wanted by /nix/store/89g7v0drv1dk749rf2jj6n1lw85c1hg3-sparrow-modules-1.7.1/modules/javafx.graphics/libjavafx_font_pango.so
-       > error: auto-patchelf could not satisfy dependency libpango-1.0.so.0 wanted by /nix/store/89g7v0drv1dk749rf2jj6n1lw85c1hg3-sparrow-modules-1.7.1/modules/javafx.graphics/libjavafx_font_pango.so
-       > error: auto-patchelf could not satisfy dependency libgobject-2.0.so.0 wanted by /nix/store/89g7v0drv1dk749rf2jj6n1lw85c1hg3-sparrow-modules-1.7.1/modules/javafx.graphics/libjavafx_font_pango.so
-       > error: auto-patchelf could not satisfy dependency libglib-2.0.so.0 wanted by /nix/store/89g7v0drv1dk749rf2jj6n1lw85c1hg3-sparrow-modules-1.7.1/modules/javafx.graphics/libjavafx_font_pango.so
-       > auto-patchelf failed to find all the required dependencies.
-       > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
-       > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 79: pop_var_context: head of shell_variables not a function context
-       > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 1456: pop_var_context: head of shell_variables not a function context
-       > /nix/store/pw17yc3mwmsci4jygwalj8ppg0drz31v-stdenv-linux/setup: line 1593: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/gi4ws8hh7d7r1mpl1id1v2d46j6fyh04-sparrow-modules-1.7.1.drv'.
-error: 1 dependencies of derivation '/nix/store/6qavsk22n16824bgil6k3vfq9s6i7jgf-sparrow-1.7.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nmnv0qbckjkz438vfw4157ydshv202xc-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1cb1za6xjl36blp1nqpgcgm3wnyn5s16-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/zk611bnixnhg548xqihlph1c1xd1vr9j-nixos-system-framework-23.05.20230321.19cf008.drv' failed to build
-```
-### Additional context
+The question is whether we are ready for this in 2023, since we had issues calling for the revival of Coq 8.4 in 2019 (#54556).
 
-Add any other context about the problem here.
+###### Things done
 
-### Notify maintainers
-
-@emmanuelrosa
-@emmanuelrosa_1000101
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/mk5p8a7rqx54qdy557chl7l5cq8kjrgl-nix-info
-copying path '/nix/store/mk5p8a7rqx54qdy557chl7l5cq8kjrgl-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.7, NixOS, 23.05 (Stoat), 23.05.20230321.19cf008`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.14.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222691
+GitHub: https://github.com/NixOS/nixpkgs/pull/222692
+base-commit: 953761feedba201cb0c56aabab19b5b5b3c6b412
