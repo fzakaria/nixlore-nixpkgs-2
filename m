@@ -1,29 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 23 Mar 2023 21:37:07 +0000
-Message-ID: <222273.rc1146894470@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.54.0 -> 2.55.0
+Date: Thu, 23 Mar 2023 22:52:08 +0000
+Message-ID: <222222.c1482014410@nixpkgs.nixlore.dev>
+In-Reply-To: <222222@nixpkgs.nixlore.dev>
+References: <222222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1146894470
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222222#issuecomment-1482014410
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -0,0 +1,234 @@
-> [...]
-> +    # Work around download_and_copy_ptxas()
-> +    + ''
-> +      dst_cuda="$PWD/triton/third_party/cuda/bin"
-> +      mkdir -p "$dst_cuda"
-> +      ln -s "${ptxas}" "$dst_cuda/"
-> +    '';
-> +
-> +  # CMake is ran by setup.py instead
-
-```suggestion
-  # CMake is run by setup.py instead
-```
+Nice number :)
