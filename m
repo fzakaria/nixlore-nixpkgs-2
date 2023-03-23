@@ -1,41 +1,105 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Thu, 23 Mar 2023 15:36:42 +0000
-Message-ID: <222744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keyleds: init at 2022-07-03
+Date: Thu, 23 Mar 2023 15:36:43 +0000
+Message-ID: <222744.patch.d7887373fe07@nixpkgs.nixlore.dev>
+In-Reply-To: <222744@nixpkgs.nixlore.dev>
+References: <222744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744/commits/d7887373fe0731719365831cd254c1e5948307d3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add package [keyleds](https://github.com/NicBOMB/keyleds).
-Note: I chose this fork and release because it contains a [fix](https://github.com/keyleds/keyleds/pull/74) that has not been merged upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222744
-base-commit: 6f558d3009c20cd2decc5b36057f78a033a6ff11
+ pkgs/applications/misc/keyleds/default.nix | 66 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/applications/misc/keyleds/default.nix
+
+diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
+new file mode 100644
+index 000000000000..c48b30b34dc9
+--- /dev/null
++++ b/pkgs/applications/misc/keyleds/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, pkg-config
++, libuv
++, libX11
++, libXi
++, libyaml
++, luajit
++, udev
++}:
++
++stdenv.mkDerivation rec {
++  pname = "keyleds";
++  version = "unstable-2021-04-08";
++
++  src = fetchFromGitHub {
++    owner = "keyleds";
++    repo = pname;
++    rev = "171361654a64b570d747c2d196acb2da4b8dc293";
++    sha256 = "sha256-mojgHMT0gni0Po0hiZqQ8eMzqfwUipXue1uqpionihw=";
++  };
++
++  # This commit corresponds to the following open PR:
++  # https://github.com/keyleds/keyleds/pull/74
++  # According to the author of the PR, the maintainer of keyleds is unreachable.
++  # This patch fixes the build process which is broken on the current master branch of keyleds.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/keyleds/keyleds/commit/bffed5eb181127df915002b6ed830f85f15feafd.patch";
++      sha256 = "sha256-i2N3D/K++34JVqJloNK2UcN473NarIjdjAz6PUhXcNY=";
++    })
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libuv
++    libX11
++    libXi
++    libyaml
++    luajit
++    udev
++  ];
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=MinSizeRel"
++  ];
++
++  meta = {
++    homepage = "https://github.com/keyleds/keyleds";
++    description = "Advanced RGB animation service for Logitech keyboards";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 489e3d50e00c..407747c4ea22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30618,6 +30618,8 @@ with pkgs;
+ 
+   jay = callPackage ../applications/window-managers/jay { };
+ 
++  keyleds = callPackage ../applications/misc/keyleds { };
++
+   keylight-controller-mschneider82 = callPackage ../applications/misc/keylight-controller-mschneider82 { };
+ 
+   leftwm = callPackage ../applications/window-managers/leftwm { };
