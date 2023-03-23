@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.etils: 1.0.0 -> 1.1.0
-Date: Thu, 23 Mar 2023 17:07:20 +0000
-Message-ID: <221432.merged.1679591240@nixpkgs.nixlore.dev>
-In-Reply-To: <221432@nixpkgs.nixlore.dev>
-References: <221432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driversi686Linux.amdvlk: 2023.Q1.2 -> 2023.Q1.3
+Date: Thu, 23 Mar 2023 18:40:35 +0000
+Message-ID: <221553.c1481714646@nixpkgs.nixlore.dev>
+In-Reply-To: <221553@nixpkgs.nixlore.dev>
+References: <221553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221432
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221553#issuecomment-1481714646
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f7a300b2b2cdd5d2c6e65dc0b94b67bc795d0ad.
+Fails to build on i686-linux.
+
+https://hydra.nixos.org/build/213437004
