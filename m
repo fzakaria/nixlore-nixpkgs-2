@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 15:16:52 +0000
-Message-ID: <222635.rc1146358887@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 15:18:38 +0000
+Message-ID: <222635.rc1146361533@nixpkgs.nixlore.dev>
 In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
 References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146358887
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146361533
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  mkRepoTmpfilesRule = cfg:
 > +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
 
-you know what, i give up
-
-tmpfiles is a landmine, lets not use it until it's been fixed
+L: Alright. Maybe *that's* the reason it wasn't used initially.
