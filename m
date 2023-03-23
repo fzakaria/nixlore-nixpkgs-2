@@ -1,28 +1,28 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "deemp" <deemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/esphome: init module
-Date: Thu, 23 Mar 2023 13:16:26 +0000
-Message-ID: <222617.rc1146183346@nixpkgs.nixlore.dev>
-In-Reply-To: <222617.patch.8df62ec46c28@nixpkgs.nixlore.dev>
-References: <222617@nixpkgs.nixlore.dev> <222617.patch.8df62ec46c28@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fourmolu_0.9.0.0_=E2=86=92_0.11.0.0?=
+Date: Thu, 23 Mar 2023 13:17:01 +0000
+Message-ID: <222726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222617#discussion_r1146183346
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222726
+X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +        ProcSubset = "pid";
-> +        ProtectSystem = "strict";
-> +        RemoveIPC = true;
-> +        RestrictAddressFamilies = [
-> +          "AF_INET"
-> +          "AF_INET6"
-> +          "AF_NETLINK"
-> +          "AF_UNIX"
+- Package name: fourmolu
+- Latest released version: [0.11.0.0](https://github.com/fourmolu/fourmolu/releases/tag/v0.11.0.0)
 
-First Question: Can we only allow the `AF_INET` and `AF_INET6` when the tcp variant is being used and only `AF_UNIX` when the unix socket is enabled?
-Second Question: Is the `AF_NETLINK` really needed, if so , for that is it being used ?
+- Current version on the unstable channel: 0.9.0.0 (haskellPackages.fourmolu)
+- Current version on the stable/release channel: 0.4.0.0 (22.11)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222726
