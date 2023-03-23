@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 23 Mar 2023 18:47:22 +0000
-Message-ID: <222273.c1481723528@nixpkgs.nixlore.dev>
-In-Reply-To: <222273@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa-demos: 8.5.0 -> 9.0.0
+Date: Thu, 23 Mar 2023 18:48:28 +0000
+Message-ID: <222555.merged.1679597308@nixpkgs.nixlore.dev>
+In-Reply-To: <222555@nixpkgs.nixlore.dev>
+References: <222555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1481723528
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222555
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `torchinfo`: fixed with a routine update
+Merged into master as 3054b4d23283bc7b19b4b7fcbabfadfc662c6432.
