@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: remove pinned stdenv workaround
-Date: Thu, 23 Mar 2023 08:46:26 +0000
-Message-ID: <222072.c1480795307@nixpkgs.nixlore.dev>
-In-Reply-To: <222072@nixpkgs.nixlore.dev>
-References: <222072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timezonemap: Fix crashes when running in GLib 2.76
+Date: Thu, 23 Mar 2023 08:52:04 +0000
+Message-ID: <222497.merged.1679561524@nixpkgs.nixlore.dev>
+In-Reply-To: <222497@nixpkgs.nixlore.dev>
+References: <222497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222072#issuecomment-1480795307
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222497
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I check out this PR's commit c11df45c and build `driversi686Linux.amdvlk`, evaluating as `/nix/store/pch3grp1vw7q1m110k93qqsg30gppgvb-amdvlk-2023.Q1.3.drv`, it fails for me.  I don't know why.
-
-On one machine I'm also getting configure-time error, but that's most likely what happens when your inode numbers can't fit into 32 bits (as some our packages unfortunately configure on 32-bits in a way that can't handle "large files").
+Merged into master as 442e4f57ff1af59d1fe5f1bb780fdd0a87528f4f.
