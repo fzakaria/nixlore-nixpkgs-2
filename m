@@ -1,36 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.mirage-net: use Dune 3
-Date: Thu, 23 Mar 2023 05:06:57 +0000
-Message-ID: <222666.patch.c9d19defb1cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.mirage-runtime: use Dune 3
+Date: Thu, 23 Mar 2023 05:06:58 +0000
+Message-ID: <222666.patch.f2aa79b5e11d@nixpkgs.nixlore.dev>
 In-Reply-To: <222666@nixpkgs.nixlore.dev>
 References: <222666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222666/commits/c9d19defb1cc575c083bcfa92a8d5242a016243e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222666/commits/f2aa79b5e11d3c87d090089f87e7071bdbebfa16
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-net/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/mirage/runtime.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-net/default.nix b/pkgs/development/ocaml-modules/mirage-net/default.nix
-index bc7ae7d96b3c..bf4992df76f4 100644
---- a/pkgs/development/ocaml-modules/mirage-net/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-net/default.nix
-@@ -6,11 +6,11 @@ buildDunePackage rec {
-   pname = "mirage-net";
-   version = "4.0.0";
+diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
+index 8182b7b5ef53..0b7d929f5a8e 100644
+--- a/pkgs/development/ocaml-modules/mirage/runtime.nix
++++ b/pkgs/development/ocaml-modules/mirage/runtime.nix
+@@ -8,6 +8,7 @@ buildDunePackage rec {
+   inherit (functoria-runtime) src version;
  
--  useDune2 = true;
+   minimalOCamlVersion = "4.08";
 +  duneVersion = "3";
  
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-net/releases/download/v${version}/mirage-net-v${version}.tbz";
--    sha256 = "sha256-Zo7/0Ye4GgqzJFCHDBXbuJ/5ETl/8ziolRgH4lDhlM4=";
-+    hash = "sha256-Zo7/0Ye4GgqzJFCHDBXbuJ/5ETl/8ziolRgH4lDhlM4=";
-   };
- 
-   propagatedBuildInputs = [ cstruct fmt lwt macaddr mirage-device ];
+   propagatedBuildInputs = [ ipaddr functoria-runtime fmt logs lwt ];
+   checkInputs = [ alcotest ];
