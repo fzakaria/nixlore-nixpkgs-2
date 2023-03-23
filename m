@@ -1,15 +1,15 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [22.11] mastodon: 4.0.2 -> 4.0.3
-Date: Thu, 23 Mar 2023 13:20:31 +0000
-Message-ID: <222233.c1481183894@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 13:20:40 +0000
+Message-ID: <222233.merged.1679577640@nixpkgs.nixlore.dev>
 In-Reply-To: <222233@nixpkgs.nixlore.dev>
 References: <222233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222233#issuecomment-1481183894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222233
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test passes for me, so I'd merge this now.
+Merged into release-22.11 as 8f1bcd72727c5d4cd775545595d068be410f2a7e.
