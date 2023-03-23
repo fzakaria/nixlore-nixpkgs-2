@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Thu, 23 Mar 2023 13:42:06 +0000
-Message-ID: <198130.rc1146218569@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 13:44:21 +0000
+Message-ID: <198130.rc1146221585@nixpkgs.nixlore.dev>
 In-Reply-To: <198130.rc1144063018@nixpkgs.nixlore.dev>
 References: <198130@nixpkgs.nixlore.dev> <198130.rc1144063018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1146218569
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#discussion_r1146221585
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
 > +    add_header Alt-Svc 'h3=":$server_port"; ma=86400';
 
-Upstream does not support configuration for the HTTP3 protocol. This requires nginx to be installed with support for this protocol.
+Thanks, could you add exactly this as a comment to the code?
