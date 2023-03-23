@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{beta,devedition}-unwrapped: init at 112.0b6
-Date: Thu, 23 Mar 2023 16:10:33 +0000
-Message-ID: <222701.c1481475443@nixpkgs.nixlore.dev>
-In-Reply-To: <222701@nixpkgs.nixlore.dev>
-References: <222701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.13.10 -> 1.13.11
+Date: Thu, 23 Mar 2023 16:11:49 +0000
+Message-ID: <222670.r1354990467@nixpkgs.nixlore.dev>
+In-Reply-To: <222670@nixpkgs.nixlore.dev>
+References: <222670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222701#issuecomment-1481475443
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222670#pullrequestreview-1354990467
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really need both beta and dev edition? The changes between the two are very minimal, and the build time effectively doubles.
+Approved.
 
-The effective problem here is, that we expect to build the beta/devedition more often, than we have users consuming it.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
