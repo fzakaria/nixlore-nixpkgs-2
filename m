@@ -1,51 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pick-colour-picker: drop preDistPhases
-Date: Thu, 23 Mar 2023 19:03:19 +0000
-Message-ID: <222774.patch.3eba6e019d56@nixpkgs.nixlore.dev>
-In-Reply-To: <222774@nixpkgs.nixlore.dev>
-References: <222774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove harder
+Date: Thu, 23 Mar 2023 19:03:43 +0000
+Message-ID: <222689.rc1146696910@nixpkgs.nixlore.dev>
+In-Reply-To: <222689.rc1146696253@nixpkgs.nixlore.dev>
+References: <222689@nixpkgs.nixlore.dev> <222689.rc1146696253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222774/commits/3eba6e019d56bdc453611bf54926a43b95b0a1d4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222689#discussion_r1146696910
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/pick-colour-picker/default.nix       | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -7,6 +7,19 @@ This module generates a package containing configuration files and link it in /e
+> [...]
+> +See prior art:
+> +- https://github.com/NixOS/nixpkgs/pull/194594
+> +- https://github.com/NixOS/nixpkgs/pull/222236
+> +- https://github.com/NixOS/nixpkgs/pull/222689
+> +
+> +And do not repeat our mistakes.
+> +
+> +- @K900, March 2022
 
-diff --git a/pkgs/applications/graphics/pick-colour-picker/default.nix b/pkgs/applications/graphics/pick-colour-picker/default.nix
-index 774a8b19dd34..137a858820ac 100644
---- a/pkgs/applications/graphics/pick-colour-picker/default.nix
-+++ b/pkgs/applications/graphics/pick-colour-picker/default.nix
-@@ -22,6 +22,11 @@ buildPythonPackage rec {
-     fetchSubmodules = false;
-   };
- 
-+  postPatch = ''
-+    sed "s|sys\.prefix|'\.'|g" -i setup.py
-+    sed "s|os.environ.get('SNAP'), \"usr\"|'$out'|g" -i pick/__main__.py
-+  '';
-+
-   nativeBuildInputs = [
-     gobject-introspection
-     wrapGAppsHook
-@@ -37,16 +42,6 @@ buildPythonPackage rec {
-     gtk3
-   ];
- 
--  preDistPhases = [ "fixupIconPath" ];
--
--  fixupIconPath = ''
--    pickLoc="$out/${python.sitePackages}/pick"
--    shareLoc=$(echo "$out/${python.sitePackages}/nix/store/"*)
--    mv "$shareLoc/share" "$out/share"
--
--    sed "s|os.environ.get('SNAP'), \"usr\"|'$out'|g" -i "$pickLoc/__main__.py"
--    '';
--
-   meta = with lib; {
-     homepage = "https://kryogenix.org/code/pick/";
-     license = licenses.mit;
+Dammit. Thanks.
