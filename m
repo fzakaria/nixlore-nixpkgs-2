@@ -1,25 +1,15 @@
-From: "573" <573@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: bash-debug-adapter
-Date: Thu, 23 Mar 2023 11:57:36 +0000
-Message-ID: <222711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarizationsolver: set a pep compliant version string
+Date: Thu, 23 Mar 2023 12:00:22 +0000
+Message-ID: <222706.merged.1679572822@nixpkgs.nixlore.dev>
+In-Reply-To: <222706@nixpkgs.nixlore.dev>
+References: <222706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222711
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222706
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A bash debugger GUI frontend based on awesome bashdb scripts (bashdb now included in package). Also being [used](https://github.com/mfussenegger/nvim-dap/wiki/Debug-Adapter-installation#bash) in nvim-dap.
-
-**Metadata**
-
-* homepage URL: https://github.com/rogalmic/vscode-bash-debug
-* source URL: https://github.com/rogalmic/vscode-bash-debug
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222711
+Merged into master as 32d8946c86d0fb459bcfd4fca2593417d3a54d4c.
