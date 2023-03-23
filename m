@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: allow setuid/setgid syscalls
-Date: Mon, 06 Mar 2023 00:33:40 +0000
-Message-ID: <103910.c1455267582@nixpkgs.nixlore.dev>
-In-Reply-To: <103910@nixpkgs.nixlore.dev>
-References: <103910@nixpkgs.nixlore.dev>
+Subject: Re: binutils postFixup is non-portable
+Date: Thu, 23 Mar 2023 17:41:50 +0000
+Message-ID: <103978.c1481617715@nixpkgs.nixlore.dev>
+In-Reply-To: <103978@nixpkgs.nixlore.dev>
+References: <103978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103910#issuecomment-1455267582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103978#issuecomment-1481617715
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @joepie91
+At some point the postFixup was removed and the command in OP builds on darwin
