@@ -1,21 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{beta,devedition}-unwrapped: init at 112.0b6
-Date: Thu, 23 Mar 2023 15:53:22 +0000
-Message-ID: <222701.c1481443847@nixpkgs.nixlore.dev>
-In-Reply-To: <222701@nixpkgs.nixlore.dev>
-References: <222701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
+Date: Thu, 23 Mar 2023 15:54:39 +0000
+Message-ID: <222582.rc1146412821@nixpkgs.nixlore.dev>
+In-Reply-To: <222582.rc1146356766@nixpkgs.nixlore.dev>
+References: <222582@nixpkgs.nixlore.dev> <222582.rc1146356766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222701#issuecomment-1481443847
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582#discussion_r1146412821
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think if we do it like this, it doesn't affect builds, that are fine with their default branding.
+> diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
+> @@ -4,12 +4,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  outputs = [ "out" "dev" ];
+> -
+>    src = fetchFromGitHub {
+>      owner = "SimpleITK";
+>      repo = "SimpleITK";
+> -    rev = "v${version}";
+> +    rev = "refs/tags/v${version}";
 
-That would work, applied it to the pr.
+It looks like it's originally from this https://discourse.nixos.org/t/why-is-the-r-ryantm-bot-using-refs-tags-in-the-version/20519  And it has an entry here: https://nixos.org/manual/nixpkgs/stable/#fetchgit
 
-> Do you intend to maintain these packages?
-
-Yes, I do intend to maintain them.
+Thanks for alerting me to this.
