@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Thu, 23 Mar 2023 16:05:44 +0000
-Message-ID: <217205.c1481466663@nixpkgs.nixlore.dev>
-In-Reply-To: <217205@nixpkgs.nixlore.dev>
-References: <217205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_noisetorch:_0.12.0_->_0.12.2,_remove_meta.{inse?= =?utf-8?q?cure,knownVulnerabilit=E2=80=A6?=
+Date: Thu, 23 Mar 2023 16:38:27 +0000
+Message-ID: <217072.r1355041629@nixpkgs.nixlore.dev>
+In-Reply-To: <217072@nixpkgs.nixlore.dev>
+References: <217072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#issuecomment-1481466663
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217072#pullrequestreview-1355041629
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should really remove the generic `shellInit` options, especially with more and more people wanting to run stuff like xonsh/nu/whatever other not-even-remotely-posix shell.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
