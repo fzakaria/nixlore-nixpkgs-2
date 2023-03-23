@@ -1,15 +1,29 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.macaddr:_5.3.0_=E2=86=92_5.4.0?=
-Date: Thu, 23 Mar 2023 14:14:33 +0000
-Message-ID: <222666.merged.1679580873@nixpkgs.nixlore.dev>
-In-Reply-To: <222666@nixpkgs.nixlore.dev>
-References: <222666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pnglatex: init at 1.1
+Date: Thu, 23 Mar 2023 14:15:09 +0000
+Message-ID: <222735.rc1146267818@nixpkgs.nixlore.dev>
+In-Reply-To: <222735.patch.2c4c61b6cd78@nixpkgs.nixlore.dev>
+References: <222735@nixpkgs.nixlore.dev> <222735.patch.2c4c61b6cd78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222666
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222735#discussion_r1146267818
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8807247a1dbf76909da510e9f7703995ae6d5f03.
+> diff --git a/pkgs/development/python-modules/pnglatex/default.nix b/pkgs/development/python-modules/pnglatex/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  # There are no tests
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/MaT1g3R/pnglatex";
+> +    description = "a small program that converts LaTeX snippets to png";
+> +    license = licenses.gpl3;
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
