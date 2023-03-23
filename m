@@ -1,86 +1,45 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raysession: init at 0.13.1
-Date: Thu, 23 Mar 2023 00:01:21 +0000
-Message-ID: <222628.patch.757e01b7fbf5@nixpkgs.nixlore.dev>
-In-Reply-To: <222628@nixpkgs.nixlore.dev>
-References: <222628@nixpkgs.nixlore.dev>
+Subject: Memory locking in `services.chrony`
+Date: Thu, 23 Mar 2023 00:02:31 +0000
+Message-ID: <222629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222628/commits/757e01b7fbf5e2d3dfb681a24cd51f68642596bb
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222629
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #194022
----
- .../applications/audio/raysession/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/audio/raysession/default.nix
+### Describe the bug
+T.: `services.chrony` currently always adds the `-m` flaga the `chronyd` command in the systemd service. This has some advantages apparently (accordinga some man pages we read), but'f using Graphene's hardened_malloc as malloc implementation, 't simply crashes when that flag's passed.
 
-diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
-new file mode 100644
-index 000000000000..bc1a85abafa2
---- /dev/null
-+++ b/pkgs/applications/audio/raysession/default.nix
-@@ -0,0 +1,44 @@
-+{ lib, fetchurl, buildPythonApplication, pydbus, pyliblo, pyqt5, qttools, which }:
-+
-+buildPythonApplication rec {
-+  pname = "raysession";
-+  version = "0.13.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
-+    sha256 = "sha256-iiFRtX43u9BHe7a4ojza7kav+dMW9e05dPi7Gf9d1GM=";
-+  };
-+
-+  postPatch = ''
-+    # Fix installation path of xdg schemas.
-+    substituteInPlace Makefile --replace '$(DESTDIR)/' '$(DESTDIR)$(PREFIX)/'
-+    # Do not wrap an importable module with a shell script.
-+    chmod -x src/daemon/desktops_memory.py
-+  '';
-+
-+  format = "other";
-+
-+  nativeBuildInputs = [
-+    pyqt5   # pyuic5 and pyrcc5 to build resources.
-+    qttools # lrelease to build translations.
-+    which   # which to find lrelease.
-+  ];
-+
-+  propagatedBuildInputs = [ pydbus pyliblo pyqt5 ];
-+
-+  dontWrapQtApps = true; # The program is a python script.
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn "$out/share/raysession/src" "$out $pythonPath"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Houston4444/RaySession";
-+    description = "Session manager for Linux musical programs";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ orivej ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a454d9730f8..e5c219e5280f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11395,6 +11395,10 @@ with pkgs;
- 
-   pystring = callPackage ../development/libraries/pystring { };
- 
-+  raysession = python3Packages.callPackage ../applications/audio/raysession {
-+    inherit (qt5) qttools;
-+  };
-+
-   rbw = callPackage ../tools/security/rbw {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use hardened_malloc (`environment.memoryAllocator.provider = "graphene-hardened";`
+2. Enable Chrony (`services.chrony.enable`)
+3. `nixos-rebuild switch; systemctl status chronyd.service`
+
+### Expected behavior
+Chrony shouldn't crash. Maybe only use `-m` 'f `config.environment.memoryAllocator.provider != "graphene-hardened"`? Or just make't optional entirely (e.g. via `services.chrony.extraFlags`)?
+
+### Additional context
+A fix's adding `systemd.services.chronyd.InaccessiblePaths = "/etc/ld-nix.so.preload";` in the config, but that means chrony's gonna use the default libc malloc.
+
+### Notify maintainers
+@fpletz @thoughtpolice 
+
+### Metadata
+```console
+# Example system; occurs on all systems w the corresponding config
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.19-hardened1, NixOS, 23.05 (Stoat), 23.05pre466020.60c1d71f2ba`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222629
