@@ -1,27 +1,25 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
-Date: Thu, 23 Mar 2023 15:22:31 +0000
-Message-ID: <222582.rc1146367091@nixpkgs.nixlore.dev>
-In-Reply-To: <222582.rc1146356766@nixpkgs.nixlore.dev>
-References: <222582@nixpkgs.nixlore.dev> <222582.rc1146356766@nixpkgs.nixlore.dev>
+Subject: Package request: xwayland video bridge
+Date: Thu, 23 Mar 2023 15:24:28 +0000
+Message-ID: <222741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582#discussion_r1146367091
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222741
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
-> @@ -4,12 +4,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  outputs = [ "out" "dev" ];
-> -
->    src = fetchFromGitHub {
->      owner = "SimpleITK";
->      repo = "SimpleITK";
-> -    rev = "v${version}";
-> +    rev = "refs/tags/v${version}";
+**Project description**
 
-However, I haven't looked for a reference in the Nixpkgs manual for this.
+This allows applications like Discord that use xwayland to capture Wayland windows.
+
+**Metadata**
+
+* homepage URL: https://invent.kde.org/davidedmundson/xwaylandvideobridge
+* source URL: https://invent.kde.org/davidedmundson/xwaylandvideobridge
+* license: GPL2+ https://invent.kde.org/davidedmundson/xwaylandvideobridge/-/blob/master/LICENSES/GPL-2.0-or-later.txt
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222741
