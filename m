@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 38.5 -> 39.4
-Date: Thu, 23 Mar 2023 23:07:46 +0000
-Message-ID: <222455.merged.1679612866@nixpkgs.nixlore.dev>
-In-Reply-To: <222455@nixpkgs.nixlore.dev>
-References: <222455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: multiple version support
+Date: Thu, 23 Mar 2023 23:08:28 +0000
+Message-ID: <222423.c1482026993@nixpkgs.nixlore.dev>
+In-Reply-To: <222423@nixpkgs.nixlore.dev>
+References: <222423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222455
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222423#issuecomment-1482026993
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63712cd8293d1adf3867e850c8e2ba679a6bef83.
+I agree, our current approach doesn't scale to multiple snapshots due to
+the external dependencies and size of the package tree. We could maybe
+support an additional major/minor release, but how useful would this be?
+For an external dependee (i.e., other nix pkgs depending on an old R) is
+all that comes to mind, and maybe we can deal with that when it's needed.
