@@ -1,24 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slimserver: 7.9.2 -> 8.3.1
-Date: Thu, 23 Mar 2023 23:15:56 +0000
-Message-ID: <218674.c1482032561@nixpkgs.nixlore.dev>
-In-Reply-To: <218674@nixpkgs.nixlore.dev>
-References: <218674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 1.12.2 -> 1.13.0
+Date: Thu, 23 Mar 2023 23:54:00 +0000
+Message-ID: <218661.c1482060419@nixpkgs.nixlore.dev>
+In-Reply-To: <218661@nixpkgs.nixlore.dev>
+References: <218661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218674#issuecomment-1482032561
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218661#issuecomment-1482060419
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying this out, but unable to install the Shairtunes2 plugin.
-
-```
-Mar 23 19:12:37 bank slimserver.pl[18459]: [23-03-23 19:12:36.6923] Slim::Utils::Misc::msg (1325) Warning: [19:12:36.6919] Can't locate auto/Crypt/OpenSSL/RSA/autosplit.ix in @INC (@INC contains: /data/lms/cache/InstalledPlugins /data/lms/cache/InstalledPlugins /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi/auto /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34.1/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34.1/x86_64-linux-thread-multi/auto /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi/auto /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34 /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/lib /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1 /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1 /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/lib/perl5/site_perl /nix/store/hywj1knkyl64ijjyqmchxvgv6nz2kdc2-perl5.34.1-Net-SSLeay-1.92/lib/perl5/site_perl/5.34.1/x86_64-linux-thread-multi /nix/store/hywj1knkyl64ijjyqmchxvgv6nz2kdc2-perl5.34.1-Net-SSLeay-1.92/lib/perl5/site_perl/5.34.1 /nix/store/hywj1knkyl64ijjyqmchxvgv6nz2kdc2-perl5.34.1-Net-SSLeay-1.92/lib/perl5/site_perl /nix/store/89vnj4nzcg22z8v0lk4rjp3wa7xjl0ni-perl5.34.1-Mozilla-CA-20200520/lib/perl5/site_perl/5.34.1/x86_64-linux-thread-multi /nix/store/89vnj4nzcg22z8v0lk4rjp3wa7xjl0ni-perl5.34.1-Mozilla-CA-20200520/lib/perl5/site_perl/5.34.1 /nix/store/89vnj4nzcg22z8v0lk4rjp3wa7xjl0ni-perl5.34.1-Mozilla-CA-20200520/lib/perl5/site_perl /nix/store/ix4jiqhghb4qaf3aiinyvw96b8fh758y-perl5.34.1-IO-Socket-SSL-2.068/lib/perl5/site_perl/5.34.1/x86_64-linux-thread-multi /nix/store/ix4jiqhghb4qaf3aiinyvw96b8fh758y-perl5.34.1-IO-Socket-SSL-2.068/lib/perl5/site_perl/5.34.1 /nix/store/ix4jiqhghb4qaf3aiinyvw96b8fh758y-perl5.34.1-IO-Socket-SSL-2.068/lib/perl5/site_perl /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/site_perl/5.34.1/x86_64-linux-thread-multi /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/site_perl/5.34.1 /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/site_perl /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/site_perl -I/nix/store/ix4jiqhghb4qaf3aiinyvw96b8fh758y-perl5.34.1-IO-Socket-SSL-2.068/lib/perl5/site_perl -I/nix/store/ /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34/x86_64-linux-thread-multi/auto /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34.1/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34.1/x86_64-linux-thread-multi/auto /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/x86_64-linux-thread-multi /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN/arch/5.34 /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/lib /nix/store/6l9rvr8wvhmf1yf465cf4366dsndw3aq-perl5.34.1-slimserver-8.3.1/CPAN /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/5.34.1/x86_64-linux-thread-multi /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/5.34.1 /data/lms/cache/InstalledPlugins/Plugins/ShairTunes2W/elib /data/lms/cache/InstalledPlugins/Plugins/ShairTunes2W/elib/5.34 /data/lms/cache/InstalledPlugins/Plugins/ShairTunes2W/elib/5.34/x86_64-linux-thread-multi /data/lms/cache/InstalledPlugins/Plugins/ShairTunes2W/elib/5.34/x86_64-linux-thread-multi/auto) at /nix/store/bgpn8pkjshbm03iy58m8g96x0aga3nci-perl-5.34.1/lib/perl5/5.34.1/AutoLoader.pm line 181.
-Mar 23 19:12:37 bank slimserver.pl[18459]:  at /data/lms/cache/InstalledPlugins/Plugins/ShairTunes2W/elib/Crypt/OpenSSL/RSA.pm line 11.
-```
-
-Looks like this is provided by `perl534Packages.CryptOpenSSLRSA`.
-
-They install a few other packages, including crypt-openssl-rsa, in the docker image. Should we update this package to include the equivalents? https://github.com/Logitech/slimserver-platforms/blob/public/8.3/Docker/Dockerfile#L12
+hi why is it only released for the unstable 23.05 version and not for the stable 22.11?? i would really like to see it in stable :)
