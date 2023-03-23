@@ -1,13 +1,13 @@
-From: "artemislena" <artemislena@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 14:23:40 +0000
-Message-ID: <222635.rc1146280502@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 14:25:53 +0000
+Message-ID: <222635.rc1146283930@nixpkgs.nixlore.dev>
 In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
 References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146280502
-X-GitHub-Login: artemislena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146283930
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  mkRepoTmpfilesRule = cfg:
 > +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
 
-L: So uhm, `replaceStrings (["'" "%" "\n" ] [ "\\'" "%%" "\\n" ])`?
+that should work? haven't tested all the possible corner cases though, so there may still be escapes missing from that list :/
+
+(getting a slight feeling that `tmpfiles.rules` should be an attrsOf submodule instead of a list of strings :weary: )
