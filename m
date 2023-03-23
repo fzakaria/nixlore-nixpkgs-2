@@ -1,25 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 23 Mar 2023 17:16:52 +0000
-Message-ID: <222273.rc1146523575@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 17:17:46 +0000
+Message-ID: <222273.rc1146524774@nixpkgs.nixlore.dev>
 In-Reply-To: <222273.patch.5e8008a536ae@nixpkgs.nixlore.dev>
 References: <222273@nixpkgs.nixlore.dev> <222273.patch.5e8008a536ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1146523575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1146524774
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -49,9 +55,7 @@ let
->    inherit (cudaPackages) cudatoolkit cudaFlags cudnn nccl;
->  in
->  
-> -# assert that everything needed for cuda is present and that the correct cuda versions are used
-> -assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
-> -                        in majorIs == "9" || majorIs == "10" || majorIs == "11");
-> +assert cudaSupport -> (cudaPackages.cudaMajorVersion == "11");
+> @@ -286,11 +291,27 @@ in buildPythonPackage rec {
+> [...]
+>      pyyaml
+> +
+> +    # From install_requires:
+> +    filelock
+>      typing-extensions
+> +    sympy
+> +    networkx
+> +    jinja2
 
-might be worth adding a comment with a link/reference explaining that pytorch is not yet compatible with cuda 12
+nit: alphabetize
