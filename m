@@ -1,29 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 14:25:53 +0000
-Message-ID: <222635.rc1146283930@nixpkgs.nixlore.dev>
-In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
-References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olive-editor: 1.2 -> 2023-03-20
+Date: Thu, 23 Mar 2023 14:26:44 +0000
+Message-ID: <222710.rc1146285275@nixpkgs.nixlore.dev>
+In-Reply-To: <222710.rc1146191834@nixpkgs.nixlore.dev>
+References: <222710@nixpkgs.nixlore.dev> <222710.rc1146191834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146283930
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222710#discussion_r1146285275
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -165,19 +165,8 @@ let
+> diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
+> @@ -1,34 +1,67 @@
 > [...]
-> -      serviceConfig = {
-> -        # The service's only task is to ensure that the specified path exists
-> -        Type = "oneshot";
-> -      };
-> -      wantedBy = [ "multi-user.target" ];
-> -    };
-> +  mkRepoTmpfilesRule = cfg:
-> +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
+> +, ffmpeg-full
+> +, CoreFoundation
+> +, cmake
+> +, openimageio2
+> +, openexr_3
+> +, portaudio
+> +, imath
+> +, qt6
 
-that should work? haven't tested all the possible corner cases though, so there may still be escapes missing from that list :/
-
-(getting a slight feeling that `tmpfiles.rules` should be an attrsOf submodule instead of a list of strings :weary: )
+Not for this PR, definitely another PR to change the way this package is called.
