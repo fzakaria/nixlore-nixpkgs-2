@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't hardcode /nix/store (no rebuilds changes)
-Date: Thu, 23 Mar 2023 18:32:18 +0000
-Message-ID: <222766.rc1146656849@nixpkgs.nixlore.dev>
-In-Reply-To: <222766@nixpkgs.nixlore.dev>
-References: <222766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: Fix launching flatpaks with `DBusActivatable=true`
+Date: Thu, 23 Mar 2023 18:34:03 +0000
+Message-ID: <222678.c1481707073@nixpkgs.nixlore.dev>
+In-Reply-To: <222678@nixpkgs.nixlore.dev>
+References: <222678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222766#discussion_r1146656849
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222678#issuecomment-1481707073
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pick-colour-picker/default.nix b/pkgs/applications/graphics/pick-colour-picker/default.nix
-> @@ -41,7 +41,7 @@ buildPythonPackage rec {
->  
->    fixupIconPath = ''
->      pickLoc="$out/${python.sitePackages}/pick"
-> -    shareLoc=$(echo "$out/${python.sitePackages}/nix/store/"*)
-> +    shareLoc=$(echo "$out/${python.sitePackages}${builtins.storeDir}/"*)
-
-`/nix/store` appearing under `$out/${python.sitePackages}`? Looks like `pick-colour-picker` is not well-packaged.
-
-EDIT: opened #222774.
+I see no issue with https://github.com/NixOS/nixpkgs/pull/221408, only thing to note is that it is not a solution to https://github.com/NixOS/nixpkgs/issues/138956. I changed the patch to only change `.service` files that way it doesn't overlap with https://github.com/NixOS/nixpkgs/pull/221408 (although it would probably be best to combine the patch once one is merged).
