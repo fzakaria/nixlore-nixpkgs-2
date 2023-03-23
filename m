@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
-Date: Thu, 23 Mar 2023 15:21:57 +0000
-Message-ID: <222582.rc1146366206@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 15:22:31 +0000
+Message-ID: <222582.rc1146367091@nixpkgs.nixlore.dev>
 In-Reply-To: <222582.rc1146356766@nixpkgs.nixlore.dev>
 References: <222582@nixpkgs.nixlore.dev> <222582.rc1146356766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582#discussion_r1146366206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582#discussion_r1146367091
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    rev = "v${version}";
 > +    rev = "refs/tags/v${version}";
 
-These days reviewers prefer the `refs/tags/{...}` format presumably to disambiguate it from a commit or other non-tag.
+However, I haven't looked for a reference in the Nixpkgs manual for this.
