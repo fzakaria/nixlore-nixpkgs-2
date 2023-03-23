@@ -1,42 +1,82 @@
-From: "reivilibre" <reivilibre@users.noreply.github.com>
+From: "Olivier 'reivilibre" <olivier@librepush.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] package modern version of cadquery / cq-editor
-Date: Thu, 23 Mar 2023 14:05:41 +0000
-Message-ID: <222734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.clang: init at 11.0
+Date: Thu, 23 Mar 2023 14:05:42 +0000
+Message-ID: <222734.patch.7173f65d1578@nixpkgs.nixlore.dev>
+In-Reply-To: <222734@nixpkgs.nixlore.dev>
+References: <222734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222734/commits/7173f65d15785ad3a5c40af6ad6d8bfb79de6e99
 X-GitHub-Login: reivilibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BROKEN but maybe a useful starting point for someone — feel free to take it over
-
-For now, consider using https://github.com/marcus7070/cq-flake to run cadquery on NixOS...
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222734
-base-commit: 49024b4257bf4d2322b532b9fd6b02ef65d7b272
+ .../python-modules/clang/common.nix           | 25 +++++++++++++++++++
+ .../python-modules/clang/default.nix          |  7 ++++++
+ pkgs/top-level/python-packages.nix            |  5 ++++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clang/common.nix
+ create mode 100644 pkgs/development/python-modules/clang/default.nix
+
+diff --git a/pkgs/development/python-modules/clang/common.nix b/pkgs/development/python-modules/clang/common.nix
+new file mode 100644
+index 000000000000..238a22714592
+--- /dev/null
++++ b/pkgs/development/python-modules/clang/common.nix
+@@ -0,0 +1,25 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, nose
++, sha256
++, version
++}:
++
++buildPythonPackage rec {
++  inherit version;
++  pname = "clang";
++
++  src = fetchPypi {
++    inherit pname sha256 version;
++  };
++
++  checkInputs = [ nose ];
++
++  meta = with lib; {
++    description = "libclang python bindings";
++    homepage    = "https://clang.llvm.org/";
++    license     = licenses.ncsa;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/development/python-modules/clang/default.nix b/pkgs/development/python-modules/clang/default.nix
+new file mode 100644
+index 000000000000..46537015bdb0
+--- /dev/null
++++ b/pkgs/development/python-modules/clang/default.nix
+@@ -0,0 +1,7 @@
++self: rec {
++  clang_11 = self.callPackage ./common.nix {
++    version = "11.0";
++    sha256 = "sha256:1igqqvnm3yrzy08fz9sszn1r9hr0jkhhms4pzcgckr8zbd3ycf7q";
++  };
++  clang = clang_11;
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e7f2e055eed..5683aa04a4dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1797,6 +1797,11 @@ self: super: with self; {
+ 
+   claripy = callPackage ../development/python-modules/claripy { };
+ 
++  inherit (import ../development/python-modules/clang self)
++   clang_5
++   clang_11
++   clang;
++
+   classify-imports = callPackage ../development/python-modules/classify-imports { };
+ 
+   cld2-cffi = callPackage ../development/python-modules/cld2-cffi { };
