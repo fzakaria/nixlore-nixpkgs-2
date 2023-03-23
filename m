@@ -1,32 +1,27 @@
-From: "Amanda Cameron" <amandagcameron+git@gmail.com>
+From: "artemislena" <artemislena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psautohint: Disable a couple of flaky tests
-Date: Thu, 23 Mar 2023 13:54:35 +0000
-Message-ID: <222731.patch.d0d410976745@nixpkgs.nixlore.dev>
-In-Reply-To: <222731@nixpkgs.nixlore.dev>
-References: <222731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
+Date: Thu, 23 Mar 2023 13:55:32 +0000
+Message-ID: <222635.rc1146239448@nixpkgs.nixlore.dev>
+In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
+References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222731/commits/d0d4109767453015891a2aa339ea2068d7b17000
-X-GitHub-Login: AmandaCameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146239448
+X-GitHub-Login: artemislena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psautohint/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -165,19 +165,8 @@ let
+> [...]
+> -      serviceConfig = {
+> -        # The service's only task is to ensure that the specified path exists
+> -        Type = "oneshot";
+> -      };
+> -      wantedBy = [ "multi-user.target" ];
+> -    };
+> +  mkRepoTmpfilesRule = cfg:
+> +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
 
-diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
-index 9bf12055df1c..f2b5735083b2 100644
---- a/pkgs/development/python-modules/psautohint/default.nix
-+++ b/pkgs/development/python-modules/psautohint/default.nix
-@@ -44,6 +44,9 @@ buildPythonPackage rec {
-     "test_multi_outpath"
-     "test_mmhint"
-     "test_otf"
-+    # flaky tests (see https://github.com/adobe-type-tools/psautohint/issues/385)
-+    "test_hashmap_old_version"
-+    "test_hashmap_no_version"
-   ];
- 
-   passthru.tests = {
+L: Should uh, be fixed with the most recent commit? We uh, just put `${cfg.path}` in single quotes; that seems to works for filenames with spaces in them. (note: couldn't find any "official" way to do it in `man tmpfiles.d`)
