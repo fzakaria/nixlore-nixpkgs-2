@@ -1,19 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetch-scm: init at v0.1.5
-Date: Thu, 23 Mar 2023 21:24:32 +0000
-Message-ID: <222409.r1355670579@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 21:24:37 +0000
+Message-ID: <222409.merged.1679606677@nixpkgs.nixlore.dev>
 In-Reply-To: <222409@nixpkgs.nixlore.dev>
 References: <222409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222409#pullrequestreview-1355670579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222409
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-there is a bug with `os-release-name`'s regex and it doesn't work on NixOS because of the parenthesis in `PRETTY_NAME`, but it should work fine on other distros
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 7c3911f66df3dce7e77b9f11aad2e0fc5c122f61.
