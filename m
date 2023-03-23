@@ -1,45 +1,40 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python3Packages.numpyro` build is broken as of `73516442`
-Date: Thu, 23 Mar 2023 16:31:53 +0000
-Message-ID: <222757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotools: 0.1.10 -> 0.7.0, adopt, cleanup
+Date: Thu, 23 Mar 2023 16:34:15 +0000
+Message-ID: <222758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222757
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/NixOS/nixpkgs/commit/7351644224d60ba92f8491854263cd73e5637eb1 broke the build and was committed directly to master/staging apparently without running `nix-build -A python3Packages.numpyro` first.
+No longer symlink go compiler tools
 
-### Steps to reproduce
-* Checkout https://github.com/NixOS/nixpkgs/commit/7351644224d60ba92f8491854263cd73e5637eb1
-* Run `nix-build -A python3Packages.numpyro`
+###### Description of changes
 
-```
-Processing ./numpyro-0.11.0-py3-none-any.whl
-Requirement already satisfied: tqdm in /nix/store/vnklvsi24gf5cm4386wrn32ldxd08k0r-python3.10-tqdm-4.64.1/lib/python3.10/site-packages (from numpyro==0.11.0) (4.64.1)
-Requirement already satisfied: multipledispatch in /nix/store/0za3qmql62r46qdw22m967ppjzzrvih7-python3.10-multipledispatch-0.6.0/lib/python3.10/site-packages (from numpyro==0.11.0) (0.6.0)
-[31mERROR: Could not find a version that satisfies the requirement jaxlib>=0.4 (from numpyro) (from versions: none)[0m[31m
-[0m[31mERROR: No matching distribution found for jaxlib>=0.4[0m[31m
-```
+###### Things done
 
-cc maintainers: @fabaff 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1030-gcp, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixpkgs"`
- - channels(sam.ainsworth): `"home-manager, nixgl"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222757
+GitHub: https://github.com/NixOS/nixpkgs/pull/222758
+base-commit: 094e26dec493a435cf055343a10637846e66bdc6
