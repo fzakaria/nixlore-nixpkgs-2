@@ -1,40 +1,58 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trash-cli: 0.22.10.20 -> 0.23.2.13.2
-Date: Thu, 23 Mar 2023 15:36:37 +0000
-Message-ID: <222743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trash-cli: 0.22.10.20 -> 0.23.2.13.2
+Date: Thu, 23 Mar 2023 15:36:38 +0000
+Message-ID: <222743.patch.c1d22aed253b@nixpkgs.nixlore.dev>
+In-Reply-To: <222743@nixpkgs.nixlore.dev>
+References: <222743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222743/commits/c1d22aed253bdbff7d54e7671a0e7523cad23fc4
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/andreafrancia/trash-cli/compare/0.22.10.20...0.23.2.13.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222743
-base-commit: a6d96cce2731b15e778ea02580ebb06d0322400d
+ pkgs/tools/misc/trash-cli/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index 1ef54f05d741..f607da9099a0 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "trash-cli";
+-  version = "0.22.10.20";
++  version = "0.23.2.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "andreafrancia";
+     repo = "trash-cli";
+     rev = version;
+-    hash = "sha256-NnFOe471GxcjpTwpsoxKaWiw4lW4tUPIM+WpzCsEdkI=";
++    hash = "sha256-TJEi7HKIrfOdb+LLRt2DN5gWdFzUeo6isb59lFLK4bQ=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [ psutil six ];
+@@ -18,6 +18,10 @@ python3Packages.buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
++  postPatch = ''
++    sed -i '/typing/d' setup.cfg
++  '';
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     runHook preInstallCheck
+@@ -42,7 +46,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/andreafrancia/trash-cli";
+-    description = "Command line tool for the desktop trash can";
++    description = "Command line interface to the freedesktop.org trashcan";
+     maintainers = [ maintainers.rycee ];
+     platforms = platforms.unix;
+     license = licenses.gpl2Plus;
