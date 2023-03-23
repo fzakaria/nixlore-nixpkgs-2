@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 3.27.2 -> 3.28.0
-Date: Thu, 23 Mar 2023 10:09:48 +0000
-Message-ID: <221662.merged.1679566188@nixpkgs.nixlore.dev>
-In-Reply-To: <221662@nixpkgs.nixlore.dev>
-References: <221662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
+Date: Thu, 23 Mar 2023 12:35:29 +0000
+Message-ID: <221716.c1481119890@nixpkgs.nixlore.dev>
+In-Reply-To: <221716@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221662
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#issuecomment-1481119890
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fabf060fa08c6a9276b9d9b96e6bf7e3cff8aab.
+> Is it mainly that it only uses importCargoLock for git deps?
+
+exactly.
+
+> Also, is this PR also setting a new guideline that should be followed by packagers? If so, I think it should be mentioned in the manual.
+
+The workflow should be the same. For a new or updated package, one would attempt to use the FOD builder by setting a cargoSha256. If the Cargo.lock of the package contains git dependencies, this will fail and refer to importCargoLock.
+
+However I will write an explanation on this to make it easier to understand for people who are unfamiliar with the details.
