@@ -1,40 +1,42 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/proxychains: add package option
-Date: Thu, 23 Mar 2023 05:13:21 +0000
-Message-ID: <222667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/proxychains: add package option
+Date: Thu, 23 Mar 2023 05:13:22 +0000
+Message-ID: <222667.patch.46344c77b3d3@nixpkgs.nixlore.dev>
+In-Reply-To: <222667@nixpkgs.nixlore.dev>
+References: <222667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222667/commits/46344c77b3d313d9c5e1a7a7053836de9935ee7f
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Addresses https://github.com/NixOS/nixpkgs/issues/136093#issuecomment-1479987887
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222667
-base-commit: 9991aeece8d9ecb7ae9b3d97d92c3e815b94a66a
+ nixos/modules/programs/proxychains.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/proxychains.nix b/nixos/modules/programs/proxychains.nix
+index a52783aa6698..9bdd5d405668 100644
+--- a/nixos/modules/programs/proxychains.nix
++++ b/nixos/modules/programs/proxychains.nix
+@@ -51,6 +51,10 @@ in {
+ 
+       enable = mkEnableOption (lib.mdDoc "installing proxychains configuration");
+ 
++      package = mkPackageOptionMD pkgs "proxychains" {
++        example = "pkgs.proxychains-ng";
++      };
++
+       chain = {
+         type = mkOption {
+           type = types.enum [ "dynamic" "strict" "random" ];
+@@ -159,7 +163,7 @@ in {
+       };
+ 
+     environment.etc."proxychains.conf".text = configFile;
+-    environment.systemPackages = [ pkgs.proxychains ];
++    environment.systemPackages = [ cfg.package ];
+   };
+ 
+ }
