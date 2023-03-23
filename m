@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: init at 3.12.2022110200
-Date: Thu, 23 Mar 2023 13:48:16 +0000
-Message-ID: <199157.rc1146227052@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 14:06:08 +0000
+Message-ID: <199157.rc1146254616@nixpkgs.nixlore.dev>
 In-Reply-To: <199157.rc1131125824@nixpkgs.nixlore.dev>
 References: <199157@nixpkgs.nixlore.dev> <199157.rc1131125824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1146227052
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1146254616
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,12 +23,20 @@ Content-Transfer-Encoding: 8bit
 > +          publisher = "vscode-gradle";
 > +          version = "3.12.2022110200";
 
-@superherointj that would be ideal if it works, but Nixpkgs seems to be lack of a robust workflow to build NPM-managed packages.
+```
+vscjava.vscode-gradle = buildVscodeMarketplaceExtension rec {
+        mktplcRef = {
+          publisher = "vscjava";
+          name = "vscode-gradle";
+          version = "3.12.6";
+        };
+        vsix = fetchurl {
+          name = "vscjava.vscode-gradle.zip";
+          url = "https://github.com/microsoft/vscode-gradle/releases/download/${mktplcRef.version}/${mktplcRef.publisher}.${mktplcRef.name}-${mktplcRef.version}.vsix";
+          hash = "sha256-j4JyhNGsRlJmS8Wj38gLpC1gXVvdPx10cgzP8dXmmNo=";
+        };
+};
+```
 
-A workaround is to build with the VSIX released by the upstream, which is available in this project.
-
-GitHub page:
-https://github.com/microsoft/vscode-gradle
-
-Link to the VSIX asset:
-https://github.com/microsoft/vscode-gradle/releases/download/3.12.6/vscjava.vscode-gradle-3.12.6.vsix
+@rhoriguchi See if this works for you. [I have not tested.]
+@ShamrockLee Any improvement on format?
