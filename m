@@ -1,17 +1,45 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 525.47.11 -> 525.47.18
-Date: Thu, 23 Mar 2023 16:06:45 +0000
-Message-ID: <220708.c1481468364@nixpkgs.nixlore.dev>
-In-Reply-To: <220708@nixpkgs.nixlore.dev>
-References: <220708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix some src hashes found while reviewing #220237
+Date: Thu, 23 Mar 2023 18:57:23 +0000
+Message-ID: <221014.c1481735809@nixpkgs.nixlore.dev>
+In-Reply-To: <221014@nixpkgs.nixlore.dev>
+References: <221014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220708#issuecomment-1481468364
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221014#issuecomment-1481735809
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shpinog Do you know where that release has been published? because its not in the tesla release registry and none of the open-source components have been mirrored to github.
+Result of `nixpkgs-review pr 221014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We should also move this to #218876 since it is not a vulkan development driver.
+  6 packages failed to build:
+
+- datalad
+- datalad.dist
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+
+  18 packages built:
+
+- commitizen
+- commitizen.dist
+- coursier
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- home-assistant-component-tests.debugpy
+- pre-commit
+- pre-commit.dist
+- python310Packages.annexremote
+- python310Packages.annexremote.dist
+- python310Packages.debugpy
+- python310Packages.debugpy.dist
+- python311Packages.annexremote
+- python311Packages.annexremote.dist
+- scala-runners
+- vscode-extensions.ms-python.python
