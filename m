@@ -1,38 +1,99 @@
-From: "2gn" <2gn@users.noreply.github.com>
+From: "2gn" <101851090+2gn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] camelot: init at 0.11.0
-Date: Thu, 23 Mar 2023 11:16:36 +0000
-Message-ID: <222708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Camelot: Init at 0.11.0
+Date: Thu, 23 Mar 2023 11:16:37 +0000
+Message-ID: <222708.patch.b14591adf949@nixpkgs.nixlore.dev>
+In-Reply-To: <222708@nixpkgs.nixlore.dev>
+References: <222708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222708/commits/b14591adf9491d7e72ce1358cda6b6aaf2442431
 X-GitHub-Login: 2gn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+removed whitespace
 
-###### Things done
+removed pytest packages
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+brought back accidentally deleted pythonOlder input
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222708
-base-commit: f89354c12f9824c764036887d0fef905c26a81af
+ .../python-modules/camelot/default.nix        | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/camelot/default.nix
+
+diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
+new file mode 100644
+index 000000000000..2e2f9ef87578
+--- /dev/null
++++ b/pkgs/development/python-modules/camelot/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, chardet
++, openpyxl
++, charset-normalizer
++, fetchPypi
++, fetchpatch
++, pythonOlder
++, pandas
++, tabulate
++, click
++, pdfminer
++, pypdf
++, opencv3
++}:
++
++buildPythonPackage rec {
++  pname = "camelot-py";
++  version = "0.11.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-l6fZBtaF5AWaSlSaY646UfCrcqPIJlV/hEPGWhGB3+Y=";
++  };
++
++  propagatedBuildInputs = [
++    charset-normalizer
++    chardet
++    pandas
++    tabulate
++    click
++    pdfminer
++    openpyxl
++    pypdf
++    opencv3
++  ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "camelot"
++  ];
++
++  meta = with lib; {
++    description = "A Python library to extract tabular data from PDFs";
++    homepage = "http://camelot-py.readthedocs.io";
++    changelog = "https://github.com/camelot-dev/camelot/blob/v${version}/HISTORY.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ _2gn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e7f2e055eed..582dbe80b6a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1587,6 +1587,8 @@ self: super: with self; {
+ 
+   canopen = callPackage ../development/python-modules/canopen { };
+ 
++  camelot = callPackage ../development/python-modules/camelot { };
++
+   capstone = callPackage ../development/python-modules/capstone {
+     inherit (pkgs) capstone;
+   };
