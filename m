@@ -1,29 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 23 Mar 2023 17:08:38 +0000
-Message-ID: <222273.rc1146509976@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.clevercsv: 0.7.5 -> 0.7.6
+Date: Thu, 23 Mar 2023 17:09:15 +0000
+Message-ID: <222441.merged.1679591355@nixpkgs.nixlore.dev>
+In-Reply-To: <222441@nixpkgs.nixlore.dev>
+References: <222441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1146509976
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222441
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -0,0 +1,235 @@
-> [...]
-> +buildPythonPackage {
-> +  inherit pname version;
-> +
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openai";
-> +    repo = "triton";
-
-```suggestion
-    repo = pname;
-```
+Merged into master as 4bb70cfa285a65042cd19ed3640355581ec852ba.
