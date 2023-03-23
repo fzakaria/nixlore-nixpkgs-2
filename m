@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: remove pinned stdenv workaround
-Date: Thu, 23 Mar 2023 08:39:58 +0000
-Message-ID: <222072.c1480787630@nixpkgs.nixlore.dev>
-In-Reply-To: <222072@nixpkgs.nixlore.dev>
-References: <222072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.thinc: fix build
+Date: Thu, 23 Mar 2023 08:41:51 +0000
+Message-ID: <222275.rc1145848789@nixpkgs.nixlore.dev>
+In-Reply-To: <222275.rc1144896623@nixpkgs.nixlore.dev>
+References: <222275@nixpkgs.nixlore.dev> <222275.rc1144896623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222072#issuecomment-1480787630
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222275#discussion_r1145848789
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the build on Hydra is just a package, same name as everyone tested.
+> diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+> @@ -71,6 +71,10 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+> 
+> +  postPatch = ''
+> +    substituteInPlace setup.cfg --replace "blis>=0.7.8,<0.8.0" "blis"
+
+thanks for spotting this. I will close it now.
