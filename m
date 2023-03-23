@@ -1,17 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Codeowners errors
-Date: Thu, 23 Mar 2023 18:53:28 +0000
-Message-ID: <217312.c1481730842@nixpkgs.nixlore.dev>
-In-Reply-To: <217312@nixpkgs.nixlore.dev>
-References: <217312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom-stable: init at v1.1
+Date: Thu, 23 Mar 2023 19:54:51 +0000
+Message-ID: <217250.c1481807736@nixpkgs.nixlore.dev>
+In-Reply-To: <217250@nixpkgs.nixlore.dev>
+References: <217250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217312#issuecomment-1481730842
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217250#issuecomment-1481807736
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar See https://github.com/NixOS/nixpkgs/blob/master/.github/CODEOWNERS.
+> > Should the new module in this PR be omitted in favor of using the existing package option under `programs.flashrom.package`?
+> 
+> Ah you're right, I forgot about this. We should definitely make use of this.
 
-But it doesn't seem like having these extra entries is a functional problem, the other people still get pinged, e.g. in https://github.com/NixOS/nixpkgs/pull/218776#event-8624994619 me and Eelco got pinged (and not nbp).
+Even if the name suggests it, flashrom-stable is a fork of flashrom and both projects are not technically related to each other. So both packages shouldn't be related as well. Some resources (e.g. website) are used by both at the moment, but that might change in the future.
+
+I will finish this PR today.
