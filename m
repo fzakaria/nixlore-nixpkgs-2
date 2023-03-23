@@ -1,21 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: remove fod usage
-Date: Thu, 23 Mar 2023 13:46:08 +0000
-Message-ID: <222187.c1481225900@nixpkgs.nixlore.dev>
-In-Reply-To: <222187@nixpkgs.nixlore.dev>
-References: <222187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: multiple version support
+Date: Thu, 23 Mar 2023 14:05:56 +0000
+Message-ID: <222423.c1481260639@nixpkgs.nixlore.dev>
+In-Reply-To: <222423@nixpkgs.nixlore.dev>
+References: <222423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222187#issuecomment-1481225900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222423#issuecomment-1481260639
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should really be backporting linux-firmware to stable, now that I think about it.
+@TyberiusPrime - thanks for sharing nixR because I hadn't seen your work previously and we have similar goals. I would also like to achieve snapshoting with composable versions of R and CRAN dates in the same fashion as you're doing in nixR in order to support multiple versions, e.g.
 
-Lets leave that discussion open for now since it is a bit unrelated to this PR.
+```
+    ltsPackage = nixR_41."2022-04-27" ["dpylr" "ggplot2"];
+    currentPackage = nixR_42."2023-06-27" ["dpylr" "ggplot2"];
+    latestPackage = nixR_42."2023-07-27" ["dpylr" "ggplot2"];
+```
 
----
+My PR here was meant to be the first step towards building that system directly into r-modules. Flakes accomplish something similar, but I'd really like to have the functionality directly in nixpkgs. You can imagine hot swapping the .libPaths within a single R_42 session.
 
-I also tested the updater and to my testing it works.
+Are you and @jbedo open to that approach?
