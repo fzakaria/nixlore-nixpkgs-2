@@ -1,27 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 0.7.3 -> 2.1.8
-Date: Thu, 23 Mar 2023 16:56:45 +0000
-Message-ID: <208949.rc1146494865@nixpkgs.nixlore.dev>
-In-Reply-To: <208949.patch.1aeffd01a61d@nixpkgs.nixlore.dev>
-References: <208949@nixpkgs.nixlore.dev> <208949.patch.1aeffd01a61d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lox: init at 0.11.0
+Date: Thu, 23 Mar 2023 23:06:32 +0000
+Message-ID: <208653.c1482025468@nixpkgs.nixlore.dev>
+In-Reply-To: <208653@nixpkgs.nixlore.dev>
+References: <208653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208949#discussion_r1146494865
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208653#issuecomment-1482025468
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-> @@ -1,69 +1,89 @@
-> [...]
-> +  cargoSha256 = "sha256-U2ccF7DM16TtX3Kc4w4iNV4WsswHJ0FpO3+sWCL1Li8=";
->  
->    nativeBuildInputs = [
->      extra-cmake-modules
->      pkg-config
->      makeWrapper
-> +    cargo-make
-> +    wxGTK32
+Result of `nixpkgs-review pr 208653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is this a nativeBuildInput?
+  6 packages failed to build:
+
+- python310Packages.lox
+- python310Packages.lox.dist
+- python310Packages.lox.doc
+- python311Packages.lox
+- python311Packages.lox.dist
+- python311Packages.lox.doc
