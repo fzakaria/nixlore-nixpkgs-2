@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caffeinatedgeneral" <caffeinatedgeneral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimir: 2.6.0 -> 2.7.1
-Date: Thu, 23 Mar 2023 13:07:33 +0000
-Message-ID: <222724.patch.3f9e8a67191c@nixpkgs.nixlore.dev>
-In-Reply-To: <222724@nixpkgs.nixlore.dev>
-References: <222724@nixpkgs.nixlore.dev>
+Subject: Bitmap font rendering is broken
+Date: Thu, 23 Mar 2023 13:08:26 +0000
+Message-ID: <222725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222724/commits/3f9e8a67191c65d22ea430f2518af2597067785f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222725
+X-GitHub-Login: caffeinatedgeneral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mimir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Following the changes to HIDPI, Bitmap font rendering is broken if ```fonts.fontconfig.antialias = true; fonts.fontconfig.hinting.enable = true;``` are added to fix non bitmap fonts rendering.
 
-diff --git a/pkgs/servers/monitoring/mimir/default.nix b/pkgs/servers/monitoring/mimir/default.nix
-index 9858cdd818e5..f151d31d5959 100644
---- a/pkgs/servers/monitoring/mimir/default.nix
-+++ b/pkgs/servers/monitoring/mimir/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, nixosTests, nix-update-script }:
- buildGoModule rec {
-   pname = "mimir";
--  version = "2.6.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     rev = "${pname}-${version}";
-     owner = "grafana";
-     repo = pname;
--    sha256 = "sha256-MOuLXtjmk9wjQMF2ez3NQ7YTKJtX/RItKbgfaANXzhU=";
-+    sha256 = "sha256-5rj7qTomHiplCMcAsKCquH5Z94Syk43Ggoq+Mo1heQA=";
-   };
- 
-   vendorSha256 = null;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add ```fonts.fontconfig.antialias = true; fonts.fontconfig.hinting.enable = true;``` to configurations.
+2. Open any application with bitmap fonts. 
+
+### Expected behavior
+There is a valid setting combination to support bitmap and normal font rendering simultaneously. 
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/128708486/227212056-d286787c-0e4d-45c6-9064-4444e6741559.png)
+_Left side has antialias and hinting enabled. Right side has settings disabled_
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.7, NixOS, 23.05 (Stoat), 23.05pre466479.19cf008bb18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(john): `"home-manager"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222725
