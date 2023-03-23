@@ -1,29 +1,40 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "reivilibre" <reivilibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 14:07:41 +0000
-Message-ID: <222635.rc1146256721@nixpkgs.nixlore.dev>
-In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
-References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cadquery_2.0_=E2=86=92_2.2.0?=
+Date: Thu, 23 Mar 2023 14:10:49 +0000
+Message-ID: <222736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146256721
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222736
+X-GitHub-Login: reivilibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -165,19 +165,8 @@ let
-> [...]
-> -      serviceConfig = {
-> -        # The service's only task is to ensure that the specified path exists
-> -        Type = "oneshot";
-> -      };
-> -      wantedBy = [ "multi-user.target" ];
-> -    };
-> +  mkRepoTmpfilesRule = cfg:
-> +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
+- Package name: `cadquery` (& `cq-editor`, the UI frontend)
+- Latest released version: `2.2.0` (https://github.com/CadQuery/cadquery/releases/tag/2.2.0)
 
-unfortunately it'll break for paths with `'` in them, rare as all of those cases may be. probably needs a `replaceStrings ([ "'" "%" ] [ "\\'" "%%" ]) cfg.path` too. newlines would still be a problem, but we can't seem to find an escape sequence that produces on of those :/
+- Current version on the unstable channel: 2.0
+- Current version on the stable/release channel: 2.0
 
-**edit** oop, thwarted by too smart a shell. `"\n"` to `"\\n"` seems to be totally sufficient after all
+(2.0 is from 2020)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@cotrouc @marcus7070
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Notes:
+
+* the current package is broken — I receive `error: cadquery-2.0 not supported for interpreter python3.10` when trying cadquery or `error: networkx-2.8.6 not supported for interpreter python3.7` when trying CQ-editor.
+* seems quite tricky to package the new version — I have a failed attempt in #222734 which anyone is welcome to try and use.
+* **There seems to be a flake available at https://github.com/marcus7070/cq-flake** — I haven't tried it yet though. Hopefully anyone interested in trying this package will benefit from this mention.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222736
