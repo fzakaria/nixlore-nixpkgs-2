@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: fprintd settings
-Date: Wed, 22 Mar 2023 19:21:51 +0000
-Message-ID: <217726.r1353333373@nixpkgs.nixlore.dev>
-In-Reply-To: <217726@nixpkgs.nixlore.dev>
-References: <217726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bctoolbox: 5.2.16 -> 5.2.23
+Date: Thu, 23 Mar 2023 07:50:09 +0000
+Message-ID: <217823.c1480734119@nixpkgs.nixlore.dev>
+In-Reply-To: <217823@nixpkgs.nixlore.dev>
+References: <217823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217726#pullrequestreview-1353333373
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217823#issuecomment-1480734119
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Superseded by #220424.
