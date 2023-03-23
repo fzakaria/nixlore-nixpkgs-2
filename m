@@ -1,15 +1,24 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: Fix launching flatpaks with `DBusActivatable=true`
-Date: Thu, 23 Mar 2023 18:34:03 +0000
-Message-ID: <222678.c1481707073@nixpkgs.nixlore.dev>
-In-Reply-To: <222678@nixpkgs.nixlore.dev>
-References: <222678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't hardcode /nix/store (no rebuilds changes)
+Date: Thu, 23 Mar 2023 18:34:41 +0000
+Message-ID: <222766.rc1146659295@nixpkgs.nixlore.dev>
+In-Reply-To: <222766@nixpkgs.nixlore.dev>
+References: <222766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222678#issuecomment-1481707073
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222766#discussion_r1146659295
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see no issue with https://github.com/NixOS/nixpkgs/pull/221408, only thing to note is that it is not a solution to https://github.com/NixOS/nixpkgs/issues/138956. I changed the patch to only change `.service` files that way it doesn't overlap with https://github.com/NixOS/nixpkgs/pull/221408 (although it would probably be best to combine the patch once one is merged).
+> diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
+> @@ -35,8 +35,8 @@ gnustep.stdenv.mkDerivation rec {
+>  
+>    # Yes, this is ugly.
+>    preFixup = ''
+> -    cp -rlPa $out/nix/store/*/* $out
+> -    rm -rf $out/nix/store
+> +    cp -rlPa $out${builtins.storeDir}/*/* $out
+
+Nor here, I will rather expect a fix of the package. (#210236 -> #222781)
