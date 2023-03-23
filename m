@@ -1,41 +1,131 @@
-From: "clerie" <git@clerie.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dino: 0.4.1 -> 0.4.2
-Date: Thu, 23 Mar 2023 21:05:00 +0000
-Message-ID: <222790.patch.5bf9f130d978@nixpkgs.nixlore.dev>
-In-Reply-To: <222790@nixpkgs.nixlore.dev>
-References: <222790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.inc-rename-nvim: init
+Date: Thu, 23 Mar 2023 21:08:29 +0000
+Message-ID: <222730.c1481912584@nixpkgs.nixlore.dev>
+In-Reply-To: <222730@nixpkgs.nixlore.dev>
+References: <222730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222790/commits/5bf9f130d97805c78200b5d21e2580b985d02a68
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222730#issuecomment-1481912584
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dino/dino/releases/tag/v0.4.2
+Everything should be fine now !
 
-Fixes CVE-2023-28686: https://dino.im/security/cve-2023-28686/
----
- .../networking/instant-messengers/dino/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-index 37195c117f10..7d296e417bd6 100644
---- a/pkgs/applications/networking/instant-messengers/dino/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dino";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "dino";
-     repo = "dino";
-     rev = "v${version}";
--    sha256 = "sha256-1czey1/Zn96JneCUnhPMyffG9FVV4bA9aidNB7Ozkpo=";
-+    sha256 = "sha256-85Sh3UwoMaa+bpL81gIKtkpCeRl1mXbs8Odux1FURdQ=";
-   };
- 
-   postPatch = ''
+  111 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.YouCompleteMe
+- vimPlugins.ai-vim
+- vimPlugins.alpha-nvim
+- vimPlugins.aurora
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.circles-nvim
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.dashboard-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.edge
+- vimPlugins.editorconfig-vim
+- vimPlugins.everforest
+- vimPlugins.fastfold
+- vimPlugins.flatten-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.heirline-nvim
+- vimPlugins.inc-rename-nvim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neotest-haskell
+- vimPlugins.nightfox-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-refactor
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.orgmode
+- vimPlugins.oxocarbon-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.sg-nvim
+- vimPlugins.sonokai
+- vimPlugins.splitjoin-vim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-project-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tint-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.trim-nvim
+- vimPlugins.unison
+- vimPlugins.vim-bazel
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-cool
+- vimPlugins.vim-flake8
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-maktaba
+- vimPlugins.vim-test
+- vimPlugins.vim-zettel
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.vimwiki
+- vimPlugins.which-key-nvim
+- vimPlugins.zk-nvim
