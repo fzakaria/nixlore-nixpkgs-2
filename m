@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add alsa-plugins path to ALSA_PLUGIN_DIR
-Date: Thu, 23 Mar 2023 23:16:09 +0000
-Message-ID: <222807.c1482032768@nixpkgs.nixlore.dev>
-In-Reply-To: <222807@nixpkgs.nixlore.dev>
-References: <222807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgui: 1.89.3 -> 1.89.4
+Date: Thu, 23 Mar 2023 23:16:10 +0000
+Message-ID: <222560.merged.1679613370@nixpkgs.nixlore.dev>
+In-Reply-To: <222560@nixpkgs.nixlore.dev>
+References: <222560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222807#issuecomment-1482032768
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222560
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know that this is the *right* way to do this, but adjusting the `rpath` stuff didn't work for me -- perhaps I was doing that wrong.
+Merged into master as bcb22bb49d51622bb7bd427e4f8af0b247c9b915.
