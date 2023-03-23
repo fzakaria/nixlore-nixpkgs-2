@@ -1,26 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.safetensors
-Date: Thu, 23 Mar 2023 18:59:52 +0000
-Message-ID: <222773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove harder
+Date: Thu, 23 Mar 2023 19:03:03 +0000
+Message-ID: <222689.rc1146696253@nixpkgs.nixlore.dev>
+In-Reply-To: <222689.patch.c9a74cf40f72@nixpkgs.nixlore.dev>
+References: <222689@nixpkgs.nixlore.dev> <222689.patch.c9a74cf40f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222773
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222689#discussion_r1146696253
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A file format and a library for storing numeric arrays (think npy/npz), used by huggingface.
-A dependency for the next `python3Packages.timm` update.
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -7,6 +7,19 @@ This module generates a package containing configuration files and link it in /e
+> [...]
+> +See prior art:
+> +- https://github.com/NixOS/nixpkgs/pull/194594
+> +- https://github.com/NixOS/nixpkgs/pull/222236
+> +- https://github.com/NixOS/nixpkgs/pull/222689
+> +
+> +And do not repeat our mistakes.
+> +
+> +- @K900, March 2022
 
-Rust package with python bindings
-
-**Metadata**
-
-* homepage URL: https://github.com/huggingface/safetensors
-* source URL: https://github.com/huggingface/safetensors
-* license: asl20
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222773
+```suggestion
+- @K900, March 2023
+```
