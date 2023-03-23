@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafanaPlugins.redis*: init
-Date: Thu, 23 Mar 2023 19:24:13 +0000
-Message-ID: <222519.merged.1679599453@nixpkgs.nixlore.dev>
-In-Reply-To: <222519@nixpkgs.nixlore.dev>
-References: <222519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] redis: 7.0.9 -> 7.0.10
+Date: Thu, 23 Mar 2023 19:43:52 +0000
+Message-ID: <222400.r1355442791@nixpkgs.nixlore.dev>
+In-Reply-To: <222400@nixpkgs.nixlore.dev>
+References: <222400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222519
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222400#pullrequestreview-1355442791
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0bbc8c1b6a038e5b72d779e91384a4daa53d328.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
