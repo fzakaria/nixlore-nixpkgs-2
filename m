@@ -1,15 +1,22 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix error with patterned platforms
-Date: Thu, 23 Mar 2023 16:43:23 +0000
-Message-ID: <222742.merged.1679589803@nixpkgs.nixlore.dev>
-In-Reply-To: <222742@nixpkgs.nixlore.dev>
-References: <222742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pnglatex: init at 1.1
+Date: Thu, 23 Mar 2023 16:44:24 +0000
+Message-ID: <222735.c1481529484@nixpkgs.nixlore.dev>
+In-Reply-To: <222735@nixpkgs.nixlore.dev>
+References: <222735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222735#issuecomment-1481529484
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d91ee29e401c31ffabc4e8ced4f55ab0f9bab53e.
+Result of `nixpkgs-review pr 222735` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.pnglatex
+- python310Packages.pnglatex.dist
+- python311Packages.pnglatex
+- python311Packages.pnglatex.dist
