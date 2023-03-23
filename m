@@ -1,43 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] MATE updates: Fix caja crash with GLib 2.76
-Date: Thu, 23 Mar 2023 10:05:24 +0000
-Message-ID: <222696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mate.mate-desktop: 1.26.0 -> 1.26.1
+Date: Thu, 23 Mar 2023 10:05:25 +0000
+Message-ID: <222696.patch.a32716982ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <222696@nixpkgs.nixlore.dev>
+References: <222696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222696/commits/a32716982ec73e493a6211c0bdc5520747a88656
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mainly the mate-desktop one, caja crashes with glib 2.76.
-
-ref: https://github.com/mate-desktop/mate-desktop/issues/548
-ref: https://github.com/NixOS/nixpkgs/pull/218143
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of ~~all binary files (usually in `./result/bin/`)~~ caja and screensaver
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/mate-desktop/mate-desktop/compare/v1.26.0...v1.26.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222696
-base-commit: ac4638a33a56cfc3bd250b9c679a95420521edb5
+ pkgs/desktops/mate/mate-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
+index 2df32d0b4879..5ac9942d49bb 100644
+--- a/pkgs/desktops/mate/mate-desktop/default.nix
++++ b/pkgs/desktops/mate/mate-desktop/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-desktop";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "18sj8smf0b998m5qvki37hxg0agcx7wmgz9z7cwv6v48i2dnnz2z";
++    sha256 = "EtFmiiesGr1gk1OB0/OYIbuAhGenuKz570WIXXyAohE=";
+   };
+ 
+   nativeBuildInputs = [
