@@ -1,27 +1,15 @@
-From: "artemislena" <artemislena@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 14:48:05 +0000
-Message-ID: <222635.rc1146316126@nixpkgs.nixlore.dev>
-In-Reply-To: <222635.rc1145584350@nixpkgs.nixlore.dev>
-References: <222635@nixpkgs.nixlore.dev> <222635.rc1145584350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.magic-trace: init at 1.1.0
+Date: Thu, 23 Mar 2023 14:55:41 +0000
+Message-ID: <222652.c1481343614@nixpkgs.nixlore.dev>
+In-Reply-To: <222652@nixpkgs.nixlore.dev>
+References: <222652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635#discussion_r1146316126
-X-GitHub-Login: artemislena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222652#issuecomment-1481343614
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -165,19 +165,8 @@ let
-> [...]
-> -      serviceConfig = {
-> -        # The service's only task is to ensure that the specified path exists
-> -        Type = "oneshot";
-> -      };
-> -      wantedBy = [ "multi-user.target" ];
-> -    };
-> +  mkRepoTmpfilesRule = cfg:
-> +    "d ${cfg.path} 0700 ${cfg.user} ${cfg.group}";
-
-L: Hm, tried and uh, looks like it uh, just puts a literal `n` into the file? Unless uh, our shell or `ls` also doesn't display newlines like it should.
+You’re brave.
