@@ -1,15 +1,15 @@
-From: "nyngwang" <nyngwang@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
-Date: Thu, 23 Mar 2023 05:33:42 +0000
-Message-ID: <149791.c1480627870@nixpkgs.nixlore.dev>
-In-Reply-To: <149791@nixpkgs.nixlore.dev>
-References: <149791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.0 -> 3.4.1
+Date: Thu, 23 Mar 2023 06:46:48 +0000
+Message-ID: <149833.closed.1679554008@nixpkgs.nixlore.dev>
+In-Reply-To: <149833@nixpkgs.nixlore.dev>
+References: <149833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791#issuecomment-1480627870
-X-GitHub-Login: nyngwang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149833
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed Nix in multi-user mode on macOS. `$NIX_PATH` is not set but everything seems to work fine.
+Closed without merging.
