@@ -1,15 +1,19 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6ct: init at 0.8
-Date: Thu, 23 Mar 2023 00:21:02 +0000
-Message-ID: <220054.c1480417557@nixpkgs.nixlore.dev>
-In-Reply-To: <220054@nixpkgs.nixlore.dev>
-References: <220054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: init at 3.1.3
+Date: Thu, 23 Mar 2023 05:11:47 +0000
+Message-ID: <220006.r1353859619@nixpkgs.nixlore.dev>
+In-Reply-To: <220006@nixpkgs.nixlore.dev>
+References: <220006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220054#issuecomment-1480417557
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220006#pullrequestreview-1353859619
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, works now
+Approved.
+
+checked build output.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
