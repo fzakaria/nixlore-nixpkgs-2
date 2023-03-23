@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: init at 3.12.2022110200
-Date: Thu, 23 Mar 2023 11:08:59 +0000
-Message-ID: <199157.rc1146023167@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 13:48:16 +0000
+Message-ID: <199157.rc1146227052@nixpkgs.nixlore.dev>
 In-Reply-To: <199157.rc1131125824@nixpkgs.nixlore.dev>
 References: <199157@nixpkgs.nixlore.dev> <199157.rc1131125824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1146023167
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1146227052
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,12 @@ Content-Transfer-Encoding: 8bit
 > +          publisher = "vscode-gradle";
 > +          version = "3.12.2022110200";
 
-@ShamrockLee Can't we just package extensions from sources? Looks ideal. Thoughts?
+@superherointj that would be ideal if it works, but Nixpkgs seems to be lack of a robust workflow to build NPM-managed packages.
+
+A workaround is to build with the VSIX released by the upstream, which is available in this project.
+
+GitHub page:
+https://github.com/microsoft/vscode-gradle
+
+Link to the VSIX asset:
+https://github.com/microsoft/vscode-gradle/releases/download/3.12.6/vscjava.vscode-gradle-3.12.6.vsix
