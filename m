@@ -1,15 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "duxovni" <duxovni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Prevent `self-deploy` infinite reboot loop
-Date: Wed, 22 Mar 2023 20:10:43 +0000
-Message-ID: <206096.c1480199497@nixpkgs.nixlore.dev>
-In-Reply-To: <206096@nixpkgs.nixlore.dev>
-References: <206096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decker: init at 1.31
+Date: Thu, 23 Mar 2023 07:17:17 +0000
+Message-ID: <206472.rc1145772343@nixpkgs.nixlore.dev>
+In-Reply-To: <206472@nixpkgs.nixlore.dev>
+References: <206472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096#issuecomment-1480199497
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#discussion_r1145772343
+X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this PR is ready, @ncfavier @roberth do you consent to a merge?
+> diff --git a/pkgs/applications/misc/decker/default.nix b/pkgs/applications/misc/decker/default.nix
+> @@ -0,0 +1,62 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, fetchpatch
+
+```suggestion
+```
