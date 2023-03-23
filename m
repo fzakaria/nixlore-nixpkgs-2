@@ -1,15 +1,28 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espanso: 0.7.3 -> 2.1.8
-Date: Tue, 21 Mar 2023 13:36:09 +0000
-Message-ID: <208949.c1477850567@nixpkgs.nixlore.dev>
-In-Reply-To: <208949@nixpkgs.nixlore.dev>
-References: <208949@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 03:54:34 +0000
+Message-ID: <208949.rc1145650409@nixpkgs.nixlore.dev>
+In-Reply-To: <208949.patch.1aeffd01a61d@nixpkgs.nixlore.dev>
+References: <208949@nixpkgs.nixlore.dev> <208949.patch.1aeffd01a61d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208949#issuecomment-1477850567
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208949#discussion_r1145650409
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theHedgehog0 any update on this?
+> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+> @@ -1,69 +1,89 @@
+> [...]
+> +  preBuild = lib.optionalString waylandSupport ''
+> +    export NO_X11=true
+> +  '';
+> +
+>    postInstall = ''
+>      wrapProgram $out/bin/espanso \
+> -      --prefix PATH : ${lib.makeBinPath [ libnotify xclip ]}
+> +      --prefix PATH : ${lib.makeBinPath [ libnotify xclip wl-clipboard setxkbmap ]}
+
+I'm not sure but I think you should verify waylandSupport for wl-clipboard
+And !waylandSupport for xclip
