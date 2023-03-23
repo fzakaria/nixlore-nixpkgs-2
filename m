@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dnkmmr69420" <dnkmmr69420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: 2.6.0 -> 2.7.1
-Date: Thu, 23 Mar 2023 14:44:18 +0000
-Message-ID: <222724.merged.1679582658@nixpkgs.nixlore.dev>
-In-Reply-To: <222724@nixpkgs.nixlore.dev>
-References: <222724@nixpkgs.nixlore.dev>
+Subject: fastfetch package
+Date: Thu, 23 Mar 2023 14:47:26 +0000
+Message-ID: <222739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222724
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222739
+X-GitHub-Login: dnkmmr69420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db4683a0d2438eac0bc1301e05e21619b3416977.
+**Project description**
+Fastfetch is just like neofetch except it is written in C and is still being updated
+
+"Fastfetch is a [neofetch](https://github.com/dylanaraps/neofetch)-like tool for fetching system information and displaying them in a pretty way. It is written mainly in C, with performance and customizability in mind. Currently, Linux, Android, FreeBSD, MacOS and Windows 7+ are supported." (description from main github readme)
+
+**Metadata**
+
+* both homepage URL and source: https://github.com/LinusDierheimer/fastfetch
+* license: MIT
+* platforms: FreeBSD, Linux, Darwin, Windows
+* architectures: x86_64 aarch64
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222739
