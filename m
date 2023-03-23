@@ -1,67 +1,46 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] micromamba: remove spdlog workaround
-Date: Thu, 23 Mar 2023 01:02:23 +0000
-Message-ID: <222632.patch.cbf0264cd824@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] poac: unpin from fmt_8, use inherited fmt from spdlog
+Date: Thu, 23 Mar 2023 01:02:24 +0000
+Message-ID: <222632.patch.a8db500ead29@nixpkgs.nixlore.dev>
 In-Reply-To: <222632@nixpkgs.nixlore.dev>
 References: <222632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222632/commits/cbf0264cd8248c28b6ddeb7a31b4a8234234b974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222632/commits/a8db500ead29e144c04d9c572b64a1f0a8399775
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spdlog uses fmt_9 and is compatible with micromamba. The workaround is
-not needed any more.
 ---
- .../package-management/micromamba/default.nix  | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
+ pkgs/development/tools/poac/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
-index e79bfc889dcf..5844044dc337 100644
---- a/pkgs/tools/package-management/micromamba/default.nix
-+++ b/pkgs/tools/package-management/micromamba/default.nix
-@@ -16,7 +16,6 @@
- , spdlog
- , termcolor
- , tl-expected
--, fmt_9
- }:
- 
- let
-@@ -34,20 +33,6 @@ let
-       })
-     ];
-   });
--
--  spdlog' = spdlog.overrideAttrs (oldAttrs: {
--    # Use as header-only library.
--    #
--    # Spdlog 1.11 requires fmt version 8 while micromamba requires
--    # version 9. spdlog may use its bundled version of fmt,
--    # though. Micromamba is not calling spdlog functions with
--    # fmt-types in their signature. I.e. we get away with removing
--    # fmt_8 from spdlog's propagated dependencies and using fmt_9 for
--    # micromamba itself.
--    dontBuild = true;
--    cmakeFlags = oldAttrs.cmakeFlags ++ [ "-DSPDLOG_FMT_EXTERNAL=OFF" ];
--    propagatedBuildInputs = [];
--  });
- in
- stdenv.mkDerivation rec {
-   pname = "micromamba";
-@@ -71,12 +56,11 @@ stdenv.mkDerivation rec {
-     yaml-cpp
-     libsolv'
-     reproc
--    spdlog'
-+    spdlog
-     termcolor
-     ghc_filesystem
-     python3
-     tl-expected
--    fmt_9
-   ];
- 
+diff --git a/pkgs/development/tools/poac/default.nix b/pkgs/development/tools/poac/default.nix
+index ffe1eaf6a483..e6d98f79cc27 100644
+--- a/pkgs/development/tools/poac/default.nix
++++ b/pkgs/development/tools/poac/default.nix
+@@ -7,7 +7,6 @@
+ , git2-cpp
+ , cacert
+ , boost179
+-, fmt_8
+ , icu
+ , libarchive
+ , libgit2
+@@ -60,7 +59,6 @@ stdenv.mkDerivation rec {
    cmakeFlags = [
+     "-DPOAC_BUILD_TESTING=OFF"
+     "-DCPM_SOURCE_CACHE=${placeholder "out"}/share"
+-    "-DFETCHCONTENT_SOURCE_DIR_FMT=${fmt_8}"
+     "-DFETCHCONTENT_SOURCE_DIR_GIT2-CPP=${git2-cpp.src}"
+     "-DFETCHCONTENT_SOURCE_DIR_GLOB=${glob}"
+     "-DFETCHCONTENT_SOURCE_DIR_PACKAGEPROJECT.CMAKE=${package-project-cmake.src}"
+@@ -76,7 +74,6 @@ stdenv.mkDerivation rec {
+       enableShared = stdenv.isDarwin;
+       enableStatic = !stdenv.isDarwin;
+     })
+-    fmt_8
+     git2-cpp
+     glob
+     package-project-cmake
