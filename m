@@ -1,15 +1,21 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 23 Mar 2023 17:19:46 +0000
-Message-ID: <222273.r1355098781@nixpkgs.nixlore.dev>
-In-Reply-To: <222273@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-scm: init at v0.1.5
+Date: Thu, 23 Mar 2023 17:24:34 +0000
+Message-ID: <222409.rc1146535256@nixpkgs.nixlore.dev>
+In-Reply-To: <222409.patch.6efc090d5c15@nixpkgs.nixlore.dev>
+References: <222409@nixpkgs.nixlore.dev> <222409.patch.6efc090d5c15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#pullrequestreview-1355098781
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222409#discussion_r1146535256
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woooo!! thanks so much for putting this together @SomeoneSerge 🦸‍♂️
+> diff --git a/pkgs/tools/misc/fetch-scm/default.nix b/pkgs/tools/misc/fetch-scm/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, lib, fetchFromGitHub, guile }:
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, guile }:
+```
