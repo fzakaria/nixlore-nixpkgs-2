@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 3.4 -> 3.5
-Date: Thu, 23 Mar 2023 12:19:11 +0000
-Message-ID: <222546.merged.1679573951@nixpkgs.nixlore.dev>
-In-Reply-To: <222546@nixpkgs.nixlore.dev>
-References: <222546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hidpi: remove
+Date: Thu, 23 Mar 2023 12:26:19 +0000
+Message-ID: <222236.rc1146109591@nixpkgs.nixlore.dev>
+In-Reply-To: <222236.rc1146084456@nixpkgs.nixlore.dev>
+References: <222236@nixpkgs.nixlore.dev> <222236.rc1146084456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222546
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#discussion_r1146109591
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5735cacfca39573ac1f7af8d5164bf2ab5eeb283.
+> diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
+> @@ -69,13 +43,32 @@ in
+> [...]
+>        };
+>  
+> +      optimizeForVeryHighDPI = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = lib.mdDoc ''
+> +          Optimize configuration for very high-density (>200 DPI) displays:
+> +            - disable subpixel anti-aliasing
+
+Please feel free to help by sending a PR or cleaning the situation in the further PR mentioned by @K900
