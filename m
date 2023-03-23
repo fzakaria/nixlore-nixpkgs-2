@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciel: init at 3.1.3
-Date: Thu, 23 Mar 2023 05:11:55 +0000
-Message-ID: <220006.merged.1679548315@nixpkgs.nixlore.dev>
-In-Reply-To: <220006@nixpkgs.nixlore.dev>
-References: <220006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.67.2 -> 0.68.1
+Date: Thu, 23 Mar 2023 08:56:49 +0000
+Message-ID: <219995.r1354120989@nixpkgs.nixlore.dev>
+In-Reply-To: <219995@nixpkgs.nixlore.dev>
+References: <219995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220006
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219995#pullrequestreview-1354120989
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5256062ce0e0fb6533dd75bfc59584aa92174e73.
+Approved.
+
+This looks pretty mechanical. :+1:
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>
