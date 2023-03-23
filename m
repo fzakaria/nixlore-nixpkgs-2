@@ -1,15 +1,27 @@
-From: "artemislena" <artemislena@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: use tmpfiles rules for repos
-Date: Thu, 23 Mar 2023 15:19:09 +0000
-Message-ID: <222635.closed.1679584749@nixpkgs.nixlore.dev>
-In-Reply-To: <222635@nixpkgs.nixlore.dev>
-References: <222635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
+Date: Thu, 23 Mar 2023 15:21:57 +0000
+Message-ID: <222582.rc1146366206@nixpkgs.nixlore.dev>
+In-Reply-To: <222582.rc1146356766@nixpkgs.nixlore.dev>
+References: <222582@nixpkgs.nixlore.dev> <222582.rc1146356766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222635
-X-GitHub-Login: artemislena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582#discussion_r1146366206
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/simpleitk/default.nix b/pkgs/development/libraries/simpleitk/default.nix
+> @@ -4,12 +4,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  outputs = [ "out" "dev" ];
+> -
+>    src = fetchFromGitHub {
+>      owner = "SimpleITK";
+>      repo = "SimpleITK";
+> -    rev = "v${version}";
+> +    rev = "refs/tags/v${version}";
+
+These days reviewers prefer the `refs/tags/{...}` format presumably to disambiguate it from a commit or other non-tag.
