@@ -1,19 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "dxops" <dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upscayl: init at 2.0.1
-Date: Sat, 18 Mar 2023 21:07:04 +0000
-Message-ID: <192465.r1347241640@nixpkgs.nixlore.dev>
-In-Reply-To: <192465@nixpkgs.nixlore.dev>
-References: <192465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termius: 7.45.3 -> 7.49.0
+Date: Thu, 23 Mar 2023 15:53:07 +0000
+Message-ID: <192269.closed.1679586787@nixpkgs.nixlore.dev>
+In-Reply-To: <192269@nixpkgs.nixlore.dev>
+References: <192269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192465#pullrequestreview-1347241640
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192269
+X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Excellent, thank you for your contribution!
-
-Reviewed-by: Zahrun <Zahrun@users.noreply.github.com>
+Closed without merging.
