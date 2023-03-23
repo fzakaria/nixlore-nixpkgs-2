@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boot.initrd.systemd: make TPM2 modules optional
-Date: Thu, 23 Mar 2023 12:04:57 +0000
-Message-ID: <207969.rc1146082271@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 12:27:10 +0000
+Message-ID: <207969.rc1146110752@nixpkgs.nixlore.dev>
 In-Reply-To: <207969.rc1057689435@nixpkgs.nixlore.dev>
 References: <207969@nixpkgs.nixlore.dev> <207969.rc1057689435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207969#discussion_r1146082271
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207969#discussion_r1146110752
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ++ lib.optional (config.boot.kernelPackages.kernel.config.isEnabled "TCG_TIS") "tpm-tis"
 > +      ++ lib.optional (config.boot.kernelPackages.kernel.config.isEnabled "TCG_CRB") "tpm-crb"
 
-So this would end up disabling these by default. Is that what we want?
+We probably want to enable *them* explicitly in our kernel configuration, right? cc @K900 who might have an idea
