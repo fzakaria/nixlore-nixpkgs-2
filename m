@@ -1,36 +1,66 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feed2imap-go: init at 1.6.0
-Date: Thu, 23 Mar 2023 09:44:10 +0000
-Message-ID: <222690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feed2imap-go: init at 1.6.0
+Date: Thu, 23 Mar 2023 09:44:11 +0000
+Message-ID: <222690.patch.ecb528d66387@nixpkgs.nixlore.dev>
+In-Reply-To: <222690@nixpkgs.nixlore.dev>
+References: <222690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222690/commits/ecb528d66387f2193bc8c0efcfb713c7ee3f4db4
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222690
-base-commit: 9e47fc8658e4f253d61315ec5e61469586fcd972
+ .../feedreaders/feed2imap-go/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/networking/feedreaders/feed2imap-go/default.nix
+
+diff --git a/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix b/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix
+new file mode 100644
+index 000000000000..46acbd5d78a5
+--- /dev/null
++++ b/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "feed2imap-go";
++  version = "1.6.0";
++
++  src = fetchFromGitHub {
++    owner = "Necoro";
++    repo = "feed2imap-go";
++    rev = "v${version}";
++    sha256 = "sha256-zRp/MfRtCgzYFNKoV4IWbORfCy7vaaDgmRvNQ0cICNQ=";
++  };
++
++  vendorHash = "sha256-py0totvLLw3kahEtdZkES1t7tZsKBAUS6IMTcn847kE=";
++
++  # The print-cache tool is not an end-user tool (https://github.com/Necoro/feed2imap-go/issues/94)
++  postInstall = ''
++    rm -f $out/bin/print-cache
++  '';
++
++  meta = with lib; {
++    description = "Uploads rss feeds as e-mails onto an IMAP server";
++    homepage = "https://github.com/Necoro/feed2imap-go";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ nomeata ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fefc525beaa..5549c7935b18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11790,6 +11790,8 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
++  feed2imap-go = callPackage ../applications/networking/feedreaders/feed2imap-go { };
++
+   rsstail = callPackage ../applications/networking/feedreaders/rsstail { };
+ 
+   rubber = callPackage ../tools/typesetting/rubber { };
