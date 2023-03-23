@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] firefox-devedition-bin-unwrapped: 112.0b3 -> 112.0b5
-Date: Thu, 23 Mar 2023 07:52:40 +0000
-Message-ID: <222668.merged.1679557960@nixpkgs.nixlore.dev>
-In-Reply-To: <222668@nixpkgs.nixlore.dev>
-References: <222668@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sudo nixos-rebuild switch --flake
+Date: Thu, 23 Mar 2023 07:58:02 +0000
+Message-ID: <222677.c1480741517@nixpkgs.nixlore.dev>
+In-Reply-To: <222677@nixpkgs.nixlore.dev>
+References: <222677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222668
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222677#issuecomment-1480741517
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 8deb87c6e5140d1ee1e7890ef5d40bd08f1bad12.
+Hm, the assertion should have caught that. I wonder why it didn't. For now, maybe disable `services.xserver.upscaleDefaultCursor` - it's very likely you don't actually need it.
