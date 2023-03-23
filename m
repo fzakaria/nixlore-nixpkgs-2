@@ -1,45 +1,19 @@
-From: "Mika Naylor" <mail@autophagy.io>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flink: 1.14.4 -> 1.17.0
-Date: Thu, 23 Mar 2023 16:37:02 +0000
-Message-ID: <222759.patch.b5f7d9c3ae26@nixpkgs.nixlore.dev>
-In-Reply-To: <222759@nixpkgs.nixlore.dev>
-References: <222759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.mirage-logs:_1.2.0_=E2=86=92_1.3.?= =?utf-8?q?0?=
+Date: Thu, 23 Mar 2023 16:37:25 +0000
+Message-ID: <222756.r1355039770@nixpkgs.nixlore.dev>
+In-Reply-To: <222756@nixpkgs.nixlore.dev>
+References: <222756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222759/commits/b5f7d9c3ae2600cd689964ebf8488815d80a80e7
-X-GitHub-Login: autophagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222756#pullrequestreview-1355039770
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/flink/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
-index 131cee6af032..203af72a7b32 100644
---- a/pkgs/applications/networking/cluster/flink/default.nix
-+++ b/pkgs/applications/networking/cluster/flink/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flink";
--  version = "1.14.4";
-+  version = "1.17.0";
- 
-   src = fetchurl {
--    url = "mirror://apache/flink/${pname}-${version}/${pname}-${version}-bin-scala_2.11.tgz";
--    sha256 = "sha256-qvWUh+EQT/MljN5LCX2JLMEapIEGAbAljrCMTYsFqtw=";
-+    url = "mirror://apache/flink/${pname}-${version}/${pname}-${version}-bin-scala_2.12.tgz";
-+    sha256 = "sha256-x60Lk/xXf+Isg1J6z5qAIZ2/dbDiztPIKWrdPITp3Tg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
-     downloadPage = "https://flink.apache.org/downloads.html";
-     license = licenses.asl20;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ mbode ];
-+    maintainers = with maintainers; [ mbode autophagy ];
-   };
- }
+Looks good, let's just wait for CI
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
