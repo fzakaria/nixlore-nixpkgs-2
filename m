@@ -1,69 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.quart: init at 0.18.3
-Date: Thu, 23 Mar 2023 19:56:08 +0000
-Message-ID: <222784.patch.14c9c309823b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.quart-cors: init at 0.6.0
+Date: Thu, 23 Mar 2023 19:56:09 +0000
+Message-ID: <222784.patch.5ea1b9d7cdb6@nixpkgs.nixlore.dev>
 In-Reply-To: <222784@nixpkgs.nixlore.dev>
 References: <222784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222784/commits/14c9c309823b248aa352d92ed519823c01a1d4de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222784/commits/5ea1b9d7cdb6356083674a6bb5bbdb95909d5cdb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An async Python micro framework for building web applications.
+Quart-CORS is an extension for Quart to enable and control Cross Origin
+Resource Sharing, CORS.
 ---
- .../python-modules/quart/default.nix          | 85 +++++++++++++++++++
+ .../python-modules/quart-cors/default.nix     | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/quart/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quart-cors/default.nix
 
-diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
+diff --git a/pkgs/development/python-modules/quart-cors/default.nix b/pkgs/development/python-modules/quart-cors/default.nix
 new file mode 100644
-index 000000000000..a3212e3efc2c
+index 000000000000..8ffe47b4eda4
 --- /dev/null
-+++ b/pkgs/development/python-modules/quart/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/python-modules/quart-cors/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, pythonOlder
 +
 +# build-system
 +, poetry-core
 +
 +# propagates
-+, aiofiles
-+, blinker
-+, click
-+, hypercorn
-+, importlib-metadata
-+, itsdangerous
-+, jinja2
-+, markupsafe
-+, pydata-sphinx-theme
-+, python-dotenv
++, quart
 +, typing-extensions
-+, werkzeug
 +
 +# tests
-+, hypothesis
-+, mock
-+, py
-+, pytest-asyncio
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "quart";
-+  version = "0.18.3";
++  pname = "quart-cors";
++  version = "0.6.0";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "pallets";
-+    repo = "quart";
++    owner = "pgjones";
++    repo = "quart-cors";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-aQM8kEhienBG+/zQQ8C/DKiDIMF3l9rq8HSAvg7wvLM=";
++    hash = "sha256-SbnYrpeyEn47JgP9p3Us0zfkjC1sJ7jPPUIHYHAiSgc=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -76,49 +64,36 @@ index 000000000000..a3212e3efc2c
 +  '';
 +
 +  propagatedBuildInputs = [
-+    aiofiles
-+    blinker
-+    click
-+    hypercorn
-+    importlib-metadata
-+    itsdangerous
-+    jinja2
-+    markupsafe
-+    pydata-sphinx-theme
-+    python-dotenv
++    quart
++  ] ++ lib.optionals (pythonOlder "3.10") [
 +    typing-extensions
-+    werkzeug
 +  ];
 +
 +  pythonImportsCheck = [
-+    "quart"
++    "quart_cors"
 +  ];
 +
 +  nativeCheckInputs = [
-+    hypothesis
-+    mock
-+    py
-+    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-+    description = "An async Python micro framework for building web applications";
-+    homepage = "https://github.com/pallets/quart/";
-+    changelog = "https://github.com/pallets/quart/blob/${src.rev}/CHANGES.rst";
++    description = "Quart-CORS is an extension for Quart to enable and control Cross Origin Resource Sharing, CORS";
++    homepage = "https://github.com/pgjones/quart-cors/";
++    changelog = "https://github.com/pgjones/quart-cors/blob/${src.rev}/CHANGELOG.rst";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e7f2e055eed..e2599ae64dc9 100644
+index e2599ae64dc9..d208aac4f307 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9957,6 +9957,8 @@ self: super: with self; {
+@@ -9959,6 +9959,8 @@ self: super: with self; {
  
-   quantum-gateway = callPackage ../development/python-modules/quantum-gateway { };
+   quart = callPackage ../development/python-modules/quart { };
  
-+  quart = callPackage ../development/python-modules/quart { };
++  quart-cors = callPackage ../development/python-modules/quart-cors { };
 +
    querystring_parser = callPackage ../development/python-modules/querystring-parser { };
  
