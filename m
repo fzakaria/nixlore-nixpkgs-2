@@ -1,17 +1,15 @@
-From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: psautohint-2.4.0 broken on x86_64
-Date: Thu, 23 Mar 2023 16:27:31 +0000
-Message-ID: <213854.c1481505045@nixpkgs.nixlore.dev>
-In-Reply-To: <213854@nixpkgs.nixlore.dev>
-References: <213854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: show supported and requested platforms when check meta fails
+Date: Thu, 23 Mar 2023 19:47:49 +0000
+Message-ID: <213780.c1481799753@nixpkgs.nixlore.dev>
+In-Reply-To: <213780@nixpkgs.nixlore.dev>
+References: <213780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213854#issuecomment-1481505045
-X-GitHub-Login: AmandaCameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213780#issuecomment-1481799753
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not cached for some reason on my machines, when pulled in via noto-fonts-emoji from [my config flake](https://git.camnet.site/homelab/nixos)
-
-I'm not touching any of it's dependencies I don't think so I'm not sure why it would be rebuilding?
+another issue is that not everything has a meta.platforms
