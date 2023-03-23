@@ -1,24 +1,15 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authenticator: 4.1.6 -> 4.2.0
-Date: Tue, 21 Mar 2023 22:37:27 +0000
-Message-ID: <217069.rc1144056520@nixpkgs.nixlore.dev>
-In-Reply-To: <217069.rc1142434546@nixpkgs.nixlore.dev>
-References: <217069@nixpkgs.nixlore.dev> <217069.rc1142434546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
+Date: Thu, 23 Mar 2023 15:57:41 +0000
+Message-ID: <217205.merged.1679587061@nixpkgs.nixlore.dev>
+In-Reply-To: <217205@nixpkgs.nixlore.dev>
+References: <217205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217069#discussion_r1144056520
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
-> @@ -80,5 +78,8 @@ stdenv.mkDerivation rec {
->      license = lib.licenses.gpl3Plus;
->      maintainers = with lib.maintainers; [ austinbutler ];
->      platforms = lib.platforms.linux;
-> +    # Fails to build on aarch64 with error
-> +    # "a label can only be part of a statement and a declaration is not a statement"
-> +    broken = stdenv.isLinux && stdenv.isAarch64;
-
-Working on a PR at https://github.com/NixOS/nixpkgs/pull/222432.
+Merged into master as 382c75609754981c38a8f68e8d5528f3d07d0e00.
