@@ -1,40 +1,50 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-audit: 0.17.4 -> 0.17.5
-Date: Thu, 23 Mar 2023 18:20:48 +0000
-Message-ID: <222768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-audit: 0.17.4 -> 0.17.5
+Date: Thu, 23 Mar 2023 18:20:49 +0000
+Message-ID: <222768.patch.9f0c7e0283b8@nixpkgs.nixlore.dev>
+In-Reply-To: <222768@nixpkgs.nixlore.dev>
+References: <222768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222768/commits/9f0c7e0283b8634f659a777735b23a3aa3a5e3c2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/rustsec/rustsec/blob/cargo-audit/0.17.5/cargo-audit/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222768
-base-commit: 4a3d90135ba8d31ef4d5a19de23f7e74b9914d08
+ pkgs/development/tools/rust/cargo-audit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-audit/default.nix b/pkgs/development/tools/rust/cargo-audit/default.nix
+index 1b8ecc57e242..9845cca7925e 100644
+--- a/pkgs/development/tools/rust/cargo-audit/default.nix
++++ b/pkgs/development/tools/rust/cargo-audit/default.nix
+@@ -9,14 +9,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-audit";
+-  version = "0.17.4";
++  version = "0.17.5";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-tglBtgjhZmeZTE8X6wNGI9CS3OsbHxTlPJVN4wjXVgs=";
++    sha256 = "sha256-qsHy4MKQHBzChcOJ9TrlUbEnEtVxlzxDgZlahhDsoxM=";
+   };
+ 
+-  cargoSha256 = "sha256-THoV87GpTuFhO/Qo37n4oascQK/tCaFUa8G2MKxrz+k=";
++  cargoSha256 = "sha256-7uBRybAkexBl3SldV4qudwPZ8JcKCUaAlwbAcT9JXy8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Audit Cargo.lock files for crates with security vulnerabilities";
+     homepage = "https://rustsec.org";
+-    changelog = "https://github.com/rustsec/rustsec/blob/cargo-audit/v${version}/cargo-audit/CHANGELOG.md";
++    changelog = "https://github.com/rustsec/rustsec/blob/cargo-audit/${version}/cargo-audit/CHANGELOG.md";
+     license = with licenses; [ mit /* or */ asl20 ];
+     maintainers = with maintainers; [ basvandijk figsoda jk ];
+   };
