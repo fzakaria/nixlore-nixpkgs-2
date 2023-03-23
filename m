@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fira: remove Fira Mono
-Date: Thu, 23 Mar 2023 13:20:17 +0000
-Message-ID: <222714.c1481183556@nixpkgs.nixlore.dev>
-In-Reply-To: <222714@nixpkgs.nixlore.dev>
-References: <222714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/esphome: init module
+Date: Thu, 23 Mar 2023 13:22:08 +0000
+Message-ID: <222617.rc1146190751@nixpkgs.nixlore.dev>
+In-Reply-To: <222617.rc1146188086@nixpkgs.nixlore.dev>
+References: <222617@nixpkgs.nixlore.dev> <222617.rc1146188086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222714#issuecomment-1481183556
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222617#discussion_r1146190751
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess `pkgs/applications/editors/apostrophe/default.nix` has to be modified so that `FiraMono-Regular.otf` comes from `fira-mono`. But first I'll like to know from the `fira` maintainers if the package does mean `fira-sans`.
+> diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
+> @@ -0,0 +1,153 @@
+> [...]
+> +        ProtectHostname = true;
+> +        ProtectKernelLogs = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectProc = "invisible";
+> +        ProcSubset = "pid";
+> +        ProtectSystem = "strict";
+> +        RemoveIPC = true;
+
+Also, from that same page:
+> Furthermore NoNewPrivileges= and RestrictSUIDSGID= are implicitly enabled (and cannot be disabled), 
+So that could be removed as well.
