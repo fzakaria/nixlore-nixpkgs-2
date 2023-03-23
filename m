@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elixir-ls: fix build
-Date: Thu, 23 Mar 2023 08:28:47 +0000
-Message-ID: <222687.r1354069755@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 08:40:50 +0000
+Message-ID: <222687.c1480788672@nixpkgs.nixlore.dev>
 In-Reply-To: <222687@nixpkgs.nixlore.dev>
 References: <222687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222687#pullrequestreview-1354069755
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222687#issuecomment-1480788672
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  1 package built:
+
+- elixir-ls
