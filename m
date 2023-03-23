@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yewtube: 2.9.2 -> 2.10.1
-Date: Thu, 23 Mar 2023 19:45:53 +0000
-Message-ID: <222381.r1355452299@nixpkgs.nixlore.dev>
-In-Reply-To: <222381@nixpkgs.nixlore.dev>
-References: <222381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Thu, 23 Mar 2023 19:59:31 +0000
+Message-ID: <222273.c1481814200@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222381#pullrequestreview-1355452299
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1481814200
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+- [x] pymanopt: broken on master, what fails is the `grep`; outside the scope of this PR
