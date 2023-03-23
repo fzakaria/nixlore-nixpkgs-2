@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: init at 3.12.2022110200
-Date: Thu, 23 Mar 2023 05:20:25 +0000
-Message-ID: <199157.rc1145690894@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 11:08:59 +0000
+Message-ID: <199157.rc1146023167@nixpkgs.nixlore.dev>
 In-Reply-To: <199157.rc1131125824@nixpkgs.nixlore.dev>
 References: <199157@nixpkgs.nixlore.dev> <199157.rc1131125824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1145690894
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157#discussion_r1146023167
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          publisher = "vscode-gradle";
 > +          version = "3.12.2022110200";
 
-@AmeerTaweel Have you encountered similar issues (packages like `vscode-gradle.vscjava` failed to fetch) on your [nix-vscode-extensions](https://github.com/nix-community/nix-vscode-extensions) project?
+@ShamrockLee Can't we just package extensions from sources? Looks ideal. Thoughts?
