@@ -1,17 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "katanallama" <katanallama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome.mutter42:_42.7_=E2=86=92_42.9?=
-Date: Thu, 23 Mar 2023 00:44:04 +0000
-Message-ID: <222374.c1480430422@nixpkgs.nixlore.dev>
-In-Reply-To: <222374@nixpkgs.nixlore.dev>
-References: <222374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Thu, 23 Mar 2023 01:32:38 +0000
+Message-ID: <222273.c1480460405@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222374#issuecomment-1480430422
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1480460405
+X-GitHub-Login: katanallama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That does not sound like it should fix anything. `g_list_copy` just makes a shallow copy of the (linked) list so if it crashes in https://gitlab.gnome.org/GNOME/mutter/-/blob/42.9/clutter/clutter/clutter-actor.c#L12318, it should crash when copying the list. The dereferencing would need to occur for shallow copy as well.
+> ```shell
+> ❯ patchelf --print-rpath /nix/store/d6n4mdxssvf596n1rvmvmll0dxqixykw-python3.10-triton-2.0.0/lib/python3.10/site-packages/triton/_C/libtriton.so
+> /nix/store/rg9b3w1rqm7b5cwr9g8d0z6jii1g462n-zlib-1.2.13/lib:/nix/store/q75826qw95k82qkmqnj3haw63zp73w2g-ncurses-6.4/lib:/nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib:/nix/store/yiflcg7zmirny3654g8l8f85sz958gqk-gcc-11.3.0-lib/lib
+> ```
+> 
+> CC @katanallama can you give this another try?
 
-**Edit:** yeah, it does https://gitlab.gnome.org/GNOME/glib/-/blob/bd63436fadf5f36001fa5223d3f4e6dc0a7d56cc/glib/glist.c#L766
+Can confirm that now matches. 
+```
+patchelf --print-rpath /nix/store/d6n4mdxssvf596n1rvmvmll0dxqixykw-python3.10-triton-2.0.0/lib/python3.10/site-packages/triton/_C/libtriton.so
+/nix/store/rg9b3w1rqm7b5cwr9g8d0z6jii1g462n-zlib-1.2.13/lib:/nix/store/q75826qw95k82qkmqnj3haw63zp73w2g-ncurses-6.4/lib:/nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib:/nix/store/yiflcg7zmirny3654g8l8f85sz958gqk-gcc-11.3.0-lib/lib
+```
+
+Though now `torch.compile` fails with a [different error](https://gist.github.com/katanallama/907e45361aeae8d4e1472fe62f2a0253).
