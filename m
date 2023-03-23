@@ -1,15 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradience: init at 0.4.1
-Date: Wed, 22 Mar 2023 11:54:34 +0000
-Message-ID: <189542.c1479420022@nixpkgs.nixlore.dev>
-In-Reply-To: <189542@nixpkgs.nixlore.dev>
-References: <189542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python[23]Packages:_propagate_overrides_of_pyth?= =?utf-8?q?on[23]_to_python[23]Pa=E2=80=A6?=
+Date: Thu, 23 Mar 2023 09:41:08 +0000
+Message-ID: <189110.closed.1679564468@nixpkgs.nixlore.dev>
+In-Reply-To: <189110@nixpkgs.nixlore.dev>
+References: <189110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#issuecomment-1479420022
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189110
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased it on top of 216f9f413df39aa04ae49c66ed9b83483871d6ee. Also the package successfully built and ran.
+Closed without merging.
