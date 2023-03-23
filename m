@@ -1,40 +1,100 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] granted: init at 0.11.1
-Date: Thu, 23 Mar 2023 15:57:33 +0000
-Message-ID: <222748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] granted: init at 0.11.1
+Date: Thu, 23 Mar 2023 15:57:34 +0000
+Message-ID: <222748.patch.2a5f0a6b6ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <222748@nixpkgs.nixlore.dev>
+References: <222748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222748/commits/2a5f0a6b6ec515e854ead6d9d58eafeca9b6cf21
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Did not test on linux desktop with xdg-utils. Did similarly as aws-sso-cli nix code.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222748
-base-commit: 2c157f8345bdf6aee95900f7d568f7c9138cdab9
+ pkgs/tools/admin/granted/default.nix | 61 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/tools/admin/granted/default.nix
+
+diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
+new file mode 100644
+index 000000000000..6a57eaf871c4
+--- /dev/null
++++ b/pkgs/tools/admin/granted/default.nix
+@@ -0,0 +1,61 @@
++{ bash
++, buildGoModule
++, fetchFromGitHub
++, fish
++, lib
++, makeWrapper
++, xdg-utils
++}:
++
++buildGoModule rec {
++  pname = "granted";
++  version = "0.11.1";
++
++  src = fetchFromGitHub {
++    owner = "common-fate";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-m6cFAX8FMyv9H1IKm6meWu2yNEZz4g1Q+h2rRijYJsc=";
++  };
++
++  vendorSha256 =
++    "sha256-8BPntTgd7QqO2T3vyWXC1z5yE/ovg3D3iilnislqV30=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/common-fate/granted/internal/build.Version=v${version}"
++    "-X github.com/common-fate/granted/internal/build.Commit=${src.rev}"
++    "-X github.com/common-fate/granted/internal/build.Date=1970-01-01-00:00:01"
++    "-X github.com/common-fate/granted/internal/build.BuiltBy=Nix"
++  ];
++
++  subPackages = [
++    "cmd/granted"
++  ];
++
++  postInstall = ''
++    # Install shell script
++    install -Dm755 $src/scripts/assume $out/bin/assume
++    substituteInPlace $out/bin/assume \
++      --replace /bin/bash ${bash}/bin/bash
++
++    wrapProgram $out/bin/assume \
++      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
++
++    # Install fish script
++    install -Dm755 $src/scripts/assume.fish $out/share/assume.fish
++    substituteInPlace $out/share/assume.fish \
++      --replace /bin/fish ${fish}/bin/fish
++  '';
++
++  meta = with lib; {
++    description = "The easiest way to access your cloud.";
++    homepage = "https://github.com/common-fate/granted";
++    changelog = "https://github.com/common-fate/granted/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = [ maintainers.ivankovnatsky ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d7bf9420b3d6..ce6fe17ac7b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20430,6 +20430,8 @@ with pkgs;
+ 
+   pgweb = callPackage ../development/tools/database/pgweb { };
+ 
++  granted = callPackage ../tools/admin/granted { };
++
+   grantlee = callPackage ../development/libraries/grantlee { };
+ 
+   gsasl = callPackage ../development/libraries/gsasl { };
