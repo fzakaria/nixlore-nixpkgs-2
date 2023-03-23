@@ -1,27 +1,17 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
-Date: Wed, 22 Mar 2023 13:54:16 +0000
-Message-ID: <206906.rc1144852790@nixpkgs.nixlore.dev>
-In-Reply-To: <206906.rc1140431306@nixpkgs.nixlore.dev>
-References: <206906@nixpkgs.nixlore.dev> <206906.rc1140431306@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2023 00:06:54 +0000
+Message-ID: <206906.r1353654945@nixpkgs.nixlore.dev>
+In-Reply-To: <206906@nixpkgs.nixlore.dev>
+References: <206906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#discussion_r1144852790
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#pullrequestreview-1353654945
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/nsnake/default.nix b/pkgs/games/nsnake/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "alexdantas";
-> +    repo = "nSnake";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-MixwIhyymruruV8G8PjmR9EoZBpaDVBCKBccSFL0lS8=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ ncurses ];
+Approved.
 
-Right, this way it works too. Just did too much Python ^^
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
