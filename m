@@ -1,47 +1,83 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-devel@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff: Fix ghostscript and html output, add X11 support
-Date: Thu, 23 Mar 2023 15:59:29 +0000
-Message-ID: <222750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: Fix ghostscript and html output, add X11 support
+Date: Thu, 23 Mar 2023 15:59:30 +0000
+Message-ID: <222750.patch.ee4ed757274f@nixpkgs.nixlore.dev>
+In-Reply-To: <222750@nixpkgs.nixlore.dev>
+References: <222750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222750/commits/ee4ed757274fe821392eb66ad5f2d2022ffa966c
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PS and HTML output (table rendering via ghostscript) were broken.
-
-By enabling `enableGhostscript` you also enable X11 support via `man -X` etc.
-
-Tested by building a `man-db` with a groff with ps and html support and running:
-```sh
-man -X100 man
-man --html=<favorite-browser> man
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222750
-base-commit: 514a16e2eb9c79887ef0b47f45faccdde71df3c6
+ pkgs/tools/text/groff/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index f6adca208fcf..ae250f2efeea 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, fetchpatch, perl
+-, enableGhostscript ? false, ghostscript # for postscript and html output
++, enableGhostscript ? false
++, ghostscript, gawk, libX11, libXaw, libXt, libXmu # for postscript and html output
+ , enableHtml ? false, psutils, netpbm # for html output
+ , enableIconv ? false, iconv
+ , enableLibuchardet ? false, libuchardet # for detecting input file encoding in preconv(1)
+@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   # Parallel build is failing for missing depends. Known upstream as:
+   #   https://savannah.gnu.org/bugs/?62084
++  #   fixed, planned release: 1.23.0
+   enableParallelBuilding = false;
+ 
+   patches = [
+@@ -47,10 +49,15 @@ stdenv.mkDerivation rec {
+       --replace "pnmcut" "${lib.getBin netpbm}/bin/pnmcut" \
+       --replace "pnmcrop" "${lib.getBin netpbm}/bin/pnmcrop" \
+       --replace "pnmtopng" "${lib.getBin netpbm}/bin/pnmtopng"
+-    substituteInPlace tmac/www.tmac \
++    substituteInPlace tmac/www.tmac.in \
+       --replace "pnmcrop" "${lib.getBin netpbm}/bin/pnmcrop" \
+       --replace "pngtopnm" "${lib.getBin netpbm}/bin/pngtopnm" \
+       --replace "@PNMTOPS_NOSETPAGE@" "${lib.getBin netpbm}/bin/pnmtops -nosetpage"
++    substituteInPlace contrib/groffer/roff2.pl \
++      --replace "'gs'" "'${lib.getBin ghostscript}/bin/gs'"
++    substituteInPlace contrib/pdfmark/pdfroff.sh \
++      --replace '$GROFF_GHOSTSCRIPT_INTERPRETER' "${lib.getBin ghostscript}/bin/gs" \
++      --replace '$GROFF_AWK_INTERPRETER' "${lib.getBin gawk}/bin/gawk"
+   '';
+ 
+   strictDeps = true;
+@@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
+     # Required due to the patch that changes .ypp files.
+     ++ lib.optional (stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "9") bison;
+   buildInputs = [ perl bash ]
+-    ++ lib.optionals enableGhostscript [ ghostscript ]
++    ++ lib.optionals enableGhostscript [ ghostscript gawk libX11 libXaw libXt libXmu ]
+     ++ lib.optionals enableHtml [ psutils netpbm ]
+     ++ lib.optionals enableIconv [ iconv ]
+     ++ lib.optionals enableLibuchardet [ libuchardet ];
+@@ -66,13 +73,14 @@ stdenv.mkDerivation rec {
+   # Builds running without a chroot environment may detect the presence
+   # of /usr/X11 in the host system, leading to an impure build of the
+   # package. To avoid this issue, X11 support is explicitly disabled.
+-  # Note: If we ever want to *enable* X11 support, then we'll probably
+-  # have to pass "--with-appresdir", too.
+-  configureFlags = [
++  configureFlags = lib.optionals (!enableGhostscript) [
+     "--without-x"
++  ] ++ [
+     "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
+   ] ++ lib.optionals enableGhostscript [
+-    "--with-gs=${ghostscript}/bin/gs"
++    "--with-gs=${lib.getBin ghostscript}/bin/gs"
++    "--with-awk=${lib.getBin gawk}/bin/gawk"
++    "--with-appresdir=${placeholder "out"}/lib/X11/app-defaults"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "gl_cv_func_signbit=yes"
+   ];
