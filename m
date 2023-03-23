@@ -1,42 +1,36 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: generalise showPlatforms
-Date: Thu, 23 Mar 2023 21:20:48 +0000
-Message-ID: <222792.patch.b46c97e1dc27@nixpkgs.nixlore.dev>
-In-Reply-To: <222792@nixpkgs.nixlore.dev>
-References: <222792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shellhub-agent: 0.11.6 -> 0.11.7
+Date: Thu, 23 Mar 2023 21:21:53 +0000
+Message-ID: <222793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222792/commits/b46c97e1dc27f78bcc1c72e9999e07c9b49ace6e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222793
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/check-meta.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 4c218b24d11d..1118e6837f29 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -113,7 +113,9 @@ let
- 
-   showLicenseOrSourceType = value: toString (map (v: v.shortName or "unknown") (lib.lists.toList value));
-   showLicense = showLicenseOrSourceType;
--  showPlatforms = value: lib.optionalString (builtins.isList value && builtins.all builtins.isString value) (toString value);
-+  showPlatforms = attrs: toString (builtins.filter
-+    (system: lib.meta.availableOn (lib.systems.elaborate { inherit system; }) attrs)
-+    lib.platforms.all);
-   showSourceType = showLicenseOrSourceType;
- 
-   pos_str = meta: meta.position or "«unknown-file»";
-@@ -369,7 +371,7 @@ let
-     else if !allowBroken && attrs.meta.broken or false then
-       { valid = "no"; reason = "broken"; errormsg = "is marked as broken"; }
-     else if !allowUnsupportedSystem && hasUnsupportedPlatform attrs then
--      { valid = "no"; reason = "unsupported"; errormsg = "is only supported on `${showPlatforms attrs.meta.platforms}` but not on requested ‘${hostPlatform.system}’"; }
-+      { valid = "no"; reason = "unsupported"; errormsg = "is only supported on `${showPlatforms attrs}` but not on requested ‘${hostPlatform.system}’"; }
-     else if !(hasAllowedInsecure attrs) then
-       { valid = "no"; reason = "insecure"; errormsg = "is marked as insecure"; }
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222793
+base-commit: b9831fe22c13cf46b9ea35b7f9e16f6fe170dab1
