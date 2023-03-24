@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: 1.2 -> 2023-03-20
-Date: Fri, 24 Mar 2023 07:55:08 +0000
-Message-ID: <222710.merged.1679644508@nixpkgs.nixlore.dev>
-In-Reply-To: <222710@nixpkgs.nixlore.dev>
-References: <222710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta.nix: fix self-contradictory error messages
+Date: Fri, 24 Mar 2023 07:55:23 +0000
+Message-ID: <222852.merged.1679644523@nixpkgs.nixlore.dev>
+In-Reply-To: <222852@nixpkgs.nixlore.dev>
+References: <222852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222710
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5c040af03b9ab9616ba84dececbddcc16767acb.
+Merged into master as d4660b45bc031d98cecd233babf1df7f6d64b65e.
