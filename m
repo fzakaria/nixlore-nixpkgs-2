@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oidentd: 3.0.0 -> 3.1.0
-Date: Fri, 24 Mar 2023 00:08:14 +0000
-Message-ID: <222814.patch.5d5ef3130988@nixpkgs.nixlore.dev>
-In-Reply-To: <222814@nixpkgs.nixlore.dev>
-References: <222814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluespec: 2022.1 -> 2023.1
+Date: Fri, 24 Mar 2023 00:24:47 +0000
+Message-ID: <222815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222814/commits/5d5ef3130988a204103709ecffc1c3b1166bc470
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222815
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/identd/oidentd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/identd/oidentd/default.nix b/pkgs/servers/identd/oidentd/default.nix
-index 4a977baf79d1..1b219ee76cc3 100644
---- a/pkgs/servers/identd/oidentd/default.nix
-+++ b/pkgs/servers/identd/oidentd/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oidentd";
--  version = "3.0.0";
-+  version = "3.1.0";
-   nativeBuildInputs = [ bison flex ];
- 
-   src = fetchurl {
-     url = "https://files.janikrabe.com/pub/oidentd/releases/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-j+ekHTUf4Ny4a43/FoSARDowWTglJmvqrY3PlF2Jnio=";
-+    sha256 = "sha256-yyvcnabxNkcIMOiZBjvoOm/pEjrGXFt4W4SG5lprkbc=";
-   };
- 
-   meta = with lib; {
+Incremental Bluespec release. 
+
+[release notes](https://github.com/B-Lang-org/bsc/releases/tag/2023.01)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [n/a] aarch64-linux
+  - [n/a] x86_64-darwin
+  - [n/a] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] run `make check SYSTEMCTEST=0 TEST_RELEASE=...` in testsuite director
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222815
+base-commit: a64e169e396460d6b5763a1de1dd197df8421688
