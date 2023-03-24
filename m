@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scmrepo: 0.1.15 -> 0.1.16
-Date: Fri, 24 Mar 2023 07:20:05 +0000
-Message-ID: <222849.merged.1679642405@nixpkgs.nixlore.dev>
-In-Reply-To: <222849@nixpkgs.nixlore.dev>
-References: <222849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.0 -> 3.4.1
+Date: Fri, 24 Mar 2023 07:22:48 +0000
+Message-ID: <222680.c1482364784@nixpkgs.nixlore.dev>
+In-Reply-To: <222680@nixpkgs.nixlore.dev>
+References: <222680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222849
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222680#issuecomment-1482364784
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505673e19aad9e17aa3e97f88206c42564b14995.
+Result of `nixpkgs-review pr 222680` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- mygui
+- openmw
+- portmod
+- portmod.dist
+- stuntrally
