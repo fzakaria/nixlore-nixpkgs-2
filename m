@@ -1,39 +1,43 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3status-rust: 0.30.5 -> 0.30.7
-Date: Fri, 24 Mar 2023 12:13:51 +0000
-Message-ID: <222889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3status-rust: 0.30.5 -> 0.30.7
+Date: Fri, 24 Mar 2023 12:13:52 +0000
+Message-ID: <222889.patch.bf839a4b2031@nixpkgs.nixlore.dev>
+In-Reply-To: <222889@nixpkgs.nixlore.dev>
+References: <222889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222889/commits/bf839a4b2031557eb43e77d39d343b7ecc84c692
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- https://github.com/greshake/i3status-rust/releases/tag/v0.30.7
-- https://github.com/greshake/i3status-rust/blob/master/NEWS.md#i3status-rust-0307
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/greshake/i3status-rust/releases/tag/v0.30.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222889
-base-commit: 930839445bb9a89c392eb73a0498e896c2ddc01b
+ pkgs/applications/window-managers/i3/status-rust.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+index 616045127d26..f1a4d34027e8 100644
+--- a/pkgs/applications/window-managers/i3/status-rust.nix
++++ b/pkgs/applications/window-managers/i3/status-rust.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "i3status-rust";
+-  version = "0.30.5";
++  version = "0.30.7";
+ 
+   src = fetchFromGitHub {
+     owner = "greshake";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7Fjz6Q/f6jocMPAcgeodzdImILKuRmF6V0zo00ZPfjI=";
++    hash = "sha256-mxkwAKfra2btUa/l3TjJac68SmzyGwjmz4HD2yN/U8U=";
+   };
+ 
+-  cargoHash = "sha256-cHG3wUlk0AotfrQ8pYZNQDualhKSp6aNpY2mbjgnqzU=";
++  cargoHash = "sha256-jJ9JrpEJyk3Cg7YCZadESR0+9vB+ZdTQhG2affoCdx4=";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
