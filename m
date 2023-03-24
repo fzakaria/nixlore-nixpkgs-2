@@ -1,27 +1,27 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pyrr: 0.10.3 -> unstable-2022-07-22
-Date: Fri, 24 Mar 2023 18:24:25 +0000
-Message-ID: <221879.rc1147927561@nixpkgs.nixlore.dev>
-In-Reply-To: <221879.rc1147885794@nixpkgs.nixlore.dev>
-References: <221879@nixpkgs.nixlore.dev> <221879.rc1147885794@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 18:36:57 +0000
+Message-ID: <221879.c1483250642@nixpkgs.nixlore.dev>
+In-Reply-To: <221879@nixpkgs.nixlore.dev>
+References: <221879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221879#discussion_r1147927561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221879#issuecomment-1483250642
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrr/default.nix b/pkgs/development/python-modules/pyrr/default.nix
-> @@ -1,18 +1,20 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "adamlwgriffiths";
-> +    repo = "Pyrr";
-> +    rev = "f6c8698c48a75f3fb7ad0d47d0ce80a04f87ba2f";
-> +    hash = "sha256-u9O52MQskZRzw0rBH6uPdXdikWLJe7wyBZGNKIFA4BA=";
->    };
->  
->    buildInputs = [ setuptools ];
+Result of `nixpkgs-review pr 221879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Turned out to be completely redundant.
+  1 package failed to build:
+
+- manim
+
+  5 packages built:
+
+- friture
+- python310Packages.moderngl-window
+- python310Packages.pyrr
+- python311Packages.moderngl-window
+- python311Packages.pyrr
