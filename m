@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Fri, 24 Mar 2023 14:50:31 +0000
-Message-ID: <222744.rc1147689403@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.rc1147579303@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.rc1147579303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.digestif:_1.1.2_=E2=86=92_1.1.4?=
+Date: Fri, 24 Mar 2023 14:56:06 +0000
+Message-ID: <222897.merged.1679669766@nixpkgs.nixlore.dev>
+In-Reply-To: <222897@nixpkgs.nixlore.dev>
+References: <222897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1147689403
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222897
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    pkg-config
-> +    libuv
-> +    libX11
-> +    libXi
-> +    libyaml
-> +    luajit
-> +    udev
-> +  ];
-
-That's fine for me.
+Merged into master as dda0967dce2f071b8f92232d431d84f1039cb870.
