@@ -1,43 +1,40 @@
-From: "iwanb" <iwanb@users.noreply.github.com>
+From: "Iwan Briquemont" <tracnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transcribe: 9.21 -> 9.25
-Date: Fri, 24 Mar 2023 20:44:05 +0000
-Message-ID: <222948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transcribe: 9.21 -> 9.25
+Date: Fri, 24 Mar 2023 20:44:06 +0000
+Message-ID: <222948.patch.20535eedbbf5@nixpkgs.nixlore.dev>
+In-Reply-To: <222948@nixpkgs.nixlore.dev>
+References: <222948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222948/commits/20535eedbbf56e0194de0d2256cebd434d1af7e0
 X-GitHub-Login: iwanb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes:
-https://www.seventhstring.com/xscribe/history/history925.html
-
-###### Things done
-
-"Built" it and ran it.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222948
-base-commit: 977497735f17f21075625b1a2f8b98dd4d6f2a46
+ pkgs/applications/audio/transcribe/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/transcribe/default.nix b/pkgs/applications/audio/transcribe/default.nix
+index 93922313ddfd..e70f9521756e 100644
+--- a/pkgs/applications/audio/transcribe/default.nix
++++ b/pkgs/applications/audio/transcribe/default.nix
+@@ -22,14 +22,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "transcribe";
+-  version = "9.21";
++  version = "9.25";
+ 
+   src =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchzip
+         {
+-          url = "https://www.seventhstring.com/xscribe/downlo/xscsetup-9.21.0.tar.gz";
+-          sha256 = "sha256-M0hOJOsTTRxPef8rTO+/KpiP4lr8mtplS9KITaFOFPA=";
++          url = "https://www.seventhstring.com/xscribe/downlo/xscsetup-${version}.0.tar.gz";
++          sha256 = "sha256-vgl3BCAC7gOYTviHJzMbgZfHTpP90XUvxpC1IhvEZ8I=";
+         }
+     else throw "Platform not supported";
+ 
