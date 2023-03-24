@@ -1,27 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
-Date: Fri, 24 Mar 2023 19:57:23 +0000
-Message-ID: <222939.rc1148002663@nixpkgs.nixlore.dev>
-In-Reply-To: <222939@nixpkgs.nixlore.dev>
-References: <222939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.28.5 -> 0.28.6
+Date: Fri, 24 Mar 2023 19:57:37 +0000
+Message-ID: <222729.merged.1679687857@nixpkgs.nixlore.dev>
+In-Reply-To: <222729@nixpkgs.nixlore.dev>
+References: <222729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1148002663
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222729
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/draupnir/test-build.sh b/pkgs/servers/draupnir/test-build.sh
-> @@ -0,0 +1,20 @@
-> [...]
-> +if [ ! -z "$INSTALL" ]; then
-> +  nix-env -e draupnir
-> +  nix-env -f . -iA draupnir
-> +fi
-> +
-> +if [ ! -z "$RUN" ]; then
-> +  draupnir
-> +fi
-
-Adding a trailing newline would be helpful to make this a well-formed UNIX text file (which requires that each line of text be terminated with a newline, as opposed to merely using newlines to delimit lines).
+Merged into master as 35e6570a66fb7339685f801436aa4dda5fb936f2.
