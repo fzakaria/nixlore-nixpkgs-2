@@ -1,24 +1,15 @@
-From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ConTeXt LMTX
-Date: Fri, 24 Mar 2023 07:18:48 +0000
-Message-ID: <222851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.4.0 -> 13.4.1
+Date: Fri, 24 Mar 2023 07:19:23 +0000
+Message-ID: <222780.merged.1679642363@nixpkgs.nixlore.dev>
+In-Reply-To: <222780@nixpkgs.nixlore.dev>
+References: <222780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222851
-X-GitHub-Login: colin-heffernan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-ConTeXt is a macro system for TeX, similar to LaTeX. While it is packaged within TeXLive, it also maintains its own distribution which is more actively updated.
-
-**Metadata**
-
-* homepage URL: [https://contextgarden.net/](https://contextgarden.net/)
-* source URL: [https://github.com/contextgarden/context](https://github.com/contextgarden/context)
-* license: gpl2
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222851
+Merged into master as bdff9fbedab721dcd219f6d5c3c5897671cf90e3.
