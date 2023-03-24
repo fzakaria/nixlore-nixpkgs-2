@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Fri, 24 Mar 2023 14:24:37 +0000
-Message-ID: <222744.rc1147651762@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.rc1147578196@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.rc1147578196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gretl: 2022c -> 2023a
+Date: Fri, 24 Mar 2023 14:27:39 +0000
+Message-ID: <222676.merged.1679668059@nixpkgs.nixlore.dev>
+In-Reply-To: <222676@nixpkgs.nixlore.dev>
+References: <222676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1147651762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222676
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "keyleds";
-> +  version = "2022-07-03";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "NicBOMB";
-
-I think both are stalled... cc @NicBOMB
+Merged into master as bbf9791c943e8ed718e7146c926f78ad6ebc19de.
