@@ -1,40 +1,119 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freefilesync: add desktop items
-Date: Fri, 24 Mar 2023 11:37:26 +0000
-Message-ID: <222884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freefilesync: add desktop items
+Date: Fri, 24 Mar 2023 11:37:27 +0000
+Message-ID: <222884.patch.00efb0500804@nixpkgs.nixlore.dev>
+In-Reply-To: <222884@nixpkgs.nixlore.dev>
+References: <222884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222884/commits/00efb050080402560259e208bf4fd5c7ffb63024
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #222785.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222884
-base-commit: 01ad583db56f89274faba1319ef81eefdacef84c
+ .../networking/freefilesync/default.nix       | 51 +++++++++++++------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
+index 4d1310335ecc..82cecfb91f98 100644
+--- a/pkgs/applications/networking/freefilesync/default.nix
++++ b/pkgs/applications/networking/freefilesync/default.nix
+@@ -1,8 +1,11 @@
+ { lib
+-, gcc12Stdenv
++, stdenv
+ , fetchFromGitHub
+ , fetchpatch
++, copyDesktopItems
+ , pkg-config
++, wrapGAppsHook
++, unzip
+ , curl
+ , glib
+ , gtk3
+@@ -10,10 +13,10 @@
+ , openssl
+ , wxGTK32
+ , gitUpdater
+-, wrapGAppsHook
++, makeDesktopItem
+ }:
+ 
+-gcc12Stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "freefilesync";
+   version = "12.1";
+ 
+@@ -24,30 +27,26 @@ gcc12Stdenv.mkDerivation rec {
+     hash = "sha256-KA3Bn8skJ2gMmihmwlUmN6jXZmfoYY/f4vqbKwvxwgw=";
+   };
+ 
+-  # Patches from ROSA Linux
++  # Patches from Debian
+   patches = [
+     # Disable loading of the missing Animal.dat
+     (fetchpatch {
+-      url = "https://abf.io/import/freefilesync/raw/rosa2021.1-11.25-1/ffs_devuan.patch";
+-      sha256 = "sha256-o8T/tBinlhM1I82yXxm0ogZcZf+uri95vTJrca5mcqs=";
++      url = "https://sources.debian.org/data/main/f/freefilesync/12.0-2/debian/patches/ffs_devuan.patch";
+       excludes = [ "FreeFileSync/Source/ffs_paths.cpp" ];
+-      postFetch = ''
+-        substituteInPlace $out --replace " for Rosa" ""
+-      '';
++      hash = "sha256-6pHr5txabMTpGMKP7I5oe1lGAmgb0cPW8ZkPv/WXN74=";
+     })
+     # Fix build with GTK 3
+     (fetchpatch {
+-      url = "https://abf.io/import/freefilesync/raw/rosa2021.1-11.25-1/ffs_devuan_gtk3.patch";
+-      sha256 = "sha256-NXt/+BRTcMk8bnjR9Hipv1NzV9YqRJqy0e3RMInoWsA=";
+-      postFetch = ''
+-        substituteInPlace $out --replace "-isystem/usr/include/gtk-3.0" ""
+-      '';
++      url = "https://sources.debian.org/data/main/f/freefilesync/12.0-2/debian/patches/ffs_devuan_gtk3.patch";
++      hash = "sha256-0n58Np4JI3hYK/CRBytkPHl9Jp4xK+IRjgUvoYti/f4=";
+     })
+   ];
+ 
+   nativeBuildInputs = [
+-    wrapGAppsHook
++    copyDesktopItems
+     pkg-config
++    wrapGAppsHook
++    unzip
+   ];
+ 
+   buildInputs = [
+@@ -88,9 +87,31 @@ gcc12Stdenv.mkDerivation rec {
+     cp -R FreeFileSync/Build/* $out
+     mv $out/{Bin,bin}
+ 
++    mkdir -p $out/share/pixmaps
++    unzip -j $out/Resources/Icons.zip '*Sync.png' -d $out/share/pixmaps
++
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem rec {
++      name = "FreeFileSync";
++      desktopName = name;
++      genericName = "Folder Comparison and Synchronization";
++      icon = name;
++      exec = name;
++      categories = [ "Utility" "FileTools" ];
++    })
++    (makeDesktopItem rec {
++      name = "RealTimeSync";
++      desktopName = name;
++      genericName = "Automated Synchronization";
++      icon = name;
++      exec = name;
++      categories = [ "Utility" "FileTools" ];
++    })
++  ];
++
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "v";
+   };
