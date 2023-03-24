@@ -1,15 +1,15 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pysam: Fix build
-Date: Fri, 24 Mar 2023 16:47:28 +0000
-Message-ID: <222906.c1483108321@nixpkgs.nixlore.dev>
-In-Reply-To: <222906@nixpkgs.nixlore.dev>
-References: <222906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: add desktop items
+Date: Fri, 24 Mar 2023 16:55:24 +0000
+Message-ID: <222884.merged.1679676924@nixpkgs.nixlore.dev>
+In-Reply-To: <222884@nixpkgs.nixlore.dev>
+References: <222884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222906#issuecomment-1483108321
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure on darwin appears to be because of https://github.com/pysam-developers/pysam/issues/1154 and is fixed by https://github.com/pysam-developers/pysam/pull/1147
+Merged into master as b7496f96eb8f53eabfe0f2d70c9116cc9d43cb79.
