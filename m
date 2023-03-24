@@ -1,17 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiv: add imagemagick to path
-Date: Fri, 24 Mar 2023 11:36:12 +0000
-Message-ID: <222365.r1356529048@nixpkgs.nixlore.dev>
-In-Reply-To: <222365@nixpkgs.nixlore.dev>
-References: <222365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
+Date: Fri, 24 Mar 2023 11:53:21 +0000
+Message-ID: <222376.c1482682264@nixpkgs.nixlore.dev>
+In-Reply-To: <222376@nixpkgs.nixlore.dev>
+References: <222376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222365#pullrequestreview-1356529048
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1482682264
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  I messaged Scalr via one of my contacts there from work and asked if they would consider publishing to TFC. 
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Until we have an answer about this I don't see that we need to discuss anything TBH, if it does get added to the registry then there really isn't any reason to make changes here.
+
+That said I will comment on two things:
+
+> One would be to split the fat providers.json into one JSON per provider + a builtins.readDir to load them all.
+
+I've thought about this before. I've found make changes across all of the providers to be very easy with everything in one file, I'd be strongly opposed to splitting it up.
+
+> See how each provider can expose an updateScript, so we don't have to maintain our own github actions script.
+
+The action just runs all of the updateScripts at once.
