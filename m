@@ -1,18 +1,18 @@
 From: "sdedovic" <sdedovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] or-tools: add darwin support
-Date: Fri, 24 Mar 2023 04:43:29 +0000
-Message-ID: <201136.c1482241386@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 05:27:44 +0000
+Message-ID: <201136.c1482271920@nixpkgs.nixlore.dev>
 In-Reply-To: <201136@nixpkgs.nixlore.dev>
 References: <201136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136#issuecomment-1482241386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136#issuecomment-1482271920
 X-GitHub-Login: sdedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201136` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 201136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built:
 
