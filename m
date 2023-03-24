@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Fri, 24 Mar 2023 11:13:09 +0000
-Message-ID: <221862.rc1147437257@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 11:13:20 +0000
+Message-ID: <221862.rc1147437488@nixpkgs.nixlore.dev>
 In-Reply-To: <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 References: <221862@nixpkgs.nixlore.dev> <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147437257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147437488
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,180 @@
 > [...]
 > +
-> +    # Create a wrapper script for the executable
-> +    mkdir -p $out/bin
-> +    cat > $out/bin/${pname} <<EOF
-> +    #!${runtimeShell}
-> +    nohup $opt/pulsar --no-sandbox "\$@" > /dev/null 2>&1 &
-> +    EOF
-> +    chmod +x $out/bin/${pname}
+> +    # Place the desktop icons and file
+> +    mkdir -p $out/share/icons/hicolor/scalable/apps $out/share/icons/hicolor/1024x1024/apps
+> +    cp $opt/resources/pulsar.svg $out/share/icons/hicolor/scalable/apps/pulsar.svg
+> +    cp $opt/resources/pulsar.png $out/share/icons/hicolor/1024x1024/apps/pulsar.png
+> +
+> +    mkdir -p $out/share/applications
+> +    ln -s ${desktopFile}/share/applications/* $out/share/applications
 
-Can we use makeWrapper here?
+Use copyDesktopItems for this
