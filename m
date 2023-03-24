@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pantheon.gala: Backport various upstream fixes
-Date: Fri, 24 Mar 2023 04:32:13 +0000
-Message-ID: <222841.c1482234972@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 04:32:26 +0000
+Message-ID: <222841.c1482235119@nixpkgs.nixlore.dev>
 In-Reply-To: <222841@nixpkgs.nixlore.dev>
 References: <222841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222841#issuecomment-1482234972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222841#issuecomment-1482235119
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me see if this helps with my testing in https://github.com/NixOS/nixpkgs/pull/222752
+@ofborg test pantheon
