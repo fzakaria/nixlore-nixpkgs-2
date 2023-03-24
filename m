@@ -1,66 +1,26 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.overrideScope': only add when allowAliases is enabled
-Date: Fri, 24 Mar 2023 18:14:41 +0000
-Message-ID: <222928.patch.7c4188ac9a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <222928@nixpkgs.nixlore.dev>
-References: <222928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: run through dbus
+Date: Fri, 24 Mar 2023 18:24:01 +0000
+Message-ID: <222826.rc1147927237@nixpkgs.nixlore.dev>
+In-Reply-To: <222826.rc1147774757@nixpkgs.nixlore.dev>
+References: <222826@nixpkgs.nixlore.dev> <222826.rc1147774757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222928/commits/7c4188ac9a1acb345f874e3e023ccafa1b9f0943
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222826#discussion_r1147927237
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it will spam pkgs traversal (e.g. update.nix).
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -50,7 +50,7 @@ in
+>    config = lib.mkIf cfg.enable {
+>      services.greetd = {
+>        enable = lib.mkDefault true;
+> -      settings.default_session.command = lib.mkDefault "${lib.getExe pkgs.cage} -s -- ${lib.getExe cfg.package}";
+> +      settings.default_session.command = lib.mkDefault "dbus-run-session ${lib.getExe pkgs.cage} -s -- ${lib.getExe cfg.package}";
 
-Introduced in 2cbbef006b5b48dc9428d3caa99f853fedc6bfe7
----
- pkgs/development/libraries/qt-5/5.15/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix                  | 1 +
- 2 files changed, 5 insertions(+), 3 deletions(-)
+> According to the Arch wiki, "dbus is pulled and installed as a dependency of systemd and user session bus is started automatically for each user" (https://wiki.archlinux.org/title/D-Bus). Since NixOS is a systemd distro, I believe it is safe to assume that dbus is in the users path. On non-systemd distributions that is not necessarily the case however.
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 8560779b8d03..46a60f5403f4 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -18,6 +18,7 @@ Check for any minor version changes.
- , developerBuild ? false
- , decryptSslTraffic ? false
- , debug ? false
-+, config
- }:
- 
- let
-@@ -119,9 +120,6 @@ let
-       callPackage = self.newScope { inherit qtCompatVersion qtModule srcs stdenv; };
-     in {
- 
--      # remove before 23.11
--      overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
--
-       inherit callPackage qtCompatVersion qtModule srcs;
- 
-       mkDerivationWith =
-@@ -226,6 +224,9 @@ let
-         propagatedBuildInputs = [ self.qtbase.dev buildPackages.makeWrapper ]
-           ++ lib.optional stdenv.isLinux self.qtwayland.dev;
-       } ../hooks/wrap-qt-apps-hook.sh;
-+    } // lib.optionalAttrs config.allowAliases {
-+      # remove before 23.11
-+      overrideScope' = lib.warn "qt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-     };
- 
- in makeScopeWithSplicing (generateSplicesForMkScope "qt5") (_: {}) (_: {}) addPackages
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 321f78de949f..385d3e8df2cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23171,6 +23171,7 @@ with pkgs;
-         bison cups dconf harfbuzz libGL perl gtk3 python3
-         darwin buildPackages;
-       inherit (__splicedPackages.gst_all_1) gstreamer gst-plugins-base;
-+      inherit config;
-       stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-     });
- 
+I mean, yes; but it's possible this path does not enjoy the user `$PATH`, just checking.
+If you test the change it seems to work, I am fine though.
