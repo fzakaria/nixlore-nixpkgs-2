@@ -1,17 +1,16 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 4.4.0 -> 4.4.2
-Date: Fri, 24 Mar 2023 12:52:13 +0000
-Message-ID: <222795.c1482749808@nixpkgs.nixlore.dev>
-In-Reply-To: <222795@nixpkgs.nixlore.dev>
-References: <222795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-{beta,devedition}-unwrapped: init at 112.0b6
+Date: Fri, 24 Mar 2023 12:57:16 +0000
+Message-ID: <222701.c1482755683@nixpkgs.nixlore.dev>
+In-Reply-To: <222701@nixpkgs.nixlore.dev>
+References: <222701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222795#issuecomment-1482749808
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222701#issuecomment-1482755683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about openssl 3 support? May you try unpin openssl_1_1 from all-packages.nix?
-
-Yes, it seems to support openssl 3, I have unpinned it and tested it quickly.
+@ofborg test firefox-beta
+@ofborg test firefox-devedition
