@@ -1,28 +1,21 @@
-From: "mar-jac" <marjac@meta.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update default.nix
-Date: Fri, 24 Mar 2023 21:26:24 +0000
-Message-ID: <222953.patch.3d9eb6c3912c@nixpkgs.nixlore.dev>
-In-Reply-To: <222953@nixpkgs.nixlore.dev>
-References: <222953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] neovim: generate init.lua by default
+Date: Fri, 24 Mar 2023 21:29:38 +0000
+Message-ID: <222907.c1483425619@nixpkgs.nixlore.dev>
+In-Reply-To: <222907@nixpkgs.nixlore.dev>
+References: <222907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222953/commits/3d9eb6c3912ca0f34cf44445d554121be45fa9ce
-X-GitHub-Login: mar-jac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222907#issuecomment-1483425619
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmpreaper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@oddlama do you know if `neovim.tests.run_nvim_with_ftplugin` is currently broken? For me it hangs on master and on my branch. All other tests seem to pass even without changes to pkgs/applications/editors/neovim/tests/default.nix.
 
-diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
-index 2999c3f40776..1b77c1251a19 100644
---- a/pkgs/tools/misc/tmpreaper/default.nix
-+++ b/pkgs/tools/misc/tmpreaper/default.nix
-@@ -1,4 +1,4 @@
--{ sstdenv, fetchurl, bash, findutils, gawk, grep, sed, tar }:
-+{ stdenv, fetchurl, bash, findutils, gawk, grep, sed, tar }:
- 
- 
- stdenv.mkDerivation rec {
+If I change the line you showed from "init.vim" to "init.lua" the situation stays the same.
+
+I assume that my change should not have any effect on existing code as I added a new key to the argument set. The only case where existing code could result in changed behaviour is, when the caller did not specify either neovimRcContent or neovimLuaRcContent, in which case an empty config file `init.lua` is generated instead of the empty `init.vim` from before.
+
+The other change is that the given neovim(Lua)RcContent appears in the wrapped `neovim.passthrough.initRc`.
