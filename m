@@ -1,40 +1,94 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sconsPackages.scons_latest: 4.1.0 -> 4.5.2
-Date: Fri, 24 Mar 2023 12:25:35 +0000
-Message-ID: <222891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sconsPackages.scons_latest: 4.1.0 -> 4.5.2
+Date: Fri, 24 Mar 2023 12:25:36 +0000
+Message-ID: <222891.patch.9cce401726ed@nixpkgs.nixlore.dev>
+In-Reply-To: <222891@nixpkgs.nixlore.dev>
+References: <222891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222891/commits/9cce401726ed61b92cf8f86ba9eed5cf3a1d4d9a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #216244.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222891
-base-commit: fae114b6a834770d4c590cb983a0911dae856b7f
+ pkgs/development/tools/build-managers/scons/common.nix | 10 +++++++++-
+ .../development/tools/build-managers/scons/default.nix |  6 +++++-
+ pkgs/development/tools/build-managers/scons/env.patch  |  9 +++++++++
+ pkgs/top-level/all-packages.nix                        |  2 +-
+ 4 files changed, 24 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/scons/env.patch
+
+diff --git a/pkgs/development/tools/build-managers/scons/common.nix b/pkgs/development/tools/build-managers/scons/common.nix
+index da276be7287c..5b0aff8072c8 100644
+--- a/pkgs/development/tools/build-managers/scons/common.nix
++++ b/pkgs/development/tools/build-managers/scons/common.nix
+@@ -7,12 +7,20 @@ python.pkgs.buildPythonApplication rec {
+   inherit version;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/scons/${pname}-${version}.tar.gz";
++    url =
++      if lib.versionAtLeast version "4.3.0" then
++        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
++      else
++        "mirror://sourceforge/scons/scons-${version}.tar.gz";
+     inherit sha256;
+   };
+ 
+   setupHook = ./setup-hook.sh;
+ 
++  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
++    ./env.patch
++  ];
++
+   postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
+     substituteInPlace setup.cfg \
+       --replace "build/dist" "dist"
+diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
+index b0d6085250d2..f338d346a701 100644
+--- a/pkgs/development/tools/build-managers/scons/default.nix
++++ b/pkgs/development/tools/build-managers/scons/default.nix
+@@ -9,8 +9,12 @@ in {
+     version = "3.1.2";
+     sha256 = "1yzq2gg9zwz9rvfn42v5jzl3g4qf1khhny6zfbi2hib55zvg60bq";
+   });
+-  scons_latest = mkScons {
++  scons_4_1_0 = mkScons {
+     version = "4.1.0";
+     sha256 = "11axk03142ziax6i3wwy9qpqp7r3i7h5jg9y2xzph9i15rv8vlkj";
+   };
++  scons_latest = mkScons {
++    version = "4.5.2";
++    sha256 = "sha256-ziaqyV01CnmkGSGWsL6sPLJPTMq84BI+so0zcPV28HI=";
++  };
+ }
+diff --git a/pkgs/development/tools/build-managers/scons/env.patch b/pkgs/development/tools/build-managers/scons/env.patch
+new file mode 100644
+index 000000000000..95615016aed9
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/scons/env.patch
+@@ -0,0 +1,9 @@
++diff --git a/SCons/Platform/posix.py b/SCons/Platform/posix.py
++index 4c9f8f9ba..d68da1b08 100644
++--- a/SCons/Platform/posix.py
+++++ b/SCons/Platform/posix.py
++@@ -30,0 +31 @@ selection method.
+++import os
++@@ -87 +88 @@ def generate(env):
++-    env['ENV']['PATH']    = '/usr/local/bin:/opt/bin:/bin:/usr/bin:/snap/bin'
+++    env['ENV']['PATH']    = os.environ["PATH"]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16b61506effb..29104236ab43 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18798,7 +18798,7 @@ with pkgs;
+   semantik = libsForQt5.callPackage ../applications/office/semantik { };
+ 
+   sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
+-  scons = sconsPackages.scons_latest;
++  scons = sconsPackages.scons_4_1_0;
+ 
+   mill = callPackage ../development/tools/build-managers/mill { };
+ 
