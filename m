@@ -1,31 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Fri, 24 Mar 2023 15:38:28 +0000
-Message-ID: <222744.rc1147756250@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.rc1147578196@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.rc1147578196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pysam: Fix build
+Date: Fri, 24 Mar 2023 15:44:18 +0000
+Message-ID: <222906.rc1147763228@nixpkgs.nixlore.dev>
+In-Reply-To: <222906.rc1147755424@nixpkgs.nixlore.dev>
+References: <222906@nixpkgs.nixlore.dev> <222906.rc1147755424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1147756250
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222906#discussion_r1147763228
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "keyleds";
-> +  version = "2022-07-03";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "NicBOMB";
+> diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
+> @@ -75,6 +76,7 @@ buildPythonPackage rec {
+>  
+>      # Deselect tests that are known to fail due to upstream issues
+>      # See https://github.com/pysam-developers/pysam/issues/961
+> +    # See https://github.com/pysam-developers/pysam/issues/1151
+>      py.test \
 
-> I think both are stalled... cc @NicBOMB
-
-I was hoping to contribute directly to keyleds, but it seems @spectras has not been on github for over a year. Consider the original maintainer unreachable.
-
-On my code, I'm glad you're considering my patches. I also added a missing feature in an unreleased commit, however I got rid of the logitech keyboard I was using this with, so I won't be able to test my own changes from now on. Since I won't be maintaining keyledsd myself and recommend qmk compatible devices instead, only the changes in that PR are ready for release.
+I have changed the commit message and read the message at https://github.com/NixOS/nixpkgs/blob/09b8e7b19320aef0b62312dc5f8668d4ef660ba6/pkgs/development/python-modules/pysam/default.nix#L56-L57 which is why I followed the rest of the disabled tests in the file
