@@ -1,23 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.18.0 -> 1.19.0
-Date: Fri, 24 Mar 2023 07:49:30 +0000
-Message-ID: <222443.r1356152393@nixpkgs.nixlore.dev>
-In-Reply-To: <222443@nixpkgs.nixlore.dev>
-References: <222443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.certbot: 2.3.0 -> 2.4.0
+Date: Fri, 24 Mar 2023 07:53:51 +0000
+Message-ID: <222226.c1482391915@nixpkgs.nixlore.dev>
+In-Reply-To: <222226@nixpkgs.nixlore.dev>
+References: <222226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222443#pullrequestreview-1356152393
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222226#issuecomment-1482391915
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There is a failing test in snitun
 
-LGTM, built on
-- [x] `x86-64-linux`
-- [x] `powerpc64le-linux`
-- [ ] `mips64el-linux-gnuabi64` (cross from `86-64-linux`)
-- [x] `aarch64-linux` (cross from `x86-64-linux`)
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+https://github.com/NabuCasa/snitun/issues/174
