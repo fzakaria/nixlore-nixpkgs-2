@@ -1,19 +1,27 @@
-From: "t-gebauer" <t-gebauer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jdk11_webkit: init
-Date: Thu, 23 Mar 2023 18:19:25 +0000
-Message-ID: <216611.c1481687292@nixpkgs.nixlore.dev>
-In-Reply-To: <216611@nixpkgs.nixlore.dev>
-References: <216611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/i2pd: add options, harden service
+Date: Fri, 24 Mar 2023 02:10:19 +0000
+Message-ID: <216642.rc1147049037@nixpkgs.nixlore.dev>
+In-Reply-To: <216642.patch.d54587e0301d@nixpkgs.nixlore.dev>
+References: <216642@nixpkgs.nixlore.dev> <216642.patch.d54587e0301d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216611#issuecomment-1481687292
-X-GitHub-Login: t-gebauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216642#discussion_r1147049037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue: [libjfxwebkit.so missing in jdk #162064](https://github.com/NixOS/nixpkgs/issues/162064)
+> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+> @@ -74,14 +74,61 @@ let
+> [...]
+> -    outbound = i2cpOpts name;
+> -    inbound = i2cpOpts name;
+> +  commonTunOpts = name: rec {
+> +    outbound = (i2cpOpts name) // {
+> +      # This option is defined here because exploratory tunnels (in main config) do not support it
+> +      lengthVariance = mkOption {
+> +        type = types.int;
+> +        description = lib.mdDoc "Random number of hops to add or subtract to an ${name} tunnel between -3 and 3";
 
-~This should probably target `staging`~: https://github.com/NixOS/nixpkgs/pull/206643 has already made some of the same changes there.
-
-Personally, I am not sure about adding a separate `jdk11_webkit` package, but we should definitely fix `openjfx.override { withWebKit = true; }`
+This should be checked
