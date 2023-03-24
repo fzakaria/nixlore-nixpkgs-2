@@ -1,25 +1,17 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sejda
-Date: Fri, 24 Mar 2023 10:56:40 +0000
-Message-ID: <222879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202303160048 -> 202303230043
+Date: Fri, 24 Mar 2023 10:59:10 +0000
+Message-ID: <222872.r1356461406@nixpkgs.nixlore.dev>
+In-Reply-To: <222872@nixpkgs.nixlore.dev>
+References: <222872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222879
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222872#pullrequestreview-1356461406
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Sejda helps with your PDF tasks: edit existing text, split, merge, extract, compress, export to other formats and more.
-
-**Metadata**
-
-* homepage URL: https://www.sejda.com/desktop
-* source URL: unfree
-* license: unfree
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/222879
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
