@@ -1,57 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nvidia_x11: unpack source with bsdtar for automatic detection of compression algorithms
-Date: Fri, 24 Mar 2023 02:57:44 +0000
-Message-ID: <222834.patch.8ef6f5f411b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxPackages.nvidiaPackages.latest: 520.56.06 -> 530.41.03
+Date: Fri, 24 Mar 2023 02:57:45 +0000
+Message-ID: <222834.patch.e2500cfab794@nixpkgs.nixlore.dev>
 In-Reply-To: <222834@nixpkgs.nixlore.dev>
 References: <222834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834/commits/8ef6f5f411b0bf6d7329ef20e30820819c5ea0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834/commits/e2500cfab794458d0c611384fc3c72150d4749da
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the release of nvidia 530.41.03 driver, the compression algorithm
-has been changed from the xz to zstd, and the current unpack function
-cannot handle the case.
 ---
- pkgs/os-specific/linux/nvidia-x11/builder.sh  | 2 +-
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 1cf1400f996b..2ca74fb5f058 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -3,7 +3,7 @@ source $stdenv/setup
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 156bb150c5f7..a1ea578b726a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -33,11 +33,11 @@ rec {
+   };
  
- unpackManually() {
-     skip=$(sed 's/^skip=//; t; d' $src)
--    tail -n +$skip $src | xz -d | tar xvf -
-+    tail -n +$skip $src | bsdtar xvf -
-     sourceRoot=.
- }
+   latest = selectHighestVersion production (generic {
+-    version = "520.56.06";
+-    sha256_64bit = "sha256-UWdLAL7Wdm7EPUHKhNGNaTkGI0+FUZBptqNB92wRPEY=";
+-    openSha256 = "sha256-miIxF/0fA7v8fU+oh/mx0DRqJdPBzmz14IqgPWJQeKU=";
+-    settingsSha256 = "sha256-NeT3tb7NGicKHnNkuOwbte6BJsP1bUzPSE+TXnevCAM=";
+-    persistencedSha256 = "sha256-3nWtnwpLaal3ty8GNMFa4zeonT8nKpYs6DIgsAq9+84=";
++    version = "530.41.03";
++    sha256_64bit = "sha256-riehapaMhVA/XRYd2jQ8FgJhKwJfSu4V+S4uoKy3hLE=";
++    openSha256 = "sha256-etbtw6LMRUcFoZC9EDDRrTDekV8JFRYmkp3idLaMk5g=";
++    settingsSha256 = "sha256-8KB6T9f+gWl8Ni+uOyrJKiiH5mNx9eyfCcW/RjPTQQA=";
++    persistencedSha256 = "sha256-zrstlt/0YVGnsPGUuBbR9ULutywi2wNDVxh7OhJM7tM=";
+   });
  
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index e56318deca96..c72e4f4cc5f2 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -20,7 +20,7 @@
- }@args:
- 
- { lib, stdenv, callPackage, pkgs, pkgsi686Linux, fetchurl
--, kernel ? null, perl, nukeReferences, which
-+, kernel ? null, perl, nukeReferences, which, libarchive
- , # Whether to build the libraries only (i.e. not the kernel module or
-   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
-   # Linux.
-@@ -99,7 +99,7 @@ let
-     libPath32 = optionalString i686bundled (libPathFor pkgsi686Linux);
- 
-     buildInputs = [ which ];
--    nativeBuildInputs = [ perl nukeReferences ]
-+    nativeBuildInputs = [ perl nukeReferences libarchive ]
-       ++ optionals (!libsOnly) kernel.moduleBuildDependencies;
- 
-     disallowedReferences = optionals (!libsOnly) [ kernel.dev ];
+   beta = selectHighestVersion latest (generic {
