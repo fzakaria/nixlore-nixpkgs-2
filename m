@@ -1,37 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "tksldk" <tksldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] metrics job: schedule on any machine, for now
-Date: Fri, 24 Mar 2023 16:16:30 +0000
-Message-ID: <222909.patch.7d9476f90a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge #176350: metrics job: schedule on any machine
+Date: Fri, 24 Mar 2023 16:16:31 +0000
+Message-ID: <222909.patch.536caf8cc3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/7d9476f90a9b7759cf5c65ad14bf7ef8be07725e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/536caf8cc3a492a1e04668e60c95fa2dd5baa82f
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For non-time metrics it doesn't matter,
-and those seem more important anyway.
-So better this than nothing, for now.
-
-(cherry picked from commit 3ea36f0f74b2e45221140b98212b5d26ceb6d936)
----
- pkgs/top-level/metrics.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index d413b881eaa7..6caec7327e59 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -4,7 +4,8 @@ with pkgs;
- 
- runCommand "nixpkgs-metrics"
-   { nativeBuildInputs = with pkgs.lib; map getBin [ nix time jq ];
--    requiredSystemFeatures = [ "benchmark" ]; # dedicated `t2a` machine, by @vcunat
-+    # see https://github.com/NixOS/nixpkgs/issues/52436
-+    #requiredSystemFeatures = [ "benchmark" ]; # dedicated `t2a` machine, by @vcunat
-   }
-   ''
-     export NIX_STORE_DIR=$TMPDIR/store
+[nixlore: commit 536caf8cc3a492a1e04668e60c95fa2dd5baa82f is a merge and has no patch of its own.]
