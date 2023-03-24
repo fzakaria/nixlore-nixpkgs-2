@@ -1,43 +1,40 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librep: fix darwin build
-Date: Fri, 24 Mar 2023 11:04:07 +0000
-Message-ID: <222880.patch.316fe1197077@nixpkgs.nixlore.dev>
-In-Reply-To: <222880@nixpkgs.nixlore.dev>
-References: <222880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] curl: use lib.withFeature where possible
+Date: Fri, 24 Mar 2023 11:07:16 +0000
+Message-ID: <222881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222880/commits/316fe119707750a35180ee4618c73348156ea5d9
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Functions coming from ctype.h get inlines, but are not static when
-compiling this with clang. This causes duplicates when linking.
-Force an older gnu standard to prevent the issue.
----
- pkgs/development/libraries/librep/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+view with https://github.com/NixOS/nixpkgs/pull/222881/files?w=1
 
-diff --git a/pkgs/development/libraries/librep/default.nix b/pkgs/development/libraries/librep/default.nix
-index 3a17d0279dcf..e67d47d45026 100644
---- a/pkgs/development/libraries/librep/default.nix
-+++ b/pkgs/development/libraries/librep/default.nix
-@@ -31,6 +31,9 @@ stdenv.mkDerivation rec {
-     readline
-   ];
- 
-+  # ensure libsystem/ctype functions don't get duplicated when using clang
-+  configureFlags = lib.optionals stdenv.isDarwin [ "CFLAGS=-std=gnu89" ];
-+
-   setupHook = ./setup-hook.sh;
- 
-   meta = with lib;{
-@@ -44,7 +47,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/librep.x86_64-darwin
-   };
- }
- # TODO: investigate fetchFromGithub
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222881
+base-commit: dcc576176cd23d4ae1e37d31bba260484ecea05d
