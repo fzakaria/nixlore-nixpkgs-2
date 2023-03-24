@@ -1,40 +1,65 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliases: document avoiding them within nixpkgs better
-Date: Fri, 24 Mar 2023 08:39:13 +0000
-Message-ID: <222867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliases: document avoiding them within nixpkgs better
+Date: Fri, 24 Mar 2023 08:39:14 +0000
+Message-ID: <222867.patch.ac9174a54861@nixpkgs.nixlore.dev>
+In-Reply-To: <222867@nixpkgs.nixlore.dev>
+References: <222867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222867/commits/ac9174a548614ba96852812aeb232080b62f13af
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Move the documentation to a more prominent place and refer to the further documentation under the `allowAliases` option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222867
-base-commit: 2111a1451816d9772096cf2c02bee6818afedbd5
+ pkgs/top-level/aliases.nix | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 55f59aa8c8b1..30e246db015d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1,5 +1,22 @@
+ lib: self: super:
+ 
++### Deprecated aliases - for backward compatibility
++### Please maintain this list in ASCIIbetical ordering.
++### Hint: the "sections" are delimited by ### <letter> ###
++
++# These aliases should not be used within nixpkgs, but exist to improve
++# backward compatibility in projects outside of nixpkgs. See the
++# documentation for the `allowAliases` option for more background.
++
++# A script to convert old aliases to throws and remove old
++# throws can be found in './maintainers/scripts/remove-old-aliases.py'.
++
++# Add 'preserve, reason: reason why' after the date if the alias should not be removed.
++# Try to keep them to a minimum.
++# valid examples of what to preserve:
++#   distro aliases such as:
++#     debian-package-name -> nixos-package-name
++
+ with self;
+ 
+ let
+@@ -31,19 +48,6 @@ let
+       aliases;
+ in
+ 
+-### Deprecated aliases - for backward compatibility
+-### Please maintain this list in ASCIIbetical ordering.
+-### Hint: the "sections" are delimited by ### <letter> ###
+-
+-# A script to convert old aliases to throws and remove old
+-# throws can be found in './maintainers/scripts/remove-old-aliases.py'.
+-
+-# Add 'preserve, reason: reason why' after the date if the alias should not be removed.
+-# Try to keep them to a minimum.
+-# valid examples of what to preserve:
+-#   distro aliases such as:
+-#     debian-package-name -> nixos-package-name
+-
+ mapAliases ({
+   # Added 2018-07-16 preserve, reason: forceSystem should not be used directly in Nixpkgs.
+   forceSystem = system: _:
