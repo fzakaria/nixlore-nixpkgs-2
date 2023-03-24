@@ -1,38 +1,57 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxPackages.nvidiaPackages.latest: 520.56.06 -> 530.41.03
-Date: Fri, 24 Mar 2023 02:57:43 +0000
-Message-ID: <222834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvidia_x11: unpack source with bsdtar for automatic detection of compression algorithms
+Date: Fri, 24 Mar 2023 02:57:44 +0000
+Message-ID: <222834.patch.8ef6f5f411b0@nixpkgs.nixlore.dev>
+In-Reply-To: <222834@nixpkgs.nixlore.dev>
+References: <222834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834/commits/8ef6f5f411b0bf6d7329ef20e30820819c5ea0c8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since the release of nvidia 530.41.03 driver, the compression algorithm
+has been changed from the xz to zstd, and the current unpack function
+cannot handle the case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222834
-base-commit: be059644bfdb41fd479e77fb6609cf34882ea577
+ pkgs/os-specific/linux/nvidia-x11/builder.sh  | 2 +-
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 1cf1400f996b..2ca74fb5f058 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -3,7 +3,7 @@ source $stdenv/setup
+ 
+ unpackManually() {
+     skip=$(sed 's/^skip=//; t; d' $src)
+-    tail -n +$skip $src | xz -d | tar xvf -
++    tail -n +$skip $src | bsdtar xvf -
+     sourceRoot=.
+ }
+ 
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index e56318deca96..c72e4f4cc5f2 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -20,7 +20,7 @@
+ }@args:
+ 
+ { lib, stdenv, callPackage, pkgs, pkgsi686Linux, fetchurl
+-, kernel ? null, perl, nukeReferences, which
++, kernel ? null, perl, nukeReferences, which, libarchive
+ , # Whether to build the libraries only (i.e. not the kernel module or
+   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
+   # Linux.
+@@ -99,7 +99,7 @@ let
+     libPath32 = optionalString i686bundled (libPathFor pkgsi686Linux);
+ 
+     buildInputs = [ which ];
+-    nativeBuildInputs = [ perl nukeReferences ]
++    nativeBuildInputs = [ perl nukeReferences libarchive ]
+       ++ optionals (!libsOnly) kernel.moduleBuildDependencies;
+ 
+     disallowedReferences = optionals (!libsOnly) [ kernel.dev ];
