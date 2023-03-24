@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/28] python310Packages.dissect-sql: 3.3 -> 3.4
-Date: Fri, 24 Mar 2023 21:31:36 +0000
-Message-ID: <222955.patch.5abac894fbf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/28] python310Packages.dissect-target: 3.7 -> 3.8
+Date: Fri, 24 Mar 2023 21:31:37 +0000
+Message-ID: <222955.patch.381a2b860437@nixpkgs.nixlore.dev>
 In-Reply-To: <222955@nixpkgs.nixlore.dev>
 References: <222955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222955/commits/5abac894fbf819fcc30fc88316efcb2173ab8526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222955/commits/381a2b8604371e21ea18104fca7689c74d045992
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect.sql/releases/tag/3.4
+Changelog: https://github.com/fox-it/dissect.target/releases/tag/3.8
 ---
- pkgs/development/python-modules/dissect-sql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-target/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
-index 69bfbb4a659e..1ce7c24961b1 100644
---- a/pkgs/development/python-modules/dissect-sql/default.nix
-+++ b/pkgs/development/python-modules/dissect-sql/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-target/default.nix b/pkgs/development/python-modules/dissect-target/default.nix
+index 65786ef0a9e2..5b9586f0a8ed 100644
+--- a/pkgs/development/python-modules/dissect-target/default.nix
++++ b/pkgs/development/python-modules/dissect-target/default.nix
+@@ -37,16 +37,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-sql";
--  version = "3.3";
-+  version = "3.4";
+   pname = "dissect-target";
+-  version = "3.7";
++  version = "3.8";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.sql";
+     repo = "dissect.target";
      rev = "refs/tags/${version}";
--    hash = "sha256-sIXFEckHFr9H4oGFw8uuC+c54PR8ZbQxJKb5x5EixxQ=";
-+    hash = "sha256-JrdYCqyds6opgRz2Jxu70MewN7uR+GoN6GF0HZgB1BI=";
+-    hash = "sha256-jFQ8BxCC4PW135igfXA5EmlWYIZ0zF12suiUMiLbArA=";
++    hash = "sha256-CPN8g6LDeS77fveFOK6gExIJq9g+5qXhwDhjw3tWuJc=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
