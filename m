@@ -1,42 +1,58 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Lucas Hoffmann" <lucc@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] neovim: generate init.lua by default
-Date: Fri, 24 Mar 2023 15:54:49 +0000
-Message-ID: <222907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wrapNeovimUnstable: generate lua rc files by default
+Date: Fri, 24 Mar 2023 15:54:50 +0000
+Message-ID: <222907.patch.0ff8982847a8@nixpkgs.nixlore.dev>
+In-Reply-To: <222907@nixpkgs.nixlore.dev>
+References: <222907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222907/commits/0ff8982847a8cd102b552b9186258df2363d2503
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #211998. @teto can you please review this and assert that I am really doing what  you propose in #211998.
-
-###### Description of changes
-
-Added a new argument `neovimLuaRcContent` to the wrapper. If neither `neovimLuaRcContent` nor `neovimRcContent` is given the wrapper creates a init.lua file.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix #211998.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222907
-base-commit: 0654bfb1e43c28fb23028cfdb0f7004ad4361f7b
+ pkgs/applications/editors/neovim/wrapper.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index d61a2fe5e5a8..d27b24561a48 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -32,13 +32,24 @@ let
+     # set to false if you want to control where to save the generated config
+     # (e.g., in ~/.config/init.vim or project/.nvimrc)
+     , wrapRc ? true
+-    , neovimRcContent ? ""
++    , neovimRcContent ? null
++    , neovimLuaRcContent ? null
+     # entry to load in packpath
+     , packpathDirs
+     , ...
+   }:
++
++  # we can not have both, a lua and a vimL init file, at least one needs to be
++  # null
++  assert isNull neovimRcContent || isNull neovimLuaRcContent;
++
+   let
+ 
++    selectLua = isNull neovimRcContent;
++    initFileName = "init." + (if selectLua then "lua" else "vim");
++    rcContent = if !selectLua then neovimRcContent
++                else if isNull neovimLuaRcContent then "" else neovimLuaRcContent;
++
+     wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
+ 
+     commonWrapperArgs =
+@@ -66,7 +77,7 @@ let
+     finalMakeWrapperArgs =
+       [ "${neovim-unwrapped}/bin/nvim" "${placeholder "out"}/bin/nvim" ]
+       ++ [ "--set" "NVIM_SYSTEM_RPLUGIN_MANIFEST" "${placeholder "out"}/rplugin.vim" ]
+-      ++ lib.optionals wrapRc [ "--add-flags" "-u ${writeText "init.vim" neovimRcContent}" ]
++      ++ lib.optionals wrapRc [ "--add-flags" "-u ${writeText initFileName rcContent}" ]
+       ++ commonWrapperArgs
+       ;
+ 
