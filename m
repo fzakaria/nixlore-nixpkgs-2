@@ -1,27 +1,40 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: 1.2 -> 2023-03-20
-Date: Fri, 24 Mar 2023 09:42:14 +0000
-Message-ID: <222710.rc1147330272@nixpkgs.nixlore.dev>
-In-Reply-To: <222710.rc1147326465@nixpkgs.nixlore.dev>
-References: <222710@nixpkgs.nixlore.dev> <222710.rc1147326465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gauche: mark not broken on darwin
+Date: Fri, 24 Mar 2023 09:45:06 +0000
+Message-ID: <222871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222710#discussion_r1147330272
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222871
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
-> @@ -1,34 +1,69 @@
-> [...]
-> -  patches = [
-> -    ./q-painter-path.patch
-> +  cmakeFlags = [
-> +    "-DBUILD_QT6=1"
->    ];
->  
-> +  # https://github.com/olive-editor/olive/issues/2200
-> +  patchPhase = ''
+###### Description of changes
 
-Or create an upstream patch and add that to `patches` ;)
+Not sure what changed since c1e35a4b63a379b3553fbd30855ed0c8098452bd but it seems to work now.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222871
+base-commit: 561e773904f763b27d4b8d34c2f63c4918f459a6
