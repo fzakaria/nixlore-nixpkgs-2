@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bluetooth-adapters: 0.15.2 -> 0.15.3
-Date: Fri, 24 Mar 2023 10:08:39 +0000
-Message-ID: <222157.merged.1679652519@nixpkgs.nixlore.dev>
-In-Reply-To: <222157@nixpkgs.nixlore.dev>
-References: <222157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
+Date: Fri, 24 Mar 2023 10:36:53 +0000
+Message-ID: <222229.rc1147401053@nixpkgs.nixlore.dev>
+In-Reply-To: <222229.patch.1910f7465bb3@nixpkgs.nixlore.dev>
+References: <222229@nixpkgs.nixlore.dev> <222229.patch.1910f7465bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222157
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#discussion_r1147401053
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbabb1431b2d5d10a1320de062b07e24c41bed48.
+> diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+> @@ -350,17 +365,25 @@ in
+> [...]
+> +            apply =
+> +              val:
+> +              let
+> +                from = "fonts.fontconfig.hinting.style";
+> +                val' = lib.removePrefix "hint" val;
+> +                warning = "The option `${from}` contains a deprecated value `${val}`. Use `${val'}` instead.";
+> +              in
+> +              lib.warnIf (lib.hasPrefix "hint") warning val';
+
+Sorry, should be `lib.hasPrefix "hint" val`
