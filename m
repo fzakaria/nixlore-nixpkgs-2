@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gloox: 1.0.24 -> 1.0.26
-Date: Fri, 24 Mar 2023 19:29:05 +0000
-Message-ID: <222571.merged.1679686145@nixpkgs.nixlore.dev>
-In-Reply-To: <222571@nixpkgs.nixlore.dev>
-References: <222571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.52.0 -> 1.52.1
+Date: Fri, 24 Mar 2023 19:29:37 +0000
+Message-ID: <222914.c1483309613@nixpkgs.nixlore.dev>
+In-Reply-To: <222914@nixpkgs.nixlore.dev>
+References: <222914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222571
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222914#issuecomment-1483309613
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f64fbef7f06a149783f80976a736f6fb4005e9f.
+Result of `nixpkgs-review pr 222914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- golangci-lint
+- vimPlugins.vim-go
