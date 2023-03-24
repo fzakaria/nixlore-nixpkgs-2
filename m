@@ -1,15 +1,43 @@
-From: "tksldk" <tksldk@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Curl tailmatch noproxy fix
+Subject: [PATCH 019/100] firefox-unwrapped: 100.0.2- -> 101.0
 Date: Fri, 24 Mar 2023 16:16:00 +0000
-Message-ID: <222909.closed.1679674560@nixpkgs.nixlore.dev>
+Message-ID: <222909.patch.30a54aec0990@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/30a54aec0990b0efc628214e12814f74f014efa1
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://www.mozilla.org/en-US/firefox/101.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2022-20/
+
+Fixes: CVE-2022-31736, CVE-2022-31737, CVE-2022-31738, CVE-2022-31739,
+       CVE-2022-31740, CVE-2022-31741, CVE-2022-31742, CVE-2022-31743,
+       CVE-2022-31744, CVE-2022-31745, CVE-2022-1919, CVE-2022-31747,
+       CVE-2022-31748
+(cherry picked from commit 332711833d9db8063d331590b0bb69dbb55643e2)
+---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 63c299428843..e3ca9557494c 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    version = "100.0.2";
++    version = "101.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "6d9922e35e496fa63833ba03d1466e075287e40e50854ddc4f4a2036d9c7ca1f35c03bc6f708a3c469e0ec3b389b3346ac754bb84df0fecb86955fc21c05e00f";
++      sha512 = "fffe7e0940c1443fcdc5b205677764cb4e04b29f33fcfafb2857d383700584f309806b81fc4989efb56cc12a3cca1ff7d451b647050c43e98777b5c952ed5d56";
+     };
+ 
+     meta = {
