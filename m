@@ -1,15 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyrr: 0.10.3 -> unstable-2022-07-22
-Date: Fri, 24 Mar 2023 18:46:59 +0000
-Message-ID: <221879.c1483260959@nixpkgs.nixlore.dev>
-In-Reply-To: <221879@nixpkgs.nixlore.dev>
-References: <221879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gscreenshot: init at 3.4.0
+Date: Fri, 24 Mar 2023 19:12:24 +0000
+Message-ID: <221692.rc1147968358@nixpkgs.nixlore.dev>
+In-Reply-To: <221692.rc1147912194@nixpkgs.nixlore.dev>
+References: <221692@nixpkgs.nixlore.dev> <221692.rc1147912194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221879#issuecomment-1483260959
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221692#discussion_r1147968358
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, another issue. I'll try to bisect it. EDIT: Couldn't reproduce, seems to be fine
+> diff --git a/pkgs/applications/graphics/gscreenshot/default.nix b/pkgs/applications/graphics/gscreenshot/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +      slop
+> +      xclip
+> +    ] ++ (with python3Packages; [
+> +      pillow
+> +      pygobject3
+> +      setuptools
+> +      (lib.optional (!waylandSupport) xlib) # not needed for wayland build
+> +    ]);
+
+There was a much simpler way to write it, I was being silly. Thanks for pointing it out!
