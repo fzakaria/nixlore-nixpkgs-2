@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] redis: 7.0.9 -> 7.0.10
-Date: Fri, 24 Mar 2023 22:08:57 +0000
-Message-ID: <222400.c1483486771@nixpkgs.nixlore.dev>
-In-Reply-To: <222400@nixpkgs.nixlore.dev>
-References: <222400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: set 'meta.mainProgram'
+Date: Fri, 24 Mar 2023 23:19:56 +0000
+Message-ID: <222089.c1483569349@nixpkgs.nixlore.dev>
+In-Reply-To: <222089@nixpkgs.nixlore.dev>
+References: <222089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222400#issuecomment-1483486771
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222089#issuecomment-1483569349
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build redis
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/878
