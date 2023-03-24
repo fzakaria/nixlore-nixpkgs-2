@@ -1,21 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Implement two NixOS options to control the xdg-user-dirs in a better way
-Date: Fri, 24 Mar 2023 15:58:17 +0000
-Message-ID: <222904.c1483040891@nixpkgs.nixlore.dev>
-In-Reply-To: <222904@nixpkgs.nixlore.dev>
-References: <222904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: init at 0.8.0
+Date: Fri, 24 Mar 2023 15:58:48 +0000
+Message-ID: <222580.c1483041725@nixpkgs.nixlore.dev>
+In-Reply-To: <222580@nixpkgs.nixlore.dev>
+References: <222580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222904#issuecomment-1483040891
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222580#issuecomment-1483041725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> default directories as per xdg-dirs spec are ignored
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I doubt that it is the case. Most likely, `xdg-user-dirs-update` already wrote to `~/.config/user-dirs.dirs` so further changes to the defaults will be ignored, as expected by xdg-user-dirs.
-
-> I am sure that eval statement actually writes out the directories.
-
-No, it just looks up the directory in the user config and prints it out. The desktop is special cased just to print a different default value when not found in the config.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/877
