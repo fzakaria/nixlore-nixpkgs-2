@@ -1,62 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse.plugins.matrix-synapse-ldap3: add patch to read password from file, adopt into c3d2 team
-Date: Fri, 24 Mar 2023 00:53:30 +0000
-Message-ID: <222819.patch.2df04eae4dfa@nixpkgs.nixlore.dev>
-In-Reply-To: <222819@nixpkgs.nixlore.dev>
-References: <222819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: 1.39.1 -> 1.40.1
+Date: Fri, 24 Mar 2023 01:01:04 +0000
+Message-ID: <222820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222819/commits/2df04eae4dfa9664a2af9898c6978ced5dd1d5a2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222820
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/plugins/ldap3.nix | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/matrix-synapse/plugins/ldap3.nix b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
-index 22c187059cb9..b29dc21422e9 100644
---- a/pkgs/servers/matrix-synapse/plugins/ldap3.nix
-+++ b/pkgs/servers/matrix-synapse/plugins/ldap3.nix
-@@ -1,4 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, ldap3, ldaptor, matrix-synapse, pytestCheckHook, service-identity, setuptools, twisted }:
-+{ lib
-+, buildPythonPackage
-+, fetchpatch
-+, fetchPypi
-+, ldap3
-+, ldaptor
-+, matrix-synapse
-+, pytestCheckHook
-+, service-identity
-+, setuptools
-+, twisted
-+}:
- 
- buildPythonPackage rec {
-   pname = "matrix-synapse-ldap3";
-@@ -10,6 +21,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-s4jZVpNIbu9pra79D9noRGPVL+F7AhSgDvyqZptzy3Q=";
-   };
- 
-+  patches = [
-+    # add support to read bind_password from file
-+    (fetchpatch {
-+      url = "https://github.com/matrix-org/matrix-synapse-ldap3/commit/c65e8cbd27a5cd935ce12e7c4b92143cdf795c86.patch";
-+      sha256 = "sha256-0g150TW631cuupSRECXL9A261nj45HclDkHBUbKT7jE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [ service-identity ldap3 twisted ];
-@@ -22,6 +41,6 @@ buildPythonPackage rec {
-     description = "LDAP3 auth provider for Synapse";
-     homepage = "https://github.com/matrix-org/matrix-synapse-ldap3";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ ] ++ teams.c3d2.members;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222820
+base-commit: 17aa990a542a97ea54a0b3d2fc5890a6ce952602
