@@ -1,41 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] python310Packages.dissect: 3.4 -> 3.5
-Date: Fri, 24 Mar 2023 21:31:48 +0000
-Message-ID: <222955.patch.8e174bb3a0b9@nixpkgs.nixlore.dev>
-In-Reply-To: <222955@nixpkgs.nixlore.dev>
-References: <222955@nixpkgs.nixlore.dev>
+Subject: Re: Mullvad GUI no longer works after ce546c7
+Date: Fri, 24 Mar 2023 21:32:58 +0000
+Message-ID: <222952.c1483429717@nixpkgs.nixlore.dev>
+In-Reply-To: <222952@nixpkgs.nixlore.dev>
+References: <222952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222955/commits/8e174bb3a0b9068e062f6435f350b9b157ff96c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222952#issuecomment-1483429717
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.5
----
- pkgs/development/python-modules/dissect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is there a reason you're installing both the `mullvad` and `mullvad-vpn` packages?
+> 
+> The `mullvad` package only provides the `mullvad` CLI binary, while `mullvad-vpn` provides the `mullvad` CLI binary _and_ the `mullvad-vpn` GUI binary (i.e. `mullvad-vpn` provides both the CLI and GUI tools you'd want to use, so there's no need to install the CLI-only package).
+> 
+> Please remove `mullvad` from your packages list, and everything will work again.
+> 
+> The problem arises because `mullvad-vpn` is packaged based on the `.deb` file Mullvad publishes, while `mullvad` is packaged from their source.
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 59db158b6636..38ec652082d7 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.4";
-+  version = "3.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+t6v553lP9NEimNlp48NQ+6dpIOrgfZ1FU3LNJF44YY=";
-+    hash = "sha256-fprB+TPwtGpRcG6pkAWHsttjxTbFmmm96DguMh7f+18=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Ok, I thought they were two complementary packages. I didn't realize that one package was a superset of the other.
+
+I am new to Nix world, I suppose there is no way to mark these two packages as conflicting? I guess there is no harm in having them both installed, other than this particular problem.
