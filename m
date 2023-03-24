@@ -1,15 +1,15 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mullvad GUI no longer works after ce546c7
-Date: Fri, 24 Mar 2023 21:32:59 +0000
-Message-ID: <222952.closed.1679693579@nixpkgs.nixlore.dev>
-In-Reply-To: <222952@nixpkgs.nixlore.dev>
-References: <222952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfsUnstable: make it compatible again with 6.2.8 and potentially 6.3
+Date: Fri, 24 Mar 2023 21:33:27 +0000
+Message-ID: <222946.c1483430512@nixpkgs.nixlore.dev>
+In-Reply-To: <222946@nixpkgs.nixlore.dev>
+References: <222946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222952
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222946#issuecomment-1483430512
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm running with it on x86_64-linux with 6.2.8 kernel at the moment, just fine.
