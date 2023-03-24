@@ -1,12 +1,12 @@
 From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Fri, 24 Mar 2023 06:08:30 +0000
-Message-ID: <221129.rc1147155312@nixpkgs.nixlore.dev>
-In-Reply-To: <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev> <221129.patch.7380f2c3ce14@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 06:09:21 +0000
+Message-ID: <221129.rc1147155769@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.rc1145237582@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.rc1145237582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1147155312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1147155769
 X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    extraMeta = {
 > +      branch = lib.versions.majorMinor version;
-> +      maintainers = with lib.maintainers; [ ionutnechita ];
+> +      maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault atemu ];
 
-I added on me for maintainers.
+This has been resolved.
