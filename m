@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 21.1.0 -> 21.1.1
-Date: Fri, 24 Mar 2023 14:02:00 +0000
-Message-ID: <222661.merged.1679666520@nixpkgs.nixlore.dev>
-In-Reply-To: <222661@nixpkgs.nixlore.dev>
-References: <222661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
+Date: Fri, 24 Mar 2023 14:02:08 +0000
+Message-ID: <222744.rc1147622049@nixpkgs.nixlore.dev>
+In-Reply-To: <222744.rc1147579303@nixpkgs.nixlore.dev>
+References: <222744@nixpkgs.nixlore.dev> <222744.rc1147579303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222661
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1147622049
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01ad583db56f89274faba1319ef81eefdacef84c.
+> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    pkg-config
+> +    libuv
+> +    libX11
+> +    libXi
+> +    libyaml
+> +    luajit
+> +    udev
+> +  ];
+
+Done :)
