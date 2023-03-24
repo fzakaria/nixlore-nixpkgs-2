@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/woodpecker: refactor to multi-agents setup
-Date: Thu, 23 Mar 2023 21:33:43 +0000
-Message-ID: <221877.c1481942622@nixpkgs.nixlore.dev>
-In-Reply-To: <221877@nixpkgs.nixlore.dev>
-References: <221877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: add wrapGAppsHook
+Date: Fri, 24 Mar 2023 01:56:23 +0000
+Message-ID: <221768.c1482143600@nixpkgs.nixlore.dev>
+In-Reply-To: <221768@nixpkgs.nixlore.dev>
+References: <221768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221877#issuecomment-1481942622
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221768#issuecomment-1482143600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should take care of the failure in the NixOS manual build.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1979
