@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryzenadj: 0.12.0 -> 0.13.0
-Date: Fri, 24 Mar 2023 03:23:56 +0000
-Message-ID: <222824.merged.1679628236@nixpkgs.nixlore.dev>
-In-Reply-To: <222824@nixpkgs.nixlore.dev>
-References: <222824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.latest: 520.56.06 -> 530.41.03
+Date: Fri, 24 Mar 2023 03:26:35 +0000
+Message-ID: <222834.c1482198363@nixpkgs.nixlore.dev>
+In-Reply-To: <222834@nixpkgs.nixlore.dev>
+References: <222834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834#issuecomment-1482198363
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0c6f99c9123085360ddb390677d6f420c529497.
+Oops, duplicate of https://github.com/NixOS/nixpkgs/pull/222762
