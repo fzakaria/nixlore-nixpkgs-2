@@ -1,27 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: init at 0.8.0
-Date: Fri, 24 Mar 2023 23:41:43 +0000
-Message-ID: <222580.rc1148146494@nixpkgs.nixlore.dev>
-In-Reply-To: <222580.rc1145371267@nixpkgs.nixlore.dev>
-References: <222580@nixpkgs.nixlore.dev> <222580.rc1145371267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2023a -> 2023b
+Date: Fri, 24 Mar 2023 23:46:52 +0000
+Message-ID: <222895.r1357573961@nixpkgs.nixlore.dev>
+In-Reply-To: <222895@nixpkgs.nixlore.dev>
+References: <222895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222580#discussion_r1148146494
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222895#pullrequestreview-1357573961
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zf/default.nix b/pkgs/tools/misc/zf/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "zf";
-> +  version = "0.8.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "natecraddock";
-> +    repo = pname;
-> +    rev = version;
+Approved.
 
-I thought this format prevents branches from being used instead of tags.
+LGTM. Built successfully for:
+```
+nix-build -A tzdata -A pkgsi686Linux.tzdata -A pkgsCross.mingw32.tzdata -A pkgsCross.mingwW64.tzdata -A pkgsCross.aarch64-multiplatform.tzdata
+```
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
