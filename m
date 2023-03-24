@@ -1,39 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.nvidiaPackages.latest: 520.56.06 -> 530.41.03
-Date: Fri, 24 Mar 2023 02:57:45 +0000
-Message-ID: <222834.patch.e2500cfab794@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nvidia: only set ibt=off for nvidia driver versions older than 530.41.03
+Date: Fri, 24 Mar 2023 02:57:46 +0000
+Message-ID: <222834.patch.9a30b45b4b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <222834@nixpkgs.nixlore.dev>
 References: <222834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834/commits/e2500cfab794458d0c611384fc3c72150d4749da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222834/commits/9a30b45b4b6c8936b5091820a9a3b0cbf7de90bb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 156bb150c5f7..a1ea578b726a 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -33,11 +33,11 @@ rec {
-   };
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 434931ccae5a..e7d5ae2fa465 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -463,7 +463,7 @@ in
+       ++ optional cfg.powerManagement.enable "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
+       ++ optional cfg.open "nvidia.NVreg_OpenRmEnableUnsupportedGpus=1"
+       # proprietary driver is not compiled with support for X86_KERNEL_IBT
+-      ++ optional (!cfg.open && config.boot.kernelPackages.kernel.kernelAtLeast "6.2") "ibt=off";
++      ++ optional (!cfg.open && config.boot.kernelPackages.kernel.kernelAtLeast "6.2" && versionOlder nvidia_x11.version "530.41.03") "ibt=off";
  
-   latest = selectHighestVersion production (generic {
--    version = "520.56.06";
--    sha256_64bit = "sha256-UWdLAL7Wdm7EPUHKhNGNaTkGI0+FUZBptqNB92wRPEY=";
--    openSha256 = "sha256-miIxF/0fA7v8fU+oh/mx0DRqJdPBzmz14IqgPWJQeKU=";
--    settingsSha256 = "sha256-NeT3tb7NGicKHnNkuOwbte6BJsP1bUzPSE+TXnevCAM=";
--    persistencedSha256 = "sha256-3nWtnwpLaal3ty8GNMFa4zeonT8nKpYs6DIgsAq9+84=";
-+    version = "530.41.03";
-+    sha256_64bit = "sha256-riehapaMhVA/XRYd2jQ8FgJhKwJfSu4V+S4uoKy3hLE=";
-+    openSha256 = "sha256-etbtw6LMRUcFoZC9EDDRrTDekV8JFRYmkp3idLaMk5g=";
-+    settingsSha256 = "sha256-8KB6T9f+gWl8Ni+uOyrJKiiH5mNx9eyfCcW/RjPTQQA=";
-+    persistencedSha256 = "sha256-zrstlt/0YVGnsPGUuBbR9ULutywi2wNDVxh7OhJM7tM=";
-   });
- 
-   beta = selectHighestVersion latest (generic {
+     services.udev.extraRules =
+       ''
