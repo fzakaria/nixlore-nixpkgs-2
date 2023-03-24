@@ -1,27 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.scalr: init at 1.0.4
-Date: Fri, 24 Mar 2023 11:53:21 +0000
-Message-ID: <222376.c1482682264@nixpkgs.nixlore.dev>
-In-Reply-To: <222376@nixpkgs.nixlore.dev>
-References: <222376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
+Date: Fri, 24 Mar 2023 12:01:32 +0000
+Message-ID: <222229.c1482691141@nixpkgs.nixlore.dev>
+In-Reply-To: <222229@nixpkgs.nixlore.dev>
+References: <222229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222376#issuecomment-1482682264
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#issuecomment-1482691141
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I messaged Scalr via one of my contacts there from work and asked if they would consider publishing to TFC. 
+Actually, turns out there is a bit more context in https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337.
 
-Until we have an answer about this I don't see that we need to discuss anything TBH, if it does get added to the registry then there really isn't any reason to make changes here.
+So the commit message could be something like:
 
-That said I will comment on two things:
+```
+nixos/fontconfig: Change default antialiasing style to greyscale instead of subpixel
 
-> One would be to split the fat providers.json into one JSON per provider + a builtins.readDir to load them all.
+fontconfig before version 2.14.1 was apparently implicitly not using subpixel antialiasing. The fontconfig NixOS module deviated from this, using subpixel antialiasing with `rgb` layout by default.
+In fontconfig 2.14.1, subpixel antialiasing was inadvertently enabled as the default: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/2b6afa02ab2b7dd3796a48cf47896c4c6de4d6ba
+According to https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337, that deviates from GNOME/GTK’s defaults, which resulted in apps taking the settings directly from fontconfig (e.g. Firefox) from diverging from GNOME programs.
+The change was subsequently reverted in 2.14.2, choosing the greyscale antialiasing explicitly: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/030759b74f5b3ce7fab6d17bbda6377444e82841
+Let’s reflect this default setting in the NixOS module.
+```
 
-I've thought about this before. I've found make changes across all of the providers to be very easy with everything in one file, I'd be strongly opposed to splitting it up.
-
-> See how each provider can expose an updateScript, so we don't have to maintain our own github actions script.
-
-The action just runs all of the updateScripts at once.
+And yeah, the subpixel thing probably deserves release notes mention.
