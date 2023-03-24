@@ -1,39 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.twitterapi: add changelog to meta
-Date: Fri, 24 Mar 2023 07:33:54 +0000
-Message-ID: <222856.patch.aae1b60ebb09@nixpkgs.nixlore.dev>
-In-Reply-To: <222856@nixpkgs.nixlore.dev>
-References: <222856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxify: 0.0.8 -> 0.0.9
+Date: Fri, 24 Mar 2023 07:37:05 +0000
+Message-ID: <222854.c1482377010@nixpkgs.nixlore.dev>
+In-Reply-To: <222854@nixpkgs.nixlore.dev>
+References: <222854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222856/commits/aae1b60ebb095b49d974a350e45006a017280a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222854#issuecomment-1482377010
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twitterapi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 222854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/twitterapi/default.nix b/pkgs/development/python-modules/twitterapi/default.nix
-index a851886623ef..72185f243bed 100644
---- a/pkgs/development/python-modules/twitterapi/default.nix
-+++ b/pkgs/development/python-modules/twitterapi/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "geduldig";
-     repo = "TwitterAPI";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-4Z8XfgRhQXawCvaXM+kyMO3fejvXIF2LgVdmfXDDqIA=";
-   };
- 
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python wrapper for Twitter's REST and Streaming APIs";
-     homepage = "https://github.com/geduldig/TwitterAPI";
-+    changelog = "https://github.com/geduldig/TwitterAPI/blob/v${version}/CHANGE.log";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+  1 package built:
+
+- proxify
