@@ -1,17 +1,15 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-leptos: init at 0.1.8
-Date: Thu, 23 Mar 2023 14:31:05 +0000
-Message-ID: <215400.r1354755491@nixpkgs.nixlore.dev>
-In-Reply-To: <215400@nixpkgs.nixlore.dev>
-References: <215400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Rust sysroot
+Date: Fri, 24 Mar 2023 05:45:00 +0000
+Message-ID: <215408.merged.1679636700@nixpkgs.nixlore.dev>
+In-Reply-To: <215408@nixpkgs.nixlore.dev>
+References: <215408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215400#pullrequestreview-1354755491
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I started working on this PR myself without first checking is someone has made one already. I left some `darwin` related comments as it's the platform I use myself.
+Merged into master as 6085b3b7f76c8be200a22c449f39b89ed513de24.
