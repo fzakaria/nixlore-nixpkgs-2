@@ -1,46 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tksldk" <tksldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] webkitgtk: 2.36.2 -> 2.36.3
-Date: Fri, 24 Mar 2023 16:16:18 +0000
-Message-ID: <222909.patch.2e0d2fe6a03b@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #175760 from NixOS/backport-175729-to-release-21.11
+Date: Fri, 24 Mar 2023 16:16:19 +0000
+Message-ID: <222909.patch.bce6d15455f8@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/2e0d2fe6a03ba55326ff09bd7da531e3a5efdbd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/bce6d15455f8c15c9ef511368947e7ef789c5316
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/05/28/webkitgtk2.36.3-released.html
-https://webkitgtk.org/security/WSA-2022-0005.html
-
-Fixes: CVE-2022-26700, CVE-2022-26709, CVE-2022-26717, CVE-2022-26716,
-       CVE-2022-26719, CVE-2022-30293, CVE-2022-30294
-(cherry picked from commit 5e92d30497c662a40432e3c9d5e3a8f866fdb57c)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index c4991417b71d..e31a4e3d7879 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -66,7 +66,7 @@ assert enableGeoLocation -> geoclue2 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.36.2";
-+  version = "2.36.3";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "/pO920oCwONvkm77boHSiv0oi4gk9sXPanXPQCKOAI4=";
-+    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+[nixlore: commit bce6d15455f8c15c9ef511368947e7ef789c5316 is a merge and has no patch of its own.]
