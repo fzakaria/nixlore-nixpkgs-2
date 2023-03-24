@@ -1,38 +1,38 @@
-From: "q60" <q60@users.noreply.github.com>
+From: "Kira" <llathasa@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetch-scm: 0.1.5 -> 0.1.6
-Date: Fri, 24 Mar 2023 06:58:55 +0000
-Message-ID: <222850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetch-scm: 0.1.5 -> 0.1.6
+Date: Fri, 24 Mar 2023 06:58:56 +0000
+Message-ID: <222850.patch.396157ef673b@nixpkgs.nixlore.dev>
+In-Reply-To: <222850@nixpkgs.nixlore.dev>
+References: <222850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222850/commits/396157ef673b6e0aee669853418d4d343cda8639
 X-GitHub-Login: q60
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222850
-base-commit: 0b0ecbea849253f0588b1553e40fd717050bce39
+ pkgs/tools/misc/fetch-scm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fetch-scm/default.nix b/pkgs/tools/misc/fetch-scm/default.nix
+index cd8026c19298..3e8a3e63e80a 100644
+--- a/pkgs/tools/misc/fetch-scm/default.nix
++++ b/pkgs/tools/misc/fetch-scm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fetch-scm";
+-  version = "0.1.5";
++  version = "0.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "KikyTokamuro";
+     repo = "fetch.scm";
+     rev = "v${version}";
+-    sha256 = "sha256-H89VCNAYnTwVEqyInATvLHIB7ioe2zvIGTAM2MUo7+g=";
++    sha256 = "sha256-WdYi8EVxQ6xPtld8JyZlUmgpxroevBehtkRANovMh2E=";
+   };
+ 
+   dontBuild = true;
