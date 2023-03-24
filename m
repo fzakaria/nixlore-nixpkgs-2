@@ -1,18 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snappy: 1.1.9 -> 1.1.10
-Date: Fri, 24 Mar 2023 10:16:46 +0000
-Message-ID: <221215.c1482564003@nixpkgs.nixlore.dev>
-In-Reply-To: <221215@nixpkgs.nixlore.dev>
-References: <221215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-03-16
+Date: Fri, 24 Mar 2023 10:23:14 +0000
+Message-ID: <221461.c1482572048@nixpkgs.nixlore.dev>
+In-Reply-To: <221461@nixpkgs.nixlore.dev>
+References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221215#issuecomment-1482564003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461#issuecomment-1482572048
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, this broke x86_64-darwin build:
-https://hydra.nixos.org/build/213305017
-
-It's part of PR #221461
+@stigtsp: can you look at perl (test) regressions stemming from removal of weak password-hashing algorithms?  (you're in `lib.teams.perl.members`)  In particular I didn't immediately see what to do about https://hydra.nixos.org/build/213476142 (same for all platforms)
