@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: 24.0.10 -> 24.0.11, 25.0.4 -> 25.0.5
-Date: Fri, 24 Mar 2023 21:01:54 +0000
-Message-ID: <222930.merged.1679691714@nixpkgs.nixlore.dev>
-In-Reply-To: <222930@nixpkgs.nixlore.dev>
-References: <222930@nixpkgs.nixlore.dev>
+Subject: Re: Mullvad GUI no longer works after ce546c7
+Date: Fri, 24 Mar 2023 21:05:06 +0000
+Message-ID: <222952.c1483405082@nixpkgs.nixlore.dev>
+In-Reply-To: <222952@nixpkgs.nixlore.dev>
+References: <222952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222930
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222952#issuecomment-1483405082
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e4e45290e8a0e178642ae2414de558ecca0041a.
+Is there a reason you're installing both the `mullvad` and `mullvad-vpn` packages?
+
+The `mullvad` package only provides the `mullvad` CLI binary, while `mullvad-vpn` provides the `mullvad` CLI binary _and_ the `mullvad-vpn` GUI binary (i.e. `mullvad-vpn` provides both the CLI and GUI tools you'd want to use, so there's no need to install the CLI-only package).
+
+Please remove `mullvad` from your packages list, and everything will work again.
+
+The problem arises because `mullvad-vpn` is packaged based on the `.deb` file Mullvad publishes, while `mullvad` is packaged from their source.
