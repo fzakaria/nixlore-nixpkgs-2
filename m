@@ -1,32 +1,38 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] link-grammar: not broken on darwin
-Date: Fri, 24 Mar 2023 07:59:07 +0000
-Message-ID: <222861.patch.304c2c58ea34@nixpkgs.nixlore.dev>
-In-Reply-To: <222861@nixpkgs.nixlore.dev>
-References: <222861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildkit: 0.11.4 -> 0.11.5
+Date: Fri, 24 Mar 2023 08:12:08 +0000
+Message-ID: <222862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222861/commits/304c2c58ea34bdbf1d1d7f892e0038d1531feb03
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222862
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was marked broken in a tree-wide update some time ago. It builds
-and seems to start just fine now.
----
- pkgs/tools/text/link-grammar/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/text/link-grammar/default.nix b/pkgs/tools/text/link-grammar/default.nix
-index 28cd894393ee..0406c41d1a88 100644
---- a/pkgs/tools/text/link-grammar/default.nix
-+++ b/pkgs/tools/text/link-grammar/default.nix
-@@ -54,7 +54,6 @@ link-grammar = stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "A Grammar Checking library";
-     homepage = "https://www.abisource.com/projects/link-grammar/";
-     changelog = "https://github.com/opencog/link-grammar/blob/link-grammar-${version}/ChangeLog";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222862
+base-commit: d4660b45bc031d98cecd233babf1df7f6d64b65e
