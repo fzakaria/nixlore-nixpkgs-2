@@ -1,47 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.trimesh: execute minimal test
-Date: Fri, 24 Mar 2023 20:58:29 +0000
-Message-ID: <222951.patch.96200c5e43b1@nixpkgs.nixlore.dev>
-In-Reply-To: <222951@nixpkgs.nixlore.dev>
-References: <222951@nixpkgs.nixlore.dev>
+Subject: Mullvad GUI no longer works after ce546c7
+Date: Fri, 24 Mar 2023 20:59:10 +0000
+Message-ID: <222952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222951/commits/96200c5e43b108748568e87e2e844066229b083e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222952
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+### Describe the bug
+Due to a discrepancy between mullvad and mullvad-vpn package versions, Mullvad VPN GUI refuses to connect and displays an error advising to restart the application. Restarting the application doesn't help, btw.
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index bc14617c0082..185a8a4fdf67 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , setuptools
- , numpy
-+, lxml
- }:
- 
- buildPythonPackage rec {
-@@ -19,9 +20,13 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ numpy ];
- 
--  # tests are not included in pypi distributions and would require lots of
--  # optional dependencies
--  doCheck = false;
-+  nativeCheckInputs = [ lxml ];
-+
-+  checkPhase = ''
-+    # Disable test_load because requires loading models which aren't part of the tarball
-+    substituteInPlace tests/test_minimal.py --replace "test_load" "disable_test_load"
-+    python tests/test_minimal.py
-+  '';
- 
-   pythonImportsCheck = [ "trimesh" ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `mullvad` and `mullvad-vpn` packages
+2. `sudo systemctl start mullvad-daemon`
+3. Run `mullvad-gui` and attempt to connect
+
+### Expected behavior
+Mullvad GUI should allow me to connect to their servers.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/660911/227638045-90d17437-983a-4646-a3ce-e2daa341d49d.png)
+
+### Additional context
+Tracking nixos-unstable
+UI displays an error: "App is out of sync" "Please quit and restart the app"
+mullvad version 2023.2
+mullvad-vpn version 2023.1
+
+### Notify maintainers
+@Br1ght0ne @ymarkus @ataraxiasjel @cole-h 
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.7, NixOS, 23.05 (Stoat), 23.05pre466479.19cf008bb18`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222952
