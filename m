@@ -1,15 +1,27 @@
-From: "2gn" <2gn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fls: init at 2022-10-25
-Date: Fri, 24 Mar 2023 09:38:49 +0000
-Message-ID: <222870.c1482512754@nixpkgs.nixlore.dev>
-In-Reply-To: <222870@nixpkgs.nixlore.dev>
-References: <222870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olive-editor: 1.2 -> 2023-03-20
+Date: Fri, 24 Mar 2023 09:40:38 +0000
+Message-ID: <222710.rc1147328677@nixpkgs.nixlore.dev>
+In-Reply-To: <222710.rc1147326465@nixpkgs.nixlore.dev>
+References: <222710@nixpkgs.nixlore.dev> <222710.rc1147326465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222870#issuecomment-1482512754
-X-GitHub-Login: 2gn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222710#discussion_r1147328677
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #218262
+> diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
+> @@ -1,34 +1,69 @@
+> [...]
+> -  patches = [
+> -    ./q-painter-path.patch
+> +  cmakeFlags = [
+> +    "-DBUILD_QT6=1"
+>    ];
+>  
+> +  # https://github.com/olive-editor/olive/issues/2200
+> +  patchPhase = ''
+
+Yes.  (and thus without the `runHook` lines)
