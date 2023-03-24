@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioopenexchangerates: 0.4.1 -> 0.4.2
-Date: Fri, 24 Mar 2023 08:43:48 +0000
-Message-ID: <222865.c1482444136@nixpkgs.nixlore.dev>
-In-Reply-To: <222865@nixpkgs.nixlore.dev>
-References: <222865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedog: 0.9.9 -> 0.9.11
+Date: Fri, 24 Mar 2023 08:48:11 +0000
+Message-ID: <222806.merged.1679647691@nixpkgs.nixlore.dev>
+In-Reply-To: <222806@nixpkgs.nixlore.dev>
+References: <222806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222865#issuecomment-1482444136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222806
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.openexchangerates
-- python310Packages.aioopenexchangerates
-- python311Packages.aioopenexchangerates
+Merged into master as 6c79e12046ff30bea832b02fd50410da8e05b23b.
