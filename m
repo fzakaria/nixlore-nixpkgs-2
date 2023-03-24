@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimer: 4.0.0 -> 4.1.0
-Date: Fri, 24 Mar 2023 19:27:28 +0000
-Message-ID: <222551.merged.1679686048@nixpkgs.nixlore.dev>
-In-Reply-To: <222551@nixpkgs.nixlore.dev>
-References: <222551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] redis: 7.0.9 -> 7.0.10
+Date: Fri, 24 Mar 2023 22:08:21 +0000
+Message-ID: <222400.r1357496876@nixpkgs.nixlore.dev>
+In-Reply-To: <222400@nixpkgs.nixlore.dev>
+References: <222400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222400#pullrequestreview-1357496876
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b44f35c6ab486635172f21366db495dacf2b742e.
+nixpkgs-review shows no new failure on x86_64, tests succeed.
+
+The OfBorg failure is caused by the same test than before d257e262760cd181debf0a56d40b6f0192a55f9d / https://github.com/redis/redis/issues/11868
+
+The patch was likely not good enough?
