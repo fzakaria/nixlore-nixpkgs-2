@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
-Date: Fri, 24 Mar 2023 21:43:38 +0000
-Message-ID: <221851.c1483448040@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 21:47:04 +0000
+Message-ID: <221851.c1483454312@nixpkgs.nixlore.dev>
 In-Reply-To: <221851@nixpkgs.nixlore.dev>
 References: <221851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#issuecomment-1483448040
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#issuecomment-1483454312
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And Synapse feels hugely faster!
+Oof, how did I not think of this case sorry! :facepalm: 
+
+Will fix that later :)
