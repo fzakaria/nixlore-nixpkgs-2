@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "necauqua" <necauqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/hidpi: remove
-Date: Fri, 24 Mar 2023 06:59:56 +0000
-Message-ID: <222236.c1482342288@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 07:05:10 +0000
+Message-ID: <222236.c1482346965@nixpkgs.nixlore.dev>
 In-Reply-To: <222236@nixpkgs.nixlore.dev>
 References: <222236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1482342288
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222236#issuecomment-1482346965
+X-GitHub-Login: necauqua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I honestly don't see where I was "dismissive" or "protective". All I ever said "in defense" of this option is that it shouldn't be inverted, which is still accurate - it was supposed to make things better for high density displays, and will definitely make things _worse_ for low density ones. Also, this change was never "advertised" as a fix for anything - it's a refactor that specifically _wasn't_ trying to change anyone's configuration in observable ways.
+Sure.
+> specifically wasn't trying to change anyone's configuration in observable ways
+
+this part failed spectacularly though.
+
+Anyway, as I said, all I wanted is to clarify the reasoning (which might be flawed from your point of view or you might not see it, but it's just what I though at that time) - and so I did, I am not going to continue this conversation; thanks for your contribution.
