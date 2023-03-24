@@ -1,19 +1,40 @@
-From: "rafal1137" <rafal1137@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
-Date: Fri, 24 Mar 2023 11:00:32 +0000
-Message-ID: <222633.c1482618876@nixpkgs.nixlore.dev>
-In-Reply-To: <222633@nixpkgs.nixlore.dev>
-References: <222633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librep: fix darwin build
+Date: Fri, 24 Mar 2023 11:04:06 +0000
+Message-ID: <222880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#issuecomment-1482618876
-X-GitHub-Login: rafal1137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222880
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiled the package and it was running on my NixOS VM.
-And as VM hadrware specs were it was running decent.
-Here is some screenshots:
-![nixos_1](https://user-images.githubusercontent.com/2415096/227503782-d12ae2b3-ba5c-4864-87ed-11960c104cff.png)
-![nixos_2](https://user-images.githubusercontent.com/2415096/227503828-5ccaf85d-24c6-4a27-b068-6aed7f375ba6.png)
+###### Description of changes
+
+Functions coming from ctype.h get inlines, but are not static when compiling this with clang. This causes duplicates when linking. Force an older gnu standard to prevent the issue.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222880
+base-commit: a119bfc80d1279727a1c41ba14c2f2e1abca22c9
