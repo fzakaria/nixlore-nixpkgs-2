@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add corepack-wrappers
-Date: Tue, 07 Mar 2023 23:18:03 +0000
-Message-ID: <179376.c1459015599@nixpkgs.nixlore.dev>
-In-Reply-To: <179376@nixpkgs.nixlore.dev>
-References: <179376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noisetorch: 0.12.0 -> 0.12.2
+Date: Fri, 24 Mar 2023 10:08:53 +0000
+Message-ID: <179088.closed.1679652533@nixpkgs.nixlore.dev>
+In-Reply-To: <179088@nixpkgs.nixlore.dev>
+References: <179088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179376#issuecomment-1459015599
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob care to have a look? You're a suggested reviewer and nobody else commented. If you think this has merit I can rebase it.
+Closed without merging.
