@@ -1,40 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cairosvg: 2.6.0 -> 2.7.0
-Date: Fri, 24 Mar 2023 22:50:45 +0000
-Message-ID: <222966.patch.0f3c8f0e3cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <222966@nixpkgs.nixlore.dev>
-References: <222966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] space-station-14-launcher: init at 0.20.5
+Date: Fri, 24 Mar 2023 22:50:52 +0000
+Message-ID: <222941.c1483539606@nixpkgs.nixlore.dev>
+In-Reply-To: <222941@nixpkgs.nixlore.dev>
+References: <222941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222966/commits/0f3c8f0e3cd04224f0c21a05705b693657b32296
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222941#issuecomment-1483539606
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-27586.
+Since it its the init of the module and still a open PR you should merge the formating and space-station-14 init commits. You can do that with something like that.
 
-https://github.com/Kozea/CairoSVG/releases/tag/2.7.0
----
- pkgs/development/python-modules/cairosvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index a81aac5a3665..cc03fabcbc75 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "CairoSVG";
--  version = "2.6.0";
-+  version = "2.7.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1eyT6QEBs7boKqJF0FRu6bAWz9oLY0RnUVmDDYU9XQQ=";
-+    hash = "sha256-rE3HwdOLOhVxfbJjOjo4MBLgvmZMcnyRFjfmr2pJKTw=";
-   };
- 
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+The hash in git commit is the one of the commit you want ot amend to and the one in git rebase is the one before you changed anything in the git history.
+I just put in example values ^^
+```
+git commit --fixup amend:06b0cf0241f 
+git rebase -i --autosquash 33c9fd85e52
+```
