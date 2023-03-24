@@ -1,44 +1,46 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] jellyfin: fix permissions on state directory
-Date: Fri, 24 Mar 2023 16:16:17 +0000
-Message-ID: <222909.patch.df2c0dd42cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] webkitgtk: 2.36.2 -> 2.36.3
+Date: Fri, 24 Mar 2023 16:16:18 +0000
+Message-ID: <222909.patch.2e0d2fe6a03b@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/df2c0dd42cc66b91561aa12c82958833e1c08910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/2e0d2fe6a03ba55326ff09bd7da531e3a5efdbd1
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, all configuration and state data was accessible to all
-users on the system running jellyfin. This included user passwords in
-the Jellyfin database, as well as credentials for LDAP if configured.
-The exact set of accessible data depends on system configuration.
+https://webkitgtk.org/2022/05/28/webkitgtk2.36.3-released.html
+https://webkitgtk.org/security/WSA-2022-0005.html
 
-Thanks to Sofie Finnes Øvrelid for reporting this issue.
-
-Fixes: CVE-2022-32198
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
-(cherry picked from commit 7eab23d517cfd3a2e8d40e0d72cdb8fb0969bf9a)
+Fixes: CVE-2022-26700, CVE-2022-26709, CVE-2022-26717, CVE-2022-26716,
+       CVE-2022-26719, CVE-2022-30293, CVE-2022-30294
+(cherry picked from commit 5e92d30497c662a40432e3c9d5e3a8f866fdb57c)
 ---
- nixos/modules/services/misc/jellyfin.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-index b9d54f27edc2..bf65b314f10f 100644
---- a/nixos/modules/services/misc/jellyfin.nix
-+++ b/nixos/modules/services/misc/jellyfin.nix
-@@ -53,7 +53,10 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         StateDirectory = "jellyfin";
-+        StateDirectoryMode = "0700";
-         CacheDirectory = "jellyfin";
-+        CacheDirectoryMode = "0700";
-+        UMask = "0077";
-         ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
-         Restart = "on-failure";
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index c4991417b71d..e31a4e3d7879 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -66,7 +66,7 @@ assert enableGeoLocation -> geoclue2 != null;
  
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.36.2";
++  version = "2.36.3";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "/pO920oCwONvkm77boHSiv0oi4gk9sXPanXPQCKOAI4=";
++    sha256 = "sha256-cy/PjE7GRLjtKLRuu9fB66udngr+qb315dEnhq/EeNE=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
