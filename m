@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.5 -> 1.2.6
-Date: Fri, 24 Mar 2023 07:23:28 +0000
-Message-ID: <222835.c1482365857@nixpkgs.nixlore.dev>
-In-Reply-To: <222835@nixpkgs.nixlore.dev>
-References: <222835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: generalise showPlatforms
+Date: Fri, 24 Mar 2023 07:23:56 +0000
+Message-ID: <222792.c1482366627@nixpkgs.nixlore.dev>
+In-Reply-To: <222792@nixpkgs.nixlore.dev>
+References: <222792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222835#issuecomment-1482365857
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222792#issuecomment-1482366627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks! Would you also like to review these patchbay and session manager PRs? #222623 #222628
+I'm not the one introducing the output of the platforms in the error message. The pull requests I made are to fix obvious problems, like breaking nixpkgs-review. There are certainly edge cases that I didn't detect, and I clearly mentioned one of them in the first PR.
+
+@amjoseph-nixpkgs Maybe you'll want to fix this for static and cross builds, but if not, I'd suggest completely revert the commits beginning from @SuperSandro2000's.
