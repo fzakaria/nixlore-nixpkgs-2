@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: 0.28.5 -> 0.28.6
-Date: Fri, 24 Mar 2023 19:57:37 +0000
-Message-ID: <222729.merged.1679687857@nixpkgs.nixlore.dev>
-In-Reply-To: <222729@nixpkgs.nixlore.dev>
-References: <222729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxxy: 0.4.0 -> 0.5.1
+Date: Fri, 24 Mar 2023 19:57:45 +0000
+Message-ID: <222931.r1357347617@nixpkgs.nixlore.dev>
+In-Reply-To: <222931@nixpkgs.nixlore.dev>
+References: <222931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222729
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222931#pullrequestreview-1357347617
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35e6570a66fb7339685f801436aa4dda5fb936f2.
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
