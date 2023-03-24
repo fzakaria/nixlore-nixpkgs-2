@@ -1,43 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2023a -> 2023b
-Date: Fri, 24 Mar 2023 13:02:57 +0000
-Message-ID: <222895.patch.f0c809adfd66@nixpkgs.nixlore.dev>
-In-Reply-To: <222895@nixpkgs.nixlore.dev>
-References: <222895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psautohint: Disable flaky test_hashmap_old_version test
+Date: Fri, 24 Mar 2023 13:04:00 +0000
+Message-ID: <222731.c1482764595@nixpkgs.nixlore.dev>
+In-Reply-To: <222731@nixpkgs.nixlore.dev>
+References: <222731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222895/commits/f0c809adfd6635c1ddace0ea259127c137cd1a9e
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222731#issuecomment-1482764595
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mm.icann.org/pipermail/tz-announce/2023-March/000078.html
----
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index cde31c3a2e8f..68edd93fc98c 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2023a";
-+  version = "2023b";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--      hash = "sha256-oqJ+23r1o4TPzv2une+tan7SPz8s/a89U5TB6CmXELw=";
-+      hash = "sha256-m3j9Jk+VYR/ph6lXIUVs1arJ9V5pFb5KnKKZe8fODmw=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--      hash = "sha256-bczNJqE6S3HFPlc6C/MrmN5GeqMxa4Lf0l//22yfxGo=";
-+      hash = "sha256-EVSC47pm3LZRyI8s2nnFcQNqz5tjhzF41qBELNO+E9I=";
-     })
-   ];
- 
+Update with more information: It seems it's [a known issue](https://github.com/adobe-type-tools/afdko/issues/1678) in the upstream, so if nixpkgs is using the setup.py to pull in pytest-randomly, then this is going to be a consistant problem with this package. So I also disabled another test that the issue mentions as flaky
