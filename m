@@ -1,39 +1,59 @@
 From: "mar-jac" <marjac@meta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] Include apple silicon and intel version of darwin
-Date: Fri, 24 Mar 2023 21:26:22 +0000
-Message-ID: <222953.patch.ed50c3a90447@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] Update default.nix
+Date: Fri, 24 Mar 2023 21:26:23 +0000
+Message-ID: <222953.patch.3516b935f553@nixpkgs.nixlore.dev>
 In-Reply-To: <222953@nixpkgs.nixlore.dev>
 References: <222953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222953/commits/ed50c3a90447cf9348c44d925d0f409519ee1892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222953/commits/3516b935f553f16f725668ff2ebb88f13e212e6e
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tmpreaper/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/tmpreaper/default.nix | 22 ++++------------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
-index 8b151b4b4651..e9ad48411350 100644
+index e9ad48411350..2999c3f40776 100644
 --- a/pkgs/tools/misc/tmpreaper/default.nix
 +++ b/pkgs/tools/misc/tmpreaper/default.nix
-@@ -23,8 +23,12 @@ stdenv.mkDerivation rec {
+@@ -1,27 +1,12 @@
+-{ stdenv, fetchurl, autoconf, automake }:
++{ sstdenv, fetchurl, bash, findutils, gawk, grep, sed, tar }:
++
+ 
+-let
+-  inherit (stdenv.lib) optional;
+-  sha256-default = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";
+-in
+ stdenv.mkDerivation rec {
+   pname = "tmpreaper";
+   version = "1.6.17";
+-
+-  buildInputs = [ autoconf automake ];
+-
+-  installPhase = ''
+-    mkdir -p $out/sbin
+-    cp tmpreaper $out/sbin
+-    mkdir -p $out/share/man/man8
+-    cp tmpreaper.8 $out/share/man/man8
+-  '';
+-
+-  doCheck = false;
+-
+   src = fetchurl {
      url = "https://deb.debian.org/debian/pool/main/t/tmpreaper/tmpreaper_${version}.tar.gz";
-     sha256 = sha256-default;
+-    sha256 = sha256-default;
++    sha256 = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";;
    };
--  homepage = "https://packages.debian.org/sid/tmpreaper";
--  description = "Clean up files in directories based on their age";
--  license = "GPL-2.0-only";
--  platforms = platforms.darwin;
-+
-+  meta = {
-+    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
-+    homepage = "https://packages.debian.org/sid/tmpreaper";
-+    description = "Clean up files in directories based on their age";
-+    license = "GPL-2.0-only";
-+  };
-+
+ 
+   meta = {
+@@ -31,4 +16,5 @@ stdenv.mkDerivation rec {
+     license = "GPL-2.0-only";
+   };
+ 
++  buildInputs = [ bash findutils gawk grep sed tar ];
  }
