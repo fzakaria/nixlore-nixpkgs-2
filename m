@@ -1,21 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mullvad GUI no longer works after ce546c7
-Date: Fri, 24 Mar 2023 22:19:24 +0000
-Message-ID: <222952.c1483502850@nixpkgs.nixlore.dev>
-In-Reply-To: <222952@nixpkgs.nixlore.dev>
-References: <222952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula: pin jre version
+Date: Fri, 24 Mar 2023 22:23:25 +0000
+Message-ID: <222581.c1483507566@nixpkgs.nixlore.dev>
+In-Reply-To: <222581@nixpkgs.nixlore.dev>
+References: <222581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222952#issuecomment-1483502850
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1483507566
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nevertheless, I opened #222961 which should fix the issue, and both package versions will be in sync again.
+I am still getting an error in the Web UI:
 
-Thank you :)
-
-> It might be nice in the future to package the graphical Mullvad app from source.
-
-Agreed. However, I don't use the graphical app, so I'll leave that to someone who does.
+> (SystemCallError) Unknown error (SystemCallError) - Unknown Error (0) - ./enumerator.jar
