@@ -1,26 +1,31 @@
 From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
-Date: Fri, 24 Mar 2023 16:49:07 +0000
-Message-ID: <220515.c1483110386@nixpkgs.nixlore.dev>
-In-Reply-To: <220515@nixpkgs.nixlore.dev>
-References: <220515@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 17:05:04 +0000
+Message-ID: <220515.rc1147853411@nixpkgs.nixlore.dev>
+In-Reply-To: <220515.rc1132704624@nixpkgs.nixlore.dev>
+References: <220515@nixpkgs.nixlore.dev> <220515.rc1132704624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#issuecomment-1483110386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#discussion_r1147853411
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this branch also contains merge commits, rebasing will be especially annoying (you'd want to delete the merge commits and everything related to them) and the individual commits aren't really meaningfully separated anyway, so the following approach might be easier:
+> diff --git a/pkgs/applications/misc/shavee/default.nix b/pkgs/applications/misc/shavee/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      libiconv
+> +      linux-pam
+> +      openssl
+> +      openssl.dev
+> +
+> +  ];
+> +
+> +  buildPhase = ''
 
-You make your branch point to the nixpkgs commit you last merged, but keep your changes in the working directory.
-This can be done with `git reset be059644bfdb41fd479e77fb6609cf34882ea577`, `git reset @~1^2` (“go one commit back, then take the second parent”),  or maybe `git reset upstream/master` (if you have nixos/nixpkgs configured as a remote with the name upstream and didn't fetch since you merged the nixpkgs master branch into your branch). Then you commit your changes in the appropiate order.
+(sorry for the late response, I did not see this question)
 
-```shell
-git reset @~1^2
-git add maintainers/maintainer-list.nix
-git commit -m "maintainers: add jasonodoom"
-git add pkgs/top-level/all-packages.nix pkgs/applications/misc/shavee/default.nix 
-git commit -m "shavee: init at 0.5.1"   
-```
+This was not a deliberate change, I just based the file posted above on the output of `nix-init` (and not your initial revision). On linux, pam is an alias for linux-pam, so this should not matter at least until further platforms are added. 
+
+shavee doesn't use libiconv (I think?) and zlib is also added by [default-rust-crate-overrides.nix](https://github.com/NixOS/nixpkgs/blob/b7496f96eb8f53eabfe0f2d70c9116cc9d43cb79/pkgs/build-support/rust/default-crate-overrides.nix#L68), so it could be dropped.
