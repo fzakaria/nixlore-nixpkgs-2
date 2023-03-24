@@ -1,44 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] vscode: move asar to nativeBuildInputs
-Date: Fri, 24 Mar 2023 16:16:32 +0000
-Message-ID: <222909.patch.ed736f72010e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] vscode: fix auto encoding detection crashing editor window
+Date: Fri, 24 Mar 2023 16:16:33 +0000
+Message-ID: <222909.patch.f3621d1d0bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/ed736f72010ee9def7966859f5bb03a4ce24f848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/f3621d1d0bb491b14f5f489a237048fbf2a4a349
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92fe27da603271baf3495a8496a9d917c639329d)
+Closes #152939
+
+(cherry picked from commit 2ca1c986175e864bb67a955a4189f7acf51f8b1b)
 ---
- pkgs/applications/editors/vscode/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index a3b6b308db49..1a0039b18d2d 100644
+index 1a0039b18d2d..029d08a5c2e7 100644
 --- a/pkgs/applications/editors/vscode/generic.nix
 +++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -71,9 +71,9 @@ let
-     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
-       ++ lib.optionals (!stdenv.isDarwin) ([ gtk2 at-spi2-atk ] ++ atomEnv.packages);
- 
--    runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
-+    runtimeDependencies = lib.optional stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
- 
--    nativeBuildInputs = [unzip] ++ lib.optionals (!stdenv.isDarwin) [ autoPatchelfHook wrapGAppsHook ];
-+    nativeBuildInputs = [ unzip ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook nodePackages.asar wrapGAppsHook ];
- 
-     dontBuild = true;
-     dontConfigure = true;
-@@ -117,7 +117,7 @@ let
-       # this is a fix for "save as root" functionality
-       packed="resources/app/node_modules.asar"
-       unpacked="resources/app/node_modules"
--      ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
-+      asar extract "$packed" "$unpacked"
-       substituteInPlace $unpacked/@vscode/sudo-prompt/index.js \
-         --replace "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
+@@ -123,6 +123,12 @@ let
          --replace "/bin/bash" "${bash}/bin/bash"
+       rm -rf "$packed"
+ 
++      # without this symlink loading JsChardet, the library that is used for auto encoding detection when files.autoGuessEncoding is true,
++      # fails to load with: electron/js2c/renderer_init: Error: Cannot find module 'jschardet'
++      # and the window immediately closes which renders VSCode unusable
++      # see https://github.com/NixOS/nixpkgs/issues/152939 for full log
++      ln -rs "$unpacked" "$packed"
++
+       # this fixes bundled ripgrep
+       chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
+     '';
