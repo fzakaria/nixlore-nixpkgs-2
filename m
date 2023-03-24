@@ -1,44 +1,61 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Jeremy Kolb" <jkolb@ara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] zlog: fixes CVE-2021-43521
-Date: Fri, 24 Mar 2023 16:15:52 +0000
-Message-ID: <222909.patch.d89b15a9dd81@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] open-vm-tools: 12.0.0 -> 12.0.5
+Date: Fri, 24 Mar 2023 16:15:53 +0000
+Message-ID: <222909.patch.73af32cc73c3@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/d89b15a9dd81317a2cd103cab31c96afed79f929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/73af32cc73c34b93e0f01b9d56349bc28748d2dc
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0a5f90ef209f058ee19d7cb5693faec2bfe56a4)
+(cherry picked from commit e3548876c046c2cc27bb274e0d68ada85ac10aa8)
 ---
- pkgs/development/libraries/zlog/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../virtualization/open-vm-tools/default.nix   | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/zlog/default.nix b/pkgs/development/libraries/zlog/default.nix
-index b115cf7b675b..3da11bec32d8 100644
---- a/pkgs/development/libraries/zlog/default.nix
-+++ b/pkgs/development/libraries/zlog/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index 6018608a3f16..0188093a77dd 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   version = "1.2.15";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "10hzifgpml7jm43y6v8c8q0cr9ziyx9qxznafxyw6glhnlqnb7pb";
+   pname = "open-vm-tools";
+-  version = "12.0.0";
++  version = "12.0.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "vmware";
+     repo   = "open-vm-tools";
+     rev    = "stable-${version}";
+-    sha256 = "sha256-agWTGf8x6bxZ7S5bU2scHt8IdLLe/hZdaEMfHIK9d8U=";
++    sha256 = "sha256-rjYYRh4ZWAd9iELW2/4PZvMOfQfgwtGcrI2icaed2Eg=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-43521.patch";
-+      url = "https://github.com/HardySimpson/zlog/commit/a5be8b3a8ddc498de4ad041757285136a55d97e3.patch";
-+      sha256 = "sha256-igHXUHN2Ke8Gb5AeDrDwG2aUNRpispgqVlGuASute+8=";
-+    })
-+  ];
-+
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+   sourceRoot = "${src.name}/open-vm-tools";
+@@ -25,21 +25,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
+       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
  
-   meta = with lib; {
+-  patches = [
+-    # glibc 2.35 and GCC 11 & 12 reporting possible array bounds overflow
+-    # Will be fixed in the release after 12.0.0
+-    (fetchpatch {
+-      url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
+-      sha256 = "1cqhm868g40kcp8qzzwq10zd4bah9ypaw1qawnli5d240mlkpfhh";
+-    })
+-  ];
+-
+-  prePatch = ''
+-    cd ..
+-  '';
+-
+   postPatch = ''
+-     cd open-vm-tools
+      sed -i 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' Makefile.am
+      sed -i 's,^confdir = ,confdir = ''${prefix},' scripts/Makefile.am
+      sed -i 's,usr/bin,''${prefix}/usr/bin,' scripts/Makefile.am
