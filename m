@@ -1,41 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pytest-asyncio: 0.20.3 -> 0.21.0
-Date: Fri, 24 Mar 2023 06:22:15 +0000
-Message-ID: <222848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pytest-asyncio: 0.20.3 -> 0.21.0
+Date: Fri, 24 Mar 2023 06:22:16 +0000
+Message-ID: <222848.patch.ff836f58f6f1@nixpkgs.nixlore.dev>
+In-Reply-To: <222848@nixpkgs.nixlore.dev>
+References: <222848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222848/commits/ff836f58f6f124300bdc4375fc4b133077045692
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/pytest-dev/pytest-asyncio/compare/refs/tags/v0.20.3...v0.21.0
 
 Changelog: https://github.com/pytest-dev/pytest-asyncio/blob/v0.21.0/docs/source/reference/changelog.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/222848
-base-commit: 0dec4025f49b6f59b858b71fba399569af06d1ec
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 6 +++---
+ pkgs/development/python-modules/pytest-asyncio/tests.nix   | 2 ++
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index e13f67ec83b5..2f90a2bb14dc 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-asyncio";
+-  version = "0.20.3";
++  version = "0.21.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "pytest-dev";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-oq28wJ/Tq4yuQ/98tdzYKDyatpliS0Xcbc6T46ZTP7I=";
++    hash = "sha256-GDfqMbwvI1PKltwKYtcQcW9XBRy8pBN0yc7z9oCVlA8=";
+   };
+ 
+   outputs = [
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for testing asyncio code with pytest";
+     homepage = "https://github.com/pytest-dev/pytest-asyncio";
+-    changelog = "https://github.com/pytest-dev/pytest-asyncio/blob/v${version}/CHANGELOG.rst";
++    changelog = "https://github.com/pytest-dev/pytest-asyncio/blob/v${version}/docs/source/reference/changelog.rst";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
+   };
+diff --git a/pkgs/development/python-modules/pytest-asyncio/tests.nix b/pkgs/development/python-modules/pytest-asyncio/tests.nix
+index 6a471513112a..574a8049ab17 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/tests.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/tests.nix
+@@ -10,6 +10,8 @@ buildPythonPackage rec {
+   pname = "pytest-asyncio-tests";
+   inherit (pytest-asyncio) version;
+ 
++  format = "other";
++
+   src = pytest-asyncio.testout;
+ 
+   dontBuild = true;
