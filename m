@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: 2.0.6 -> 2.0.7
-Date: Fri, 24 Mar 2023 19:08:57 +0000
-Message-ID: <222620.merged.1679684937@nixpkgs.nixlore.dev>
-In-Reply-To: <222620@nixpkgs.nixlore.dev>
-References: <222620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.overrideScope': only add when allowAliases is enabled
+Date: Fri, 24 Mar 2023 19:10:14 +0000
+Message-ID: <222928.merged.1679685014@nixpkgs.nixlore.dev>
+In-Reply-To: <222928@nixpkgs.nixlore.dev>
+References: <222928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222620
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222928
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b5377470b11ad61e377ad8117cf1a87c00c478.
+Merged into master as acbebaeeeb67ad48ab56637d8c8da00e90c744d3.
