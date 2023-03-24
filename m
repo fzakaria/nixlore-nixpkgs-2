@@ -1,38 +1,44 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] vim: 8.2.4874 -> 8.2.4975
-Date: Fri, 24 Mar 2023 16:15:51 +0000
-Message-ID: <222909.patch.b6075839b415@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] zlog: fixes CVE-2021-43521
+Date: Fri, 24 Mar 2023 16:15:52 +0000
+Message-ID: <222909.patch.d89b15a9dd81@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/b6075839b415977b546bc07e43cce3c84f03734f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/d89b15a9dd81317a2cd103cab31c96afed79f929
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e4c67b555e0a8261f797b804c28c1063e675833)
+(cherry picked from commit a0a5f90ef209f058ee19d7cb5693faec2bfe56a4)
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/zlog/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index f55c04654415..551fd9ec2b09 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.2.4874";
-+  version = "8.2.4975";
+diff --git a/pkgs/development/libraries/zlog/default.nix b/pkgs/development/libraries/zlog/default.nix
+index b115cf7b675b..3da11bec32d8 100644
+--- a/pkgs/development/libraries/zlog/default.nix
++++ b/pkgs/development/libraries/zlog/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch }:
  
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "sha256-0uVOIkm+hRJG0aU9kqFoWB78WdwyqDI34vhA6VQLglc=";
-+    sha256 = "sha256-KkaW1WSX5OB03Dx6xTdbLFMpM7phbXyMpiufYKzAx0k=";
+ stdenv.mkDerivation rec {
+   version = "1.2.15";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "10hzifgpml7jm43y6v8c8q0cr9ziyx9qxznafxyw6glhnlqnb7pb";
    };
  
-   enableParallelBuilding = true;
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-43521.patch";
++      url = "https://github.com/HardySimpson/zlog/commit/a5be8b3a8ddc498de4ad041757285136a55d97e3.patch";
++      sha256 = "sha256-igHXUHN2Ke8Gb5AeDrDwG2aUNRpispgqVlGuASute+8=";
++    })
++  ];
++
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+ 
+   meta = with lib; {
