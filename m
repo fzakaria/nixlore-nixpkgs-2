@@ -1,38 +1,31 @@
-From: "Kira" <llathasa@outlook.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetch-scm: 0.1.5 -> 0.1.6
-Date: Fri, 24 Mar 2023 06:58:56 +0000
-Message-ID: <222850.patch.396157ef673b@nixpkgs.nixlore.dev>
-In-Reply-To: <222850@nixpkgs.nixlore.dev>
-References: <222850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: generalise showPlatforms
+Date: Fri, 24 Mar 2023 07:13:01 +0000
+Message-ID: <222792.r1356114111@nixpkgs.nixlore.dev>
+In-Reply-To: <222792@nixpkgs.nixlore.dev>
+References: <222792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222850/commits/396157ef673b6e0aee669853418d4d343cda8639
-X-GitHub-Login: q60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222792#pullrequestreview-1356114111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fetch-scm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is still wrong.
 
-diff --git a/pkgs/tools/misc/fetch-scm/default.nix b/pkgs/tools/misc/fetch-scm/default.nix
-index cd8026c19298..3e8a3e63e80a 100644
---- a/pkgs/tools/misc/fetch-scm/default.nix
-+++ b/pkgs/tools/misc/fetch-scm/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fetch-scm";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "KikyTokamuro";
-     repo = "fetch.scm";
-     rev = "v${version}";
--    sha256 = "sha256-H89VCNAYnTwVEqyInATvLHIB7ioe2zvIGTAM2MUo7+g=";
-+    sha256 = "sha256-WdYi8EVxQ6xPtld8JyZlUmgpxroevBehtkRANovMh2E=";
-   };
- 
-   dontBuild = true;
+```
+$ NIXPKGS_ALLOW_BROKEN=1 nix-instantiate . -A pkgsStatic.systemd
+error: Package ‘systemd-252.5’ in /git/nixpkgs/pkgs/os-specific/linux/systemd/default.nix:724 is only supported on `aarch64-linux armv5tel-linux armv6l-linux armv7a-linux armv7l-linux i686-linux m68k-linux microblaze-linux microblazeel-linux mipsel-linux mips64el-linux powerpc64-linux powerpc64le-linux riscv32-linux riscv64-linux s390-linux s390x-linux x86_64-linux` but not on requested ‘x86_64-linux’, refusing to evaluate.
+```
+:-1:
+
+(The `NIXPKGS_ALLOW_BROKEN=1` is only because the simplest counterexample, `systemd`, declares itself to be `meta.broken` on the platforms it doesn't support -- which is sort of going overboard).
+
+Note the bolded portions:
+
+error: Package ‘systemd-252.5’ in /git/nixpkgs/pkgs/os-specific/linux/systemd/default.nix:724 **is only supported on** `aarch64-linux armv5tel-linux armv6l-linux armv7a-linux armv7l-linux i686-linux m68k-linux microblaze-linux microblazeel-linux mipsel-linux mips64el-linux powerpc64-linux powerpc64le-linux riscv32-linux riscv64-linux s390-linux s390x-linux `**`x86_64-linux`** but not on requested **`x86_64-linux`**, refusing to evaluate.
+
+The error message is telling the user that this package is only supported on `x86_64-linux`, so it's unsupported on `x86_64-linux`.
+
+### You cannot just `lib.filter lib.systems.all` and expect the result to explain the problem to the user
