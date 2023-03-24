@@ -1,21 +1,15 @@
-From: "sdedovic" <sdedovic@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] or-tools: add darwin support
-Date: Fri, 24 Mar 2023 05:27:44 +0000
-Message-ID: <201136.c1482271920@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 06:19:24 +0000
+Message-ID: <201136.merged.1679638764@nixpkgs.nixlore.dev>
 In-Reply-To: <201136@nixpkgs.nixlore.dev>
 References: <201136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136#issuecomment-1482271920
-X-GitHub-Login: sdedovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- or-tools
-- or-tools.python (python310Packages.ortools ,python310Packages.ortools.python)
-- python311Packages.ortools (python311Packages.ortools.python)
+Merged into master as f06b91b301c16aef906e4e6fe7379d801aad99c3.
