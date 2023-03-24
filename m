@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
-Date: Fri, 24 Mar 2023 15:29:37 +0000
-Message-ID: <221604.c1482997411@nixpkgs.nixlore.dev>
-In-Reply-To: <221604@nixpkgs.nixlore.dev>
-References: <221604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyrr: 0.10.3 -> unstable-2022-07-22
+Date: Fri, 24 Mar 2023 15:40:02 +0000
+Message-ID: <221879.c1483012618@nixpkgs.nixlore.dev>
+In-Reply-To: <221879@nixpkgs.nixlore.dev>
+References: <221879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1482997411
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221879#issuecomment-1483012618
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no inconsistency. The desktop environment is responsible for this so when you are creating your own DE from scratch, you need to make sure to implement all XDG specifications correctly.
-
-Ideally, we would have a documentation section that would help with setting up the XDG baseline but so far nobody found the time to do it.
+Thank you for maintaining friture, I use it like, *at least* once a week, very fun. :3
