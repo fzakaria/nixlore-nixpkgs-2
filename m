@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.vehicle: 0.4.0 -> 1.0.0
-Date: Fri, 24 Mar 2023 16:00:12 +0000
-Message-ID: <222876.merged.1679673612@nixpkgs.nixlore.dev>
-In-Reply-To: <222876@nixpkgs.nixlore.dev>
-References: <222876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioopenexchangerates: 0.4.1 -> 0.4.2
+Date: Fri, 24 Mar 2023 16:00:51 +0000
+Message-ID: <222865.merged.1679673651@nixpkgs.nixlore.dev>
+In-Reply-To: <222865@nixpkgs.nixlore.dev>
+References: <222865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222865
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f7bf6dc7ab6cb375ea6e6d760b84378eef48c22.
+Merged into master as eaa128da686bd301aaffcb9a4ecf7e60f0772110.
