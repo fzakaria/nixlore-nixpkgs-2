@@ -1,30 +1,27 @@
-From: "Mathieu Rene" <mathieu.rene@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minidsp: add mrene as maintainer
-Date: Fri, 24 Mar 2023 22:23:30 +0000
-Message-ID: <222962.patch.b6b4543bc444@nixpkgs.nixlore.dev>
-In-Reply-To: <222962@nixpkgs.nixlore.dev>
-References: <222962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2023.1 -> 2023.2
+Date: Fri, 24 Mar 2023 22:25:16 +0000
+Message-ID: <222961.r1357524157@nixpkgs.nixlore.dev>
+In-Reply-To: <222961@nixpkgs.nixlore.dev>
+References: <222961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222962/commits/b6b4543bc444bf588bf03673f6cc33b36f9deba5
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222961#pullrequestreview-1357524157
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/minidsp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/minidsp/default.nix b/pkgs/applications/audio/minidsp/default.nix
-index bccd3dd157f3..5c3da313e3c4 100644
---- a/pkgs/applications/audio/minidsp/default.nix
-+++ b/pkgs/applications/audio/minidsp/default.nix
-@@ -35,6 +35,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/mrene/minidsp-rs";
-     license = licenses.asl20;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [maintainers.adamcstephens];
-+    maintainers = [maintainers.adamcstephens maintainers.mrene];
-   };
- }
+LGTM.
+
+---
+
+Result of `nixpkgs-review pr 222961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mullvad-vpn
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
