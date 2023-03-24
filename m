@@ -1,33 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] poetry: mark insecure
-Date: Fri, 24 Mar 2023 16:16:56 +0000
-Message-ID: <222909.patch.206a2bb8b080@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python2Packages.pyjwt: mark insecure
+Date: Fri, 24 Mar 2023 16:16:57 +0000
+Message-ID: <222909.patch.a7f0b0832f9d@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/206a2bb8b0800ca41f00d789fe2b7fb7e0b0c376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/a7f0b0832f9da86d25089ea2b4cacdea64072d7f
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version of urllib3 in poetry.lock (1.25.11) is vulnerable to
-CVE-2021-33503.
+(cherry picked from commit 007ffa606906411323ef32448ea97c005cffe597)
 ---
- .../tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix        | 3 +++
+ pkgs/development/python-modules/pyjwt/1.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-index 8e52d7387c40..9aabc17c90bc 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-@@ -53,5 +53,8 @@ poetry2nix.mkPoetryApplication {
-   meta = with lib; {
-     inherit (python.meta) platforms;
-     maintainers = with maintainers; [ adisbladis jakewaksbaum ];
+diff --git a/pkgs/development/python-modules/pyjwt/1.nix b/pkgs/development/python-modules/pyjwt/1.nix
+index 285e5e2e7600..9752e879b706 100644
+--- a/pkgs/development/python-modules/pyjwt/1.nix
++++ b/pkgs/development/python-modules/pyjwt/1.nix
+@@ -34,5 +34,8 @@ buildPythonPackage rec {
+     description = "JSON Web Token implementation in Python";
+     homepage = "https://github.com/jpadilla/pyjwt";
+     license = licenses.mit;
 +    knownVulnerabilities = [
-+      "CVE-2021-33503"  # urllib3 version in poetry.lock is vulnerable
++      "CVE-2022-29217"
 +    ];
    };
  }
