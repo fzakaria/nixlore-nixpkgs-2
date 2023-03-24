@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
-Date: Wed, 22 Mar 2023 21:40:08 +0000
-Message-ID: <212430.c1480296173@nixpkgs.nixlore.dev>
-In-Reply-To: <212430@nixpkgs.nixlore.dev>
-References: <212430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
+Date: Fri, 24 Mar 2023 17:59:54 +0000
+Message-ID: <212331.merged.1679680794@nixpkgs.nixlore.dev>
+In-Reply-To: <212331@nixpkgs.nixlore.dev>
+References: <212331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#issuecomment-1480296173
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still would like to clean up the module since in my opinion there are a lot of options which we don't need anymore. Not sure yet which we could drop and how to migrate some of them correctly. I might look into this again
+Merged into master as 612676d971b708fee42d0c2c2f1e3a3698c0e2e1.
