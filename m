@@ -1,38 +1,21 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Fri, 24 Mar 2023 08:00:50 +0000
-Message-ID: <221652.rc1147230955@nixpkgs.nixlore.dev>
-In-Reply-To: <221652.rc1146412064@nixpkgs.nixlore.dev>
-References: <221652@nixpkgs.nixlore.dev> <221652.rc1146412064@nixpkgs.nixlore.dev>
+Subject: Re: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
+Date: Fri, 24 Mar 2023 10:31:17 +0000
+Message-ID: <221604.c1482582271@nixpkgs.nixlore.dev>
+In-Reply-To: <221604@nixpkgs.nixlore.dev>
+References: <221604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221652#discussion_r1147230955
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1482582271
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/binary-hashes.nix b/pkgs/development/python-modules/torch/binary-hashes.nix
-> @@ -6,66 +6,86 @@
-> [...]
-> -  "1.13.1" = {
-> +  "2.0.0" = {
->      x86_64-linux-38 = {
-> -      name = "torch-1.13.1-cp38-cp38-linux_x86_64.whl";
-> -      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl";
-> -      hash = "sha256-u/lUbw0Ni1EmPKR5Y3tCaogzX8oANPQs7GPU0y3uBa8=";
-> +      name = "torch-2.0.0-cp38-cp38-linux_x86_64.whl";
-> +      url = "https://download.pytorch.org/whl/cu118/torch-2.0.0%2Bcu118-cp38-cp38-linux_x86_64.whl";
+Oh, that’s right. Your desktop environment is responsible for calling it. You should have `xdg-data-dirs` in `environment.systemPackages`:
 
-@breakds  There are two versions of CUDA. One is a cudatoolkit version. Another is a driver version.
-The driver supports multiple versions of cudatoolkit. 
-And a new GPU like H100 needs a new cudatoolkit to support a new instruction set that is called as compute capability or ptx.
+https://github.com/NixOS/nixpkgs/blob/f3f4e74d694d928e27962312ade98b220d2af085/nixos/modules/services/x11/desktop-managers/gnome.nix#L463
 
-`torch-2.0.0+cu118-xxx.whl` means that the torch-2.0.0 binary is built by cudatoolkit-11.8.
-It is important that the new GPU of H100 is supported by a cudatoolkit of 11.8 or higher version.
-https://docs.nvidia.com/deploy/cuda-compatibility/index.html
-![image](https://user-images.githubusercontent.com/2469618/227457153-38047f43-44be-4518-b310-fdbf49cf7729.png)
+Which should link autostart file to `/run/current-system/sw/etc/xdg/autostart/`.
 
-We can just use a latest nvidia driver supporting CUDA-12 or a driver supporting the binary.
-
-For example, `torch-1.13.1+cu117` works with A100 and CUDA-12 driver, but `torch-1.13.1+cu117` does not work with H100 and CUDA-12 driver.
+Then your DE should run it on startup.
