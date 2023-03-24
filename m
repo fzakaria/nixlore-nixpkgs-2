@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffcall: mark not broken on darwin
-Date: Fri, 24 Mar 2023 13:18:22 +0000
-Message-ID: <222874.merged.1679663902@nixpkgs.nixlore.dev>
-In-Reply-To: <222874@nixpkgs.nixlore.dev>
-References: <222874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: mark not broken on darwin
+Date: Fri, 24 Mar 2023 13:19:09 +0000
+Message-ID: <222875.merged.1679663949@nixpkgs.nixlore.dev>
+In-Reply-To: <222875@nixpkgs.nixlore.dev>
+References: <222875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222875
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5116c0ac843e5f8ffdbadf3c085bbca740ceaef1.
+Merged into master as 463366b6725fd91de31fea6a2d008f949dd4ae78.
