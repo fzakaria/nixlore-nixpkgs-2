@@ -1,33 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Implement two NixOS options to control the xdg-user-dirs in a better way
-Date: Fri, 24 Mar 2023 15:12:31 +0000
-Message-ID: <222904.c1482966962@nixpkgs.nixlore.dev>
-In-Reply-To: <222904@nixpkgs.nixlore.dev>
-References: <222904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-ckeditor: init at 6.5.1
+Date: Fri, 24 Mar 2023 15:12:45 +0000
+Message-ID: <222905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222904#issuecomment-1482966962
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222905
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently by default this script must be manually invoked, which contradicts with xdg-dir specification.
+###### Description of changes
 
-It does not need to be manually invoked, it has a autostart entry so any desktop environment supporting XDG autostart will support it.
+###### Things done
 
-If you do not use a pre-configured desktop environment, you are responsible for building your own.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> * If "full", it either creates a service that starts during user login and calls "xdg-user-dir" script; or it should symlink "xdg-user-dir"
-
-[`xdg-user-dir`](https://man.archlinux.org/man/xdg-user-dir.1) program reads the settings so having a service just calling does not make sense.
-
-
-
-> If "desktop_only", same as enabled, but call with first argument set to "xDESKTOP", which causes it just create the bare minimum - the "Desktop" directory.
-
-The way xdg-user-dirs works is that you need to set every directory (you can point it to `$HOME` if you want to disable it). And the Desktop directory is the least useful one – many modern DEs do not even have desktop.
-
-> If "disabled", then script "xdg-user-dir" from package "xdg-user-dirs" should be renamed to something else ("xdg-user-dirs-disabled"?) and "xdg-user-dir" script should instead output a text message about this option and quit. This prevents rebuilding of xdg dirs structure in user home.
-
-This is super ugly. If you want to disable it, you should just not install `xdg-user-dirs`. Though then you will not have XDG compliant desktop environment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222905
+base-commit: f89354c12f9824c764036887d0fef905c26a81af
