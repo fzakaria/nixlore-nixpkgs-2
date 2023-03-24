@@ -1,42 +1,23 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: 3.22.6 -> 3.22.10
-Date: Fri, 24 Mar 2023 16:19:38 +0000
-Message-ID: <222910.patch.f81017a9d02a@nixpkgs.nixlore.dev>
-In-Reply-To: <222910@nixpkgs.nixlore.dev>
-References: <222910@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Implement two NixOS options to control the xdg-user-dirs in a better way
+Date: Fri, 24 Mar 2023 16:27:49 +0000
+Message-ID: <222904.c1483083234@nixpkgs.nixlore.dev>
+In-Reply-To: <222904@nixpkgs.nixlore.dev>
+References: <222904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222910/commits/f81017a9d02a8c6eb5cc1459bb15ef70d0ac01e9
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222904#issuecomment-1483083234
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/hplip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> No, it just looks up the directory in the user config and prints it out. The desktop is special cased just to print a different default value when not found in the config.
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index 3b87a0ac12b1..3e802569ada4 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -14,16 +14,16 @@
- let
- 
-   pname = "hplip";
--  version = "3.22.6";
-+  version = "3.22.10";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
--    sha256 = "sha256-J+0NSS/rsLR8ZWI0gg085XOyT/W2Ljv0ssR/goaNa7Q=";
-+    sha256 = "sha256-Uzw/L2tT5BY97U/YHR8RrmFioPZFG9XmKoOC0ME2ZiQ=";
-   };
- 
-   plugin = fetchurl {
-     url = "https://developers.hp.com/sites/default/files/${pname}-${version}-plugin.run";
--    sha256 = "sha256-MSQCPnSXVLrXS1nPIIvlUx0xshbyU0OlpfLOghZMgvs=";
-+    sha256 = "sha256-u5ZI6gYmqbPPop4mA0jV1hfzKMVbZu2jRjhMBPR0Cx8=";
-   };
- 
-   hplipState = substituteAll {
+You are absolutely correct, sorry I incorrectly stated in this thread what I invoked. Indeed, I followed your advice [here](https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1482582271) and re-added override, rebooted into new generation into Plasma, - there were no dirs, also no `~/.config/user-dirs.dirs` - and after I manually invoked `xdg-user-dirs-update` these folders appeared, `~/.config/user-dirs.dirs` also appeared.
+
+> I doubt that it is the case. Most likely, xdg-user-dirs-update already wrote to ~/.config/user-dirs.dirs so further changes to the defaults will be ignored, as expected by xdg-user-dirs.
+
+Thats the problem - `~/.config/user-dirs.dirs` is not created, with override its also not created. Only manually invoking `xdg-user-dirs-update` appears. This is under Plasma. 
+I think the reason why Plasma behaves like that is that not everyone wants those in home directory and lone "Desktop" folder suffices for Plasma, so the switch what to create might be of use.
+On systems with users with different preferances, once could limit it to Desktop-only, so those users who wish it, should then add `xdg-user-dirs-update` manually to DE autostart.
