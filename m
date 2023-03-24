@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2023-03-13 -> 2023-03-20
-Date: Fri, 24 Mar 2023 13:57:47 +0000
-Message-ID: <222653.merged.1679666267@nixpkgs.nixlore.dev>
-In-Reply-To: <222653@nixpkgs.nixlore.dev>
-References: <222653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmlgui: unstable-2022-10-13 -> unstable-2023-03-19
+Date: Fri, 24 Mar 2023 13:58:04 +0000
+Message-ID: <222636.merged.1679666284@nixpkgs.nixlore.dev>
+In-Reply-To: <222636@nixpkgs.nixlore.dev>
+References: <222636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222636
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8409078a413a37a851a458d007e0370188bd7792.
+Merged into master as bb9792c3a87536f898420a6f7f063833461c930e.
