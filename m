@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
-Date: Thu, 23 Mar 2023 00:06:54 +0000
-Message-ID: <206906.r1353654945@nixpkgs.nixlore.dev>
-In-Reply-To: <206906@nixpkgs.nixlore.dev>
-References: <206906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
+Date: Fri, 24 Mar 2023 15:44:12 +0000
+Message-ID: <206843.c1483018412@nixpkgs.nixlore.dev>
+In-Reply-To: <206843@nixpkgs.nixlore.dev>
+References: <206843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#pullrequestreview-1353654945
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#issuecomment-1483018412
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+`wsdd` has released [`0.7.1` release](https://github.com/christgau/wsdd/releases/tag/v0.7.1) which includes the fix.
