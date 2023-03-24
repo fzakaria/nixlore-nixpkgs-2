@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Fri, 24 Mar 2023 14:02:08 +0000
-Message-ID: <222744.rc1147622049@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.rc1147579303@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.rc1147579303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.digestif:_1.1.2_=E2=86=92_1.1.4?=
+Date: Fri, 24 Mar 2023 14:04:08 +0000
+Message-ID: <222897.r1356773558@nixpkgs.nixlore.dev>
+In-Reply-To: <222897@nixpkgs.nixlore.dev>
+References: <222897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1147622049
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222897#pullrequestreview-1356773558
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    pkg-config
-> +    libuv
-> +    libX11
-> +    libXi
-> +    libyaml
-> +    luajit
-> +    udev
-> +  ];
+Approved.
 
-Done :)
+Looks good
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
