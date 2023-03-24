@@ -1,56 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] argocd: 2.1.6 -> 2.1.15
-Date: Fri, 24 Mar 2023 16:16:34 +0000
-Message-ID: <222909.patch.3821fa472163@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] zoneminder: 1.36.10 -> 1.36.15
+Date: Fri, 24 Mar 2023 16:16:35 +0000
+Message-ID: <222909.patch.267346013757@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/3821fa47216362b1f3cff233fb522d32a48dec81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/2673460137576cc86844c24ad72ce378b561a8e1
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-29165, CVE-2022-24904, CVE-2022-24905, CVE-2022-1025 and CVE-2022-24348.
-
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.15
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.14
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.13
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.12
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.11
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.10
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.9
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.8
-https://github.com/argoproj/argo-cd/releases/tag/v2.1.7
+(cherry picked from commit 1920be67a75a9067f1e86120e5551dc0a65fb9b7)
 ---
- pkgs/applications/networking/cluster/argocd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/zoneminder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 38b6467857b8..3466cc3ffabc 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
+index b0828de006f7..a698c2e9f7bf 100644
+--- a/pkgs/servers/zoneminder/default.nix
++++ b/pkgs/servers/zoneminder/default.nix
+@@ -78,13 +78,13 @@ let
  
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.1.6";
--  commit = "a346cf933e10d872eae26bff8e58c5e7ac40db25";
-+  version = "2.1.15";
-+  commit = "52f917a18165416baa418822daae36c5f011e91f";
-   tag = "v${version}";
+ in stdenv.mkDerivation rec {
+   pname = "zoneminder";
+-  version = "1.36.10";
++  version = "1.36.15";
  
    src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = tag;
--    sha256 = "sha256-8DeVO7Wr1bFZXTp2kaEPizDwNU5ZsA1fykccaDUivh8=";
-+    sha256 = "sha256-23Jq/J4rsMImpIODiB9dS79LcbotSFZK+VSfG+AIDP4=";
+     owner  = "ZoneMinder";
+     repo   = "zoneminder";
+     rev    = version;
+-    sha256 = "sha256-MmBnbVDitKOctPe2dNe1sMNNs/qEYGVq3UMJxAkLlCc=";
++    sha256 = "1qlsg7gd9kpjdbq9d5yrjmc7g1pbscrg4sws7xrdln1z8509sv50";
+     fetchSubmodules = true;
    };
- 
--  vendorSha256 = "sha256-N45yRlBGZ/c9ve2YPcWA26pylV8hzxjPh6evKtkgnoc=";
-+  vendorSha256 = "sha256-CkLHnrfEfPZtJp8XbyvgFgSNO88DVzF3cizfRbprR5g=";
- 
-   nativeBuildInputs = [ packr makeWrapper installShellFiles ];
  
