@@ -1,12 +1,12 @@
 From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Fri, 24 Mar 2023 11:25:01 +0000
-Message-ID: <221862.rc1147450148@nixpkgs.nixlore.dev>
-In-Reply-To: <221862.rc1147437257@nixpkgs.nixlore.dev>
-References: <221862@nixpkgs.nixlore.dev> <221862.rc1147437257@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 11:34:14 +0000
+Message-ID: <221862.rc1147460495@nixpkgs.nixlore.dev>
+In-Reply-To: <221862.rc1147436592@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev> <221862.rc1147436592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147450148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147460495
 X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,180 @@
 > [...]
 > +
-> +    # Create a wrapper script for the executable
-> +    mkdir -p $out/bin
-> +    cat > $out/bin/${pname} <<EOF
-> +    #!${runtimeShell}
-> +    nohup $opt/pulsar --no-sandbox "\$@" > /dev/null 2>&1 &
-> +    EOF
-> +    chmod +x $out/bin/${pname}
+> +    # We need to extract the app.asar file
+> +    asar extract $opt/resources/app.asar ./app
+> +
+> +    # Remove lines 114 to 116 (inclusive) and replace with ''${localePaths}
+> +    sed -i '114,116d' ./app/node_modules/spell-check/lib/locale-checker.js
+> +    echo 'sed -i "114i ${localePatchs}" ./app/node_modules/spell-check/lib/locale-checker.js'
+> +    sed -i "114i ${localePatchs}" ./app/node_modules/spell-check/lib/locale-checker.js
 
-The upstream `pulsar.sh` is defined here:
-https://github.com/pulsar-edit/pulsar/blob/03eace728058b1ce0f1143d962dca352edaa90f1/pulsar.sh#L4
+It should be possible if we create the patch at build-time (considering the languages to add is defined by `languages` in the argument attrSet. Is there a clean and official way to generate patchs at runtime ? (since providing `patches` to `mkDerivations`, as far as I can understand, can only take patches provided with this derivation)
