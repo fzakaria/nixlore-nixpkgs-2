@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gscreenshot: init at 3.4.0
-Date: Fri, 24 Mar 2023 15:20:26 +0000
-Message-ID: <221692.rc1147732153@nixpkgs.nixlore.dev>
-In-Reply-To: <221692.patch.6134a7c1016f@nixpkgs.nixlore.dev>
-References: <221692@nixpkgs.nixlore.dev> <221692.patch.6134a7c1016f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Fri, 24 Mar 2023 15:25:18 +0000
+Message-ID: <221652.rc1147739319@nixpkgs.nixlore.dev>
+In-Reply-To: <221652.rc1146412064@nixpkgs.nixlore.dev>
+References: <221652@nixpkgs.nixlore.dev> <221652.rc1146412064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221692#discussion_r1147732153
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221652#discussion_r1147739319
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gscreenshot/default.nix b/pkgs/applications/graphics/gscreenshot/default.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/development/python-modules/torch/binary-hashes.nix b/pkgs/development/python-modules/torch/binary-hashes.nix
+> @@ -6,66 +6,86 @@
 > [...]
-> +    slop
-> +    xclip
-> +  ] ++ (with python3Packages; [
-> +    pillow
-> +    pygobject3
-> +    setuptools
-> +    (lib.optional (!waylandSupport) xlib) # not needed for wayland build
-> +  ]);
+> -  "1.13.1" = {
+> +  "2.0.0" = {
+>      x86_64-linux-38 = {
+> -      name = "torch-1.13.1-cp38-cp38-linux_x86_64.whl";
+> -      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl";
+> -      hash = "sha256-u/lUbw0Ni1EmPKR5Y3tCaogzX8oANPQs7GPU0y3uBa8=";
+> +      name = "torch-2.0.0-cp38-cp38-linux_x86_64.whl";
+> +      url = "https://download.pytorch.org/whl/cu118/torch-2.0.0%2Bcu118-cp38-cp38-linux_x86_64.whl";
 
-formatting here is a bit off. at the first comment you seem to lose two spaces of indentation that we might want to keep for clarity
+Thanks for the explanation, Junji!
