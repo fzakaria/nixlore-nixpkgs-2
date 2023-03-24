@@ -1,33 +1,33 @@
-From: "liamdiprose" <liamdiprose@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: broadcom-wl-dkms
-Date: Sun, 29 Jan 2023 09:05:07 +0000
-Message-ID: <155642.c1407604763@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 21:18:57 +0000
+Message-ID: <155642.c1483417181@nixpkgs.nixlore.dev>
 In-Reply-To: <155642@nixpkgs.nixlore.dev>
 References: <155642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-1407604763
-X-GitHub-Login: liamdiprose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155642#issuecomment-1483417181
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @n8henrie 
+Thanks for the heads up!
 
-I was having the same message spammed as well. I switched from wpa_supplicant to network manager and now it seems to work. 
+For no reason in particular I'm not a huge fan of NetworkManager, but I tried it and had the same experience -- it worked well. That made me curious, so I tinkered a bit today and was able to get things working well by *removing* `extraModulePackages = [config.boot.kernelPackages.broadcom_sta];`, so the relevant parts of my config are currently:
 
 ```nix
-{
-boot = {
-    kernelModules = [ "kvm-intel" "wl" ];
-    extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
+networking = {
+    wireless.enable = true;
+    enableB43Firmware = true;
 };
-
-networking.wireless.enable = false;
-networking.networkmanager.enable = true;
-}
+boot.kernelModules = ["kvm-intel" "wl" "b43"];
 ```
 
-I'm not entirely sure why this worked for me, since networkmanager uses wpa_supplicant under the hood. Also, I think it started working when I toggled 'flight mode' in Gnome.
+Also, as @ReplayCoding mentioned, I looked into things and it looks like nixpkgs already has basically the same patches as `broadcom-wl-dkms`.
 
-Hopefully this helps!
+For example, here is the source from the `broadcom-wl-dkms` arch package I had previously been using: https://github.com/archlinux/svntogit-community/tree/packages/broadcom-wl-dkms/trunk (the repo linked by OP looks like it's actually outdated compared to this).
+
+Compare those patches to https://github.com/NixOS/nixpkgs/tree/master/pkgs/os-specific/linux/broadcom-sta -- the commits there even reference `broadcom-wl-dkms`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/broadcom-sta/linux-6.1.patch
+
+So in short, I think @johnk1917 can close this issue, as the package he's requesting is already implemented AFAIK.
