@@ -1,38 +1,56 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] vscode: fix auto encoding detection crashing editor window
-Date: Fri, 24 Mar 2023 16:16:33 +0000
-Message-ID: <222909.patch.f3621d1d0bb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] argocd: 2.1.6 -> 2.1.15
+Date: Fri, 24 Mar 2023 16:16:34 +0000
+Message-ID: <222909.patch.3821fa472163@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/f3621d1d0bb491b14f5f489a237048fbf2a4a349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/3821fa47216362b1f3cff233fb522d32a48dec81
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #152939
+Fixes CVE-2022-29165, CVE-2022-24904, CVE-2022-24905, CVE-2022-1025 and CVE-2022-24348.
 
-(cherry picked from commit 2ca1c986175e864bb67a955a4189f7acf51f8b1b)
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.15
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.14
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.13
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.12
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.11
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.10
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.9
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.8
+https://github.com/argoproj/argo-cd/releases/tag/v2.1.7
 ---
- pkgs/applications/editors/vscode/generic.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/cluster/argocd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 1a0039b18d2d..029d08a5c2e7 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -123,6 +123,12 @@ let
-         --replace "/bin/bash" "${bash}/bin/bash"
-       rm -rf "$packed"
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index 38b6467857b8..3466cc3ffabc 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -2,18 +2,18 @@
  
-+      # without this symlink loading JsChardet, the library that is used for auto encoding detection when files.autoGuessEncoding is true,
-+      # fails to load with: electron/js2c/renderer_init: Error: Cannot find module 'jschardet'
-+      # and the window immediately closes which renders VSCode unusable
-+      # see https://github.com/NixOS/nixpkgs/issues/152939 for full log
-+      ln -rs "$unpacked" "$packed"
-+
-       # this fixes bundled ripgrep
-       chmod +x resources/app/node_modules/@vscode/ripgrep/bin/rg
-     '';
+ buildGoModule rec {
+   pname = "argocd";
+-  version = "2.1.6";
+-  commit = "a346cf933e10d872eae26bff8e58c5e7ac40db25";
++  version = "2.1.15";
++  commit = "52f917a18165416baa418822daae36c5f011e91f";
+   tag = "v${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo-cd";
+     rev = tag;
+-    sha256 = "sha256-8DeVO7Wr1bFZXTp2kaEPizDwNU5ZsA1fykccaDUivh8=";
++    sha256 = "sha256-23Jq/J4rsMImpIODiB9dS79LcbotSFZK+VSfG+AIDP4=";
+   };
+ 
+-  vendorSha256 = "sha256-N45yRlBGZ/c9ve2YPcWA26pylV8hzxjPh6evKtkgnoc=";
++  vendorSha256 = "sha256-CkLHnrfEfPZtJp8XbyvgFgSNO88DVzF3cizfRbprR5g=";
+ 
+   nativeBuildInputs = [ packr makeWrapper installShellFiles ];
+ 
