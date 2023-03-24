@@ -1,22 +1,16 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: init at 1.31
-Date: Thu, 23 Mar 2023 23:40:34 +0000
-Message-ID: <206472.rc1146979226@nixpkgs.nixlore.dev>
-In-Reply-To: <206472.rc1145772343@nixpkgs.nixlore.dev>
-References: <206472@nixpkgs.nixlore.dev> <206472.rc1145772343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prevent `self-deploy` infinite reboot loop
+Date: Fri, 24 Mar 2023 11:14:32 +0000
+Message-ID: <206096.c1482638540@nixpkgs.nixlore.dev>
+In-Reply-To: <206096@nixpkgs.nixlore.dev>
+References: <206096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#discussion_r1146979226
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096#issuecomment-1482638540
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/decker/default.nix b/pkgs/applications/misc/decker/default.nix
-> @@ -0,0 +1,62 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitHub
-> +, fetchpatch
-
-I forgot to take that out. Whoops...
+I don't feel that way, because it does not include a test.
+If we merge too many PRs like this, we end up with complicated services that are hard to change and/or just keep breaking.
