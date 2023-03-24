@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Fri, 24 Mar 2023 11:12:57 +0000
-Message-ID: <221862.rc1147437082@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 11:13:09 +0000
+Message-ID: <221862.rc1147437257@nixpkgs.nixlore.dev>
 In-Reply-To: <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 References: <221862@nixpkgs.nixlore.dev> <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147437082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1147437257
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,180 @@
 > [...]
 > +
-> +  '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-> +    # Replace the bundled git with the one from nixpkgs
-> +    dugite=$opt/resources/app.asar.unpacked/node_modules/dugite
-> +    rm -f $dugite/git/bin/git
-> +    ln -s ${git}/bin/git $dugite/git/bin/git
-> +    rm -f $dugite/git/libexec/git-core/git
-> +    ln -s ${git}/bin/git $dugite/git/libexec/git-core/git
+> +    # Create a wrapper script for the executable
+> +    mkdir -p $out/bin
+> +    cat > $out/bin/${pname} <<EOF
+> +    #!${runtimeShell}
+> +    nohup $opt/pulsar --no-sandbox "\$@" > /dev/null 2>&1 &
+> +    EOF
+> +    chmod +x $out/bin/${pname}
 
-We can't just rely on PATH?
+Can we use makeWrapper here?
