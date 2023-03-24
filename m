@@ -1,31 +1,30 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
-Date: Fri, 24 Mar 2023 17:05:04 +0000
-Message-ID: <220515.rc1147853411@nixpkgs.nixlore.dev>
-In-Reply-To: <220515.rc1132704624@nixpkgs.nixlore.dev>
-References: <220515@nixpkgs.nixlore.dev> <220515.rc1132704624@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 19:22:02 +0000
+Message-ID: <220515.c1483301071@nixpkgs.nixlore.dev>
+In-Reply-To: <220515@nixpkgs.nixlore.dev>
+References: <220515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#discussion_r1147853411
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#issuecomment-1483301071
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/shavee/default.nix b/pkgs/applications/misc/shavee/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      libiconv
-> +      linux-pam
-> +      openssl
-> +      openssl.dev
-> +
-> +  ];
-> +
-> +  buildPhase = ''
+Result of `nixpkgs-review pr 220515` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(sorry for the late response, I did not see this question)
+  1 package failed to build:
 
-This was not a deliberate change, I just based the file posted above on the output of `nix-init` (and not your initial revision). On linux, pam is an alias for linux-pam, so this should not matter at least until further platforms are added. 
+- shavee
 
-shavee doesn't use libiconv (I think?) and zlib is also added by [default-rust-crate-overrides.nix](https://github.com/NixOS/nixpkgs/blob/b7496f96eb8f53eabfe0f2d70c9116cc9d43cb79/pkgs/build-support/rust/default-crate-overrides.nix#L68), so it could be dropped.
+----
+
+Fails a test:
+```test
+shavee-aarch64-linux> failures:
+shavee-aarch64-linux>     zfs::tests::dataset_does_not_exists_test
+```
+Might be related to `qemu` not having all the kernel modules in the build VM. Though then I would expect more ZFS related tests to fail…
+
+Can someone build on native-native?
