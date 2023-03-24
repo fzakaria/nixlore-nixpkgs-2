@@ -1,119 +1,46 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nginx: update proxyCache option
-Date: Fri, 24 Mar 2023 18:59:08 +0000
-Message-ID: <222934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh: Update github.com host key in programs.ssh.knownHostsFiles example
+Date: Fri, 24 Mar 2023 19:04:13 +0000
+Message-ID: <222935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222934
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222935
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently added the proxyCache option to nginx:
-```
-      proxyCache = {
-        enable = true;
-        keysZoneName = "CACHE";
-        inactive = "7d";
-      };
-```
-that creates this configuration:
-```
-  proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=CACHE:10m inactive=7d max_size=1g;
-```
+###### Description of changes
 
-It turns out that nginx supports multiple `proxy_cache_path` entries. Example:
-```
-  proxy_cache_path /var/cache/nginx/all levels=1:2 keys_zone=all:10m inactive=7d max_size=1g;
-  proxy_cache_path /var/cache/nginx/mastodon levels=1:2 keys_zone=mastodon:10m inactive=7d max_size=1g;
-```
+The `programs.ssh.knownHostsFiles` option documentation uses github.com's host keys as an example. [GitHub recently announced](https://github.blog/2023-03-23-we-updated-our-rsa-ssh-host-key/) that the ssh-rsa key has been compromised and rotated it.
 
-I want to make this variant:
-```
-      proxyCache = {
-        "all" = {
-          enable = true;
-          keysZoneName = "all";
-          inactive = "7d";
-        };
-        "mastodon" = {
-          enable = true;
-          keysZoneName = "mastodon";
-          inactive = "7d";
-        };
-      };
-```
+The new key can be checked against
+https://github.blog/2023-03-23-we-updated-our-rsa-ssh-host-key/
+https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
 
-Draft:
-```diff
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 905dd5bef1f..ee7c303d8cd 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -232,13 +232,7 @@ let
+This is merely documentation and users should check it against an authoritative source, but someone is bound to copy it as-is. The prior state is especially bad because it would work correctly (using the ed25519 key that did not change), but would leave the user vulnerable to a MITM that offers only the compromised RSA key.
 
-       server_tokens ${if cfg.serverTokens then "on" else "off"};
+###### Things done
 
--      ${optionalString cfg.proxyCache.enable ''
--        proxy_cache_path /var/cache/nginx keys_zone=${cfg.proxyCache.keysZoneName}:${cfg.proxyCache.keysZoneSize}
--                                          levels=${cfg.proxyCache.levels}
--                                          use_temp_path=${if cfg.proxyCache.useTempPath then "on" else "off"}
--                                          inactive=${cfg.proxyCache.inactive}
--                                          max_size=${cfg.proxyCache.maxSize};
--      ''}
-+      ${mkProxyCache}
-
-       ${cfg.commonHttpConfig}
-
-@@ -418,6 +412,10 @@ let
-     }
-   '') (sortProperties (mapAttrsToList (k: v: v // { location = k; }) locations)));
-
-+  mkProxyCache = concatStringsSep "\n" ((name: ''
-+    proxy_cache_path /var/cache/nginx/${name}
-+  '') cfg.proxyCache);
-+
-   mkBasicAuth = name: zone: optionalString (zone.basicAuthFile != null || zone.basicAuth != {}) (let
-     auth_file = if zone.basicAuthFile != null
-       then zone.basicAuthFile
-@@ -779,7 +777,7 @@ in
-       };
-
-       proxyCache = mkOption {
--        type = types.submodule {
-+        type = types.attrsOf (types.submodule ({ ... }: {
-           options = {
-             enable = mkEnableOption (lib.mdDoc "Enable proxy cache");
-
-@@ -839,7 +837,7 @@ in
-               description = lib.mdDoc "Set maximum cache size";
-             };
-           };
--        };
-+        }));
-         default = {};
-         description = lib.mdDoc "Configure proxy cache";
-       };
-
-```
-
-Error:
-```
-error: cannot coerce a set to a string
-
-       at /home/user/nixpkgs/nixos/modules/services/web-servers/nginx/default.nix:416:39:
-
-          415|   mkProxyCache = concatStringsSep "\n" ((name: ''
-          416|     proxy_cache_path /var/cache/nginx/${name}
-             |                                       ^
-          417|   '') cfg.proxyCache);
-(use '--show-trace' to show detailed location information)
-
-```
-
-Help is needed.
-cc @SuperSandro2000 @RaitoBezarius @ajs124
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/222934
+GitHub: https://github.com/NixOS/nixpkgs/pull/222935
+base-commit: 2250081d6a16b0fd1dba27077e951b338fbd4960
