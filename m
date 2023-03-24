@@ -1,16 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patchance
-Date: Wed, 22 Mar 2023 23:39:36 +0000
-Message-ID: <194023.c1480391210@nixpkgs.nixlore.dev>
-In-Reply-To: <194023@nixpkgs.nixlore.dev>
-References: <194023@nixpkgs.nixlore.dev>
+Subject: Re: authentik
+Date: Fri, 24 Mar 2023 15:38:41 +0000
+Message-ID: <194033.c1483010811@nixpkgs.nixlore.dev>
+In-Reply-To: <194033@nixpkgs.nixlore.dev>
+References: <194033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194023#issuecomment-1480391210
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194033#issuecomment-1483010811
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for releasing 1.0.0! Finally, a patchbay that groups stereo ports!
-I'm packaging it in #222623
+How did you consider this completed? Did your interest vanish or did you find a packages somewhere?
