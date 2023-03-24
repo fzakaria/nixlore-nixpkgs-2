@@ -1,23 +1,40 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Implement two NixOS options to control the xdg-user-dirs in a better way
-Date: Fri, 24 Mar 2023 16:27:49 +0000
-Message-ID: <222904.c1483083234@nixpkgs.nixlore.dev>
-In-Reply-To: <222904@nixpkgs.nixlore.dev>
-References: <222904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.timm: update github repo owner
+Date: Fri, 24 Mar 2023 16:33:11 +0000
+Message-ID: <222911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222904#issuecomment-1483083234
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222911
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, it just looks up the directory in the user config and prints it out. The desktop is special cased just to print a different default value when not found in the config.
+###### Description of changes
 
-You are absolutely correct, sorry I incorrectly stated in this thread what I invoked. Indeed, I followed your advice [here](https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1482582271) and re-added override, rebooted into new generation into Plasma, - there were no dirs, also no `~/.config/user-dirs.dirs` - and after I manually invoked `xdg-user-dirs-update` these folders appeared, `~/.config/user-dirs.dirs` also appeared.
+Update canonical Github URL as the repo has migrated to Huggingface.
 
-> I doubt that it is the case. Most likely, xdg-user-dirs-update already wrote to ~/.config/user-dirs.dirs so further changes to the defaults will be ignored, as expected by xdg-user-dirs.
+###### Things done
 
-Thats the problem - `~/.config/user-dirs.dirs` is not created, with override its also not created. Only manually invoking `xdg-user-dirs-update` appears. This is under Plasma. 
-I think the reason why Plasma behaves like that is that not everyone wants those in home directory and lone "Desktop" folder suffices for Plasma, so the switch what to create might be of use.
-On systems with users with different preferances, once could limit it to Desktop-only, so those users who wish it, should then add `xdg-user-dirs-update` manually to DE autostart.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222911
+base-commit: b1c1d5c8145940cae66715674559641b435c2ef3
