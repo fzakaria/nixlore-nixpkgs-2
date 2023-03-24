@@ -1,17 +1,27 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: segmentation fault (core dumped)
-Date: Fri, 24 Mar 2023 21:54:06 +0000
-Message-ID: <221346.c1483467124@nixpkgs.nixlore.dev>
-In-Reply-To: <221346@nixpkgs.nixlore.dev>
-References: <221346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Fri, 24 Mar 2023 22:28:17 +0000
+Message-ID: <221318.rc1148113944@nixpkgs.nixlore.dev>
+In-Reply-To: <221318.rc1137192377@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev> <221318.rc1137192377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221346#issuecomment-1483467124
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1148113944
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also affected by this issue. I noticed some VMs could start and others couldn't. I compared the settings and found the culprit: Audio tab, "Host Audio Driver", if "Default", or "ALSA Audio", will crash. "PulseAudio" works fine. "OSS Audio" and "Null Audio" give not sound. 
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -44,47 +46,93 @@ buildPythonApplication rec {
+> [...]
+> +      pysaml2
+> +    ];
+> +    oidc = [
+> +      authlib
+> +    ];
+> +    systemd = lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemd) [
+> +      systemd
+> +    ];
 
-So there is some issue with ALSA Audio, which sadly is the default, at least for Linux guest VMs.
+Good point. Can't we just turn this optionals into an assertion (I'm fine with `throwIf` for instance).
