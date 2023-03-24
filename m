@@ -1,80 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scons: default to latest
-Date: Fri, 24 Mar 2023 22:07:49 +0000
-Message-ID: <222960.patch.1935178de81e@nixpkgs.nixlore.dev>
-In-Reply-To: <222960@nixpkgs.nixlore.dev>
-References: <222960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mullvad-vpn: 2023.1 -> 2023.2
+Date: Fri, 24 Mar 2023 22:13:10 +0000
+Message-ID: <222961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222960/commits/1935178de81e9cd0c19ca6311a9e4dab135bb805
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222961
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d268f62325bd..02c97ef4960f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7935,9 +7935,13 @@ with pkgs;
- 
-   gocryptfs = callPackage ../tools/filesystems/gocryptfs { };
- 
--  godot_4 = callPackage ../development/tools/godot/4 { };
-+  godot_4 = callPackage ../development/tools/godot/4 {
-+    scons = sconsPackages.scons_4_1_0;
-+  };
- 
--  godot = callPackage ../development/tools/godot/3 { };
-+  godot = callPackage ../development/tools/godot/3 {
-+    scons = sconsPackages.scons_4_1_0;
-+  };
- 
-   godot-export-templates = callPackage ../development/tools/godot/3/export-templates.nix { };
- 
-@@ -11776,7 +11780,9 @@ with pkgs;
- 
-   rmtrash = callPackage ../tools/misc/rmtrash { };
- 
--  roc-toolkit = callPackage ../development/libraries/audio/roc-toolkit { };
-+  roc-toolkit = callPackage ../development/libraries/audio/roc-toolkit {
-+    scons = sconsPackages.scons_4_1_0;
-+  };
- 
-   rockbox-utility = libsForQt5.callPackage ../tools/misc/rockbox-utility { };
- 
-@@ -18794,7 +18800,7 @@ with pkgs;
-   semantik = libsForQt5.callPackage ../applications/office/semantik { };
- 
-   sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
--  scons = sconsPackages.scons_4_1_0;
-+  scons = sconsPackages.scons_latest;
- 
-   mill = callPackage ../development/tools/build-managers/mill { };
- 
-@@ -28911,7 +28917,9 @@ with pkgs;
- 
-   bombadillo = callPackage ../applications/networking/browsers/bombadillo { };
- 
--  bombono = callPackage ../applications/video/bombono { };
-+  bombono = callPackage ../applications/video/bombono {
-+    scons = sconsPackages.scons_4_1_0;
-+  };
- 
-   bonzomatic = callPackage ../applications/editors/bonzomatic { };
- 
-@@ -35537,7 +35545,9 @@ with pkgs;
- 
-   dwarf-therapist = dwarf-fortress-packages.dwarf-therapist;
- 
--  dxx-rebirth = callPackage ../games/dxx-rebirth { };
-+  dxx-rebirth = callPackage ../games/dxx-rebirth {
-+    scons = sconsPackages.scons_4_1_0;
-+  };
- 
-   inherit (callPackages ../games/dxx-rebirth/assets.nix { })
-     descent1-assets
+https://github.com/mullvad/mullvadvpn-app/releases/tag/2023.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222961
+base-commit: 2e4e45290e8a0e178642ae2414de558ecca0041a
