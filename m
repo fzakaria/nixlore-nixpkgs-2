@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages.nvidia_x11: 525.89.02 -> 530.41.03
-Date: Fri, 24 Mar 2023 10:22:32 +0000
-Message-ID: <222762.c1482571173@nixpkgs.nixlore.dev>
-In-Reply-To: <222762@nixpkgs.nixlore.dev>
-References: <222762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta.nix: fix self-contradictory error messages
+Date: Fri, 24 Mar 2023 10:23:06 +0000
+Message-ID: <222852.c1482571895@nixpkgs.nixlore.dev>
+In-Reply-To: <222852@nixpkgs.nixlore.dev>
+References: <222852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222762#issuecomment-1482571173
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222852#issuecomment-1482571895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please split the changes to generic.nix/builder.sh to its own commit, with commit messages clarifying the motivation.
+Don't you think that the message is way to long now? Can't we compact that somewhat without losing to much information?
