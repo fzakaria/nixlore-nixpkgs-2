@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init: lib.{collect',flattenAttrs}
-Date: Fri, 24 Mar 2023 12:01:29 +0000
-Message-ID: <221608.r1356538158@nixpkgs.nixlore.dev>
-In-Reply-To: <221608@nixpkgs.nixlore.dev>
-References: <221608@nixpkgs.nixlore.dev>
+Subject: Re: xdg-user-dirs is currently broken (Freedesktop, NixOS desktop)
+Date: Fri, 24 Mar 2023 13:14:49 +0000
+Message-ID: <221604.c1482779605@nixpkgs.nixlore.dev>
+In-Reply-To: <221604@nixpkgs.nixlore.dev>
+References: <221604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221608#pullrequestreview-1356538158
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221604#issuecomment-1482779605
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have only really reviewed `flattenAttrs` so far.
-
-`collect'` seems to be a tree traversal. Some of the same suggestions may apply.
-Would it make sense to specify the order (pre / in / post, https://en.wikipedia.org/wiki/Tree_traversal) in the documentation?
+Thank you very much for explaining. However this xdg implies this should happen automatically "xdg-user-dirs-update which is run on user login". I assume not everyone wants these directories in his home directory, other want them to be built automatically and customized. This looks like a valid future NixOS option.
