@@ -1,15 +1,15 @@
-From: "joncol" <joncol@users.noreply.github.com>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pulseaudio bluetooth audio device profile always set to the highest priority profile after reconnect
-Date: Fri, 24 Mar 2023 14:01:09 +0000
-Message-ID: <89410.c1482852032@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 14:24:54 +0000
+Message-ID: <89410.c1482890325@nixpkgs.nixlore.dev>
 In-Reply-To: <89410@nixpkgs.nixlore.dev>
 References: <89410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89410#issuecomment-1482852032
-X-GitHub-Login: joncol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89410#issuecomment-1482890325
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just started experiencing the same issue after recently updating. Did you find a solution for this, @Dehumanizer77?
+No I didn't and we have replaced the boxes we used for google meet where we were experiencing this issue with google meet hardware so I then didn't investigate further :-( But it's a shame that this still hasn't been addressed apparently.
