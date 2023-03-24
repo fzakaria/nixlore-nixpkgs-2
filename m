@@ -1,39 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tksldk" <tksldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] imagemagick: 7.1.0-35 -> 7.1.0-36
-Date: Fri, 24 Mar 2023 16:16:13 +0000
-Message-ID: <222909.patch.a24b93f1c948@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge pull request #175618 from mweinelt/21.11/mozilla
+Date: Fri, 24 Mar 2023 16:16:14 +0000
+Message-ID: <222909.patch.5402a15b97b4@nixpkgs.nixlore.dev>
 In-Reply-To: <222909@nixpkgs.nixlore.dev>
 References: <222909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/a24b93f1c948ebaa9d3b256e9b06f23f4b93a036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222909/commits/5402a15b97b45b5258440c9d34b8f139dd84573b
 X-GitHub-Login: tksldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd1d3d243a48bb58d21dcd4a244b986b32b3a662)
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 41a991587037..f8ce6beab4fd 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-35";
-+  version = "7.1.0-36";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-KLS7gKUVeOAA89Kfrk07JzSXEF6TH6AgfheECbWi0lE=";
-+    hash = "sha256-fl83O3vVHp12+Vj3WT0NOWe5a6ufmtFlxVlbUhIzfB0=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+[nixlore: commit 5402a15b97b45b5258440c9d34b8f139dd84573b is a merge and has no patch of its own.]
