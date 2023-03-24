@@ -1,31 +1,20 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] build-support/rust: allow cross-compiling the sysroot
-Date: Fri, 24 Mar 2023 05:45:43 +0000
-Message-ID: <222846.patch.053781d41d76@nixpkgs.nixlore.dev>
-In-Reply-To: <222846@nixpkgs.nixlore.dev>
-References: <222846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.11] Fix Rust sysroot
+Date: Fri, 24 Mar 2023 05:45:49 +0000
+Message-ID: <222847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222846/commits/053781d41d76ea924613a4d208fd66fd49d2105d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222847
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d1aafcdeb074c5ad8b6780f9474f9cced901388)
----
- pkgs/build-support/rust/build-rust-package/sysroot/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-22.11`, triggered by a label in #215408.
 
-diff --git a/pkgs/build-support/rust/build-rust-package/sysroot/default.nix b/pkgs/build-support/rust/build-rust-package/sysroot/default.nix
-index dc0f3e792cad..a6d53056d9c7 100644
---- a/pkgs/build-support/rust/build-rust-package/sysroot/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/sysroot/default.nix
-@@ -29,4 +29,7 @@ in rustPlatform.buildRustPackage {
-     host=${rust.toRustTarget stdenv.buildPlatform}
-     cp -r $RUST_SYSROOT/lib/rustlib/$host $out
-   '';
-+
-+  # allows support for cross-compilation
-+  meta.platforms = lib.platforms.all;
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222847
+base-commit: e44a85720bff6112cf82774b7f38de58aa51db7f
