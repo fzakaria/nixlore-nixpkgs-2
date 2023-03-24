@@ -1,13 +1,13 @@
-From: "progval" <progval@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
-Date: Fri, 24 Mar 2023 20:19:28 +0000
-Message-ID: <222939.rc1148017659@nixpkgs.nixlore.dev>
-In-Reply-To: <222939@nixpkgs.nixlore.dev>
-References: <222939@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2023 20:22:35 +0000
+Message-ID: <222939.rc1148019632@nixpkgs.nixlore.dev>
+In-Reply-To: <222939.rc1148017659@nixpkgs.nixlore.dev>
+References: <222939@nixpkgs.nixlore.dev> <222939.rc1148017659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1148017659
-X-GitHub-Login: progval
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1148019632
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    license = licenses.asl20;
 
-Draupnir doesn't use the same license as Mjolnir, it's the Cooperative Software License
+How would I apply this license in Nix? It doesn't look like it's defined in licenses.nix?
