@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/woodpecker: refactor to multi-agents setup
-Date: Fri, 24 Mar 2023 13:40:57 +0000
-Message-ID: <221877.r1356726711@nixpkgs.nixlore.dev>
-In-Reply-To: <221877@nixpkgs.nixlore.dev>
-References: <221877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyrr: 0.10.3 -> unstable-2022-07-22
+Date: Fri, 24 Mar 2023 13:49:18 +0000
+Message-ID: <221879.c1482832223@nixpkgs.nixlore.dev>
+In-Reply-To: <221879@nixpkgs.nixlore.dev>
+References: <221879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221877#pullrequestreview-1356726711
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221879#issuecomment-1482832223
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Package maintainer for friture here, I tested this fix and everything works fine again. Would be really cool if we could get this merged.
