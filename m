@@ -1,29 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: 2.14.0 -> 2.14.2
-Date: Fri, 24 Mar 2023 12:01:32 +0000
-Message-ID: <222229.c1482691141@nixpkgs.nixlore.dev>
-In-Reply-To: <222229@nixpkgs.nixlore.dev>
-References: <222229@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.torch-bin: misleading license
+Date: Fri, 24 Mar 2023 12:56:26 +0000
+Message-ID: <222468.c1482754667@nixpkgs.nixlore.dev>
+In-Reply-To: <222468@nixpkgs.nixlore.dev>
+References: <222468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222229#issuecomment-1482691141
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222468#issuecomment-1482754667
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, turns out there is a bit more context in https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337.
+Thanks @fabaff!
+Pytorch wheels are [built with MKL BLAS](https://github.com/pytorch/pytorch/actions/runs/4337823562/jobs/7574087583#step:14:305), which they [download](https://github.com/pytorch/builder/blob/a007fbcc97b6f02a777104d6e0e94c80f3d2d41e/common/install_mkl.sh#L10) from the "intel" channel in anaconda: the license they specify there is [Intel Simplified Software License](https://www.intel.com/content/dam/develop/external/us/en/documents/pdf/intel-simplified-software-license.pdf), which in nixpkgs goes as unfree:
 
-So the commit message could be something like:
-
-```
-nixos/fontconfig: Change default antialiasing style to greyscale instead of subpixel
-
-fontconfig before version 2.14.1 was apparently implicitly not using subpixel antialiasing. The fontconfig NixOS module deviated from this, using subpixel antialiasing with `rgb` layout by default.
-In fontconfig 2.14.1, subpixel antialiasing was inadvertently enabled as the default: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/2b6afa02ab2b7dd3796a48cf47896c4c6de4d6ba
-According to https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/337, that deviates from GNOME/GTK’s defaults, which resulted in apps taking the settings directly from fontconfig (e.g. Firefox) from diverging from GNOME programs.
-The change was subsequently reverted in 2.14.2, choosing the greyscale antialiasing explicitly: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/commit/030759b74f5b3ce7fab6d17bbda6377444e82841
-Let’s reflect this default setting in the NixOS module.
+```bash
+❯ nix eval nixpkgs#lib.licenses.issl.free
+false
 ```
 
-And yeah, the subpixel thing probably deserves release notes mention.
+Not only unfree, MKL is not open source: it's just headers and pre-built static archives.
+The same goes for CUDA: NVIDIA only ships pre-built binaries, together with some glue code.
