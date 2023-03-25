@@ -1,15 +1,27 @@
-From: "ajmasia" <ajmasia@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 3.0.18 -> 3.0.21
-Date: Sat, 25 Mar 2023 08:09:50 +0000
-Message-ID: <221297.c1483759902@nixpkgs.nixlore.dev>
-In-Reply-To: <221297@nixpkgs.nixlore.dev>
-References: <221297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/matrix-synapse: Allow passing extras, discover extras from config
+Date: Sat, 25 Mar 2023 08:14:58 +0000
+Message-ID: <221318.rc1148327384@nixpkgs.nixlore.dev>
+In-Reply-To: <221318.rc1137192377@nixpkgs.nixlore.dev>
+References: <221318@nixpkgs.nixlore.dev> <221318.rc1137192377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221297#issuecomment-1483759902
-X-GitHub-Login: ajmasia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221318#discussion_r1148327384
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys! Does the app GUI work with this package? I am testing the previous version and I can only use the CLI :pray:
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -44,47 +46,93 @@ buildPythonApplication rec {
+> [...]
+> +      pysaml2
+> +    ];
+> +    oidc = [
+> +      authlib
+> +    ];
+> +    systemd = lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemd) [
+> +      systemd
+> +    ];
+
+good point, fine by me!
