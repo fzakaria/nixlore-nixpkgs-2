@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Octave packages: auto update script and fixes
-Date: Thu, 23 Mar 2023 00:21:48 +0000
-Message-ID: <207359.merged.1679530908@nixpkgs.nixlore.dev>
-In-Reply-To: <207359@nixpkgs.nixlore.dev>
-References: <207359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 25 Mar 2023 18:40:54 +0000
+Message-ID: <207194.c1483893781@nixpkgs.nixlore.dev>
+In-Reply-To: <207194@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#issuecomment-1483893781
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a88e40dd62c5ed722a343e65f45234c3af90c2a.
+Running on my personal production.
+![image](https://user-images.githubusercontent.com/314564/227735545-e7519849-a75a-4bfb-bda0-07d788ff1399.png)
+Looking into the caching for instance actors.
