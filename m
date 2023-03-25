@@ -1,19 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib/customisation: callPackageWith should abort with errors
-Date: Sat, 25 Mar 2023 16:19:58 +0000
-Message-ID: <222963.c1483861716@nixpkgs.nixlore.dev>
-In-Reply-To: <222963@nixpkgs.nixlore.dev>
-References: <222963@nixpkgs.nixlore.dev>
+Date: Sat, 25 Mar 2023 16:20:59 +0000
+Message-ID: <222963.rc1148397464@nixpkgs.nixlore.dev>
+In-Reply-To: <222963.patch.43254386a469@nixpkgs.nixlore.dev>
+References: <222963@nixpkgs.nixlore.dev> <222963.patch.43254386a469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222963#issuecomment-1483861716
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222963#discussion_r1148397464
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This just broke `signalbackup-tool` on `x86_64-darwin`. Why have CI if folks don’t pay attention to it? (Sorry for being grumpy, this has happened to me a few time recently on packages I maintain.)
+> diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+> @@ -1,6 +1,6 @@
+> -{ lib, stdenv, clang14Stdenv, fetchFromGitHub, openssl, sqlite }:
+> +{ lib, stdenv, llvmPackages_14, fetchFromGitHub, openssl, sqlite }:
+>  
+> -(if stdenv.isDarwin then clang14Stdenv else stdenv).mkDerivation rec {
+> +(if stdenv.isDarwin then llvmPackages_14.stdenv else stdenv).mkDerivation rec {
 
-ah sorry, i'll fix it
-
-im just used to the darwin CI timing out and the other darwin passed so ignored it :(
+See #219431 for why this is important.
