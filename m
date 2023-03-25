@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Sat, 25 Mar 2023 00:05:08 +0000
-Message-ID: <180469.rc1148153596@nixpkgs.nixlore.dev>
+Date: Sat, 25 Mar 2023 00:22:30 +0000
+Message-ID: <180469.rc1148161592@nixpkgs.nixlore.dev>
 In-Reply-To: <180469.rc1141374662@nixpkgs.nixlore.dev>
 References: <180469@nixpkgs.nixlore.dev> <180469.rc1141374662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1148153596
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r1148161592
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    pname = "authelia-web";
 > +    sourceRoot = "source/web";
 
-What? I think we do this kind of things in a lot of place, do you have an authoritative source (e.g. recent commits / PRs where we cleaned up this pattern) on that?
+No.
+
+Do as you wish.
