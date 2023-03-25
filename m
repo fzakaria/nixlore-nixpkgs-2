@@ -1,29 +1,19 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ActivityWatch
-Date: Sat, 25 Mar 2023 17:34:23 +0000
-Message-ID: <223109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: fix x86_64-darwin build
+Date: Sat, 25 Mar 2023 17:36:34 +0000
+Message-ID: <223094.c1483879458@nixpkgs.nixlore.dev>
+In-Reply-To: <223094@nixpkgs.nixlore.dev>
+References: <223094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223109
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223094#issuecomment-1483879458
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 223094` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-ActivityWatch is an app that automatically tracks how you spend time on your devices.
+  1 package built:
 
-It is open source, privacy-first, cross-platform, and a great alternative to services like RescueTime, ManicTime, and WakaTime.
-
-It can be used to keep track of your productivity, time spent on different projects, bad screen habits, or just to understand how you spend your time.
-
-**Metadata**
-
-* homepage URL: https://activitywatch.net/
-* source URL: https://github.com/ActivityWatch/activitywatch
-* license: mpl2
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223109
+- signalbackup-tools
