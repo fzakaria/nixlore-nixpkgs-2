@@ -1,40 +1,88 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sca2d: init at 0.2.0
-Date: Sat, 25 Mar 2023 16:45:18 +0000
-Message-ID: <223097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sca2d: init at 0.2.0
+Date: Sat, 25 Mar 2023 16:45:19 +0000
+Message-ID: <223097.patch.c088302400a6@nixpkgs.nixlore.dev>
+In-Reply-To: <223097@nixpkgs.nixlore.dev>
+References: <223097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097/commits/c088302400a66a3abeb62cfccd6f469a0a43de44
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[sca2d](https://gitlab.com/bath_open_instrumentation_group/sca2d) is a static analyzer for [OpenSCAD](https://openscad.org/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223097
-base-commit: 11c129c16f4051ad215ea7b0d297a6c7cf5d24d7
+ pkgs/development/tools/sca2d/default.nix | 49 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/sca2d/default.nix
+
+diff --git a/pkgs/development/tools/sca2d/default.nix b/pkgs/development/tools/sca2d/default.nix
+new file mode 100644
+index 000000000000..dba522014325
+--- /dev/null
++++ b/pkgs/development/tools/sca2d/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, python3
++, fetchFromGitLab
++, fetchFromGitHub
++,
++}:
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      lark010 = super.lark.overridePythonAttrs (old: rec {
++        version = "0.10.0";
++
++        src = fetchFromGitHub {
++          owner = "lark-parser";
++          repo = "lark";
++          rev = "refs/tags/${version}";
++          sha256 = "sha256-ctdPPKPSD4weidyhyj7RCV89baIhmuxucF3/Ojx1Efo=";
++        };
++
++        disabledTestPaths = [ "tests/test_nearley/test_nearley.py" ];
++      });
++    };
++    self = python;
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "sca2d";
++  version = "0.2.0";
++  format = "setuptools";
++
++  src = fetchFromGitLab {
++    owner = "bath_open_instrumentation_group";
++    repo = "sca2d";
++    rev = "v${version}";
++    hash = "sha256-P+7g57AH8H7q0hBE2I9w8A+bN5M6MPbc9gA0b889aoQ=";
++  };
++
++  propagatedBuildInputs = with python.pkgs; [ lark010 colorama ];
++
++  pythonImportsCheck = [ "sca2d" ];
++
++  meta = with lib; {
++    description = "An experimental static code analyser for OpenSCAD";
++    homepage = "https://gitlab.com/bath_open_instrumentation_group/sca2d";
++    changelog = "https://gitlab.com/bath_open_instrumentation_group/sca2d/-/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ traxys ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 957ee76bcdde..c87231f752e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18758,6 +18758,8 @@ with pkgs;
+ 
+   semantik = libsForQt5.callPackage ../applications/office/semantik { };
+ 
++  sca2d = callPackage ../development/tools/sca2d {  };
++
+   sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
+   scons = sconsPackages.scons_4_1_0;
+ 
