@@ -1,44 +1,39 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] lib.fileset.traceVal: init
-Date: Sat, 25 Mar 2023 01:14:03 +0000
-Message-ID: <222981.patch.63957e2c8fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] lib.path.commonAncestor: init
+Date: Sat, 25 Mar 2023 01:14:04 +0000
+Message-ID: <222981.patch.f32627acfdbc@nixpkgs.nixlore.dev>
 In-Reply-To: <222981@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/63957e2c8fc22f9125c3b265e58df2c8516c4366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/f32627acfdbc405cbb8c589058b3337e5b684b57
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ lib/path/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/lib/fileset.nix b/lib/fileset.nix
-index 4b376aa45659..26a9deda4a0e 100644
---- a/lib/fileset.nix
-+++ b/lib/fileset.nix
-@@ -700,6 +700,21 @@ in {
-       fileset._base
-       simpleTree;
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index 3b99bf1a50db..ce5d7759920c 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -413,6 +413,16 @@ in /* No rec! Add dependencies on this file at the top. */ {
+           ${subpathInvalidReason subpath}'';
+     joinRelPath (splitRelPath subpath);
  
-+  /*
-+  The same as `lib.fileset.trace`, but instead of taking an argument for the value to return, the given file set is returned instead.
-+
-+  Type:
-+    traceVal :: { expand :: Bool ? false } -> FileSet -> FileSet
-+  */
-+  traceVal = { expand ? false }: maybeFileset:
++  commonAncestor = a: b:
 +    let
-+      fileset = _coerce "traceVal" "second argument" maybeFileset;
-+      simpleTree = _simplifyTree expand fileset._base fileset._tree;
++      a' = deconstructPath a;
++      b' = deconstructPath b;
 +    in
-+    _prettyFoldl' (acc: el: builtins.trace el acc) fileset
-+      fileset._base
-+      simpleTree;
++    if a'.root != b'.root then
++      throw "lib.path.commonAncestor: Given paths don't have the same filesystem root"
++    else
++      a'.root + ("/" + concatStringsSep "/" (lib.lists.commonPrefix a'.components b'.components));
 +
-   /*
-   The same as `lib.fileset.trace`, but instead of tracing each line, the result is returned as a string.
+   deconstruct = path: deconstructPath path;
+   construct = { root, components }: root + ("/" + concatStringsSep "/" components);
  
