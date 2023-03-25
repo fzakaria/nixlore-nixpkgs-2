@@ -1,28 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.62 -> 1.26.97.post2
-Date: Sat, 25 Mar 2023 10:17:11 +0000
-Message-ID: <222882.c1483786484@nixpkgs.nixlore.dev>
-In-Reply-To: <222882@nixpkgs.nixlore.dev>
-References: <222882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeseal: 0.20.1 -> 0.20.2
+Date: Sat, 25 Mar 2023 10:18:06 +0000
+Message-ID: <222976.r1357810574@nixpkgs.nixlore.dev>
+In-Reply-To: <222976@nixpkgs.nixlore.dev>
+References: <222976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222882#issuecomment-1483786484
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222976#pullrequestreview-1357810574
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
+Result of `nixpkgs-review pr 222976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python310Packages.dependency-injector
-- python310Packages.dependency-injector.dist
-- python310Packages.mypy-boto3-s3
-- python310Packages.mypy-boto3-s3.dist
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- toil
-- toil.dist
+  1 package built:
+
+- kubeseal
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
