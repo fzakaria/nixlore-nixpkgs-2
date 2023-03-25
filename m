@@ -1,41 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] katana: add changelog to meta
-Date: Sat, 25 Mar 2023 04:25:04 +0000
-Message-ID: <223002.patch.a2cb09e30477@nixpkgs.nixlore.dev>
-In-Reply-To: <223002@nixpkgs.nixlore.dev>
-References: <223002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password: 2.15.0 -> 2.16.0
+Date: Sat, 25 Mar 2023 04:25:40 +0000
+Message-ID: <223003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223002/commits/a2cb09e3047759070fc29c1abd70d3b8cc35ef91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/katana/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/katana/default.nix b/pkgs/tools/security/katana/default.nix
-index cd0a479869f3..0e248cfb2b25 100644
---- a/pkgs/tools/security/katana/default.nix
-+++ b/pkgs/tools/security/katana/default.nix
-@@ -10,8 +10,8 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-OSvkQIpZEMav1dh3DDTqFxoFbc6sWOjhslqVJcUS104=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-OSvkQIpZEMav1dh3DDTqFxoFbc6sWOjhslqVJcUS104=";
-   };
- 
-   vendorHash = "sha256-u/3MMuq2Zab6k+vPQ0iKQf8k9zMV2aIgIsTee0VUQaI=";
-@@ -23,6 +23,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "A next-generation crawling and spidering framework";
-     homepage = "https://github.com/projectdiscovery/katana";
-+    changelog = "https://github.com/projectdiscovery/katana/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dit7ya ];
-   };
+###### Description of changes
+https://app-updates.agilebits.com/product_history/CLI2#v2160001
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223003
+base-commit: b5ccc5d0de289ef9b16f705aed137d65e1a60c0f
