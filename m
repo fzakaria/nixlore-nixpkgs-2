@@ -1,44 +1,119 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Sat, 25 Mar 2023 11:26:14 +0000
-Message-ID: <223056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.coq_nvim: add python dependencies
+Date: Sat, 25 Mar 2023 11:26:15 +0000
+Message-ID: <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
+In-Reply-To: <223056@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056/commits/7493289d0387e9b195b58f322262ea04b9ec743b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The [coq_nvim](https://github.com/ms-jpq/coq_nvim) plugin tries to install python dependencies at runtime:
-- https://github.com/ms-jpq/coq_nvim/blob/1efb66d5e73cf984aeacc6792143712452a7925f/coq/__main__.py#L84
-- https://github.com/ms-jpq/coq_nvim/blob/e393fcd177ab6f5259e75af4b134968535cc0b8c/lua/coq.lua#L113
-
-This PR ensures that those dependencies are met by packaging them properly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223056
-base-commit: 582e084ca3c1a96fc19765280d09678f972fac16
+ .../editors/vim/plugins/overrides.nix         | 47 +++++++++++++++++++
+ .../patches/coq_nvim/emulate-venv.patch       | 35 ++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/coq_nvim/emulate-venv.patch
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index e0b07daa0f38..42a41199f747 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -316,6 +316,53 @@ self: super: {
+     '';
+   });
+ 
++  coq_nvim = super.coq_nvim.overrideAttrs (old: {
++    passthru.python3Dependencies = ps: with ps; [
++      pynvim
++      pyyaml
++      (buildPythonPackage {
++        pname = "pynvim_pp";
++        version = "unstable-2023-05-17";
++        format = "pyproject";
++        propagatedBuildInputs = [ setuptools pynvim ];
++        src = fetchFromGitHub {
++          owner = "ms-jpq";
++          repo = "pynvim_pp";
++          rev = "91d91ec0cb173ce19d8c93c7999f5038cf08c046";
++          fetchSubmodules = false;
++          hash = "sha256-wycN9U3f3o0onmx60Z4Ws4DbBxsNwHjLTCB9UgjssLI=";
++        };
++        meta = with lib; {
++          homepage = "https://github.com/ms-jpq/pynvim_pp";
++          license = licenses.gpl3Plus;
++          maintainers = with maintainers; [ GaetanLepage ];
++        };
++      })
++      (buildPythonPackage {
++        pname = "std2";
++        version = "unstable-2023-05-17";
++        format = "pyproject";
++        propagatedBuildInputs = [ setuptools ];
++        src = fetchFromGitHub {
++          owner = "ms-jpq";
++          repo = "std2";
++          rev = "d6a7a719ef902e243b7bbd162defed762a27416f";
++          fetchSubmodules = false;
++          hash = "sha256-dtQaeB4Xkz+wcF0UkM+SajekSkVVPdoJs9n1hHQLR1k=";
++        };
++        doCheck = true;
++        meta = with lib; {
++          homepage = "https://github.com/ms-jpq/std2";
++          license = licenses.gpl3Plus;
++          maintainers = with maintainers; [ GaetanLepage ];
++        };
++      })
++    ];
++
++    # We need some patches so it stops complaining about not being in a venv
++    patches = [ ./patches/coq_nvim/emulate-venv.patch ];
++  });
++
+   cpsm = super.cpsm.overrideAttrs (old: {
+     nativeBuildInputs = [ cmake ];
+     buildInputs = [
+diff --git a/pkgs/applications/editors/vim/plugins/patches/coq_nvim/emulate-venv.patch b/pkgs/applications/editors/vim/plugins/patches/coq_nvim/emulate-venv.patch
+new file mode 100644
+index 000000000000..da0222fbbe42
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/patches/coq_nvim/emulate-venv.patch
+@@ -0,0 +1,35 @@
++diff --git a/coq/__main__.py b/coq/__main__.py
++index 5a6c6fd2..e0d9eec8 100644
++--- a/coq/__main__.py
+++++ b/coq/__main__.py
++@@ -78,7 +78,7 @@ _EXEC_PATH = Path(executable)
++ _EXEC_PATH = _EXEC_PATH.parent.resolve(strict=True) / _EXEC_PATH.name
++ _REQ = REQUIREMENTS.read_text()
++
++-_IN_VENV = _RT_PY == _EXEC_PATH
+++_IN_VENV = True
++
++
++ if command == "deps":
++@@ -152,7 +152,7 @@ elif command == "run":
++     try:
++         if not _IN_VENV:
++             raise ImportError()
++-        elif lock != _REQ:
+++        elif False:
++             raise ImportError()
++         else:
++             import pynvim_pp
++diff --git a/coq/consts.py b/coq/consts.py
++index 5a027fe9..a3e0c5a4 100644
++--- a/coq/consts.py
+++++ b/coq/consts.py
++@@ -9,7 +9,7 @@ TOP_LEVEL = Path(__file__).resolve(strict=True).parent.parent
++ REQUIREMENTS = TOP_LEVEL / "requirements.txt"
++
++
++-VARS = TOP_LEVEL / ".vars"
+++VARS = Path.home() / ".cache/coq_nvim/vars"
++
++ RT_DIR = VARS / "runtime"
++ RT_PY = RT_DIR / "Scripts" / "python.exe" if IS_WIN else RT_DIR / "bin" / "python3"
