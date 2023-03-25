@@ -1,29 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.accessible-pygments: 0.0.3 -> 0.0.4
-Date: Sat, 25 Mar 2023 23:25:51 +0000
-Message-ID: <223156.c1483945669@nixpkgs.nixlore.dev>
-In-Reply-To: <223156@nixpkgs.nixlore.dev>
-References: <223156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adw-gtk3: support all unix platforms
+Date: Sat, 25 Mar 2023 23:26:23 +0000
+Message-ID: <223157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223156#issuecomment-1483945669
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223157
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages failed to build:
+The package builds fine on other Unix-esque platforms, like macOS
 
-- python310Packages.jupyter-book
-- python311Packages.jupyter-book
+###### Things done
 
-  6 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.accessible-pygments
-- python310Packages.pydata-sphinx-theme
-- python310Packages.sphinx-book-theme
-- python311Packages.accessible-pygments
-- python311Packages.pydata-sphinx-theme
-- python311Packages.sphinx-book-theme
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223157
+base-commit: 2f0ff93fcff3f9675a7c6875742e7d16ad0d80a3
