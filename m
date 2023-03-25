@@ -1,40 +1,49 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aaphoto: fix darwin build
-Date: Sat, 25 Mar 2023 04:17:33 +0000
-Message-ID: <223001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aaphoto: fix darwin build
+Date: Sat, 25 Mar 2023 04:17:34 +0000
+Message-ID: <223001.patch.fa208f964f63@nixpkgs.nixlore.dev>
+In-Reply-To: <223001@nixpkgs.nixlore.dev>
+References: <223001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223001/commits/fa208f964f631eefd4049615bb3ed65f7e986ae3
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Add the llvm openmp for building.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223001
-base-commit: b5ccc5d0de289ef9b16f705aed137d65e1a60c0f
+ pkgs/tools/graphics/aaphoto/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/aaphoto/default.nix b/pkgs/tools/graphics/aaphoto/default.nix
+index 744985acfd59..6df3ed916613 100644
+--- a/pkgs/tools/graphics/aaphoto/default.nix
++++ b/pkgs/tools/graphics/aaphoto/default.nix
+@@ -5,6 +5,7 @@
+ , libpng
+ , libjpeg
+ , zlib
++, llvmPackages
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,6 +17,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-06koJM7jNVFqVgqg6BmOZ74foqk6yjUIFnwULzPZ4go=";
+   };
+ 
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [
++    llvmPackages.openmp
++  ];
++
+   buildInputs = [
+     jasper
+     libpng
+@@ -43,6 +48,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin; # aaphoto.c:237:10: fatal error: 'omp.h' file not found
+   };
+ }
