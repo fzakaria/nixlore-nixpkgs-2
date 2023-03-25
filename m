@@ -1,39 +1,27 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimp: Add desktopToDarwinBundle to generate bundle files
-Date: Sat, 25 Mar 2023 21:31:06 +0000
-Message-ID: <223132.patch.6bc29b993128@nixpkgs.nixlore.dev>
-In-Reply-To: <223132@nixpkgs.nixlore.dev>
-References: <223132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
+Date: Sat, 25 Mar 2023 21:31:48 +0000
+Message-ID: <223056.rc1148436231@nixpkgs.nixlore.dev>
+In-Reply-To: <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev> <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223132/commits/6bc29b99312868ffd410f0afaa359d37e5eaa825
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1148436231
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gimp/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -301,6 +301,45 @@ self: super: {
+> [...]
+> +        doCheck = true;
+> +      })
+> +    ];
+> +
+> +    # We need some patches so it stops complaining about not being in a venv
+> +    postPatch = ''
+> +      substituteInPlace coq/consts.py \
+> +        --replace "VARS = TOP_LEVEL / \".vars\"" "VARS = Path.home() / \".cache/home/vars\"";
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index e7b257cea438..5e1fbe375876 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -44,6 +44,7 @@
- , libheif
- , libgudev
- , openexr
-+, desktopToDarwinBundle
- , AppKit
- , Cocoa
- , gtk-mac-integration-gtk2
-@@ -84,6 +85,8 @@ in stdenv.mkDerivation (finalAttrs: {
-     gettext
-     makeWrapper
-     gtk-doc
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    desktopToDarwinBundle
-   ];
- 
-   buildInputs = [
+Why this line?
