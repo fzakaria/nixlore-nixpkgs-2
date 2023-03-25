@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdplusrwtools: add darwin support
-Date: Fri, 17 Mar 2023 15:47:27 +0000
-Message-ID: <210561.merged.1679068047@nixpkgs.nixlore.dev>
-In-Reply-To: <210561@nixpkgs.nixlore.dev>
-References: <210561@nixpkgs.nixlore.dev>
+Subject: Re: fcitx-engines.mozc fails to build due to Python 2 being marked insecure
+Date: Sat, 25 Mar 2023 02:23:08 +0000
+Message-ID: <210698.closed.1679710988@nixpkgs.nixlore.dev>
+In-Reply-To: <210698@nixpkgs.nixlore.dev>
+References: <210698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210561
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210698
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 442fb2ba9085063bab17aff44aa86f461d221613.
+Closed.
