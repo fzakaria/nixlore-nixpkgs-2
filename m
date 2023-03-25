@@ -1,75 +1,242 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] Integrate sources with subpaths into mkDerivation
-Date: Sat, 25 Mar 2023 01:13:47 +0000
-Message-ID: <222981.patch.4576c6767522@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] lib.fileset: reference introduction docs
+Date: Sat, 25 Mar 2023 01:13:48 +0000
+Message-ID: <222981.patch.559d3ef0bd96@nixpkgs.nixlore.dev>
 In-Reply-To: <222981@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/4576c676752232a33a51ba565dbf8d4f8cdcf463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/559d3ef0bd9644aca6ff5c958df6271fa658a1ba
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make root, subpath internal
-
-Adapted from https://github.com/NixOS/nixpkgs/pull/112083
-
-Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
 ---
- lib/fileset.nix                         |  8 ++++----
- pkgs/stdenv/generic/make-derivation.nix | 14 ++++++++++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+ doc/functions.xml                |   1 +
+ doc/functions/fileset.section.md | 206 +++++++++++++++++++++++++++++++
+ 2 files changed, 207 insertions(+)
+ create mode 100644 doc/functions/fileset.section.md
 
-diff --git a/lib/fileset.nix b/lib/fileset.nix
-index d975068ebc91..40391960593f 100644
---- a/lib/fileset.nix
-+++ b/lib/fileset.nix
-@@ -438,8 +438,8 @@ in {
-       fileset :: FileSet,
-     } -> {
-       outPath :: String,
--      root :: String,
--      subpath :: String,
-+      _root :: String,
-+      _subpath :: String,
-     }
-   */
-   importToStore = { name ? "source", base ? entryPoint, entryPoint, fileset }:
-@@ -497,8 +497,8 @@ in {
-       };
-       components = removePrefix base entryPoint;
-     in {
--      inherit root;
--      subpath = toSubpath components;
-+      _root = root;
-+      _subpath = toSubpath components;
-       outPath =
-         if components == [] then
-           root
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 40ad357739b7..52ddc9bc434d 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -437,6 +437,20 @@ else let
-       inherit doCheck doInstallCheck;
- 
-       inherit outputs;
+diff --git a/doc/functions.xml b/doc/functions.xml
+index 8ef530d307cd..1adabe96d176 100644
+--- a/doc/functions.xml
++++ b/doc/functions.xml
+@@ -11,4 +11,5 @@
+  <xi:include href="functions/debug.section.xml" />
+  <xi:include href="functions/prefer-remote-fetch.section.xml" />
+  <xi:include href="functions/nix-gitignore.section.xml" />
++ <xi:include href="functions/fileset.section.xml" />
+ </chapter>
+diff --git a/doc/functions/fileset.section.md b/doc/functions/fileset.section.md
+new file mode 100644
+index 000000000000..d2c9e45be00e
+--- /dev/null
++++ b/doc/functions/fileset.section.md
+@@ -0,0 +1,206 @@
++# File sets {#sec-fileset}
 +
-+      ${if attrs ? src then "src" else null} =
-+        if attrs.src ? _root && attrs.src ? _subpath then
-+          attrs.src.root
-+        else
-+          attrs.src;
++The [`lib.fileset`](#sec-functions-library-fileset) functions allow you to work with _file sets_.
++File sets efficiently represent a set of local files.
++They can easily be created and combined for complex behavior.
++Their files can also be imported into the store and used as a derivation source.
 +
-+      # TODO simplify by adding to unpackPhase instead.
-+      #      This wasn't done yet to avoid a mass rebuild while working on this.
-+      postUnpack = if attrs.src ? _root && attrs.src ? _subpath && attrs.src._subpath != "./." then ''
-+        sourceRoot="$sourceRoot"/${lib.escapeShellArg attrs.src._subpath}
-+        ${attrs.postUnpack or ""}
-+      '' else attrs.postUnpack or null;
++The best way to experiment with file sets is to start a `nix repl` and load the file set functions:
++```
++$ nix repl -f '<nixpkgs/lib>'
 +
-     } // lib.optionalAttrs (__contentAddressed) {
-       inherit __contentAddressed;
-       # Provide default values for outputHashMode and outputHashAlgo because
++nix-repl> :a fileset
++Added 13 variables
++
++nix-repl>
++```
++
++The most basic way to create file sets is by passing a [path](https://nixos.org/manual/nix/stable/language/values.html#type-path) to [`coerce`](#function-library-lib.fileset.coerce). The resulting file set depends on the path:
++- If the path points to a file, the result is a file set only consisting of that single file.
++- If the path points to a directory, all files in that directory will be in the resulting file set.
++
++Let's try to create a file set containing just a local `Makefile` file:
++```nix
++nix-repl> coerce ./Makefile
++{ __noEval = «error: error: File sets are not intended to be directly inspected or evaluated. Instead prefer:
++       - If you want to print a file set, use the `lib.fileset.trace` or `lib.fileset.pretty` function.
++       - If you want to check file sets for equality, use the `lib.fileset.equals` function.»; _base = /home/user/my/project; _tree = { ... }; _type = "fileset"; }
++```
++
++As you can see from the error message, we can't just print a file set directly. Instead let's use the [`trace`](#function-library-lib.fileset.trace) function as suggested:
++
++```nix
++nix-repl> trace {} (coerce ./Makefile) null
++trace: /home/user/my/project
++trace: - Makefile (regular)
++null
++```
++
++From now on we'll use this simplified presentation of file set expressions and their resulting values:
++```nix
++coerce ./Makefile
++```
++```
++/home/user/my/project
++- Makefile (regular)
++```
++
++For convenience, all file set operations implicitly call [`coerce`](#function-library-lib.fileset.coerce) on arguments that are expected to be file sets, allowing us to simplify it to just:
++
++```nix
++# Implicit coerce when passing to `trace`
++./Makefile
++```
++```
++/home/user/my/project
++- Makefile (regular)
++```
++
++Files need to exist, otherwise an error is thrown:
++```nix
++./non-existent
++```
++```
++error: lib.fileset.trace: Expected second argument "/home/user/my/project/non-existent" to be a path that exists, but it doesn't.
++```
++
++File sets can be composed using the functions [`union`](#function-library-lib.fileset.union) (and the list-based equivalent [`unions`](#function-library-lib.fileset.unions)), [`intersect`](#function-library-lib.fileset.intersect) (and the list-based equivalent [`intersects`](#function-library-lib.fileset.intersects)) and [`difference`](#function-library-lib.fileset.difference), the most useful of which are [`unions`](#function-library-lib.fileset.unions) and [`difference`](#function-library-lib.fileset.difference):
++
++```nix
++# The file set containing the files from all list elements
++unions [
++  ./Makefile
++  ./src
++]
++```
++```
++/home/user/my/project
++- Makefile (regular)
++- src (recursive directory)
++```
++
++```nix
++# All files in ./. except ./Makefile
++difference
++  ./.
++  ./Makefile
++```
++```
++/home/user/my/project
++- README.md (regular)
++- src (recursive directory)
++```
++
++Another important function is [`filter`](#function-library-lib.fileset.filter), which filters out files based on a predicate function:
++```nix
++# Filter for C files contained in ./.
++filter
++  (file: file.ext == "c")
++  ./.
++```
++```
++/home/user/my/project
++- src
++  - main.c (regular)
++```
++
++File sets can be imported into the store using the [`importToStore`](#function-library-lib.fileset.importToStore) function. This function requires the `entryPoint` argument to indicate where the resulting string (via `outPath`, see [`toString`](https://nixos.org/manual/nix/stable/language/builtins.html?highlight=outPath#builtins-toString)) should be focused on, meaning that when you `cd ${importToStore ...}`, the files will be available at paths relative to `entryPoint`:
++```nix
++nix-repl> importToStore {
++            entryPoint = ./.;
++            fileset = union ./Makefile ./src;
++          }
++{
++  outPath = "/nix/store/4p6kpi1znyvih3qjzrzcwbh9sx1qdjpj-source";
++  root = "/nix/store/4p6kpi1znyvih3qjzrzcwbh9sx1qdjpj-source";
++  subpath = "./.";
++}
++
++$ cd /nix/store/4p6kpi1znyvih3qjzrzcwbh9sx1qdjpj-source
++
++$ find .
++.
++./src
++./src/main.c
++./src/main.h
++./Makefile
++```
++
++Sometimes we also want to make files outside of the `entryPoint` accessible. This can be done using the optional `base` argument:
++
++```nix
++nix-repl> importToStore {
++            base = ../.;
++            entryPoint = ./.;
++            fileset = unions [
++              ./Makefile
++              ./src
++              # This file is not in ./.!
++              ../utils.nix
++            ];
++          }
++{
++  outPath = "/nix/store/348vyqsfz2rijgzxpks9x2yjpxvh073w-source/project";
++  root = "/nix/store/348vyqsfz2rijgzxpks9x2yjpxvh073w-source";
++  subpath = "./project";
++}
++
++$ cd /nix/store/348vyqsfz2rijgzxpks9x2yjpxvh073w-source/project
++
++$ find .
++.
++./Makefile
++./src
++./src/main.h
++./src/main.c
++
++$ cat ../utils.nix
++# These are utils!
++```
++
++As you can see, when changing to the `outPath` directory, we can still find the same files as before, but now we also have access to `../utils.nix`.
++
++Note however that the directory name `project` is included in the store path, meaning that the hashes will change when you rename that directory.
++Therefore `base` should not be set higher up than the current version control root directory, otherwise the result can change even when no files in the directory changed.
++
++Lastly, here's an example of how we can define derivation sources using file sets using [`importToStore`](#function-library-lib.fileset.importToStore):
++```nix
++# default.nix
++with import <nixpkgs> {};
++let
++  fs = lib.fileset;
++  sourceFiles = fs.unions [
++    ./Makefile
++    ./src
++  ];
++in
++fs.trace {} sourceFiles
++stdenv.mkDerivation {
++  name = "my-project";
++  src = fs.importToStore {
++    entryPoint = ./.;
++    fileset = sourceFiles;
++  };
++  dontBuild = true;
++  installPhase = ''
++    find . > $out
++  '';
++}
++```
++
++```
++$ nix-build
++trace: /home/user/my/project
++trace: - Makefile (regular)
++trace: - src (recursive directory)
++/nix/store/zz7b9zndh6575kagkdy9277zi9dmhz5f-my-project
++
++$ cat result
++.
++./src
++./src/main.h
++./src/main.c
++./Makefile
++```
++
++This covers the basics of almost all functions available, see the full reference [here](#sec-functions-library-fileset).
