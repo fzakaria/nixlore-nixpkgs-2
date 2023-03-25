@@ -1,19 +1,15 @@
-From: "mislavzanic" <mislavzanic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-stocks: 1.0.14 -> 1.0.15
-Date: Sat, 25 Mar 2023 09:34:13 +0000
-Message-ID: <223020.r1357805898@nixpkgs.nixlore.dev>
-In-Reply-To: <223020@nixpkgs.nixlore.dev>
-References: <223020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] python310Packages.dissect: 3.4 -> 3.5
+Date: Sat, 25 Mar 2023 09:38:40 +0000
+Message-ID: <222955.merged.1679737120@nixpkgs.nixlore.dev>
+In-Reply-To: <222955@nixpkgs.nixlore.dev>
+References: <222955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223020#pullrequestreview-1357805898
-X-GitHub-Login: mislavzanic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222955
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mislavzanic <mislavzanic@users.noreply.github.com>
+Merged into master as c81fc464b787063a2c780d98d47f60516a2b77aa.
