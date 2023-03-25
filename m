@@ -1,57 +1,59 @@
-From: "Janik H." <janik@aq0.de>
+From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] qmk_hid: 0.1.5 -> 0.1.11
-Date: Sat, 25 Mar 2023 09:48:20 +0000
-Message-ID: <223031.patch.2996b7be9ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] webcord: 4.4.3 -> 4.5.0
+Date: Sat, 25 Mar 2023 09:48:21 +0000
+Message-ID: <223031.patch.237ed56514ec@nixpkgs.nixlore.dev>
 In-Reply-To: <223031@nixpkgs.nixlore.dev>
 References: <223031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/2996b7be9ca5ffb10c6f410c326d488eabc719e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/237ed56514ec97911f1bc1d56a644b2c774c6aa4
 X-GitHub-Login: sdedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FrameworkComputer/qmk_hid/compare/v0.1.5...v0.1.11
 ---
- pkgs/tools/misc/qmk_hid/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/webcord/default.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/qmk_hid/default.nix b/pkgs/tools/misc/qmk_hid/default.nix
-index c8f3ae9b9195..54f4f15f8e66 100644
---- a/pkgs/tools/misc/qmk_hid/default.nix
-+++ b/pkgs/tools/misc/qmk_hid/default.nix
-@@ -7,24 +7,30 @@
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+index 5fb8f11bccdd..b410cfdea338 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+@@ -6,23 +6,23 @@
+ , pipewire
+ , libpulseaudio
+ , xdg-utils
+-, electron_25
++, electron_27
+ , makeDesktopItem
+ , nix-update-script
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "qmk_hid";
--  version = "0.1.5";
-+  version = "0.1.11";
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.4.3";
++  version = "4.5.0";
  
    src = fetchFromGitHub {
-     owner = "FrameworkComputer";
-     repo = "qmk_hid";
+     owner = "SpacingBat3";
+     repo = "WebCord";
      rev = "v${version}";
--    hash = "sha256-k5D+Ph4DtdTafdNhclK3t4SmHmktuOKRlMMGMmKp48E=";
-+    hash = "sha256-k5cZcrjen7nNJM9mKQEwNTVfBPawXwbwNlCyTARdH/g=";
+-    hash = "sha256-Se73TANnZUvbSe3v4woofRzYARP2h2HjO1kv/5sDRyA=";
++    hash = "sha256-SIGV/Hl5O+xs1DbA25TGasXJVYgCzAP/GCtsDmxKDvI=";
    };
  
--  cargoHash = "sha256-+frWup9sbxCAxl2oiHAn1ccpuGkfa3kjerUByd65oSI=";
-+  cargoHash = "sha256-GrerrNDoSFtOEAf0vB9MlkBl+yLnzd/szrpFsAmkB6s=";
+-  npmDepsHash = "sha256-O3eFtgDO+2A7PygrLj6iT/rptnG+oR5tD2lhhz6Iwug=";
++  npmDepsHash = "sha256-ClPcLHO4+CzOswQaItbFYHVlb0W6Y5NZF140jGpoSJ8=";
  
    nativeBuildInputs = [
-     pkg-config
-   ];
-+
-   buildInputs = [
-     systemd
-   ];
+     copyDesktopItems
+@@ -59,7 +59,7 @@ buildNpmPackage rec {
+     install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
  
-+  checkFlags = [
-+    # test doesn't compile
-+    "--skip=src/lib.rs"
-+  ];
-+
-   meta = with lib; {
-     description = "Commandline tool for interactng with QMK devices over HID";
-     homepage = "https://github.com/FrameworkComputer/qmk_hid";
+     # Add xdg-utils to path via suffix, per PR #181171
+-    makeWrapper '${lib.getExe electron_25}' $out/bin/webcord \
++    makeWrapper '${lib.getExe electron_27}' $out/bin/webcord \
+       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
+       --suffix PATH : "${binPath}" \
+       --add-flags "--ozone-platform-hint=auto" \
