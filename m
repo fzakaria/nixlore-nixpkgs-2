@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-sso: 0.25.0 -> 0.26.0
-Date: Sat, 25 Mar 2023 11:48:43 +0000
-Message-ID: <223030.merged.1679744923@nixpkgs.nixlore.dev>
-In-Reply-To: <223030@nixpkgs.nixlore.dev>
-References: <223030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] tsm-client: 8.1.15.1 -> 8.1.17.2 (security update, backport)
+Date: Sat, 25 Mar 2023 11:49:13 +0000
+Message-ID: <223052.r1357822757@nixpkgs.nixlore.dev>
+In-Reply-To: <223052@nixpkgs.nixlore.dev>
+References: <223052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223030
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223052#pullrequestreview-1357822757
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f2fd25d2ec2412ef818f070060df8b18abb6fd7.
+Changes requested.
+
+Could you please backport the commits using `git cherry-pick -x ...`?
+
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#backporting-changes for more information
