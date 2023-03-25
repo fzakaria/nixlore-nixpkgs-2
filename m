@@ -1,15 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: 5.4.1 -> 5.4.2
-Date: Sat, 25 Mar 2023 10:05:46 +0000
-Message-ID: <222481.merged.1679738746@nixpkgs.nixlore.dev>
-In-Reply-To: <222481@nixpkgs.nixlore.dev>
-References: <222481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsm-client: 8.1.17.0 -> 8.1.17.2 (security update)
+Date: Sat, 25 Mar 2023 10:19:59 +0000
+Message-ID: <222073.r1357810775@nixpkgs.nixlore.dev>
+In-Reply-To: <222073@nixpkgs.nixlore.dev>
+References: <222073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222481
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222073#pullrequestreview-1357810775
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9033094781239795d339d5f4c39666ab3a5f62d3.
+Approved.
+
+It builds, binaries seems to work and "changelog" looks reasonable.
+
+Result of `nixpkgs-review pr 222073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tsm-client
+- tsm-client-withGui
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
