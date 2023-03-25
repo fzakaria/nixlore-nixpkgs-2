@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Sat, 25 Mar 2023 21:07:07 +0000
-Message-ID: <221862.c1483922294@nixpkgs.nixlore.dev>
-In-Reply-To: <221862@nixpkgs.nixlore.dev>
-References: <221862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_transmission:_3.00_=E2=86=92_4.0.2?=
+Date: Sat, 25 Mar 2023 21:33:44 +0000
+Message-ID: <221582.c1483927037@nixpkgs.nixlore.dev>
+In-Reply-To: <221582@nixpkgs.nixlore.dev>
+References: <221582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#issuecomment-1483922294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221582#issuecomment-1483927037
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1990
+This is a dupe of the other PR, except the 4.0.2 bump. Can I close this out? Or is there something I'm missing?
