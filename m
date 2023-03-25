@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zk395" <zk395@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saml2aws: 2.36.4 -> 2.36.5
-Date: Sat, 25 Mar 2023 03:49:35 +0000
-Message-ID: <222996.patch.d93774ba644b@nixpkgs.nixlore.dev>
-In-Reply-To: <222996@nixpkgs.nixlore.dev>
-References: <222996@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vice_3.6.1_=E2=86=92_vice_3.7.1?=
+Date: Sat, 25 Mar 2023 03:49:52 +0000
+Message-ID: <222997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222996/commits/d93774ba644bdf320a2b8f400b280b2aa4c147bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222997
+X-GitHub-Login: zk395
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/saml2aws/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: vice
+- Latest released version: 3.7.1
 
-diff --git a/pkgs/tools/security/saml2aws/default.nix b/pkgs/tools/security/saml2aws/default.nix
-index 52b10dfae6d5..19a1b275028b 100644
---- a/pkgs/tools/security/saml2aws/default.nix
-+++ b/pkgs/tools/security/saml2aws/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "saml2aws";
--  version = "2.36.4";
-+  version = "2.36.5";
- 
-   src = fetchFromGitHub {
-     owner = "Versent";
-     repo = "saml2aws";
-     rev = "v${version}";
--    sha256 = "sha256-bUXiF+GlmNe8zoEjC8aWsbKEnymUKQv+121dTUVtqEQ=";
-+    sha256 = "sha256-v5lr0CtKBDNB3Cy9/3mA6E0koQyQvtGe1ET2Mm4EfDc=";
-   };
- 
--  vendorHash = "sha256-APwtLd8+Imy4cBSlm4sHPdA/DQCN4pDFSM/R5ib3k4E=";
-+  vendorHash = "sha256-MXm1V8GrjZn/x0Q6fW8zJN351zVsPGME4eFg6f8cEX8=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
- 
+- Current version on the unstable channel: 3.6.1
+- Current version on the stable/release channel: 3.6.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@svanderburg
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/222997
