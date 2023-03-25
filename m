@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] passphrase2pgp: 1.2.1 -> 1.3.0, add check
-Date: Sat, 25 Mar 2023 22:23:08 +0000
-Message-ID: <223114.c1483935810@nixpkgs.nixlore.dev>
-In-Reply-To: <223114@nixpkgs.nixlore.dev>
-References: <223114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-03-23 -> 2023-03-25
+Date: Sat, 25 Mar 2023 22:26:10 +0000
+Message-ID: <223141.c1483936332@nixpkgs.nixlore.dev>
+In-Reply-To: <223141@nixpkgs.nixlore.dev>
+References: <223141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223114#issuecomment-1483935810
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223141#issuecomment-1483936332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can automate future bumps by using `nix-update-script` ([example](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/cbonsai/default.nix#L20))
+Result of `nixpkgs-review pr 223141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tested it locally, just adding that snippet would automate the diff of this PR, you wouldn't even need to submit it, just review, see if it works and approve if yes.
+  1 package built:
+
+- exploitdb
