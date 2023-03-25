@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datovka: 4.21.1 -> 4.22.0
-Date: Sat, 25 Mar 2023 15:41:13 +0000
-Message-ID: <223087.patch.7cbb2be5082c@nixpkgs.nixlore.dev>
-In-Reply-To: <223087@nixpkgs.nixlore.dev>
-References: <223087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: merge equal packages using `outPath` attribute
+Date: Sat, 25 Mar 2023 15:51:34 +0000
+Message-ID: <223064.rc1148393832@nixpkgs.nixlore.dev>
+In-Reply-To: <223064.rc1148391416@nixpkgs.nixlore.dev>
+References: <223064@nixpkgs.nixlore.dev> <223064.rc1148391416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223087/commits/7cbb2be5082c3fc696ae0e2f1aff2e52f55682d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223064#discussion_r1148393832
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/datovka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -466,7 +466,11 @@ rec {
+> [...]
+>        check = x: isDerivation x || isStorePath x;
+>        merge = loc: defs:
+> -        let res = mergeOneOption loc defs;
+> +        # See https://github.com/NixOS/nixpkgs/issues/222753 for design details.
+> +        # Reconcile packages using `outPath` equality
+> +        # `meta` attribute is ignored as it is not supposed
+> +        # to have any role in the actual contents of the derivation.
+> +        let res = mergeEqualOption loc (map (def: def.outPath) defs);
 
-diff --git a/pkgs/applications/networking/datovka/default.nix b/pkgs/applications/networking/datovka/default.nix
-index a45fc62cf1f2..9aaf19d75e93 100644
---- a/pkgs/applications/networking/datovka/default.nix
-+++ b/pkgs/applications/networking/datovka/default.nix
-@@ -12,11 +12,11 @@
- 
- mkDerivation rec {
-   pname = "datovka";
--  version = "4.21.1";
-+  version = "4.22.0";
- 
-   src = fetchurl {
-     url = "https://gitlab.nic.cz/datovka/datovka/-/archive/v${version}/datovka-v${version}.tar.gz";
--    sha256 = "sha256-mzCtZE4mira/ZeyfujBh+cONq1YbCyLIypiIX0kTVJg=";
-+    sha256 = "sha256-MM2fTONdgvCOrVlMlBgpaoaZLbuSMVG/ENOx2egug98=";
-   };
- 
-   buildInputs = [ libdatovka qmake qtbase qtsvg libxml2 qtwebsockets ];
+is `toDerivation` no-op on existing derivations or stuff that possess `outPath` or should I actively filter and map only those who need to be transformed?
