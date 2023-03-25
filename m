@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yara: 4.2.3 -> 4.3.0
-Date: Sat, 25 Mar 2023 22:50:07 +0000
-Message-ID: <222585.merged.1679784607@nixpkgs.nixlore.dev>
-In-Reply-To: <222585@nixpkgs.nixlore.dev>
-References: <222585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.38.1 -> 1.38.2
+Date: Sat, 25 Mar 2023 22:55:54 +0000
+Message-ID: <222898.c1483941213@nixpkgs.nixlore.dev>
+In-Reply-To: <222898@nixpkgs.nixlore.dev>
+References: <222898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222585
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222898#issuecomment-1483941213
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f0ff93fcff3f9675a7c6875742e7d16ad0d80a3.
+Result of `nixpkgs-review pr 222898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tailscale
