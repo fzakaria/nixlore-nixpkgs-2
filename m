@@ -1,55 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dxx-rebirth: unstable-2022-09-17 -> unstable-2023-03-23
-Date: Sat, 25 Mar 2023 18:27:40 +0000
-Message-ID: <223112.patch.777a3a522f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <223112@nixpkgs.nixlore.dev>
-References: <223112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (visidata) 2.10.2 -> 2.11
+Date: Sat, 25 Mar 2023 18:29:22 +0000
+Message-ID: <223113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223112/commits/777a3a522f0e5f71661897da97a0c9d249cf0fbf
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223113
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dxx-rebirth/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix    | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/dxx-rebirth/default.nix b/pkgs/games/dxx-rebirth/default.nix
-index 7ec7ab99b566..95cf0918b52c 100644
---- a/pkgs/games/dxx-rebirth/default.nix
-+++ b/pkgs/games/dxx-rebirth/default.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "dxx-rebirth";
--  version = "unstable-2022-09-17";
-+  version = "unstable-2023-03-23";
- 
-   src = fetchFromGitHub {
-     owner = "dxx-rebirth";
-     repo = "dxx-rebirth";
--    rev = "ad46235b67a24a38dec4734f94a59eba149ad94a";
--    hash = "sha256-vIAY1O4VnOsV617J5yjg09JIL/vK4Fb/lopnX17g+uY=";
-+    rev = "841ebcc11d249febe48911bc239606ade3bd78b3";
-+    hash = "sha256-cr5QdkKO/HNvtc2w4ynJixuLauhPCwtsSC3UEV7+C1A=";
-   };
- 
-   nativeBuildInputs = [ pkg-config scons ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8b6bf740426..337e7eeca584 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35524,9 +35524,7 @@ with pkgs;
- 
-   dwarf-therapist = dwarf-fortress-packages.dwarf-therapist;
- 
--  dxx-rebirth = callPackage ../games/dxx-rebirth {
--    scons = sconsPackages.scons_4_1_0;
--  };
-+  dxx-rebirth = callPackage ../games/dxx-rebirth { };
- 
-   inherit (callPackages ../games/dxx-rebirth/assets.nix { })
-     descent1-assets
+Updates `visidata` to 2.11 ( https://github.com/saulpw/visidata/releases/tag/v2.11 )
+
+- I also updated the dependencies from the requirements.txt which led to the addition of some python deps
+- The `checkPhase` uses `rm -f` now, because if removing the test fails (the http test will be removed in 2.12) that should not fail the build
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223113
+base-commit: 1c0306c913bef5ffff5f91b373153ad980bc4f2d
