@@ -1,38 +1,42 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 32.0.1 -> 32.1.0
-Date: Sat, 25 Mar 2023 20:32:49 +0000
-Message-ID: <223120.c1483915975@nixpkgs.nixlore.dev>
-In-Reply-To: <223120@nixpkgs.nixlore.dev>
-References: <223120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-expand: 1.0.43 -> 1.0.46
+Date: Sat, 25 Mar 2023 20:36:53 +0000
+Message-ID: <223129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223120#issuecomment-1483915975
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223129
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird
+Diff: https://github.com/dtolnay/cargo-expand/compare/1.0.43...1.0.46
 
-```
-lucasew@riverwood ~/WORKSPACE/nixpkgs 0$ nix run nixpkgs#nixpkgs-review -- pr 223120 
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/223120/head:refs/nixpkgs-review/1
-$ git worktree add /home/lucasew/.cache/nixpkgs-review/pr-223120-3/nixpkgs 89b16f1c938f557a524bcacdcbf024cf13157923
-Preparing worktree (detached HEAD 89b16f1c938)
-Updating files: 100% (34072/34072), done.
-HEAD is now at 89b16f1c938 Merge pull request #223096 from r-ryantm/auto-update/pdns-recursor
-$ git merge --no-commit --no-ff a9b14a5caf975afd75a9b881bce3285951043a67
-Automatic merge went well; stopped before committing as requested
+Changelog: https://github.com/dtolnay/cargo-expand/releases/tag/1.0.46
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/223120
+###### Description of changes
 
-1 package marked as broken and skipped:
-palemoon
+###### Things done
 
-$ /nix/store/iij5d6mjlcby5al6ifjcqj2fgy0lyg9m-nix-2.13.3/bin/nix-shell /home/lucasew/.cache/nixpkgs-review/pr-223120-3/shell.nix
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edit: ah, it's because of python2.x.
-
-Edit 2: this build is long to run on my laptop and my PC is not available rn, I will run it monday.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223129
+base-commit: 89b16f1c938f557a524bcacdcbf024cf13157923
