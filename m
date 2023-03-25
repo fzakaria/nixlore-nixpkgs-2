@@ -1,23 +1,19 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-early-access: fix build error due to warning as errors
-Date: Sat, 25 Mar 2023 00:32:16 +0000
-Message-ID: <220931.c1483634622@nixpkgs.nixlore.dev>
-In-Reply-To: <220931@nixpkgs.nixlore.dev>
-References: <220931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx: remove version 4
+Date: Sat, 25 Mar 2023 02:22:58 +0000
+Message-ID: <220776.r1357718691@nixpkgs.nixlore.dev>
+In-Reply-To: <220776@nixpkgs.nixlore.dev>
+References: <220776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220931#issuecomment-1483634622
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220776#pullrequestreview-1357718691
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+It has been two weeks and there is no objection, time to shave it off.
 
-- yuzu-mainline
-
-  1 package built:
-
-- yuzu-early-access
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
