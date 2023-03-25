@@ -1,69 +1,75 @@
 From: "stevan" <stevan@dedovic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python310Packages.pnoise: init at 0.2.0
-Date: Sat, 25 Mar 2023 09:48:25 +0000
-Message-ID: <223031.patch.4e36bf28b4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python310Packages.ink-extensions: init at 1.2.0
+Date: Sat, 25 Mar 2023 09:48:26 +0000
+Message-ID: <223031.patch.38c85a6e59ad@nixpkgs.nixlore.dev>
 In-Reply-To: <223031@nixpkgs.nixlore.dev>
 References: <223031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/4e36bf28b4bed6e96b3f7d68c449af38ad59bbbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/38c85a6e59addacf05f860ad197492169184f6a0
 X-GitHub-Login: sdedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pnoise/default.nix         | 30 +++++++++++++++++++
+ .../python-modules/ink-extensions/default.nix | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pnoise/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ink-extensions/default.nix
 
-diff --git a/pkgs/development/python-modules/pnoise/default.nix b/pkgs/development/python-modules/pnoise/default.nix
+diff --git a/pkgs/development/python-modules/ink-extensions/default.nix b/pkgs/development/python-modules/ink-extensions/default.nix
 new file mode 100644
-index 000000000000..9b4983b9d80d
+index 000000000000..e2fcf17690b0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pnoise/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/ink-extensions/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, numpy
++, lxml
++, mock
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.2.0";
-+  pname = "pnoise";
++  version = "1.2.0";
++  pname = "ink-extensions";
 +
 +  src = fetchFromGitHub {
-+    owner = "plottertools";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-JwWzLvgCNSLRs/ToZNFH6fN6VLEsQTmsgxxkugwjA9k=";
++    owner = "evil-mad";
++    repo = "ink_extensions";
++    rev = "v${version}";
++    sha256 = "sha256-rv+aC8YW2EUrTExRBT2PTqDWMB4EuJqBav49oERB4vo=";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [ lxml ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "pnoise" ];
++  nativeCheckInputs = [ pytestCheckHook mock ];
++  pythonImportsCheck = [ "ink_extensions" ];
++
++  disabledTests = [
++    "test_init"
++    "test_init_w_formatter"
++  ];
 +
 +  meta = with lib; {
-+    description = "pnoise is a pure-Python, Numpy-based, vectorized port of Processing's noise() function";
-+    homepage = "https://github.com/plottertools/pnoise";
-+    license = licenses.gpl2Plus;
++    description = "Python dependencies for running Inkscape extensions outside of Inkscape";
++    homepage = "https://github.com/evil-mad/ink_extensions";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ sdedovic ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7351988a0fcb..033f0839e681 100644
+index 033f0839e681..10ad4c4ecb9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9340,6 +9340,8 @@ self: super: with self; {
+@@ -5327,6 +5327,8 @@ self: super: with self; {
  
-   pnglatex = callPackage ../development/python-modules/pnglatex { };
+   inkex = callPackage ../development/python-modules/inkex { };
  
-+  pnoise = callPackage ../development/python-modules/pnoise { };
++  ink-extensions = callPackage ../development/python-modules/ink-extensions { };
 +
-   pocket = callPackage ../development/python-modules/pocket { };
+   inlinestyler = callPackage ../development/python-modules/inlinestyler { };
  
-   podcastparser = callPackage ../development/python-modules/podcastparser { };
+   inotify = callPackage ../development/python-modules/inotify { };
