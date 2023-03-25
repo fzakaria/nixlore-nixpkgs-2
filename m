@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.297 -> 2.5.298
-Date: Sat, 25 Mar 2023 10:54:50 +0000
-Message-ID: <223051.patch.93cdff67e5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <223051@nixpkgs.nixlore.dev>
-References: <223051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.13.0 -> 7.14.2
+Date: Sat, 25 Mar 2023 10:57:59 +0000
+Message-ID: <222883.c1483794249@nixpkgs.nixlore.dev>
+In-Reply-To: <222883@nixpkgs.nixlore.dev>
+References: <222883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223051/commits/93cdff67e5a3574cf7b429f9f617018c1e24f074
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222883#issuecomment-1483794249
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b2dd593fe5707e81bdbd844ad2ea543082ab19d)
----
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 222883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index cf1167798dd6..c17c3f7e95c9 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.297";
-+  version = "2.5.298";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-58TAlioeBjNYRk2Ku6kFxHLffcDq3HwlqklqBkEIhLM=";
-+    sha256 = "sha256-O7KQ134zh9ullYyQZimmxfdRwXeHkD8aAhy/pRzIjxo=";
-   };
- 
-   sourceRoot = ".";
+  4 packages built:
+
+- python310Packages.mypy-boto3-builder
+- python310Packages.mypy-boto3-builder.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
