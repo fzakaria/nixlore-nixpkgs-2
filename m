@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "benwis" <benwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
-Date: Fri, 24 Mar 2023 09:19:08 +0000
-Message-ID: <215330.merged.1679649548@nixpkgs.nixlore.dev>
-In-Reply-To: <215330@nixpkgs.nixlore.dev>
-References: <215330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-leptos: init at 0.1.8
+Date: Sat, 25 Mar 2023 21:19:35 +0000
+Message-ID: <215400.c1483924788@nixpkgs.nixlore.dev>
+In-Reply-To: <215400@nixpkgs.nixlore.dev>
+References: <215400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215400#issuecomment-1483924788
+X-GitHub-Login: benwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9bedb8d30d719d988d686cb46cdb1b168290c7.
+> I started working on this PR myself without first checking is someone has made one already. I left some `darwin` related comments as it's the platform I use myself.
+
+Definitely done that before, I have no way to test these, but I'm happy to make the changes. I think I only need them on build, which would be nativeBuildInputs. I'll make the changes shortly
