@@ -1,47 +1,44 @@
 From: "Rampoina" <rampoina@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lmms: Add support for Carla Add Carla as an optional dependency and the needed patch
-Date: Sat, 25 Mar 2023 17:13:28 +0000
-Message-ID: <223103.patch.101da0d59a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Use patch from Arch Linux instead of sed
+Date: Sat, 25 Mar 2023 17:13:29 +0000
+Message-ID: <223103.patch.23a868dd5e2e@nixpkgs.nixlore.dev>
 In-Reply-To: <223103@nixpkgs.nixlore.dev>
 References: <223103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223103/commits/101da0d59a96ac2edff5fc8be8869d4ae1bfa30f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223103/commits/23a868dd5e2ea4997f3b2d7d2e9731e7a2732064
 X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/lmms/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/lmms/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
-index 22d9b3fed976..481514833ab2 100644
+index 481514833ab2..f3e2ca26291e 100644
 --- a/pkgs/applications/audio/lmms/default.nix
 +++ b/pkgs/applications/audio/lmms/default.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, cmake, pkg-config, alsa-lib ? null, fftwFloat, fltk13
-+{ lib, fetchFromGitHub, cmake, pkg-config, alsa-lib ? null, carla ? null, fftwFloat, fltk13
+-{ lib, fetchFromGitHub, cmake, pkg-config, alsa-lib ? null, carla ? null, fftwFloat, fltk13
++{ lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, alsa-lib ? null, carla ? null, fftwFloat, fltk13
  , fluidsynth ? null, lame ? null, libgig ? null, libjack2 ? null, libpulseaudio ? null
  , libsamplerate, libsoundio ? null, libsndfile, libvorbis ? null, portaudio ? null
  , qtbase, qtx11extras, qttools, SDL ? null, mkDerivation }:
-@@ -18,6 +18,7 @@ mkDerivation rec {
-   nativeBuildInputs = [ cmake qttools pkg-config ];
- 
-   buildInputs = [
-+    carla
-     alsa-lib
-     fftwFloat
-     fltk13
-@@ -36,6 +37,10 @@ mkDerivation rec {
+@@ -37,9 +37,12 @@ mkDerivation rec {
      SDL # TODO: switch to SDL2 in the next version
    ];
  
-+  patchPhase = ''
-+     sed  -i "s/CARLA_EXPORT/CARLA_API_EXPORT/g" -i plugins/carlabase/carla.h;
-+  '';
-+
+-  patchPhase = ''
+-     sed  -i "s/CARLA_EXPORT/CARLA_API_EXPORT/g" -i plugins/carlabase/carla.h;
+-  '';
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/packages/lmms/trunk/lmms-carla-export.patch";
++      sha256 = "sha256-wlSewo93DYBN2PvrcV58dC9kpoo9Y587eCeya5OX+j4=";
++    })
++  ];
+ 
    cmakeFlags = [ "-DWANT_QT5=ON" ];
  
-   meta = with lib; {
