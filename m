@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lsp-plugins: provide stable shared library names
-Date: Fri, 24 Mar 2023 07:16:08 +0000
-Message-ID: <215727.closed.1679642168@nixpkgs.nixlore.dev>
-In-Reply-To: <215727@nixpkgs.nixlore.dev>
-References: <215727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4: provide better version information
+Date: Sat, 25 Mar 2023 21:27:04 +0000
+Message-ID: <215829.c1483925912@nixpkgs.nixlore.dev>
+In-Reply-To: <215829@nixpkgs.nixlore.dev>
+References: <215829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215727
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215829#issuecomment-1483925912
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated hash and rebased onto master after #222613
