@@ -1,67 +1,43 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "arti5an" <arti5an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] Remove srcFileset stdenv.mkDerivation attribute again
-Date: Sat, 25 Mar 2023 01:14:10 +0000
-Message-ID: <222981.patch.5b0229c29227@nixpkgs.nixlore.dev>
-In-Reply-To: <222981@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mount-zip: init at 1.0.8
+Date: Sat, 25 Mar 2023 01:15:45 +0000
+Message-ID: <222982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/5b0229c29227096ad58a4485a55714e99b6c6cad
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222982
+X-GitHub-Login: arti5an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested by @roberth, this shouldn't be part of stdenv.mkDerivation,
-it's too specialized. Also it's not that necessary, lib.fileset.toSource
-and srcWorkDir are very self-explanatory
----
- pkgs/stdenv/generic/make-derivation.nix | 21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 1a776046e44e..aecfc6aab47f 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -163,22 +163,7 @@ let
- 
- , env ? { }
- 
--# Only applies if `src` is unset
--# If set, requires srcWorkDir to be set too
--# Includes all files from the file set
--, srcFileset ? null
--
--, src ?
--    if srcFileset == null then
--      null
--    else if srcWorkDir == null then
--      throw "stdenv.mkDerivation: Setting the `srcFileset` attribute requires also setting the `srcWorkDir` attribute."
--    else
--      lib.fileset.toSource {
--        root = lib.path.commonAncestor (lib.fileset.getInfluenceBase srcFileset) srcWorkDir;
--        fileset = srcFileset;
--        extraExistingDirs = [ srcWorkDir ];
--      }
-+, src ? null
- 
- , srcWorkDir ? null
- 
-@@ -191,7 +176,7 @@ let
-       throw "stdenv.mkDerivation: The `srcWorkDir` attribute \"${toString srcWorkDir}\" does not exist."
-     else if lib.filesystem.pathType srcWorkDir != "directory" then
-       throw "stdenv.mkDerivation: The `srcWorkDir` attribute \"${toString srcWorkDir}\" is not a directory"
--    # All of the following conditions for `src` are always fulfilled if `src` is set via `srcFileset`
-+    # All of the following conditions are always fulfilled if `src = lib.fileset.toSource { ... }`
-     else if ! src._isLibCleanSourceWith or false then
-       throw "stdenv.mkDerivation: If the `srcWorkDir` attribute is set, `src` must be a source-like value produced by the functions in `lib.sources`."
-     else if ! builtins.isPath src.origSrc then
-@@ -332,7 +317,7 @@ else let
-   derivationArg =
-     (removeAttrs attrs
-       (["meta" "passthru" "pos"
--       "srcFileset" "srcWorkDir"
-+       "srcWorkDir"
-        "checkInputs" "installCheckInputs"
-        "nativeCheckInputs" "nativeInstallCheckInputs"
-        "__contentAddressed"
+New package mount-zip, built from https://github.com/google/mount-zip.
+A read-only fuse filesystem for opening and working with zip files. Especially useful in TUI file managers such as vifm.
+
+It's basically a modernised, read-only alternative to the now unmaintained fuse-zip. I've been using this version locally for a month or two without issue, so figured I'd contribute to this amazing project and community.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/222982
+base-commit: 6b7ad5e523886f03672296f4c3b1debaa55e69b6
