@@ -1,19 +1,41 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage v0.9.0 => v0.9.1
-Date: Sat, 25 Mar 2023 12:38:47 +0000
-Message-ID: <223059.c1483814093@nixpkgs.nixlore.dev>
-In-Reply-To: <223059@nixpkgs.nixlore.dev>
-References: <223059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbox: 3.3.9 -> 3.4.6
+Date: Sat, 25 Mar 2023 12:44:58 +0000
+Message-ID: <223065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223059#issuecomment-1483814093
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223065
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hehe, the world is very small sometimes :D
+###### Description of changes
 
-I saw that this was your first PR for nixpkgs. Maybe you can help out by reviewing some of the open PRs. Or [check websites like Repology for outdated packages](https://repology.org/projects/?inrepo=nix_unstable&outdated=on) and see if you can update them. Just check if there is an open PR for it beforehand :D
+Overall release notes: https://docs.netbox.dev/en/stable/release-notes/#version-34-december-2022
+Full set of changes: https://github.com/netbox-community/netbox/compare/v3.3.9...v3.4.6
 
-Edit: or not? GitHub was saying "First time contributor" but checking your profile, you definitely had PRs before :thinking:
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223065
+base-commit: e235465058f37b1a4f222957352c1e373905521d
