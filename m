@@ -1,40 +1,24 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify Adblock
-Date: Fri, 24 Mar 2023 11:46:43 +0000
-Message-ID: <209784.c1482675372@nixpkgs.nixlore.dev>
-In-Reply-To: <209784@nixpkgs.nixlore.dev>
-References: <209784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
+Date: Sat, 25 Mar 2023 19:18:22 +0000
+Message-ID: <209941.rc1148420134@nixpkgs.nixlore.dev>
+In-Reply-To: <209941.rc1065633199@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev> <209941.rc1065633199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209784#issuecomment-1482675372
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1148420134
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure `nixpkgs` should include this...
+> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+> @@ -33,7 +35,8 @@ mkDerivation rec {
+>      owner = "mltframework";
+>      repo = "mlt";
+>      rev = "v${version}";
+> -    sha256 = "sha256-Y7lbfwA0lkQB3PjYQIQaQ0BeXGcgyCmMnDqqZJ8zUaA=";
+> +    sha256 = "sha256-rio8HpSa3CpyyrrbaaEmHzM+xJgCl1CCAlVs/9IXq9U=";
+> +    fetchSubmodules = true; # For now only contains glaxnimate… not sure how/if it's possible to use directly the packaged glaxnimate.
 
-By the way if someone is interested I can confirm that this works:
-
-```nix
- spotify-adblock = pkgs.rustPlatform.buildRustPackage rec {
-    pname = "spotify-adblock";
-    version = "1.0.2";
-    src = pkgs.fetchFromGitHub {
-      owner = "abba23";
-      repo = "spotify-adblock";
-      rev = "v${version}";
-      sha256 = "YGD3ymBZ2yT3vrcPRS9YXcljGNczJ1vCvAXz/k16r9Y=";
-    };
-
-    cargoSha256 = "bYqkCooBfGeHZHl2/9Om+0qbudyOCzpvwMhy8QCsPRE=";
-  }
-```
-
-Then I overrode `spotify` adding this line [here](https://github.com/NixOS/nixpkgs/blob/19cf008bb18e47b6e3b4e16e32a9a4bdd4b45f7e/pkgs/applications/audio/spotify/default.nix#L139) before `rpath` is set:
-
-```sh
-ln -s ${spotify-adblock}/lib/libspotifyadblock.so $libdir
-```
-
-Probably there is a cleaner way without having to retype the entire `installPhase` in `overrideAttrs`.
+can you use `glaxnimate.src` then? though I guess that won't bring any upsides compared to just fetching the submodule
