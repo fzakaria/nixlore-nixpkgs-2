@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plaid-python: 11.6.0 -> 12.0.0
-Date: Sat, 25 Mar 2023 02:36:38 +0000
-Message-ID: <222990.patch.8c061165c324@nixpkgs.nixlore.dev>
-In-Reply-To: <222990@nixpkgs.nixlore.dev>
-References: <222990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/update-terraform-providers.yml: various
+Date: Sat, 25 Mar 2023 02:41:02 +0000
+Message-ID: <222812.merged.1679712062@nixpkgs.nixlore.dev>
+In-Reply-To: <222812@nixpkgs.nixlore.dev>
+References: <222812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222990/commits/8c061165c32433732bc6c43b6e3a821ccada7a99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222812
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index 58bd99ae1f25..b94cec292402 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "11.6.0";
-+  version = "12.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-du6UqzZthjzkRkkqXzl/019bNMQH/K3tqmFOtA/hm6M=";
-+    hash = "sha256-m/U7O859pWOB+qF4PVcXg3pI7M2Zpl2uWPjaubeV2dE=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as ab693050668acfff5ea4a4670d3f410a9b8a1010.
