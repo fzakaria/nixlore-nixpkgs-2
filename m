@@ -1,39 +1,46 @@
-From: "Fredrik Bergroth" <fbergroth@gmail.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tessen: unstable-2022-08-04 -> 2.2.0
-Date: Sat, 25 Mar 2023 22:21:22 +0000
-Message-ID: <223147.patch.c484d7a51638@nixpkgs.nixlore.dev>
-In-Reply-To: <223147@nixpkgs.nixlore.dev>
-References: <223147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rss-bridge: add config option
+Date: Sat, 25 Mar 2023 22:21:38 +0000
+Message-ID: <223148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223147/commits/c484d7a51638c0fb3e3413f0a240b17e2725f890
-X-GitHub-Login: fbergroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223148
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tessen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/tessen/default.nix b/pkgs/tools/security/tessen/default.nix
-index 2374654da3ec..97a35414a22b 100644
---- a/pkgs/tools/security/tessen/default.nix
-+++ b/pkgs/tools/security/tessen/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "tessen";
--  version = "unstable-2022-08-04";
-+  version = "2.2.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~ayushnix";
-     repo  = pname;
--    rev = "8758a09345f6eef24764de4a0efad737f12562c8";
--    sha256  = "sha256-U6obXpYzIprOJ+b3QiE+eDOq1s0DYiwM55qTga9/8TE=";
-+    rev = "v${version}";
-+    sha256  = "sha256-7hiH1il9vFkrld5wFU+jT7IuudKwigO7ggFuwVbkvYw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles scdoc ];
+This allows managing rss-bridge's config with nix. Config options are listed at
+https://rss-bridge.github.io/rss-bridge/For_Hosts/Custom_Configuration.html
+
+This change should be backwards compatible, only setting the `/var/lib/rss-bridge/config.ini.php` symlink if actually using the new config option (similar to the whitelist option).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+-------------
+(first contribution, open for improvements)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223148
+base-commit: a9bcd3b8b73711679371c864aa99986a4f8206c8
