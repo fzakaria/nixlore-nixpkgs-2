@@ -1,29 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fizz: 2023.03.06.00 -> 2023.03.20.00
-Date: Sat, 25 Mar 2023 23:22:59 +0000
-Message-ID: <223152.c1483945336@nixpkgs.nixlore.dev>
-In-Reply-To: <223152@nixpkgs.nixlore.dev>
-References: <223152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aio-pika: 9.0.4 -> 9.0.5
+Date: Sat, 25 Mar 2023 23:25:08 +0000
+Message-ID: <223155.c1483945588@nixpkgs.nixlore.dev>
+In-Reply-To: <223155@nixpkgs.nixlore.dev>
+References: <223155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223152#issuecomment-1483945336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223155#issuecomment-1483945588
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 223155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  11 packages built:
+  4 packages built:
 
-- buck
-- fb303
-- fbthrift
-- fizz
-- python310Packages.pywatchman
-- python310Packages.pywatchman.dist
-- python311Packages.pywatchman
-- python311Packages.pywatchman.dist
-- rs-git-fsmonitor
-- wangle
-- watchman
+- python310Packages.aio-pika
+- python310Packages.aio-pika.dist
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
