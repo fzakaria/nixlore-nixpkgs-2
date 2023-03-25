@@ -1,17 +1,27 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/display-managers: add option to disable starting graphical-session
-Date: Sat, 25 Mar 2023 08:44:03 +0000
-Message-ID: <218716.c1483766034@nixpkgs.nixlore.dev>
-In-Reply-To: <218716@nixpkgs.nixlore.dev>
-References: <218716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Sat, 25 Mar 2023 09:22:39 +0000
+Message-ID: <218870.rc1148338173@nixpkgs.nixlore.dev>
+In-Reply-To: <218870.rc1132625190@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev> <218870.rc1132625190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218716#issuecomment-1483766034
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1148338173
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a drive-by comment since I'm currently trying to untangle this myself, but this would make having both Wayland *and* Xorg sessions more difficult.
+> diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+> @@ -1,129 +1,116 @@
+> [...]
+> +{ pkgs, lib, fetchFromGitHub, llvmPackages_15
+> +# For packages
+> +, asdf_3_3
+> +, commonLispPackagesFor
+> +, lispWithPackages
+> +, build-asdf-system
+> +, spec ? { faslExt = "fasp"; program = "clasp"; flags = []; asdf = asdf_3_3; }
+> +, packageOverrides ? (self: super: {})
 
-I feel like the whole xinit stack in NixOS may need a review from ground up to make it support Wayland sessions, rather than little patches for specific issues like this one, with a clear flow for which scripts are expected to be run at what time for each compositor.
+I think it's generally fine. And passthru stuff wouldn't be fragile to some of the overrides either, I think.
