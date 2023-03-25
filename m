@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.8.2 -> 4.8.3
-Date: Sat, 25 Mar 2023 16:43:12 +0000
-Message-ID: <223096.patch.29ad0041260b@nixpkgs.nixlore.dev>
-In-Reply-To: <223096@nixpkgs.nixlore.dev>
-References: <223096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: fix x86_64-darwin build
+Date: Sat, 25 Mar 2023 16:44:01 +0000
+Message-ID: <223094.rc1148400501@nixpkgs.nixlore.dev>
+In-Reply-To: <223094.patch.4250b2a66172@nixpkgs.nixlore.dev>
+References: <223094@nixpkgs.nixlore.dev> <223094.patch.4250b2a66172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223096/commits/29ad0041260b2b33953eccde02a7e50db34ba7b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223094#discussion_r1148400501
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12077,7 +12077,9 @@ with pkgs;
+>  
+>    sigil = libsForQt5.callPackage ../applications/editors/sigil { };
+>  
+> -  signalbackup-tools = darwin.apple_sdk_11_0.callPackage ../applications/networking/instant-messengers/signalbackup-tools { };
+> +  signalbackup-tools = callPackage ../applications/networking/instant-messengers/signalbackup-tools {
+> +    stdenv = if (stdenv.isDarwin && stdenv.isx86_64) then darwin.apple_sdk_11_0.clang14Stdenv else stdenv;
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index a449b242daf6..f9a0115c1dda 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.8.2";
-+  version = "4.8.3";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "sha256-Q4LT6E8TQBaFdyd53+3my8gVfs9nY/p/2x3TPuP3msc=";
-+    sha256 = "sha256-N7kaVFjFRBH0444tEmPs9B51HkPF/WboExANmXjwJQU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+added a additional condition on x86_64 because it builds on aarch64-darwin without the clang14Stdenv
+
+at least with
+`nix build ".#signalbackup-tools" --system x86_64-darwin`
+on aarch64-darwin
