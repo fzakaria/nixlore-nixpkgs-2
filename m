@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: 2021.04.06 -> 2023.03.21
-Date: Sat, 25 Mar 2023 16:23:31 +0000
-Message-ID: <222391.c1483862485@nixpkgs.nixlore.dev>
-In-Reply-To: <222391@nixpkgs.nixlore.dev>
-References: <222391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_6: init at 6.0
+Date: Sat, 25 Mar 2023 16:56:36 +0000
+Message-ID: <222549.c1483869566@nixpkgs.nixlore.dev>
+In-Reply-To: <222549@nixpkgs.nixlore.dev>
+References: <222549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222391#issuecomment-1483862485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222549#issuecomment-1483869566
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1986
+Builds and runs on aarch64-{linux,darwin}.
