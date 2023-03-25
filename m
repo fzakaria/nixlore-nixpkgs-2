@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_terraform-providers.newrelic:_3.18.0_=E2=86=92_3.18?= =?utf-8?q?.1?=
-Date: Sat, 25 Mar 2023 03:18:31 +0000
-Message-ID: <222994.patch.cafc01a53c5a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_terraform-providers.opennebula:_1.1.1_=E2=86=92_1.2?= =?utf-8?q?.0?=
+Date: Sat, 25 Mar 2023 03:18:32 +0000
+Message-ID: <222994.patch.558b4cc4f37d@nixpkgs.nixlore.dev>
 In-Reply-To: <222994@nixpkgs.nixlore.dev>
 References: <222994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222994/commits/cafc01a53c5a0151f9ccdefb476cdd3c93b462af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222994/commits/558b4cc4f37dbc7dc0b24379bb227da48ac3b942
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 94c12f4aec0d..f82149187d6e 100644
+index f82149187d6e..ecd00801485e 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -765,11 +765,11 @@
+@@ -838,13 +838,13 @@
      "vendorHash": null
    },
-   "newrelic": {
--    "hash": "sha256-2MbzXcdtP4O+zWGhBCp+uryVJmZoA2kXDe8AH3vZ0zA=",
-+    "hash": "sha256-Ibc53R68QOGGcFFXkMZXCPFo6H8nvQ5VYq/DXdLnBEA=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.18.0",
-+    "rev": "v3.18.1",
+   "opennebula": {
+-    "hash": "sha256-r8z5rpSvjNSDuvcRLtnOUFnBFFNAlcvfCbmW6LLHP5E=",
++    "hash": "sha256-Y1rNhXnHgwpKPgN5iZxH0ChHUBOj36K3XnSOkObj10g=",
+     "homepage": "https://registry.terraform.io/providers/OpenNebula/opennebula",
+     "owner": "OpenNebula",
+     "repo": "terraform-provider-opennebula",
+-    "rev": "v1.1.1",
++    "rev": "v1.2.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-dEbJTeHWhfR+8o/s4fi4I0sio1uuh6OIzJhVF5Rup04="
+-    "vendorHash": "sha256-zKtBDnvlQHe+q0OZUMUGu1gNsx2wIrIoArtJrt0VaBk="
++    "vendorHash": "sha256-W7UGOtyFsIMXPqFDnde2XlzU7klR7Fs00mSuJ9ID20A="
    },
+   "openstack": {
+     "hash": "sha256-UGs2Os7cWSd69ekzyoDLwzJxhGgUJbDJyrCIc6ipcwY=",
