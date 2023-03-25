@@ -1,15 +1,17 @@
-From: "jcleng" <jcleng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: about iso \EFI\boot\grub.cfg
-Date: Wed, 22 Mar 2023 08:19:57 +0000
-Message-ID: <185543.closed.1679473197@nixpkgs.nixlore.dev>
-In-Reply-To: <185543@nixpkgs.nixlore.dev>
-References: <185543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdk-pixbuf: move GDK_PIXBUF_MODULE_FILE to sessionVariables
+Date: Sat, 25 Mar 2023 10:27:30 +0000
+Message-ID: <185528.c1483788678@nixpkgs.nixlore.dev>
+In-Reply-To: <185528@nixpkgs.nixlore.dev>
+References: <185528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185543
-X-GitHub-Login: jcleng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185528#issuecomment-1483788678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1984
