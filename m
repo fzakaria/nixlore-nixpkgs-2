@@ -1,44 +1,44 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] librest_1_0: fix cross
-Date: Sat, 25 Mar 2023 22:12:18 +0000
-Message-ID: <223142.patch.928c439ec256@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] telepathy-glib: enable strictDeps
+Date: Sat, 25 Mar 2023 22:12:19 +0000
+Message-ID: <223142.patch.ef0e28c60a46@nixpkgs.nixlore.dev>
 In-Reply-To: <223142@nixpkgs.nixlore.dev>
 References: <223142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142/commits/928c439ec256e9f1f2319433138079525bc04ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142/commits/ef0e28c60a469b4366e0894a6f048ffb7517e475
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librest/1.0.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+fix cross
 
-diff --git a/pkgs/development/libraries/librest/1.0.nix b/pkgs/development/libraries/librest/1.0.nix
-index fec622752f8c..1e134f62bad7 100644
---- a/pkgs/development/libraries/librest/1.0.nix
-+++ b/pkgs/development/libraries/librest/1.0.nix
-@@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
+checked with diffing
+---
+ pkgs/development/libraries/telepathy/glib/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/telepathy/glib/default.nix b/pkgs/development/libraries/telepathy/glib/default.nix
+index 9ab269aaacfc..e1510fca92a6 100644
+--- a/pkgs/development/libraries/telepathy/glib/default.nix
++++ b/pkgs/development/libraries/telepathy/glib/default.nix
+@@ -22,16 +22,17 @@ stdenv.mkDerivation rec {
+     sha256 = "sKN013HN0IESXzjDq9B5ZXZCMBxxpUPVVeK/IZGSc/A=";
+   };
  
 +  strictDeps = true;
-+  depsBuildBuild = [ pkg-config ];
    nativeBuildInputs = [
-     meson
-     ninja
-@@ -64,6 +66,12 @@ stdenv.mkDerivation rec {
-     # https://gitlab.gnome.org/GNOME/librest/-/merge_requests/19
-     substituteInPlace meson.build \
-       --replace "con." "conf."
-+
-+    # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
-+    # it should be a build-time dep for build
-+    # TODO: send upstream
-+    substituteInPlace docs/meson.build \
-+      --replace "'gi-docgen', ver" "'gi-docgen', native:true, ver"
-   '';
+     pkg-config
+     libxslt
+     gobject-introspection
+     vala
++    python3
+   ];
  
-   postFixup = ''
+   buildInputs = [
+     glibcLocales
+-    python3
+   ];
+ 
+   propagatedBuildInputs = [
