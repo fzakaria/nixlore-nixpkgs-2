@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] amtk: enable strictDeps
-Date: Sat, 25 Mar 2023 22:12:12 +0000
-Message-ID: <223142.patch.52306ecc2687@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] libcloudproviders: enable strictDeps
+Date: Sat, 25 Mar 2023 22:12:13 +0000
+Message-ID: <223142.patch.9de6ea604b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <223142@nixpkgs.nixlore.dev>
 References: <223142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142/commits/52306ecc2687ce97652f0853a2709fd7d1502f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142/commits/9de6ea604b1e3fdd4d958c29f875f3632e498b51
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,36 @@ fix cross
 
 checked with diffing
 ---
- pkgs/development/libraries/amtk/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../libraries/libcloudproviders/default.nix       | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
-index 74f83a30a502..86d5a038a3f2 100644
---- a/pkgs/development/libraries/amtk/default.nix
-+++ b/pkgs/development/libraries/amtk/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , gtk3
- , meson
-+, mesonEmulatorHook
- , ninja
- , pkg-config
- , gobject-introspection
-@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1QEVuFyHKqwpaTS17nJqP6FWxvWtltJ+Dt0Kpa0XMig=";
-   };
+diff --git a/pkgs/development/libraries/libcloudproviders/default.nix b/pkgs/development/libraries/libcloudproviders/default.nix
+index 08601db08342..41a51f001451 100644
+--- a/pkgs/development/libraries/libcloudproviders/default.nix
++++ b/pkgs/development/libraries/libcloudproviders/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gobject-introspection, vala, gtk-doc, docbook_xsl, glib }:
++{ lib, stdenv, fetchurl, meson, ninja, pkg-config, gobject-introspection, vala, gtk-doc, docbook_xsl, glib, mesonEmulatorHook }:
  
-+  strictDeps = true;
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -32,6 +34,8 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-     gtk-doc
-     docbook-xsl-nons
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
+ # TODO: Add installed tests once https://gitlab.gnome.org/World/libcloudproviders/issues/4 is fixed
+ 
+@@ -17,7 +17,18 @@ stdenv.mkDerivation rec {
+     "-Denable-gtk-doc=true"
    ];
  
-   buildInputs = [
+-  nativeBuildInputs = [ meson ninja pkg-config gobject-introspection vala gtk-doc docbook_xsl ];
++  strictDeps = true;
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    vala
++    gtk-doc
++    docbook_xsl
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
++  ];
+ 
+   buildInputs = [ glib ];
+ 
