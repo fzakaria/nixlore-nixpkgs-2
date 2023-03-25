@@ -1,50 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.getmac: 0.9.2 -> 0.9.3
-Date: Sat, 25 Mar 2023 23:52:10 +0000
-Message-ID: <223162.patch.c1d66cc9f650@nixpkgs.nixlore.dev>
-In-Reply-To: <223162@nixpkgs.nixlore.dev>
-References: <223162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonivox: init at 3.6.11
+Date: Sat, 25 Mar 2023 23:55:30 +0000
+Message-ID: <223163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223162/commits/c1d66cc9f65041d9b9fe246ccf6ebbaa86026a61
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223163
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/GhostofGoes/getmac/blob/0.9.3/CHANGELOG.md
----
- pkgs/development/python-modules/getmac/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/getmac/default.nix b/pkgs/development/python-modules/getmac/default.nix
-index 49d58eab82c6..9ae482d86a5c 100644
---- a/pkgs/development/python-modules/getmac/default.nix
-+++ b/pkgs/development/python-modules/getmac/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "getmac";
--  version = "0.9.2";
-+  version = "0.9.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "GhostofGoes";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-n4WpEbkaYUS0aGdZKO5T/cuDr5OxauiuOAAdK56/+AM=";
-+    hash = "sha256-5g7FSdlwGeohbjOX3ErTKn83VDFtWV7fVq6zziAjCq0=";
-   };
- 
-   nativeCheckInputs = [
-@@ -37,6 +37,8 @@ buildPythonPackage rec {
-     "test_cli_multiple_debug_levels"
-     # Disable test that require network access
-     "test_uuid_lanscan_iface"
-+    # Mocking issue
-+    "test_initialize_method_cache_valid_types"
-   ];
- 
-   pythonImportsCheck = [
+This library is needed to build `libsForQt5.drumstick` with the SonivoxEAS backend. This is the default backend for vpmk on Linux (since it works without any soundfonts), vmpk 0.8.8 (#223090) warns when it is not available.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223163
+base-commit: c842de8cb731792009dc5efb0e3784b42d5f074e
