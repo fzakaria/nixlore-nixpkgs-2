@@ -1,42 +1,49 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] palemoon-bin: Add version test
-Date: Sat, 25 Mar 2023 19:42:19 +0000
-Message-ID: <223121.patch.745d74acd442@nixpkgs.nixlore.dev>
-In-Reply-To: <223121@nixpkgs.nixlore.dev>
-References: <223121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] context: init at unstable-2023-03-20
+Date: Sat, 25 Mar 2023 19:43:58 +0000
+Message-ID: <223122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223121/commits/745d74acd4425e4af2b27275155f44f338f36fb8
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223122
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 99c77545c77d..a66f631ae9d3 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -13,6 +13,8 @@
- , libpulseaudio
- , makeDesktopItem
- , wrapGAppsHook
-+, testers
-+, palemoon-bin
- }:
- 
- stdenv.mkDerivation rec {
-@@ -152,6 +154,10 @@ stdenv.mkDerivation rec {
-     wrapGApp $out/lib/palemoon/palemoon
-   '';
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = palemoon-bin;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.palemoon.org/";
-     description = "An Open Source, Goanna-based web browser focusing on efficiency and customization";
+#222851
+
+ConTeXt MkII support is not included, only MkIV (luatex) and MkXL (luametatex).
+External modules can be added via
+```
+pkgs.context.override {
+   extraModules = pkgs.texlive.pgf.pkgs ++ pkgs.texlive.context-gantt.pkgs;
+}
+```
+They don't need to come from texlive, every TDS tree is fine (i.e. the paths start with something like "tex/generic").
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223122
+base-commit: e8757cd84e4fe00d41047fc3700f8044a2d461c8
