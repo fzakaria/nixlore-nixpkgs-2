@@ -1,19 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steam: add extraEnv argument
-Date: Wed, 22 Mar 2023 19:40:39 +0000
-Message-ID: <213378.r1353362940@nixpkgs.nixlore.dev>
-In-Reply-To: <213378@nixpkgs.nixlore.dev>
-References: <213378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
+Date: Sat, 25 Mar 2023 00:54:40 +0000
+Message-ID: <213202.c1483644798@nixpkgs.nixlore.dev>
+In-Reply-To: <213202@nixpkgs.nixlore.dev>
+References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378#pullrequestreview-1353362940
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1483644798
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Latest run: https://hydra.nixos.org/eval/1792520?compare=1792488#tabs-now-fail
 
-Untested; but it will probably be tested after merge very well. :)
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+It looks like all of the remaining (38) failures can be traced back to:
+  - [`swiftPackages.XCTest` on `aarch64-darwin`](https://hydra.nixos.org/build/213746341) (seems to have timed out but there's no log output..)
+    + edit: when building locally this (or swift anyways) does fail to build
+  - [`swiftPackages.swift-unwrapped` on `x86_64-darwin`](https://hydra.nixos.org/build/213756623): log [here](https://hydra.nixos.org/build/213798518/nixlog/1), missing intrinsics for `__builtin_elementwise_add_sat`/`__builtin_elementwise_sub_sat`
