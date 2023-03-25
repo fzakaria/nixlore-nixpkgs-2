@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: 0.22.1 -> 0.23.0
-Date: Sat, 25 Mar 2023 10:13:22 +0000
-Message-ID: <223037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: 0.22.1 -> 0.23.0
+Date: Sat, 25 Mar 2023 10:13:23 +0000
+Message-ID: <223037.patch.35272957f5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <223037@nixpkgs.nixlore.dev>
+References: <223037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223037/commits/35272957f5dc1da9f82be9975f5ab6fc68e8bb0f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sharkdp/bat/compare/v0.22.1...v0.23.0
 
 Changelog: https://github.com/sharkdp/bat/raw/v0.23.0/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223037
-base-commit: b944d5859e55fb8dd17a48db07c1fb53d69ea872
+ pkgs/tools/misc/bat/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+index 81870cd492f1..31f86098a0b3 100644
+--- a/pkgs/tools/misc/bat/default.nix
++++ b/pkgs/tools/misc/bat/default.nix
+@@ -8,30 +8,19 @@
+ , libiconv
+ , installShellFiles
+ , makeWrapper
+-, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bat";
+-  version = "0.22.1";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-xkGGnWjuZ5ZR4Ll+JwgWyKZFboFZ6HKA8GviR3YBAnM=";
++    hash = "sha256-cGHxB3Wp8yEcJBMtSOec6l7iBsMLhUtJ7nh5fijnWZs=";
+   };
+-  cargoSha256 = "sha256-ye6GH4pcI9h1CNpobUzfJ+2WlqJ98saCdD77AtSGafg=";
+-
+-  cargoPatches = [
+-    # merged upstream in https://github.com/sharkdp/bat/pull/2399
+-    (fetchpatch {
+-      name = "disable-completion-of-cache-subcommand.patch";
+-      url = "https://github.com/sharkdp/bat/commit/b6b9d3a629bd9b08725df2a4e7b92c3023584a89.patch";
+-      hash = "sha256-G4LajO09+qfhpr+HRvAHCuE9EETit2e16ZEyAtz26B4=";
+-      excludes = [ "CHANGELOG.md" ];
+-    })
+-  ];
++  cargoHash = "sha256-wZNdYGCLKD80gV1QUTgKsFSNYkbDubknPB3e6dsyEgs=";
+ 
+   nativeBuildInputs = [ pkg-config installShellFiles makeWrapper ];
+ 
