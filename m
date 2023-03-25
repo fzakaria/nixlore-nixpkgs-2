@@ -1,57 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.dpath: add changelog to meta
-Date: Sat, 25 Mar 2023 23:33:04 +0000
-Message-ID: <223159.patch.1074e51f1502@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.dpath: update disabled
+Date: Sat, 25 Mar 2023 23:33:05 +0000
+Message-ID: <223159.patch.28182088aaa3@nixpkgs.nixlore.dev>
 In-Reply-To: <223159@nixpkgs.nixlore.dev>
 References: <223159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223159/commits/1074e51f1502d31c6b21e0ffb0a66e1e5a6b8301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223159/commits/28182088aaa3ad593b838b1e9a9f42dc90da9fff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add format
 ---
- pkgs/development/python-modules/dpath/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/dpath/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dpath/default.nix b/pkgs/development/python-modules/dpath/default.nix
-index 6c1d142fccc1..1c08c763ce8d 100644
+index 1c08c763ce8d..b41ec29a41ab 100644
 --- a/pkgs/development/python-modules/dpath/default.nix
 +++ b/pkgs/development/python-modules/dpath/default.nix
-@@ -10,16 +10,15 @@
+@@ -2,23 +2,29 @@
+ , buildPythonPackage
+ , fetchPypi
+ , hypothesis
+-, isPy27
++, pythonOlder
+ , mock
+ , nose2
+ , pytestCheckHook
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "dpath";
--  version = "2.1.4";
-+  version = "2.1.5";
+   version = "2.1.5";
++  format = "setuptools";
  
-   disabled = isPy27; # uses python3 imports
+-  disabled = isPy27; # uses python3 imports
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-M4CnfQ20q/EEElhg/260vQfJfGW4Gq1CpglxcImhvtA=";
-+    hash = "sha256-zNlk24ObqtSqggYStLhzGwn0CiRdQBtyMVbOTvRbIrc=";
+     hash = "sha256-zNlk24ObqtSqggYStLhzGwn0CiRdQBtyMVbOTvRbIrc=";
    };
  
--  # use pytest as nosetests hangs
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    nativeCheckInputs = [
      hypothesis
      mock
-@@ -27,11 +26,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "dpath" ];
-+  pythonImportsCheck = [
-+    "dpath"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for accessing and searching dictionaries via /slashed/paths ala xpath";
-     homepage = "https://github.com/akesterson/dpath-python";
-+    changelog = "https://github.com/dpath-maintainers/dpath-python/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ mmlb ];
-   };
