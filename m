@@ -1,76 +1,38 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: update description in compression modules
-Date: Sat, 25 Mar 2023 16:37:42 +0000
-Message-ID: <223091.patch.427ae14373ec@nixpkgs.nixlore.dev>
-In-Reply-To: <223091@nixpkgs.nixlore.dev>
-References: <223091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: migrate more packages to scons_latest
+Date: Sat, 25 Mar 2023 16:39:30 +0000
+Message-ID: <223092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091/commits/427ae14373ecc86fac5037f6c71ff4ccedd9a421
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-servers/nginx/default.nix    | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 064c86a9a7e2..7fe1c120f5b1 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -184,8 +184,9 @@ let
-         brotli_types ${lib.concatStringsSep " " compressMimeTypes};
-       ''}
- 
--      ${optionalString cfg.recommendedGzipSettings ''
-+      ${optionalString cfg.recommendedGzipSettings
-         # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
-+      ''
-         gzip on;
-         gzip_static on;
-         gzip_vary on;
-@@ -476,7 +477,8 @@ in
-         default = false;
-         type = types.bool;
-         description = lib.mdDoc ''
--          Enable recommended brotli settings. Learn more about compression in Brotli format [here](https://github.com/google/ngx_brotli/blob/master/README.md).
-+          Enable recommended brotli settings.
-+          Learn more about compression in Brotli format [here](https://github.com/google/ngx_brotli/).
- 
-           This adds `pkgs.nginxModules.brotli` to `services.nginx.additionalModules`.
-         '';
-@@ -487,24 +489,26 @@ in
-         type = types.bool;
-         description = lib.mdDoc ''
-           Enable recommended gzip settings.
-+          Learn more about compression in Gzip format [here](https://docs.nginx.com/nginx/admin-guide/web-server/compression/).
-         '';
-       };
- 
--      recommendedProxySettings = mkOption {
-+      recommendedZstdSettings = mkOption {
-         default = false;
-         type = types.bool;
-         description = lib.mdDoc ''
--          Whether to enable recommended proxy settings if a vhost does not specify the option manually.
-+          Enable recommended zstd settings.
-+          Learn more about compression in Zstd format [here](https://github.com/tokers/zstd-nginx-module).
-+
-+          This adds `pkgs.nginxModules.zstd` to `services.nginx.additionalModules`.
-         '';
-       };
- 
--      recommendedZstdSettings = mkOption {
-+      recommendedProxySettings = mkOption {
-         default = false;
-         type = types.bool;
-         description = lib.mdDoc ''
--          Enable recommended zstd settings. Learn more about compression in Zstd format [here](https://github.com/tokers/zstd-nginx-module).
--
--          This adds `pkgs.nginxModules.zstd` to `services.nginx.additionalModules`.
-+          Whether to enable recommended proxy settings if a vhost does not specify the option manually.
-         '';
-       };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223092
+base-commit: 2c5c1d282c4453a4d3ae7b63a05d9870ccdfe53b
