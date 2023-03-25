@@ -1,19 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slimserver: 7.9.2 -> 8.3.1
-Date: Fri, 24 Mar 2023 15:28:24 +0000
-Message-ID: <218674.r1356951020@nixpkgs.nixlore.dev>
-In-Reply-To: <218674@nixpkgs.nixlore.dev>
-References: <218674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers: add option to disable starting graphical-session
+Date: Sat, 25 Mar 2023 08:44:03 +0000
+Message-ID: <218716.c1483766034@nixpkgs.nixlore.dev>
+In-Reply-To: <218716@nixpkgs.nixlore.dev>
+References: <218716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218674#pullrequestreview-1356951020
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218716#issuecomment-1483766034
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just a drive-by comment since I'm currently trying to untangle this myself, but this would make having both Wayland *and* Xorg sessions more difficult.
 
-approving again.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+I feel like the whole xinit stack in NixOS may need a review from ground up to make it support Wayland sessions, rather than little patches for specific issues like this one, with a clear flow for which scripts are expected to be run at what time for each compositor.
