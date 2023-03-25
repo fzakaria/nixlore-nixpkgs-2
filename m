@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaphoto: fix darwin build
-Date: Sat, 25 Mar 2023 12:00:04 +0000
-Message-ID: <223001.merged.1679745604@nixpkgs.nixlore.dev>
-In-Reply-To: <223001@nixpkgs.nixlore.dev>
-References: <223001@nixpkgs.nixlore.dev>
+Subject: Re: mergeEqualOption: Add support for comparing packages
+Date: Sat, 25 Mar 2023 12:03:52 +0000
+Message-ID: <222753.c1483807074@nixpkgs.nixlore.dev>
+In-Reply-To: <222753@nixpkgs.nixlore.dev>
+References: <222753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223001
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222753#issuecomment-1483807074
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ae95d7842835dda2bd87a8cd4457cd735e57083.
+A proposal is implemented, see linked PR.
