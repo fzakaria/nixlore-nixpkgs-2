@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
-Date: Sat, 25 Mar 2023 21:29:13 +0000
-Message-ID: <221090.c1483926224@nixpkgs.nixlore.dev>
-In-Reply-To: <221090@nixpkgs.nixlore.dev>
-References: <221090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-03-16
+Date: Sat, 25 Mar 2023 22:08:18 +0000
+Message-ID: <221461.c1483933538@nixpkgs.nixlore.dev>
+In-Reply-To: <221461@nixpkgs.nixlore.dev>
+References: <221461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1483926224
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221461#issuecomment-1483933538
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @stigtsp: can you look at perl (test) regressions ...
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1991
+Fix for `perlPackages.Plack`
+- https://github.com/NixOS/nixpkgs/pull/223138
+
+Fix for `perlPackages.CatalystAuthenticationStoreHtpasswd` and `perlPackages.AuthenHtpasswd`
+- https://github.com/NixOS/nixpkgs/pull/223180
