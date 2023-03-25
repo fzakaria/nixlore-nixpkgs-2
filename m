@@ -1,30 +1,40 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Sat, 25 Mar 2023 21:30:57 +0000
-Message-ID: <223056.rc1148436088@nixpkgs.nixlore.dev>
-In-Reply-To: <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev> <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimp: Install macOS application bundle
+Date: Sat, 25 Mar 2023 21:31:05 +0000
+Message-ID: <223132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1148436088
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223132
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -301,6 +301,45 @@ self: super: {
->      dependencies = with self; [ completion-nvim nvim-treesitter ];
->    });
->  
-> +  coq_nvim = super.coq_nvim.overrideAttrs (old: {
-> +    passthru.python3Dependencies = ps: [
-> +      ps.pynvim
-> +      ps.pyyaml
-> +      (ps.buildPythonPackage {
+###### Description of changes
 
-In the main repo [there is a requirements.txt](https://github.com/ms-jpq/coq_nvim/blob/coq/requirements.txt) file. This requirements list which commit of those two packages it is using.
+Generate app bundle for GIMP. ~~This won't build as is on current master, there are some changes to desktopToDarwinBundle needed for this to work correctly, submitted separately as #223759.~~
 
-You should use that.
+###### Things done
 
-You can use a attrset which the keys are the rev commits and the values are the tarball hashes so if the requirements.txt changes in the future the build will break explicitly instead of just using the older version because the hash didn't change.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223132
+base-commit: 01f13894b974c341189ba81dd6203a4c190d4f84
