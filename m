@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yewtube: 2.9.2 -> 2.10.1
-Date: Sat, 25 Mar 2023 16:09:59 +0000
-Message-ID: <222381.merged.1679760599@nixpkgs.nixlore.dev>
-In-Reply-To: <222381@nixpkgs.nixlore.dev>
-References: <222381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: 2021.04.06 -> 2023.03.21
+Date: Sat, 25 Mar 2023 16:23:31 +0000
+Message-ID: <222391.c1483862485@nixpkgs.nixlore.dev>
+In-Reply-To: <222391@nixpkgs.nixlore.dev>
+References: <222391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222381
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222391#issuecomment-1483862485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e68dd6be47c8e2e8e7319c02eeddbf99b7567b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1986
