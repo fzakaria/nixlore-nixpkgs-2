@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate more packages to scons_latest
-Date: Sat, 25 Mar 2023 18:05:16 +0000
-Message-ID: <223092.merged.1679767516@nixpkgs.nixlore.dev>
-In-Reply-To: <223092@nixpkgs.nixlore.dev>
-References: <223092@nixpkgs.nixlore.dev>
+Subject: Re: ActivityWatch
+Date: Sat, 25 Mar 2023 18:06:14 +0000
+Message-ID: <223109.c1483885291@nixpkgs.nixlore.dev>
+In-Reply-To: <223109@nixpkgs.nixlore.dev>
+References: <223109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223092
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223109#issuecomment-1483885291
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b6ad65f3e62ed36d0982b1022d0a97bd9ccf4c.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/97379
