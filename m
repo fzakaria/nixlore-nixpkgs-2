@@ -1,57 +1,60 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid-mencia@inserm.fr>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clifm: 1.10 -> 1.13
-Date: Sat, 25 Mar 2023 14:10:13 +0000
-Message-ID: <223073.patch.9b45302cab5b@nixpkgs.nixlore.dev>
-In-Reply-To: <223073@nixpkgs.nixlore.dev>
-References: <223073@nixpkgs.nixlore.dev>
+Subject: KDE Plasma: Keyboard does not work with Wayland
+Date: Sat, 25 Mar 2023 14:13:54 +0000
+Message-ID: <223074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223073/commits/9b45302cab5b3a7b92956697578821530f890e0a
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223074
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/file-managers/clifm/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+### Describe the bug
+I use a ThinkPad X250 with a broken internal keyboard via external USB keyboard.
+Using Plasma 5 with Wayland instead of X11 results in loss of keyboard input.
+Replugging the USB device does not help.
+It does work with Wayland in other desktop environments, so I assume this is a bug in KDE's Plasma.
 
-diff --git a/pkgs/applications/file-managers/clifm/default.nix b/pkgs/applications/file-managers/clifm/default.nix
-index c4c2d9e6528b..cee25c4b8d20 100644
---- a/pkgs/applications/file-managers/clifm/default.nix
-+++ b/pkgs/applications/file-managers/clifm/default.nix
-@@ -1,17 +1,21 @@
--{ stdenv, lib, fetchFromGitHub, libcap, acl, file, readline }:
-+{ stdenv, lib, fetchFromGitHub, libcap, acl, file, readline, gettext }:
-+
-+with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "clifm";
--  version = "1.10";
-+  version = "1.13";
- 
-   src = fetchFromGitHub {
-     owner = "leo-arch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-kXnI8a1nGKBDc+isv9RYvputKk+/FHmM9j+G4UnI5Z4=";
-+    sha256 = "sha256-Y9z3HT36Z1fwweOnniRgyNQX1cbrLSGGgB5UAxkq9mI=";
-   };
- 
--  buildInputs = [ libcap acl file readline ];
-+  buildInputs = [ file readline ]
-+  ++ optionals (!stdenv.isDarwin) [ libcap acl ]
-+  ++ optional stdenv.isDarwin gettext;
- 
-   makeFlags = [
-     "DESTDIR=${placeholder "out"}"
-@@ -25,7 +29,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/leo-arch/clifm";
-     description = "CliFM is a CLI-based, shell-like, and non-curses terminal file manager written in C: simple, fast, extensible, and lightweight as hell";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ mimame ];
-     platforms = platforms.unix;
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. use
+```
+xserver = {
+  displayManager = {
+    defaultSession = "plasmawayland";
+    sddm.enable = true;
+  };
+  desktopManager.plasma5.enable = true;
+};
+```
+2. login
+3. try to type
+
+### Expected behavior
+Keyboard input ought to work.
+
+### Additional context
+Keyboard works with
+- Plasma/X11
+- GNOME/Wayland
+- Pantheon (not sure what's used there)
+
+Pretty sure this used to work one or two releases ago, since I had to actively switch to X11 to unbreak my system.
+Same breakages with unstable.
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.104, NixOS, 22.11 (Raccoon), 22.11.3333.83607dae4e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(kn): `"nixos"`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223074
