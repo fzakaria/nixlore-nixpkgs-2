@@ -1,68 +1,26 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Assert that fish configuration is enabled if any user has fish as their shell
-Date: Sat, 25 Mar 2023 11:09:24 +0000
-Message-ID: <211603.c1483796795@nixpkgs.nixlore.dev>
+Date: Sat, 25 Mar 2023 11:56:57 +0000
+Message-ID: <211603.c1483805209@nixpkgs.nixlore.dev>
 In-Reply-To: <211603@nixpkgs.nixlore.dev>
 References: <211603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211603#issuecomment-1483796795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211603#issuecomment-1483805209
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because you set programs.zsh.enable at the home level rather than
-at the system level.
+Taking zsh example:
 
-I think there are definitely stuff that are lost if you're not doing it at
-the system level too, like completions paths.
+- System-level: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/zsh/zsh.nix#L168-L300
+- Home-level: https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh.nix#L431-L616
 
-In the mean time, adding the programs.zsh.enable at the system level would
-fix this, but we need to investigate with home manager to see what makes
-the most sense in this scenario.
+I feel like the two options are probably complementary and it seems like "home enabled -> system enabled" ; it's not enough to just pass `pkgs.zsh` to `users.users."gador".shell = pkgs.zsh;` even if it works fine for many reasons at the moment.
 
-Le sam. 25 mars 2023 à 12:00, Florian ***@***.***> a écrit :
+@gador So I feel like this is working as intended and reducing previous wrong configurations in that space.
 
-> I am using users.users."gador".shell = pkgs.zsh and use programs.zsh.enable
-> = true in my home-manger config.
->
-> My home-manager config is imported as:
->
-> modules = [
-> [...]
->
-> home-manager.nixosModules.home-manager
->         {
->           home-manager.useGlobalPkgs = true;
->           home-manager.useUserPackages = true;
->           home-manager.users = userconfig;
->         }
-> ]
->
-> where userconfig is:
->
-> userconfig =  {
->         "gador" = {
->           imports = [
->             nixvim.homeManagerModules.nixvim
->             ../modules/userconfig/gador.nix
->           ];
->         };
-> };
->
-> And the gador.nix is further seperated, but contains the programs.zsh.enable
-> = true part.
->
-> Also I never had an issue with zsh not working or not finding stuff in
-> the NIXpath..
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/211603#issuecomment-1483794848>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRCJZGJNQVHG3FOVJHDW53F6TANCNFSM6AAAAAAUARLREE>
-> .
-> You are receiving this because you modified the open/close state.Message
-> ID: ***@***.***>
->
+But if you feel like we should enable home-only configuration of shells with only passing the package at the system-level, I am interested in the arguments. It makes sense to me if you don't want to have all the /etc files around and probably some system environment variables modification. But I wonder what happens if you do `sudo -E -u anotheruser -s` in that case and all the stuff related to moving to another user while keeping the same shell.
+
+@farcaller We should probably have a follow-up in form of a release notes to inform users about this change which can be surprised, would you send such a PR when you have time? (if we do agree on the intents regarding the current problem).
