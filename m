@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weather: 2.4.2 -> 2.4.4
-Date: Sat, 25 Mar 2023 15:13:38 +0000
-Message-ID: <223083.patch.322dda514821@nixpkgs.nixlore.dev>
-In-Reply-To: <223083@nixpkgs.nixlore.dev>
-References: <223083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbctl: 0.10 -> 0.11
+Date: Sat, 25 Mar 2023 15:19:59 +0000
+Message-ID: <223079.rc1148389973@nixpkgs.nixlore.dev>
+In-Reply-To: <223079.rc1148389048@nixpkgs.nixlore.dev>
+References: <223079@nixpkgs.nixlore.dev> <223079.rc1148389048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223083/commits/322dda5148212661366ce3657be56138996e3b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223079#discussion_r1148389973
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/weather/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/sbctl/default.nix b/pkgs/tools/security/sbctl/default.nix
+> @@ -8,16 +8,16 @@
+> [...]
+>      repo = pname;
+>      rev = version;
+> -    hash = "sha256-rjqfWOJRG+9GbNNeRafkNx7Khm/vtGeMlfKkz0qFXJY=";
+> +    hash = "sha256-kApPb8X1JCP1XfyVFcoCDd+yrytTKSkNWRHKDA3mGaQ=";
+>    };
+>  
+> -  vendorSha256 = "sha256-3wT/pWKIdEpkLUpOmpKhLA9AyO36LqZBAwamzOUGhFY=";
+> +  vendorSha256 = "sha256-WbPYTETTOzqWH+q6fzyDgm0wMScbLWlksLxkDjopF4E=";
 
-diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
-index 6149c52e7753..290de03f39ff 100644
---- a/pkgs/applications/misc/weather/default.nix
-+++ b/pkgs/applications/misc/weather/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, python3, installShellFiles }:
- 
- stdenv.mkDerivation rec {
--  version = "2.4.2";
-+  version = "2.4.4";
-   pname = "weather";
- 
-   src = fetchurl {
-     url = "http://fungi.yuggoth.org/weather/src/${pname}-${version}.tar.xz";
--    sha256 = "sha256-qJl5rFDk31Fm+tmR6+Iiihcx6qyd9alHz2L672pNJsc=";
-+    sha256 = "sha256-uBwcntmLmIAztbIOHEDx0Y0/kcoJqAHqBOM2yBiRHrU=";
-   };
- 
-   nativeBuildInputs = [
+Got it.
