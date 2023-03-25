@@ -1,19 +1,15 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ConTeXt LMTX
-Date: Sat, 25 Mar 2023 21:00:37 +0000
-Message-ID: <222851.c1483920968@nixpkgs.nixlore.dev>
-In-Reply-To: <222851@nixpkgs.nixlore.dev>
-References: <222851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.1.2 -> 2.1.2
+Date: Sat, 25 Mar 2023 21:02:42 +0000
+Message-ID: <222663.c1483921401@nixpkgs.nixlore.dev>
+In-Reply-To: <222663@nixpkgs.nixlore.dev>
+References: <222663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222851#issuecomment-1483920968
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222663#issuecomment-1483921401
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It wouldn't actually, that's the exciting part of the recent patch that was merged. The intended `texlive.combined.scheme-full.tex` (or `.texmf`) is its own derivation, and it only builds `ls-R`, which is cheap. It's just that right now `.texmf` is not exposed, but my plan is to make it visible. I'll get there eventually. Modernising `texlive` is quite the mountain to climb.
-
-nix can't build only a single output of a derivation, but it's possible to expose texmf as a passthru-attribute (which for the consumer looks like outputs anyway).
-
-Great! I can't wait :]
+Update: I reported the error [here](https://github.com/Mic92/nix-update/issues/144) and got a very clear answer. Once https://github.com/NixOS/nixpkgs/pull/222899 is merged I'll create a new PR to update `ntfy-sh` to 2.2.0 that will obsolete this one.
