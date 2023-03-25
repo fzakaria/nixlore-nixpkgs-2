@@ -1,63 +1,44 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] lib.fileset.getInfluenceBase: init
-Date: Sat, 25 Mar 2023 01:14:02 +0000
-Message-ID: <222981.patch.633e7852e1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] lib.fileset.traceVal: init
+Date: Sat, 25 Mar 2023 01:14:03 +0000
+Message-ID: <222981.patch.63957e2c8fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <222981@nixpkgs.nixlore.dev>
 References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/633e7852e1d9761a9061dd30e5bb39c4fdf6c5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981/commits/63957e2c8fc22f9125c3b265e58df2c8516c4366
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset.nix | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ lib/fileset.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/lib/fileset.nix b/lib/fileset.nix
-index 9567868ad62d..4b376aa45659 100644
+index 4b376aa45659..26a9deda4a0e 100644
 --- a/lib/fileset.nix
 +++ b/lib/fileset.nix
-@@ -115,7 +115,7 @@ let
-   # Type: Path -> <tree> -> <fileset>
-   _create = base: tree: {
-     _type = "fileset";
--    # All properties are internal
-+    # All attributes are internal
-     _base = base;
-     _tree = tree;
-     # Double __ to make it be evaluated and ordered first
-@@ -635,6 +635,31 @@ in {
-     else
-       _create path null;
+@@ -700,6 +700,21 @@ in {
+       fileset._base
+       simpleTree;
  
 +  /*
-+  Return the common ancestor directory of all file set operations used to construct this file set, meaning that nothing outside the this directory can influence the set of files included.
++  The same as `lib.fileset.trace`, but instead of taking an argument for the value to return, the given file set is returned instead.
 +
 +  Type:
-+    getInfluenceBase :: FileSet -> Path
-+
-+  Example:
-+    getInfluenceBase ./Makefile
-+    => ./.
-+
-+    getInfluenceBase ./src
-+    => ./src
-+
-+    getInfluenceBase (fileFilter (file: false) ./.)
-+    => ./.
-+
-+    getInfluenceBase (union ./Makefile ../default.nix)
-+    => ../.
++    traceVal :: { expand :: Bool ? false } -> FileSet -> FileSet
 +  */
-+  getInfluenceBase = maybeFileset:
++  traceVal = { expand ? false }: maybeFileset:
 +    let
-+      fileset = _coerce "getInfluenceBase" "argument" maybeFileset;
++      fileset = _coerce "traceVal" "second argument" maybeFileset;
++      simpleTree = _simplifyTree expand fileset._base fileset._tree;
 +    in
-+    fileset._base;
++    _prettyFoldl' (acc: el: builtins.trace el acc) fileset
++      fileset._base
++      simpleTree;
 +
    /*
-   Incrementally evaluate and trace a file set in a pretty way.
-   Functionally this is the same as splitting the result from `lib.fileset.pretty` into lines and tracing those.
+   The same as `lib.fileset.trace`, but instead of tracing each line, the result is returned as a string.
+ 
