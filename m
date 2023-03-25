@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.17.12 -> 0.17.13
-Date: Sat, 25 Mar 2023 20:44:29 +0000
-Message-ID: <223110.merged.1679777069@nixpkgs.nixlore.dev>
-In-Reply-To: <223110@nixpkgs.nixlore.dev>
-References: <223110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sca2d: init at 0.2.0
+Date: Sat, 25 Mar 2023 20:44:47 +0000
+Message-ID: <223097.c1483918267@nixpkgs.nixlore.dev>
+In-Reply-To: <223097@nixpkgs.nixlore.dev>
+References: <223097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223110
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097#issuecomment-1483918267
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a660b6b369b3b698385189f1c66bad9b27a6863c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1989
