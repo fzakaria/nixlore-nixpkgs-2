@@ -1,79 +1,123 @@
 From: "stevan" <stevan@dedovic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python310Packages.plotink: init at 1.8.0
-Date: Sat, 25 Mar 2023 09:48:27 +0000
-Message-ID: <223031.patch.cd05634f6fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] vpype: init at 1.13.0
+Date: Sat, 25 Mar 2023 09:48:28 +0000
+Message-ID: <223031.patch.d11d60a45334@nixpkgs.nixlore.dev>
 In-Reply-To: <223031@nixpkgs.nixlore.dev>
 References: <223031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/cd05634f6fb0216a9a399ea75dd04c38c6f7b1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223031/commits/d11d60a453341a2c4ec39c100c9c7086e372632f
 X-GitHub-Login: sdedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plotink/default.nix        | 40 +++++++++++++++++++
+ .../python-modules/vpype/default.nix          | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/plotink/default.nix
+ 3 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vpype/default.nix
 
-diff --git a/pkgs/development/python-modules/plotink/default.nix b/pkgs/development/python-modules/plotink/default.nix
+diff --git a/pkgs/development/python-modules/vpype/default.nix b/pkgs/development/python-modules/vpype/default.nix
 new file mode 100644
-index 000000000000..768b63b7cd89
+index 000000000000..a69b20e8ce88
 --- /dev/null
-+++ b/pkgs/development/python-modules/plotink/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/vpype/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
++, asteval
 +, buildPythonPackage
++, cachetools
++, click
 +, fetchFromGitHub
-+, ink-extensions
-+, packaging
-+, pyserial
++, multiprocess
++, numpy
++, pnoise
++, poetry-core
++, pytest-benchmark
++, pytest-mpl
++, pytest-xdist
 +, pytestCheckHook
++, scipy
++, shapely
++, svgelements
++, svgwrite
++, tomli
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.8.0";
-+  pname = "plotink";
++  version = "1.13.0";
++  pname = "vpype";
 +
 +  src = fetchFromGitHub {
-+    owner = "evil-mad";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-ylaNkG4TB4WlxPUFVh9G30o29Vui/2TNn4bBmdRkLog=";
++    owner = "abey79";
++    repo = "vpype";
++    rev = version;
++    sha256 = "sha256-HiN/Jqn24KywxNIeOxm/TAA9cIOm3QXKYkB8HysRnfI=";
 +  };
 +
++  format = "pyproject";
++
++  nativeBuildInputs = [ poetry-core ];
++
 +  propagatedBuildInputs = [
-+    ink-extensions
-+    packaging
-+    pyserial
++    asteval
++    cachetools
++    click
++    multiprocess
++    numpy
++    pnoise
++    pytest-benchmark
++    pytest-mpl
++    pytest-xdist
++    pytestCheckHook
++    scipy
++    shapely
++    svgelements
++    svgwrite
++    tomli
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  disabledTests = [
-+    # depends on environment variables or special file on disk
-+    "test_plot_utils.py"
++  pythonImportsCheck = [ "vpype" ];
++  disabledTestPaths = [
++    # ignoring graphical tests
++    "tests/test_show.py"
++    "tests/test_viewer.py"
++    "tests/test_benchmarks.py"
++    "tests/test_text.py"
 +  ];
-+  pythonImportsCheck = [ "plotink" ];
 +
 +  meta = with lib; {
-+    description = "Python helper routines for driving AxiDraw, EggBot, WaterColorBot, and similar plotter-based machines";
-+    homepage = "https://github.com/evil-mad/plotink";
++    description = "The Swiss Army knife of vector graphics for pen plotters";
++    homepage = "https://github.com/abey79/vpype";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ sdedovic ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6688208617ef..096893016d1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14479,6 +14479,8 @@ with pkgs;
+     SDL = SDL_sixel;
+   };
+ 
++  vpype = python3Packages.toPythonApplication python3Packages.vpype;
++
+   vtm = callPackage ../tools/misc/vtm {
+     stdenv = if stdenv.isDarwin then llvmPackages_16.stdenv else stdenv;
+   };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10ad4c4ecb9c..ea022c070944 100644
+index ea022c070944..95fd80aa8519 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9304,6 +9304,8 @@ self: super: with self; {
+@@ -15337,6 +15337,8 @@ self: super: with self; {
  
-   plotext = callPackage ../development/python-modules/plotext { };
+   vpk = callPackage ../development/python-modules/vpk { };
  
-+  plotink = callPackage ../development/python-modules/plotink { };
++  vpype = callPackage ../development/python-modules/vpype { };
 +
-   plotly = callPackage ../development/python-modules/plotly { };
+   vqgan-jax = callPackage ../development/python-modules/vqgan-jax { };
  
-   plotnine = callPackage ../development/python-modules/plotnine { };
+   vsts = callPackage ../development/python-modules/vsts { };
