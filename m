@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.100-preview.1.23115.2 -> 8.0.100-preview.2.23157.25
-Date: Sat, 25 Mar 2023 17:31:24 +0000
-Message-ID: <221427.r1357870731@nixpkgs.nixlore.dev>
-In-Reply-To: <221427@nixpkgs.nixlore.dev>
-References: <221427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
+Date: Sat, 25 Mar 2023 18:01:53 +0000
+Message-ID: <221192.c1483884320@nixpkgs.nixlore.dev>
+In-Reply-To: <221192@nixpkgs.nixlore.dev>
+References: <221192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221427#pullrequestreview-1357870731
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1483884320
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+And this is a difference between OfBorg build and local sandboxed build?? Hm, maybe Nix version is different (still wouldn't explain it, but… where even to look…)
