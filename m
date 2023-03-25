@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.mkfontscale: 1.2.1 -> 1.2.2
-Date: Sat, 25 Mar 2023 20:07:53 +0000
-Message-ID: <223049.merged.1679774873@nixpkgs.nixlore.dev>
-In-Reply-To: <223049@nixpkgs.nixlore.dev>
-References: <223049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add alsa-plugins path to ALSA_PLUGIN_DIR
+Date: Sat, 25 Mar 2023 20:09:59 +0000
+Message-ID: <222807.c1483912004@nixpkgs.nixlore.dev>
+In-Reply-To: <222807@nixpkgs.nixlore.dev>
+References: <222807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223049
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222807#issuecomment-1483912004
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af7032afaad219c0c37dd3d50171f73d37002a4.
+This is done in pkgs/tools/audio/nanotts/default.nix and other packages too so LGTM other than the commit msg which does not match our CONTRIBUTING.md
