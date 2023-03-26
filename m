@@ -1,40 +1,41 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/opengl: fix wrong function application
-Date: Sun, 26 Mar 2023 12:21:38 +0000
-Message-ID: <223234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/opengl: fix wrong function application
+Date: Sun, 26 Mar 2023 12:21:39 +0000
+Message-ID: <223234.patch.1d19eeefeea4@nixpkgs.nixlore.dev>
+In-Reply-To: <223234@nixpkgs.nixlore.dev>
+References: <223234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223234/commits/1d19eeefeea4cb51d96592712acc4443c42efd0b
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No idea how that one slipped through. Thanks for catching @maxeaubrey!
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223234
-base-commit: 72a25e7a025cc4245629d50558828cae2cba3a6f
+ nixos/modules/hardware/opengl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+index b16315eb121f..c4b93db22bef 100644
+--- a/nixos/modules/hardware/opengl.nix
++++ b/nixos/modules/hardware/opengl.nix
+@@ -99,7 +99,7 @@ in
+           You should only need to adjust this if you require a newer Mesa
+           version for your hardware or because you need to patch a bug.
+         '';
+-        apply = mesa: mesa.drivers or throw "`mesa` package must have a `drivers` output.";
++        apply = mesa: mesa.drivers or (throw "`mesa` package must have a `drivers` output.");
+       };
+       mesaPackage32 = mkOption {
+         type = types.package;
+@@ -110,7 +110,7 @@ in
+           Same as {option}`mesaPackage` but for the 32-bit Mesa on 64-bit
+           systems. Used when {option}`driSupport32Bit` is set.
+         '';
+-        apply = mesa: mesa.drivers or throw "`mesa` package must have a `drivers` output.";
++        apply = mesa: mesa.drivers or (throw "`mesa` package must have a `drivers` output.");
+       };
+ 
+       extraPackages = mkOption {
