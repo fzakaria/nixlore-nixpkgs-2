@@ -1,39 +1,33 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/28] modemmanager: 1.20.4 -> 1.20.6
-Date: Sun, 26 Mar 2023 17:30:53 +0000
-Message-ID: <223280.patch.414b50122cd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/28] multiple-outputs.sh: Allow `var` as an output name
+Date: Sun, 26 Mar 2023 17:30:54 +0000
+Message-ID: <223280.patch.bc357134d28e@nixpkgs.nixlore.dev>
 In-Reply-To: <223280@nixpkgs.nixlore.dev>
 References: <223280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/414b50122cd68da84018839476a60dec238253c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/bc357134d28ec3d910c78d1a33b97e9a4e4510b5
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/modemmanager/default.nix | 4 ++--
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-index 752cd74d77ab..d66c277f1dac 100644
---- a/pkgs/tools/networking/modemmanager/default.nix
-+++ b/pkgs/tools/networking/modemmanager/default.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "modemmanager";
--  version = "1.20.4";
-+  version = "1.20.6";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mobile-broadband";
-     repo = "ModemManager";
-     rev = version;
--    hash = "sha256-OWP23EQ7a8rghhV7AC9yinCxRI0xwcntB5dl9XtgK6M=";
-+    hash = "sha256-/A4WTsUQVeZDi5ei6qBvqoWYLKdRcZaYZU8/qWOPrvM=";
-   };
- 
-   patches = [
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 3a318933f138..9781a8d1bc03 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -15,8 +15,8 @@ _assignFirst() {
+     local varName="$1"
+     local REMOVE=REMOVE # slightly hacky - we allow REMOVE (i.e. not a variable name)
+     shift
+-    for var in "$@"; do
+-        if [ -n "${!var-}" ]; then eval "${varName}"="${var}"; return; fi
++    for _var in "$@"; do
++        if [ -n "${!_var-}" ]; then eval "${varName}"="${_var}"; return; fi
+     done
+     echo
+     echo "error: _assignFirst: could not find a non-empty variable to assign to ${varName}."
