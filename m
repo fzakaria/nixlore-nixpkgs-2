@@ -1,41 +1,41 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] octave.pkgs.level-set: mark as broken
-Date: Sun, 26 Mar 2023 12:45:25 +0000
-Message-ID: <223237.patch.5390b407569e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] octave.pkgs.parallel: mark as broken
+Date: Sun, 26 Mar 2023 12:45:26 +0000
+Message-ID: <223237.patch.ffbdb8b3d9e7@nixpkgs.nixlore.dev>
 In-Reply-To: <223237@nixpkgs.nixlore.dev>
 References: <223237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223237/commits/5390b407569e9dc697acf7597bd97143a0e96a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223237/commits/ffbdb8b3d9e7ddbefc957b4d916cb416a6ffd567
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/level-set/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/octave-modules/parallel/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/octave-modules/level-set/default.nix b/pkgs/development/octave-modules/level-set/default.nix
-index 3cce6f2cad55..3cc0873e3813 100644
---- a/pkgs/development/octave-modules/level-set/default.nix
-+++ b/pkgs/development/octave-modules/level-set/default.nix
-@@ -23,7 +23,7 @@ buildOctavePackage rec {
-   # corrected to have a %s format specifier. However, logic_error() also
-   # exists, (a simple regex also matches that), but logic_error() doesn't
-   # require a format specifier. So, this regex was born to handle that...
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace build.sh --replace "level-set-0.3.1" "${pname}-${version}" \
-                                --replace "\`pwd\`" '/build'
-     sed -i -E 's#[^[:graph:]]error \(# error \(\"%s\", #g' src/*.cpp
-@@ -51,7 +51,7 @@ buildOctavePackage rec {
+diff --git a/pkgs/development/octave-modules/parallel/default.nix b/pkgs/development/octave-modules/parallel/default.nix
+index 11fba7d36300..45c57d72f20f 100644
+--- a/pkgs/development/octave-modules/parallel/default.nix
++++ b/pkgs/development/octave-modules/parallel/default.nix
+@@ -14,6 +14,9 @@ buildOctavePackage rec {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+     sha256 = "1h8vw2r42393px6dk10y3lhpxl168r9d197f9whz6lbk2rg571pa";
+   };
++  patches = [
++    ../database/c_verror.patch
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -32,5 +35,8 @@ buildOctavePackage rec {
      license = licenses.gpl3Plus;
      maintainers = with maintainers; [ KarlJoad ];
-     description = "Routines for calculating the time-evolution of the level-set equation and extracting geometric information from the level-set function";
--    # /build/level-set-2019-04-13.tar.gz: Cannot open: No such file or directory
--    broken = stdenv.isDarwin;
-+    # Got broke with octave 8.x update, and wasn't updated since 2019
+     description = "Parallel execution package";
++    # Although upstream has added an identical patch to that of ../database, it
++    # still won't build with octave>8.1
 +    broken = true;
    };
  }
