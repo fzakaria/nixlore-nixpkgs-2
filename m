@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] vscode-extensions.grapecity.gc-excelviewer: 4.2.55 -> 4.2.56
-Date: Sun, 26 Mar 2023 22:13:04 +0000
-Message-ID: <223308.patch.9810c1b4df3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] vscode-extensions.graphql.vscode-graphql: 0.3.50 -> 0.8.6
+Date: Sun, 26 Mar 2023 22:13:05 +0000
+Message-ID: <223308.patch.1e708af59cba@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/9810c1b4df3e6066b30b29d8ea688df79a667098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/1e708af59cba7caf9de0273a0caae23fa1aa3d1a
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index fd2ca413fea4..a247831b96d7 100644
+index a247831b96d7..1cd3657194e9 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1344,8 +1344,8 @@ let
+@@ -1360,8 +1360,8 @@ let
          mktplcRef = {
-           name = "gc-excelviewer";
-           publisher = "grapecity";
--          version = "4.2.55";
--          sha256 = "sha256-yHl6ZTGIKOEsqmyeYtgDUhNAN9uRpoFApA7FKkPWW3E=";
-+          version = "4.2.56";
-+          sha256 = "sha256-lrKkxaqPDouWzDP1uUE4Rgt9mI61jUOi/xZ85A0mnrk=";
+           name = "vscode-graphql";
+           publisher = "GraphQL";
+-          version = "0.3.50";
+-          sha256 = "1yf6v2vsgmq86ysb6vxzbg2gh6vz03fsz0d0rhpvpghayrjlk5az";
++          version = "0.8.6";
++          sha256 = "sha256-iQWDYdz/TG8pxPEq9RirNtY4kwhpK+gO0It6OTdrM+0=";
          };
          meta = {
-           description = "Edit Excel spreadsheets and CSV files in Visual Studio Code and VS Code for the Web";
+           license = lib.licenses.mit;
