@@ -1,67 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zwave-me-ws: 0.3.1 -> 0.3.6
-Date: Sun, 26 Mar 2023 15:28:36 +0000
-Message-ID: <223264.patch.169ea3800c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <223264@nixpkgs.nixlore.dev>
-References: <223264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.lightwave2: 0.8.21 -> 0.8.22
+Date: Sun, 26 Mar 2023 15:37:06 +0000
+Message-ID: <223265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223264/commits/169ea3800c8eb086439d95150aa50c2b43663e78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223265
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Z-Wave-Me/zwave-me-ws/compare/refs/tags/v0.3.1...v0.3.6
+###### Description of changes
 
-Changelog: https://github.com/Z-Wave-Me/zwave-me-ws/releases/tag/v0.3.6
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/zwave-me-ws/default.nix         | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zwave-me-ws/default.nix b/pkgs/development/python-modules/zwave-me-ws/default.nix
-index f478bf1788a5..20f4379ddd6d 100644
---- a/pkgs/development/python-modules/zwave-me-ws/default.nix
-+++ b/pkgs/development/python-modules/zwave-me-ws/default.nix
-@@ -1,22 +1,15 @@
- { lib
--, aiohttp
--, aresponses
--, asynctest
- , buildPythonPackage
- , fetchFromGitHub
- , poetry-core
--, pytest-aiohttp
--, pytest-asyncio
--, pytestCheckHook
--, python-engineio
--, python-socketio
- , pythonOlder
-+, requests
- , websocket-client
- }:
- 
- buildPythonPackage rec {
-   pname = "zwave-me-ws";
--  version = "0.3.1";
-+  version = "0.3.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Z-Wave-Me";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DfQh9wuYx/gCyW3ONk8wwDOgbp8Pifx3nwDgS5NZFhI=";
-+    hash = "sha256-d/Y2rZArBywTQE1vsE/B5bEPb48kcEqhDP/xfxJBzJs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,6 +26,7 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    requests
-     websocket-client
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/223265
+base-commit: 5163912c21f5994f18a40393ac9ff94a542da3ee
