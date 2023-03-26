@@ -1,29 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctag: init at 1.0.3
-Date: Sun, 26 Mar 2023 18:36:20 +0000
-Message-ID: <216402.rc1148615113@nixpkgs.nixlore.dev>
-In-Reply-To: <216402.rc1141028065@nixpkgs.nixlore.dev>
-References: <216402@nixpkgs.nixlore.dev> <216402.rc1141028065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zcash: 5.3.0 -> 5.4.2
+Date: Sun, 26 Mar 2023 23:32:26 +0000
+Message-ID: <216422.rc1148673181@nixpkgs.nixlore.dev>
+In-Reply-To: <216422.rc1110227734@nixpkgs.nixlore.dev>
+References: <216422@nixpkgs.nixlore.dev> <216422.rc1110227734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216402#discussion_r1148615113
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216422#discussion_r1148673181
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cctag/default.nix b/pkgs/development/libraries/cctag/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
+> @@ -20,15 +20,16 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } rec {
 > [...]
-> +, avx2Support ? stdenv.hostPlatform.avx2Support
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "cctag";
-> +  version = "1.0.3";
-> +
-> +  outputs = [ "lib" "dev" "out" ];
+> +  nativeBuildInputs = [ autoreconfHook cargo cxx-rs git hexdump makeWrapper pkg-config ];
+>  
+>    buildInputs = [
+>      boost180
+>      db62
+>      libevent
+>      libsodium
+> +    tl-expected
 
-Is that really a good idea? `cctag.out` is empty (it's only included because some hooks complain otherwise). `cctag.lib` really is the main binary output.
-If `cctag.lib` were to go first, building cctag would default to an empty output which would be somewhat counterintuitive.
-Not sure if there are any policies surrounding this other than "binaries should go first"
+It is easier if we stuff all libraries into buildInputs. Also in the future the package might change and be a single header file plus a script which then could be for the wrong architecture.
