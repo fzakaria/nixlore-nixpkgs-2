@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] vscode-extensions.daohong-emilio.yash: 0.2.8 -> 0.2.9
-Date: Sun, 26 Mar 2023 22:12:43 +0000
-Message-ID: <223308.patch.d56ff1de031a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] vscode-extensions.dart-code.dart-code: 3.50.0 -> 3.61.20230324
+Date: Sun, 26 Mar 2023 22:12:44 +0000
+Message-ID: <223308.patch.f0477fab9f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/d56ff1de031a8b42927d316c008b4ea0ff61695d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/f0477fab9f6b4ac54d575e2607dae979d17b57b9
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c3e760a1bc9c..55b7eab77b26 100644
+index 55b7eab77b26..53ddd08806dd 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -727,8 +727,8 @@ let
+@@ -740,8 +740,8 @@ let
          mktplcRef = {
-           publisher = "daohong-emilio";
-           name = "yash";
--          version = "0.2.8";
--          sha256 = "ummOEBSXUI78hBb1AUh+x339T7ocB/evOVaz79geHRM=";
-+          version = "0.2.9";
-+          sha256 = "sha256-5JX6Z7xVPoqGjD1/ySc9ObD14O1sWDpvBj9VbtGO1Cg=";
+           name = "dart-code";
+           publisher = "dart-code";
+-          version = "3.50.0";
+-          sha256 = "sha256-vdECvW4BfuT3H6GD2cH7lVW0f5591pKjXsWyJzzpHYA=";
++          version = "3.61.20230324";
++          sha256 = "sha256-VVQ32heyzLjM5HdeNAK5PwqB1NsSQ9iQJBwJiJXlu+g=";
          };
-         meta = {
-           license = lib.licenses.mit;
+ 
+         meta.license = lib.licenses.mit;
