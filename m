@@ -1,93 +1,74 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuc: init at 1.1.6
-Date: Sun, 26 Mar 2023 14:07:28 +0000
-Message-ID: <223251.patch.2eabe75fff03@nixpkgs.nixlore.dev>
-In-Reply-To: <223251@nixpkgs.nixlore.dev>
-References: <223251@nixpkgs.nixlore.dev>
+Subject: `ruff` causes Illegal instruction: 4 on `x86_64-darwin`
+Date: Sun, 26 Mar 2023 14:08:00 +0000
+Message-ID: <223252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223251/commits/2eabe75fff03f160e6ed9d240dca5ce36978efcd
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223252
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fuc/add_missing_feature.patch | 11 ++++++
- pkgs/tools/misc/fuc/default.nix               | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/misc/fuc/add_missing_feature.patch
- create mode 100644 pkgs/tools/misc/fuc/default.nix
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/fuc/add_missing_feature.patch b/pkgs/tools/misc/fuc/add_missing_feature.patch
-new file mode 100644
-index 000000000000..c765dde01428
---- /dev/null
-+++ b/pkgs/tools/misc/fuc/add_missing_feature.patch
-@@ -0,0 +1,11 @@
-+diff --git a/cpz/src/main.rs b/cpz/src/main.rs
-+index 4e7ce8d..0d0922d 100644
-+--- a/cpz/src/main.rs
-++++ b/cpz/src/main.rs
-+@@ -1,5 +1,6 @@
-+ #![feature(once_cell)]
-+ #![feature(let_chains)]
-++#![feature(main_separator_str)]
-+ 
-+ use std::{
-+     borrow::Cow,
-diff --git a/pkgs/tools/misc/fuc/default.nix b/pkgs/tools/misc/fuc/default.nix
-new file mode 100644
-index 000000000000..00d95add4f39
---- /dev/null
-+++ b/pkgs/tools/misc/fuc/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, clippy
-+, rustfmt
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "fuc";
-+  version = "1.1.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "SUPERCILEX";
-+    repo = "fuc";
-+    rev = version;
-+    hash = "sha256-kbEIZljIWs/GYOQ/XCBgWsBcEwm05bf7bZmAwq+eWXo=";
-+  };
-+
-+  patches = [ ./add_missing_feature.patch ];
-+
-+  cargoHash = "sha256-AD3LdBMmyf6xM7sWUDxYZs3NltnAkEfAdxYLAbnRM4M=";
-+
-+  RUSTC_BOOTSTRAP = 1;
-+
-+  cargoBuildFlags = [ "--workspace" "--bin cpz" "--bin rmz" ];
-+
-+  nativeCheckInputs = [ clippy rustfmt ];
-+
-+  meta = with lib; {
-+    description = "Modern, performance focused unix commands";
-+    homepage = "https://github.com/SUPERCILEX/fuc";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4057e0ca1dd7..5e86b012ebc4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2189,6 +2189,8 @@ with pkgs;
- 
-   fsuae-launcher = libsForQt5.callPackage ../applications/emulators/fs-uae/launcher.nix { };
- 
-+  fuc = callPackage ../tools/misc/fuc { };
-+
-   fuse-emulator = callPackage ../applications/emulators/fuse-emulator { };
- 
-   fw = callPackage ../tools/misc/fw {
+[ruff](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/ruff/default.nix) `0.0.259` causes  **Illegal instruction: 4** on x86 darwin.
+
+### Steps To Reproduce
+
+On a few recent nixos-unstable commits, e.g.:
+
+```console
+$ nix shell --no-use-registries github:NixOS/nixpkgs/8f40f2f90b9c9032d1b824442cfbbe0dbabd0dbd#ruff -c ruff
+Illegal instruction: 4
+
+$ nix shell github:NixOS/nixpkgs/8f40f2f90b9c9032d1b824442cfbbe0dbabd0dbd#ruff -c which ruff
+/nix/store/vrxifpk5bhdgrq28qn9yna63c4w62v08-ruff-0.0.259/bin/ruff
+```
+
+### Expected behavior
+
+`ruff` outputs command line options.
+
+### Additional context
+
+I wonder how it interacts with `rustPlatform` or it's a problem in the package. Impurity was a reason for similar problems (https://github.com/NixOS/nixpkgs/issues/58950). 
+
+I rebuilt `ruff` in gh runners, which worked fine: https://github.com/ahirner/nix-trickle/commit/5610568dfae8633ef6228df3619bffd9a12b000c
+A local cargo release build of `ruff` works. 
+An older version from the binary cache works as well:
+```console
+$ nix shell --no-use-registries github:NixOS/nixpkgs/a1291d0d020a200c7ce3c48e96090bfa4890a475#ruff -c ruff --version
+ruff 0.0.244
+```
+
+### Notify maintainers
+
+@figsoda 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.2.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.14.1`
+ - channels(root): `"nixpkgs"`
+ - channels(user): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+I'm running darwin-nixos and the system is somehow reported wrongly.
+![system_info](https://user-images.githubusercontent.com/6055037/227780911-05a2430d-9c1e-40dd-97e3-7b49e9f62130.jpg)
+
+```
+$ sysctl -a | grep 'machdep.cpu.*features'
+machdep.cpu.features: FPU VME DE PSE TSC MSR PAE MCE CX8 APIC SEP MTRR PGE MCA CMOV PAT PSE36 CLFSH DS ACPI MMX FXSR SSE SSE2 SS HTT TM PBE SSE3 PCLMULQDQ DTES64 MON DSCPL VMX EST TM2 SSSE3 FMA CX16 TPR PDCM SSE4.1 SSE4.2 x2APIC MOVBE POPCNT AES PCID XSAVE OSXSAVE SEGLIM64 TSCTMR AVX1.0 RDRAND F16C
+machdep.cpu.leaf7_features: RDWRFSGS TSC_THREAD_OFFSET SGX BMI1 AVX2 FDPEO SMEP BMI2 ERMS INVPCID FPU_CSDS AVX512F AVX512DQ RDSEED ADX SMAP AVX512IFMA CLFSOPT IPT AVX512CD SHA AVX512BW AVX512VL AVX512VBMI UMIP PKU GFNI VAES VPCLMULQDQ AVX512VNNI AVX512BITALG AVX512VPOPCNTDQ RDPID SGXLC FSREPMOV MDCLEAR IBRS STIBP L1DF ACAPMSR SSBD
+machdep.cpu.extfeatures: SYSCALL XD 1GBPAGE EM64T LAHF LZCNT PREFETCHW RDTSCP TSCI
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223252
