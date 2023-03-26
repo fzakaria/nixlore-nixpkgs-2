@@ -1,23 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
-Date: Sun, 26 Mar 2023 00:31:00 +0000
-Message-ID: <221716.rc1148454288@nixpkgs.nixlore.dev>
-In-Reply-To: <221716.rc1148454127@nixpkgs.nixlore.dev>
-References: <221716@nixpkgs.nixlore.dev> <221716.rc1148454127@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 00:40:45 +0000
+Message-ID: <221716.rc1148455106@nixpkgs.nixlore.dev>
+In-Reply-To: <221716.patch.4329de1264ec@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev> <221716.patch.4329de1264ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1148454288
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1148455106
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/zenith/default.nix b/pkgs/tools/system/zenith/default.nix
-> @@ -26,7 +26,13 @@ rustPlatform.buildRustPackage rec {
->      rm .cargo/config
->    '';
+> diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
+> @@ -76,6 +76,17 @@ in stdenv.mkDerivation ({
+>      # Override the `http.cainfo` option usually specified in `.cargo/config`.
+>      export CARGO_HTTP_CAINFO=${cacert}/etc/ssl/certs/ca-bundle.crt
 >  
-> -  cargoHash = "sha256-2VgyUVBcmSlmPSqAWrzWjH5J6Co/rAC9EQCckYzfW2o=";
-> +  cargoDeps = rustPlatform.importCargoLock {
+> +    if grep --pcre2 '^source = "(?!registry)' Cargo.lock; then
 
-Done
+```
+grep: unrecognized option '--pcre2'
+```
