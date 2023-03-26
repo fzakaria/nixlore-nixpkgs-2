@@ -1,31 +1,23 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qtbase-setup-hook: don't use envBuildHostHooks
-Date: Sun, 26 Mar 2023 16:10:42 +0000
-Message-ID: <223271.patch.df8475e78608@nixpkgs.nixlore.dev>
-In-Reply-To: <223271@nixpkgs.nixlore.dev>
-References: <223271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: enable multiple proxyCachePath support
+Date: Sun, 26 Mar 2023 16:12:03 +0000
+Message-ID: <223085.rc1148588456@nixpkgs.nixlore.dev>
+In-Reply-To: <223085.rc1148574001@nixpkgs.nixlore.dev>
+References: <223085@nixpkgs.nixlore.dev> <223085.rc1148574001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271/commits/df8475e7860873715b789d1d1602880fab38b296
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#discussion_r1148588456
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -797,7 +797,7 @@ in
+>        };
+>  
+>        proxyCache = mkOption {
+> -        type = types.submodule {
+> +        type = types.attrsOf (types.submodule ({ ... }: {
 
-diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-index 0b518ac20f74..9bc68e6cd3d6 100644
---- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-@@ -61,7 +61,7 @@ else # Only set up Qt once.
-             QTTOOLSPATH="${QTTOOLSPATH}${QTTOOLSPATH:+:}$1/libexec"
-         fi
-     }
--    envBuildHostHooks+=(qtToolsHook)
-+    addEnvHooks "$hostOffset" qtToolsHook
- 
-     postPatchMkspecs() {
-         # Prevent this hook from running multiple times
+This option has been recently introduced. I think that few people have used this feature and you can do without a warning.
