@@ -1,36 +1,58 @@
-From: "LeixB" <abone9999@gmail.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniupnpd: 2.3.1 -> 2.3.3
-Date: Sun, 26 Mar 2023 15:44:12 +0000
-Message-ID: <223267.patch.238eb47d6b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <223267@nixpkgs.nixlore.dev>
-References: <223267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbox: workaround to allow composible python packageOverrides
+Date: Sun, 26 Mar 2023 15:50:37 +0000
+Message-ID: <223268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223267/commits/238eb47d6b4e6d031328eed425aa8f83c1b168e2
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223268
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/miniupnpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the `packageOverrides` of python unfortunately does not compose. Since `netbox`'s definition uses `packageOverrides` internally, this means something like `netbox.override { python3 = python3.override { packageOverrides { ... }; }; }` won't work as expected, since only the package override defined last is applied.
 
-diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
-index 0e30b2181053..8264b54d28c0 100644
---- a/pkgs/tools/networking/miniupnpd/default.nix
-+++ b/pkgs/tools/networking/miniupnpd/default.nix
-@@ -8,11 +8,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "miniupnpd";
--  version = "2.3.1";
-+  version = "2.3.3";
- 
-   src = fetchurl {
-     url = "https://miniupnp.tuxfamily.org/files/miniupnpd-${version}.tar.gz";
--    sha256 = "0crv975qqppnj27jba96yysq2911y49vjd74sp9vnjb54z0d9pyi";
-+    sha256 = "sha256-b9cBn5Nv+IxB58gi9G8QtRvXLWZZePZYZIPedbMMNr8=";
-   };
- 
-   buildInputs = [ iptables-legacy libuuid openssl ];
+see https://github.com/NixOS/nixpkgs/issues/44426 for related discussion.
+
+###### Description of changes
+
+replaces the use of `.override` with `.overrideScope`, as suggested in https://github.com/NixOS/nixpkgs/issues/44426#issuecomment-1338223044
+
+(note: there's an alternative solution which also does the trick:
+
+~~~nix
+python3.override (super: {
+ packageOverrides =
+   let ours = self: super: { django = super.django_4; };
+   in if super ? packageOverrides
+    then lib.composeExtensions super.packageOverrides ours
+    else ours;
+})
+~~~
+
+I do not know if there are any advantages or disadvantages to either approach, so I've gone with the one suggested in the above-linked comment)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223268
+base-commit: 5163912c21f5994f18a40393ac9ff94a542da3ee
