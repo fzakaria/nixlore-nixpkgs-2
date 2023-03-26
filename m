@@ -1,28 +1,38 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
-Date: Sun, 26 Mar 2023 18:57:26 +0000
-Message-ID: <223164.rc1148619429@nixpkgs.nixlore.dev>
-In-Reply-To: <223164.patch.12c176a5e6ef@nixpkgs.nixlore.dev>
-References: <223164@nixpkgs.nixlore.dev> <223164.patch.12c176a5e6ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 113.0.5653.0 -> 113.0.5668.0
+Date: Sun, 26 Mar 2023 19:01:01 +0000
+Message-ID: <223288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#discussion_r1148619429
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223288
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-> @@ -344,12 +344,43 @@ def __init__(
-> [...]
-> +        # TODO moved to add
-> +        for plugin_line in args.add_plugins:
-> +            print("using plugin_line", plugin_line)
-> +            pdesc = PluginDesc.load_from_string(fetch_config, plugin_line)
-> +            print(pdesc)
-> +            append = [ pdesc ]
-> +            editor.rewrite_input(fetch_config, args.input_file, editor.deprecated, append=append)
-> +            # update()
+###### Description of changes
 
-```suggestion
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223288
+base-commit: 151981821c03435ee8047f6c1b9367c1a26788ed
