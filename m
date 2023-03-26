@@ -1,41 +1,51 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] octave.pkgs.parallel: mark as broken
-Date: Sun, 26 Mar 2023 12:45:26 +0000
-Message-ID: <223237.patch.ffbdb8b3d9e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] octave.pkgs.tisean: mark as broken
+Date: Sun, 26 Mar 2023 12:45:27 +0000
+Message-ID: <223237.patch.1403166764b7@nixpkgs.nixlore.dev>
 In-Reply-To: <223237@nixpkgs.nixlore.dev>
 References: <223237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223237/commits/ffbdb8b3d9e7ddbefc957b4d916cb416a6ffd567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223237/commits/1403166764b729eb46a2ea2b501218b887d6e5df
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/parallel/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/octave-modules/sparsersb/default.nix | 2 ++
+ pkgs/development/octave-modules/tisean/default.nix    | 5 ++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/parallel/default.nix b/pkgs/development/octave-modules/parallel/default.nix
-index 11fba7d36300..45c57d72f20f 100644
---- a/pkgs/development/octave-modules/parallel/default.nix
-+++ b/pkgs/development/octave-modules/parallel/default.nix
-@@ -14,6 +14,9 @@ buildOctavePackage rec {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-     sha256 = "1h8vw2r42393px6dk10y3lhpxl168r9d197f9whz6lbk2rg571pa";
-   };
-+  patches = [
-+    ../database/c_verror.patch
-+  ];
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -32,5 +35,8 @@ buildOctavePackage rec {
+diff --git a/pkgs/development/octave-modules/sparsersb/default.nix b/pkgs/development/octave-modules/sparsersb/default.nix
+index 507ed1100a42..41ee75cb1a80 100644
+--- a/pkgs/development/octave-modules/sparsersb/default.nix
++++ b/pkgs/development/octave-modules/sparsersb/default.nix
+@@ -22,5 +22,7 @@ buildOctavePackage rec {
      license = licenses.gpl3Plus;
      maintainers = with maintainers; [ KarlJoad ];
-     description = "Parallel execution package";
-+    # Although upstream has added an identical patch to that of ../database, it
-+    # still won't build with octave>8.1
+     description = "Interface to the librsb package implementing the RSB sparse matrix format for fast shared-memory sparse matrix computations";
++    # Broken since octave>8.x
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/octave-modules/tisean/default.nix b/pkgs/development/octave-modules/tisean/default.nix
+index bfe01f10f2ff..71d05dc7a1f0 100644
+--- a/pkgs/development/octave-modules/tisean/default.nix
++++ b/pkgs/development/octave-modules/tisean/default.nix
+@@ -1,5 +1,4 @@
+ { buildOctavePackage
+-, stdenv
+ , lib
+ , fetchurl
+ # Octave dependencies
+@@ -30,7 +29,7 @@ buildOctavePackage rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ KarlJoad ];
+     description = "Port of TISEAN 3.0.1";
+-    # Some gfortran symbols claimed to be missing
+-    broken = stdenv.isDarwin;
++    # Broken since octave 8.x update, and wasn't updated since 2021
 +    broken = true;
    };
  }
