@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] vscode-extensions.ms-vscode.hexeditor: 1.9.9 -> 1.9.11
-Date: Sun, 26 Mar 2023 22:13:28 +0000
-Message-ID: <223308.patch.74adbd904d71@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] vscode-extensions.ms-vscode.PowerShell: 2023.1.0 -> 2023.3.1
+Date: Sun, 26 Mar 2023 22:13:29 +0000
+Message-ID: <223308.patch.286cd2029c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/74adbd904d71968f2eb8eb9184050b2c7ffcc00c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/286cd2029c5f78d338c3babe71598af9e2ab0db7
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0e1e9b2e72f9..5ce6f01b7dee 100644
+index 5ce6f01b7dee..4fc51cad03d1 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2016,8 +2016,8 @@ let
+@@ -2040,8 +2040,8 @@ let
          mktplcRef = {
-           name = "hexeditor";
+           name = "PowerShell";
            publisher = "ms-vscode";
--          version = "1.9.9";
--          sha256 = "0w7b9llgm6plzpkr5g8ikpyxdgfdjcd5v9xzhp6967j0xphisdbb";
-+          version = "1.9.11";
-+          sha256 = "sha256-w1R8z7Q/JRAsqJ1mgcvlHJ6tywfgKtS6A6zOY2p01io=";
+-          version = "2023.1.0";
+-          sha256 = "sha256-OiVb88BGvzsPTzKU1rGLGSMQSwKV4zI9FthOmutz34U=";
++          version = "2023.3.1";
++          sha256 = "sha256-FJolnWU0DbuQYvMuGL3mytf0h39SH9rUPCl2ahLXLuY=";
          };
          meta = {
-           license = lib.licenses.mit;
+           description = "A Visual Studio Code extension for PowerShell language support";
