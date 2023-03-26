@@ -1,15 +1,17 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "AshtonKem" <AshtonKem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnitrokey: init at 3.8
-Date: Sun, 26 Mar 2023 22:52:02 +0000
-Message-ID: <223242.c1484249258@nixpkgs.nixlore.dev>
-In-Reply-To: <223242@nixpkgs.nixlore.dev>
-References: <223242@nixpkgs.nixlore.dev>
+Subject: Re: /dev/serial/by-id missing
+Date: Sun, 26 Mar 2023 22:53:51 +0000
+Message-ID: <223258.c1484249585@nixpkgs.nixlore.dev>
+In-Reply-To: <223258@nixpkgs.nixlore.dev>
+References: <223258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223242#issuecomment-1484249258
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223258#issuecomment-1484249585
+X-GitHub-Login: AshtonKem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius would you like to open a PR to be added as a maintainer of pynitrokey too? Although I am maintainer and try to keep it updated I do not actually use a nitrokey as I bricked my nitrokey start and my nitrokey 3 is on backorder
+You're correct, I was slightly sloppy in my description. I expect a symlink from '/dev/serial/by-id/<foo>' to '/dev/ttyUSBX', but no such links exist.
+
+I will attempt updating and see if that resolves the issue.
