@@ -1,27 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mfc5890cn{lpr,cupswrapper}: init
-Date: Sun, 26 Mar 2023 15:09:00 +0000
-Message-ID: <221924.rc1148575967@nixpkgs.nixlore.dev>
-In-Reply-To: <221924.rc1148575724@nixpkgs.nixlore.dev>
-References: <221924@nixpkgs.nixlore.dev> <221924.rc1148575724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.2.9 -> 1.3.1
+Date: Sun, 26 Mar 2023 16:29:12 +0000
+Message-ID: <222033.c1484150504@nixpkgs.nixlore.dev>
+In-Reply-To: <222033@nixpkgs.nixlore.dev>
+References: <222033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221924#discussion_r1148575967
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222033#issuecomment-1484150504
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    ln $out/usr/lib64/cups/filter/brlpdwrappermfc5890cn $out/lib/cups/filter
-> +    ln $dir/cupswrapper/cupswrappermfc5890cn $out/lib/cups/filter
-> +    ln $out/usr/share/ppd/brmfc5890cn.ppd $out/share/cups/model
-> +    '';
-> +
-> +  meta = with lib; {
-> +    description = "Brother MFC-5890CN CUPS wrapper driver.";
-> +    londDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
+Hey @vcunat, thanks for merging!
 
-Fix in #223250
+Looking at the merge commit build on ofborg, it seems that the fetchpatch call has a hash mismatch though.
+It doesn't fail locally, the hash is correct, but why does it fail in CI?
