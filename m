@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.pynuki: 1.6.1 -> 1.6.2
-Date: Sun, 26 Mar 2023 02:33:08 +0000
-Message-ID: <223126.r1357928957@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 02:33:14 +0000
+Message-ID: <223126.merged.1679797994@nixpkgs.nixlore.dev>
 In-Reply-To: <223126@nixpkgs.nixlore.dev>
 References: <223126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223126#pullrequestreview-1357928957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223126
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5f9d1bb572e08ec432ae46c78581919d837a90f6.
