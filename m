@@ -1,15 +1,27 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squashfsTools: 4.5.1 -> 4.6
-Date: Sun, 26 Mar 2023 20:54:10 +0000
-Message-ID: <221855.c1484220715@nixpkgs.nixlore.dev>
-In-Reply-To: <221855@nixpkgs.nixlore.dev>
-References: <221855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
+Date: Sun, 26 Mar 2023 23:04:51 +0000
+Message-ID: <221851.rc1148666601@nixpkgs.nixlore.dev>
+In-Reply-To: <221851.rc1148094485@nixpkgs.nixlore.dev>
+References: <221851@nixpkgs.nixlore.dev> <221851.rc1148094485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221855#issuecomment-1484220715
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1148666601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/plougher/squashfs-tools/releases/tag/4.6.1 has been released already, I’ll add it to this PR shortly. **Edit**: done in f9ce837059897e692bd7d31a7e1329f9af7ce254; also rebased on top of the latest `staging`.
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -14,17 +14,28 @@ let
+> [...]
+>    let
+>      atLeast = lib.versionAtLeast version;
+> +    olderThan = lib.versionOlder version;
+>      lz4Enabled = atLeast "14";
+>      zstdEnabled = atLeast "15";
+> 
+> -  in stdenv.mkDerivation rec {
+> +    stdenv' = if jitSupport then llvmPackages.stdenv else stdenv;
+
+I don't have one, I just wanted to bring up that the next person is likely first using stdenv
