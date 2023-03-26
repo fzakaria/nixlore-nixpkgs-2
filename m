@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: allow fqdn hostname output
-Date: Sun, 26 Mar 2023 13:31:57 +0000
-Message-ID: <223214.rc1148555638@nixpkgs.nixlore.dev>
-In-Reply-To: <223214.rc1148520184@nixpkgs.nixlore.dev>
-References: <223214@nixpkgs.nixlore.dev> <223214.rc1148520184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 0.24.6 -> 0.24.8
+Date: Sun, 26 Mar 2023 13:32:06 +0000
+Message-ID: <223181.merged.1679837526@nixpkgs.nixlore.dev>
+In-Reply-To: <223181@nixpkgs.nixlore.dev>
+References: <223181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223214#discussion_r1148555638
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223181
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -187,6 +187,9 @@ in
->              fpath=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions $fpath)
->          done
->  
-> +        # Alternative method of determining short and full hostname.
-> +        HOST=`getent hosts 127.0.0.2 | awk '{print $2}'`
-
-Fixed.
+Merged into master as 0aae5fcb542f44cf9a94f6f4a31e52c03ebc5fb9.
