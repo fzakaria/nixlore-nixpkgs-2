@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] vscode-extensions.pkief.material-product-icons: 1.1.1 -> 1.5.0
-Date: Sun, 26 Mar 2023 22:13:40 +0000
-Message-ID: <223308.patch.444f1a9b61c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] vscode-extensions.prisma.prisma: 4.2.0 -> 4.11.0
+Date: Sun, 26 Mar 2023 22:13:41 +0000
+Message-ID: <223308.patch.9e63c353bdd0@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/444f1a9b61c1376a9765cc589c47c930ee3469c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/9e63c353bdd0cb93cef1a9bdfd4904912dc06edb
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9d4d90fb43a3..a122bf3f5ac8 100644
+index a122bf3f5ac8..428411b07d0a 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2285,8 +2285,8 @@ let
+@@ -2297,8 +2297,8 @@ let
          mktplcRef = {
-           name = "material-product-icons";
-           publisher = "PKief";
--          version = "1.1.1";
--          sha256 = "a0bd0eff67793828768135fd839f28db0949da9a310db312beb0781f2164fd47";
-+          version = "1.5.0";
-+          sha256 = "sha256-gKU21OS2ZFyzCQVQ1fa3qlahLBAcJaHDEcz7xof3P4A=";
+           name = "prisma";
+           publisher = "Prisma";
+-          version = "4.2.0";
+-          sha256 = "sha256-1U3JlWfIlTt0AMPsiP3vD2ZEzD2oUsYsqRRwBQeoLIA=";
++          version = "4.11.0";
++          sha256 = "sha256-fHvwv9E/O8ZvhnyY7nNF/SIyl87z8KVEXTbhU/37EP0=";
          };
          meta = {
-           license = lib.licenses.mit;
+           changelog = "https://marketplace.visualstudio.com/items/Prisma.prisma/changelog";
