@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.13.11.1288 -> 5.14.0.1720
-Date: Sun, 26 Mar 2023 11:02:31 +0000
-Message-ID: <222893.merged.1679828551@nixpkgs.nixlore.dev>
-In-Reply-To: <222893@nixpkgs.nixlore.dev>
-References: <222893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayws: unstable-2022-03-10 -> 1.2.0
+Date: Sun, 26 Mar 2023 11:03:00 +0000
+Message-ID: <222776.c1484061796@nixpkgs.nixlore.dev>
+In-Reply-To: <222776@nixpkgs.nixlore.dev>
+References: <222776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222893
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222776#issuecomment-1484061796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1364316094ba6575b7c38dd1828a37af39385dca.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1994
