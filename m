@@ -1,83 +1,105 @@
-From: "senorsmile" <senorsmile@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Sun, 26 Mar 2023 02:07:47 +0000
-Message-ID: <221229.c1483972925@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
+Date: Sun, 26 Mar 2023 02:34:20 +0000
+Message-ID: <221090.c1483976821@nixpkgs.nixlore.dev>
+In-Reply-To: <221090@nixpkgs.nixlore.dev>
+References: <221090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1483972925
-X-GitHub-Login: senorsmile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1483976821
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nessdoor I'm currently on the following input: 
-```
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/49efda9011e8cdcd6c1aad30384cb1dc230c82fe"; # Feb 9, 2023 9:01pm PST
-```
-which is a commit from 22.11 branch. 
+Result of `nixpkgs-review pr 221090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  3 packages marked as broken and skipped:
 
-I start sway from GDM.  I originally got the code from https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-657762138.  
+- breitbandmessung
+- teleprompter
+- whalebird
 
-The only thing I added was 
-```
-      unitConfig = {
-        StartLimitInterval = "30s";
-      };
-```
+  28 packages failed to build:
 
-So the whole config looks like 
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
 
-```
-  services.xserver.displayManager.gdm = {
-    enable = true;
-    wayland = true;
-  };
+  50 packages built:
 
-  # Extracted from nixos/modules/services/x11/xserver.nix
-  systemd.defaultUnit = "graphical.target";
-  systemd.services.display-manager =
-    let
-      cfg = config.services.xserver.displayManager;
-    in
-    {
-      description = "Display Manager";
-
-      after = [ "acpid.service" "systemd-logind.service" ];
-
-      restartIfChanged = false;
-
-      environment =
-        lib.optionalAttrs
-          config.hardware.opengl.setLdLibraryPath {
-          LD_LIBRARY_PATH = pkgs.addOpenGLRunpath.driverLink;
-        } // cfg.job.environment;
-
-      preStart =
-        ''
-          ${cfg.job.preStart}
-
-          rm -f /tmp/.X0-lock
-        '';
-
-      script = "${cfg.job.execCmd}";
-
-      unitConfig = {
-        # trace: warning: Service 'display-manager.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786.
-        StartLimitInterval = "30s";
-
-      };
-
-      serviceConfig = {
-        Restart = "always";
-        RestartSec = "200ms";
-        SyslogIdentifier = "display-manager";
-        # Stop restarting if the display manager stops (crashes) 2 times
-        # in one minute. Starting X typically takes 3-4s.
-        StartLimitBurst = "3";
-      };
-    };
-
-```
+- antora
+- balanceofsatoshis
+- bitwarden-cli
+- castnow
+- code-server
+- commitlint
+- create-cycle-app
+- emanote
+- emanote.data
+- epgstation
+- fast-cli
+- flexoptix-app
+- google-clasp
+- grafana-image-renderer
+- haskellPackages.emanote
+- haskellPackages.emanote.data
+- haskellPackages.emanote.doc
+- haskellPackages.tailwind
+- haskellPackages.tailwind.doc
+- joplin
+- lighthouse
+- morgen
+- node2nix
+- openmoji-black
+- openmoji-color
+- postcss-cli
+- pulp
+- quarto
+- redoc-cli
+- shepherd
+- slack
+- teams
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- thelounge
+- uppy-companion
+- vimPlugins.coc-metals
+- vimPlugins.coc-sh
+- vimPlugins.coc-stylelint
+- vimPlugins.markdown-preview-nvim
+- vscode
+- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- wrangler
+- zx
