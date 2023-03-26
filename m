@@ -1,23 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use more lib.optionalString
-Date: Sun, 26 Mar 2023 15:01:36 +0000
-Message-ID: <222080.rc1148574594@nixpkgs.nixlore.dev>
-In-Reply-To: <222080.rc1144392038@nixpkgs.nixlore.dev>
-References: <222080@nixpkgs.nixlore.dev> <222080.rc1144392038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] texlive: 2022 -> 2023
+Date: Sun, 26 Mar 2023 15:16:37 +0000
+Message-ID: <222142.c1484127973@nixpkgs.nixlore.dev>
+In-Reply-To: <222142@nixpkgs.nixlore.dev>
+References: <222142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222080#discussion_r1148574594
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222142#issuecomment-1484127973
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/tts.nix b/nixos/modules/services/audio/tts.nix
-> @@ -106,7 +106,7 @@ in
->              + optionalString (options.useCuda) " --use_cuda"
->              + (concatMapStringsSep " " escapeShellArgs options.extraArgs);
->            CapabilityBoundingSet = "";
-> -          DeviceAllow = if options.useCuda then [
-> +          DeviceAllow = optionalString options.useCuda [
+> You're right, find-tarballs still only checks the first url.
 
-I reverted my changes in this file.
+Relevant PR: #223261. If that goes through we can be more relaxed about which mirrors we use.
