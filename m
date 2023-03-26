@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
-Date: Sun, 26 Mar 2023 21:32:29 +0000
-Message-ID: <217619.rc1148650590@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 22:21:32 +0000
+Message-ID: <217619.rc1148658750@nixpkgs.nixlore.dev>
 In-Reply-To: <217619.rc1148503260@nixpkgs.nixlore.dev>
 References: <217619@nixpkgs.nixlore.dev> <217619.rc1148503260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1148650590
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1148658750
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.bsd3;
 > +    # Though the NCCL has a BSD3 license, it uses CUDA which is not free.
 
-Currently it still says `license = licenses.unfreeRedistributable;`
+Ugh. I forgot to do `git add`.
