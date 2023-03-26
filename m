@@ -1,23 +1,26 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: hide darwin jobs in hydra-report.hs
-Date: Sun, 26 Mar 2023 12:01:17 +0000
-Message-ID: <223042.r1358004842@nixpkgs.nixlore.dev>
-In-Reply-To: <223042@nixpkgs.nixlore.dev>
-References: <223042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] tsm-client: 8.1.15.1 -> 8.1.17.2 (security update, backport)
+Date: Sun, 26 Mar 2023 12:01:46 +0000
+Message-ID: <223052.r1358004918@nixpkgs.nixlore.dev>
+In-Reply-To: <223052@nixpkgs.nixlore.dev>
+References: <223052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223042#pullrequestreview-1358004842
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223052#pullrequestreview-1358004918
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Excellent! I enjoyed every commit and have nothing to complain about.
+LGTM.
 
-I wonder, a bit, whether there is any structure of how things are ordered in this file. e.g. you define the OS type after functions which use it. But I am only bringing this up so that my review is not too boring …
+Result of `nixpkgs-review pr 223052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think we can merge this as is. Next step would be to decide whether and how we change the maintained and mergeable job. Having them as failed in the report without any failed jobs listed next to them is unsatisfying.
+  2 packages built:
 
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+- tsm-client
+- tsm-client-withGui
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
