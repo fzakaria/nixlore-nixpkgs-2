@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gscreenshot: init at 3.4.0
-Date: Sun, 26 Mar 2023 16:13:23 +0000
-Message-ID: <221692.rc1148588604@nixpkgs.nixlore.dev>
-In-Reply-To: <221692.rc1147732153@nixpkgs.nixlore.dev>
-References: <221692@nixpkgs.nixlore.dev> <221692.rc1147732153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passage: add missing dependency on tree(1)
+Date: Sun, 26 Mar 2023 16:52:14 +0000
+Message-ID: <221746.merged.1679849534@nixpkgs.nixlore.dev>
+In-Reply-To: <221746@nixpkgs.nixlore.dev>
+References: <221746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221692#discussion_r1148588604
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221746
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gscreenshot/default.nix b/pkgs/applications/graphics/gscreenshot/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    slop
-> +    xclip
-> +  ] ++ (with python3Packages; [
-> +    pillow
-> +    pygobject3
-> +    setuptools
-> +    (lib.optional (!waylandSupport) xlib) # not needed for wayland build
-> +  ]);
-
-reporting to nixpkgs-fmt may be a good idea. using formatters in general is a little fraught at the moment because there's no official style guide, just fixing the one issue is probably better for now.
+Merged into master as f9df580dc80af655184b027be87163ad923ee15a.
