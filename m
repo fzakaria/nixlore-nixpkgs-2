@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.8 -> 0.0.9
-Date: Sun, 26 Mar 2023 02:21:37 +0000
-Message-ID: <221978.c1483974844@nixpkgs.nixlore.dev>
-In-Reply-To: <221978@nixpkgs.nixlore.dev>
-References: <221978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.16 -> 6.1.20, linux_xanmod_latest: 6.2.3 -> 6.2.7
+Date: Sun, 26 Mar 2023 12:10:36 +0000
+Message-ID: <221987.r1358006582@nixpkgs.nixlore.dev>
+In-Reply-To: <221987@nixpkgs.nixlore.dev>
+References: <221987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221978#issuecomment-1483974844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221987#pullrequestreview-1358006582
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://github.com/elFarto/nvidia-vaapi-driver/issues/188, lets see if the upstream patch fixes it.
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
