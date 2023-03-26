@@ -1,22 +1,27 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "takov751" <takov751@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Failed to rebuild on Raspberry PI4 b+, caused by `bootloader` related options, after recently upgraded
-Date: Sun, 26 Mar 2023 15:27:37 +0000
-Message-ID: <173948.c1484131427@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 19:52:11 +0000
+Message-ID: <173948.c1484204434@nixpkgs.nixlore.dev>
 In-Reply-To: <173948@nixpkgs.nixlore.dev>
 References: <173948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173948#issuecomment-1484131427
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173948#issuecomment-1484204434
+X-GitHub-Login: takov751
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm suffering of this issue as well, has anyone been able to solve it? thanks
+I have  solution if you want to edit sd-image on creation. As of 22.05+ nix checks so that only one bootloader enabled. Hence only working as of this moment whats specified in sd-image.nix
 
+In the flake file this way you can specify config.txt changed on creation. 
+On live system settings will be different, `boot.raspberrypi` should be used for changing when you run nixos-rebuild . I am still working on it to implement a conditional based nix config for that specific case. 
 
-I'm not sure if I understand it well, but it seems that this line is called without considering `boot.loader.generic-extlinux-compatible.enable = true;`.
+Here is my solution for building desktop rpi image.
 
-https://github.com/NixOS/nixpkgs/blob/c0eaef738291600525a2a53d9031376aa4183f5e/nixos/modules/installer/sd-card/sd-image-aarch64.nix#L80
+Image roughly ~5GB due to gui
+In configuration.nix I even changed uboot src to 2023.01, because in my case both my usb ssd/hdd caused uboot to hang on boot(i'm still waiting to merge this update into nixpkg repo)
 
-If my idea is correct, I could add a condition checking for it in a PR, could someone let me know? thanks!
+https://github.com/takov751/rpi-nixos-PoC
+
+P.S.: I must say doing hardware related changes when it's comes to rpi seems awfully painfull and it's not really nixos issue. It's just generally the raspberrypi way that it's always a bit different.
