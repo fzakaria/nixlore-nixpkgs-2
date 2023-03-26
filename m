@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fira: remove Fira Mono
-Date: Sun, 26 Mar 2023 21:34:35 +0000
-Message-ID: <222714.c1484230748@nixpkgs.nixlore.dev>
-In-Reply-To: <222714@nixpkgs.nixlore.dev>
-References: <222714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cairosvg: 2.6.0 -> 2.7.0
+Date: Sun, 26 Mar 2023 21:41:48 +0000
+Message-ID: <222966.c1484232434@nixpkgs.nixlore.dev>
+In-Reply-To: <222966@nixpkgs.nixlore.dev>
+References: <222966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222714#issuecomment-1484230748
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222966#issuecomment-1484232434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense, I think. And yeah, the apostrophe package will need to be updated as well. Could you include the apostrophe change as well?
+@ofborg build python310Packages.cairosvg
