@@ -1,22 +1,22 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: enable multiple proxyCachePath support
-Date: Sun, 26 Mar 2023 17:11:34 +0000
-Message-ID: <223085.rc1148597740@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 17:11:41 +0000
+Message-ID: <223085.rc1148597758@nixpkgs.nixlore.dev>
 In-Reply-To: <223085.patch.8a289bcc7995@nixpkgs.nixlore.dev>
 References: <223085@nixpkgs.nixlore.dev> <223085.patch.8a289bcc7995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#discussion_r1148597740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#discussion_r1148597758
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -397,6 +402,7 @@ let
->          }
->        ''
->    ) virtualHosts);
+> @@ -434,6 +440,7 @@ let
+>      auth_basic secured;
+>      auth_basic_user_file ${auth_file};
+>    '');
 > +
 
 unrelated formatting
