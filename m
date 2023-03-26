@@ -1,132 +1,46 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] vscode-extensions: upgrade in batch
-Date: Sun, 26 Mar 2023 22:44:00 +0000
-Message-ID: <223308.c1484247487@nixpkgs.nixlore.dev>
-In-Reply-To: <223308@nixpkgs.nixlore.dev>
-References: <223308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: prefix version with commit-
+Date: Sun, 26 Mar 2023 22:46:31 +0000
+Message-ID: <223310.c1484248067@nixpkgs.nixlore.dev>
+In-Reply-To: <223310@nixpkgs.nixlore.dev>
+References: <223310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308#issuecomment-1484247487
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223310#issuecomment-1484248067
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> This makes diffing two nixos systems less noisy
 
-  114 packages built:
+Are you using nvd? because I'm not sure that this fixes the issue
 
-- vscode-extensions.a5huynh.vscode-ron
-- vscode-extensions.alefragnani.bookmarks
-- vscode-extensions.alefragnani.project-manager
-- vscode-extensions.angular.ng-template
-- vscode-extensions.antfu.icons-carbon
-- vscode-extensions.antfu.slidev
-- vscode-extensions.astro-build.astro-vscode
-- vscode-extensions.asvetliakov.vscode-neovim
-- vscode-extensions.baccata.scaladex-search
-- vscode-extensions.benfradet.vscode-unison
-- vscode-extensions.bierner.emojisense
-- vscode-extensions.bierner.markdown-checkbox
-- vscode-extensions.bierner.markdown-emoji
-- vscode-extensions.bierner.markdown-mermaid
-- vscode-extensions.bmalehorn.vscode-fish
-- vscode-extensions.bmewburn.vscode-intelephense-client
-- vscode-extensions.bodil.file-browser
-- vscode-extensions.bradlc.vscode-tailwindcss
-- vscode-extensions.catppuccin.catppuccin-vsc
-- vscode-extensions.chris-hayes.chatgpt-reborn
-- vscode-extensions.christian-kohler.path-intellisense
-- vscode-extensions.codezombiech.gitignore
-- vscode-extensions.cweijan.vscode-database-client2
-- vscode-extensions.daohong-emilio.yash
-- vscode-extensions.dart-code.dart-code
-- vscode-extensions.dart-code.flutter
-- vscode-extensions.denoland.vscode-deno
-- vscode-extensions.disneystreaming.smithy
-- vscode-extensions.divyanshuagrawal.competitive-programming-helper
-- vscode-extensions.donjayamanne.githistory
-- vscode-extensions.edonet.vscode-command-runner
-- vscode-extensions.eg2.vscode-npm-script
-- vscode-extensions.elmtooling.elm-ls-vscode
-- vscode-extensions.emmanuelbeziat.vscode-great-icons
-- vscode-extensions.ethansk.restore-terminals
-- vscode-extensions.foam.foam-vscode
-- vscode-extensions.formulahendry.code-runner
-- vscode-extensions.genieai.chatgpt-vscode
-- vscode-extensions.github.codespaces
-- vscode-extensions.github.copilot
-- vscode-extensions.github.github-vscode-theme
-- vscode-extensions.github.vscode-pull-request-github
-- vscode-extensions.gitlab.gitlab-workflow
-- vscode-extensions.golang.go
-- vscode-extensions.grapecity.gc-excelviewer
-- vscode-extensions.graphql.vscode-graphql
-- vscode-extensions.haskell.haskell
-- vscode-extensions.humao.rest-client
-- vscode-extensions.iciclesoft.workspacesort
-- vscode-extensions.influxdata.flux
-- vscode-extensions.ionide.ionide-fsharp
-- vscode-extensions.james-yu.latex-workshop
-- vscode-extensions.jellyedwards.gitsweep
-- vscode-extensions.jkillian.custom-local-formatters
-- vscode-extensions.jock.svg
-- vscode-extensions.kahole.magit
-- vscode-extensions.kubukoz.nickel-syntax
-- vscode-extensions.lokalise.i18n-ally
-- vscode-extensions.mads-hartmann.bash-ide-vscode
-- vscode-extensions.marp-team.marp-vscode
-- vscode-extensions.matangover.mypy
-- vscode-extensions.maximedenes.vscoq
-- vscode-extensions.mechatroner.rainbow-csv
-- vscode-extensions.ms-azuretools.vscode-docker
-- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
-- vscode-extensions.ms-pyright.pyright
-- vscode-extensions.ms-toolsai.jupyter-keymap
-- vscode-extensions.ms-toolsai.jupyter-renderers
-- vscode-extensions.ms-toolsai.vscode-jupyter-cell-tags
-- vscode-extensions.ms-vscode.PowerShell
-- vscode-extensions.ms-vscode.anycode
-- vscode-extensions.ms-vscode.cmake-tools
-- vscode-extensions.ms-vscode.hexeditor
-- vscode-extensions.mskelton.one-dark-theme
-- vscode-extensions.mvllow.rose-pine
-- vscode-extensions.ocamllabs.ocaml-platform
-- vscode-extensions.octref.vetur
-- vscode-extensions.oderwat.indent-rainbow
-- vscode-extensions.phoenixframework.phoenix
-- vscode-extensions.pkief.material-icon-theme
-- vscode-extensions.pkief.material-product-icons
-- vscode-extensions.prisma.prisma
-- vscode-extensions.redhat.java
-- vscode-extensions.redhat.vscode-xml
-- vscode-extensions.redhat.vscode-yaml
-- vscode-extensions.rioj7.commandOnAllFiles
-- vscode-extensions.ritwickdey.liveserver
-- vscode-extensions.roman.ayu-next
-- vscode-extensions.scala-lang.scala
-- vscode-extensions.scalameta.metals
-- vscode-extensions.shardulm94.trailing-spaces
-- vscode-extensions.sonarsource.sonarlint-vscode
-- vscode-extensions.stephlin.vscode-tmux-keybinding
-- vscode-extensions.stkb.rewrap
-- vscode-extensions.svelte.svelte-vscode
-- vscode-extensions.svsool.markdown-memo
-- vscode-extensions.tabnine.tabnine-vscode
-- vscode-extensions.tamasfe.even-better-toml
-- vscode-extensions.thenuprojectcontributors.vscode-nushell-lang
-- vscode-extensions.tiehuis.zig
-- vscode-extensions.tobiasalthoff.atom-material-theme
-- vscode-extensions.tuttieee.emacs-mcx
-- vscode-extensions.usernamehw.errorlens
-- vscode-extensions.vincaslt.highlight-matching-tag
-- vscode-extensions.vscjava.vscode-java-debug
-- vscode-extensions.vscjava.vscode-java-dependency
-- vscode-extensions.vscjava.vscode-java-test
-- vscode-extensions.vscjava.vscode-maven
-- vscode-extensions.vscjava.vscode-spring-initializr
-- vscode-extensions.vscodevim.vim
-- vscode-extensions.vspacecode.vspacecode
-- vscode-extensions.vspacecode.whichkey
-- vscode-extensions.yzhang.markdown-all-in-one
-- vscode-extensions.zhuangtongfa.material-theme
+```python
+import re
+
+# https://gitlab.com/khumba/nvd/-/blob/83020265455d858ffffbbae07c2a53ff17c2388a/src/nvd#L97
+regex = re.compile(r"^/nix/store/[a-z0-9]+-(.+?)(-([0-9].*?))?(\.drv)?$")
+
+
+def print_match(path):
+    match = regex.search(path)
+    assert match is not None
+    print(f"pname: {match.group(1)}")
+    print(f"version: {match.group(3)}")
+
+
+print("before")
+print_match("/nix/store/ahzmdp22rw6pb34dan6nhjg66dshbk1y-rust-grammar-fbf9e50")
+print("after")
+print_match("/nix/store/gikljmhwa5q3h918bqr53qvfj1x2bg3j-rust-grammar-commit-fbf9e50")
+```
+
+```
+before
+pname: rust-grammar-fbf9e50
+version: None
+after
+pname: rust-grammar-commit-fbf9e50
+version: None
+```
