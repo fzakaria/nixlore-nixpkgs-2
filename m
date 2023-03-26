@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mesa: spin libgbm into a separate output
-Date: Sun, 26 Mar 2023 12:54:32 +0000
-Message-ID: <219534.c1484087897@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 12:59:05 +0000
+Message-ID: <219534.c1484089044@nixpkgs.nixlore.dev>
 In-Reply-To: <219534@nixpkgs.nixlore.dev>
 References: <219534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219534#issuecomment-1484087897
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219534#issuecomment-1484089044
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually... what should just splitting an output achieve?  Right now `mesa.out` is 2.4 MB and if we removed `lib/*.a` (which are likely not useful), we'd get to 0.4 MB.  I mean yes, libgbm is under 0.1 MB but that doesn't seem a really significant difference in this case.
+There could be accidental dependencies on osmesa or libglapi that we probably don't want.
