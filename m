@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] vscode-extensions.scala-lang.scala: 0.5.5 -> 0.5.6
-Date: Sun, 26 Mar 2023 22:13:48 +0000
-Message-ID: <223308.patch.2b5bc4b12948@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] vscode-extensions.scalameta.metals: 1.20.0 -> 1.22.3
+Date: Sun, 26 Mar 2023 22:13:49 +0000
+Message-ID: <223308.patch.c17a3cff5104@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/2b5bc4b129480361c7d5cf5db63dfdeb03049f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/c17a3cff5104ac491a16d4c2cd4ea717bb0d80b6
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index fde8c32e7be3..6ec03d4357dc 100644
+index 6ec03d4357dc..57c0bcbf12a0 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2467,8 +2467,8 @@ let
+@@ -2479,8 +2479,8 @@ let
          mktplcRef = {
-           name = "scala";
-           publisher = "scala-lang";
--          version = "0.5.5";
--          sha256 = "1gqgamm97sq09za8iyb06jf7hpqa2mlkycbx6zpqwvlwd3a92qr1";
-+          version = "0.5.6";
-+          sha256 = "sha256-eizIPazqEb27aQ+o9nTD1O58zbjkHYHNhGjK0uJgnwA=";
+           name = "metals";
+           publisher = "scalameta";
+-          version = "1.20.0";
+-          sha256 = "3EjXzSMBIim13dRP1fBmbV/OtLmBjvcmjDXwYoeGfLA=";
++          version = "1.22.3";
++          sha256 = "sha256-iLLWobQv5CEjJwCdDNdWYQ1ehOiYyNi940b4QmNZFoQ=";
          };
          meta = {
-           license = lib.licenses.mit;
+           license = lib.licenses.asl20;
