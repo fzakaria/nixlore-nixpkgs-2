@@ -1,40 +1,59 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gst-plugins-base: enable graphene and re-enable gstgl on aarch64-darwin
-Date: Sun, 26 Mar 2023 13:46:25 +0000
-Message-ID: <223248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gst-plugins-base: enable graphene and re-enable gstgl on aarch64-darwin
+Date: Sun, 26 Mar 2023 13:46:26 +0000
+Message-ID: <223248.patch.d8de50d5ddc6@nixpkgs.nixlore.dev>
+In-Reply-To: <223248@nixpkgs.nixlore.dev>
+References: <223248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223248/commits/d8de50d5ddc686580d717cac9da290defadc56ad
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Graphene is packaged now and gstreamer-gl is no longer broken on darwin. This is needed for some plugins in `gst-plugins-rs`. I also re-enabled `media-gstreamer` in gtk4 on darwin since theoretically it should work now and I can confirm it builds fine on aarch64-darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223248
-base-commit: 739363f438376b348b4fd2d72b418c6f78f6a58c
+ pkgs/development/libraries/gstreamer/base/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index e03f9f0b844f..c7bec416c8dd 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -7,6 +7,7 @@
+ , gettext
+ , python3
+ , gstreamer
++, graphene
+ , orc
+ , pango
+ , libtheora
+@@ -27,10 +28,8 @@
+ , wayland-protocols
+ , enableAlsa ? stdenv.isLinux
+ , alsa-lib
+-# Enabling Cocoa seems to currently not work, giving compile
+-# errors. Suspected is that a newer version than clang
+-# is needed than 5.0 but it is not clear.
+-, enableCocoa ? false
++# TODO: fix once x86_64-darwin sdk updated
++, enableCocoa ? (stdenv.isDarwin && stdenv.isAarch64)
+ , Cocoa
+ , OpenGL
+ , enableGl ? (enableX11 || enableWayland || enableCocoa)
+@@ -73,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     gobject-introspection
++    graphene
+     orc
+     libtheora
+     libintl
+@@ -105,7 +105,6 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+-    "-Dgl-graphene=disabled" # not packaged in nixpkgs as of writing
+     # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
+     "-Dgl_winsys=${lib.concatStringsSep "," (lib.optional enableX11 "x11" ++ lib.optional enableWayland "wayland" ++ lib.optional enableCocoa "cocoa")}"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
