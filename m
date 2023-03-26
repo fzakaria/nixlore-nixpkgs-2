@@ -1,17 +1,15 @@
-From: "seam345" <seam345@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add wrapGAppsHook to hugin
-Date: Sat, 25 Mar 2023 20:33:49 +0000
-Message-ID: <217828.c1483916141@nixpkgs.nixlore.dev>
-In-Reply-To: <217828@nixpkgs.nixlore.dev>
-References: <217828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
+Date: Sun, 26 Mar 2023 00:52:03 +0000
+Message-ID: <217619.c1483960204@nixpkgs.nixlore.dev>
+In-Reply-To: <217619@nixpkgs.nixlore.dev>
+References: <217619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217828#issuecomment-1483916141
-X-GitHub-Login: seam345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#issuecomment-1483960204
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those changes to hackage-packages seem to be erroneous.
-
-Oh yes I accidentally used to this branch when trying to update pandoc, shall roll back now :)
+Rebased, moved `cuda_cccl` and `cuda_cudart` to `buildInputs` from `nativeBuildInputs`, and changed license from `bsd3` to `unfreeRedistributable`. Running `nixpkgs-review` now!
