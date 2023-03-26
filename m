@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yalexs-ble: 2.1.4 -> 2.1.6
-Date: Sun, 26 Mar 2023 10:18:30 +0000
-Message-ID: <223228.patch.9022b97ed5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <223228@nixpkgs.nixlore.dev>
-References: <223228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.teslajsonpy: 3.7.5 -> 3.8.0
+Date: Sun, 26 Mar 2023 10:19:56 +0000
+Message-ID: <223227.c1484053132@nixpkgs.nixlore.dev>
+In-Reply-To: <223227@nixpkgs.nixlore.dev>
+References: <223227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223228/commits/9022b97ed5c935db7dbba4a8a7c30d750f69f5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223227#issuecomment-1484053132
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/yalexs-ble/compare/refs/tags/v2.1.4...v2.1.6
+Result of `nixpkgs-review pr 223227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/bdraco/yalexs-ble/blob/v2.1.6/CHANGELOG.md
----
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index a83c06b13af2..510e75a25a3a 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yalexs-ble";
--  version = "2.1.4";
-+  version = "2.1.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FvZ0U8aZNnGehDMt3+LWLYKU/CSPpifWE7STZkA+0iA=";
-+    hash = "sha256-RNoh7Uo7I5kMveX74Gt8r9Mse6qdYOqc/UKrEfuNm18=";
-   };
- 
-   nativeBuildInputs = [
+- python310Packages.teslajsonpy
+- python311Packages.teslajsonpy
