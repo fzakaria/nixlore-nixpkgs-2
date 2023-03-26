@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfc5890cncupswrapper: fix a typo
-Date: Sun, 26 Mar 2023 15:15:27 +0000
-Message-ID: <223262.c1484127659@nixpkgs.nixlore.dev>
-In-Reply-To: <223262@nixpkgs.nixlore.dev>
-References: <223262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-03-25 -> 2023-03-26
+Date: Sun, 26 Mar 2023 15:19:36 +0000
+Message-ID: <223259.c1484128853@nixpkgs.nixlore.dev>
+In-Reply-To: <223259@nixpkgs.nixlore.dev>
+References: <223259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223262#issuecomment-1484127659
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223259#issuecomment-1484128853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #223250
+Result of `nixpkgs-review pr 223259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb
