@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.eternalegypt: 0.0.13 -> 0.0.15
-Date: Sun, 26 Mar 2023 03:19:33 +0000
-Message-ID: <223185.patch.a0b7d434aefd@nixpkgs.nixlore.dev>
-In-Reply-To: <223185@nixpkgs.nixlore.dev>
-References: <223185@nixpkgs.nixlore.dev>
+Subject: libreoffice no longer works headlessly
+Date: Sun, 26 Mar 2023 03:29:00 +0000
+Message-ID: <223186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223185/commits/a0b7d434aefd10f2b693915ad6575531068fc5c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223186
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eternalegypt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+i can no longer use libreoffice headlessly
+i suspect this is due to the rewrite of the wrapper
 
-diff --git a/pkgs/development/python-modules/eternalegypt/default.nix b/pkgs/development/python-modules/eternalegypt/default.nix
-index c5c7d8a646cf..6682ae36a6fe 100644
---- a/pkgs/development/python-modules/eternalegypt/default.nix
-+++ b/pkgs/development/python-modules/eternalegypt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "eternalegypt";
--  version = "0.0.13";
-+  version = "0.0.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "amelchio";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0wi2cqd81irqm873npkqg3mvdrb57idqdsp8qw8h0s7lk0kil1wi";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-CKiv5gVHaEyO9P5x2FKgpSIm2pUiFptaEQVPZHALASk=";
-   };
- 
-   propagatedBuildInputs = [
+additionally, the `libreoffice` binary is no longer provided, only `swriter` etc, which are supposed to be usable headlessly too
+
+and maybe more impactful, attempting to launch the GUI with `swriter ./some.odt` doesn't work either
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create `some.odt`
+2. `swriter --headless --convert-to pdf some.odt` -> `Error: source file could not be loaded`
+3. or, `libreoffice --headless --convert-to pdf some.odt` -> `The program 'libreoffice' is not in your PATH. It is provided by several packages.`
+
+for a known working .odt file or project using the headless feature, see [here](https://gitlab.com/evils/kicad-workshop) (already amended to attempt to use `swriter` instead of `libreoffice`)
+
+### Expected behavior
+`libreoffice some.odt` to open libreoffice with the appropriate sub-app with that file open
+`swriter some.odt` to open libreoffice writer with that file open
+`swriter --convert-to pdf some.odt` to yield `some.pdf`
+`nix-shell --pure -p libreoffice --run "libreoffice --convert-to pdf some.odt` to yield `some.pdf`
+
+### Screenshots
+error window on `swriter handout.odt`
+![image](https://user-images.githubusercontent.com/30512529/227753308-4a3b4aed-9cee-4232-9278-39909db38bfa.png)
+
+### Notify maintainers
+
+@7c6f434c 
+@doronbehar due to 3966519d12be2fb3fded3420f1cc82d681b17b5d, the wrapper rewrite which seems to have introduced this issue
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.7, NixOS, 23.05 (Stoat), 23.05.git.9fd74a027f2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-21.11pre301044.87807e64a5e, nixos-hardware"`
+ - channels(evils): `"home-manager, nixos-unstable, nixpkgs"`
+ - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223186
