@@ -1,67 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepech" <stepech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.phonenumbers: 8.13.6 -> 8.13.7
-Date: Sun, 26 Mar 2023 14:08:20 +0000
-Message-ID: <220874.c1484107317@nixpkgs.nixlore.dev>
-In-Reply-To: <220874@nixpkgs.nixlore.dev>
-References: <220874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite: 2023.1.2 -> 2023.2.3
+Date: Sun, 26 Mar 2023 14:47:28 +0000
+Message-ID: <221044.closed.1679842048@nixpkgs.nixlore.dev>
+In-Reply-To: <221044@nixpkgs.nixlore.dev>
+References: <221044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220874#issuecomment-1484107317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221044
+X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 220874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages marked as broken and skipped:
-
-- apache-airflow
-- dvc
-- dvc-with-remotes
-- python310Packages.apache-airflow
-- python310Packages.flask-appbuilder
-- python311Packages.apache-airflow
-- python311Packages.flask-appbuilder
-
-  5 packages failed to build:
-
-- python310Packages.ihatemoney
-- python310Packages.python-benedict
-- python310Packages.sqlalchemy-continuum
-- python311Packages.ihatemoney
-- python311Packages.sqlalchemy-continuum
-
-  31 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- mautrix-signal
-- mautrix-telegram
-- pgadmin4
-- pgadmin4-desktopmode
-- python310Packages.django-phonenumber-field
-- python310Packages.flask-admin
-- python310Packages.flask-security-too
-- python310Packages.phonenumbers
-- python310Packages.sqlalchemy-i18n
-- python310Packages.sqlalchemy-utils
-- python311Packages.django-phonenumber-field
-- python311Packages.flask-admin
-- python311Packages.phonenumbers
-- python311Packages.python-benedict
-- python311Packages.sqlalchemy-i18n
-- python311Packages.sqlalchemy-utils
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- sqlite3-to-mysql
+Closed without merging.
