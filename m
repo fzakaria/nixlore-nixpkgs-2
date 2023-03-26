@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aeron: init at 1.40.0
-Date: Tue, 21 Mar 2023 18:59:14 +0000
-Message-ID: <191663.merged.1679425154@nixpkgs.nixlore.dev>
-In-Reply-To: <191663@nixpkgs.nixlore.dev>
-References: <191663@nixpkgs.nixlore.dev>
+Subject: Re: package request: gnome-mobile / gnome-shell-mobile / "GNOME Shell Mobile"
+Date: Sun, 26 Mar 2023 09:15:21 +0000
+Message-ID: <191711.c1484040121@nixpkgs.nixlore.dev>
+In-Reply-To: <191711@nixpkgs.nixlore.dev>
+References: <191711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191711#issuecomment-1484040121
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e400f93529cb4ad6e095e42b17b303f5003f6f26.
+Seems that @vlinkz have got more things working here https://github.com/NixOS/mobile-nixos/pull/576
