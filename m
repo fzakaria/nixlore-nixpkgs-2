@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-benedict: 0.28.3 -> 0.29.1
-Date: Sun, 26 Mar 2023 10:34:24 +0000
-Message-ID: <220493.merged.1679826864@nixpkgs.nixlore.dev>
-In-Reply-To: <220493@nixpkgs.nixlore.dev>
-References: <220493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
+Date: Sun, 26 Mar 2023 11:37:04 +0000
+Message-ID: <220373.c1484069326@nixpkgs.nixlore.dev>
+In-Reply-To: <220373@nixpkgs.nixlore.dev>
+References: <220373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220493
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1484069326
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b624ce76eea642990246fa21a5f8652c2c8201.
+Built firefox on x86_64-linux
