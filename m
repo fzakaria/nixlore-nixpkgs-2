@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] tzdata: 2022g -> 2023a
-Date: Sun, 26 Mar 2023 09:06:54 +0000
-Message-ID: <222698.merged.1679821614@nixpkgs.nixlore.dev>
-In-Reply-To: <222698@nixpkgs.nixlore.dev>
-References: <222698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.11.2 -> 3.11.3
+Date: Sun, 26 Mar 2023 09:07:40 +0000
+Message-ID: <222978.c1484038443@nixpkgs.nixlore.dev>
+In-Reply-To: <222978@nixpkgs.nixlore.dev>
+References: <222978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222698
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222978#issuecomment-1484038443
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 898de4e61931377f13c8d01b4807084ddf975977.
+Result of `nixpkgs-review pr 222978` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- goa
