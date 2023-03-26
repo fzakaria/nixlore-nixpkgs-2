@@ -1,88 +1,227 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "guangtao" <gtrunsec@hardenedlinux.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-{docker,podman}: update
-Date: Sun, 26 Mar 2023 07:54:30 +0000
-Message-ID: <223213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-container-toolkit: 1.5.0 -> 1.9.0
+Date: Sun, 26 Mar 2023 07:54:31 +0000
+Message-ID: <223213.patch.40ee8d66cd70@nixpkgs.nixlore.dev>
+In-Reply-To: <223213@nixpkgs.nixlore.dev>
+References: <223213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223213/commits/40ee8d66cd703e44eae0e26752ac3207a6140ec2
 X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
->  NOTE: The source code for the nvidia-container-runtime binary has been moved to the [nvidia-container-toolkit](https://gitlab.com/nvidia/container-toolkit/container-toolkit/-/tree/main/cmd/nvidia-container-runtime) repository.
-
-The repo source has been changed to https://gitlab.com/nvidia/container-toolkit/container-toolkit.
-
-- nvidia-container-toolkit: 1.5.0 -> 1.9.0
-- removed nvidia-container-runtime
-- Fixed missing bin path
-
-- The scripts for the test are provided by @cpcloud
-```
-podman run --runtime nvidia --rm docker.io/nvidia/cudagl:10.1-runtime-centos7 nvidia-smi
-Sun Mar 26 07:54:37 2023
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 525.89.02    Driver Version: 525.89.02    CUDA Version: 12.0     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  NVIDIA GeForce ...  Off  | 00000000:01:00.0 Off |                  N/A |
-|  0%   44C    P8     9W / 180W |    530MiB /  8192MiB |     24%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-
-+-----------------------------------------------------------------------------+
-| Processes:                                                                  |
-|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-|        ID   ID                                                   Usage      |
-|=============================================================================|
-+-----------------------------------------------------------------------------+
-```
--  test_nvidia_podman_simple
-```
-podman run --runtime nvidia --rm nvidia/cuda:11.7.0-base-ubi7 nvidia-smi --list-gpus
-GPU 0: NVIDIA GeForce GTX 1070 Ti (UUID: GPU-8972156c-b68f-5a85-d0fc-32c6b0bb4abf)
-```
-- test_nvidia_podman_tensorflow
-```
-+ podman run -e TF_CPP_MIN_LOG_LEVEL=1 -e LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu --runtime nvidia --rm tensorflow/tensorflow:2.11.0-gpu python -c 'import tensorflow as tf
-
-devices = tf.config.list_physical_devices("GPU")
-assert devices, "no GPU devices found"
-
-print("\n".join(map(repr, devices)))
-'
-2023-03-26 07:55:22.532364: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvrtc.so.11.0: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/lib/x86_64-linux-gnu
-2023-03-26 07:55:22.537779: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvrtc.so.11.0: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/lib/x86_64-linux-gnu
-2023-03-26 07:55:22.537791: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
-PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')
-
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223213
-base-commit: e608c90a1cf381dde6ac9e0f085337150f2af3e2
+ .../nvidia-container-runtime/default.nix      | 71 -----------------
+ .../nvidia-container-toolkit/default.nix      | 76 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               | 12 ++-
+ 3 files changed, 67 insertions(+), 92 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+
+diff --git a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix b/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
+deleted file mode 100644
+index 71621d6cd942..000000000000
+--- a/pkgs/applications/virtualization/nvidia-container-runtime/default.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ lib
+-, glibc
+-, fetchFromGitHub
+-, makeWrapper
+-, buildGoPackage
+-, linkFarm
+-, writeShellScript
+-, containerRuntimePath
+-, configTemplate
+-}:
+-let
+-  isolatedContainerRuntimePath = linkFarm "isolated_container_runtime_path" [
+-    {
+-      name = "runc";
+-      path = containerRuntimePath;
+-    }
+-  ];
+-  warnIfXdgConfigHomeIsSet = writeShellScript "warn_if_xdg_config_home_is_set" ''
+-    set -eo pipefail
+-
+-    if [ -n "$XDG_CONFIG_HOME" ]; then
+-      echo >&2 "$(tput setaf 3)warning: \$XDG_CONFIG_HOME=$XDG_CONFIG_HOME$(tput sgr 0)"
+-    fi
+-  '';
+-in
+-buildGoPackage rec {
+-  pname = "nvidia-container-runtime";
+-  version = "3.5.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "NVIDIA";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-+LZjsN/tKqsPJamoI8xo9LFv14c3e9vVlSP4NJhElcs=";
+-  };
+-
+-  goPackagePath = "github.com/nvidia/nvidia-container-runtime";
+-  ldflags = [ "-s" "-w" ];
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postInstall = ''
+-    mkdir -p $out/etc/nvidia-container-runtime
+-
+-    # nvidia-container-runtime invokes docker-runc or runc if that isn't
+-    # available on PATH.
+-    #
+-    # Also set XDG_CONFIG_HOME if it isn't already to allow overriding
+-    # configuration. This in turn allows users to have the nvidia container
+-    # runtime enabled for any number of higher level runtimes like docker and
+-    # podman, i.e., there's no need to have mutually exclusivity on what high
+-    # level runtime can enable the nvidia runtime because each high level
+-    # runtime has its own config.toml file.
+-    wrapProgram $out/bin/nvidia-container-runtime \
+-      --run "${warnIfXdgConfigHomeIsSet}" \
+-      --prefix PATH : ${isolatedContainerRuntimePath} \
+-      --set-default XDG_CONFIG_HOME $out/etc
+-
+-    cp ${configTemplate} $out/etc/nvidia-container-runtime/config.toml
+-
+-    substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
+-      --subst-var-by glibcbin ${lib.getBin glibc}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/NVIDIA/nvidia-container-runtime";
+-    description = "NVIDIA container runtime";
+-    license = licenses.asl20;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ cpcloud ];
+-  };
+-}
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+index febd5e4cb1a8..9d32d9864ac0 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -1,35 +1,83 @@
+ { lib
+-, fetchFromGitHub
+-, buildGoModule
++, glibc
++, fetchFromGitLab
+ , makeWrapper
+-, nvidia-container-runtime
++, buildGoPackage
++, linkFarm
++, writeShellScript
++, containerRuntimePath
++, configTemplate
++, libnvidia-container
+ }:
+-buildGoModule rec {
+-  pname = "nvidia-container-toolkit";
+-  version = "1.5.0";
++let
++  isolatedContainerRuntimePath = linkFarm "isolated_container_runtime_path" [
++    {
++      name = "runc";
++      path = containerRuntimePath;
++    }
++  ];
++  warnIfXdgConfigHomeIsSet = writeShellScript "warn_if_xdg_config_home_is_set" ''
++    set -eo pipefail
+ 
+-  src = fetchFromGitHub {
+-    owner = "NVIDIA";
++    if [ -n "$XDG_CONFIG_HOME" ]; then
++      echo >&2 "$(tput setaf 3)warning: \$XDG_CONFIG_HOME=$XDG_CONFIG_HOME$(tput sgr 0)"
++    fi
++  '';
++in
++buildGoPackage rec {
++  pname = "container-toolkit/container-toolkit";
++  version = "1.9.0";
++
++  src = fetchFromGitLab {
++    owner = "nvidia";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-YvwqnwYOrlSE6PmNNZ5xjEaEcXdHKcakIwua+tOvIJ0=";
++    sha256 = "sha256-b4mybNB5FqizFTraByHk5SCsNO66JaISj18nLgLN7IA=";
+   };
+ 
+-  vendorSha256 = "17zpiyvf22skfcisflsp6pn56y6a793jcx89kw976fq2x5br1bz7";
++  goPackagePath = "github.com/NVIDIA/nvidia-container-toolkit";
++
+   ldflags = [ "-s" "-w" ];
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  preBuild = ''
++    # replace the default hookDefaultFilePath to the $out path
++    substituteInPlace go/src/github.com/NVIDIA/nvidia-container-toolkit/cmd/nvidia-container-runtime/main.go \
++      --replace '/usr/bin/nvidia-container-runtime-hook' '${placeholder "out"}/bin/nvidia-container-runtime-hook'
++  '';
++
+   postInstall = ''
+-    mv $out/bin/{pkg,${pname}}
++    mkdir -p $out/etc/nvidia-container-runtime
++
++    # nvidia-container-runtime invokes docker-runc or runc if that isn't
++    # available on PATH.
++    #
++    # Also set XDG_CONFIG_HOME if it isn't already to allow overriding
++    # configuration. This in turn allows users to have the nvidia container
++    # runtime enabled for any number of higher level runtimes like docker and
++    # podman, i.e., there's no need to have mutually exclusivity on what high
++    # level runtime can enable the nvidia runtime because each high level
++    # runtime has its own config.toml file.
++    wrapProgram $out/bin/nvidia-container-runtime \
++      --run "${warnIfXdgConfigHomeIsSet}" \
++      --prefix PATH : ${isolatedContainerRuntimePath}:${libnvidia-container}/bin \
++      --set-default XDG_CONFIG_HOME $out/etc
++
++    cp ${configTemplate} $out/etc/nvidia-container-runtime/config.toml
++
++    substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
++      --subst-var-by glibcbin ${lib.getBin glibc}
++
+     ln -s $out/bin/nvidia-container-{toolkit,runtime-hook}
+ 
+     wrapProgram $out/bin/nvidia-container-toolkit \
+-      --add-flags "-config ${nvidia-container-runtime}/etc/nvidia-container-runtime/config.toml"
++      --add-flags "-config ${placeholder "out"}/etc/nvidia-container-runtime/config.toml"
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/NVIDIA/nvidia-container-toolkit";
+-    description = "NVIDIA container runtime hook";
++    homepage = "https://gitlab.com/nvidia/container-toolkit/container-toolkit";
++    description = "NVIDIA Container Toolkit";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ cpcloud ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8bf2e05194f..e751dbbc067d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22756,17 +22756,15 @@ with pkgs;
+ 
+   mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
+     let
+-      nvidia-container-runtime = callPackage ../applications/virtualization/nvidia-container-runtime {
+-        inherit containerRuntimePath configTemplate;
++      nvidia-container-toolkit = callPackage ../applications/virtualization/nvidia-container-toolkit {
++        inherit containerRuntimePath configTemplate libnvidia-container;
+       };
++      libnvidia-container =(callPackage ../applications/virtualization/libnvidia-container { });
+     in symlinkJoin {
+       inherit name;
+       paths = [
+-        (callPackage ../applications/virtualization/libnvidia-container { })
+-        nvidia-container-runtime
+-        (callPackage ../applications/virtualization/nvidia-container-toolkit {
+-          inherit nvidia-container-runtime;
+-        })
++        libnvidia-container
++        nvidia-container-toolkit
+       ] ++ additionalPaths;
+     };
+ 
