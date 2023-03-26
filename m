@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] vscode-extensions.ms-vscode.PowerShell: 2023.1.0 -> 2023.3.1
-Date: Sun, 26 Mar 2023 22:13:29 +0000
-Message-ID: <223308.patch.286cd2029c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] vscode-extensions.ms-toolsai.jupyter-keymap: 1.0.0 -> 1.1.0
+Date: Sun, 26 Mar 2023 22:13:30 +0000
+Message-ID: <223308.patch.26a716b2c5ac@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/286cd2029c5f78d338c3babe71598af9e2ab0db7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/26a716b2c5ac9f5d661e21a2b165f707fa2848ce
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5ce6f01b7dee..4fc51cad03d1 100644
+index 4fc51cad03d1..2d1d30909f5d 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2040,8 +2040,8 @@ let
+@@ -2076,8 +2076,8 @@ let
          mktplcRef = {
-           name = "PowerShell";
-           publisher = "ms-vscode";
--          version = "2023.1.0";
--          sha256 = "sha256-OiVb88BGvzsPTzKU1rGLGSMQSwKV4zI9FthOmutz34U=";
-+          version = "2023.3.1";
-+          sha256 = "sha256-FJolnWU0DbuQYvMuGL3mytf0h39SH9rUPCl2ahLXLuY=";
+           name = "jupyter-keymap";
+           publisher = "ms-toolsai";
+-          version = "1.0.0";
+-          sha256 = "0wkwllghadil9hk6zamh9brhgn539yhz6dlr97bzf9szyd36dzv8";
++          version = "1.1.0";
++          sha256 = "sha256-krDtR+ZJiJf1Kxcu5mdXOaSAiJb2bXC1H0XWWviWeMQ=";
          };
          meta = {
-           description = "A Visual Studio Code extension for PowerShell language support";
+           license = lib.licenses.mit;
