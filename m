@@ -1,58 +1,32 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zsh: allow fqdn hostname output
-Date: Sun, 26 Mar 2023 07:57:21 +0000
-Message-ID: <223214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zsh: allow fqdn hostname output
+Date: Sun, 26 Mar 2023 07:57:22 +0000
+Message-ID: <223214.patch.9fdf7027cc20@nixpkgs.nixlore.dev>
+In-Reply-To: <223214@nixpkgs.nixlore.dev>
+References: <223214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223214/commits/9fdf7027cc200665da40e6a7d51b8299e70fdf30
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Allow fqdn hostname output.
-
-Example.
-Before PR:
-```
-PS1='%n@%m>'
-user@test>
-
-PS1='%n@%M>'
-user@test>
-```
-
-After PR:
-```
-PS1='%n@%m>'
-user@test>
-
-PS1='%n@%M>'
-user@test.example.com>
-```
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223214
-base-commit: 9448487d9f7056253ecadfdab7d7bdc638191de2
+ nixos/modules/programs/zsh/zsh.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 0b152e54cf95..6bb21cb3ef66 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -236,6 +236,9 @@ in
+           setopt ${concatStringsSep " " cfg.setOptions}
+         ''}
+ 
++        # Alternative method of determining short and full hostname.
++        HOST=${config.networking.fqdnOrHostName}
++
+         # Setup command line history.
+         # Don't export these, otherwise other shells (bash) will try to use same HISTFILE.
+         SAVEHIST=${toString cfg.histSize}
