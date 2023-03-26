@@ -1,17 +1,23 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.4.0 -> 0.4.1
-Date: Sun, 26 Mar 2023 18:56:08 +0000
-Message-ID: <222967.r1358088345@nixpkgs.nixlore.dev>
-In-Reply-To: <222967@nixpkgs.nixlore.dev>
-References: <222967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
+Date: Sun, 26 Mar 2023 18:59:08 +0000
+Message-ID: <222939.rc1148619635@nixpkgs.nixlore.dev>
+In-Reply-To: <222939.rc1148476947@nixpkgs.nixlore.dev>
+References: <222939@nixpkgs.nixlore.dev> <222939.rc1148476947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222967#pullrequestreview-1358088345
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1148619635
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -332,6 +332,11 @@ in mkLicense lset) ({
+>      fullName = "Common Public License 1.0";
+>    };
+>  
+> +  csl = {
+> +    fullName = "Cooperative Software License";
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+That's also how we understand it, so as far as I can find, redistribution is allowed as long as there is indeed no commercial advantage.
