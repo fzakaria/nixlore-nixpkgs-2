@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] vscode-extensions.kahole.magit: 0.6.36 -> 0.6.39
-Date: Sun, 26 Mar 2023 22:13:15 +0000
-Message-ID: <223308.patch.96b41919cb05@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] vscode-extensions.kubukoz.nickel-syntax: 0.0.1 -> 0.0.2
+Date: Sun, 26 Mar 2023 22:13:16 +0000
+Message-ID: <223308.patch.f7896442a720@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/96b41919cb050bf92220687f5a46fe1c5adf5934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/f7896442a720719dddaa8157cda3f34403f9a981
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index be5762eaf548..cc227af7b87d 100644
+index cc227af7b87d..d24d511d1fe0 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1626,8 +1626,8 @@ let
+@@ -1722,8 +1722,8 @@ let
          mktplcRef = {
-           name = "magit";
-           publisher = "kahole";
--          version = "0.6.36";
--          sha256 = "sha256-4712BPibXJkkq0XEO9n0ZrdXAcID7IAabu/FOTiTeTo=";
-+          version = "0.6.39";
-+          sha256 = "sha256-B9+McdoC7FkfD4yGDIRUtoF0c7cCUfAeIK1r0/zLVVI=";
+           name = "nickel-syntax";
+           publisher = "kubukoz";
+-          version = "0.0.1";
+-          sha256 = "010zn58j9kdb2jpxmlfyyyais51pwn7v2c5cfi4051ayd02b9n3s";
++          version = "0.0.2";
++          sha256 = "sha256-ffPZd717Y2OF4d9MWE6zKwcsGWS90ZJvhWkqP831tVM=";
          };
          meta = {
-           license = lib.licenses.mit;
+           license = lib.licenses.asl20;
