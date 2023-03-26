@@ -1,23 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "senorsmile" <senorsmile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gupnp_1_6: support cross compilation
-Date: Sun, 26 Mar 2023 14:16:57 +0000
-Message-ID: <221308.rc1148566236@nixpkgs.nixlore.dev>
-In-Reply-To: <221308.patch.d20bb7f9be20@nixpkgs.nixlore.dev>
-References: <221308@nixpkgs.nixlore.dev> <221308.patch.d20bb7f9be20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Sun, 26 Mar 2023 15:56:10 +0000
+Message-ID: <221229.c1484140329@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221308#discussion_r1148566236
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1484140329
+X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-> @@ -36,6 +37,8 @@ stdenv.mkDerivation rec {
->      gobject-introspection
->      vala
->      gi-docgen
-> +  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +    mesonEmulatorHook
+On my system which is working, I have
 
-i'm able to build this without mesonEmulatorHook
+```
+$ echo $QT_PLUGIN_PATH
+/home/senorsmile/.nix-profile/lib/qt4/plugins:/home/senorsmile/.nix-profile/lib/kde4/plugins:/etc/profiles/per-user/senorsmile/lib/qt4/plugins:/etc/profiles/per-user/senorsmile/lib/kde4/plugins:/nix/var/nix/profiles/default/lib/qt4/plugins:/nix/var/nix/profiles/default/lib/kde4/plugins:/run/current-system/sw/lib/qt4/plugins:/run/current-system/sw/lib/kde4/plugins
+```
+
+```
+$ echo $QT_QPA_PLATFORM
+
+```
+
+Note that QT_QPA_PLATFORM is empty and the QT_PLUGIN_PATH only has qt4 paths.
