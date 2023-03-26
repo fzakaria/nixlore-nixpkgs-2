@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mumble: 1.4.287 -> 1.5.517
-Date: Sun, 26 Mar 2023 21:38:16 +0000
-Message-ID: <222373.r1358126552@nixpkgs.nixlore.dev>
-In-Reply-To: <222373@nixpkgs.nixlore.dev>
-References: <222373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] countryfetch: init at unstable-2022-03-11
+Date: Sun, 26 Mar 2023 21:45:10 +0000
+Message-ID: <222194.rc1148653213@nixpkgs.nixlore.dev>
+In-Reply-To: <222194.patch.5a324c2bad5b@nixpkgs.nixlore.dev>
+References: <222194@nixpkgs.nixlore.dev> <222194.patch.5a324c2bad5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222373#pullrequestreview-1358126552
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222194#discussion_r1148653213
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/countryfetch/default.nix b/pkgs/tools/misc/countryfetch/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  subPackages = [ "cmd/countryfetch" ];
+> +
+> +  meta = with lib; {
+> +    description = "A CLI tool to fetch information about countries";
+> +    homepage = "https://github.com/CondensedMilk7/countryfetch";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ xel ];
+> +    platforms = platforms.unix;
 
-I talked to the Mumble developers. This release candidate shouldn't be used since it has issues which need to be fixed. Due to lack of time it takes longer than expected. So I'm against merging this.
+```suggestion
+```
+default to by buildGoModule
