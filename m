@@ -1,561 +1,325 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] millet: 0.8.3 -> 0.8.6
-Date: Sun, 26 Mar 2023 00:52:36 +0000
-Message-ID: <223171.patch.01e08cbafbca@nixpkgs.nixlore.dev>
-In-Reply-To: <223171@nixpkgs.nixlore.dev>
-References: <223171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Plack: add patch to avoid DES encrypted passwords in tests
+Date: Sun, 26 Mar 2023 00:53:47 +0000
+Message-ID: <223138.c1483960406@nixpkgs.nixlore.dev>
+In-Reply-To: <223138@nixpkgs.nixlore.dev>
+References: <223138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223171/commits/01e08cbafbca3e150bd41609b573c98bf1f85bee
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223138#issuecomment-1483960406
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/azdavis/millet/raw/v0.8.6/docs/CHANGELOG.md
----
- .../tools/language-servers/millet/Cargo.lock  | 171 +++++++++++-------
- .../tools/language-servers/millet/default.nix |   6 +-
- 2 files changed, 105 insertions(+), 72 deletions(-)
+Result of `nixpkgs-review pr 223138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/language-servers/millet/Cargo.lock b/pkgs/development/tools/language-servers/millet/Cargo.lock
-index a56a4fcbee60..3a911a5d7605 100644
---- a/pkgs/development/tools/language-servers/millet/Cargo.lock
-+++ b/pkgs/development/tools/language-servers/millet/Cargo.lock
-@@ -36,9 +36,9 @@ dependencies = [
- 
- [[package]]
- name = "anyhow"
--version = "1.0.69"
-+version = "1.0.70"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "224afbd727c3d6e4b90103ece64b8d1b67fbb1973b1046c2281eed3f3803f800"
-+checksum = "7de8ce5e0f9f8d88245311066a578d72b7af3e7088f32783804676302df237e4"
- 
- [[package]]
- name = "autocfg"
-@@ -67,7 +67,7 @@ checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
- [[package]]
- name = "char-name"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "cm-syntax"
-@@ -83,7 +83,7 @@ dependencies = [
- [[package]]
- name = "code-h2-md-map"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "fast-hash",
- ]
-@@ -94,6 +94,7 @@ version = "0.1.0"
- dependencies = [
-  "fast-hash",
-  "serde",
-+ "sml-path",
-  "str-util",
- ]
- 
-@@ -129,13 +130,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6d2301688392eb071b0bf1a37be05c469d3cc4dbbd95df672fe28ab021e6a096"
- dependencies = [
-  "quote",
-- "syn",
-+ "syn 1.0.109",
- ]
- 
- [[package]]
- name = "diagnostic-util"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "text-pos",
- ]
-@@ -155,7 +156,7 @@ checksum = "9bda8e21c04aca2ae33ffc2fd8c23134f3cac46db123ba97bd9d3f3b8a4a85e1"
- [[package]]
- name = "elapsed"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "log",
- ]
-@@ -197,7 +198,7 @@ dependencies = [
- [[package]]
- name = "event-parse"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "drop_bomb",
-  "rowan",
-@@ -207,7 +208,7 @@ dependencies = [
- [[package]]
- name = "fast-hash"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "rustc-hash",
- ]
-@@ -215,7 +216,7 @@ dependencies = [
- [[package]]
- name = "fmt-util"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "form_urlencoded"
-@@ -262,7 +263,7 @@ checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
- [[package]]
- name = "identifier-case"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "idna"
-@@ -277,13 +278,13 @@ dependencies = [
- [[package]]
- name = "idx"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "indexmap"
--version = "1.9.2"
-+version = "1.9.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1885e79c1fc4b10f0e172c475f458b7f7b93061064d98c3293e98c5ba0c8b399"
-+checksum = "bd070e393353796e801d209ad339e89596eb4c8d430d18ede6a1cced8fafbd99"
- dependencies = [
-  "autocfg",
-  "hashbrown",
-@@ -304,6 +305,7 @@ dependencies = [
-  "sml-file-syntax",
-  "sml-fixity",
-  "sml-namespace",
-+ "sml-path",
-  "sml-syntax",
-  "str-util",
-  "text-pos",
-@@ -314,19 +316,20 @@ dependencies = [
- 
- [[package]]
- name = "io-lifetimes"
--version = "1.0.6"
-+version = "1.0.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cfa919a82ea574332e2de6e74b4c36e74d41982b335080fa59d4ef31be20fdf3"
-+checksum = "09270fd4fa1111bc614ed2246c7ef56239a3063d5be0d1ec3b589c505d400aeb"
- dependencies = [
-+ "hermit-abi",
-  "libc",
-  "windows-sys",
- ]
- 
- [[package]]
- name = "is-terminal"
--version = "0.4.4"
-+version = "0.4.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "21b6b32576413a8e69b90e952e4a026476040d81017b80445deda5f2d3921857"
-+checksum = "8687c819457e979cc940d09cb16e42a1bf70aa6b60a549de6d3a62a0ee90c69e"
- dependencies = [
-  "hermit-abi",
-  "io-lifetimes",
-@@ -551,7 +554,7 @@ dependencies = [
- [[package]]
- name = "paths"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "fast-hash",
-  "glob",
-@@ -562,7 +565,7 @@ dependencies = [
- [[package]]
- name = "pattern-match"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "fast-hash",
- ]
-@@ -593,9 +596,9 @@ dependencies = [
- 
- [[package]]
- name = "proc-macro2"
--version = "1.0.51"
-+version = "1.0.54"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5d727cae5b39d21da60fa540906919ad737832fe0b1c165da3a34d6548c849d6"
-+checksum = "e472a104799c74b514a57226160104aa483546de37e839ec50e3c2e41dd87534"
- dependencies = [
-  "unicode-ident",
- ]
-@@ -614,18 +617,18 @@ dependencies = [
- 
- [[package]]
- name = "quote"
--version = "1.0.23"
-+version = "1.0.26"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8856d8364d252a14d474036ea1358d63c9e6965c8e5c1885c18f73d70bff9c7b"
-+checksum = "4424af4bf778aae2051a77b60283332f386554255d722233d09fbfc7e30da2fc"
- dependencies = [
-  "proc-macro2",
- ]
- 
- [[package]]
- name = "regex"
--version = "1.7.1"
-+version = "1.7.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "48aaa5748ba571fb95cd2c85c09f629215d3a6ece942baa100950af03a34f733"
-+checksum = "8b1f693b24f6ac912f4893ef08244d70b6067480d2f1a46e950c9691e6749d1d"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -634,9 +637,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-syntax"
--version = "0.6.28"
-+version = "0.6.29"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "456c603be3e8d448b072f410900c09faf164fbce2d480456f50eea6e25f9c848"
-+checksum = "f162c6dd7b008981e4d40210aca20b4bd0f9b60ca9271061b07f78537722f2e1"
- 
- [[package]]
- name = "rowan"
-@@ -658,9 +661,9 @@ checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
- 
- [[package]]
- name = "rustix"
--version = "0.36.9"
-+version = "0.36.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fd5c6ff11fecd55b40746d1995a02f2eb375bf8c00d192d521ee09f42bef37bc"
-+checksum = "db4165c9963ab29e422d6c26fbc1d37f15bace6b2810221f9d925023480fcf0e"
- dependencies = [
-  "bitflags",
-  "errno",
-@@ -678,22 +681,22 @@ checksum = "f91339c0467de62360649f8d3e185ca8de4224ff281f66000de5eb2a77a79041"
- 
- [[package]]
- name = "serde"
--version = "1.0.154"
-+version = "1.0.158"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8cdd151213925e7f1ab45a9bbfb129316bd00799784b174b7cc7bcd16961c49e"
-+checksum = "771d4d9c4163ee138805e12c710dd365e4f44be8be0503cb1bb9eb989425d9c9"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.154"
-+version = "1.0.158"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4fc80d722935453bcafdc2c9a73cd6fac4dc1938f0346035d84bf99fa9e33217"
-+checksum = "e801c1712f48475582b7696ac71e0ca34ebb30e09338425384269d9717c62cad"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.10",
- ]
- 
- [[package]]
-@@ -709,13 +712,13 @@ dependencies = [
- 
- [[package]]
- name = "serde_repr"
--version = "0.1.11"
-+version = "0.1.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "395627de918015623b32e7669714206363a7fc00382bf477e72c1f7533e8eafc"
-+checksum = "bcec881020c684085e55a25f7fd888954d56609ef363479dc5a1305eb0d40cab"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn",
-+ "syn 2.0.10",
- ]
- 
- [[package]]
-@@ -771,6 +774,7 @@ version = "0.1.0"
- dependencies = [
-  "la-arena",
-  "num-bigint",
-+ "sml-path",
-  "str-util",
- ]
- 
-@@ -798,6 +802,7 @@ dependencies = [
-  "lex-util",
-  "num-traits",
-  "sml-hir",
-+ "sml-path",
-  "sml-syntax",
-  "str-util",
- ]
-@@ -827,6 +832,13 @@ dependencies = [
-  "str-util",
- ]
- 
-+[[package]]
-+name = "sml-path"
-+version = "0.1.0"
-+dependencies = [
-+ "str-util",
-+]
-+
- [[package]]
- name = "sml-statics"
- version = "0.1.0"
-@@ -845,6 +857,8 @@ dependencies = [
-  "pattern-match",
-  "sml-hir",
-  "sml-namespace",
-+ "sml-path",
-+ "stack-map",
-  "str-util",
-  "uniq",
- ]
-@@ -879,10 +893,18 @@ dependencies = [
-  "serde",
- ]
- 
-+[[package]]
-+name = "stack-map"
-+version = "0.1.0"
-+dependencies = [
-+ "fast-hash",
-+ "str-util",
-+]
-+
- [[package]]
- name = "str-util"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "smol_str",
- ]
-@@ -898,10 +920,21 @@ dependencies = [
-  "unicode-ident",
- ]
- 
-+[[package]]
-+name = "syn"
-+version = "2.0.10"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5aad1363ed6d37b84299588d62d3a7d95b5a5c2d9aad5c85609fda12afaa1f40"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "unicode-ident",
-+]
-+
- [[package]]
- name = "syntax-gen"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "fast-hash",
-  "identifier-case",
-@@ -947,7 +980,7 @@ dependencies = [
- [[package]]
- name = "text-pos"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "fast-hash",
-  "text-size-util",
-@@ -962,7 +995,7 @@ checksum = "288cb548dbe72b652243ea797201f3d481a0609a967980fcc5b2315ea811560a"
- [[package]]
- name = "text-size-util"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- dependencies = [
-  "text-size",
- ]
-@@ -985,13 +1018,13 @@ checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
- [[package]]
- name = "token"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "toml"
--version = "0.7.2"
-+version = "0.7.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f7afcae9e3f0fe2c370fd4657108972cbb2fa9db1b9f84849cefd80741b01cb6"
-+checksum = "b403acf6f2bb0859c93c7f0d967cb4a75a7ac552100f9322faf64dc047669b21"
- dependencies = [
-  "serde",
-  "serde_spanned",
-@@ -1010,9 +1043,9 @@ dependencies = [
- 
- [[package]]
- name = "toml_edit"
--version = "0.19.4"
-+version = "0.19.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9a1eb0622d28f4b9c90adc4ea4b2b46b47663fde9ac5fafcb14a1369d5508825"
-+checksum = "239410c8609e8125456927e6707163a3b1fdb40561e4b803bc041f466ccfdc13"
- dependencies = [
-  "indexmap",
-  "serde",
-@@ -1024,7 +1057,7 @@ dependencies = [
- [[package]]
- name = "topo-sort"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "ungrammar"
-@@ -1043,9 +1076,9 @@ dependencies = [
- 
- [[package]]
- name = "unicode-bidi"
--version = "0.3.11"
-+version = "0.3.13"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "524b68aca1d05e03fdf03fcdce2c6c94b6daf6d16861ddaa7e4f2b6638a9052c"
-+checksum = "92888ba5573ff080736b3648696b70cafad7d250551175acbaa4e0385b3e1460"
- 
- [[package]]
- name = "unicode-ident"
-@@ -1071,7 +1104,7 @@ checksum = "c0edd1e5b14653f783770bce4a4dabb4a5108a5370a5f5d8cfe8710c361f6c8b"
- [[package]]
- name = "uniq"
- version = "0.1.0"
--source = "git+https://github.com/azdavis/language-util.git#b886fcbd09817b2e8621ae474c3816aa23577c05"
-+source = "git+https://github.com/azdavis/language-util.git#9f18d44407b438d5de8f1540963d532cfd8b5587"
- 
- [[package]]
- name = "url"
-@@ -1133,9 +1166,9 @@ dependencies = [
- 
- [[package]]
- name = "windows-targets"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8e2522491fbfcd58cc84d47aeb2958948c4b8982e9a2d8a2a35bbaed431390e7"
-+checksum = "8e5180c00cd44c9b1c88adb3693291f1cd93605ded80c250a75d472756b4d071"
- dependencies = [
-  "windows_aarch64_gnullvm",
-  "windows_aarch64_msvc",
-@@ -1148,51 +1181,51 @@ dependencies = [
- 
- [[package]]
- name = "windows_aarch64_gnullvm"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8c9864e83243fdec7fc9c5444389dcbbfd258f745e7853198f365e3c4968a608"
-+checksum = "597a5118570b68bc08d8d59125332c54f1ba9d9adeedeef5b99b02ba2b0698f8"
- 
- [[package]]
- name = "windows_aarch64_msvc"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4c8b1b673ffc16c47a9ff48570a9d85e25d265735c503681332589af6253c6c7"
-+checksum = "e08e8864a60f06ef0d0ff4ba04124db8b0fb3be5776a5cd47641e942e58c4d43"
- 
- [[package]]
- name = "windows_i686_gnu"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "de3887528ad530ba7bdbb1faa8275ec7a1155a45ffa57c37993960277145d640"
-+checksum = "c61d927d8da41da96a81f029489353e68739737d3beca43145c8afec9a31a84f"
- 
- [[package]]
- name = "windows_i686_msvc"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bf4d1122317eddd6ff351aa852118a2418ad4214e6613a50e0191f7004372605"
-+checksum = "44d840b6ec649f480a41c8d80f9c65108b92d89345dd94027bfe06ac444d1060"
- 
- [[package]]
- name = "windows_x86_64_gnu"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c1040f221285e17ebccbc2591ffdc2d44ee1f9186324dd3e84e99ac68d699c45"
-+checksum = "8de912b8b8feb55c064867cf047dda097f92d51efad5b491dfb98f6bbb70cb36"
- 
- [[package]]
- name = "windows_x86_64_gnullvm"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "628bfdf232daa22b0d64fdb62b09fcc36bb01f05a3939e20ab73aaf9470d0463"
-+checksum = "26d41b46a36d453748aedef1486d5c7a85db22e56aff34643984ea85514e94a3"
- 
- [[package]]
- name = "windows_x86_64_msvc"
--version = "0.42.1"
-+version = "0.42.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "447660ad36a13288b1db4d4248e857b510e8c3a225c822ba4fb748c0aafecffd"
-+checksum = "9aec5da331524158c6d1a4ac0ab1541149c0b9505fde06423b02f5ef0106b9f0"
- 
- [[package]]
- name = "winnow"
--version = "0.3.5"
-+version = "0.4.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ee7b2c67f962bf5042bfd8b6a916178df33a26eec343ae064cb8e069f638fa6f"
-+checksum = "ae8970b36c66498d8ff1d66685dc86b91b29db0c7739899012f63a63814b4b28"
- dependencies = [
-  "memchr",
- ]
-diff --git a/pkgs/development/tools/language-servers/millet/default.nix b/pkgs/development/tools/language-servers/millet/default.nix
-index edd45a8f503d..9ba339270181 100644
---- a/pkgs/development/tools/language-servers/millet/default.nix
-+++ b/pkgs/development/tools/language-servers/millet/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "millet";
--  version = "0.8.3";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "azdavis";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-b5zb0sDya/58kEEgqWqu4u6Xo61sq8Le0F3Z1Q3dBdk=";
-+    hash = "sha256-TWxhppR3G1u3YkyeIHKBWprqOn22YhRIORkAVaFR/RY=";
-   };
- 
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
--      "char-name-0.1.0" = "sha256-mQU6kmVizJJTb3JF61YWUVZqSeGSs6PluCF32y/uov8=";
-+      "char-name-0.1.0" = "sha256-4DX/o1CjZ08mDXXPy87GNXiikP9L9nyhR7qYzCPVtAY=";
-       "rowan-0.15.10" = "sha256-yOaUq2tQEiNgQB7qB8fFzfnwUWagu72MIPHmaTX0B0Y=";
-       "sml-libs-0.1.0" = "sha256-6jbRMqlW5sL0x0i4qatduXvLHhrkUE7gsSwC6JYwiHQ=";
-     };
+  2 packages marked as broken and skipped:
+
+- perl534Packages.CatalystPluginUnicodeEncoding
+- perl536Packages.CatalystPluginUnicodeEncoding
+
+  4 packages failed to build:
+
+- perl534Packages.CatalystAuthenticationStoreHtpasswd
+- perl534Packages.CatalystAuthenticationStoreHtpasswd.devdoc
+- perl536Packages.CatalystAuthenticationStoreHtpasswd
+- perl536Packages.CatalystAuthenticationStoreHtpasswd.devdoc
+
+  295 packages built:
+
+- hydra_unstable
+- nix-serve
+- nix-simple-deploy
+- perl534Packages.CacheKyotoTycoon
+- perl534Packages.CacheKyotoTycoon.devdoc
+- perl534Packages.CatalystActionREST
+- perl534Packages.CatalystActionREST.devdoc
+- perl534Packages.CatalystActionRenderView
+- perl534Packages.CatalystActionRenderView.devdoc
+- perl534Packages.CatalystAuthenticationCredentialHTTP
+- perl534Packages.CatalystAuthenticationCredentialHTTP.devdoc
+- perl534Packages.CatalystAuthenticationStoreDBIxClass
+- perl534Packages.CatalystAuthenticationStoreDBIxClass.devdoc
+- perl534Packages.CatalystAuthenticationStoreLDAP
+- perl534Packages.CatalystAuthenticationStoreLDAP.devdoc
+- perl534Packages.CatalystComponentInstancePerContext
+- perl534Packages.CatalystComponentInstancePerContext.devdoc
+- perl534Packages.CatalystControllerHTMLFormFu
+- perl534Packages.CatalystControllerHTMLFormFu.devdoc
+- perl534Packages.CatalystControllerPOD
+- perl534Packages.CatalystControllerPOD.devdoc
+- perl534Packages.CatalystDevel
+- perl534Packages.CatalystDevel.devdoc
+- perl534Packages.CatalystDispatchTypeRegex
+- perl534Packages.CatalystDispatchTypeRegex.devdoc
+- perl534Packages.CatalystModelDBICSchema
+- perl534Packages.CatalystModelDBICSchema.devdoc
+- perl534Packages.CatalystPluginAccessLog
+- perl534Packages.CatalystPluginAccessLog.devdoc
+- perl534Packages.CatalystPluginAuthentication
+- perl534Packages.CatalystPluginAuthentication.devdoc
+- perl534Packages.CatalystPluginAuthorizationACL
+- perl534Packages.CatalystPluginAuthorizationACL.devdoc
+- perl534Packages.CatalystPluginAuthorizationRoles
+- perl534Packages.CatalystPluginAuthorizationRoles.devdoc
+- perl534Packages.CatalystPluginCache
+- perl534Packages.CatalystPluginCache.devdoc
+- perl534Packages.CatalystPluginCacheHTTP
+- perl534Packages.CatalystPluginCacheHTTP.devdoc
+- perl534Packages.CatalystPluginCaptcha
+- perl534Packages.CatalystPluginCaptcha.devdoc
+- perl534Packages.CatalystPluginConfigLoader
+- perl534Packages.CatalystPluginConfigLoader.devdoc
+- perl534Packages.CatalystPluginFormValidator
+- perl534Packages.CatalystPluginFormValidator.devdoc
+- perl534Packages.CatalystPluginFormValidatorSimple
+- perl534Packages.CatalystPluginFormValidatorSimple.devdoc
+- perl534Packages.CatalystPluginPrometheusTiny
+- perl534Packages.CatalystPluginPrometheusTiny.devdoc
+- perl534Packages.CatalystPluginSession
+- perl534Packages.CatalystPluginSession.devdoc
+- perl534Packages.CatalystPluginSessionDynamicExpiry
+- perl534Packages.CatalystPluginSessionDynamicExpiry.devdoc
+- perl534Packages.CatalystPluginSessionStateCookie
+- perl534Packages.CatalystPluginSessionStateCookie.devdoc
+- perl534Packages.CatalystPluginSessionStoreFastMmap
+- perl534Packages.CatalystPluginSessionStoreFastMmap.devdoc
+- perl534Packages.CatalystPluginSessionStoreFile
+- perl534Packages.CatalystPluginSessionStoreFile.devdoc
+- perl534Packages.CatalystPluginSmartURI
+- perl534Packages.CatalystPluginSmartURI.devdoc
+- perl534Packages.CatalystPluginStackTrace
+- perl534Packages.CatalystPluginStackTrace.devdoc
+- perl534Packages.CatalystPluginStaticSimple
+- perl534Packages.CatalystPluginStaticSimple.devdoc
+- perl534Packages.CatalystPluginStatusMessage
+- perl534Packages.CatalystPluginStatusMessage.devdoc
+- perl534Packages.CatalystRuntime
+- perl534Packages.CatalystRuntime.devdoc
+- perl534Packages.CatalystTraitForRequestProxyBase
+- perl534Packages.CatalystTraitForRequestProxyBase.devdoc
+- perl534Packages.CatalystViewCSV
+- perl534Packages.CatalystViewCSV.devdoc
+- perl534Packages.CatalystViewDownload
+- perl534Packages.CatalystViewDownload.devdoc
+- perl534Packages.CatalystViewJSON
+- perl534Packages.CatalystViewJSON.devdoc
+- perl534Packages.CatalystViewTT
+- perl534Packages.CatalystViewTT.devdoc
+- perl534Packages.CatalystXComponentTraits
+- perl534Packages.CatalystXComponentTraits.devdoc
+- perl534Packages.CatalystXRoleApplicator
+- perl534Packages.CatalystXRoleApplicator.devdoc
+- perl534Packages.CatalystXScriptServerStarman
+- perl534Packages.CatalystXScriptServerStarman.devdoc
+- perl534Packages.Catmandu
+- perl534Packages.Catmandu.devdoc
+- perl534Packages.Corona
+- perl534Packages.Corona.devdoc
+- perl534Packages.Furl
+- perl534Packages.Furl.devdoc
+- perl534Packages.HTMLMasonPSGIHandler
+- perl534Packages.HTMLMasonPSGIHandler.devdoc
+- perl534Packages.LWPUserAgentDNSHosts
+- perl534Packages.LWPUserAgentDNSHosts.devdoc
+- perl534Packages.NetAmazonS3
+- perl534Packages.NetAmazonS3.devdoc
+- perl534Packages.Plack
+- perl534Packages.Plack.devdoc
+- perl534Packages.PlackAppProxy
+- perl534Packages.PlackAppProxy.devdoc
+- perl534Packages.PlackMiddlewareAuthDigest
+- perl534Packages.PlackMiddlewareAuthDigest.devdoc
+- perl534Packages.PlackMiddlewareConsoleLogger
+- perl534Packages.PlackMiddlewareConsoleLogger.devdoc
+- perl534Packages.PlackMiddlewareDebug
+- perl534Packages.PlackMiddlewareDebug.devdoc
+- perl534Packages.PlackMiddlewareDeflater
+- perl534Packages.PlackMiddlewareDeflater.devdoc
+- perl534Packages.PlackMiddlewareFixMissingBodyInRedirect
+- perl534Packages.PlackMiddlewareFixMissingBodyInRedirect.devdoc
+- perl534Packages.PlackMiddlewareHeader
+- perl534Packages.PlackMiddlewareHeader.devdoc
+- perl534Packages.PlackMiddlewareMethodOverride
+- perl534Packages.PlackMiddlewareMethodOverride.devdoc
+- perl534Packages.PlackMiddlewareRemoveRedundantBody
+- perl534Packages.PlackMiddlewareRemoveRedundantBody.devdoc
+- perl534Packages.PlackMiddlewareReverseProxy
+- perl534Packages.PlackMiddlewareReverseProxy.devdoc
+- perl534Packages.PlackMiddlewareSession
+- perl534Packages.PlackMiddlewareSession.devdoc
+- perl534Packages.PlackTestExternalServer
+- perl534Packages.PlackTestExternalServer.devdoc
+- perl534Packages.PrometheusTiny
+- perl534Packages.PrometheusTiny.devdoc
+- perl534Packages.PrometheusTinyShared
+- perl534Packages.PrometheusTinyShared.devdoc
+- perl534Packages.Starlet
+- perl534Packages.Starlet.devdoc
+- perl534Packages.Starman
+- perl534Packages.Starman.devdoc
+- perl534Packages.TaskCatalystTutorial
+- perl534Packages.TaskCatalystTutorial.devdoc
+- perl534Packages.TaskPlack
+- perl534Packages.TaskPlack.devdoc
+- perl534Packages.TestFakeHTTPD
+- perl534Packages.TestFakeHTTPD.devdoc
+- perl534Packages.TestLWPUserAgent
+- perl534Packages.TestLWPUserAgent.devdoc
+- perl534Packages.TestWWWMechanizeCatalyst
+- perl534Packages.TestWWWMechanizeCatalyst.devdoc
+- perl534Packages.TestWWWMechanizePSGI
+- perl534Packages.TestWWWMechanizePSGI.devdoc
+- perl534Packages.Twiggy
+- perl534Packages.Twiggy.devdoc
+- perl534Packages.WebMachine
+- perl534Packages.WebMachine.devdoc
+- perl536Packages.CacheKyotoTycoon
+- perl536Packages.CacheKyotoTycoon.devdoc
+- perl536Packages.CatalystActionREST
+- perl536Packages.CatalystActionREST.devdoc
+- perl536Packages.CatalystActionRenderView
+- perl536Packages.CatalystActionRenderView.devdoc
+- perl536Packages.CatalystAuthenticationCredentialHTTP
+- perl536Packages.CatalystAuthenticationCredentialHTTP.devdoc
+- perl536Packages.CatalystAuthenticationStoreDBIxClass
+- perl536Packages.CatalystAuthenticationStoreDBIxClass.devdoc
+- perl536Packages.CatalystAuthenticationStoreLDAP
+- perl536Packages.CatalystAuthenticationStoreLDAP.devdoc
+- perl536Packages.CatalystComponentInstancePerContext
+- perl536Packages.CatalystComponentInstancePerContext.devdoc
+- perl536Packages.CatalystControllerHTMLFormFu
+- perl536Packages.CatalystControllerHTMLFormFu.devdoc
+- perl536Packages.CatalystControllerPOD
+- perl536Packages.CatalystControllerPOD.devdoc
+- perl536Packages.CatalystDevel
+- perl536Packages.CatalystDevel.devdoc
+- perl536Packages.CatalystDispatchTypeRegex
+- perl536Packages.CatalystDispatchTypeRegex.devdoc
+- perl536Packages.CatalystModelDBICSchema
+- perl536Packages.CatalystModelDBICSchema.devdoc
+- perl536Packages.CatalystPluginAccessLog
+- perl536Packages.CatalystPluginAccessLog.devdoc
+- perl536Packages.CatalystPluginAuthentication
+- perl536Packages.CatalystPluginAuthentication.devdoc
+- perl536Packages.CatalystPluginAuthorizationACL
+- perl536Packages.CatalystPluginAuthorizationACL.devdoc
+- perl536Packages.CatalystPluginAuthorizationRoles
+- perl536Packages.CatalystPluginAuthorizationRoles.devdoc
+- perl536Packages.CatalystPluginCache
+- perl536Packages.CatalystPluginCache.devdoc
+- perl536Packages.CatalystPluginCacheHTTP
+- perl536Packages.CatalystPluginCacheHTTP.devdoc
+- perl536Packages.CatalystPluginCaptcha
+- perl536Packages.CatalystPluginCaptcha.devdoc
+- perl536Packages.CatalystPluginConfigLoader
+- perl536Packages.CatalystPluginConfigLoader.devdoc
+- perl536Packages.CatalystPluginFormValidator
+- perl536Packages.CatalystPluginFormValidator.devdoc
+- perl536Packages.CatalystPluginFormValidatorSimple
+- perl536Packages.CatalystPluginFormValidatorSimple.devdoc
+- perl536Packages.CatalystPluginPrometheusTiny
+- perl536Packages.CatalystPluginPrometheusTiny.devdoc
+- perl536Packages.CatalystPluginSession
+- perl536Packages.CatalystPluginSession.devdoc
+- perl536Packages.CatalystPluginSessionDynamicExpiry
+- perl536Packages.CatalystPluginSessionDynamicExpiry.devdoc
+- perl536Packages.CatalystPluginSessionStateCookie
+- perl536Packages.CatalystPluginSessionStateCookie.devdoc
+- perl536Packages.CatalystPluginSessionStoreFastMmap
+- perl536Packages.CatalystPluginSessionStoreFastMmap.devdoc
+- perl536Packages.CatalystPluginSessionStoreFile
+- perl536Packages.CatalystPluginSessionStoreFile.devdoc
+- perl536Packages.CatalystPluginSmartURI
+- perl536Packages.CatalystPluginSmartURI.devdoc
+- perl536Packages.CatalystPluginStackTrace
+- perl536Packages.CatalystPluginStackTrace.devdoc
+- perl536Packages.CatalystPluginStaticSimple
+- perl536Packages.CatalystPluginStaticSimple.devdoc
+- perl536Packages.CatalystPluginStatusMessage
+- perl536Packages.CatalystPluginStatusMessage.devdoc
+- perl536Packages.CatalystRuntime
+- perl536Packages.CatalystRuntime.devdoc
+- perl536Packages.CatalystTraitForRequestProxyBase
+- perl536Packages.CatalystTraitForRequestProxyBase.devdoc
+- perl536Packages.CatalystViewCSV
+- perl536Packages.CatalystViewCSV.devdoc
+- perl536Packages.CatalystViewDownload
+- perl536Packages.CatalystViewDownload.devdoc
+- perl536Packages.CatalystViewJSON
+- perl536Packages.CatalystViewJSON.devdoc
+- perl536Packages.CatalystViewTT
+- perl536Packages.CatalystViewTT.devdoc
+- perl536Packages.CatalystXComponentTraits
+- perl536Packages.CatalystXComponentTraits.devdoc
+- perl536Packages.CatalystXRoleApplicator
+- perl536Packages.CatalystXRoleApplicator.devdoc
+- perl536Packages.CatalystXScriptServerStarman
+- perl536Packages.CatalystXScriptServerStarman.devdoc
+- perl536Packages.Catmandu
+- perl536Packages.Catmandu.devdoc
+- perl536Packages.Corona
+- perl536Packages.Corona.devdoc
+- perl536Packages.Furl
+- perl536Packages.Furl.devdoc
+- perl536Packages.HTMLMasonPSGIHandler
+- perl536Packages.HTMLMasonPSGIHandler.devdoc
+- perl536Packages.LWPUserAgentDNSHosts
+- perl536Packages.LWPUserAgentDNSHosts.devdoc
+- perl536Packages.NetAmazonS3
+- perl536Packages.NetAmazonS3.devdoc
+- perl536Packages.Plack
+- perl536Packages.Plack.devdoc
+- perl536Packages.PlackAppProxy
+- perl536Packages.PlackAppProxy.devdoc
+- perl536Packages.PlackMiddlewareAuthDigest
+- perl536Packages.PlackMiddlewareAuthDigest.devdoc
+- perl536Packages.PlackMiddlewareConsoleLogger
+- perl536Packages.PlackMiddlewareConsoleLogger.devdoc
+- perl536Packages.PlackMiddlewareDebug
+- perl536Packages.PlackMiddlewareDebug.devdoc
+- perl536Packages.PlackMiddlewareDeflater
+- perl536Packages.PlackMiddlewareDeflater.devdoc
+- perl536Packages.PlackMiddlewareFixMissingBodyInRedirect
+- perl536Packages.PlackMiddlewareFixMissingBodyInRedirect.devdoc
+- perl536Packages.PlackMiddlewareHeader
+- perl536Packages.PlackMiddlewareHeader.devdoc
+- perl536Packages.PlackMiddlewareMethodOverride
+- perl536Packages.PlackMiddlewareMethodOverride.devdoc
+- perl536Packages.PlackMiddlewareRemoveRedundantBody
+- perl536Packages.PlackMiddlewareRemoveRedundantBody.devdoc
+- perl536Packages.PlackMiddlewareReverseProxy
+- perl536Packages.PlackMiddlewareReverseProxy.devdoc
+- perl536Packages.PlackMiddlewareSession
+- perl536Packages.PlackMiddlewareSession.devdoc
+- perl536Packages.PlackTestExternalServer
+- perl536Packages.PlackTestExternalServer.devdoc
+- perl536Packages.PrometheusTiny
+- perl536Packages.PrometheusTiny.devdoc
+- perl536Packages.PrometheusTinyShared
+- perl536Packages.PrometheusTinyShared.devdoc
+- perl536Packages.Starlet
+- perl536Packages.Starlet.devdoc
+- perl536Packages.Starman
+- perl536Packages.Starman.devdoc
+- perl536Packages.TaskCatalystTutorial
+- perl536Packages.TaskCatalystTutorial.devdoc
+- perl536Packages.TaskPlack
+- perl536Packages.TaskPlack.devdoc
+- perl536Packages.TestFakeHTTPD
+- perl536Packages.TestFakeHTTPD.devdoc
+- perl536Packages.TestLWPUserAgent
+- perl536Packages.TestLWPUserAgent.devdoc
+- perl536Packages.TestWWWMechanizeCatalyst
+- perl536Packages.TestWWWMechanizeCatalyst.devdoc
+- perl536Packages.TestWWWMechanizePSGI
+- perl536Packages.TestWWWMechanizePSGI.devdoc
+- perl536Packages.Twiggy
+- perl536Packages.Twiggy.devdoc
+- perl536Packages.WebMachine
+- perl536Packages.WebMachine.devdoc
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+- rt
