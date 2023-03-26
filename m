@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLuaPackage: throw instead of marking as broken package
-Date: Sun, 26 Mar 2023 16:19:17 +0000
-Message-ID: <219846.c1484148253@nixpkgs.nixlore.dev>
-In-Reply-To: <219846@nixpkgs.nixlore.dev>
-References: <219846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchMavenArtifact: deprecate phases & use pname+version
+Date: Sun, 26 Mar 2023 21:29:28 +0000
+Message-ID: <219707.r1358124535@nixpkgs.nixlore.dev>
+In-Reply-To: <219707@nixpkgs.nixlore.dev>
+References: <219707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219846#issuecomment-1484148253
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219707#pullrequestreview-1358124535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't understand their policy of separate rockspec for each lua version.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
