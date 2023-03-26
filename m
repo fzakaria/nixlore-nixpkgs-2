@@ -1,80 +1,84 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libnitrokey: init at 3.8
-Date: Sun, 26 Mar 2023 13:10:12 +0000
-Message-ID: <223242.patch.71d37d853579@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nitrokey-udev-rules: replace with libnitrokey
+Date: Sun, 26 Mar 2023 13:10:13 +0000
+Message-ID: <223242.patch.771d39638bc4@nixpkgs.nixlore.dev>
 In-Reply-To: <223242@nixpkgs.nixlore.dev>
 References: <223242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223242/commits/71d37d8535798cfec0311815bb34fc098e77855e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223242/commits/771d39638bc45280dadabdbf2734024b5843681e
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libnitrokey/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/libraries/libnitrokey/default.nix
+ nixos/modules/hardware/nitrokey.nix           |  2 +-
+ .../security/nitrokey-app/udev-rules.nix      | 20 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 4 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/tools/security/nitrokey-app/udev-rules.nix
 
-diff --git a/pkgs/development/libraries/libnitrokey/default.nix b/pkgs/development/libraries/libnitrokey/default.nix
-new file mode 100644
-index 000000000000..2f06fe8eafba
---- /dev/null
-+++ b/pkgs/development/libraries/libnitrokey/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, hidapi
-+, libusb1
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libnitrokey";
-+  version = "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nitrokey";
-+    repo = "libnitrokey";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-9ZMR1g04gNzslax6NpD6KykfUfjpKFIizaMMn06iJa0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  cmakeFlags = [
-+    "-DADD_GIT_INFO=OFF"
-+    "-DCMAKE_INSTALL_UDEVRULESDIR=etc/udev/rules.d"
-+  ];
-+
-+  buildInputs = [ libusb1 ];
-+
-+  propagatedBuildInputs = [ hidapi ];
-+
-+  meta = with lib; {
-+    description = "Communicate with Nitrokey devices in a clean and easy manner";
-+    homepage = "https://github.com/Nitrokey/libnitrokey";
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ panicgh raitobezarius ];
-+  };
-+})
+diff --git a/nixos/modules/hardware/nitrokey.nix b/nixos/modules/hardware/nitrokey.nix
+index fa9dd4d6d8f9..e2e88a8eade4 100644
+--- a/nixos/modules/hardware/nitrokey.nix
++++ b/nixos/modules/hardware/nitrokey.nix
+@@ -22,6 +22,6 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.udev.packages = [ pkgs.nitrokey-udev-rules ];
++    services.udev.packages = [ pkgs.libnitrokey ];
+   };
+ }
+diff --git a/pkgs/tools/security/nitrokey-app/udev-rules.nix b/pkgs/tools/security/nitrokey-app/udev-rules.nix
+deleted file mode 100644
+index 11dcd63d7761..000000000000
+--- a/pkgs/tools/security/nitrokey-app/udev-rules.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, stdenv, nitrokey-app }:
+-
+-
+-stdenv.mkDerivation {
+-  name = "nitrokey-udev-rules-${lib.getVersion nitrokey-app}";
+-
+-  inherit (nitrokey-app) src;
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    mkdir -p $out/etc/udev/rules.d
+-    cp libnitrokey/data/41-nitrokey.rules $out/etc/udev/rules.d
+-  '';
+-
+-  meta = {
+-    description = "udev rules for Nitrokeys";
+-    inherit (nitrokey-app.meta) homepage license maintainers;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ad5b2967052a..63d435cbe8c1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1071,6 +1071,7 @@ mapAliases ({
+   nfsUtils = throw "'nfsUtils' has been renamed to/replaced by 'nfs-utils'"; # Converted to throw 2022-02-22
+   nginxUnstable = throw "'nginxUnstable' has been renamed to/replaced by 'nginxMainline'"; # Converted to throw 2022-02-22
+   nilfs_utils = throw "'nilfs_utils' has been renamed to/replaced by 'nilfs-utils'"; # Converted to throw 2022-02-22
++  nitrokey-udev-rules = libnitrokey; # Added 2023-03-25
+   nix-direnv-flakes = nix-direnv;
+   nix-review = nixpkgs-review; # Added 2019-12-22
+   nixFlakes = nixVersions.stable; # Added 2021-05-21
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 957ee76bcdde..dfaa75b3f089 100644
+index dfaa75b3f089..75ed2c967d64 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21594,6 +21594,8 @@ with pkgs;
+@@ -39268,7 +39268,6 @@ with pkgs;
+   pynitrokey = callPackage ../tools/security/pynitrokey { };
  
-   libnice = callPackage ../development/libraries/libnice { };
+   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
+-  nitrokey-udev-rules = callPackage ../tools/security/nitrokey-app/udev-rules.nix { };
  
-+  libnitrokey = callPackage ../development/libraries/libnitrokey { };
-+
-   libnsl = callPackage ../development/libraries/libnsl { };
+   fpm2 = callPackage ../tools/security/fpm2 { };
  
-   liboping = callPackage ../development/libraries/liboping { };
