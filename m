@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: add release notes for checkRuleset option
-Date: Sun, 26 Mar 2023 17:59:17 +0000
-Message-ID: <223283.c1484172678@nixpkgs.nixlore.dev>
-In-Reply-To: <223283@nixpkgs.nixlore.dev>
-References: <223283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2023.1.2 -> 2023.2.4
+Date: Sun, 26 Mar 2023 18:00:15 +0000
+Message-ID: <223260.c1484172908@nixpkgs.nixlore.dev>
+In-Reply-To: <223260@nixpkgs.nixlore.dev>
+References: <223260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223283#issuecomment-1484172678
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223260#issuecomment-1484172908
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We really should mention the feature first, and then tell them about the knob they can use to work around problems.
-
-IIUC, that is what I have done in this PR.
+LGTM. I ran the embedded browser for a bit and browsed a few sites. everything worked as expected.
