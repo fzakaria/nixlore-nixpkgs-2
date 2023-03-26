@@ -1,17 +1,19 @@
-From: "ben-kuhn" <ben-kuhn@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_=E2=80=9Cmaintainers:_add_Ben_Kuhn=E2=80=9D?=
-Date: Sun, 26 Mar 2023 02:03:52 +0000
-Message-ID: <223178.c1483972419@nixpkgs.nixlore.dev>
-In-Reply-To: <223178@nixpkgs.nixlore.dev>
-References: <223178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2pgsql: unpin from fmt_8
+Date: Sun, 26 Mar 2023 02:05:16 +0000
+Message-ID: <223123.c1483972596@nixpkgs.nixlore.dev>
+In-Reply-To: <223123@nixpkgs.nixlore.dev>
+References: <223123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223178#issuecomment-1483972419
-X-GitHub-Login: ben-kuhn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223123#issuecomment-1483972596
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers: add Ben Kuhn
+Result of `nixpkgs-review pr 223123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed trailing whitespace.
+  1 package built:
+
+- osm2pgsql
