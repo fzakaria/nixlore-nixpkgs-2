@@ -1,29 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Sun, 26 Mar 2023 22:07:21 +0000
-Message-ID: <222744.rc1148656487@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.patch.d7887373fe07@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.patch.d7887373fe07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: init at 0.12.0
+Date: Sun, 26 Mar 2023 22:07:31 +0000
+Message-ID: <222727.rc1148656505@nixpkgs.nixlore.dev>
+In-Reply-To: <222727.patch.55024cd307e4@nixpkgs.nixlore.dev>
+References: <222727@nixpkgs.nixlore.dev> <222727.patch.55024cd307e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1148656487
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222727#discussion_r1148656505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
+> @@ -0,0 +1,119 @@
 > [...]
-> +, libyaml
-> +, luajit
-> +, udev
-> +}:
+> +    runHook postBuild
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "keyleds";
-> +  version = "2021-04-08";
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/opt/podman-desktop"
+> +    cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/opt/podman-desktop"
 
 ```suggestion
-  version = "unstable-2021-04-08";
+    mkdir -p "$out/share/lib/podman-desktop"
+    cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
 ```
+we usually use something like that
