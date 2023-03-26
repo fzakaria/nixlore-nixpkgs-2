@@ -1,15 +1,16 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prosody:_0.12.1_=E2=86=92_0.12.3?=
-Date: Sun, 26 Mar 2023 09:23:00 +0000
-Message-ID: <223222.c1484041866@nixpkgs.nixlore.dev>
-In-Reply-To: <223222@nixpkgs.nixlore.dev>
-References: <223222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.myst-nb: fix build
+Date: Sun, 26 Mar 2023 09:23:14 +0000
+Message-ID: <223173.c1484041916@nixpkgs.nixlore.dev>
+In-Reply-To: <223173@nixpkgs.nixlore.dev>
+References: <223173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223222#issuecomment-1484041866
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223173#issuecomment-1484041916
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you review this, can you also check out a NixOS module that wraps `mod_pubsub` @ https://github.com/NixOS/nixpkgs/pull/222916 ?
+@GrahamcOfBorg eval
+@GrahamcOfBorg build python3Packages.jupyter-book
