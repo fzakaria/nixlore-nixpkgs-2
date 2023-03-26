@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vet: 0.5.1 -> 0.5.2
-Date: Sun, 26 Mar 2023 09:45:23 +0000
-Message-ID: <222927.merged.1679823923@nixpkgs.nixlore.dev>
-In-Reply-To: <222927@nixpkgs.nixlore.dev>
-References: <222927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.readchar: 4.0.3 -> 4.0.5
+Date: Sun, 26 Mar 2023 09:48:42 +0000
+Message-ID: <223011.merged.1679824122@nixpkgs.nixlore.dev>
+In-Reply-To: <223011@nixpkgs.nixlore.dev>
+References: <223011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223011
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6be35078ea9f86ef1f3c6e59e8a4e1fc43a9fa3f.
+Merged into master as 7ed79edd7c72b888b1bb4c1e3f8fb0956952e662.
