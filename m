@@ -1,17 +1,41 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yggdrasil: fix yggdrasil local peering documentation and test
-Date: Wed, 22 Mar 2023 19:32:09 +0000
-Message-ID: <214735.c1480143752@nixpkgs.nixlore.dev>
-In-Reply-To: <214735@nixpkgs.nixlore.dev>
-References: <214735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fusesoc: init at 1.12.0
+Date: Sun, 26 Mar 2023 03:00:10 +0000
+Message-ID: <215001.c1483980020@nixpkgs.nixlore.dev>
+In-Reply-To: <215001@nixpkgs.nixlore.dev>
+References: <215001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214735#issuecomment-1480143752
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001#issuecomment-1483980020
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thank you for your change. Apologies it took time, could you rebase your PR and fix the conflicts? It would usefully fix the master's Yggdrasil test :).
+Result of `nixpkgs-review pr 215001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cc @puppe
+  4 packages failed to build:
+
+- python310Packages.fusesoc
+- python310Packages.fusesoc.dist
+- python311Packages.fusesoc
+- python311Packages.fusesoc.dist
+
+  16 packages built:
+
+- python310Packages.ipyxact
+- python310Packages.ipyxact.dist
+- python310Packages.okonomiyaki
+- python310Packages.okonomiyaki.dist
+- python310Packages.simplesat
+- python310Packages.simplesat.dist
+- python310Packages.zipfile2
+- python310Packages.zipfile2.dist
+- python311Packages.ipyxact
+- python311Packages.ipyxact.dist
+- python311Packages.okonomiyaki
+- python311Packages.okonomiyaki.dist
+- python311Packages.simplesat
+- python311Packages.simplesat.dist
+- python311Packages.zipfile2
+- python311Packages.zipfile2.dist
