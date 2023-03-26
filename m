@@ -1,31 +1,15 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mfc5890cncupswrapper: fix a typo
-Date: Sun, 26 Mar 2023 15:12:13 +0000
-Message-ID: <223262.patch.cae0d198edf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfc5890cncupswrapper: fix a typo
+Date: Sun, 26 Mar 2023 15:15:27 +0000
+Message-ID: <223262.c1484127659@nixpkgs.nixlore.dev>
 In-Reply-To: <223262@nixpkgs.nixlore.dev>
 References: <223262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223262/commits/cae0d198edf631494315337d54268ae47a8d031d
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223262#issuecomment-1484127659
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-index 852143083334..26e90cbf6bba 100644
---- a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-+++ b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Brother MFC-5890CN CUPS wrapper driver.";
--    londDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
-+    longDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
-     homepage = "http://www.brother.com/";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.gpl2Plus;
+Duplicate of #223250
