@@ -1,29 +1,38 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
-Date: Sun, 26 Mar 2023 06:16:45 +0000
-Message-ID: <222939.rc1148485086@nixpkgs.nixlore.dev>
-In-Reply-To: <222939.r1357948551@nixpkgs.nixlore.dev>
-References: <222939@nixpkgs.nixlore.dev> <222939.r1357948551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula: pin jre version
+Date: Sun, 26 Mar 2023 06:17:02 +0000
+Message-ID: <222581.c1484006620@nixpkgs.nixlore.dev>
+In-Reply-To: <222581@nixpkgs.nixlore.dev>
+References: <222581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#discussion_r1148485086
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1484006620
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/draupnir/test-build.sh b/pkgs/servers/draupnir/test-build.sh
-> @@ -0,0 +1,20 @@
-> [...]
-> +  nix-env -e draupnir
-> +  nix-env -f . -iA draupnir
-> +fi
-> +
-> +if [ ! -z "$RUN" ]; then
-> +  draupnir
-> +fi
-> +
+This is the first time I have tried to use Tabula. I am on NixOS x86_64.
 
-Did you mean to commit this?
+On Sat, 25 Mar 2023, 20:19 Dave Nicponski, ***@***.***> wrote:
 
-FWIW, it's easier to quickly iterate verifying changes by running `nix-build ../../.. -A draupnir; ./result/bin/draupnir` (or `nix build .#draupnir; ./result/bin/draupnir` or even `nix run .#draupnir` with the fancy new nix command)
+> I am still getting an error in the Web UI:
+>
+> (SystemCallError) Unknown error (SystemCallError) - Unknown Error (0) -
+> ./enumerator.jar
+>
+> Did this work for you *before* this PR?
+> What platform are you on, also?
+>
+> It's possibly that there is more than one runtime problem on some
+> platforms, and this change only fixes one of them.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1483901755>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAFMEY3S55OB23LFDSTNBO3W55AMFANCNFSM6AAAAAAWEF5IEU>
+> .
+> You are receiving this because you commented.Message ID:
+> ***@***.***>
+>
