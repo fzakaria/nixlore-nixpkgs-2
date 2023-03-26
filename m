@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonotic: fix some "library not found" errors
-Date: Sun, 26 Mar 2023 09:52:36 +0000
-Message-ID: <222237.merged.1679824356@nixpkgs.nixlore.dev>
-In-Reply-To: <222237@nixpkgs.nixlore.dev>
-References: <222237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3: remove
+Date: Sun, 26 Mar 2023 12:20:37 +0000
+Message-ID: <222422.c1484080228@nixpkgs.nixlore.dev>
+In-Reply-To: <222422@nixpkgs.nixlore.dev>
+References: <222422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222237
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222422#issuecomment-1484080228
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f2cffe821d420da6c3dd521acd98385c8b17a3b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1995
