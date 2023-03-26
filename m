@@ -1,54 +1,40 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] tests.stdenv.outputs-no-out: cause less rebuilds
+Subject: [PATCH 0/1] nerdfix: init at 0.1.0
 Date: Sun, 26 Mar 2023 17:30:57 +0000
-Message-ID: <223280.patch.a4b028be5639@nixpkgs.nixlore.dev>
-In-Reply-To: <223280@nixpkgs.nixlore.dev>
-References: <223280@nixpkgs.nixlore.dev>
+Message-ID: <223281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/a4b028be563945e89296796b4c74598fe3dddaaf
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223281
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now gcc isn't built
----
- pkgs/test/stdenv/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index ba9ea8cb75b2..3e8e1423532d 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -4,18 +4,20 @@
- { stdenv
- , pkgs
- , lib
--, runCommand
- , testers
- }:
- 
- let
-   # early enough not to rebuild gcc but late enough to have patchelf
-   earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
-+  earlierPkgs = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages;
-   # use a early stdenv so when hacking on stdenv this test can be run quickly
-   bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
-   pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
-   bootStdenvStructuredAttrsByDefault = pkgsStructured.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
- 
-+  runCommand = earlierPkgs.runCommand;
-+
- 
-   ccWrapperSubstitutionsTest = { name, stdenv', extraAttrs ? { } }:
- 
-@@ -101,7 +103,7 @@ in
-   hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenv; pkgs = earlyPkgs; inherit lib; });
- 
-   outputs-no-out = runCommand "outputs-no-out-assert" {
--    result = testers.testBuildFailure (stdenv.mkDerivation {
-+    result = earlierPkgs.testers.testBuildFailure (bootStdenv.mkDerivation {
-       NIX_DEBUG = 1;
-       name = "outputs-no-out";
-       outputs = ["foo"];
+https://github.com/loichyan/nerdfix
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223281
+base-commit: a0be54df4cd0992896d34ff12264a1c9faff7dc5
