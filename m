@@ -1,65 +1,33 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdfix: init at 0.1.0
-Date: Sun, 26 Mar 2023 17:30:58 +0000
-Message-ID: <223281.patch.c239772ef273@nixpkgs.nixlore.dev>
-In-Reply-To: <223281@nixpkgs.nixlore.dev>
-References: <223281@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/28] bundler: 2.4.6 -> 2.4.7
+Date: Sun, 26 Mar 2023 17:30:59 +0000
+Message-ID: <223280.patch.ceb2d80eef9d@nixpkgs.nixlore.dev>
+In-Reply-To: <223280@nixpkgs.nixlore.dev>
+References: <223280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223281/commits/c239772ef27312876e585f8610de52883886e2e2
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/ceb2d80eef9d899b614421d37426b934fcb80fb3
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/nerdfix/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/text/nerdfix/default.nix
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/nerdfix/default.nix b/pkgs/tools/text/nerdfix/default.nix
-new file mode 100644
-index 000000000000..2609ca84b763
---- /dev/null
-+++ b/pkgs/tools/text/nerdfix/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nerdfix";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "loichyan";
-+    repo = "nerdfix";
-+    rev = "v${version}";
-+    hash = "sha256-p6SXdMniUoAUcX4xQYBJ0Yfs0N29wITO0d7GpxavQP0=";
-+  };
-+
-+  cargoHash = "sha256-GMpl4Gw9sbS2WEbf435fipYTghmJ8VsayiWxH1PhxA0=";
-+
-+  meta = with lib; {
-+    description = "Nerdfix helps you to find/fix obsolete nerd font icons in your project";
-+    homepage = "https://github.com/loichyan/nerdfix";
-+    changelog = "https://github.com/loichyan/nerdfix/blob/${src.rev}/CHANGELOG.md";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 489e3d50e00c..6177af7f1d68 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10128,6 +10128,8 @@ with pkgs;
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 0483feccb6ef..675dd498ef33 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.4.6";
+-  source.sha256 = "sha256-MI/g13w5NMoHQ78AJ11BlKhulroUI6xNPqQ19iH51P8=";
++  version = "2.4.7";
++  source.sha256 = "sha256-sZQdZAWJD7PaH8qs+NDWTu5Cd3YBnOGIVs+GOxP9H7k=";
+   dontPatchShebangs = true;
  
-   neofetch = callPackage ../tools/misc/neofetch { };
- 
-+  nerdfix = callPackage ../tools/text/nerdfix { };
-+
-   nerdfonts = callPackage ../data/fonts/nerdfonts { };
- 
-   netatalk = callPackage ../tools/filesystems/netatalk { };
+   postFixup = ''
