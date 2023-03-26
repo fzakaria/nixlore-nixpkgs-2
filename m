@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: Disable tests for DES and MD5
-Date: Sun, 26 Mar 2023 17:01:52 +0000
-Message-ID: <223249.merged.1679850112@nixpkgs.nixlore.dev>
-In-Reply-To: <223249@nixpkgs.nixlore.dev>
-References: <223249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale2: Disable weak crypt htpasswd test
+Date: Sun, 26 Mar 2023 17:01:59 +0000
+Message-ID: <223241.c1484158620@nixpkgs.nixlore.dev>
+In-Reply-To: <223241@nixpkgs.nixlore.dev>
+References: <223241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223241#issuecomment-1484158620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 687609e0ec026412bba448bb06b4e754cf4ba188.
+I suggest we drop radicale2 completely.
