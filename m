@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "amnnku" <amnnku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
-Date: Sat, 25 Mar 2023 00:50:21 +0000
-Message-ID: <218143.c1483642200@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spot: 0.3.3 -> 0.4.0
+Date: Sun, 26 Mar 2023 07:13:43 +0000
+Message-ID: <218129.c1484016474@nixpkgs.nixlore.dev>
+In-Reply-To: <218129@nixpkgs.nixlore.dev>
+References: <218129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1483642200
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218129#issuecomment-1484016474
+X-GitHub-Login: amnnku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR I've successfully managed to build my nixos config.
+Thanks for the update, working fine here on x86_64-linux.
