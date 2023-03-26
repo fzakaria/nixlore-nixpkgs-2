@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] tree-wide: convert rust with git deps to importCargoLock
-Date: Sun, 26 Mar 2023 00:40:45 +0000
-Message-ID: <221716.rc1148455106@nixpkgs.nixlore.dev>
-In-Reply-To: <221716.patch.4329de1264ec@nixpkgs.nixlore.dev>
-References: <221716@nixpkgs.nixlore.dev> <221716.patch.4329de1264ec@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 00:42:24 +0000
+Message-ID: <221716.rc1148455213@nixpkgs.nixlore.dev>
+In-Reply-To: <221716.rc1148455106@nixpkgs.nixlore.dev>
+References: <221716@nixpkgs.nixlore.dev> <221716.rc1148455106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1148455106
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221716#discussion_r1148455213
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    if grep --pcre2 '^source = "(?!registry)' Cargo.lock; then
 
-```
-grep: unrecognized option '--pcre2'
-```
+perhaps we can just do `^source = "git\+` since we don't really know how to deal with non-git deps anyway?
