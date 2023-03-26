@@ -1,40 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_ocamlPackages.tsdl-image:_0.3.2_=E2=86=92_0.5?=
-Date: Sun, 26 Mar 2023 05:49:20 +0000
-Message-ID: <223201.patch.1c30d5e3146b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_ocamlPackages.tsdl:_0.9.9_=E2=86=92_1.0.0?=
+Date: Sun, 26 Mar 2023 05:49:21 +0000
+Message-ID: <223201.patch.a49c9701e83b@nixpkgs.nixlore.dev>
 In-Reply-To: <223201@nixpkgs.nixlore.dev>
 References: <223201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223201/commits/1c30d5e3146b51b8bd08f9335b57a4ba02ec5bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223201/commits/a49c9701e83bd96ca6ea2e04dcbb718b6d650c30
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/tsdl-image/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/tsdl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/tsdl-image/default.nix b/pkgs/development/ocaml-modules/tsdl-image/default.nix
-index d4eaaae65caa..3b0895b7b2f6 100644
---- a/pkgs/development/ocaml-modules/tsdl-image/default.nix
-+++ b/pkgs/development/ocaml-modules/tsdl-image/default.nix
-@@ -9,13 +9,15 @@
+diff --git a/pkgs/development/ocaml-modules/tsdl/default.nix b/pkgs/development/ocaml-modules/tsdl/default.nix
+index 354a8ca2098a..14c29f3daee0 100644
+--- a/pkgs/development/ocaml-modules/tsdl/default.nix
++++ b/pkgs/development/ocaml-modules/tsdl/default.nix
+@@ -7,16 +7,17 @@ else
  
- buildDunePackage rec {
-   pname = "tsdl-image";
--  version = "0.3.2";
-+  version = "0.5";
-+
-+  duneVersion = "3";
+ let
+   pname = "tsdl";
+-  version = "0.9.9";
++  version = "1.0.0";
+   webpage = "https://erratique.ch/software/${pname}";
+ in
  
-   src = fetchFromGitHub {
-     owner = "sanette";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-u6VYAwq+2oLn2Kw1+KQRVPswAqeKDSAaPfGLPrzn30s=";
-+    hash = "sha256-khLhVJuiLNNWw76gTeg4W32v5XbkwAg11bIOWl67u2k=";
+ stdenv.mkDerivation {
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
++  pname = "ocaml${ocaml.version}-${pname}";
++  inherit version;
+ 
+   src = fetchurl {
+     url = "${webpage}/releases/${pname}-${version}.tbz";
+-    sha256 = "sha256-GqFz+bYG2ESkAEJyP8DKud4JFfU5MGLulzJa5Z4sptQ=";
++    hash = "sha256-XdgzCj9Uqplt/8Jk8rSFaQf8zu+9SZa8b9ZIlW/gjyE=";
    };
  
-   buildInputs = [
+   strictDeps = true;
