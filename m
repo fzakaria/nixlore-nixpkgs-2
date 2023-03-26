@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mfc5890cn{lpr,cupswrapper}: init
-Date: Sun, 26 Mar 2023 15:07:46 +0000
-Message-ID: <221924.rc1148575724@nixpkgs.nixlore.dev>
-In-Reply-To: <221924.patch.38ac9d077aab@nixpkgs.nixlore.dev>
-References: <221924@nixpkgs.nixlore.dev> <221924.patch.38ac9d077aab@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 15:09:00 +0000
+Message-ID: <221924.rc1148575967@nixpkgs.nixlore.dev>
+In-Reply-To: <221924.rc1148575724@nixpkgs.nixlore.dev>
+References: <221924@nixpkgs.nixlore.dev> <221924.rc1148575724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221924#discussion_r1148575724
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221924#discussion_r1148575967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Brother MFC-5890CN CUPS wrapper driver.";
 > +    londDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
 
-This typo breaks eval…
+Fix in #223250
