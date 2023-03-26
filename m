@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 113.0.5653.0 -> 113.0.5668.0
-Date: Sun, 26 Mar 2023 19:01:02 +0000
-Message-ID: <223288.patch.21d74253b94f@nixpkgs.nixlore.dev>
-In-Reply-To: <223288@nixpkgs.nixlore.dev>
-References: <223288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.mutter: 43.3 -> 43.4
+Date: Sun, 26 Mar 2023 19:03:39 +0000
+Message-ID: <223106.c1484188497@nixpkgs.nixlore.dev>
+In-Reply-To: <223106@nixpkgs.nixlore.dev>
+References: <223106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223288/commits/21d74253b94fb83e5aa77295e83981d49b245d22
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223106#issuecomment-1484188497
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 1689915b5529..10b0030cb758 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "113.0.5653.0",
--    "sha256": "1s1as01javi8z4sax70rx4cn03lwfis75rkv58yk7sfhj3qafzhk",
--    "sha256bin64": "1i1zkdq8qzm8r5lg10qmqaycx45m2qc9fzjql0si0amy81sdkfsn",
-+    "version": "113.0.5668.0",
-+    "sha256": "0rp43m8n26rs2hiysavr0w65x27i6n94jghx81w92fxbfjkc0qp3",
-+    "sha256bin64": "1xnx8pg0xhbw2va8bm97x092andzzvqxcm9ydi7d6qadhwqam1br",
-     "deps": {
-       "gn": {
--        "version": "2023-02-24",
-+        "version": "2023-03-18",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "fe330c0ae1ec29db30b6f830e50771a335e071fb",
--        "sha256": "0fj8kfck53hbfz30m8p0mfcqbjs9cjrlfzi03l3h7n7yd88js8i4"
-+        "rev": "41fef642de70ecdcaaa26be96d56a0398f95abd4",
-+        "sha256": "12w4g2dl58283allclpi1c4i6ih9v2xvdb9hpbmfda12v8lizmlq"
-       }
-     }
-   },
+@ofborg eval
