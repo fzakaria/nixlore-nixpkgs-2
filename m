@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] vscode-extensions.bierner.markdown-mermaid: 1.17.4 -> 1.17.7
-Date: Sun, 26 Mar 2023 22:12:34 +0000
-Message-ID: <223308.patch.628aa1079783@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] vscode-extensions.bmalehorn.vscode-fish: 1.0.31 -> 1.0.33
+Date: Sun, 26 Mar 2023 22:12:35 +0000
+Message-ID: <223308.patch.b3266f053b5f@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/628aa107978377a89ba56e41bad298135c5b7d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/b3266f053b5f8916e10490c49f00f40e74a26688
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 476a90eb39b0..d0dfa4ad2a0c 100644
+index d0dfa4ad2a0c..e7ca02e331c4 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -503,8 +503,8 @@ let
+@@ -515,8 +515,8 @@ let
          mktplcRef = {
-           name = "markdown-mermaid";
-           publisher = "bierner";
--          version = "1.17.4";
--          sha256 = "sha256-jJnALJJc8G4/0L7WMmKSZ7I+7Usmyj+WhufBdSzcEK0=";
-+          version = "1.17.7";
-+          sha256 = "sha256-WKe7XxBeYyzmjf/gnPH+5xNOHNhMPAKjtLorYyvT76U=";
+           name = "vscode-fish";
+           publisher = "bmalehorn";
+-          version = "1.0.31";
+-          sha256 = "sha256-jDWW43ozUPIzhK/qQ+a+JSNdDHrjvgosyGe8kzBX6xM=";
++          version = "1.0.33";
++          sha256 = "sha256-ZQlG+HrjU4DFfpyiY8o0/ayDms6MGEObW8pV1Lmr5/Y=";
          };
-         meta = {
-           license = lib.licenses.mit;
+         meta.license = lib.licenses.mit;
+       };
