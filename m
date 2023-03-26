@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] vscode-extensions.catppuccin.catppuccin-vsc: 2.5.0 -> 2.6.1
-Date: Sun, 26 Mar 2023 22:12:38 +0000
-Message-ID: <223308.patch.dbb869655a18@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] vscode-extensions.christian-kohler.path-intellisense: 2.8.1 -> 2.8.4
+Date: Sun, 26 Mar 2023 22:12:39 +0000
+Message-ID: <223308.patch.4c57c77b5802@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/dbb869655a1802db742dfc16e8485d04c7f586cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/4c57c77b58025d47a648833439da12c95ad6fa1e
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ffca9643685e..2e63f726513c 100644
+index 2e63f726513c..9a18e2cbd327 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -581,8 +581,8 @@ let
+@@ -598,8 +598,8 @@ let
          mktplcRef = {
-           name = "catppuccin-vsc";
-           publisher = "catppuccin";
--          version = "2.5.0";
--          sha256 = "sha256-+dM6MKIjzPdYoRe1DYJ08A+nHHlkTsm+I6CYmnmSRj4=";
-+          version = "2.6.1";
-+          sha256 = "sha256-B56b7PeuVnkxEqvd4vL9TYO7s8fuA+LOCTbJQD9e7wY=";
+           name = "path-intellisense";
+           publisher = "christian-kohler";
+-          version = "2.8.1";
+-          sha256 = "sha256-lTKzMphkGgOG2XWqz3TW2G9sISBc/kG7oXqcIH8l+Mg=";
++          version = "2.8.4";
++          sha256 = "sha256-FEBYcjJHOwmxVHhhyxqOpk/V6hvtMkhkvLVpmJCMSZw=";
          };
          meta = {
-           description = "Soothing pastel theme for VSCode";
+           description = "Visual Studio Code plugin that autocompletes filenames";
