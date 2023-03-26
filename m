@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: use more lib.optionalString
-Date: Sun, 26 Mar 2023 14:57:45 +0000
-Message-ID: <222080.rc1148573890@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 15:01:36 +0000
+Message-ID: <222080.rc1148574594@nixpkgs.nixlore.dev>
 In-Reply-To: <222080.rc1144392038@nixpkgs.nixlore.dev>
 References: <222080@nixpkgs.nixlore.dev> <222080.rc1144392038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222080#discussion_r1148573890
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222080#discussion_r1148574594
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          DeviceAllow = if options.useCuda then [
 > +          DeviceAllow = optionalString options.useCuda [
 
-This changed the hardening properties of the module. An empty string means we make sure no devices are allowed, while an empty list gets dropped from the unit entirely, thus allowing any device.
-
-It needs to be list and fallback to (an empty) string otherwise.
+I reverted my changes in this file.
