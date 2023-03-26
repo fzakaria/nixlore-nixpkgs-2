@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
-Date: Sun, 26 Mar 2023 23:07:29 +0000
-Message-ID: <221851.rc1148666938@nixpkgs.nixlore.dev>
-In-Reply-To: <221851.rc1148096106@nixpkgs.nixlore.dev>
-References: <221851@nixpkgs.nixlore.dev> <221851.rc1148096106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230316 -> 20230322
+Date: Sun, 26 Mar 2023 23:30:51 +0000
+Message-ID: <221710.merged.1679873451@nixpkgs.nixlore.dev>
+In-Reply-To: <221710@nixpkgs.nixlore.dev>
+References: <221710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1148666938
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221710
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -99,6 +114,13 @@ let
-> [...]
-> +
-> +      ${lib.optionalString jitSupport ''
-> +        # Force lookup of jit stuff in $out instead of $lib
-> +        substituteInPlace src/backend/jit/jit.c --replace pkglib_path \"$out/lib\"
-> +        substituteInPlace src/backend/jit/llvm/llvmjit.c --replace pkglib_path \"$out/lib\"
-> +        substituteInPlace src/backend/jit/llvm/llvmjit_inline.cpp --replace pkglib_path \"$out/lib\"
-> +      ''}
->      '';
-
-Can you suggest how inlining vs concatenating makes a difference regarding rebuilds?
+Merged into master as b5a0065d7291fd9202599ec35d6b68bc64830ffd.
