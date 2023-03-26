@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
-Date: Sun, 26 Mar 2023 23:04:51 +0000
-Message-ID: <221851.rc1148666601@nixpkgs.nixlore.dev>
-In-Reply-To: <221851.rc1148094485@nixpkgs.nixlore.dev>
-References: <221851@nixpkgs.nixlore.dev> <221851.rc1148094485@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 23:06:02 +0000
+Message-ID: <221851.rc1148666746@nixpkgs.nixlore.dev>
+In-Reply-To: <221851.rc1148096106@nixpkgs.nixlore.dev>
+References: <221851@nixpkgs.nixlore.dev> <221851.rc1148096106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1148666601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1148666746
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -14,17 +14,28 @@ let
+> @@ -99,6 +114,13 @@ let
 > [...]
->    let
->      atLeast = lib.versionAtLeast version;
-> +    olderThan = lib.versionOlder version;
->      lz4Enabled = atLeast "14";
->      zstdEnabled = atLeast "15";
-> 
-> -  in stdenv.mkDerivation rec {
-> +    stdenv' = if jitSupport then llvmPackages.stdenv else stdenv;
+> +
+> +      ${lib.optionalString jitSupport ''
+> +        # Force lookup of jit stuff in $out instead of $lib
+> +        substituteInPlace src/backend/jit/jit.c --replace pkglib_path \"$out/lib\"
+> +        substituteInPlace src/backend/jit/llvm/llvmjit.c --replace pkglib_path \"$out/lib\"
+> +        substituteInPlace src/backend/jit/llvm/llvmjit_inline.cpp --replace pkglib_path \"$out/lib\"
+> +      ''}
+>      '';
 
-I don't have one, I just wanted to bring up that the next person is likely first using stdenv
+Nesting optionalString instead of appending them is not that nice, causes extra indentation and also triggers extra rebuilds.
