@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: fixup, older npm + disable stripDebug
-Date: Sun, 26 Mar 2023 21:04:11 +0000
-Message-ID: <220246.c1484223611@nixpkgs.nixlore.dev>
-In-Reply-To: <220246@nixpkgs.nixlore.dev>
-References: <220246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
+Date: Sun, 26 Mar 2023 22:08:40 +0000
+Message-ID: <220373.merged.1679868520@nixpkgs.nixlore.dev>
+In-Reply-To: <220373@nixpkgs.nixlore.dev>
+References: <220373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220246#issuecomment-1484223611
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos test fails locally
-here are the only useful bits i could find from the logs
-
-```
-machine # [   24.324826] plausible-start[894]: Crash dump is being written to: erl_crash.dump...done
-machine # [   24.338008] systemd[1]: plausible.service: Main process exited, code=exited, status=1/FAILURE
-machine # [   24.338719] systemd[1]: plausible.service: Failed with result 'exit-code'.
-```
+Merged into staging as 9861cf4a7f5f39f82878c7669232eb68eadf7f78.
