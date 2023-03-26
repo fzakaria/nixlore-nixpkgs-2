@@ -1,41 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rbw: 1.6.0 -> 1.7.0
-Date: Sun, 26 Mar 2023 17:14:03 +0000
-Message-ID: <223276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rbw: 1.6.0 -> 1.7.0
+Date: Sun, 26 Mar 2023 17:14:04 +0000
+Message-ID: <223276.patch.0ca43a611317@nixpkgs.nixlore.dev>
+In-Reply-To: <223276@nixpkgs.nixlore.dev>
+References: <223276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223276/commits/0ca43a611317b73f54e6436b27dd6930f85af5ca
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--------
-
-###### Description of changes
-https://git.tozt.net/rbw/plain/CHANGELOG.md?id=1.7.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223276
-base-commit: a0be54df4cd0992896d34ff12264a1c9faff7dc5
+ pkgs/tools/security/rbw/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
+index 50b1361eee80..7b6344d710c1 100644
+--- a/pkgs/tools/security/rbw/default.nix
++++ b/pkgs/tools/security/rbw/default.nix
+@@ -24,14 +24,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rbw";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchzip {
+     url = "https://git.tozt.net/rbw/snapshot/rbw-${version}.tar.gz";
+-    sha256 = "sha256-f8ckTYfmwHt3g3n/D2U275G1nn7uG+2W+DIi6YmsvjQ=";
++    sha256 = "sha256-8qNC6eB6RLrHAf2IFMLl6IHA0Akbn68eQF7P+Vo0nxU=";
+   };
+ 
+-  cargoHash = "sha256-EVEl1hhaeYBXIMQTgl0tDIbhE3cUm8jiyDTeWtsNaq0=";
++  cargoHash = "sha256-2O3o4VAKDrkhbPeFWNFGLr8oIM1oaFlFkbTYv8tGMgM=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
