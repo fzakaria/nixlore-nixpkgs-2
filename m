@@ -1,44 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mfc5890cncupswrapper: fix a typo
-Date: Sun, 26 Mar 2023 15:12:12 +0000
-Message-ID: <223262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mfc5890cncupswrapper: fix a typo
+Date: Sun, 26 Mar 2023 15:12:13 +0000
+Message-ID: <223262.patch.cae0d198edf6@nixpkgs.nixlore.dev>
+In-Reply-To: <223262@nixpkgs.nixlore.dev>
+References: <223262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223262/commits/cae0d198edf631494315337d54268ae47a8d031d
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Typo fix to fix eval
-
-Must be 0-rebuild
-
-Will self-merge
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223262
-base-commit: fbc07fd3f930898e84285a25a0dbfb164ca1061a
+ pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
+index 852143083334..26e90cbf6bba 100644
+--- a/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
++++ b/pkgs/misc/cups/drivers/mfc5890cncupswrapper/default.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Brother MFC-5890CN CUPS wrapper driver.";
+-    londDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
++    longDescription = "Brother MFC-5890CN CUPS wrapper driver. Use the connection string 'lpd://\${IP_ADDRESS}/binary_p1' when connecting to this printer via the network.";
+     homepage = "http://www.brother.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl2Plus;
