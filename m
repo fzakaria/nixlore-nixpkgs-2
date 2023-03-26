@@ -1,29 +1,104 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Sun, 26 Mar 2023 04:34:38 +0000
-Message-ID: <223117.rc1148474196@nixpkgs.nixlore.dev>
-In-Reply-To: <223117.rc1148432310@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev> <223117.rc1148432310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.csexp: 1.5.1 -> 1.5.2
+Date: Sun, 26 Mar 2023 04:37:39 +0000
+Message-ID: <223084.c1483992914@nixpkgs.nixlore.dev>
+In-Reply-To: <223084@nixpkgs.nixlore.dev>
+References: <223084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#discussion_r1148474196
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223084#issuecomment-1483992914
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-> @@ -1,72 +1,64 @@
-> [...]
-> +    FAV=$out/data/flutter_assets/assets/favicon.png
->      ICO=$out/share/icons
->  
->      install -D $FAV $ICO/fluffychat.png
->      mkdir $out/share/applications
->      cp $desktopItem/share/applications/*.desktop $out/share/applications
-> -
->      for s in 24 32 42 64 128 256 512; do
+Result of `nixpkgs-review pr 223084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I do not think so. It was this way before, in the original package.
+  86 packages failed to build:
 
-Will check.
+- acgtk
+- advi
+- alt-ergo
+- beluga
+- cmdstan
+- coccinelle
+- comby
+- coqPackages.coq-elpi
+- coqPackages.coq-lsp
+- coqPackages.coqide
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.mathcomp-algebra-tactics
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-classical
+- coqPackages.serapi
+- coqPackages.trakt
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- coq_8_13
+- cvehound
+- cvehound.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dot-merlin-reader
+- dune-release
+- easycrypt
+- eff
+- flitter
+- flow
+- framac
+- fstar
+- glsurf
+- google-drive-ocamlfuse
+- guestfs-tools
+- haxe (haxe_4_2)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- jackline
+- libbap
+- libguestfs
+- ligo
+- liquidsoap
+- ocaml-top
+- ocamlformat (ocamlformat_0_24_1)
+- ocamlformat_0_19_0
+- ocamlformat_0_20_0
+- ocamlformat_0_20_1
+- ocamlformat_0_21_0
+- ocamlformat_0_22_4
+- ocamlformat_0_23_0
+- orpie
+- patdiff
+- python310Packages.bap
+- python310Packages.bap.dist
+- python310Packages.guestfs
+- python310Packages.guestfs.dist
+- python311Packages.bap
+- python311Packages.bap.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- reason
+- sail-riscv-rv32
+- sail-riscv-rv64
+- satysfi
+- sks
+- sks.webSamples
+- soupault
+- stanc
+- stog
+- unison
+- usync
+- vagrant
+- virt-top
+- wayland-proxy-virtwl
+- why3
