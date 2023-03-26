@@ -1,19 +1,17 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Sun, 26 Mar 2023 17:58:19 +0000
-Message-ID: <223056.c1484172344@nixpkgs.nixlore.dev>
-In-Reply-To: <223056@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: add release notes for checkRuleset option
+Date: Sun, 26 Mar 2023 17:59:17 +0000
+Message-ID: <223283.c1484172678@nixpkgs.nixlore.dev>
+In-Reply-To: <223283@nixpkgs.nixlore.dev>
+References: <223283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#issuecomment-1484172344
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223283#issuecomment-1484172678
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> We really should mention the feature first, and then tell them about the knob they can use to work around problems.
 
-  1 package built:
-
-- vimPlugins.coq_nvim
+IIUC, that is what I have done in this PR.
