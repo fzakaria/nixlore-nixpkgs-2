@@ -1,29 +1,17 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "ben-kuhn" <ben-kuhn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdhomerun_config cannot see HDHR-US (libhdhomerun)
-Date: Sun, 26 Mar 2023 01:48:59 +0000
-Message-ID: <223177.c1483969198@nixpkgs.nixlore.dev>
-In-Reply-To: <223177@nixpkgs.nixlore.dev>
-References: <223177@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_=E2=80=9Cmaintainers:_add_Ben_Kuhn=E2=80=9D?=
+Date: Sun, 26 Mar 2023 01:54:45 +0000
+Message-ID: <223178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223177#issuecomment-1483969198
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223178
+X-GitHub-Login: ben-kuhn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an added sanity check I built it from source on both NixOS and Ubuntu...
+“maintainers: add Ben Kuhn”
 
-```
-curl -LO https://download.silicondust.com/hdhomerun/libhdhomerun.tgz
-# nix-shell -p gnumake # on Nix
-make
-```
-
-The result is the same...  `no devices found` on nixos; `hdhomerun device 10142C7C found at 192.168.0.19` on KDE Neon
-
-![image](https://user-images.githubusercontent.com/4991612/227750771-ea652447-aeb0-4f7e-a0de-6961d4ef7f65.png)
-
-Running `sudo hdhomerun_config discover` also did not make a difference.
-
-Could this be some kind of firewall or networking restriction on NixOS?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223178
+base-commit: 0cd51a933d91078775b300cf0f29aa3495231aa2
