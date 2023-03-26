@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] vscode-extensions.kubukoz.nickel-syntax: 0.0.1 -> 0.0.2
-Date: Sun, 26 Mar 2023 22:13:16 +0000
-Message-ID: <223308.patch.f7896442a720@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] vscode-extensions.lokalise.i18n-ally: 2.7.1 -> 2.8.1
+Date: Sun, 26 Mar 2023 22:13:17 +0000
+Message-ID: <223308.patch.c4e8c2cdff8c@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/f7896442a720719dddaa8157cda3f34403f9a981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/c4e8c2cdff8cb005e968830feaac475b9fe554b2
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index cc227af7b87d..d24d511d1fe0 100644
+index d24d511d1fe0..32a540a8f4a3 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1722,8 +1722,8 @@ let
+@@ -1748,8 +1748,8 @@ let
          mktplcRef = {
-           name = "nickel-syntax";
-           publisher = "kubukoz";
--          version = "0.0.1";
--          sha256 = "010zn58j9kdb2jpxmlfyyyais51pwn7v2c5cfi4051ayd02b9n3s";
-+          version = "0.0.2";
-+          sha256 = "sha256-ffPZd717Y2OF4d9MWE6zKwcsGWS90ZJvhWkqP831tVM=";
+           name = "i18n-ally";
+           publisher = "Lokalise";
+-          version = "2.7.1";
+-          sha256 = "sha256-nHBYRSiPQ5ucWPr9VCUgMrosloLnVj40Fh+CEBvWONE=";
++          version = "2.8.1";
++          sha256 = "sha256-oDW7ijcObfOP7ZNggSHX0aiI5FkoJ/iQD92bRV0eWVQ=";
          };
          meta = {
-           license = lib.licenses.asl20;
+           license = lib.licenses.mit;
