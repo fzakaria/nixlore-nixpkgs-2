@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pynuki: 1.6.1 -> 1.6.2
-Date: Sun, 26 Mar 2023 02:33:14 +0000
-Message-ID: <223126.merged.1679797994@nixpkgs.nixlore.dev>
-In-Reply-To: <223126@nixpkgs.nixlore.dev>
-References: <223126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sca2d: init at 0.2.0
+Date: Sun, 26 Mar 2023 02:33:39 +0000
+Message-ID: <223097.r1357928981@nixpkgs.nixlore.dev>
+In-Reply-To: <223097@nixpkgs.nixlore.dev>
+References: <223097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223126
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097#pullrequestreview-1357928981
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9d1bb572e08ec432ae46c78581919d837a90f6.
+Approved.
+
+Reviewed-by: Alizter <Alizter@users.noreply.github.com>
