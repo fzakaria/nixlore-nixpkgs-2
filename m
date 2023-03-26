@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] vscode-extensions.asvetliakov.vscode-neovim: 0.0.89 -> 0.0.97
-Date: Sun, 26 Mar 2023 22:12:27 +0000
-Message-ID: <223308.patch.cbbee81f3ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] vscode-extensions.baccata.scaladex-search: 0.2.0 -> 0.3.3
+Date: Sun, 26 Mar 2023 22:12:28 +0000
+Message-ID: <223308.patch.e5c3ed7dfebc@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/cbbee81f3ce5e5bb5f6851784faaead37de844be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/e5c3ed7dfebc483e6289eeb5a4a853dde1726ee1
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1e0620bc0eff..2020ab8aa5f5 100644
+index 2020ab8aa5f5..44a78a7b532c 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -320,8 +320,8 @@ let
+@@ -386,8 +386,8 @@ let
          mktplcRef = {
-           name = "vscode-neovim";
-           publisher = "asvetliakov";
--          version = "0.0.89";
--          sha256 = "sha256-4cCaMw7joaXeq+dk5cPZz6/zXDlxWeP/3IjkgSmmRvs=";
-+          version = "0.0.97";
-+          sha256 = "sha256-rNGW8WB3jBSjThiB0j4/ORKMRAaxFiMiBfaa+dbGu/w=";
+           name = "scaladex-search";
+           publisher = "baccata";
+-          version = "0.2.0";
+-          sha256 = "0xbikwlrascmn9nzyl4fxb2ql1dczd00ragp30a3yv8bax173bnz";
++          version = "0.3.3";
++          sha256 = "sha256-+793uA+cSBHV6t4wAM4j4GeWggLJTl2GENkn8RFIwr0=";
          };
          meta = {
-           license = lib.licenses.mit;
+           license = lib.licenses.asl20;
