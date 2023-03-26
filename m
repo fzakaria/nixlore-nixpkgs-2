@@ -1,24 +1,15 @@
-From: "andrew222651" <andrew222651@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tmux-weather
-Date: Sun, 26 Mar 2023 15:57:52 +0000
-Message-ID: <223270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clazy: init at 1.11
+Date: Sun, 26 Mar 2023 16:02:10 +0000
+Message-ID: <223254.c1484142109@nixpkgs.nixlore.dev>
+In-Reply-To: <223254@nixpkgs.nixlore.dev>
+References: <223254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223270
-X-GitHub-Login: andrew222651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254#issuecomment-1484142109
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Tmux plugin for showing weather in status bar. Presumably the Nix package name would be `tmuxPlugins.weather`
-
-**Metadata**
-
-* source URL: <https://github.com/xamut/tmux-weather>
-* license: mit
-* platforms: wherever tmux, bash, curl, and sed are supported
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223270
+https://github.com/NixOS/nixpkgs/pull/223216 I'm also trying to upgrade QtCreator，may be able to offer some assistance
