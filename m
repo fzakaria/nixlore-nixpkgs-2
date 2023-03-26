@@ -1,41 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome.mutter: 43.3 -> 43.4
-Date: Sun, 26 Mar 2023 06:38:10 +0000
-Message-ID: <223106.c1484009951@nixpkgs.nixlore.dev>
-In-Reply-To: <223106@nixpkgs.nixlore.dev>
-References: <223106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala-language-server: 0.48.5 -> 0.48.7
+Date: Sun, 26 Mar 2023 06:40:38 +0000
+Message-ID: <223207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223106#issuecomment-1484009951
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223207
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, https://gitlab.gnome.org/GNOME/mutter/-/issues/2690 sounds especially
-annoying. But given that it will be there in 44, I guess we will have to
-suffer through it either way.
+https://github.com/vala-lang/vala-language-server/compare/0.48.5...0.48.7
 
-I am fine with resolving conflicts. If the patch is part of an oldstable
-release, bumping that would be preferred.
+###### Description of changes
 
-On Sun, 26 Mar 2023, 01:38 Bobby Rong, ***@***.***> wrote:
+###### Things done
 
-> ***@***.**** approved this pull request.
->
-> Yeah I am aware of this a month ago
-> <https://github.com/NixOS/nixpkgs/pull/217068#discussion_r1112439161> and
-> I am utACKing this as long as jtojnar is okay to resolve merge conflicts
-> for GNOME 44 PR <//github.com/NixOS/nixpkgs/pull/218143>. Though 43.4
-> <https://gitlab.gnome.org/GNOME/mutter/-/compare/43.3...43.4> should
-> actually address this as well so you don't need to fetch so many patches.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/223106#pullrequestreview-1357921270>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY4JXELIV66MXCEMBWTW56FXPANCNFSM6AAAAAAWHUSXEE>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223207
+base-commit: 953d8c5b599d00966b0ee7ae6e53ea1101393c2c
