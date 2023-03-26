@@ -1,27 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
-Date: Sun, 26 Mar 2023 14:32:18 +0000
-Message-ID: <217619.rc1148568864@nixpkgs.nixlore.dev>
-In-Reply-To: <217619.rc1148503260@nixpkgs.nixlore.dev>
-References: <217619@nixpkgs.nixlore.dev> <217619.rc1148503260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: support cross
+Date: Sun, 26 Mar 2023 14:57:18 +0000
+Message-ID: <217701.r1358041268@nixpkgs.nixlore.dev>
+In-Reply-To: <217701@nixpkgs.nixlore.dev>
+References: <217701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1148568864
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217701#pullrequestreview-1358041268
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
-> @@ -53,25 +50,18 @@ backendStdenv.mkDerivation rec {
-> [...]
-> -    inherit cudaPackages;
-> -  };
-> -
->    meta = with lib; {
->      description = "Multi-GPU and multi-node collective communication primitives for NVIDIA GPUs";
->      homepage = "https://developer.nvidia.com/nccl";
-> -    license = licenses.bsd3;
-> +    # Though the NCCL has a BSD3 license, it uses CUDA which is not free.
+Approved.
 
-Fixed in newest commit
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
