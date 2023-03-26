@@ -1,17 +1,15 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 1.6.0 -> 1.7.0
-Date: Sun, 26 Mar 2023 21:18:01 +0000
-Message-ID: <223276.r1358121644@nixpkgs.nixlore.dev>
-In-Reply-To: <223276@nixpkgs.nixlore.dev>
-References: <223276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 22-03-21-2 -> 23-03-21-2
+Date: Sun, 26 Mar 2023 21:18:18 +0000
+Message-ID: <223301.c1484226865@nixpkgs.nixlore.dev>
+In-Reply-To: <223301@nixpkgs.nixlore.dev>
+References: <223301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223276#pullrequestreview-1358121644
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223301#issuecomment-1484226865
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GabrielDougherty <GabrielDougherty@users.noreply.github.com>
+it was retagged and the previous tag seems to be gone
