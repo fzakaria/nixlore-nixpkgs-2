@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: init at unstable-2021-04-08
-Date: Sun, 26 Mar 2023 22:08:53 +0000
-Message-ID: <222744.rc1148656824@nixpkgs.nixlore.dev>
-In-Reply-To: <222744.rc1148656487@nixpkgs.nixlore.dev>
-References: <222744@nixpkgs.nixlore.dev> <222744.rc1148656487@nixpkgs.nixlore.dev>
+Subject: Re: _1password/_1password-gui ssh key support on NixOs (Gnome). 22.11
+Date: Sun, 26 Mar 2023 22:20:26 +0000
+Message-ID: <222991.c1484241398@nixpkgs.nixlore.dev>
+In-Reply-To: <222991@nixpkgs.nixlore.dev>
+References: <222991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222744#discussion_r1148656824
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222991#issuecomment-1484241398
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keyleds/default.nix b/pkgs/applications/misc/keyleds/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +, libyaml
-> +, luajit
-> +, udev
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "keyleds";
-> +  version = "2021-04-08";
+Confirmed working now! :+1: 
 
-Done :)
+I was mid-way looking for this in the home-manager manual. But thanks for the confirmation!
