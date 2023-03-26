@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdk-pixbuf: move GDK_PIXBUF_MODULE_FILE to sessionVariables
-Date: Sun, 26 Mar 2023 12:51:52 +0000
-Message-ID: <185528.merged.1679835112@nixpkgs.nixlore.dev>
-In-Reply-To: <185528@nixpkgs.nixlore.dev>
-References: <185528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] kde: add user feedback support
+Date: Sun, 26 Mar 2023 15:04:15 +0000
+Message-ID: <185529.c1484123899@nixpkgs.nixlore.dev>
+In-Reply-To: <185529@nixpkgs.nixlore.dev>
+References: <185529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185528
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185529#issuecomment-1484123899
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52038a5e50c2646c3cd8ba0a04c0d87010653dd8.
+I checked in Arch, Debian and Fedora what applications are built with user feedback support and added them as well. drkonqi and labview are apparently not packaged in nixpkgs at all, so I skipped them.
