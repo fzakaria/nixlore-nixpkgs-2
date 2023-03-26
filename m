@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tessen: unstable-2022-08-04 -> 2.2.0
-Date: Sun, 26 Mar 2023 02:31:09 +0000
-Message-ID: <223147.merged.1679797869@nixpkgs.nixlore.dev>
-In-Reply-To: <223147@nixpkgs.nixlore.dev>
-References: <223147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sca2d: init at 0.2.0
+Date: Sun, 26 Mar 2023 02:31:44 +0000
+Message-ID: <223097.c1483976469@nixpkgs.nixlore.dev>
+In-Reply-To: <223097@nixpkgs.nixlore.dev>
+References: <223097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223147
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097#issuecomment-1483976469
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf431f5683ada449cb55b66ef01b896bff62dc22.
+Result of `nixpkgs-review pr 223097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- sca2d
+- sca2d.dist
