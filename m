@@ -1,39 +1,84 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-4 -> 7.1.1-5
-Date: Sun, 26 Mar 2023 17:17:48 +0000
-Message-ID: <223277.patch.e6145346d3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <223277@nixpkgs.nixlore.dev>
-References: <223277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pikepdf: 7.1.1 -> 7.1.2
+Date: Sun, 26 Mar 2023 17:20:17 +0000
+Message-ID: <223174.c1484163166@nixpkgs.nixlore.dev>
+In-Reply-To: <223174@nixpkgs.nixlore.dev>
+References: <223174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223277/commits/e6145346d3a745536a1b79bc983c7fda43e8fdcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223174#issuecomment-1484163166
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-4...7.1.1-5
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 223174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 19f23f804436..0fe4ac64183e 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-4";
-+  version = "7.1.1-5";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-NGtctktlaKIZ3KZUysXBUTHtvAe29RYW3Q4SL6/Eufw=";
-+    hash = "sha256-UR5BHCWaecbSF49IMKP/fE+oVVjMlTK41bKcGMtD+O4=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+  10 packages failed to build:
+
+- buildbot-full (python310Packages.buildbot-full)
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python311Packages.buildbot-full
+- python311Packages.graphite-web
+- python311Packages.graphite-web.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- skytemple
+- skytemple.dist
+
+  53 packages built:
+
+- glaxnimate
+- img2pdf (python310Packages.img2pdf)
+- img2pdf.dist (python310Packages.img2pdf.dist)
+- manga-cli
+- mirage-im
+- ocrmypdf (python310Packages.ocrmypdf)
+- ocrmypdf.dist (python310Packages.ocrmypdf.dist)
+- paperless-ngx
+- pdfarranger
+- pdfarranger.dist
+- printrun
+- printrun.dist
+- python310Packages.buildbot-plugins.badges
+- python310Packages.buildbot-plugins.badges.dist
+- python310Packages.cairocffi
+- python310Packages.cairocffi.dist
+- python310Packages.cairosvg
+- python310Packages.cairosvg.dist
+- python310Packages.graphite-web
+- python310Packages.graphite-web.dist
+- python310Packages.nikola
+- python310Packages.nikola.dist
+- python310Packages.pikepdf
+- python310Packages.pikepdf.dist
+- python310Packages.pygal
+- python310Packages.pygal.dist
+- python310Packages.qtile-extras
+- python310Packages.qtile-extras.dist
+- python310Packages.wavedrom
+- python310Packages.wavedrom.dist
+- python311Packages.buildbot-plugins.badges
+- python311Packages.buildbot-plugins.badges.dist
+- python311Packages.cairocffi
+- python311Packages.cairocffi.dist
+- python311Packages.cairosvg
+- python311Packages.cairosvg.dist
+- python311Packages.img2pdf
+- python311Packages.img2pdf.dist
+- python311Packages.nikola
+- python311Packages.nikola.dist
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist
+- python311Packages.pikepdf
+- python311Packages.pikepdf.dist
+- python311Packages.pygal
+- python311Packages.pygal.dist
+- python311Packages.wavedrom
+- python311Packages.wavedrom.dist
+- qtile
+- streamdeck-ui
+- streamdeck-ui.dist
+- xsser
+- xsser.dist
