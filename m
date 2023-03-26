@@ -1,49 +1,31 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qt6.qtdoc: fix build
-Date: Sun, 26 Mar 2023 16:10:41 +0000
-Message-ID: <223271.patch.a0402498c24a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qtbase-setup-hook: don't use envBuildHostHooks
+Date: Sun, 26 Mar 2023 16:10:42 +0000
+Message-ID: <223271.patch.df8475e78608@nixpkgs.nixlore.dev>
 In-Reply-To: <223271@nixpkgs.nixlore.dev>
 References: <223271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271/commits/a0402498c24a25fb07491308cfb7022dad51141b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271/commits/df8475e7860873715b789d1d1602880fab38b296
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/modules/qtdoc.nix            | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdoc.nix b/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-index cde9af30ab93..004a18f53c78 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdoc.nix
-@@ -1,9 +1,26 @@
- { qtModule
- , qtdeclarative
-+, qtbase
-+, qttools
- }:
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index 0b518ac20f74..9bc68e6cd3d6 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -61,7 +61,7 @@ else # Only set up Qt once.
+             QTTOOLSPATH="${QTTOOLSPATH}${QTTOOLSPATH:+:}$1/libexec"
+         fi
+     }
+-    envBuildHostHooks+=(qtToolsHook)
++    addEnvHooks "$hostOffset" qtToolsHook
  
- qtModule {
-   pname = "qtdoc";
-+  # avoid fix-qt-builtin-paths hook substitute QT_INSTALL_DOCS to qtdoc's path
-+  postPatch = ''
-+    for file in $(grep -rl '$QT_INSTALL_DOCS'); do
-+      substituteInPlace $file \
-+          --replace '$QT_INSTALL_DOCS' "${qtbase}/share/doc"
-+    done
-+  '';
-+  nativeBuildInputs = [ qttools ];
-   qtInputs = [ qtdeclarative ];
-+  cmakeFlags = [
-+    "-DCMAKE_MESSAGE_LOG_LEVEL=STATUS"
-+  ];
-+  dontUseNinjaBuild = true;
-+  buildFlags = [ "docs" ];
-+  dontUseNinjaInstall = true;
-+  installFlags = [ "install_docs" ];
-   outputs = [ "out" ];
- }
+     postPatchMkspecs() {
+         # Prevent this hook from running multiple times
