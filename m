@@ -1,25 +1,21 @@
 From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Sun, 26 Mar 2023 18:46:09 +0000
-Message-ID: <222524.rc1148616687@nixpkgs.nixlore.dev>
+Date: Sun, 26 Mar 2023 18:49:12 +0000
+Message-ID: <222524.rc1148617192@nixpkgs.nixlore.dev>
 In-Reply-To: <222524@nixpkgs.nixlore.dev>
 References: <222524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1148616687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1148617192
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/ounit.nix b/pkgs/development/ocaml-modules/junit/ounit.nix
-> @@ -3,7 +3,9 @@
->  buildDunePackage ({
->    pname = "junit_ounit";
+> diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+> @@ -9,7 +12,7 @@ buildDunePackage rec {
+>    minimumOCamlVersion = "4.06";
 >  
-> -  inherit (junit) src version meta useDune2;
-> +  inherit (junit) src version meta;
-> +
-> +  duneVersion = "3";
+>    # due to cstruct
 
-inherit
+Does this comment make sense anymore?
