@@ -1,15 +1,15 @@
-From: "xel" <xel@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] countryfetch: init at unstable-2022-03-11
-Date: Sun, 26 Mar 2023 07:47:42 +0000
-Message-ID: <222194.c1484022530@nixpkgs.nixlore.dev>
-In-Reply-To: <222194@nixpkgs.nixlore.dev>
-References: <222194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: boppyt -> sefidel
+Date: Sun, 26 Mar 2023 09:41:02 +0000
+Message-ID: <222362.merged.1679823662@nixpkgs.nixlore.dev>
+In-Reply-To: <222362@nixpkgs.nixlore.dev>
+References: <222362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222194#issuecomment-1484022530
-X-GitHub-Login: xel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222362
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 can you kindly take a look for me when you have some time?
+Merged into master as b2a936b40dadd43b8291e5af92fde903efe7b2c8.
