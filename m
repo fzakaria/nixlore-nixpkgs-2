@@ -1,46 +1,88 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Sun, 26 Mar 2023 13:29:37 +0000
-Message-ID: <220373.c1484097117@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: init at 1.15.0
+Date: Sun, 26 Mar 2023 13:48:23 +0000
+Message-ID: <220440.c1484102340@nixpkgs.nixlore.dev>
+In-Reply-To: <220440@nixpkgs.nixlore.dev>
+References: <220440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1484097117
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220440#issuecomment-1484102340
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Could we enable fresh stabilized [sparse-registry](https://github.com/rust-lang/cargo/pull/11224/) for `fetchCargoTarball`? This can dramatically improve the fetching speed if we need a treewide hash update anyway.
-> >
-> >
-> > Do you see this in this PR?
->
-> No? I mean:
->
-> ```diff
-> diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-> index 36ab9316974..6c4f8e3053a 100644
-> --- a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-> +++ b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-> @@ -62,8 +62,13 @@ in stdenv.mkDerivation ({
->      export CARGO_HOME=$(mktemp -d cargo-home.XXX)
->      CARGO_CONFIG=$(mktemp cargo-config.XXXX)
->  
-> -    if [[ -n "$NIX_CRATES_INDEX" ]]; then
->      cat >$CARGO_HOME/config.toml <<EOF
-> +    [registries.crates-io]
-> +    protocol = 'sparse'
-> +    EOF
-> +
-> +    if [[ -n "$NIX_CRATES_INDEX" ]]; then
-> +    cat >>$CARGO_HOME/config.toml <<EOF
->      [source.crates-io]
->      replace-with = 'mirror'
->      [source.mirror]
-> ```
->
-> For `nix build -f . cargo-asm.cargoDeps -vL --rebuild`, sparse registry reduces building (fetching) time from 119.5s to 14.3s for me, which is about 8x speed.
+@bobby285271 idk if there is any plan for the upstream to upgrade to webkitgtk-6.0, but this patch seems to work
 
-Apologies, I meant: do you think I should do this change in this PR? I apologize if it has been taken aggressively. (English language barrier yadayada).
+```diff
+diff --git a/komikku/debug_info.py b/komikku/debug_info.py
+index c72e2efd..834dadbc 100644
+--- a/komikku/debug_info.py
++++ b/komikku/debug_info.py
+@@ -8,7 +8,7 @@ import platform
+ 
+ gi.require_version('Adw', '1')
+ gi.require_version('Gtk', '4.0')
+-gi.require_version('WebKit2', '5.0')
++gi.require_version('WebKit', '6.0')
+ gi.require_version('Soup', '3.0')
+ 
+ from gi.repository import Adw
+@@ -17,7 +17,7 @@ from gi.repository import GLib
+ from gi.repository import Gsk
+ from gi.repository import Gtk
+ from gi.repository import Soup
+-from gi.repository import WebKit2
++from gi.repository import WebKit as WebKit2
+ 
+ from komikku.models.database import VERSION as DB_VERSION
+ from komikku.utils import check_cmdline_tool
+diff --git a/komikku/webview.py b/komikku/webview.py
+index 281a183f..a4b57144 100644
+--- a/komikku/webview.py
++++ b/komikku/webview.py
+@@ -12,13 +12,13 @@ import platform
+ import requests
+ import time
+ 
+-gi.require_version('WebKit2', '5.0')
++gi.require_version('WebKit', '6.0')
+ 
+ from gi.repository import Gio
+ from gi.repository import GLib
+ from gi.repository import GObject
+ from gi.repository import Gtk
+-from gi.repository import WebKit2
++from gi.repository import WebKit as WebKit2
+ 
+ from komikku.servers.exceptions import CfBypassError
+ from komikku.utils import get_cache_dir
+@@ -52,14 +52,13 @@ class Webview(Gtk.ScrolledWindow):
+         self.webkit_webview = WebKit2.WebView()
+         self.set_child(self.webkit_webview)
+ 
+-        self.web_context = self.webkit_webview.get_context()
+-        self.web_context.set_cache_model(WebKit2.CacheModel.DOCUMENT_VIEWER)
+-        self.web_context.set_tls_errors_policy(WebKit2.TLSErrorsPolicy.IGNORE)
+-        self.web_context.get_cookie_manager().set_persistent_storage(
++        self.network_session = self.webkit_webview.get_network_session()
++        self.network_session.set_tls_errors_policy(WebKit2.TLSErrorsPolicy.IGNORE)
++        self.network_session.get_cookie_manager().set_persistent_storage(
+             os.path.join(get_cache_dir(), 'WebKitPersistentStorage.sqlite'),
+             WebKit2.CookiePersistentStorage.SQLITE
+         )
+-        self.web_context.get_cookie_manager().set_accept_policy(WebKit2.CookieAcceptPolicy.ALWAYS)
++        self.network_session.get_cookie_manager().set_accept_policy(WebKit2.CookieAcceptPolicy.ALWAYS)
+ 
+         self.window.stack.add_named(self, 'webview')
+ 
+@@ -239,7 +238,7 @@ def bypass_cf(func):
+                 return
+ 
+             logger.debug(f'{server.id}: Page loaded, getting cookies...')
+-            cookie_manager = webview.web_context.get_cookie_manager()
++            cookie_manager = webview.network_session.get_cookie_manager()
+             cookie_manager.get_cookies(server.base_url, None, on_get_cookies_finish, None)
+ 
+         def on_get_cookies_finish(cookie_manager, result, user_data):
+```
