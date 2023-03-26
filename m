@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] create OCaml team and add to team-list
-Date: Sun, 26 Mar 2023 23:38:18 +0000
-Message-ID: <223314.closed.1679873898@nixpkgs.nixlore.dev>
-In-Reply-To: <223314@nixpkgs.nixlore.dev>
-References: <223314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: prefix version with commit-
+Date: Sun, 26 Mar 2023 23:39:35 +0000
+Message-ID: <223310.c1484276492@nixpkgs.nixlore.dev>
+In-Reply-To: <223310@nixpkgs.nixlore.dev>
+References: <223310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223314
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223310#issuecomment-1484276492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I should know that section pretty well, I once wrote a custom patch for it and the RFC around version parsing.
