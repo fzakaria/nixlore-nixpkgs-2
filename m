@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] vscode-extensions.4ops.terraform: 0.2.1 -> 0.2.5
-Date: Sun, 26 Mar 2023 22:12:19 +0000
-Message-ID: <223308.patch.eb5b44878104@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] vscode-extensions.a5huynh.vscode-ron: 0.9.0 -> 0.10.0
+Date: Sun, 26 Mar 2023 22:12:20 +0000
+Message-ID: <223308.patch.89075a137587@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/eb5b448781049777ed97d7378004ec741373cdb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/89075a1375879cbc87fdd6e4f5c08c60acafe29d
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index a32fa9463187..169e6ec949f8 100644
+index 169e6ec949f8..cec8e548bd7f 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -70,8 +70,8 @@ let
+@@ -83,8 +83,8 @@ let
          mktplcRef = {
-           publisher = "4ops";
-           name = "terraform";
--          version = "0.2.1";
--          sha256 = "196026a89pizj8p0hqdgkyllj2spx2qwpynsaqjq17s8v15vk5dg";
-+          version = "0.2.5";
-+          sha256 = "sha256-y5LljxK8V9Fir9EoG8g9N735gISrlMg3czN21qF/KjI=";
+           name = "vscode-ron";
+           publisher = "a5huynh";
+-          version = "0.9.0";
+-          sha256 = "0d3p50mhqp550fmj662d3xklj14gvzvhszm2hlqvx4h28v222z97";
++          version = "0.10.0";
++          sha256 = "sha256-DmyYE7RHOX/RrbIPYCq/x0l081SzmyBAd7yHSUOPkOA=";
          };
          meta = {
            license = lib.licenses.mit;
