@@ -1,12 +1,12 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] vscode-extensions.golang.go: 0.37.1 -> 0.38.0
-Date: Sun, 26 Mar 2023 22:13:03 +0000
-Message-ID: <223308.patch.91a419f9da3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] vscode-extensions.grapecity.gc-excelviewer: 4.2.55 -> 4.2.56
+Date: Sun, 26 Mar 2023 22:13:04 +0000
+Message-ID: <223308.patch.9810c1b4df3e@nixpkgs.nixlore.dev>
 In-Reply-To: <223308@nixpkgs.nixlore.dev>
 References: <223308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/91a419f9da3b6c405eaf2887e9a536f1a71b5c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223308/commits/9810c1b4df3e6066b30b29d8ea688df79a667098
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index a0789d294b11..fd2ca413fea4 100644
+index fd2ca413fea4..a247831b96d7 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1332,8 +1332,8 @@ let
+@@ -1344,8 +1344,8 @@ let
          mktplcRef = {
-           name = "Go";
-           publisher = "golang";
--          version = "0.37.1";
--          sha256 = "sha256-xOiMVUkcgwkMjYfNzFB3Qhfg26jf5nssaTfw0U+sAX0=";
-+          version = "0.38.0";
-+          sha256 = "sha256-wOWouVz4mE4BzmgQOLQyVWsMadMqeUkFWHnruxStU0Q=";
+           name = "gc-excelviewer";
+           publisher = "grapecity";
+-          version = "4.2.55";
+-          sha256 = "sha256-yHl6ZTGIKOEsqmyeYtgDUhNAN9uRpoFApA7FKkPWW3E=";
++          version = "4.2.56";
++          sha256 = "sha256-lrKkxaqPDouWzDP1uUE4Rgt9mI61jUOi/xZ85A0mnrk=";
          };
          meta = {
-           license = lib.licenses.mit;
+           description = "Edit Excel spreadsheets and CSV files in Visual Studio Code and VS Code for the Web";
