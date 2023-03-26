@@ -1,37 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] nodejs-18_x: 18.14.2 -> 18.15.0
-Date: Sun, 26 Mar 2023 17:31:05 +0000
-Message-ID: <223280.patch.aedb86a06902@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] sphinx-rtd-theme: fix missing docutils for cross compilation
+Date: Sun, 26 Mar 2023 17:31:06 +0000
+Message-ID: <223280.patch.6f2ade381b1a@nixpkgs.nixlore.dev>
 In-Reply-To: <223280@nixpkgs.nixlore.dev>
 References: <223280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/aedb86a06902b166398b1b3b677388b9983ce01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223280/commits/6f2ade381b1a2f3e26f48475b13f7c5336145dd1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v18.15.0
+The tests are disabled when cross compiling. The effect of adding
+pythonRelaxDepsHook to check inputs is that it is skipped when cross
+compiling or when checks are disabled.
 ---
- pkgs/development/web/nodejs/v18.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 766fabc3c9e1..988a4ea5263c 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -9,10 +9,11 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "18.14.2";
--  sha256 = "sha256-+8Nk3SX+4srMDyAz2y2GEV/AdXUxDqDmRAi4Fw0JxoU=";
-+  version = "18.15.0";
-+  sha256 = "sha256-jkTWUBj/lzKEGVwjGGRpoOpAgul+xCAOX1cG1VhNqjc=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
-+    ./revert-arm64-pointer-auth.patch
+diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+index 3ec142f14035..613f19981216 100644
+--- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+@@ -31,9 +31,12 @@ buildPythonPackage rec {
+     sphinxcontrib-jquery
    ];
- }
+ 
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+-    pythonRelaxDepsHook
+     readthedocs-sphinx-ext
+   ];
+ 
