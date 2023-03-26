@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome.mutter: 43.3 -> 43.4
-Date: Sun, 26 Mar 2023 09:51:44 +0000
-Message-ID: <223106.c1484047253@nixpkgs.nixlore.dev>
-In-Reply-To: <223106@nixpkgs.nixlore.dev>
-References: <223106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_=E2=80=9Cmaintainers:_add_Ben_Kuhn=E2=80=9D?=
+Date: Sun, 26 Mar 2023 09:51:56 +0000
+Message-ID: <223178.c1484047280@nixpkgs.nixlore.dev>
+In-Reply-To: <223178@nixpkgs.nixlore.dev>
+References: <223178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223106#issuecomment-1484047253
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223178#issuecomment-1484047280
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think this PR makes gnomeExtensions.easyScreenCast fail to build.  Anyway, I fixed that in https://github.com/NixOS/nixpkgs/pull/223225.
+Please squash the commits and cherry-pick that remaining commit into the PR which need it.
