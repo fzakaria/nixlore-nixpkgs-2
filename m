@@ -1,38 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabula: pin jre version
-Date: Sun, 26 Mar 2023 06:17:02 +0000
-Message-ID: <222581.c1484006620@nixpkgs.nixlore.dev>
-In-Reply-To: <222581@nixpkgs.nixlore.dev>
-References: <222581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
+Date: Sun, 26 Mar 2023 06:18:54 +0000
+Message-ID: <222939.r1357948551@nixpkgs.nixlore.dev>
+In-Reply-To: <222939@nixpkgs.nixlore.dev>
+References: <222939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1484006620
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#pullrequestreview-1357948551
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the first time I have tried to use Tabula. I am on NixOS x86_64.
+Changes requested.
 
-On Sat, 25 Mar 2023, 20:19 Dave Nicponski, ***@***.***> wrote:
+This successfully builds for me on x86_64-linux and aarch64-linux. I did not try the module.
 
-> I am still getting an error in the Web UI:
->
-> (SystemCallError) Unknown error (SystemCallError) - Unknown Error (0) -
-> ./enumerator.jar
->
-> Did this work for you *before* this PR?
-> What platform are you on, also?
->
-> It's possibly that there is more than one runtime problem on some
-> platforms, and this change only fixes one of them.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1483901755>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY3S55OB23LFDSTNBO3W55AMFANCNFSM6AAAAAAWEF5IEU>
-> .
-> You are receiving this because you commented.Message ID:
-> ***@***.***>
->
+This should be rebased such that this PR has the following commits (in this order):
+1. maintainers: add Rory
+2. lib/licenses: add CSL
+3. draupnir: init at 1.81.1 (which adds the package with its update script and adds it to the package lists)
+4. nixos/draupnir: init (which adds the module with the documentation and adds it to the module list)
