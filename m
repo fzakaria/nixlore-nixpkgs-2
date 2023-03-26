@@ -1,18 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
-Date: Sun, 26 Mar 2023 16:41:42 +0000
-Message-ID: <213202.c1484153414@nixpkgs.nixlore.dev>
-In-Reply-To: <213202@nixpkgs.nixlore.dev>
-References: <213202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-ffi: init at 0.9.2 and make possible to build Apache mod_tls with it
+Date: Sun, 26 Mar 2023 21:41:23 +0000
+Message-ID: <213168.rc1148652418@nixpkgs.nixlore.dev>
+In-Reply-To: <213168.patch.ce5b2e3773cc@nixpkgs.nixlore.dev>
+References: <213168@nixpkgs.nixlore.dev> <213168.patch.ce5b2e3773cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1484153414
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213168#discussion_r1148652418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the error messages actually do reference clang-14 but it's not obvious to me how/where that's coming from
+> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+> @@ -2,6 +2,7 @@
+>  , nixosTests
+>  , proxySupport ? true
+>  , sslSupport ? true, openssl
+> +, tlsSupport ? false, rustls-ffi, Foundation
 
-swift seems to build its own llvm/clang from the apple's llvm fork?
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/swift/sources.nix#L10
+I am not super happy with those two option names since ssl and tls are often used interchangeably and openssl so far also had tls support.
