@@ -1,98 +1,40 @@
-From: "cadkin" <cva@siliconslumber.net>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clazy: init at 1.11
-Date: Sun, 26 Mar 2023 14:19:04 +0000
-Message-ID: <223254.patch.40cf55bfff73@nixpkgs.nixlore.dev>
-In-Reply-To: <223254@nixpkgs.nixlore.dev>
-References: <223254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] llvmPackages_git.libcxx: LLVM15 changes and libcxxrt on FreeBSD
+Date: Sun, 26 Mar 2023 14:20:06 +0000
+Message-ID: <223255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254/commits/40cf55bfff73c9f148bd554b7c907bd966c3d9c6
-X-GitHub-Login: cadkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223255
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/clazy/default.nix          | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/clazy/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
-new file mode 100644
-index 000000000000..10c61bf88881
---- /dev/null
-+++ b/pkgs/development/tools/analysis/clazy/default.nix
-@@ -0,0 +1,56 @@
-+{
-+    lib
-+  , stdenv
-+  , fetchFromGitHub
-+  , llvmPackages
-+  , cmake
-+  , makeWrapper
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "clazy";
-+  version = "1.11";
-+
-+  src = fetchFromGitHub {
-+    owner  = "KDE";
-+    repo   = "clazy";
-+    rev    = "v${version}";
-+    sha256 = "sha256-kcl4dUg84fNdizKUS4kpvIKFfajtTRdz+MYUbKcMFvg=";
-+  };
-+
-+  buildInputs = [
-+    llvmPackages.llvm
-+    llvmPackages.libclang
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/clazy \
-+      --suffix PATH               : "${llvmPackages.clang}/bin/"                            \
-+      --suffix CPATH              : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
-+      --suffix CPATH              : "${llvmPackages.clang}/resource-root/include"           \
-+      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libcxx-cxxflags)" \
-+      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
-+      --suffix CPLUS_INCLUDE_PATH : "${llvmPackages.clang}/resource-root/include"
-+
-+    wrapProgram $out/bin/clazy-standalone \
-+      --suffix CPATH              : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
-+      --suffix CPATH              : "${llvmPackages.clang}/resource-root/include"           \
-+      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libcxx-cxxflags)" \
-+      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
-+      --suffix CPLUS_INCLUDE_PATH : "${llvmPackages.clang}/resource-root/include"
-+  '';
-+
-+  meta = {
-+    description = "Qt-oriented static code analyzer based on the Clang framework";
-+    homepage = "https://github.com/KDE/clazy";
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = [ lib.maintainers.cadkin ];
-+    platforms = lib.platforms.linux;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4829aa9227a..7b8bb0b825ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14419,6 +14419,11 @@ with pkgs;
-     inherit (llvmPackages_latest) clang;
-   };
- 
-+  clazy = callPackage ../development/tools/analysis/clazy {
-+    llvmPackages = llvmPackages_latest;
-+    stdenv = llvmPackages_latest.stdenv;
-+  };
-+
-   #Use this instead of stdenv to build with clang
-   clangStdenv = if stdenv.cc.isClang then stdenv else lowPrio llvmPackages.stdenv;
-   clang-sierraHack-stdenv = overrideCC stdenv buildPackages.clang-sierraHack;
+Backport from LLVM15.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223255
+base-commit: 27e517373d27f7aadd8b858af61b1875e16ebea1
