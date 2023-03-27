@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: hide darwin jobs in hydra-report.hs
-Date: Mon, 27 Mar 2023 11:16:13 +0000
-Message-ID: <223042.c1484962348@nixpkgs.nixlore.dev>
-In-Reply-To: <223042@nixpkgs.nixlore.dev>
-References: <223042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: switch to fork
+Date: Mon, 27 Mar 2023 11:17:53 +0000
+Message-ID: <222728.c1484964443@nixpkgs.nixlore.dev>
+In-Reply-To: <222728@nixpkgs.nixlore.dev>
+References: <222728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223042#issuecomment-1484962348
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222728#issuecomment-1484964443
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That does seem odd. Why is that? (or was that?)
-
-It's a implementation detail leaking, really. Aggregate jobs are derivations, so they must have a `system` which they inherit from the Hydra evaluator. I guess we'd need to special case them in `hydra-report.hs` and hide the platform just like the jobset (sort of) does.
+@AndersonTorres any more comments?
