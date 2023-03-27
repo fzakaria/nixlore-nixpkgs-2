@@ -1,32 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kidsan" <Kidsan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-urllib3: 1.26.25.8 -> 1.26.25.9
-Date: Mon, 27 Mar 2023 07:51:53 +0000
-Message-ID: <223356.c1484668293@nixpkgs.nixlore.dev>
-In-Reply-To: <223356@nixpkgs.nixlore.dev>
-References: <223356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kord: 0.4.2 -> 0.5.3
+Date: Mon, 27 Mar 2023 07:55:12 +0000
+Message-ID: <223190.r1358536374@nixpkgs.nixlore.dev>
+In-Reply-To: <223190@nixpkgs.nixlore.dev>
+References: <223190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223356#issuecomment-1484668293
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223190#pullrequestreview-1358536374
+X-GitHub-Login: Kidsan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  14 packages built:
+lgtm
 
-- gphotos-sync
-- gphotos-sync.dist
-- python310Packages.pyarr
-- python310Packages.pyarr.dist
-- python310Packages.types-requests
-- python310Packages.types-requests.dist
-- python310Packages.types-urllib3
-- python310Packages.types-urllib3.dist
-- python311Packages.pyarr
-- python311Packages.pyarr.dist
-- python311Packages.types-requests
-- python311Packages.types-requests.dist
-- python311Packages.types-urllib3
-- python311Packages.types-urllib3.dist
+Reviewed-by: Kidsan <Kidsan@users.noreply.github.com>
