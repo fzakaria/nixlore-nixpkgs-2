@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 0.53.1 -> 0.54.0
-Date: Mon, 27 Mar 2023 00:41:34 +0000
-Message-ID: <223226.merged.1679877694@nixpkgs.nixlore.dev>
-In-Reply-To: <223226@nixpkgs.nixlore.dev>
-References: <223226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jja: init at 0.3.2
+Date: Mon, 27 Mar 2023 00:42:14 +0000
+Message-ID: <223263.c1484307619@nixpkgs.nixlore.dev>
+In-Reply-To: <223263@nixpkgs.nixlore.dev>
+References: <223263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223263#issuecomment-1484307619
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40313ea6f9e029a531b9e8a1bfb6127e4ef2f4a2.
+Result of `nixpkgs-review pr 223263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jja
