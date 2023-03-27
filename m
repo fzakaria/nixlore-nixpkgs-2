@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: open-hexagon
-Date: Mon, 27 Mar 2023 08:38:58 +0000
-Message-ID: <223292.c1484737477@nixpkgs.nixlore.dev>
-In-Reply-To: <223292@nixpkgs.nixlore.dev>
-References: <223292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/synapse: fix path
+Date: Mon, 27 Mar 2023 08:43:25 +0000
+Message-ID: <223294.merged.1679906605@nixpkgs.nixlore.dev>
+In-Reply-To: <223294@nixpkgs.nixlore.dev>
+References: <223294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223292#issuecomment-1484737477
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223294
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed it.
+Merged into master as 3351d1bdb280c9b3fc437bf2842ef78edd51d79c.
