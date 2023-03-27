@@ -1,17 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: make it compatible again with 6.2.8 and potentially 6.3
-Date: Mon, 27 Mar 2023 10:33:42 +0000
-Message-ID: <222946.c1484903981@nixpkgs.nixlore.dev>
-In-Reply-To: <222946@nixpkgs.nixlore.dev>
-References: <222946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuba: init at 0.1.0
+Date: Mon, 27 Mar 2023 10:58:20 +0000
+Message-ID: <222721.rc1149143624@nixpkgs.nixlore.dev>
+In-Reply-To: <222721.patch.2b01458e66af@nixpkgs.nixlore.dev>
+References: <222721@nixpkgs.nixlore.dev> <222721.patch.2b01458e66af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222946#issuecomment-1484903981
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222721#discussion_r1149143624
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius I got an issue trying to load this. systemd Stage 1 says: `Invalid  ELF Header` (maybe the word "magic") was in there too along with `zfs modules are not loaded`. Is there anything else that would have changed?
+> diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    vala
+> +    python3
+> +    wrapGAppsHook
 
-Reference: I have ZFS root with vfat boot partition that includes the decryption key for the encrypted pool for ZFS. An older commit with 6.1.x worked, but pulling more recently even the 6.1.x doesn't work. Rolling back so far has worked.
+Use wrapGAppsHook4 instead?
