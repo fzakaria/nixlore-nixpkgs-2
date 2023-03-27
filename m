@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Mon, 27 Mar 2023 10:31:35 +0000
-Message-ID: <215905.rc1149115506@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 15:11:14 +0000
+Message-ID: <215905.rc1149401307@nixpkgs.nixlore.dev>
 In-Reply-To: <215905.rc1131161967@nixpkgs.nixlore.dev>
 References: <215905@nixpkgs.nixlore.dev> <215905.rc1131161967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1149115506
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1149401307
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    preConfigure = ''
 
-That means that our cargo.lock is out of date and needs to be fixed, too.
+`buildRustPackage` take the `Cargo.lock` from upstream, so the problem is there?
