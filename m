@@ -1,43 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-pytz: 2022.7.1.2 -> 2023.2.0.0
-Date: Mon, 27 Mar 2023 07:51:47 +0000
-Message-ID: <223357.c1484668196@nixpkgs.nixlore.dev>
-In-Reply-To: <223357@nixpkgs.nixlore.dev>
-References: <223357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-urllib3: 1.26.25.8 -> 1.26.25.9
+Date: Mon, 27 Mar 2023 07:51:53 +0000
+Message-ID: <223356.c1484668293@nixpkgs.nixlore.dev>
+In-Reply-To: <223356@nixpkgs.nixlore.dev>
+References: <223356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223357#issuecomment-1484668196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223356#issuecomment-1484668293
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 223356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages failed to build:
+  14 packages built:
 
-- openai-full
-- openai-full.dist
-- python310Packages.pandas-stubs
-- python310Packages.pandas-stubs.dist
-
-  18 packages built:
-
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.simplisafe
-- python310Packages.aioridwell
-- python310Packages.aioridwell.dist
-- python310Packages.django-stubs
-- python310Packages.django-stubs.dist
-- python310Packages.simplisafe-python
-- python310Packages.simplisafe-python.dist
-- python310Packages.types-pytz
-- python310Packages.types-pytz.dist
-- python311Packages.aioridwell
-- python311Packages.aioridwell.dist
-- python311Packages.django-stubs
-- python311Packages.django-stubs.dist
-- python311Packages.simplisafe-python
-- python311Packages.simplisafe-python.dist
-- python311Packages.types-pytz
-- python311Packages.types-pytz.dist
+- gphotos-sync
+- gphotos-sync.dist
+- python310Packages.pyarr
+- python310Packages.pyarr.dist
+- python310Packages.types-requests
+- python310Packages.types-requests.dist
+- python310Packages.types-urllib3
+- python310Packages.types-urllib3.dist
+- python311Packages.pyarr
+- python311Packages.pyarr.dist
+- python311Packages.types-requests
+- python311Packages.types-requests.dist
+- python311Packages.types-urllib3
+- python311Packages.types-urllib3.dist
