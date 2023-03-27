@@ -1,48 +1,44 @@
-From: "jorisvandijk" <jorisvandijk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to use the GitHub Copilot plugin in Rider
-Date: Mon, 27 Mar 2023 13:55:54 +0000
-Message-ID: <223399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra_unstable: 2022-12-23 -> 2023-03-27
+Date: Mon, 27 Mar 2023 13:57:55 +0000
+Message-ID: <223400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399
-X-GitHub-Login: jorisvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223400
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm unable to use the Copilot plugin in Rider as it won't let me log in and throws the following error:
+Diff: https://github.com/NixOS/hydra/compare/f48f00ee6d5727ae3e488cbf9ce157460853fea8...082495e34e094cae1eb49dbfc5648938e23c6355
+Notable Changes:
+- Update Nix to 2.13
+- Drop unused IndexBuildOutputsOnPath index
+- Use new Google for Web signin
 
-*"Failed to initiate the GitHub login process. Please try again."*
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-I am following the steps as provided in the [official documentation](https://docs.github.com/en/copilot/getting-started-with-github-copilot/getting-started-with-github-copilot-in-a-jetbrains-ide).
+###### Things done
 
-### Expected behavior
-I would expect it to open a webbrowser and let me connect the GitHub account to Rider.
-
-### Screenshots
-![Screenshot of the error in Rider](https://i.imgur.com/UqIAuw7.png)
-
-### Additional context
-I can manually connect my GitHub account in the settings in Rider, but that is apparently not enough for the Copilot plugin.
-
-### Notify maintainers
-@raphaelr 
-
-### Metadata
-```
- ~ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.8, NixOS, 22.11 (Raccoon), 22.11.3339.da26ae9f6ce`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(joris): `"home-manager-22.11.tar.gz"`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223399
+GitHub: https://github.com/NixOS/nixpkgs/pull/223400
+base-commit: fc7d893822019634c369c94fba3e9a96d4a198fe
