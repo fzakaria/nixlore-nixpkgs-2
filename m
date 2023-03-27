@@ -1,23 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Mon, 27 Mar 2023 08:00:28 +0000
-Message-ID: <222524.rc1148930401@nixpkgs.nixlore.dev>
-In-Reply-To: <222524.rc1148615863@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev> <222524.rc1148615863@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 08:41:47 +0000
+Message-ID: <222524.rc1148980193@nixpkgs.nixlore.dev>
+In-Reply-To: <222524@nixpkgs.nixlore.dev>
+References: <222524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1148930401
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1148980193
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -3,7 +3,7 @@
->  { pname, version, nativeBuildInputs ? [], enableParallelBuilding ? true, ... }@args:
+> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
+> @@ -1,17 +1,17 @@
+> [...]
 >  
->  let Dune =
-> -  let dune-version = args . duneVersion or (if args.useDune2 or true then "2" else "1"); in
-> +  let dune-version = args . duneVersion or (if args.useDune2 or true then "3" else "1"); in
+>  buildDunePackage rec {
+>    pname = "dune-configurator";
+>  
+>    duneVersion = "3";
+>  
+> -  inherit (dune_3) src version patches;
+> +  inherit (dune_2) src version;
 
-I should mark this as draft because I'm playing around a bit with moving things over to dune 3...
+Why downgrade this?
