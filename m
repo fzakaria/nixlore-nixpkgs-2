@@ -1,18 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginxQuic: 3be953161026 -> 0af598651e33
-Date: Mon, 27 Mar 2023 08:31:15 +0000
-Message-ID: <207248.c1484726584@nixpkgs.nixlore.dev>
-In-Reply-To: <207248@nixpkgs.nixlore.dev>
-References: <207248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Mon, 27 Mar 2023 09:55:37 +0000
+Message-ID: <207194.rc1149074457@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.rc1148684842@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.rc1148684842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207248#issuecomment-1484726584
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1149074457
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update QUIC configuration. Fixed warning message:
-```
-nginx[59371]: nginx: [warn] the "http3" parameter is deprecated, use "quic" parameter instead in /etc/nginx/nginx.conf:587
-```
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -0,0 +1,472 @@
+> [...]
+> +
+> +      database = {
+> +        createLocally = mkEnableOption
+> +          (lib.mdDoc "a local database using UNIX socket authentication") // {
+> +            default = true;
+> +          };
+> +        automaticMigrations = mkEnableOption
+> +          (lib.mdDoc "automatic migrations for database schema and data");
+
+Subsequent updates of the server won't run the migrations automatically, the server will potentially fail because of a migration check and an admin has to intervene to do migrations reading the required release notes.
