@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpd: 2.3.1 -> 2.3.3
-Date: Sun, 26 Mar 2023 18:19:57 +0000
-Message-ID: <216024.closed.1679854797@nixpkgs.nixlore.dev>
-In-Reply-To: <216024@nixpkgs.nixlore.dev>
-References: <216024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
+Date: Mon, 27 Mar 2023 01:20:40 +0000
+Message-ID: <215905.c1484328117@nixpkgs.nixlore.dev>
+In-Reply-To: <215905@nixpkgs.nixlore.dev>
+References: <215905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#issuecomment-1484328117
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1998
