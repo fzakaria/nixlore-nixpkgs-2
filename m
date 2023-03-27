@@ -1,41 +1,71 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis.praga@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Kent: add headers to the package
-Date: Mon, 27 Mar 2023 15:10:59 +0000
-Message-ID: <223411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kent: package headers too.
+Date: Mon, 27 Mar 2023 15:11:00 +0000
+Message-ID: <223411.patch.e027a5d8368a@nixpkgs.nixlore.dev>
+In-Reply-To: <223411@nixpkgs.nixlore.dev>
+References: <223411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223411/commits/e027a5d8368a053e23115de421ac7d273509fd2a
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-For the perl package BioBigFile (PR currently reviewed), we need the headers files of kent.
-This PR fixes that. In order to build latest kent (404), **#206991 should be accepted before hand** (reviewed and ready to be merged !)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is needed for perlPackages.BioBigFile.
+Removing NIX_BUILD_TOP.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223411
-base-commit: 11fc1f224f53576457787d6c68ae192a0c26f279
+ .../science/biology/kent/default.nix          | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
+index a41cdfc5dee4..f1e891bb85aa 100644
+--- a/pkgs/applications/science/biology/kent/default.nix
++++ b/pkgs/applications/science/biology/kent/default.nix
+@@ -43,22 +43,22 @@ stdenv.mkDerivation rec {
+     export CFLAGS="-fPIC"
+     export MYSQLINC=$(mysql_config --include | sed -e 's/^-I//g')
+     export MYSQLLIBS=$(mysql_config --libs)
+-    export DESTBINDIR=$NIX_BUILD_TOP/bin
+-    export HOME=$NIX_BUILD_TOP
++    export HOME=$TMPDIR
++    export DESTBINDIR=$HOME/bin
++
++    mkdir -p $HOME/lib $HOME/bin/x86_64
+ 
+     cd ./src
+     chmod +x ./checkUmask.sh
+     ./checkUmask.sh
+ 
+-    mkdir -p $NIX_BUILD_TOP/lib
+-    mkdir -p $NIX_BUILD_TOP/bin/x86_64
+-
+     make libs
+     cd jkOwnLib
+     make
+ 
+-    cp ../lib/x86_64/jkOwnLib.a $NIX_BUILD_TOP/lib
+-    cp ../lib/x86_64/jkweb.a $NIX_BUILD_TOP/lib
++    cp ../lib/x86_64/jkOwnLib.a $HOME/lib
++    cp ../lib/x86_64/jkweb.a $HOME/lib
++    cp -r ../inc  $HOME/
+ 
+     cd ../utils
+     make
+@@ -69,11 +69,11 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+-    mkdir -p $out/lib
+-    cp $NIX_BUILD_TOP/lib/jkOwnLib.a $out/lib
+-    cp $NIX_BUILD_TOP/lib/jkweb.a $out/lib
+-    cp $NIX_BUILD_TOP/bin/x86_64/* $out/bin
++    mkdir -p $out/bin $out/lib $out/inc
++    cp $HOME/lib/jkOwnLib.a $out/lib
++    cp $HOME/lib/jkweb.a $out/lib
++    cp $HOME/bin/x86_64/* $out/bin
++    cp -r $HOME/inc/* $out/inc/
+ 
+     runHook postInstall
+   '';
