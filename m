@@ -1,28 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Mon, 27 Mar 2023 00:28:17 +0000
-Message-ID: <221862.rc1148683288@nixpkgs.nixlore.dev>
-In-Reply-To: <221862.rc1147434848@nixpkgs.nixlore.dev>
-References: <221862@nixpkgs.nixlore.dev> <221862.rc1147434848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
+Date: Mon, 27 Mar 2023 08:33:33 +0000
+Message-ID: <221851.rc1148969265@nixpkgs.nixlore.dev>
+In-Reply-To: <221851.rc1148096106@nixpkgs.nixlore.dev>
+References: <221851@nixpkgs.nixlore.dev> <221851.rc1148096106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1148683288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1148969265
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
-> @@ -0,0 +1,180 @@
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -99,6 +114,13 @@ let
 > [...]
-> +  hunspellTargetDirs = "$out/opt/Pulsar/resources/app.asar.unpacked/node_modules/spellchecker/vendor/hunspell_dictionaries";
-> +  hunspellCopyCommands = lib.concatMapStringsSep "\n" (lang: "cp -r ${lang}/* ${hunspellTargetDirs};") hunspellDirs;
-> +in
-> +stdenv.mkDerivation rec {
-> +  inherit pname version;
 > +
-> +  src = with sourcesPath; fetchzip {
-> +    url = "https://github.com/${owner}/${pname}/releases/download/v${version}/${tarname}";
+> +      ${lib.optionalString jitSupport ''
+> +        # Force lookup of jit stuff in $out instead of $lib
+> +        substituteInPlace src/backend/jit/jit.c --replace pkglib_path \"$out/lib\"
+> +        substituteInPlace src/backend/jit/llvm/llvmjit.c --replace pkglib_path \"$out/lib\"
+> +        substituteInPlace src/backend/jit/llvm/llvmjit_inline.cpp --replace pkglib_path \"$out/lib\"
+> +      ''}
+>      '';
 
-Who would want to reuse this?
-Right now I can't just click on the link to look things up on my own and make reviews more meaningful and faster.
+Sorry, my mistake! I confused this suggestion with the isDarwin-part below (where concatenation doesn't make sense).
+
+In fact I already fixed this and because we don't have any trailing newlines in the drv here (in the previous version there was always one newline at the end of `postPatch` which caused a rebuild of the non-JIT packages on this branch which is why this used to point against staging), we actually saved some rebuilds (that's why this PR points to master again).
