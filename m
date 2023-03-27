@@ -1,29 +1,25 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Sat, 25 Mar 2023 01:00:19 +0000
-Message-ID: <169116.rc1148192553@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.762b69f2ff4a@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.762b69f2ff4a@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 19:58:45 +0000
+Message-ID: <169116.rc1149731660@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1148136738@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1148136738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1148192553
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1149731660
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
-> @@ -78,14 +78,14 @@ in
-> [...]
->    make-initrd-ng "$contentsPath" ./root
->    mkdir "$out"
->    (cd root && find * .[^.*] -exec touch -h -d '@1' '{}' +)
->    for PREP in $prepend; do
->      cat $PREP >> $out/initrd
->    done
-> -  (cd root && find * .[^.*] -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
-> +  (cd root && find . -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2077,6 +2077,26 @@ let
+>        ];
+>        kernelModules = [ "af_packet" ];
+>  
+> +      systemd.services.nixos-flush-networkd = mkIf config.boot.initrd.network.flushBeforeStage2 {
+> +        description = "Flush Network Configuration";
+> +        wantedBy = ["initrd.target"];
+> +        after = ["systemd-networkd.service" "dbus.socket" "dbus.service"];
 
-This looks like a simplification to me so I'm just wondering whether it is intended that the new command includes an extra output `.` compared to the replaced command (no `-mindepth 1`).
-
-Also [this](https://unix.stackexchange.com/questions/453127) might be an interesting related note. Not sure if applicable here.
+@oddlama whether or not the unit is stopped isn't the issue. The issue is whether it's stopped *before* `initrd-switch-root.target` is reached. When systemd isolates a unit, it *does* take the stop action on all units that aren't wanted by the unit being isolated, but that doesn't mean they'll be stopped *first*. They may end up being stopped after the unit being isolated has been started. But if there's any ordering at all between the stopping unit and the starting unit, then the stopping unit stopped first.
