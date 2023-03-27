@@ -1,46 +1,889 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authelia: move module under security and minor fixes
-Date: Mon, 27 Mar 2023 13:32:27 +0000
-Message-ID: <223388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authelia: move module under security and minor fixes
+Date: Mon, 27 Mar 2023 13:32:28 +0000
+Message-ID: <223388.patch.9b60eef4bdcb@nixpkgs.nixlore.dev>
+In-Reply-To: <223388@nixpkgs.nixlore.dev>
+References: <223388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223388/commits/9b60eef4bdcb63b0a51e260d6fec79ff53f9d67b
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Finishing off #180469
-
-Moved authelia to modules services security category
 Fixed test access to lib
 Added nixos test to passthru
-
-cc: @AndersonTorres @mweinelt @RaitoBezarius
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223388
-base-commit: fc7d893822019634c369c94fba3e9a96d4a198fe
+ nixos/modules/module-list.nix                 |   2 +-
+ nixos/modules/services/security/authelia.nix  | 401 ++++++++++++++++++
+ .../modules/services/web-servers/authelia.nix | 401 ------------------
+ nixos/tests/authelia.nix                      |   2 +-
+ pkgs/servers/authelia/default.nix             |   3 +-
+ 5 files changed, 405 insertions(+), 404 deletions(-)
+ create mode 100644 nixos/modules/services/security/authelia.nix
+ delete mode 100644 nixos/modules/services/web-servers/authelia.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 23ffb81b6a4e..abd88d285a99 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1063,6 +1063,7 @@
+   ./services/search/opensearch.nix
+   ./services/search/qdrant.nix
+   ./services/security/aesmd.nix
++  ./services/security/authelia.nix
+   ./services/security/certmgr.nix
+   ./services/security/cfssl.nix
+   ./services/security/clamav.nix
+@@ -1210,7 +1211,6 @@
+   ./services/web-apps/zabbix.nix
+   ./services/web-servers/agate.nix
+   ./services/web-servers/apache-httpd/default.nix
+-  ./services/web-servers/authelia.nix
+   ./services/web-servers/caddy/default.nix
+   ./services/web-servers/darkhttpd.nix
+   ./services/web-servers/fcgiwrap.nix
+diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
+new file mode 100644
+index 000000000000..143c441c7e15
+--- /dev/null
++++ b/nixos/modules/services/security/authelia.nix
+@@ -0,0 +1,401 @@
++{ lib
++, pkgs
++, config
++, ...
++}:
++
++let
++  cfg = config.services.authelia;
++
++  format = pkgs.formats.yaml { };
++  configFile = format.generate "config.yml" cfg.settings;
++
++  autheliaOpts = with lib; { name, ... }: {
++    options = {
++      enable = mkEnableOption (mdDoc "Authelia instance");
++
++      name = mkOption {
++        type = types.str;
++        default = name;
++        description = mdDoc ''
++          Name is used as a suffix for the service name, user, and group.
++          By default it takes the value you use for `<instance>` in:
++          {option}`services.authelia.<instance>`
++        '';
++      };
++
++      package = mkOption {
++        default = pkgs.authelia;
++        type = types.package;
++        defaultText = literalExpression "pkgs.authelia";
++        description = mdDoc "Authelia derivation to use.";
++      };
++
++      user = mkOption {
++        default = "authelia-${name}";
++        type = types.str;
++        description = mdDoc "The name of the user for this authelia instance.";
++      };
++
++      group = mkOption {
++        default = "authelia-${name}";
++        type = types.str;
++        description = mdDoc "The name of the group for this authelia instance.";
++      };
++
++      secrets = mkOption {
++        description = mdDoc ''
++          It is recommended you keep your secrets separate from the configuration.
++          It's especially important to keep the raw secrets out of your nix configuration,
++          as the values will be preserved in your nix store.
++          This attribute allows you to configure the location of secret files to be loaded at runtime.
++
++          https://www.authelia.com/configuration/methods/secrets/
++        '';
++        default = { };
++        type = types.submodule {
++          options = {
++            manual = mkOption {
++              default = false;
++              example = true;
++              description = mdDoc ''
++                Configuring authelia's secret files via the secrets attribute set
++                is intended to be convenient and help catch cases where values are required
++                to run at all.
++                If a user wants to set these values themselves and bypass the validation they can set this value to true.
++              '';
++              type = types.bool;
++            };
++
++            # required
++            jwtSecretFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc ''
++                Path to your JWT secret used during identity verificaiton.
++              '';
++            };
++
++            oidcIssuerPrivateKeyFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc ''
++                Path to your private key file used to encrypt OIDC JWTs.
++              '';
++            };
++
++            oidcHmacSecretFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc ''
++                Path to your HMAC secret used to sign OIDC JWTs.
++              '';
++            };
++
++            sessionSecretFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc ''
++                Path to your session secret. Only used when redis is used as session storage.
++              '';
++            };
++
++            # required
++            storageEncryptionKeyFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc ''
++                Path to your storage encryption key.
++              '';
++            };
++          };
++        };
++      };
++
++      environmentVariables = mkOption {
++        type = types.attrsOf types.str;
++        description = mdDoc ''
++          Additional environment variables to provide to authelia.
++          If you are providing secrets please consider the options under {option}`services.authelia.<instance>.secrets`
++          or make sure you use the `_FILE` suffix.
++          If you provide the raw secret rather than the location of a secret file that secret will be preserved in the nix store.
++          For more details: https://www.authelia.com/configuration/methods/secrets/
++        '';
++        default = { };
++      };
++
++      settings = mkOption {
++        description = mdDoc ''
++          Your Authelia config.yml as a Nix attribute set.
++          There are several values that are defined and documented in nix such as `default_2fa_method`,
++          but additional items can also be included.
++
++          https://github.com/authelia/authelia/blob/master/config.template.yml
++        '';
++        default = { };
++        example = ''
++          {
++            theme = "light";
++            default_2fa_method = "totp";
++            log.level = "debug";
++            server.disable_healthcheck = true;
++          }
++        '';
++        type = types.submodule {
++          freeformType = format.type;
++          options = {
++            theme = mkOption {
++              type = types.enum [ "light" "dark" "grey" "auto" ];
++              default = "light";
++              example = "dark";
++              description = mdDoc "The theme to display.";
++            };
++
++            default_2fa_method = mkOption {
++              type = types.enum [ "" "totp" "webauthn" "mobile_push" ];
++              default = "";
++              example = "webauthn";
++              description = mdDoc ''
++                Default 2FA method for new users and fallback for preferred but disabled methods.
++              '';
++            };
++
++            server = {
++              host = mkOption {
++                type = types.str;
++                default = "localhost";
++                example = "0.0.0.0";
++                description = mdDoc "The address to listen on.";
++              };
++
++              port = mkOption {
++                type = types.port;
++                default = 9091;
++                description = mdDoc "The port to listen on.";
++              };
++            };
++
++            log = {
++              level = mkOption {
++                type = types.enum [ "info" "debug" "trace" ];
++                default = "debug";
++                example = "info";
++                description = mdDoc "Level of verbosity for logs: info, debug, trace.";
++              };
++
++              format = mkOption {
++                type = types.enum [ "json" "text" ];
++                default = "json";
++                example = "text";
++                description = mdDoc "Format the logs are written as.";
++              };
++
++              file_path = mkOption {
++                type = types.nullOr types.path;
++                default = null;
++                example = "/var/log/authelia/authelia.log";
++                description = mdDoc "File path where the logs will be written. If not set logs are written to stdout.";
++              };
++
++              keep_stdout = mkOption {
++                type = types.bool;
++                default = false;
++                example = true;
++                description = mdDoc "Whether to also log to stdout when a `file_path` is defined.";
++              };
++            };
++
++            telemetry = {
++              metrics = {
++                enabled = mkOption {
++                  type = types.bool;
++                  default = false;
++                  example = true;
++                  description = mdDoc "Enable Metrics.";
++                };
++
++                address = mkOption {
++                  type = types.str;
++                  default = "tcp://127.0.0.1:9959";
++                  example = "tcp://0.0.0.0:8888";
++                  description = mdDoc "The address to listen on for metrics. This should be on a different port to the main `server.port` value.";
++                };
++              };
++            };
++          };
++        };
++      };
++
++      settingsFiles = mkOption {
++        type = types.listOf types.path;
++        default = [ ];
++        example = [ "/etc/authelia/config.yml" "/etc/authelia/access-control.yml" "/etc/authelia/config/" ];
++        description = mdDoc ''
++          Here you can provide authelia with configuration files or directories.
++          It is possible to give authelia multiple files and use the nix generated configuration
++          file set via {option}`services.authelia.<instance>.settings`.
++        '';
++      };
++    };
++  };
++in
++{
++  options.services.authelia.instances = with lib; mkOption {
++    default = { };
++    type = types.attrsOf (types.submodule autheliaOpts);
++    description = mdDoc ''
++      Multi-domain protection currently requires multiple instances of Authelia.
++      If you don't require multiple instances of Authelia you can define just the one.
++
++      https://www.authelia.com/roadmap/active/multi-domain-protection/
++    '';
++    example = ''
++      {
++        main = {
++          enable = true;
++          secrets.storageEncryptionKeyFile = "/etc/authelia/storageEncryptionKeyFile";
++          secrets.jwtSecretFile = "/etc/authelia/jwtSecretFile";
++          settings = {
++            theme = "light";
++            default_2fa_method = "totp";
++            log.level = "debug";
++            server.disable_healthcheck = true;
++          };
++        };
++        preprod = {
++          enable = false;
++          secrets.storageEncryptionKeyFile = "/mnt/pre-prod/authelia/storageEncryptionKeyFile";
++          secrets.jwtSecretFile = "/mnt/pre-prod/jwtSecretFile";
++          settings = {
++            theme = "dark";
++            default_2fa_method = "webauthn";
++            server.host = "0.0.0.0";
++          };
++        };
++        test.enable = true;
++        test.secrets.manual = true;
++        test.settings.theme = "grey";
++        test.settings.server.disable_healthcheck = true;
++        test.settingsFiles = [ "/mnt/test/authelia" "/mnt/test-authelia.conf" ];
++        };
++      }
++    '';
++  };
++
++  config =
++    let
++      mkInstanceServiceConfig = instance:
++        let
++          execCommand = "${instance.package}/bin/authelia";
++          configFile = format.generate "config.yml" instance.settings;
++          configArg = "--config ${builtins.concatStringsSep "," (lib.concatLists [[configFile] instance.settingsFiles])}";
++        in
++        {
++          description = "Authelia authentication and authorization server";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network.target" ];
++          environment =
++            (lib.filterAttrs (_: v: v != null) {
++              AUTHELIA_JWT_SECRET_FILE = instance.secrets.jwtSecretFile;
++              AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE = instance.secrets.storageEncryptionKeyFile;
++              AUTHELIA_SESSION_SECRET_FILE = instance.secrets.sessionSecretFile;
++              AUTHELIA_IDENTITY_PROVIDERS_OIDC_ISSUER_PRIVATE_KEY_FILE = instance.secrets.oidcIssuerPrivateKeyFile;
++              AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE = instance.secrets.oidcHmacSecretFile;
++            })
++            // instance.environmentVariables;
++
++          preStart = "${execCommand} ${configArg} validate-config";
++          serviceConfig = {
++            User = instance.user;
++            Group = instance.group;
++            ExecStart = "${execCommand} ${configArg}";
++            Restart = "always";
++            RestartSec = "5s";
++            StateDirectory = "authelia-${instance.name}";
++            StateDirectoryMode = "0700";
++
++            # Security options:
++            AmbientCapabilities = "";
++            CapabilityBoundingSet = "";
++            DeviceAllow = "";
++            LockPersonality = true;
++            MemoryDenyWriteExecute = true;
++            NoNewPrivileges = true;
++
++            PrivateTmp = true;
++            PrivateDevices = true;
++            PrivateUsers = true;
++
++            ProtectClock = true;
++            ProtectControlGroups = true;
++            ProtectHome = "read-only";
++            ProtectHostname = true;
++            ProtectKernelLogs = true;
++            ProtectKernelModules = true;
++            ProtectKernelTunables = true;
++            ProtectProc = "noaccess";
++            ProtectSystem = "strict";
++
++            RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++            RestrictNamespaces = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++
++            SystemCallArchitectures = "native";
++            SystemCallErrorNumber = "EPERM";
++            SystemCallFilter = [
++              "@system-service"
++              "~@cpu-emulation"
++              "~@debug"
++              "~@keyring"
++              "~@memlock"
++              "~@obsolete"
++              "~@privileged"
++              "~@setuid"
++            ];
++          };
++        };
++      mkInstanceUsersConfig = instance: {
++        groups."authelia-${instance.name}" =
++          lib.mkIf (instance.group == "authelia-${instance.name}") {
++            name = "authelia-${instance.name}";
++          };
++        users."authelia-${instance.name}" =
++          lib.mkIf (instance.user == "authelia-${instance.name}") {
++            name = "authelia-${instance.name}";
++            isSystemUser = true;
++            group = instance.group;
++          };
++      };
++      instances = lib.attrValues cfg.instances;
++    in
++    {
++      assertions = lib.flatten (lib.flip lib.mapAttrsToList cfg.instances (name: instance:
++        [
++          {
++            assertion = instance.secrets.manual || (instance.secrets.jwtSecretFile != null && instance.secrets.storageEncryptionKeyFile != null);
++            message = ''
++              Authelia requires a JWT Secret and a Storage Encryption Key to work.
++              Either set them like so:
++              services.authelia.${name}.secrets.jwtSecretFile = /my/path/to/jwtsecret;
++              services.authelia.${name}.secrets.storageEncryptionKeyFile = /my/path/to/encryptionkey;
++              Or set services.authelia.${name}.secrets.manual = true and provide them yourself via
++              environmentVariables or settingsFiles.
++              Do not include raw secrets in nix settings.
++            '';
++          }
++        ]
++      ));
++
++      systemd.services = lib.mkMerge
++        (map
++          (instance: lib.mkIf instance.enable {
++            "authelia-${instance.name}" = mkInstanceServiceConfig instance;
++          })
++          instances);
++      users = lib.mkMerge
++        (map
++          (instance: lib.mkIf instance.enable (mkInstanceUsersConfig instance))
++          instances);
++    };
++}
+diff --git a/nixos/modules/services/web-servers/authelia.nix b/nixos/modules/services/web-servers/authelia.nix
+deleted file mode 100644
+index 143c441c7e15..000000000000
+--- a/nixos/modules/services/web-servers/authelia.nix
++++ /dev/null
+@@ -1,401 +0,0 @@
+-{ lib
+-, pkgs
+-, config
+-, ...
+-}:
+-
+-let
+-  cfg = config.services.authelia;
+-
+-  format = pkgs.formats.yaml { };
+-  configFile = format.generate "config.yml" cfg.settings;
+-
+-  autheliaOpts = with lib; { name, ... }: {
+-    options = {
+-      enable = mkEnableOption (mdDoc "Authelia instance");
+-
+-      name = mkOption {
+-        type = types.str;
+-        default = name;
+-        description = mdDoc ''
+-          Name is used as a suffix for the service name, user, and group.
+-          By default it takes the value you use for `<instance>` in:
+-          {option}`services.authelia.<instance>`
+-        '';
+-      };
+-
+-      package = mkOption {
+-        default = pkgs.authelia;
+-        type = types.package;
+-        defaultText = literalExpression "pkgs.authelia";
+-        description = mdDoc "Authelia derivation to use.";
+-      };
+-
+-      user = mkOption {
+-        default = "authelia-${name}";
+-        type = types.str;
+-        description = mdDoc "The name of the user for this authelia instance.";
+-      };
+-
+-      group = mkOption {
+-        default = "authelia-${name}";
+-        type = types.str;
+-        description = mdDoc "The name of the group for this authelia instance.";
+-      };
+-
+-      secrets = mkOption {
+-        description = mdDoc ''
+-          It is recommended you keep your secrets separate from the configuration.
+-          It's especially important to keep the raw secrets out of your nix configuration,
+-          as the values will be preserved in your nix store.
+-          This attribute allows you to configure the location of secret files to be loaded at runtime.
+-
+-          https://www.authelia.com/configuration/methods/secrets/
+-        '';
+-        default = { };
+-        type = types.submodule {
+-          options = {
+-            manual = mkOption {
+-              default = false;
+-              example = true;
+-              description = mdDoc ''
+-                Configuring authelia's secret files via the secrets attribute set
+-                is intended to be convenient and help catch cases where values are required
+-                to run at all.
+-                If a user wants to set these values themselves and bypass the validation they can set this value to true.
+-              '';
+-              type = types.bool;
+-            };
+-
+-            # required
+-            jwtSecretFile = mkOption {
+-              type = types.nullOr types.path;
+-              default = null;
+-              description = mdDoc ''
+-                Path to your JWT secret used during identity verificaiton.
+-              '';
+-            };
+-
+-            oidcIssuerPrivateKeyFile = mkOption {
+-              type = types.nullOr types.path;
+-              default = null;
+-              description = mdDoc ''
+-                Path to your private key file used to encrypt OIDC JWTs.
+-              '';
+-            };
+-
+-            oidcHmacSecretFile = mkOption {
+-              type = types.nullOr types.path;
+-              default = null;
+-              description = mdDoc ''
+-                Path to your HMAC secret used to sign OIDC JWTs.
+-              '';
+-            };
+-
+-            sessionSecretFile = mkOption {
+-              type = types.nullOr types.path;
+-              default = null;
+-              description = mdDoc ''
+-                Path to your session secret. Only used when redis is used as session storage.
+-              '';
+-            };
+-
+-            # required
+-            storageEncryptionKeyFile = mkOption {
+-              type = types.nullOr types.path;
+-              default = null;
+-              description = mdDoc ''
+-                Path to your storage encryption key.
+-              '';
+-            };
+-          };
+-        };
+-      };
+-
+-      environmentVariables = mkOption {
+-        type = types.attrsOf types.str;
+-        description = mdDoc ''
+-          Additional environment variables to provide to authelia.
+-          If you are providing secrets please consider the options under {option}`services.authelia.<instance>.secrets`
+-          or make sure you use the `_FILE` suffix.
+-          If you provide the raw secret rather than the location of a secret file that secret will be preserved in the nix store.
+-          For more details: https://www.authelia.com/configuration/methods/secrets/
+-        '';
+-        default = { };
+-      };
+-
+-      settings = mkOption {
+-        description = mdDoc ''
+-          Your Authelia config.yml as a Nix attribute set.
+-          There are several values that are defined and documented in nix such as `default_2fa_method`,
+-          but additional items can also be included.
+-
+-          https://github.com/authelia/authelia/blob/master/config.template.yml
+-        '';
+-        default = { };
+-        example = ''
+-          {
+-            theme = "light";
+-            default_2fa_method = "totp";
+-            log.level = "debug";
+-            server.disable_healthcheck = true;
+-          }
+-        '';
+-        type = types.submodule {
+-          freeformType = format.type;
+-          options = {
+-            theme = mkOption {
+-              type = types.enum [ "light" "dark" "grey" "auto" ];
+-              default = "light";
+-              example = "dark";
+-              description = mdDoc "The theme to display.";
+-            };
+-
+-            default_2fa_method = mkOption {
+-              type = types.enum [ "" "totp" "webauthn" "mobile_push" ];
+-              default = "";
+-              example = "webauthn";
+-              description = mdDoc ''
+-                Default 2FA method for new users and fallback for preferred but disabled methods.
+-              '';
+-            };
+-
+-            server = {
+-              host = mkOption {
+-                type = types.str;
+-                default = "localhost";
+-                example = "0.0.0.0";
+-                description = mdDoc "The address to listen on.";
+-              };
+-
+-              port = mkOption {
+-                type = types.port;
+-                default = 9091;
+-                description = mdDoc "The port to listen on.";
+-              };
+-            };
+-
+-            log = {
+-              level = mkOption {
+-                type = types.enum [ "info" "debug" "trace" ];
+-                default = "debug";
+-                example = "info";
+-                description = mdDoc "Level of verbosity for logs: info, debug, trace.";
+-              };
+-
+-              format = mkOption {
+-                type = types.enum [ "json" "text" ];
+-                default = "json";
+-                example = "text";
+-                description = mdDoc "Format the logs are written as.";
+-              };
+-
+-              file_path = mkOption {
+-                type = types.nullOr types.path;
+-                default = null;
+-                example = "/var/log/authelia/authelia.log";
+-                description = mdDoc "File path where the logs will be written. If not set logs are written to stdout.";
+-              };
+-
+-              keep_stdout = mkOption {
+-                type = types.bool;
+-                default = false;
+-                example = true;
+-                description = mdDoc "Whether to also log to stdout when a `file_path` is defined.";
+-              };
+-            };
+-
+-            telemetry = {
+-              metrics = {
+-                enabled = mkOption {
+-                  type = types.bool;
+-                  default = false;
+-                  example = true;
+-                  description = mdDoc "Enable Metrics.";
+-                };
+-
+-                address = mkOption {
+-                  type = types.str;
+-                  default = "tcp://127.0.0.1:9959";
+-                  example = "tcp://0.0.0.0:8888";
+-                  description = mdDoc "The address to listen on for metrics. This should be on a different port to the main `server.port` value.";
+-                };
+-              };
+-            };
+-          };
+-        };
+-      };
+-
+-      settingsFiles = mkOption {
+-        type = types.listOf types.path;
+-        default = [ ];
+-        example = [ "/etc/authelia/config.yml" "/etc/authelia/access-control.yml" "/etc/authelia/config/" ];
+-        description = mdDoc ''
+-          Here you can provide authelia with configuration files or directories.
+-          It is possible to give authelia multiple files and use the nix generated configuration
+-          file set via {option}`services.authelia.<instance>.settings`.
+-        '';
+-      };
+-    };
+-  };
+-in
+-{
+-  options.services.authelia.instances = with lib; mkOption {
+-    default = { };
+-    type = types.attrsOf (types.submodule autheliaOpts);
+-    description = mdDoc ''
+-      Multi-domain protection currently requires multiple instances of Authelia.
+-      If you don't require multiple instances of Authelia you can define just the one.
+-
+-      https://www.authelia.com/roadmap/active/multi-domain-protection/
+-    '';
+-    example = ''
+-      {
+-        main = {
+-          enable = true;
+-          secrets.storageEncryptionKeyFile = "/etc/authelia/storageEncryptionKeyFile";
+-          secrets.jwtSecretFile = "/etc/authelia/jwtSecretFile";
+-          settings = {
+-            theme = "light";
+-            default_2fa_method = "totp";
+-            log.level = "debug";
+-            server.disable_healthcheck = true;
+-          };
+-        };
+-        preprod = {
+-          enable = false;
+-          secrets.storageEncryptionKeyFile = "/mnt/pre-prod/authelia/storageEncryptionKeyFile";
+-          secrets.jwtSecretFile = "/mnt/pre-prod/jwtSecretFile";
+-          settings = {
+-            theme = "dark";
+-            default_2fa_method = "webauthn";
+-            server.host = "0.0.0.0";
+-          };
+-        };
+-        test.enable = true;
+-        test.secrets.manual = true;
+-        test.settings.theme = "grey";
+-        test.settings.server.disable_healthcheck = true;
+-        test.settingsFiles = [ "/mnt/test/authelia" "/mnt/test-authelia.conf" ];
+-        };
+-      }
+-    '';
+-  };
+-
+-  config =
+-    let
+-      mkInstanceServiceConfig = instance:
+-        let
+-          execCommand = "${instance.package}/bin/authelia";
+-          configFile = format.generate "config.yml" instance.settings;
+-          configArg = "--config ${builtins.concatStringsSep "," (lib.concatLists [[configFile] instance.settingsFiles])}";
+-        in
+-        {
+-          description = "Authelia authentication and authorization server";
+-          wantedBy = [ "multi-user.target" ];
+-          after = [ "network.target" ];
+-          environment =
+-            (lib.filterAttrs (_: v: v != null) {
+-              AUTHELIA_JWT_SECRET_FILE = instance.secrets.jwtSecretFile;
+-              AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE = instance.secrets.storageEncryptionKeyFile;
+-              AUTHELIA_SESSION_SECRET_FILE = instance.secrets.sessionSecretFile;
+-              AUTHELIA_IDENTITY_PROVIDERS_OIDC_ISSUER_PRIVATE_KEY_FILE = instance.secrets.oidcIssuerPrivateKeyFile;
+-              AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE = instance.secrets.oidcHmacSecretFile;
+-            })
+-            // instance.environmentVariables;
+-
+-          preStart = "${execCommand} ${configArg} validate-config";
+-          serviceConfig = {
+-            User = instance.user;
+-            Group = instance.group;
+-            ExecStart = "${execCommand} ${configArg}";
+-            Restart = "always";
+-            RestartSec = "5s";
+-            StateDirectory = "authelia-${instance.name}";
+-            StateDirectoryMode = "0700";
+-
+-            # Security options:
+-            AmbientCapabilities = "";
+-            CapabilityBoundingSet = "";
+-            DeviceAllow = "";
+-            LockPersonality = true;
+-            MemoryDenyWriteExecute = true;
+-            NoNewPrivileges = true;
+-
+-            PrivateTmp = true;
+-            PrivateDevices = true;
+-            PrivateUsers = true;
+-
+-            ProtectClock = true;
+-            ProtectControlGroups = true;
+-            ProtectHome = "read-only";
+-            ProtectHostname = true;
+-            ProtectKernelLogs = true;
+-            ProtectKernelModules = true;
+-            ProtectKernelTunables = true;
+-            ProtectProc = "noaccess";
+-            ProtectSystem = "strict";
+-
+-            RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+-            RestrictNamespaces = true;
+-            RestrictRealtime = true;
+-            RestrictSUIDSGID = true;
+-
+-            SystemCallArchitectures = "native";
+-            SystemCallErrorNumber = "EPERM";
+-            SystemCallFilter = [
+-              "@system-service"
+-              "~@cpu-emulation"
+-              "~@debug"
+-              "~@keyring"
+-              "~@memlock"
+-              "~@obsolete"
+-              "~@privileged"
+-              "~@setuid"
+-            ];
+-          };
+-        };
+-      mkInstanceUsersConfig = instance: {
+-        groups."authelia-${instance.name}" =
+-          lib.mkIf (instance.group == "authelia-${instance.name}") {
+-            name = "authelia-${instance.name}";
+-          };
+-        users."authelia-${instance.name}" =
+-          lib.mkIf (instance.user == "authelia-${instance.name}") {
+-            name = "authelia-${instance.name}";
+-            isSystemUser = true;
+-            group = instance.group;
+-          };
+-      };
+-      instances = lib.attrValues cfg.instances;
+-    in
+-    {
+-      assertions = lib.flatten (lib.flip lib.mapAttrsToList cfg.instances (name: instance:
+-        [
+-          {
+-            assertion = instance.secrets.manual || (instance.secrets.jwtSecretFile != null && instance.secrets.storageEncryptionKeyFile != null);
+-            message = ''
+-              Authelia requires a JWT Secret and a Storage Encryption Key to work.
+-              Either set them like so:
+-              services.authelia.${name}.secrets.jwtSecretFile = /my/path/to/jwtsecret;
+-              services.authelia.${name}.secrets.storageEncryptionKeyFile = /my/path/to/encryptionkey;
+-              Or set services.authelia.${name}.secrets.manual = true and provide them yourself via
+-              environmentVariables or settingsFiles.
+-              Do not include raw secrets in nix settings.
+-            '';
+-          }
+-        ]
+-      ));
+-
+-      systemd.services = lib.mkMerge
+-        (map
+-          (instance: lib.mkIf instance.enable {
+-            "authelia-${instance.name}" = mkInstanceServiceConfig instance;
+-          })
+-          instances);
+-      users = lib.mkMerge
+-        (map
+-          (instance: lib.mkIf instance.enable (mkInstanceUsersConfig instance))
+-          instances);
+-    };
+-}
+diff --git a/nixos/tests/authelia.nix b/nixos/tests/authelia.nix
+index 7c239ebdd5af..679c65fea087 100644
+--- a/nixos/tests/authelia.nix
++++ b/nixos/tests/authelia.nix
+@@ -1,5 +1,5 @@
+ # Test Authelia as an auth server for Traefik as a reverse proxy of a local web service
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ lib, ... }: {
+   name = "authelia";
+   meta.maintainers = with lib.maintainers; [ jk ];
+ 
+diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+index 3e71fc776562..4a2ed9bd5729 100644
+--- a/pkgs/servers/authelia/default.nix
++++ b/pkgs/servers/authelia/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildGoModule, installShellFiles, callPackage }:
++{ lib, fetchFromGitHub, buildGoModule, installShellFiles, callPackage, nixosTests }:
+ 
+ let
+   inherit (import ./sources.nix { inherit fetchFromGitHub; }) pname version src vendorHash;
+@@ -56,6 +56,7 @@ buildGoModule rec {
+     # if overriding replace the postPatch to put your web UI output in internal/server/public_html
+     inherit web;
+     updateScript = ./update.sh;
++    tests = { inherit (nixosTests) authelia; };
+   };
+ 
+   meta = with lib; {
