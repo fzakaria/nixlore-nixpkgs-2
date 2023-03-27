@@ -1,45 +1,32 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@tty.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mongodb: Fix aarch64 target; 4.4.13 -> 4.4.19
-Date: Mon, 27 Mar 2023 21:33:30 +0000
-Message-ID: <223451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mongodb: Stop overriding -march and -mtune on <5.0.
+Date: Mon, 27 Mar 2023 21:33:31 +0000
+Message-ID: <223451.patch.bae4239b72d0@nixpkgs.nixlore.dev>
+In-Reply-To: <223451@nixpkgs.nixlore.dev>
+References: <223451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223451/commits/bae4239b72d0e5ced19b5ef899edc7baca505136
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As of https://github.com/mongodb/mongo/commit/e500fa8527f3fb17cb4c5cb38e7cdcbd8021d207 all aarch64 builds are forced to `armv8.2-a` instead of `armv8-a`, which results in mongodb not working for earlier processors, like the one in the Raspberry Pi 4. So I patched it out.
-
-This PR also bumps the 4.4 build to 4.4.19, which contains the problematic change.
-The 4.2 build also has this change as of the latest release - so it also needs this fix or running `mongod` will get SIGILL.
-
-Thanks to @Stary2001 for helping diagnose this issue!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223451
-base-commit: 5a14c3026691eec4b0e6618a48d7957c2e6d4c3f
+ pkgs/servers/nosql/mongodb/mongodb.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index 76c3ab7691a7..ea4ac699d4d0 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -116,6 +116,9 @@ in stdenv.mkDerivation rec {
+     #include <string>'
+     substituteInPlace src/mongo/db/exec/plan_stats.h --replace '#include <string>' '#include <optional>
+     #include <string>'
++  '' + lib.optionalString (versionOlder version "5.0") ''
++    # remove -march overriding, we know better.
++    sed -i 's/env.Append.*-march=.*$/pass/' SConstruct
+   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "6.0") ''
+     substituteInPlace src/third_party/mozjs-${variants.mozjsVersion}/extract/js/src/jsmath.cpp --replace '${variants.mozjsReplace}' 0
+   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "3.6") ''
