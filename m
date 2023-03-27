@@ -1,22 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yalexs-ble: 2.1.6 -> 2.1.10
-Date: Mon, 27 Mar 2023 07:29:02 +0000
-Message-ID: <223350.c1484641937@nixpkgs.nixlore.dev>
-In-Reply-To: <223350@nixpkgs.nixlore.dev>
-References: <223350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.22.1 -> 3.22.2
+Date: Mon, 27 Mar 2023 07:32:16 +0000
+Message-ID: <223347.c1484645363@nixpkgs.nixlore.dev>
+In-Reply-To: <223347@nixpkgs.nixlore.dev>
+References: <223347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223350#issuecomment-1484641937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223347#issuecomment-1484645363
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 223347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  2 packages built:
 
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yalexs_ble
-- python310Packages.yalexs-ble
-- python311Packages.yalexs-ble
+- amass
+- amass.wordlists
