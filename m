@@ -1,27 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-desktop: init at 0.12.0
-Date: Mon, 27 Mar 2023 00:24:31 +0000
-Message-ID: <222727.rc1148682527@nixpkgs.nixlore.dev>
-In-Reply-To: <222727.rc1148656628@nixpkgs.nixlore.dev>
-References: <222727@nixpkgs.nixlore.dev> <222727.rc1148656628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody module: add mod_pubsub
+Date: Mon, 27 Mar 2023 00:44:03 +0000
+Message-ID: <222916.rc1148687160@nixpkgs.nixlore.dev>
+In-Reply-To: <222916.patch.7d5fbbcf0ae4@nixpkgs.nixlore.dev>
+References: <222916@nixpkgs.nixlore.dev> <222916.patch.7d5fbbcf0ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222727#discussion_r1148682527
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222916#discussion_r1148687160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
-> @@ -0,0 +1,119 @@
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -672,6 +720,16 @@ in
 > [...]
-> +    owner = "containers";
-> +    repo = "podman-desktop";
-> +    rev = "v${self.version}";
-> +    sha256 = "sha256-gEjcI+bfETYZB/pHDXRcNxNVDsbwuqQL1E22fMkIJHI=";
-> +  };
-> +
-> +  offlineCache = fetchYarnDeps {
-> +    yarnLock = "${self.src}/yarn.lock";
+>        };
+>  
+> +      pubsub = mkOption {
+> +        description = lib.mdDoc "Configures pubsub service";
+> +        type = types.nullOr (types.submodule pubsubOpts);
+> +        default = null;
+> +        example = {
+> +          domain = "pubsub.my-xmpp-example-host.org";
 
-It's on the negative side.
+```suggestion
+          domain = "pubsubxmpp.example.org";
+```
