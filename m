@@ -1,17 +1,15 @@
-From: "ajmasia" <ajmasia@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 3.0.18 -> 3.0.21
-Date: Mon, 27 Mar 2023 06:38:14 +0000
-Message-ID: <221297.c1484584776@nixpkgs.nixlore.dev>
-In-Reply-To: <221297@nixpkgs.nixlore.dev>
-References: <221297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Mon, 27 Mar 2023 06:49:44 +0000
+Message-ID: <221229.c1484594495@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221297#issuecomment-1484584776
-X-GitHub-Login: ajmasia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1484594495
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately this is still CLI only indeed. GUI would probably need more work as AFAIK it consist of two programs the launcher in go without cmake and the actual GUI in c++ with cmake. I don't have a need for the GUI so I am not super interested in doing this TBH.
-
-Thanks! How do you keep proton-mail running in the background? :blush:
+I feel like this is more complexity than it's worth. Just disabling wayland for now and relying on xwayland is fine too.
