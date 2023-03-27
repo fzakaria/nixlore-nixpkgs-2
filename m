@@ -1,15 +1,27 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycddl: init at 0.4.0
-Date: Mon, 27 Mar 2023 13:24:57 +0000
-Message-ID: <221220.c1485087367@nixpkgs.nixlore.dev>
-In-Reply-To: <221220@nixpkgs.nixlore.dev>
-References: <221220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Mon, 27 Mar 2023 14:08:26 +0000
+Message-ID: <221229.c1485173651@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221220#issuecomment-1485087367
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1485173651
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 and @fabaff .  I believe I have addressed all of the review points.
+I've updated the PR as suggested in https://github.com/NixOS/nixpkgs/pull/174946
+
+```diff
+   buildInputs = [
+     qt6.qtbase
++    qt6.qtwayland
+   ];
+```
+
+With that diff, the repro I had above now launches anki without having to make any other changes (no need to add qt6.qtwayland to my environment, nor to set any environment variables or so on).
+
+I think this should take care of the wayland issues if any of you who were running into them would like to double check.
+Thanks for reporting those problems!
