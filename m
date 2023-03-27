@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] garage: fix missing stateVersion and default pkg
-Date: Mon, 27 Mar 2023 20:20:27 +0000
-Message-ID: <223439.rc1149750772@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 20:20:41 +0000
+Message-ID: <223439.rc1149750950@nixpkgs.nixlore.dev>
 In-Reply-To: <223439.rc1149750553@nixpkgs.nixlore.dev>
 References: <223439@nixpkgs.nixlore.dev> <223439.rc1149750553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223439#discussion_r1149750772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223439#discussion_r1149750950
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      default = if versionAtLeast stateVersion "23.05" then pkgs.garage_0_8_0
 > +      default = if versionAtLeast config.system.stateVersion "23.05" then pkgs.garage_0_8
 
-Ugh, 0.8.0 disappeared, hm.
+Okay, let's get this then.
