@@ -1,42 +1,70 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/minipro: init
-Date: Mon, 27 Mar 2023 21:16:31 +0000
-Message-ID: <223447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minipro: init
+Date: Mon, 27 Mar 2023 21:16:32 +0000
+Message-ID: <223447.patch.cc46277bf587@nixpkgs.nixlore.dev>
+In-Reply-To: <223447@nixpkgs.nixlore.dev>
+References: <223447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223447/commits/cc46277bf587e589d345a849d48f02b55ae8de6c
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Minipro requires a set of udev rules to be installed to work properly. This module installs the package and the udev rules.
-
-`minipro` maintainer: @bmwalters
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Minipro requires a set of udev rules to be installed to work properly.
+This module installs the package and the udev rules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223447
-base-commit: 200c9183806b888894265b7ae47d84a61361232a
+ .../manual/release-notes/rl-2305.section.md   |  2 ++
+ nixos/modules/programs/minipro.nix            | 29 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/programs/minipro.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 62f9bfee5353..f5082bf226d7 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -47,6 +47,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [hyprland](https://github.com/hyprwm/hyprland), a dynamic tiling Wayland compositor that doesn't sacrifice on its looks. Available as [programs.hyprland](#opt-programs.hyprland.enable).
+ 
++- [minipro](https://gitlab.com/DavidGriffith/minipro/), an open source program for controlling the MiniPRO TL866xx series of chip programmers. Available as [programs.minipro](options.html#opt-programs.minipro.enable).
++
+ - [stevenblack-blocklist](https://github.com/StevenBlack/hosts), A unified hosts file with base extensions for blocking unwanted websites. Available as [networking.stevenblack](options.html#opt-networking.stevenblack.enable).
+ 
+ - [Budgie Desktop](https://github.com/BuddiesOfBudgie/budgie-desktop), a familiar, modern desktop environment. Availabe as [services.xserver.desktopManager.budgie](options.html#opt-services.xserver.desktopManager.budgie).
+diff --git a/nixos/modules/programs/minipro.nix b/nixos/modules/programs/minipro.nix
+new file mode 100644
+index 000000000000..a947f83f2ee0
+--- /dev/null
++++ b/nixos/modules/programs/minipro.nix
+@@ -0,0 +1,29 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.programs.minipro;
++in
++{
++  options = {
++    programs.minipro = {
++      enable = lib.mkEnableOption (lib.mdDoc "minipro") // {
++        description = lib.mdDoc ''
++          Installs minipro and its udev rules.
++          Users of the `plugdev` group can interact with connected MiniPRO chip programmers.
++        '';
++      };
++
++      package = lib.mkPackageOptionMD pkgs "minipro" { };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.groups.plugdev = { };
++    environment.systemPackages = [ cfg.package ];
++    services.udev.packages = [ cfg.package ];
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ infinidoge ];
++  };
++}
