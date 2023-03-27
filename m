@@ -1,123 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "BrianTipton1" <BrianTipton1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update
-Date: Mon, 27 Mar 2023 22:11:09 +0000
-Message-ID: <223452.c1485926551@nixpkgs.nixlore.dev>
-In-Reply-To: <223452@nixpkgs.nixlore.dev>
-References: <223452@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma Wayland not launching with Mesa 23
+Date: Mon, 27 Mar 2023 22:15:33 +0000
+Message-ID: <223331.c1485931046@nixpkgs.nixlore.dev>
+In-Reply-To: <223331@nixpkgs.nixlore.dev>
+References: <223331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223452#issuecomment-1485926551
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223331#issuecomment-1485931046
+X-GitHub-Login: BrianTipton1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  105 packages built:
-
-- vimPlugins.LazyVim
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.autoclose-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.ccc-nvim
-- vimPlugins.chad
-- vimPlugins.circles-nvim
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-treesitter
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.conjure
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.dashboard-nvim
-- vimPlugins.dial-nvim
-- vimPlugins.fidget-nvim
-- vimPlugins.flatten-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.fzf-lua
-- vimPlugins.git-blame-nvim
-- vimPlugins.glow-nvim
-- vimPlugins.godbolt-nvim
-- vimPlugins.gruvbox-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.heirline-nvim
-- vimPlugins.jellybeans-nvim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim-original
-- vimPlugins.luasnip
-- vimPlugins.lush-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogen
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.netman-nvim
-- vimPlugins.nightfox-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nord-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-highlight-colors
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-surround
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-rainbow2
-- vimPlugins.oil-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.slimv
-- vimPlugins.smart-splits-nvim
-- vimPlugins.ssr
-- vimPlugins.ssr-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.text-case-nvim
-- vimPlugins.todo-comments-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.treesj
-- vimPlugins.trouble-nvim
-- vimPlugins.unison
-- vimPlugins.vim-abolish
-- vimPlugins.vim-code-dark
-- vimPlugins.vim-fireplace
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-git
-- vimPlugins.vim-go
-- vimPlugins.vim-lsc
-- vimPlugins.vim-matchup
-- vimPlugins.vim-tpipeline
-- vimPlugins.vimtex
-- vimPlugins.which-key-nvim
-- vimPlugins.yats-vim
+Was facing the same issues, set my flake input to a local copy of nixpkgs. Changed all the `mesa` dependencies in `plasma-5` to `mesa_23` and fixed the issue for me.
