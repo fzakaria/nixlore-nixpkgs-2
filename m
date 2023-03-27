@@ -1,26 +1,25 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Mon, 27 Mar 2023 20:04:10 +0000
-Message-ID: <169116.rc1149736548@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.rc1148145533@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.rc1148145533@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 20:11:15 +0000
+Message-ID: <169116.rc1149742800@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1148171595@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1148171595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1149736548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1149742800
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-> @@ -119,9 +124,11 @@ in
->      sshdCfg = config.services.openssh;
+> @@ -177,8 +189,8 @@ in
+>      '';
 >  
->      sshdConfig = ''
-> +      UsePAM no
->        Port ${toString cfg.port}
->  
->        PasswordAuthentication no
-> +      AuthorizedKeysFile %h/.ssh/authorized_keys %h/.ssh/authorized_keys2 /etc/ssh/authorized_keys.d/%u
+>      boot.initrd.network.postCommands = ''
+> -      echo '${cfg.shell}' > /etc/shells
+> -      echo 'root:x:0:0:root:/root:${cfg.shell}' > /etc/passwd
+> +      echo '${shell}' > /etc/shells
+> +      echo 'root:x:0:0:root:/root:${shell}' > /etc/passwd
 
-@oddlama that was just copied [from the stage 2 configuration](https://github.com/NixOS/nixpkgs/blob/482c735228dff6161fd8616a471876d11eb066b8/nixos/modules/services/networking/ssh/sshd.nix#L539). If it should be removed, should it be removed from there as well?
+This code is for the scripted initrd, not the systemd initrd. It isn't run with systemd initrd enabled. It's there to set up the `/etc/shells` and `/etc/passwd` files for the scripted initrd. The reason it appears in the diff of this PR is that the `shell` value has been abstracted out into a variable; `boot.initrd.network.shell` is not supported by the systemd initrd in this PR, so the value has been abstracted out into a variable to enable a clear error message about it.
