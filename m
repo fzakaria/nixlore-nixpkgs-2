@@ -1,28 +1,25 @@
-From: "cadkin" <cadkin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clazy: init at 1.11
-Date: Mon, 27 Mar 2023 12:57:36 +0000
-Message-ID: <223254.c1485066637@nixpkgs.nixlore.dev>
-In-Reply-To: <223254@nixpkgs.nixlore.dev>
-References: <223254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
+Date: Mon, 27 Mar 2023 12:58:10 +0000
+Message-ID: <223056.c1485066982@nixpkgs.nixlore.dev>
+In-Reply-To: <223056@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223254#issuecomment-1485066637
-X-GitHub-Login: cadkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#issuecomment-1485066982
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the main thing we need from their prebuilt is a patch for clang-format. According to the QtCreator readme:
-```
-The ClangFormat plugin depends on the additional patch
+> What I suggest is basically
+> 
+> Parse the version from the pip file
+> For each of the two packages, create an attrset which the keys are the version and the value is the hash and index it with the version you parsed from the pip file
+> If upstream change the version in the requirements.txt then the build will fail in eval time and someone will have to put the hash of the new version in the attrset.
 
-    https://code.qt.io/cgit/clang/llvm-project.git/commit/?h=release_130-based&id=42879d1f355fde391ef46b96a659afeb4ad7814a
-
-While the plugin builds without it, it might not be fully functional.
-
-Note that the plugin is disabled by default.
-```
-
-If we want to enable the plugin we would need a way to introduce this patch to clang (inherit clang and add the patch in QTC derivation or make a full new derivation?).
-
-Either way, it doesn't effect the usage of clazy or clang-tools for real-time analysis.
+@lucasew 
+Ok, I get what you mean. However it seems very artisanal to me.
+I am not able to find any similar approach in nixpkgs.
+Moreover, I cannot think of an easy way to parse the requirements file.
+Would you do it manually (`readFile` + string manipulation + list filtering etc) ?
