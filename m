@@ -1,41 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zeekscript: init at 1.2.1
-Date: Mon, 27 Mar 2023 19:23:02 +0000
-Message-ID: <223432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.tree-sitter: init at 0.20.1
+Date: Mon, 27 Mar 2023 19:23:03 +0000
+Message-ID: <223432.patch.d505646da551@nixpkgs.nixlore.dev>
+In-Reply-To: <223432@nixpkgs.nixlore.dev>
+References: <223432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432/commits/d505646da5516457d258f88e76f02852e221bc03
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A Zeek script formatter and analyzer"
-
-https://github.com/zeek/zeekscript
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223432
-base-commit: 193bf6058302deb41fd3dc88847dabcccc20e804
+ .../python-modules/tree-sitter/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tree-sitter/default.nix
+
+diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+new file mode 100644
+index 000000000000..541051c8690c
+--- /dev/null
++++ b/pkgs/development/python-modules/tree-sitter/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "tree-sitter";
++  version = "0.20.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "tree_sitter";
++    inherit version;
++    hash = "sha256-6T8ILFRdZkm8+11oHtJV6wBKbOIpiJcaEo9AaS/uxg0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  # PyPI tarball doesn't contains tests and source has additional requirements
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "tree_sitter"
++  ];
++
++  meta = with lib; {
++    description = "Python bindings to the Tree-sitter parsing library";
++    homepage = "https://github.com/tree-sitter/py-tree-sitter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f24f353537b6..aed6a9db5c96 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11871,6 +11871,8 @@ self: super: with self; {
+ 
+   trectools = callPackage ../development/python-modules/trectools { };
+ 
++  tree-sitter = callPackage ../development/python-modules/tree-sitter { };
++
+   treelog = callPackage ../development/python-modules/treelog { };
+ 
+   treeo = callPackage ../development/python-modules/treeo { };
