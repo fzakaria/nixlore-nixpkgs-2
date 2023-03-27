@@ -1,39 +1,31 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apache-beam: fix build
-Date: Mon, 27 Mar 2023 23:14:53 +0000
-Message-ID: <223456.patch.821e8d088453@nixpkgs.nixlore.dev>
-In-Reply-To: <223456@nixpkgs.nixlore.dev>
-References: <223456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tmpreaper: init at 1.6.17
+Date: Mon, 27 Mar 2023 23:18:25 +0000
+Message-ID: <223410.rc1149875364@nixpkgs.nixlore.dev>
+In-Reply-To: <223410.patch.f6c840a8f229@nixpkgs.nixlore.dev>
+References: <223410@nixpkgs.nixlore.dev> <223410.patch.f6c840a8f229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223456/commits/821e8d088453fac66705967b0aebda37aea61ea7
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223410#discussion_r1149875364
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package was recently marked broken by https://github.com/NixOS/nixpkgs/commit/f8264a5b1e7832d93d8a22816f5133ff891724b6.
----
- pkgs/development/python-modules/apache-beam/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +  meta = {
+> +    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
+> +    homepage = "https://packages.debian.org/sid/tmpreaper";
+> +    description = "Clean up files in directories based on their age";
+> +    license = "GPL-2.0-only";
+> +  };
+> +
+> +  buildInputs = [ autoconf automake ];
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index 468da0499aef..ecae25b067f9 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -200,6 +200,8 @@ buildPythonPackage rec {
-     "test_get_output_batch_type"
-     "test_pformat_namedtuple_with_unnamed_fields"
-     "test_row_coder_fail_early_bad_schema"
-+    # See https://github.com/apache/beam/issues/26004.
-+    "test_batch_encode_decode"
-   ];
- 
-   meta = with lib; {
-@@ -207,6 +209,5 @@ buildPythonPackage rec {
-     homepage = "https://beam.apache.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];
--    broken = true;
-   };
- }
+I don't think these are needed. The source tarball already contains a suitable `configure` script.
+
+Build tools usually should also go in nativeBuildInputs (when cross compiling, they have to have the architecture of the build machine, not the host machine). The default configure phase doesn't call these either, so this just does nothing.
+
+The `buildInputs` should be above the meta attrs.
