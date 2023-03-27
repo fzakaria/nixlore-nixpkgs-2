@@ -1,22 +1,18 @@
-From: "meain" <meain@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhaustive: init at 0.10.0
-Date: Mon, 27 Mar 2023 03:20:23 +0000
-Message-ID: <222842.c1484424672@nixpkgs.nixlore.dev>
-In-Reply-To: <222842@nixpkgs.nixlore.dev>
-References: <222842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages: hide darwin jobs in hydra-report.hs
+Date: Mon, 27 Mar 2023 03:21:40 +0000
+Message-ID: <223042.c1484425244@nixpkgs.nixlore.dev>
+In-Reply-To: <223042@nixpkgs.nixlore.dev>
+References: <223042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222842#issuecomment-1484424672
-X-GitHub-Login: meain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223042#issuecomment-1484425244
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.10.0 is out
+> I am not sure whether I understand what you mean. If there are darwin channel blockers in the haskellPackages set, then they (and imo only they) should be included in the mergeable set.
 
-Ahh, looks like it went out 2 hours after I packaged this.
-
-I've updated to 0.10.0 . @figsoda 
-
-
-PS: This is the first package I packaged using https://github.com/nix-community/nix-init , thanks for that ;)
+What I tried to refer to was the "input" commit. It wouldn't make much sense to start out with a nixpkgs commit that's very broken on darwin, as happened with this PR, which is based off a version with a broken build of a `nix` dependency.
+I don't think this is actionable on the haskell side of things though, so consider this off-topic. (and +1 on the merge)
