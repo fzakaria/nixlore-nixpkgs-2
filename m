@@ -1,40 +1,62 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chroma: 2.4.0 -> 2.7.0
-Date: Mon, 27 Mar 2023 18:45:45 +0000
-Message-ID: <223427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chroma: 2.4.0 -> 2.7.0
+Date: Mon, 27 Mar 2023 18:45:46 +0000
+Message-ID: <223427.patch.51a944f2fb1a@nixpkgs.nixlore.dev>
+In-Reply-To: <223427@nixpkgs.nixlore.dev>
+References: <223427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223427/commits/51a944f2fb1a0e716f1dabf78cf68264ab576af7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alecthomas/chroma/releases/tag/v2.5.0 https://github.com/alecthomas/chroma/releases/tag/v2.6.0 https://github.com/alecthomas/chroma/releases/tag/v2.7.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/alecthomas/chroma/releases/tag/v2.5.0
+https://github.com/alecthomas/chroma/releases/tag/v2.6.0
+https://github.com/alecthomas/chroma/releases/tag/v2.7.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223427
-base-commit: 1ca07856c57acf059a93a80692abb23e08de69e6
+ pkgs/tools/text/chroma/default.nix | 4 ++--
+ pkgs/tools/text/chroma/src.json    | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
+index fd2462d52284..86e5fe76923e 100644
+--- a/pkgs/tools/text/chroma/default.nix
++++ b/pkgs/tools/text/chroma/default.nix
+@@ -6,7 +6,7 @@ in
+ 
+ buildGoModule rec {
+   pname = "chroma";
+-  version = "2.4.0";
++  version = "2.7.0";
+ 
+   # To update:
+   # nix-prefetch-git --rev v${version} https://github.com/alecthomas/chroma.git > src.json
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     inherit (srcInfo) sha256;
+   };
+ 
+-  vendorSha256 = "02malb9qilixhdjrdd8bf0yml1c2rkvfvdmr25b4xdv0vwvgb9gg";
++  vendorSha256 = "0kw53983bjrmh9nk2xcv4d9104krxnc1jh1g44xjmaq8i6f3q0k1";
+ 
+   modRoot = "./cmd/chroma";
+ 
+diff --git a/pkgs/tools/text/chroma/src.json b/pkgs/tools/text/chroma/src.json
+index a7b2e841243c..4b0a5aeb8eba 100644
+--- a/pkgs/tools/text/chroma/src.json
++++ b/pkgs/tools/text/chroma/src.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/alecthomas/chroma.git",
+-  "rev": "aecedef97da5c01d46cd3c8b427df5aae92b3089",
+-  "date": "2022-11-15T18:57:46+11:00",
+-  "path": "/nix/store/fnwldb1pkdws3rqj7y4cs1rk93ar6kqr-chroma",
+-  "sha256": "0l5x256d6v1089ww8cxhd6bwav58rbwj76av2x1vld3n3w4j3148",
++  "rev": "b9e37581208ea7d7f167c59e6f635721617c381b",
++  "date": "2023-03-21T13:55:45+11:00",
++  "path": "/nix/store/52c919gjqdwva73ajwz11iv5gg18vi8y-chroma",
++  "sha256": "0i4ck23gn0v7x6r8wa2k7qiwhxpxqqnaknb9iy9rz8pjcj14ai75",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
