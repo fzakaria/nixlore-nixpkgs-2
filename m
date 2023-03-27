@@ -1,58 +1,15 @@
-From: "mar-jac" <marjac@meta.com>
+From: "mar-jac" <mar-jac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tmpreaper: init at 1.6.17
-Date: Mon, 27 Mar 2023 14:56:29 +0000
-Message-ID: <223410.patch.57b71bddfac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Merge branch 'NixOS:master' into master
+Date: Mon, 27 Mar 2023 14:56:30 +0000
+Message-ID: <223410.patch.ce295a9b1285@nixpkgs.nixlore.dev>
 In-Reply-To: <223410@nixpkgs.nixlore.dev>
 References: <223410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223410/commits/57b71bddfac3d3d70ac8f817f35390f9194fe2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223410/commits/ce295a9b1285bd4b8217f7886b45a81eac6c34bf
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmpreaper/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/tools/misc/tmpreaper/default.nix
-
-diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
-new file mode 100644
-index 000000000000..6da8daf9fc15
---- /dev/null
-+++ b/pkgs/tools/misc/tmpreaper/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl, autoconf, automake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tmpreaper";
-+  version = "1.6.17";
-+  src = fetchurl {
-+    url = "https://deb.debian.org/debian/pool/main/t/tmpreaper/tmpreaper_${version}.tar.gz";
-+    sha256 = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";
-+  };
-+
-+  meta = {
-+    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
-+    homepage = "https://packages.debian.org/sid/tmpreaper";
-+    description = "Clean up files in directories based on their age";
-+    license = "GPL-2.0-only";
-+  };
-+
-+  buildInputs = [ autoconf automake ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ca340f435fa..9b2ce4ee0872 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12791,6 +12791,8 @@ with pkgs;
- 
-   tmate-ssh-server = callPackage ../servers/tmate-ssh-server { };
- 
-+  tmpreaper = callPackage ../tools/misc/tmpreaper { };
-+
-   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
- 
-   tmpmail = callPackage ../applications/networking/tmpmail { };
+[nixlore: commit ce295a9b1285bd4b8217f7886b45a81eac6c34bf is a merge and has no patch of its own.]
