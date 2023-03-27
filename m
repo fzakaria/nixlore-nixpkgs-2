@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "qhga" <qhga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: make it compatible again with 6.2.8 and potentially 6.3
-Date: Mon, 27 Mar 2023 12:03:18 +0000
-Message-ID: <222946.c1485022109@nixpkgs.nixlore.dev>
-In-Reply-To: <222946@nixpkgs.nixlore.dev>
-References: <222946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_prusa-slicer_2.5.0_=E2=86=92_2.6.0_alpha_5?=
+Date: Mon, 27 Mar 2023 12:20:38 +0000
+Message-ID: <222937.c1485043372@nixpkgs.nixlore.dev>
+In-Reply-To: <222937@nixpkgs.nixlore.dev>
+References: <222937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222946#issuecomment-1485022109
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222937#issuecomment-1485043372
+X-GitHub-Login: qhga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I gave it a go along with my version bump merge request for zfsUnstable. I backed out that bump and rebuilt before going to supper. When I return shortly, I'll check if for some mysterious reason that was the cause. -- toastal ไข่ดาว | https://toast.al PGP: 7944 74b7 d236 dab9 c9ef e7f9 5cce 6f14 66d4 7c9e
-
-I am adding a NixOS test with sd-stage 1 for ZFS unstable.
+Thanks for your work! I was also trying to make a flake for the alpha but was stuck with nanosvg. Thanks to your example I now know what I did wrong.
