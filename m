@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify-qt: 3.9 -> 3.11
-Date: Mon, 27 Mar 2023 04:53:55 +0000
-Message-ID: <223339.patch.59429d7ada5a@nixpkgs.nixlore.dev>
-In-Reply-To: <223339@nixpkgs.nixlore.dev>
-References: <223339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add clash-verge out-box tun support
+Date: Mon, 27 Mar 2023 04:55:05 +0000
+Message-ID: <223287.rc1148784484@nixpkgs.nixlore.dev>
+In-Reply-To: <223287.rc1148684529@nixpkgs.nixlore.dev>
+References: <223287@nixpkgs.nixlore.dev> <223287.rc1148684529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223339/commits/59429d7ada5ac8d21b3976ab34fbb6e83d6d428b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223287#discussion_r1148784484
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      mv usr $out
+> +      mv $out/bin/clash-meta $out/bin/clash-meta-origin
+> +      mv $out/bin/clash $out/bin/clash-origin
+> +      ln -s /run/wrappers/bin/clash-meta $out/bin/clash-meta
+> +      ln -s /run/wrappers/bin/clash $out/bin/clash
+> +      runHook postInstall
+> +    '';
+> +  });
 
-diff --git a/pkgs/applications/audio/spotify-qt/default.nix b/pkgs/applications/audio/spotify-qt/default.nix
-index d302643eb47d..acb181c1d12b 100644
---- a/pkgs/applications/audio/spotify-qt/default.nix
-+++ b/pkgs/applications/audio/spotify-qt/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-    pname = "spotify-qt";
--   version = "3.9";
-+   version = "3.11";
- 
-    src = fetchFromGitHub {
-       owner = "kraxarn";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "sha256-8rLpasgXiaL2KpGnYMQdNN2ayjcSkmz5hDkNBnKNWHk=";
-+      sha256 = "sha256-Dm+ELHtYZGSzJSrERtvpuuV5cVZ9ah9WQ0iTTJqGqVg=";
-    };
- 
-    buildInputs = [ libxcb qtbase qtsvg ];
+Because `clash-verge` use the relative path to run clash core instead of using $PATH environment, I have to link to wrapped clash core back to the `bin/` folder to make `clash-verge` use warped clash core
