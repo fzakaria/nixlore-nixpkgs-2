@@ -1,29 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin.apple_sdk_11_0.clang{12-15}Stdenv: init
-Date: Mon, 27 Mar 2023 17:33:24 +0000
-Message-ID: <219431.rc1149585611@nixpkgs.nixlore.dev>
-In-Reply-To: <219431.rc1148664931@nixpkgs.nixlore.dev>
-References: <219431@nixpkgs.nixlore.dev> <219431.rc1148664931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pcsc-safenet: 10.0.37 -> 10.8.28
+Date: Mon, 27 Mar 2023 17:40:14 +0000
+Message-ID: <219388.rc1149592326@nixpkgs.nixlore.dev>
+In-Reply-To: <219388.rc1149543849@nixpkgs.nixlore.dev>
+References: <219388@nixpkgs.nixlore.dev> <219388.rc1149543849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431#discussion_r1149585611
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219388#discussion_r1149592326
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-> @@ -56,28 +56,51 @@ let
+> diff --git a/pkgs/tools/security/pcsc-safenet/default.nix b/pkgs/tools/security/pcsc-safenet/default.nix
+> @@ -1,22 +1,31 @@
 > [...]
-> +          darwinSdkVersion = "11.0";
-> +        };
-> +      };
+> -  src = fetchurl {
+> -    url = "https://storage.spidlas.cz/public/soft/safenet/SafenetAuthenticationClient-core-${version}_amd64.deb";
+> -    sha256 = "1r9739bhal7ramj1rpawaqvik45xbs1c756l1da96din638gzy5l";
+> -  };
+> +  version = "10.8.28";
 > +
-> +  stdenvs = {
-> +    stdenv = mkStdenv stdenv;
-> +  } // builtins.listToAttrs (map
-> +    (v: { name = "clang${v}Stdenv"; value = mkStdenv pkgs."llvmPackages_${v}".stdenv; })
+> +  # extract debian package from larger zip file
+> +  src = runCommand "sac.deb" {
 
-@SuperSandro2000, any idea why `clangXStdenv` is defined in aliases whereas stuff like `clang_X`, `lld_X`, `lldb_X`, and `llvm_X` are defined in `all-packages.nix`?
-
-If there isn't a "good reason" then I think it would make sense to move `clangXStdenv` definitions into `all-packages.nix`.
+The only argument against fetchzip is that this way we only unpack the one file we need, and not the others we don't. If the extra size of the intermediate build outputs isn't too much of a cost to pay for standardization, I'll make that change.
