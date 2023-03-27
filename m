@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Mon, 27 Mar 2023 01:20:40 +0000
-Message-ID: <215905.c1484328117@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 01:24:07 +0000
+Message-ID: <215905.c1484331176@nixpkgs.nixlore.dev>
 In-Reply-To: <215905@nixpkgs.nixlore.dev>
 References: <215905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#issuecomment-1484328117
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#issuecomment-1484331176
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1998
+Hi, my patch to fix the permission problem on NixOS has been merged in the new release (https://github.com/filips123/PWAsForFirefox/releases/tag/v2.5.0). I think once updated this PR will be ready to merge!
