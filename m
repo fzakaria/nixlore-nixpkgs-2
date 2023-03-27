@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interpreters/lua: replace sourceVersion with lib.versions
-Date: Mon, 27 Mar 2023 07:10:49 +0000
-Message-ID: <206807.rc1148875125@nixpkgs.nixlore.dev>
-In-Reply-To: <206807.patch.b37488002700@nixpkgs.nixlore.dev>
-References: <206807@nixpkgs.nixlore.dev> <206807.patch.b37488002700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: use version info from tlpdb instead of hardcoding
+Date: Mon, 27 Mar 2023 19:10:45 +0000
+Message-ID: <206763.c1485724671@nixpkgs.nixlore.dev>
+In-Reply-To: <206763@nixpkgs.nixlore.dev>
+References: <206763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206807#discussion_r1148875125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206763#issuecomment-1485724671
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
-> @@ -14,7 +14,7 @@
->  , rockspecVersion ? version
->  
->  # by default prefix `name` e.g. "lua5.2-${name}"
-> -, namePrefix ? "${lua.pname}${lua.sourceVersion.major}.${lua.sourceVersion.minor}-"
-> +, namePrefix ? "${lua.pname}${lib.versions.majorMinor version}-"
+> This looks good to me now. We probably also need to target staging here (and for all other texlive changes) or wait until #222471 hits stable, right?
 
-This was a mistake.  See: https://github.com/NixOS/nixpkgs/pull/223349
+If the po4a changes reduces the number of rebuilds substantially, I'd rather wait. Staging fails more often than master and makes it harder to trust we are not slipping in typos.
