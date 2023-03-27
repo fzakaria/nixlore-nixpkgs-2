@@ -1,40 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: fix build on x86_64-darwin
-Date: Mon, 27 Mar 2023 13:30:25 +0000
-Message-ID: <223386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: fix build on x86_64-darwin
+Date: Mon, 27 Mar 2023 13:30:26 +0000
+Message-ID: <223386.patch.6023e3583784@nixpkgs.nixlore.dev>
+In-Reply-To: <223386@nixpkgs.nixlore.dev>
+References: <223386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223386/commits/6023e3583784241d57ce51470b4bc1409743dbd6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We cannot put `gtk`, which propagates frameworks from 10.12, into a `callPackage` of 11.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223386
-base-commit: 6dc48d1889d90f48831f430f72964021d32f18fe
+ pkgs/applications/audio/audacity/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix              | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 6d8f279dadbd..24d610f62d02 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace libraries/lib-files/FileNames.cpp \
+       --replace /usr/include/linux/magic.h ${linuxHeaders}/include/linux/magic.h
++  '' + lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinMinVersion "11.0") ''
++    sed -z -i "s/NSAppearanceName.*systemAppearance//" src/AudacityApp.mm
+   '';
+ 
+   nativeBuildInputs = [
+@@ -93,9 +95,6 @@ stdenv.mkDerivation rec {
+     ffmpeg_4
+     file
+     flac
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    AppKit
+-  ] ++ [
+     gtk3
+     lame
+     libid3tag
+@@ -135,6 +134,7 @@ stdenv.mkDerivation rec {
+     libuuid
+     util-linux
+   ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
+     CoreAudioKit # for portaudio
+     libpng
+     libjpeg
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8b6bf740426..5cd70eb94a3d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28669,8 +28669,8 @@ with pkgs;
+   };
+   audaciousQt5 = audacious;
+ 
+-  audacity = darwin.apple_sdk_11_0.callPackage ../applications/audio/audacity {
+-    inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreAudioKit;
++  audacity = callPackage ../applications/audio/audacity {
++    inherit (darwin.apple_sdk.frameworks) AppKit CoreAudioKit;
+   };
+ 
+   audio-recorder = callPackage ../applications/audio/audio-recorder { };
