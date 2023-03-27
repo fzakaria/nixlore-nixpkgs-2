@@ -1,17 +1,15 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mattermost: add secretFile option for declarative configs (again)
-Date: Mon, 27 Mar 2023 00:40:45 +0000
-Message-ID: <162479.c1484307117@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 13:01:13 +0000
+Message-ID: <162479.c1485068707@nixpkgs.nixlore.dev>
 In-Reply-To: <162479@nixpkgs.nixlore.dev>
 References: <162479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162479#issuecomment-1484307117
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162479#issuecomment-1485068707
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so this has been lying around for over a year now. I've just rebased it again (& brought it in line with the newer markdown documentation).
-
-Is there anything blocking this being merged? If not, could someone merge it? If yes, could someone tell me what's blocking it?
+The change seems fine to me, but the commit history has accumulated a lot of noise over time (sorry!). Can you just squash it down to a single commit?
