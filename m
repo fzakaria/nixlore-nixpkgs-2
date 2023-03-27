@@ -1,38 +1,65 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/grub-install: don't rely on shell to run commands
-Date: Mon, 27 Mar 2023 17:26:35 +0000
-Message-ID: <223418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/grub-install: don't rely on shell to run commands
+Date: Mon, 27 Mar 2023 17:26:36 +0000
+Message-ID: <223418.patch.5a23a24ba275@nixpkgs.nixlore.dev>
+In-Reply-To: <223418@nixpkgs.nixlore.dev>
+References: <223418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223418/commits/5a23a24ba275ca78d9f1e0d1dfdb7757a720707d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+data passed to these programs might be accidentially interpreted as
+shell. Discovered in https://github.com/Mic92/envfs/issues/111
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223418
-base-commit: 3318f57f46fdbdf90f6a432144a44d5549a7b59d
+ .../modules/system/boot/loader/grub/install-grub.pl | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index aea426c7fdf2..4a8983b1bb19 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -47,10 +47,9 @@ sub writeFile {
+ }
+ 
+ sub runCommand {
+-    my ($cmd) = @_;
+-    open FILE, "$cmd 2>/dev/null |" or die "Failed to execute: $cmd\n";
+-    my @ret = <FILE>;
+-    close FILE;
++    open(my $fh, "-|", @_) or die "Failed to execute: $@_\n";
++    my @ret = $fh->getlines();
++    close $fh;
+     return ($?, @ret);
+ }
+ 
+@@ -200,7 +199,7 @@ sub GrubFs {
+                 $search = $types{$fsIdentifier} . ' ';
+ 
+                 # Based on the type pull in the identifier from the system
+-                my ($status, @devInfo) = runCommand("@utillinux@/bin/blkid -o export @{[$fs->device]}");
++                my ($status, @devInfo) = runCommand("@utillinux@/bin/blkid", "-o", "export", @{[$fs->device]});
+                 if ($status != 0) {
+                     die "Failed to get blkid info (returned $status) for @{[$fs->mount]} on @{[$fs->device]}";
+                 }
+@@ -213,7 +212,7 @@ sub GrubFs {
+ 
+             # BTRFS is a special case in that we need to fix the referrenced path based on subvolumes
+             if ($fs->type eq 'btrfs') {
+-                my ($status, @id_info) = runCommand("@btrfsprogs@/bin/btrfs subvol show @{[$fs->mount]}");
++                my ($status, @id_info) = runCommand("@btrfsprogs@/bin/btrfs", "subvol", "show", @{[$fs->mount]});
+                 if ($status != 0) {
+                     die "Failed to retrieve subvolume info for @{[$fs->mount]}\n";
+                 }
+@@ -221,7 +220,7 @@ sub GrubFs {
+                 if ($#ids > 0) {
+                     die "Btrfs subvol name for @{[$fs->device]} listed multiple times in mount\n"
+                 } elsif ($#ids == 0) {
+-                    my ($status, @path_info) = runCommand("@btrfsprogs@/bin/btrfs subvol list @{[$fs->mount]}");
++                    my ($status, @path_info) = runCommand("@btrfsprogs@/bin/btrfs", "subvol", "list", @{[$fs->mount]});
+                     if ($status != 0) {
+                         die "Failed to find @{[$fs->mount]} subvolume id from btrfs\n";
+                     }
