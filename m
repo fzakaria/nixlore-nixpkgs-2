@@ -1,38 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opentracker: 2018-05-26 -> 2021-08-23
-Date: Mon, 27 Mar 2023 19:22:22 +0000
-Message-ID: <223431.patch.816a6f60d409@nixpkgs.nixlore.dev>
-In-Reply-To: <223431@nixpkgs.nixlore.dev>
-References: <223431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zeekscript: init at 1.2.1
+Date: Mon, 27 Mar 2023 19:23:02 +0000
+Message-ID: <223432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223431/commits/816a6f60d409a979afff51eb77be4bad6dc650ce
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/opentracker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+A Zeek script formatter and analyzer"
 
-diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
-index ac0aeba97215..ebc105147d3d 100644
---- a/pkgs/applications/networking/p2p/opentracker/default.nix
-+++ b/pkgs/applications/networking/p2p/opentracker/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   pname = "opentracker";
--  version = "unstable-2018-05-26";
-+  version = "unstable-2021-08-23";
- 
-   src = fetchgit {
-     url = "https://erdgeist.org/gitweb/opentracker";
--    rev = "6411f1567f64248b0d145493c2e61004d2822623";
--    sha256 = "110nfb6n4clykwdzpk54iccsfjawq0krjfqhg114i1z0ri5dyl8j";
-+    rev = "110868ec4ebe60521d5a4ced63feca6a1cf0aa2a";
-+    sha256 = "sha256-SuElfmk7zONolTiyg0pyvbfvyJRn3r9OrXwpTzLw8LI=";
-   };
- 
-   buildInputs = [ libowfat zlib ];
+https://github.com/zeek/zeekscript
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223432
+base-commit: 193bf6058302deb41fd3dc88847dabcccc20e804
