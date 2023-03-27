@@ -1,15 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: add caarlos0 to maintainers list
-Date: Mon, 27 Mar 2023 17:15:30 +0000
-Message-ID: <223398.merged.1679937330@nixpkgs.nixlore.dev>
-In-Reply-To: <223398@nixpkgs.nixlore.dev>
-References: <223398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] palemoon-bin: 32.0.1 -> 32.1.0
+Date: Mon, 27 Mar 2023 17:18:19 +0000
+Message-ID: <223121.c1485536608@nixpkgs.nixlore.dev>
+In-Reply-To: <223121@nixpkgs.nixlore.dev>
+References: <223121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223398
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223121#issuecomment-1485536608
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3318f57f46fdbdf90f6a432144a44d5549a7b59d.
+`nixpkgs-review` picks it up for me.
+```
+1 package updated:
+palemoon-bin (32.0.1 → 32.1.0)
+```
+---
+
+Result of `nixpkgs-review pr 223121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- palemoon-bin
