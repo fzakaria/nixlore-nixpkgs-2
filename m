@@ -1,38 +1,39 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stellarium: 1.2 -> 23.1
-Date: Mon, 27 Mar 2023 22:24:14 +0000
-Message-ID: <223453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calcmysky: 0.2.1 -> unstable-203-02-11
+Date: Mon, 27 Mar 2023 22:24:15 +0000
+Message-ID: <223453.patch.733e7c52c2f9@nixpkgs.nixlore.dev>
+In-Reply-To: <223453@nixpkgs.nixlore.dev>
+References: <223453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223453/commits/733e7c52c2f9ef8e083b7442a85e4e7711b37b89
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Updating stellarium to version [23.1](https://github.com/Stellarium/stellarium/releases/tag/v23.1) mitigates [CVE-2023-28371](https://nvd.nist.gov/vuln/detail/CVE-2023-28371). However, this version requires an unreleased version of calcmysky. Therefore, I have also updated the calcmysky package.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223453
-base-commit: 5a14c3026691eec4b0e6618a48d7957c2e6d4c3f
+ pkgs/applications/science/astronomy/calcmysky/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
+index 3b66284e8b0c..bcbc90fa3717 100644
+--- a/pkgs/applications/science/astronomy/calcmysky/default.nix
++++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "calcmysky";
+-  version = "0.2.1";
++  version = "unstable-2023-02-11";
+ 
+   src = fetchFromGitHub {
+     owner = "10110111";
+     repo = "CalcMySky";
+-    rev = "v${version}";
+-    hash = "sha256-7Yj6OlZ7weenekXYGhK5EWcME20oCHiLPOxz5KEuKy4=";
++    rev = "c5f281452816d8de775b13a70fb90e79427c93c4";
++    hash = "sha256-mzxtu6YTaZpR17m2WGiSDo/bAPXGJdQskyz7aqtxGoQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];
