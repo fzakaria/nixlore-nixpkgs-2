@@ -1,31 +1,15 @@
-From: "evilmav" <evilmav@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_qucs-s_0.0.22_=E2=86=92_1.0.1?=
-Date: Mon, 27 Mar 2023 09:26:49 +0000
-Message-ID: <223366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libnitrokey: init at 3.8
+Date: Mon, 27 Mar 2023 09:28:59 +0000
+Message-ID: <223242.c1484811640@nixpkgs.nixlore.dev>
+In-Reply-To: <223242@nixpkgs.nixlore.dev>
+References: <223242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223366
-X-GitHub-Login: evilmav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223242#issuecomment-1484811640
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: Qucs-s
-- Latest released version: 1.0.1
-- Current version on the unstable channel: 0.0.22
-- Current version on the stable/release channel: 0.0.22
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@Mazurel
-
-The issue is for documentation, **I'll provide a PR shortly**.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223366
+Thanks @KaiHa for the clarification, I removed you as maintainer from the new pkgs. Thanks @RaitoBezarius for volunteering as maintainer. I set the two of us as maintainers of the new pkgs. I decided to mark this PR as ready for review. If it gets merged before #221656, we can suggest there to include libnitrokey in nitropy or we create a new PR for it.
