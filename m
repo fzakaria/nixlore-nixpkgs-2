@@ -1,15 +1,19 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vscode-extensions: clean up
-Date: Mon, 27 Mar 2023 22:00:11 +0000
-Message-ID: <223434.c1485914754@nixpkgs.nixlore.dev>
-In-Reply-To: <223434@nixpkgs.nixlore.dev>
-References: <223434@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gscan2pdf
+Date: Mon, 27 Mar 2023 22:03:37 +0000
+Message-ID: <223446.c1485918272@nixpkgs.nixlore.dev>
+In-Reply-To: <223446@nixpkgs.nixlore.dev>
+References: <223446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434#issuecomment-1485914754
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223446#issuecomment-1485918272
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently #222171 added the throwing aliases just a week ago. Maybe they should be turned into proper aliases instead of errors?
+Issue reported to the gscan2pdf project:
+https://sourceforge.net/p/gscan2pdf/bugs/417/
+
+Since this should not be impacting the other features of the program, I think
+it's safe to temporarily disable that one test for that package on our side.
