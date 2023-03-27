@@ -1,27 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
-Date: Mon, 27 Mar 2023 00:29:30 +0000
-Message-ID: <223164.rc1148683509@nixpkgs.nixlore.dev>
-In-Reply-To: <223164.rc1148613022@nixpkgs.nixlore.dev>
-References: <223164@nixpkgs.nixlore.dev> <223164.rc1148613022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: add webkitgtk-6.0 support
+Date: Mon, 27 Mar 2023 00:30:26 +0000
+Message-ID: <223279.c1484294653@nixpkgs.nixlore.dev>
+In-Reply-To: <223279@nixpkgs.nixlore.dev>
+References: <223279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#discussion_r1148683509
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223279#issuecomment-1484294653
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-> @@ -395,59 +426,97 @@ def rewrite_input(self, *args, **kwargs):
-> [...]
-> +        pupdate = subparsers.add_parser(
-> +            "update", parents=[common],
-> +            # parents= just copies arguments, not the actual help !
-> +            description="Update all or a subset of existing plugins",
-> +            add_help=False,
-> +        )
-> +        pupdate.set_defaults(func=self.update)
-> +        return main
+The MR has been merged on upstream, this should be good to go once we fetch the merged patch I guess? (the commit message can be something like `komikku: Add webkitgtk-6.0 support`)
 
-the goal is to make the script more robust, e.g. right now it always need to update the plugins, which sometimes fail. I wish we could just keep the file as is and just add a plugin, hence the PR.
+You can ignore the aarch64-linux failures on ofborg (some `tracker` tests are failing I think).
+
+**Edit:** Ah I just saw https://gitlab.com/valos/Komikku/-/merge_requests/208#note_1328547240, is that a blocker?
