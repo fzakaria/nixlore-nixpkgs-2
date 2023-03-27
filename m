@@ -1,15 +1,17 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add wrapGAppsHook to hugin
-Date: Mon, 27 Mar 2023 07:01:00 +0000
-Message-ID: <217828.c1484605960@nixpkgs.nixlore.dev>
-In-Reply-To: <217828@nixpkgs.nixlore.dev>
-References: <217828@nixpkgs.nixlore.dev>
+Subject: Re: Package request: playwright test
+Date: Mon, 27 Mar 2023 11:44:01 +0000
+Message-ID: <217693.c1484995630@nixpkgs.nixlore.dev>
+In-Reply-To: <217693@nixpkgs.nixlore.dev>
+References: <217693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217828#issuecomment-1484605960
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217693#issuecomment-1484995630
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks for your contribution! :+1:
+some notes to myself as:
+- I had read on this tracker something about PLAYWRIGHT_BROWSERS_VERSION but it doesn't seem to be a thing.
+- the browser version seems to be hardcoded in playwright-test so when you set `wrapProgram $out/bin/playwright  --set-default PLAYWRIGHT_BROWSERS_PATH "${pkgs.playwright.browsers}" ` you need to make sure that your playwright version matches the driver version of your nixpkgs (e.g., `driverVersion` in pkgs/development/python-modules/playwright/default.nix). node2nix was ignoring my constraint: ` "dependencies": {     "@playwright/test": "^1.27.1",   },` but `  "dependencies": {     "@playwright/test": "1.27.1",   },` correctly pinned it.
