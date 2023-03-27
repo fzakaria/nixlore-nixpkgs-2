@@ -1,19 +1,52 @@
-From: "Kidsan" <Kidsan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kord: 0.4.2 -> 0.5.3
-Date: Mon, 27 Mar 2023 07:55:12 +0000
-Message-ID: <223190.r1358536374@nixpkgs.nixlore.dev>
-In-Reply-To: <223190@nixpkgs.nixlore.dev>
-References: <223190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.5.1 -> 13.6.0
+Date: Mon, 27 Mar 2023 07:56:29 +0000
+Message-ID: <223355.c1484673763@nixpkgs.nixlore.dev>
+In-Reply-To: <223355@nixpkgs.nixlore.dev>
+References: <223355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223190#pullrequestreview-1358536374
-X-GitHub-Login: Kidsan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223355#issuecomment-1484673763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 223355` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-lgtm
+  34 packages built:
 
-Reviewed-by: Kidsan <Kidsan@users.noreply.github.com>
+- esphome
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python311Packages.aioesphomeapi
