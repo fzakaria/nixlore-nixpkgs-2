@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: default to 23.0.1
-Date: Mon, 27 Mar 2023 12:33:29 +0000
-Message-ID: <223238.c1485052176@nixpkgs.nixlore.dev>
-In-Reply-To: <223238@nixpkgs.nixlore.dev>
-References: <223238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.ghc96: bump memory and parallel
+Date: Mon, 27 Mar 2023 12:34:38 +0000
+Message-ID: <223284.c1485052934@nixpkgs.nixlore.dev>
+In-Reply-To: <223284@nixpkgs.nixlore.dev>
+References: <223284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223238#issuecomment-1485052176
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223284#issuecomment-1485052934
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(github was now slow etc. for me as well)
-
-Them backporting it only makes it harder for us, because it seems unlikely that everything is released synchronously.
+I wonder if we should avoid pull request patch because the content might change if the PR is updated. Should I pick the commit from the source branch instead?
