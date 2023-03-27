@@ -1,42 +1,73 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phpbench: init at 1.2.10
-Date: Mon, 27 Mar 2023 09:25:07 +0000
-Message-ID: <223365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phpbench: init at 1.2.10
+Date: Mon, 27 Mar 2023 09:25:08 +0000
+Message-ID: <223365.patch.7fd70e297c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <223365@nixpkgs.nixlore.dev>
+References: <223365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365/commits/7fd70e297c2c103016c1d9b60de7508b91a96a85
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PHPBench: https://github.com/phpbench/phpbench
-
-CC: @dantleech
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223365
-base-commit: 147d90b84d4d69df7ab4a94eaa83794158995b1f
+ .../tools/misc/phpbench/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/phpbench/default.nix
+
+diff --git a/pkgs/development/tools/misc/phpbench/default.nix b/pkgs/development/tools/misc/phpbench/default.nix
+new file mode 100644
+index 000000000000..56592378c328
+--- /dev/null
++++ b/pkgs/development/tools/misc/phpbench/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, makeBinaryWrapper, lib, php }:
++
++stdenv.mkDerivation rec {
++  pname = "phpbench";
++  version = "1.2.10";
++
++  src = fetchurl {
++    url = "https://github.com/phpbench/phpbench/releases/download/${version}/phpbench.phar";
++    hash = "sha256-pdgeUvlBp3JtR7+OR+LnXaBQlPq/Mnfpzhtds4h9UOQ=";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    install -D $src $out/libexec/phpbench/phpbench.phar
++    makeWrapper ${php}/bin/php $out/bin/phpbench \
++      --add-flags "$out/libexec/phpbench/phpbench.phar"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    changelog = "https://github.com/phpbench/phpbench/blob/${version}/CHANGELOG.md";
++    description = "PHP Benchmarking framework";
++    homepage = "https://github.com/phpbench/phpbench";
++    license = licenses.mit;
++    maintainers = with maintainers; [ drupol ] ++ teams.php.members;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 489e3d50e00c..1f7514d3f80b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17232,6 +17232,8 @@ with pkgs;
+ 
+   ansible-doctor = with python3.pkgs; toPythonApplication ansible-doctor;
+ 
++  phpbench = callPackage ../development/tools/misc/phpbench { php = php80; };
++
+   phpunit = callPackage ../development/tools/misc/phpunit { };
+ 
+   ### DEVELOPMENT / TOOLS / LANGUAGE-SERVERS
