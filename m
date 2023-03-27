@@ -1,40 +1,31 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] domain-exporter: add caarlos0 to maintainer list
-Date: Mon, 27 Mar 2023 13:47:26 +0000
-Message-ID: <223396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] domain-exporter: add caarlos0 to maintainer list
+Date: Mon, 27 Mar 2023 13:47:27 +0000
+Message-ID: <223396.patch.403affdafec9@nixpkgs.nixlore.dev>
+In-Reply-To: <223396@nixpkgs.nixlore.dev>
+References: <223396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223396/commits/403affdafec92e24078b4b8ce9e13f8b66f31022
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'm adding myself to the maintainers list of the software I maintain that is available here.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223396
-base-commit: fc7d893822019634c369c94fba3e9a96d4a198fe
+ pkgs/servers/monitoring/prometheus/domain-exporter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/domain-exporter.nix b/pkgs/servers/monitoring/prometheus/domain-exporter.nix
+index fc455b92ae89..6fffc192e27d 100644
+--- a/pkgs/servers/monitoring/prometheus/domain-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/domain-exporter.nix
+@@ -29,6 +29,6 @@ buildGoModule rec {
+     homepage = "https://github.com/caarlos0/domain_exporter";
+     description = "Exports the expiration time of your domains as prometheus metrics";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ mmilata prusnak peterhoeg ];
++    maintainers = with maintainers; [ mmilata prusnak peterhoeg caarlos0 ];
+   };
+ }
