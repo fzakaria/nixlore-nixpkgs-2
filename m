@@ -1,15 +1,19 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onlyoffice-bin: fixes Icon location
-Date: Mon, 27 Mar 2023 02:27:16 +0000
-Message-ID: <197434.c1484391473@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 17:01:23 +0000
+Message-ID: <197434.c1485512664@nixpkgs.nixlore.dev>
 In-Reply-To: <197434@nixpkgs.nixlore.dev>
 References: <197434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197434#issuecomment-1484391473
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197434#issuecomment-1485512664
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/21156405/227826004-22ccb58c-e2b8-4fd5-9fcd-eb389c9f6f21.png)
+Result of `nixpkgs-review pr 197434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- onlyoffice-bin
