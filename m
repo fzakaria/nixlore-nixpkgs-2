@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: 7.10.2 -> 8.3.2
-Date: Mon, 27 Mar 2023 05:57:06 +0000
-Message-ID: <223343.patch.c2d03c7cb70a@nixpkgs.nixlore.dev>
-In-Reply-To: <223343@nixpkgs.nixlore.dev>
-References: <223343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add clash-verge out-box tun support
+Date: Mon, 27 Mar 2023 06:05:14 +0000
+Message-ID: <223287.rc1148822078@nixpkgs.nixlore.dev>
+In-Reply-To: <223287.rc1148684529@nixpkgs.nixlore.dev>
+References: <223287@nixpkgs.nixlore.dev> <223287.rc1148684529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223343/commits/c2d03c7cb70a2da593ee539e760c746b34aefcea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223287#discussion_r1148822078
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      mv usr $out
+> +      mv $out/bin/clash-meta $out/bin/clash-meta-origin
+> +      mv $out/bin/clash $out/bin/clash-origin
+> +      ln -s /run/wrappers/bin/clash-meta $out/bin/clash-meta
+> +      ln -s /run/wrappers/bin/clash $out/bin/clash
+> +      runHook postInstall
+> +    '';
+> +  });
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index ffad392c6216..df05672caf1f 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocksdb";
--  version = "7.10.2";
-+  version = "8.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U2ReSrJwjAXUdRmwixC0DQXht/h/6rV8SOf5e2NozIs=";
-+    sha256 = "sha256-mfIRQ8nkUbZ3Bugy3NAvOhcfzFY84J2kBUIUBcQ2/Qg=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+It was my fault, maybe i can write a module for this.
