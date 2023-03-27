@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yalexs-ble: 2.1.10 -> 2.1.12
-Date: Mon, 27 Mar 2023 18:41:38 +0000
-Message-ID: <223426.patch.6e8f5201e547@nixpkgs.nixlore.dev>
-In-Reply-To: <223426@nixpkgs.nixlore.dev>
-References: <223426@nixpkgs.nixlore.dev>
+Subject: Re: Confusion about Lebanon DST change in tzdata-2023b
+Date: Mon, 27 Mar 2023 18:42:10 +0000
+Message-ID: <223323.closed.1679942530@nixpkgs.nixlore.dev>
+In-Reply-To: <223323@nixpkgs.nixlore.dev>
+References: <223323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223426/commits/6e8f5201e547bd7bba53a3c5650096ccf2671b7a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223323
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bdraco/yalexs-ble/blob/v2.1.12/CHANGELOG.md
----
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index b9bd837c169b..fd36854ebb6e 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yalexs-ble";
--  version = "2.1.10";
-+  version = "2.1.12";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-B1ncj/5Z+V+mXTW+bY7BXsKjwaH8SgZI6nDZn6Qc754=";
-+    hash = "sha256-+Kae+mqx4ySXX8FlpVPdbXOJ3IsYfgdm7mM5V8f9JOI=";
-   };
- 
-   nativeBuildInputs = [
+Closed.
