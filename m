@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
-Date: Mon, 27 Mar 2023 00:25:32 +0000
-Message-ID: <223164.rc1148682762@nixpkgs.nixlore.dev>
-In-Reply-To: <223164.rc1148613022@nixpkgs.nixlore.dev>
-References: <223164@nixpkgs.nixlore.dev> <223164.rc1148613022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: prefix version with commit-
+Date: Mon, 27 Mar 2023 00:28:43 +0000
+Message-ID: <223310.merged.1679876923@nixpkgs.nixlore.dev>
+In-Reply-To: <223310@nixpkgs.nixlore.dev>
+References: <223310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#discussion_r1148682762
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223310
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-> @@ -395,59 +426,97 @@ def rewrite_input(self, *args, **kwargs):
-> [...]
-> +        pupdate = subparsers.add_parser(
-> +            "update", parents=[common],
-> +            # parents= just copies arguments, not the actual help !
-> +            description="Update all or a subset of existing plugins",
-> +            add_help=False,
-> +        )
-> +        pupdate.set_defaults(func=self.update)
-> +        return main
-
-the script is run whenever someone wants to add basic (neo)vim plugin or just want to update the plugins. If treesitter is updated, it updates the grammar to match the lockfile
+Merged into master as ce14e15f743dc7c6be937ab7410a228330e5b2d3.
