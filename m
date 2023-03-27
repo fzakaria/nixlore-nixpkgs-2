@@ -1,42 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "tzdata: 2023a -> 2023b"
-Date: Mon, 27 Mar 2023 14:24:33 +0000
-Message-ID: <223405.patch.0bfa2fabb795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "tzdata: 2023a -> 2023b"
+Date: Mon, 27 Mar 2023 14:25:28 +0000
+Message-ID: <223405.c1485211064@nixpkgs.nixlore.dev>
 In-Reply-To: <223405@nixpkgs.nixlore.dev>
 References: <223405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223405/commits/0bfa2fabb7954da499656407a6e612b93dae445d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223405#issuecomment-1485211064
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 68edd93fc98c..cde31c3a2e8f 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2023b";
-+  version = "2023a";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--      hash = "sha256-m3j9Jk+VYR/ph6lXIUVs1arJ9V5pFb5KnKKZe8fODmw=";
-+      hash = "sha256-oqJ+23r1o4TPzv2une+tan7SPz8s/a89U5TB6CmXELw=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--      hash = "sha256-EVSC47pm3LZRyI8s2nnFcQNqz5tjhzF41qBELNO+E9I=";
-+      hash = "sha256-bczNJqE6S3HFPlc6C/MrmN5GeqMxa4Lf0l//22yfxGo=";
-     })
-   ];
- 
+2023c probably comes soon, but I think it's better to first revert relatively fast (say, today).
