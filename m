@@ -1,40 +1,97 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmplay2: 22.08.21 -> 23.02.05
-Date: Mon, 27 Mar 2023 02:05:22 +0000
-Message-ID: <223325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmplay2: 22.08.21 -> 23.02.05
+Date: Mon, 27 Mar 2023 02:05:23 +0000
+Message-ID: <223325.patch.db12fcedef38@nixpkgs.nixlore.dev>
+In-Reply-To: <223325@nixpkgs.nixlore.dev>
+References: <223325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223325/commits/db12fcedef38fead8a86c2e7b5fb276330b91c12
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/223060
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223325
-base-commit: 6c24ced26ccb16848a80fbae3c9022c0645f92ca
+ pkgs/applications/video/qmplay2/default.nix | 29 ++++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/video/qmplay2/default.nix b/pkgs/applications/video/qmplay2/default.nix
+index 49aa6c00e790..d4da46cfc887 100644
+--- a/pkgs/applications/video/qmplay2/default.nix
++++ b/pkgs/applications/video/qmplay2/default.nix
+@@ -1,34 +1,35 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, pkg-config
+-, cmake
+ , alsa-lib
++, cmake
+ , ffmpeg
+ , game-music-emu
++, libXv
+ , libass
+ , libcddb
+ , libcdio
+ , libpulseaudio
+ , libsidplayfp
+ , libva
+-, libXv
+-, taglib
++, pkg-config
+ , qtbase
+ , qttools
++, taglib
+ , vulkan-headers
+ , vulkan-tools
+ , wrapQtAppsHook
+ }:
+-stdenv.mkDerivation rec {
++
++stdenv.mkDerivation (self: {
+   pname = "qmplay2";
+-  version = "22.08.21";
++  version = "23.02.05";
+ 
+   src = fetchFromGitHub {
+     owner = "zaps166";
+     repo = "QMPlay2";
+-    rev = version;
+-    sha256 = "sha256-UQf1aJGoUlXBo2lejw8A3lF6rFOKK6LUGDxRY9207Dw=";
++    rev = self.version;
++    sha256 = "sha256-ZDpUgD9qTvjopGFVrwTBSEmrXn+4aKq2zeqoTnXwmI8=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     wrapQtAppsHook
+   ];
++
+   buildInputs = [
+     alsa-lib
+     ffmpeg
+@@ -60,7 +62,7 @@ stdenv.mkDerivation rec {
+     ln -s $out/bin/QMPlay2 $out/bin/qmplay2
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/zaps166/QMPlay2/";
+     description = "Qt-based Multimedia player";
+     longDescription = ''
+@@ -69,8 +71,9 @@ stdenv.mkDerivation rec {
+       files, Rayman 2 music and chiptunes. It contains YouTube and MyFreeMP3
+       browser.
+     '';
+-    license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; linux;
++    changelog = "https://github.com/zaps166/QMPlay2/releases/tag/${self.version}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})
