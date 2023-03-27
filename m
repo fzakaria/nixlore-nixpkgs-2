@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] spotify-unwrapped: add macOS builds
-Date: Mon, 27 Mar 2023 10:06:31 +0000
-Message-ID: <195473.rc1149088038@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 11:04:58 +0000
+Message-ID: <195473.rc1149150112@nixpkgs.nixlore.dev>
 In-Reply-To: <195473.rc1149083229@nixpkgs.nixlore.dev>
 References: <195473@nixpkgs.nixlore.dev> <195473.rc1149083229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#discussion_r1149088038
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#discussion_r1149150112
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.unfree;
 > -    maintainers = with maintainers; [ eelco ftrvxmtrx sheenobu mudri timokau ma27 ];
 
-Could you add that to the commit message?
+Done :+1:
