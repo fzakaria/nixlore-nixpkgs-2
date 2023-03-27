@@ -1,17 +1,40 @@
-From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.packages.ghc96: bump memory and parallel
-Date: Mon, 27 Mar 2023 20:56:18 +0000
-Message-ID: <223284.c1485849190@nixpkgs.nixlore.dev>
-In-Reply-To: <223284@nixpkgs.nixlore.dev>
-References: <223284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuckr: 0.7.1 -> 0.8.0
+Date: Mon, 27 Mar 2023 20:58:06 +0000
+Message-ID: <223445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223284#issuecomment-1485849190
-X-GitHub-Login: TristanCacqueray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223445
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann That's good to know. For what it's worth, I had cabal working two weeks ago with [this flake](https://github.com/podenv/hspkgs/blob/4662e1524d9ad208059b7c0458d57fad98e5ba41/flake.nix#L383-L494). I didn't knew about `configuration-ghc-9.6.x.nix`, next time I'll make the override here instead, it's much easier :)
+###### Description of changes
+https://github.com/RaphGL/Tuckr/releases/tag/0.8.0
+And use cargoLock
 
-Thank you for the review!
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223445
+base-commit: 80bbc6ea210823831a1fc2dc4d4a96bf5246a411
