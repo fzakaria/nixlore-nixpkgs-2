@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libnitrokey: init at 3.8
-Date: Mon, 27 Mar 2023 09:28:59 +0000
-Message-ID: <223242.c1484811640@nixpkgs.nixlore.dev>
-In-Reply-To: <223242@nixpkgs.nixlore.dev>
-References: <223242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.14.4 -> 0.14.5
+Date: Mon, 27 Mar 2023 09:30:25 +0000
+Message-ID: <223194.c1484813722@nixpkgs.nixlore.dev>
+In-Reply-To: <223194@nixpkgs.nixlore.dev>
+References: <223194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223242#issuecomment-1484811640
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223194#issuecomment-1484813722
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @KaiHa for the clarification, I removed you as maintainer from the new pkgs. Thanks @RaitoBezarius for volunteering as maintainer. I set the two of us as maintainers of the new pkgs. I decided to mark this PR as ready for review. If it gets merged before #221656, we can suggest there to include libnitrokey in nitropy or we create a new PR for it.
+Nope. https://github.com/netbirdio/netbird/issues/764
