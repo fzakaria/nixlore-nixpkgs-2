@@ -1,25 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sca2d: init at 0.2.0
-Date: Mon, 27 Mar 2023 07:47:34 +0000
-Message-ID: <223097.rc1148915909@nixpkgs.nixlore.dev>
-In-Reply-To: <223097.rc1148544968@nixpkgs.nixlore.dev>
-References: <223097@nixpkgs.nixlore.dev> <223097.rc1148544968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-pytz: 2022.7.1.2 -> 2023.2.0.0
+Date: Mon, 27 Mar 2023 07:51:47 +0000
+Message-ID: <223357.c1484668196@nixpkgs.nixlore.dev>
+In-Reply-To: <223357@nixpkgs.nixlore.dev>
+References: <223357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223097#discussion_r1148915909
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223357#issuecomment-1484668196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sca2d/default.nix b/pkgs/development/tools/sca2d/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib
-> +, python3
-> +, fetchFromGitLab
-> +, fetchFromGitHub
-> +}:
-> +let
-> +  lark010 = python3.pkgs.lark.overrideAttrs (old: rec {
+Result of `nixpkgs-review pr 223357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 are you taking about using [`overridePythonAttrs`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/python-packages-base.nix#L16-L34) ?
+  4 packages failed to build:
+
+- openai-full
+- openai-full.dist
+- python310Packages.pandas-stubs
+- python310Packages.pandas-stubs.dist
+
+  18 packages built:
+
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.simplisafe
+- python310Packages.aioridwell
+- python310Packages.aioridwell.dist
+- python310Packages.django-stubs
+- python310Packages.django-stubs.dist
+- python310Packages.simplisafe-python
+- python310Packages.simplisafe-python.dist
+- python310Packages.types-pytz
+- python310Packages.types-pytz.dist
+- python311Packages.aioridwell
+- python311Packages.aioridwell.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs.dist
+- python311Packages.simplisafe-python
+- python311Packages.simplisafe-python.dist
+- python311Packages.types-pytz
+- python311Packages.types-pytz.dist
