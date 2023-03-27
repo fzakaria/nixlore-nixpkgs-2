@@ -1,27 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redmine: Add SQLite support
-Date: Mon, 27 Mar 2023 00:32:20 +0000
-Message-ID: <223290.rc1148684314@nixpkgs.nixlore.dev>
-In-Reply-To: <223290.rc1148631947@nixpkgs.nixlore.dev>
-References: <223290@nixpkgs.nixlore.dev> <223290.rc1148631947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add clash-verge out-box tun support
+Date: Mon, 27 Mar 2023 00:33:16 +0000
+Message-ID: <223287.rc1148684529@nixpkgs.nixlore.dev>
+In-Reply-To: <223287.patch.2cd2eb55b651@nixpkgs.nixlore.dev>
+References: <223287@nixpkgs.nixlore.dev> <223287.patch.2cd2eb55b651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223290#discussion_r1148684314
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223287#discussion_r1148684529
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-> @@ -12,12 +12,14 @@ let
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      database: ${if cfg.database.type == "sqlite3" then "${cfg.stateDir}/database.sqlite3" else cfg.database.name}
-> +      ${optionalString (cfg.database.type != "sqlite3") ''
->        host: ${if (cfg.database.type == "postgresql" && cfg.database.socket != null) then cfg.database.socket else cfg.database.host}
->        port: ${toString cfg.database.port}
->        username: ${cfg.database.user}
->        password: #dbpass#
->        ${optionalString (cfg.database.type == "mysql2" && cfg.database.socket != null) "socket: ${cfg.database.socket}"}
-> +      ''}
+> +      mv usr $out
+> +      mv $out/bin/clash-meta $out/bin/clash-meta-origin
+> +      mv $out/bin/clash $out/bin/clash-origin
+> +      ln -s /run/wrappers/bin/clash-meta $out/bin/clash-meta
+> +      ln -s /run/wrappers/bin/clash $out/bin/clash
+> +      runHook postInstall
+> +    '';
+> +  });
 
-Alright, I will look into that. Thanks for the hint :)
+Don't do this, `/run/wrappers/bin` is ordered before `/run/current-system/sw/bin` in PATH, thus the wrapper automatically takes precedence.
