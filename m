@@ -1,21 +1,43 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use the GitHub Copilot plugin in Rider
-Date: Mon, 27 Mar 2023 16:55:32 +0000
-Message-ID: <223399.c1485497867@nixpkgs.nixlore.dev>
-In-Reply-To: <223399@nixpkgs.nixlore.dev>
-References: <223399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dinoscore: init at 0.4.0
+Date: Mon, 27 Mar 2023 16:58:12 +0000
+Message-ID: <223416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-1485497867
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223416
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error message is bad, it has nothing to do with logins. The file `~/.local/share/JetBrains/Rider2022.3/github-copilot-intellij/copilot-agent/bin/copilot-agent-linux` is pointing to the wrong dynamic linker and needs to be patchelf'd.
+###### Description of changes
 
-```
-$ nix-shell -p
-$ patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) copilot-agent-linux
-```
-You'll have to repeat this step after every plugin update and ideally after every system update because $NIX_CC can get garbage collected.
+This is marked as draft because I plan on releasing 0.4.1 with bug fixes soon.
+
+Also I was sick of having to search for an appropriate location for the package, so I simply took `pkgs/unit/di` instead as suggested in https://github.com/NixOS/rfcs/pull/140 for now :)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - Python-requiring features not working, TODO
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223416
+base-commit: 10ef5c36053a301a59c9e218bc1862110efe8123
