@@ -1,42 +1,15 @@
-From: "naveenkumarsangi" <naveenkumarsangi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package nodePackages.husky
-Date: Mon, 27 Mar 2023 10:53:42 +0000
-Message-ID: <223369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20230320-124340-559cb7b0 -> 20230326-111934-3666303c
+Date: Mon, 27 Mar 2023 10:54:41 +0000
+Message-ID: <223368.merged.1679914481@nixpkgs.nixlore.dev>
+In-Reply-To: <223368@nixpkgs.nixlore.dev>
+References: <223368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223369
-X-GitHub-Login: naveenkumarsangi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Modern native git hooks made easy
-
-Husky improves your commits and more 🐶 woof!
-
-You can use it to lint your commit messages, run tests, lint code, etc... when you commit or push. Husky supports [all Git hooks](https://git-scm.com/docs/githooks).
-
-**[Features](https://typicode.github.io/husky/#/?id=features)**
-
-- Zero dependencies and lightweight (6 kB)
-- Powered by modern new Git feature (core.hooksPath)
-- Follows [npm](https://docs.npmjs.com/cli/v8/using-npm/scripts#best-practices) and [Yarn](https://yarnpkg.com/advanced/lifecycle-scripts#a-note-about-postinstall) best practices regarding autoinstall
-- User-friendly messages
-- Optional install
-- Like husky 4, supports
-    - macOS, Linux and Windows
-    - Git GUIs
-    - Custom directories
-    - Monorepos
-
-**Metadata**
-
-* homepage URL: https://typicode.github.io/husky/#/
-* source URL: https://github.com/typicode/husky
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223369
+Merged into master as 0ef1c25e14638ae580a6cb09f0dcf1552a9fdb9a.
