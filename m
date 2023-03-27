@@ -1,15 +1,17 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vscode-extensions: clean up
-Date: Mon, 27 Mar 2023 19:55:23 +0000
-Message-ID: <223434.c1485776987@nixpkgs.nixlore.dev>
-In-Reply-To: <223434@nixpkgs.nixlore.dev>
-References: <223434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.30.1 -> 2.31
+Date: Mon, 27 Mar 2023 19:55:38 +0000
+Message-ID: <223326.r1359780290@nixpkgs.nixlore.dev>
+In-Reply-To: <223326@nixpkgs.nixlore.dev>
+References: <223326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434#issuecomment-1485776987
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223326#pullrequestreview-1359780290
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest turning the four I mentioned into lowercase, adding aliases for their uppercase versions, and documenting this de-facto standard in the comment at the top of the file.
+Approved.
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
