@@ -1,40 +1,79 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goreleaser: install completions and manpages
-Date: Mon, 27 Mar 2023 14:10:08 +0000
-Message-ID: <223401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goreleaser: install completions and manpages
+Date: Mon, 27 Mar 2023 14:10:09 +0000
+Message-ID: <223401.patch.e81d3ea1b86b@nixpkgs.nixlore.dev>
+In-Reply-To: <223401@nixpkgs.nixlore.dev>
+References: <223401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223401/commits/e81d3ea1b86b16b190d2e784c226916129af4ad0
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I noticed its not installing the completions and/or manpages, this should do the trick.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223401
-base-commit: a7d4c1713ce4c6140aa45506bfd1ae5bcc6f7f86
+ pkgs/tools/misc/goreleaser/default.nix | 38 ++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
+index 378e2e060b39..5fa4b236981d 100644
+--- a/pkgs/tools/misc/goreleaser/default.nix
++++ b/pkgs/tools/misc/goreleaser/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ stdenv
++, lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, buildPackages
++}:
+ 
+ buildGoModule rec {
+   pname = "goreleaser";
+@@ -13,20 +19,36 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-eVuEyQCO2/gufMJp8eUpC82wdJbbJsMKR1ZGv96C9mI=";
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.version=${version}"
+-    "-X main.builtBy=nixpkgs"
+-  ];
++  ldflags =
++    [ "-s" "-w" "-X main.version=${version}" "-X main.builtBy=nixpkgs" ];
+ 
+   # tests expect the source files to be a build repo
+   doCheck = false;
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall =
++    let emulator = stdenv.hostPlatform.emulator buildPackages;
++    in ''
++      ${emulator} $out/bin/goreleaser man > goreleaser.1
++      installManPage ./goreleaser.1
++      installShellCompletion --cmd goreleaser \
++        --bash <(${emulator} $out/bin/goreleaser completion bash) \
++        --fish <(${emulator} $out/bin/goreleaser completion fish) \
++        --zsh  <(${emulator} $out/bin/goreleaser completion zsh)
++    '';
++
+   meta = with lib; {
+     description = "Deliver Go binaries as fast and easily as possible";
+     homepage = "https://goreleaser.com";
+-    maintainers = with maintainers; [ c0deaddict endocrimes sarcasticadmin techknowlogick developer-guy caarlos0 ];
++    maintainers = with maintainers; [
++      c0deaddict
++      endocrimes
++      sarcasticadmin
++      techknowlogick
++      developer-guy
++      caarlos0
++    ];
+     license = licenses.mit;
+   };
+ }
