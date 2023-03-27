@@ -1,80 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.tree-sitter: init at 0.20.1
-Date: Mon, 27 Mar 2023 19:23:03 +0000
-Message-ID: <223432.patch.d505646da551@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zeekscript: init at 1.2.1
+Date: Mon, 27 Mar 2023 19:23:04 +0000
+Message-ID: <223432.patch.97e9e9afceaa@nixpkgs.nixlore.dev>
 In-Reply-To: <223432@nixpkgs.nixlore.dev>
 References: <223432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432/commits/d505646da5516457d258f88e76f02852e221bc03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432/commits/97e9e9afceaa12120d7540230a59b398dc8f9ec9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tree-sitter/default.nix    | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter/default.nix
+ pkgs/tools/security/zeekscript/default.nix | 35 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/security/zeekscript/default.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter/default.nix b/pkgs/development/python-modules/tree-sitter/default.nix
+diff --git a/pkgs/tools/security/zeekscript/default.nix b/pkgs/tools/security/zeekscript/default.nix
 new file mode 100644
-index 000000000000..541051c8690c
+index 000000000000..cf5e44ea8f68
 --- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/tools/security/zeekscript/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, wheel
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "tree-sitter";
-+  version = "0.20.1";
++python3.pkgs.buildPythonApplication rec {
++  pname = "zeekscript";
++  version = "1.2.1";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
-+
 +  src = fetchPypi {
-+    pname = "tree_sitter";
-+    inherit version;
-+    hash = "sha256-6T8ILFRdZkm8+11oHtJV6wBKbOIpiJcaEo9AaS/uxg0=";
++    inherit pname version;
++    hash = "sha256-LogI9sJHvLN5WHJGdW47D09XZInKln/I2hNmG62d1JU=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    setuptools
-+    wheel
 +  ];
 +
-+  # PyPI tarball doesn't contains tests and source has additional requirements
-+  doCheck = false;
++  propagatedBuildInputs = with python3.pkgs; [
++    tree-sitter
++  ];
 +
 +  pythonImportsCheck = [
-+    "tree_sitter"
++    "zeekscript"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python bindings to the Tree-sitter parsing library";
-+    homepage = "https://github.com/tree-sitter/py-tree-sitter";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
++    description = "A Zeek script formatter and analyzer";
++    homepage = "https://github.com/zeek/zeekscript";
++    changelog = "https://github.com/zeek/zeekscript/blob/v${version}/CHANGES";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab tobim ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f24f353537b6..aed6a9db5c96 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11871,6 +11871,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7afeef86bd2c..e972717adf52 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7080,6 +7080,8 @@ with pkgs;
  
-   trectools = callPackage ../development/python-modules/trectools { };
+   zeek = callPackage ../applications/networking/ids/zeek { };
  
-+  tree-sitter = callPackage ../development/python-modules/tree-sitter { };
++  zeekscript = callPackage ../tools/security/zeekscript { };
 +
-   treelog = callPackage ../development/python-modules/treelog { };
+   zoekt = callPackage ../tools/text/zoekt { };
  
-   treeo = callPackage ../development/python-modules/treeo { };
+   zonemaster-cli = perlPackages.ZonemasterCLI;
