@@ -1,29 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Mon, 27 Mar 2023 11:48:01 +0000
-Message-ID: <223056.rc1149193725@nixpkgs.nixlore.dev>
-In-Reply-To: <223056.rc1148436088@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev> <223056.rc1148436088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: update description in compression modules
+Date: Mon, 27 Mar 2023 11:48:40 +0000
+Message-ID: <223091.rc1149195745@nixpkgs.nixlore.dev>
+In-Reply-To: <223091.rc1149180108@nixpkgs.nixlore.dev>
+References: <223091@nixpkgs.nixlore.dev> <223091.rc1149180108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1149193725
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091#discussion_r1149195745
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -301,6 +301,45 @@ self: super: {
->      dependencies = with self; [ completion-nvim nvim-treesitter ];
->    });
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -185,7 +185,6 @@ let
+>        ''}
 >  
-> +  coq_nvim = super.coq_nvim.overrideAttrs (old: {
-> +    passthru.python3Dependencies = ps: [
-> +      ps.pynvim
-> +      ps.pyyaml
-> +      (ps.buildPythonPackage {
+>        ${optionalString cfg.recommendedGzipSettings ''
+> -        # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
 
-What I suggest is basically
-- Parse the version from the pip file
-- For each of the two packages, create an attrset which the keys are the version and the value is the hash and index it with the version you parsed from the pip file
-- If upstream change the version in the requirements.txt then the build will fail in eval time and someone will have to put the hash of the new version in the attrset.
+Then we will have 2 duplicates - on line 186 and in parameter description.
