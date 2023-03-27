@@ -1,74 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeekscript: init at 1.2.1
-Date: Mon, 27 Mar 2023 19:23:04 +0000
-Message-ID: <223432.patch.97e9e9afceaa@nixpkgs.nixlore.dev>
-In-Reply-To: <223432@nixpkgs.nixlore.dev>
-References: <223432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: add missing control auth variables
+Date: Mon, 27 Mar 2023 19:30:51 +0000
+Message-ID: <223433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223432/commits/97e9e9afceaa12120d7540230a59b398dc8f9ec9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223433
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/zeekscript/default.nix | 35 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/security/zeekscript/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/zeekscript/default.nix b/pkgs/tools/security/zeekscript/default.nix
-new file mode 100644
-index 000000000000..cf5e44ea8f68
---- /dev/null
-+++ b/pkgs/tools/security/zeekscript/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, python3
-+, fetchPypi
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "zeekscript";
-+  version = "1.2.1";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LogI9sJHvLN5WHJGdW47D09XZInKln/I2hNmG62d1JU=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    tree-sitter
-+  ];
-+
-+  pythonImportsCheck = [
-+    "zeekscript"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Zeek script formatter and analyzer";
-+    homepage = "https://github.com/zeek/zeekscript";
-+    changelog = "https://github.com/zeek/zeekscript/blob/v${version}/CHANGES";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab tobim ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7afeef86bd2c..e972717adf52 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7080,6 +7080,8 @@ with pkgs;
- 
-   zeek = callPackage ../applications/networking/ids/zeek { };
- 
-+  zeekscript = callPackage ../tools/security/zeekscript { };
-+
-   zoekt = callPackage ../tools/text/zoekt { };
- 
-   zonemaster-cli = perlPackages.ZonemasterCLI;
+See https://gitlab.torproject.org/legacy/trac/-/wikis/TorBrowserBundleSAQ
+
+I'm experimenting with running tor-browser in separate network namespace with only access to system tor service. This requires configuration of tor address other than localhost but it's currently impossible due to missing environment variables. So here I add them.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223433
+base-commit: 4bb072f0a8b267613c127684e099a70e1f6ff106
