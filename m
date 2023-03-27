@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: make it compatible again with 6.2.8 and potentially 6.3
-Date: Mon, 27 Mar 2023 19:11:56 +0000
-Message-ID: <222946.c1485726274@nixpkgs.nixlore.dev>
-In-Reply-To: <222946@nixpkgs.nixlore.dev>
-References: <222946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add alsa-plugins path to ALSA_PLUGIN_DIR
+Date: Mon, 27 Mar 2023 19:46:55 +0000
+Message-ID: <222807.c1485766902@nixpkgs.nixlore.dev>
+In-Reply-To: <222807@nixpkgs.nixlore.dev>
+References: <222807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222946#issuecomment-1485726274
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222807#issuecomment-1485766902
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(upstream merged it too.)
+@Artturin hopefully that commit message is more in line with the expectations.
