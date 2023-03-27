@@ -1,37 +1,60 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litehtml: don't search for non-existant gumbo cmake config
-Date: Mon, 27 Mar 2023 08:28:29 +0000
-Message-ID: <223361.patch.ac70a8418753@nixpkgs.nixlore.dev>
-In-Reply-To: <223361@nixpkgs.nixlore.dev>
-References: <223361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: 8.16.1 -> 8.17.0
+Date: Mon, 27 Mar 2023 08:32:45 +0000
+Message-ID: <223346.c1484728375@nixpkgs.nixlore.dev>
+In-Reply-To: <223346@nixpkgs.nixlore.dev>
+References: <223346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223361/commits/ac70a84187539c0904736907deba8a8aaf7db158
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223346#issuecomment-1484728375
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/litehtml/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 223346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/litehtml/default.nix b/pkgs/development/libraries/litehtml/default.nix
-index 6e3db75f5ebb..3927f7cce4a5 100644
---- a/pkgs/development/libraries/litehtml/default.nix
-+++ b/pkgs/development/libraries/litehtml/default.nix
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-9571d3k8RkzEpMWPuIejZ7njLmYstSwFUaSqT3sk6uQ=";
-   };
- 
-+  # Don't search for non-existant gumbo cmake config
-+  # This will mislead cmake that litehtml is not found
-+  # Affects build of pkgs that depend on litehtml
-+  postPatch = ''
-+    substituteInPlace cmake/litehtmlConfig.cmake \
-+      --replace "find_dependency(gumbo)" ""
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+  4 packages failed to build:
+
+- compcert
+- compcert.doc
+- compcert.lib
+- compcert.man
+
+  35 packages built:
+
+- coq (coqPackages.coq ,coq_8_17)
+- coqPackages.ITree
+- coqPackages.bignums
+- coqPackages.coq-elpi
+- coqPackages.coq-ext-lib
+- coqPackages.coqeal
+- coqPackages.coqide
+- coqPackages.coquelicot
+- coqPackages.equations
+- coqPackages.flocq
+- coqPackages.fourcolor
+- coqPackages.hierarchy-builder
+- coqPackages.interval
+- coqPackages.mathcomp
+- coqPackages.mathcomp-algebra
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-bigenough
+- coqPackages.mathcomp-character
+- coqPackages.mathcomp-classical
+- coqPackages.mathcomp-field
+- coqPackages.mathcomp-fingroup
+- coqPackages.mathcomp-finmap
+- coqPackages.mathcomp-real-closed
+- coqPackages.mathcomp-solvable
+- coqPackages.mathcomp-ssreflect
+- coqPackages.mathcomp-zify
+- coqPackages.multinomials
+- coqPackages.paco
+- coqPackages.paramcoq
+- coqPackages.pocklington
+- easycrypt
+- framac
+- ocamlPackages.lambdapi
+- satallax
+- why3
