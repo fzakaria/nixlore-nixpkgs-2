@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] spotify-unwrapped: add macOS builds
-Date: Mon, 27 Mar 2023 10:02:20 +0000
-Message-ID: <195473.rc1149083229@nixpkgs.nixlore.dev>
-In-Reply-To: <195473.patch.3a483aee0ee3@nixpkgs.nixlore.dev>
-References: <195473@nixpkgs.nixlore.dev> <195473.patch.3a483aee0ee3@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 10:04:26 +0000
+Message-ID: <195473.rc1149085519@nixpkgs.nixlore.dev>
+In-Reply-To: <195473.rc1149083229@nixpkgs.nixlore.dev>
+References: <195473@nixpkgs.nixlore.dev> <195473.rc1149083229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#discussion_r1149083229
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#discussion_r1149085519
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      license = licenses.unfree;
 > -    maintainers = with maintainers; [ eelco ftrvxmtrx sheenobu mudri timokau ma27 ];
 
-Why?
+mudri requested to be removed earlier in this PR
+
+https://github.com/NixOS/nixpkgs/pull/195473#issuecomment-1299295473
