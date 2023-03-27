@@ -1,41 +1,56 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libowfat: 0.32 -> 0.33
-Date: Mon, 27 Mar 2023 19:22:20 +0000
-Message-ID: <223431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libowfat: 0.32 -> 0.33
+Date: Mon, 27 Mar 2023 19:22:21 +0000
+Message-ID: <223431.patch.fc69cf51a5b0@nixpkgs.nixlore.dev>
+In-Reply-To: <223431@nixpkgs.nixlore.dev>
+References: <223431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223431/commits/fc69cf51a5b028acb426d372de3f1be9377e2bba
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Security: fix buffer overread for len=0 in scan_longn (Martin Castillo)
-Changelog: https://www.fefe.de/libowfat/changes-0.33.txt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223431
-base-commit: 4bb072f0a8b267613c127684e099a70e1f6ff106
+ pkgs/development/libraries/libowfat/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/libowfat/default.nix b/pkgs/development/libraries/libowfat/default.nix
+index 3dfb910f1cd6..a04050458edf 100644
+--- a/pkgs/development/libraries/libowfat/default.nix
++++ b/pkgs/development/libraries/libowfat/default.nix
+@@ -2,21 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libowfat";
+-  version = "0.32";
++  version = "0.33";
+ 
+   src = fetchurl {
+     url = "https://www.fefe.de/libowfat/${pname}-${version}.tar.xz";
+-    sha256 = "1hcqg7pvy093bxx8wk7i4gvbmgnxz2grxpyy7b4mphidjbcv7fgl";
++    sha256 = "sha256-MR7Is/S3K7RC4yP7ATqY+Vb6dFVH8ryUVih7INAnzX0=";
+   };
+ 
+-  patches = [
+-    (fetchurl {
+-      name = "first_deferred.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/libowfat/files/libowfat-0.32-gcc10.patch?id=129f4ab9f8571c651937c46ba7bd4c82d6d052a2";
+-      sha256 = "zxWb9qq5dkDucOsiPfGG1Gb4BZ6HmhBjgSe3tBnydP4=";
+-    })
+-  ];
+-
+   # Fix for glibc 2.34 from Gentoo
+   # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=914a4aa87415dabfe77181a2365766417a5919a4
+   postPatch = ''
+@@ -26,6 +18,9 @@ stdenv.mkDerivation rec {
+     # remove unneeded definition of __deprecated__
+     sed '/^#define __deprecated__$/d' -i scan/scan_iso8601.c scan/scan_httpdate.c || die
+   '';
++  preBuild = ''
++    make headers
++  '';
+ 
+   makeFlags = [ "prefix=$(out)" ];
+   enableParallelBuilding = true;
