@@ -1,25 +1,20 @@
-From: "googleson78" <googleson78@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs stack uses different hpack than upstream binary release
-Date: Mon, 27 Mar 2023 13:36:57 +0000
-Message-ID: <223390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tailscale: 1.38.1 -> 1.38.2
+Date: Mon, 27 Mar 2023 13:36:59 +0000
+Message-ID: <223391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223390
-X-GitHub-Login: googleson78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223391
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `stack` that's currently in nixpkgs uses `hpack-0.35.2`, the official stack binary release uses `hpack-0.35.1`
+Bot-based backport to `release-22.11`, triggered by a label in #222898.
 
-For more details, I think the core issue is basically the same as https://github.com/NixOS/nixpkgs/issues/84820.
-
-I think the fix is to change the version of `hpack` which the `stack` in nixpkgs is built with from `0.35.2` (which is the version of the `hpack` package in nixpkgs) to `0.35.1`.
-
-### Notify maintainers
-
-@cdepillabout @expipiplus1 @maralorn @sternenseemann
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223390
+GitHub: https://github.com/NixOS/nixpkgs/pull/223391
+base-commit: 88a0013907520b6bb46281b527b642142769810e
