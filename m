@@ -1,70 +1,63 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.expiring-dict: init at 1.1.0
-Date: Mon, 27 Mar 2023 11:35:18 +0000
-Message-ID: <223372.patch.de09232a2e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unifi-protect-backup: 0.8.8 -> 0.9.0
+Date: Mon, 27 Mar 2023 11:35:19 +0000
+Message-ID: <223372.patch.86bc7e3b93b5@nixpkgs.nixlore.dev>
 In-Reply-To: <223372@nixpkgs.nixlore.dev>
 References: <223372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223372/commits/de09232a2e2c596ae147b952d2f72567e4160eea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223372/commits/86bc7e3b93b5524132206826725dd855668e692e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/ep1cman/unifi-protect-backup/releases/tag/v0.9.0
 ---
- .../python-modules/expiring-dict/default.nix  | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/expiring-dict/default.nix
+ .../backup/unifi-protect-backup/default.nix           | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/expiring-dict/default.nix b/pkgs/development/python-modules/expiring-dict/default.nix
-new file mode 100644
-index 000000000000..cd3d92508848
---- /dev/null
-+++ b/pkgs/development/python-modules/expiring-dict/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, sortedcontainers
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "expiring-dict";
-+  version = "1.1.0";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-PEBK2x5DaUaMt+Ub+8nEcNfi6GPv4qHHXU7XBtDc4aY=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    sortedcontainers
-+  ];
-+
-+  pythonImportsCheck = [
-+    "expiring_dict"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python dict with TTL support for auto-expiring caches";
-+    homepage = "https://github.com/dparker2/py-expiring-dict";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ajs124 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b04f6296d33..9bbb77265a30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3235,6 +3235,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
+index 36f554761f08..c0c39fc38543 100644
+--- a/pkgs/applications/backup/unifi-protect-backup/default.nix
++++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
+@@ -5,7 +5,7 @@
  
-   expecttest = callPackage ../development/python-modules/expecttest { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "unifi-protect-backup";
+-  version = "0.8.8";
++  version = "0.9.0";
  
-+  expiring-dict = callPackage ../development/python-modules/expiring-dict { };
-+
-   expiringdict = callPackage ../development/python-modules/expiringdict { };
+   format = "pyproject";
  
-   explorerscript = callPackage ../development/python-modules/explorerscript { };
+@@ -13,7 +13,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "ep1cman";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Z8qK7LprMyXl5irx9Xrs/RgqvNcFVBqLBSljovr6oiE=";
++    hash = "sha256-yPYzFZ4eI1wvBZgSP4Z90zyS+0vrDtf0uRz60byE5XA=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -23,10 +23,6 @@ python3.pkgs.buildPythonApplication rec {
+     "pyunifiprotect"
+   ];
+ 
+-  pythonRemoveDeps = [
+-    "pylint"
+-  ];
+-
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
+     pythonRelaxDepsHook
+@@ -36,7 +32,10 @@ python3.pkgs.buildPythonApplication rec {
+     aiocron
+     aiorun
+     aiosqlite
++    apprise
+     click
++    expiring-dict
++    python-dateutil
+     pyunifiprotect
+   ];
+ 
