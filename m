@@ -1,22 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: update description in compression modules
-Date: Mon, 27 Mar 2023 11:50:10 +0000
-Message-ID: <223091.rc1149197615@nixpkgs.nixlore.dev>
-In-Reply-To: <223091.rc1149180108@nixpkgs.nixlore.dev>
-References: <223091@nixpkgs.nixlore.dev> <223091.rc1149180108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
+Date: Mon, 27 Mar 2023 11:51:31 +0000
+Message-ID: <223056.rc1149199020@nixpkgs.nixlore.dev>
+In-Reply-To: <223056.rc1148436231@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev> <223056.rc1148436231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091#discussion_r1149197615
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1149199020
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -185,7 +185,6 @@ let
->        ''}
->  
->        ${optionalString cfg.recommendedGzipSettings ''
-> -        # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -301,6 +301,45 @@ self: super: {
+> [...]
+> +        doCheck = true;
+> +      })
+> +    ];
+> +
+> +    # We need some patches so it stops complaining about not being in a venv
+> +    postPatch = ''
+> +      substituteInPlace coq/consts.py \
+> +        --replace "VARS = TOP_LEVEL / \".vars\"" "VARS = Path.home() / \".cache/home/vars\"";
 
-It's fine to have duplication because people who read the parameter description can read it from search.nixos.org and those who will read the source code might stumble more easily on line 186 rather than the parameter description. It's more of a "let's make it really easy for people to read what's going on and have pointers to how to understand this configuration" thing IMHO
+Indeed ! Done :)
