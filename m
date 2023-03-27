@@ -1,31 +1,59 @@
-From: "Arnav" <arnav@arnav.at>
+From: "mar-jac" <marjac@meta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] add unzip patch mirror
-Date: Mon, 27 Mar 2023 20:19:04 +0000
-Message-ID: <223440.patch.4c67d4b6f261@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tmpreaper: 1.6.17 init
+Date: Mon, 27 Mar 2023 20:19:05 +0000
+Message-ID: <223440.patch.0980b86854dd@nixpkgs.nixlore.dev>
 In-Reply-To: <223440@nixpkgs.nixlore.dev>
 References: <223440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223440/commits/4c67d4b6f261c728a86a4c8019f4f39c22a93c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223440/commits/0980b86854dd3644c8641cf7b07d183147eedc96
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds support for tmpreaper version 1.6.17 on macOS
 ---
- pkgs/tools/archivers/unzip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/tmpreaper/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/tools/misc/tmpreaper/default.nix
 
-diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index f61bc9df66d5..24a242c7b20a 100644
---- a/pkgs/tools/archivers/unzip/default.nix
-+++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
-         "https://sources.debian.org/data/main/u/unzip/6.0-27/debian/patches/28-cve-2022-0529-and-cve-2022-0530.patch"
- 
-         "https://web.archive.org/web/20230106200319/https://sources.debian.org/data/main/u/unzip/6.0-27/debian/patches/28-cve-2022-0529-and-cve-2022-0530.patch"
+diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
+new file mode 100644
+index 000000000000..6da8daf9fc15
+--- /dev/null
++++ b/pkgs/tools/misc/tmpreaper/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl, autoconf, automake }:
 +
-+        "https://gist.githubusercontent.com/arn7av/a8cca7480d54eb0c39e1f430bb7e5345/raw/6c5346247cfec4e8c341a408eb874507bfa5e387/28-cve-2022-0529-and-cve-2022-0530.patch"
-       ];
-       sha256 = "sha256-on79jElQ+z2ULWAq14RpluAqr9d6itHiZwDkKubBzTc=";
-     })
++stdenv.mkDerivation rec {
++  pname = "tmpreaper";
++  version = "1.6.17";
++  src = fetchurl {
++    url = "https://deb.debian.org/debian/pool/main/t/tmpreaper/tmpreaper_${version}.tar.gz";
++    sha256 = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";
++  };
++
++  meta = {
++    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
++    homepage = "https://packages.debian.org/sid/tmpreaper";
++    description = "Clean up files in directories based on their age";
++    license = "GPL-2.0-only";
++  };
++
++  buildInputs = [ autoconf automake ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75b89f9237e1..ddd9be86aafd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12781,6 +12781,8 @@ with pkgs;
+ 
+   tmate-ssh-server = callPackage ../servers/tmate-ssh-server { };
+ 
++  tmpreaper = callPackage ../tools/misc/tmpreaper { };
++
+   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
+ 
+   tmpmail = callPackage ../applications/networking/tmpmail { };
