@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: default to 23.0.1
-Date: Mon, 27 Mar 2023 12:25:37 +0000
-Message-ID: <223238.c1485046695@nixpkgs.nixlore.dev>
-In-Reply-To: <223238@nixpkgs.nixlore.dev>
-References: <223238@nixpkgs.nixlore.dev>
+Subject: Re: services.kubo: ipfs CLI only works under root
+Date: Mon, 27 Mar 2023 12:26:07 +0000
+Message-ID: <223289.c1485047065@nixpkgs.nixlore.dev>
+In-Reply-To: <223289@nixpkgs.nixlore.dev>
+References: <223289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223238#issuecomment-1485046695
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223289#issuecomment-1485047065
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch applies to both and I'm hoping to get the Mesa people to backport it to oldstable as well.
+See also #82580, which is a very similar issue.
