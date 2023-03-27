@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.19 -> 2.03.20
-Date: Mon, 27 Mar 2023 11:49:27 +0000
-Message-ID: <222393.merged.1679917767@nixpkgs.nixlore.dev>
-In-Reply-To: <222393@nixpkgs.nixlore.dev>
-References: <222393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: implement fetchxrd and add test-xrdcp
+Date: Mon, 27 Mar 2023 13:30:07 +0000
+Message-ID: <222252.c1485095422@nixpkgs.nixlore.dev>
+In-Reply-To: <222252@nixpkgs.nixlore.dev>
+References: <222252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222393
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222252#issuecomment-1485095422
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fdc2926d27e3f9de916538de700aec071530df58.
+@veprbl Do you have time taking a look at this PR?
+
+It should automate the test of execution for xrootd (specifically xrdcp), making it easier to merge automatical updates made by r-ryantm.
+
+BTW, should we add `root` into `xrootd.passthru.tests`?
