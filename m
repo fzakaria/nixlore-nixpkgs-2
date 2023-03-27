@@ -1,29 +1,24 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/interpreters/octave/wrap-octave.nix
-Date: Mon, 27 Mar 2023 18:57:13 +0000
-Message-ID: <223429.patch.46534c43b576@nixpkgs.nixlore.dev>
-In-Reply-To: <223429@nixpkgs.nixlore.dev>
-References: <223429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yalexs-ble: 2.1.10 -> 2.1.12
+Date: Mon, 27 Mar 2023 19:05:55 +0000
+Message-ID: <223426.c1485716961@nixpkgs.nixlore.dev>
+In-Reply-To: <223426@nixpkgs.nixlore.dev>
+References: <223426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223429/commits/46534c43b576dee55ebbe83c2d38afb6de696bd7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223426#issuecomment-1485716961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/octave/wrap-octave.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 223426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/octave/wrap-octave.nix b/pkgs/development/interpreters/octave/wrap-octave.nix
-index 18a532226efe..1959ba6c4925 100644
---- a/pkgs/development/interpreters/octave/wrap-octave.nix
-+++ b/pkgs/development/interpreters/octave/wrap-octave.nix
-@@ -1,4 +1,5 @@
--{ octave
-+{ lib
-+, octave
- , makeSetupHook
- , makeWrapper
- }:
+  6 packages built:
+
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.yalexs-ble
+- python310Packages.yalexs-ble.dist
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist
