@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: knot-resolver and others: error: cqueues not supported for interpreter lua
-Date: Mon, 27 Mar 2023 20:19:21 +0000
-Message-ID: <223437.c1485810928@nixpkgs.nixlore.dev>
-In-Reply-To: <223437@nixpkgs.nixlore.dev>
-References: <223437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: fix missing stateVersion and default pkg
+Date: Mon, 27 Mar 2023 20:20:08 +0000
+Message-ID: <223439.rc1149750553@nixpkgs.nixlore.dev>
+In-Reply-To: <223439.patch.e6854e7d3aa3@nixpkgs.nixlore.dev>
+References: <223439@nixpkgs.nixlore.dev> <223439.patch.e6854e7d3aa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223437#issuecomment-1485810928
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223439#discussion_r1149750553
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More precisely, it's evaluation-time failure already.  (`throw`)
+> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+> @@ -60,7 +60,7 @@ in
+>  
+>      package = mkOption {
+>        # TODO: when 23.05 is released and if Garage 0.9 is the default, put a stateVersion check.
+> -      default = if versionAtLeast stateVersion "23.05" then pkgs.garage_0_8_0
+> +      default = if versionAtLeast config.system.stateVersion "23.05" then pkgs.garage_0_8
+
+No, it should use 0.8.0 and not 0.8.x.
+Good catch for `stateVersion`, thank you!
