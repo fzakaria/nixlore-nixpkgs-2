@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: nixpkgs-fmt format
-Date: Mon, 27 Mar 2023 00:38:37 +0000
-Message-ID: <223313.merged.1679877517@nixpkgs.nixlore.dev>
-In-Reply-To: <223313@nixpkgs.nixlore.dev>
-References: <223313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonixd: 0.15.4 -> 0.15.5
+Date: Mon, 27 Mar 2023 00:38:56 +0000
+Message-ID: <223233.r1358175814@nixpkgs.nixlore.dev>
+In-Reply-To: <223233@nixpkgs.nixlore.dev>
+References: <223233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223313
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223233#pullrequestreview-1358175814
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c5287e14a2bdd022b781a175e09a314a9a9dc1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
