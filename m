@@ -1,22 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: update description in compression modules
-Date: Mon, 27 Mar 2023 11:44:08 +0000
-Message-ID: <223091.rc1149189719@nixpkgs.nixlore.dev>
-In-Reply-To: <223091.rc1149180108@nixpkgs.nixlore.dev>
-References: <223091@nixpkgs.nixlore.dev> <223091.rc1149180108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.ghc96: bump memory and parallel
+Date: Mon, 27 Mar 2023 11:45:02 +0000
+Message-ID: <223284.c1484996782@nixpkgs.nixlore.dev>
+In-Reply-To: <223284@nixpkgs.nixlore.dev>
+References: <223284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091#discussion_r1149189719
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223284#issuecomment-1484996782
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -185,7 +185,6 @@ let
->        ''}
->  
->        ${optionalString cfg.recommendedGzipSettings ''
-> -        # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
+It seemed like without changing the name, the options like `stripLen` or `extraPrefix` are ignored. I got this last commit to build using such test:
 
-In that case, let's move it outside of the configuration file, but please, keep it just above line 187.
+```nix
+(import ./. {}).haskell.packages.ghc961.ghcWithPackages (p: [ p.memory	p.parallel ]) 
+```
