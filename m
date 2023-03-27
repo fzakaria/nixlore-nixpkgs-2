@@ -1,25 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Mon, 27 Mar 2023 00:33:04 +0000
-Message-ID: <222524.rc1148684487@nixpkgs.nixlore.dev>
-In-Reply-To: <222524.rc1148616687@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev> <222524.rc1148616687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.0.3 -> 12.0.4
+Date: Mon, 27 Mar 2023 00:48:21 +0000
+Message-ID: <222199.merged.1679878101@nixpkgs.nixlore.dev>
+In-Reply-To: <222199@nixpkgs.nixlore.dev>
+References: <222199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1148684487
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222199
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/ounit.nix b/pkgs/development/ocaml-modules/junit/ounit.nix
-> @@ -3,7 +3,9 @@
->  buildDunePackage ({
->    pname = "junit_ounit";
->  
-> -  inherit (junit) src version meta useDune2;
-> +  inherit (junit) src version meta;
-> +
-> +  duneVersion = "3";
-
-Very well I see.
+Merged into master as 5d84be61c5b33c54a42eacc2f4d71104ca9a159f.
