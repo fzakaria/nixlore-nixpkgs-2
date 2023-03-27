@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtcreator-qt6: init at 9.0.2
-Date: Mon, 27 Mar 2023 09:01:16 +0000
-Message-ID: <223216.rc1149006929@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 09:02:12 +0000
+Message-ID: <223216.rc1149008064@nixpkgs.nixlore.dev>
 In-Reply-To: <223216.rc1148915808@nixpkgs.nixlore.dev>
 References: <223216@nixpkgs.nixlore.dev> <223216.rc1148915808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223216#discussion_r1149006929
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223216#discussion_r1149008064
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Thanks!
+> Also it isn't failing: [hydra.nixos.org/build/213914327](https://hydra.nixos.org/build/213914327)
+
+This does not affect the building of litehtml itself, but the software that depends on litehtml, we can also substitute in `postInstall`
