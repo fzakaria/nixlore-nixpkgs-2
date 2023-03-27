@@ -1,74 +1,39 @@
 From: "Joscha" <joscha@plugh.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] vscode-extensions.jpoinssonnier.vscode-styled-components: move to styled-components.vscode-styled-components, 1.4.1 -> 1.7.6
-Date: Mon, 27 Mar 2023 19:36:35 +0000
-Message-ID: <223434.patch.a761d073ca9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] vscode-extensions.matklad.rust-analyzer: move to alias section
+Date: Mon, 27 Mar 2023 19:36:36 +0000
+Message-ID: <223434.patch.32a11f9cf16c@nixpkgs.nixlore.dev>
 In-Reply-To: <223434@nixpkgs.nixlore.dev>
 References: <223434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434/commits/a761d073ca9caaf226125cab1cdad34c716c6e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434/commits/32a11f9cf16c37f2b6d030447df253cafe5af7f5
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the readme, the old location will no longer receive
-updates: https://github.com/styled-components/vscode-styled-components
 ---
- .../editors/vscode/extensions/default.nix     | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index dd5fe68da373..2a33974d6106 100644
+index 2a33974d6106..2c25798d9622 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1550,18 +1550,6 @@ let
-         };
+@@ -1749,8 +1749,6 @@ let
+         meta.license = lib.licenses.mit;
        };
  
--      jpoissonnier.vscode-styled-components = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "vscode-styled-components";
--          publisher = "jpoissonnier";
--          version = "1.4.1";
--          sha256 = "sha256-ojbeuYBCS+DjF5R0aLuBImzoSOb8mXw1s0Uh0CzggzE=";
--        };
--        meta = {
--          license = lib.licenses.mit;
--        };
--      };
+-      matklad.rust-analyzer = self.rust-lang.rust-analyzer; # Previous publisher
 -
-       justusadam.language-haskell = buildVscodeMarketplaceExtension {
+       matthewpi.caddyfile-support = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "language-haskell";
-@@ -2616,6 +2604,22 @@ let
-         };
-       };
- 
-+      styled-components.vscode-styled-components = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-styled-components";
-+          publisher = "styled-components";
-+          version = "1.7.6";
-+          sha256 = "sha256-ZXXXFUriu//2Wmj1N+plj7xzJauGBfj+79SyrkUZAO4=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/styled-components.vscode-styled-components/changelog";
-+          description = "Syntax highlighting and IntelliSense for styled-components";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=styled-components.vscode-styled-components";
-+          homepage = "https://github.com/styled-components/vscode-styled-components";
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       sumneko.lua = callPackage ./sumneko.lua { };
- 
-       svelte.svelte-vscode = buildVscodeMarketplaceExtension {
-@@ -3161,6 +3165,7 @@ let
-   aliases = self: super: {
+           name = "caddyfile-support";
+@@ -3166,6 +3164,7 @@ let
      # aliases
      jakebecker.elixir-ls = super.elixir-lsp.vscode-elixir-ls;
-+    jpoissonnier.vscode-styled-components = super.styled-components.vscode-styled-components;
+     jpoissonnier.vscode-styled-components = super.styled-components.vscode-styled-components;
++    matklad.rust-analyzer = super.rust-lang.rust-analyzer; # Previous publisher
      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) go; };
      _1Password = throw ''_1Password has been replaced with "1Password"'';
      _2gua = throw ''_2gua has been replaced with "2gua"'';
