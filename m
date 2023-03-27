@@ -1,42 +1,82 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.13.1_=E2=86=92_2.14.0?=
-Date: Mon, 27 Mar 2023 20:49:12 +0000
-Message-ID: <223444@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.13.1_=E2=86=92_2.14.0?=
+Date: Mon, 27 Mar 2023 20:49:13 +0000
+Message-ID: <223444.patch.a727dbe8ebf1@nixpkgs.nixlore.dev>
+In-Reply-To: <223444@nixpkgs.nixlore.dev>
+References: <223444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223444/commits/a727dbe8ebf1c36b0b799b9d4387afd6d4e8b52d
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade the Mozilla VPN client from 2.13.1 to 2.14.0.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.14.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223444
-base-commit: ef86d7b2c5133de7170e5726d6c1a9625cafeab0
+ pkgs/tools/networking/mozillavpn/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 2702c740dda2..b51ea9e36e72 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -9,8 +9,8 @@
+ , python3
+ , qt5compat
+ , qtbase
+-, qtcharts
+ , qtnetworkauth
++, qtsvg
+ , qttools
+ , qtwebsockets
+ , rustPlatform
+@@ -21,13 +21,13 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.13.1";
++  version = "2.14.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-moXCtAFJyNkotYxBZSRP24tNHy5Rb6YW7mSKHDn9oXk=";
++    hash = "sha256-4VoyBkJ5gm7/6j4XzgTvx9gHbCmukoYhb/cdEPvBtV0=";
+   };
+ 
+   netfilter-go-modules = (buildGoModule {
+@@ -40,19 +40,19 @@ let
+     inherit src;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-/gRP7Th2HnoEQU8psf0797Tq6md4+P5zR13z3U9xlrI=";
++    hash = "sha256-fOfi5f5lG5TZ6AbKSipCmgk7ZJXeEUoVSfEnoNchr8o=";
+   };
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-IBT7qTNbGVutR90wUhm7+9tLehDfrYDHTDkBz8hD6G0=";
++    hash = "sha256-Dsw5IUri9cCpyjYEbaj7JKXxFihAxtKXhVBlwcR+JUI=";
+   };
+   vpngleanDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-vpnglean";
+     preBuild = "cd vpnglean";
+-    hash = "sha256-vQDXsoKyawdVFIQZfH8LD+ehGk692ZcAwtou4OoqLNI=";
++    hash = "sha256-xqVizA9puASSZi7ppE4Q+SSOb6CsdB+VqlxvXjM6gCo=";
+   };
+ 
+ in
+@@ -64,8 +64,8 @@ stdenv.mkDerivation {
+     polkit
+     qt5compat
+     qtbase
+-    qtcharts
+     qtnetworkauth
++    qtsvg
+     qtwebsockets
+   ];
+   nativeBuildInputs = [
