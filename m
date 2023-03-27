@@ -1,15 +1,27 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vokoscreen-ng: 3.0.8 -> 3.5.0
-Date: Mon, 27 Mar 2023 14:21:58 +0000
-Message-ID: <219070.c1485202003@nixpkgs.nixlore.dev>
-In-Reply-To: <219070@nixpkgs.nixlore.dev>
-References: <219070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pcsc-safenet: 10.0.37 -> 10.8.28
+Date: Mon, 27 Mar 2023 16:51:58 +0000
+Message-ID: <219388.rc1149543849@nixpkgs.nixlore.dev>
+In-Reply-To: <219388.patch.8b5a5c29f7ed@nixpkgs.nixlore.dev>
+References: <219388@nixpkgs.nixlore.dev> <219388.patch.8b5a5c29f7ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219070#issuecomment-1485202003
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219388#discussion_r1149543849
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#223403
+> diff --git a/pkgs/tools/security/pcsc-safenet/default.nix b/pkgs/tools/security/pcsc-safenet/default.nix
+> @@ -1,22 +1,31 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://storage.spidlas.cz/public/soft/safenet/SafenetAuthenticationClient-core-${version}_amd64.deb";
+> -    sha256 = "1r9739bhal7ramj1rpawaqvik45xbs1c756l1da96din638gzy5l";
+> -  };
+> +  version = "10.8.28";
+> +
+> +  # extract debian package from larger zip file
+> +  src = runCommand "sac.deb" {
+
+Why `fetchzip` is not enough here?
