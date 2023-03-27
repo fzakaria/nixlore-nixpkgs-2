@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rossng" <rossng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "tzdata: 2023a -> 2023b"
-Date: Mon, 27 Mar 2023 14:25:28 +0000
-Message-ID: <223405.c1485211064@nixpkgs.nixlore.dev>
-In-Reply-To: <223405@nixpkgs.nixlore.dev>
-References: <223405@nixpkgs.nixlore.dev>
+Subject: Package request: gltfpack
+Date: Mon, 27 Mar 2023 14:26:52 +0000
+Message-ID: <223406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223405#issuecomment-1485211064
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223406
+X-GitHub-Login: rossng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2023c probably comes soon, but I think it's better to first revert relatively fast (say, today).
+**Project description**
+
+gltfpack is an application that can automatically optimise glTF files to reduce their complexity and file size. glTF is a open standard, created by Khronos, for describing 3D scenes.
+
+**Metadata**
+
+* homepage URL: https://github.com/zeux/meshoptimizer
+* source URL: https://github.com/zeux/meshoptimizer
+* license: mit
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223406
