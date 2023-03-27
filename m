@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: update description in compression modules
-Date: Mon, 27 Mar 2023 11:51:45 +0000
-Message-ID: <223091.rc1149199266@nixpkgs.nixlore.dev>
+Date: Mon, 27 Mar 2023 11:52:57 +0000
+Message-ID: <223091.rc1149200962@nixpkgs.nixlore.dev>
 In-Reply-To: <223091.rc1149180108@nixpkgs.nixlore.dev>
 References: <223091@nixpkgs.nixlore.dev> <223091.rc1149180108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091#discussion_r1149199266
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223091#discussion_r1149200962
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,13 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        ${optionalString cfg.recommendedGzipSettings ''
 > -        # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
 
-And, if I move it a little higher, with compression disabled, the configuration will look like this:
-```
-  ssl_protocols TLSv1.2 TLSv1.3;
-  ssl_ciphers ...;
-  # https://docs.nginx.com/nginx/admin-guide/web-server/compression/
-  # $connection_upgrade is used for websocket proxying
-  map $http_upgrade $connection_upgrade {
-
-```
-```
+I meant to move it outside of the configuration file, only in the Nix code
