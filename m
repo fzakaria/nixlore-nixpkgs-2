@@ -1,81 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zkg: init at 2.13.0
-Date: Mon, 27 Mar 2023 18:34:02 +0000
-Message-ID: <223421.patch.29d380aa2f27@nixpkgs.nixlore.dev>
-In-Reply-To: <223421@nixpkgs.nixlore.dev>
-References: <223421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s-search: init at 0.6.7
+Date: Mon, 27 Mar 2023 18:34:40 +0000
+Message-ID: <223422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223421/commits/29d380aa2f270724f68d6ca163589e1adcd1471a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223422
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/zkg/default.nix | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/package-management/zkg/default.nix
+s-search: init at 0.6.7
+###### Description of changes
+Initilize the S Search [Package](https://github.com/zquestz/s).
 
-diff --git a/pkgs/tools/package-management/zkg/default.nix b/pkgs/tools/package-management/zkg/default.nix
-new file mode 100644
-index 000000000000..8abd58f7da4f
---- /dev/null
-+++ b/pkgs/tools/package-management/zkg/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, pkgs
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "zkg";
-+  version = "2.13.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "zeek";
-+    repo = "package-manager";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-kQFm8VlbvJ791Ll8b0iu6xqaxhYTf41jTmvGxLgIzuE=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    btest
-+    gitpython
-+    semantic-version
-+    sphinx
-+    sphinx-rtd-theme
-+    pkgs.bash
-+  ];
-+
-+  # No tests available
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "zeekpkg"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Package manager for Zeek";
-+    homepage = "https://github.com/zeek/package-manager";
-+    changelog = "https://github.com/zeek/package-manager/blob/${version}/CHANGES";
-+    license = licenses.ncsa;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7afeef86bd2c..8772d7c4e6f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39114,6 +39114,8 @@ with pkgs;
- 
-   xbps = callPackage ../tools/package-management/xbps { };
- 
-+  zkg = callPackage ../tools/package-management/zkg { };
-+
-   xcftools = callPackage ../tools/graphics/xcftools { };
- 
-   xhyve = callPackage ../applications/virtualization/xhyve {
+###### Things done
+This has only been tested on NixOS 23.05 X86. I see no reason it could not work on other platforms.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223422
+base-commit: 22cbda68731b4e5382649b2bc535f61dfc9fa50a
