@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libelf: disable parallel installs
-Date: Mon, 27 Mar 2023 17:53:32 +0000
-Message-ID: <223364.merged.1679939612@nixpkgs.nixlore.dev>
-In-Reply-To: <223364@nixpkgs.nixlore.dev>
-References: <223364@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-vaapi-driver-0.0.9
+Date: Mon, 27 Mar 2023 17:54:12 +0000
+Message-ID: <223419.c1485579491@nixpkgs.nixlore.dev>
+In-Reply-To: <223419@nixpkgs.nixlore.dev>
+References: <223419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223364
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223419#issuecomment-1485579491
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3b8f0518031f4380b6f6a305c652a1247a834bdb.
+Also experiencing this issue, making my system unable to rebuild and upgrade.
