@@ -1,15 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Tue, 28 Mar 2023 12:42:05 +0000
-Message-ID: <221229.c1486817790@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Tue, 28 Mar 2023 14:06:46 +0000
+Message-ID: <221129.rc1150681906@nixpkgs.nixlore.dev>
+In-Reply-To: <221129.r1361192399@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev> <221129.r1361192399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1486817790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1150681906
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leave as is. As soon as the dep is unbroken, Anki should either build and work fine or we mark it as broken.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -966,7 +966,7 @@ let
+>        FSL_MC_UAPI_SUPPORT = mkIf (stdenv.hostPlatform.system == "aarch64-linux") (whenAtLeast "5.12" yes);
+>  
+>        ASHMEM =                 { optional = true; tristate = whenBetween "5.0" "5.18" "y";};
+> -      ANDROID =                { optional = true; tristate = whenAtLeast "5.0" "y";};
+> +      ANDROID =                { optional = true; tristate = whenBetween "5.0" "5.19" "y";};
+
+Why?
