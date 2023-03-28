@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cogl: Add missing patch decompression
-Date: Tue, 28 Mar 2023 05:41:00 +0000
-Message-ID: <222218.merged.1679982060@nixpkgs.nixlore.dev>
-In-Reply-To: <222218@nixpkgs.nixlore.dev>
-References: <222218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-clone: init at 5.0.11
+Date: Tue, 28 Mar 2023 07:28:27 +0000
+Message-ID: <222375.c1486352152@nixpkgs.nixlore.dev>
+In-Reply-To: <222375@nixpkgs.nixlore.dev>
+References: <222375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222218
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222375#issuecomment-1486352152
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e670a0fb4b84ecd9f2d47f29f75e22094055f572.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2003
