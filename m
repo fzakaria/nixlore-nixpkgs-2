@@ -1,13 +1,13 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Tue, 28 Mar 2023 20:39:01 +0000
-Message-ID: <222524.rc1151128482@nixpkgs.nixlore.dev>
-In-Reply-To: <222524@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 21:10:53 +0000
+Message-ID: <222524.rc1151155981@nixpkgs.nixlore.dev>
+In-Reply-To: <222524.rc1151128482@nixpkgs.nixlore.dev>
+References: <222524@nixpkgs.nixlore.dev> <222524.rc1151128482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151128482
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151155981
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,7 @@ Content-Transfer-Encoding: 8bit
 > +  # patch to build with dune instead of jbuild
 > +  patches = fetchpatch {
 
-Can we include the patch locally in nonstd/?
+> Can we include the patch locally in nonstd/?
+
+At nixpkgs is preferable to use fetchpatch instead of including patches directly. Same with lock files.
+Storing and replacing a hash is leaner than a possibly huge file. Files increase repository size, particularly for unused packages.
