@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brook: 20230401 -> 20230404
-Date: Tue, 28 Mar 2023 11:36:51 +0000
-Message-ID: <223492.merged.1680003411@nixpkgs.nixlore.dev>
-In-Reply-To: <223492@nixpkgs.nixlore.dev>
-References: <223492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.8.45 -> 1.8.46
+Date: Tue, 28 Mar 2023 11:37:50 +0000
+Message-ID: <223491.r1360848050@nixpkgs.nixlore.dev>
+In-Reply-To: <223491@nixpkgs.nixlore.dev>
+References: <223491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223491#pullrequestreview-1360848050
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7e33bac3f45062530900f0684536dbadc31255.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
