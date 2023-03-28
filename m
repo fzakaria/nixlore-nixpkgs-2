@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/66] Merge release-22.11 into staging-next-22.11
-Date: Tue, 28 Mar 2023 16:52:51 +0000
-Message-ID: <223595.patch.4c09f2da9688@nixpkgs.nixlore.dev>
-In-Reply-To: <223595@nixpkgs.nixlore.dev>
-References: <223595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dune-configurator: revert last commit
+Date: Tue, 28 Mar 2023 16:59:29 +0000
+Message-ID: <223589.merged.1680022769@nixpkgs.nixlore.dev>
+In-Reply-To: <223589@nixpkgs.nixlore.dev>
+References: <223589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223595/commits/4c09f2da96886617659f486b8945295ed6945108
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223589
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4c09f2da96886617659f486b8945295ed6945108 is a merge and has no patch of its own.]
+Merged into master as ccb6477a67160f17c54018d4b4582f7404eaf6e6.
