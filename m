@@ -1,26 +1,32 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "stepech" <stepech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iso-image: prepend to ISO menu labels
-Date: Tue, 28 Mar 2023 19:10:24 +0000
-Message-ID: <223610.rc1151050459@nixpkgs.nixlore.dev>
-In-Reply-To: <223610.patch.afdf7705ade5@nixpkgs.nixlore.dev>
-References: <223610@nixpkgs.nixlore.dev> <223610.patch.afdf7705ade5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jetbrains.idea-{ultimate,community}_2022.3.3_?= =?utf-8?q?=E2=86=92_2023.1?=
+Date: Tue, 28 Mar 2023 19:11:03 +0000
+Message-ID: <223618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223610#discussion_r1151050459
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223618
+X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -615,6 +615,18 @@ in
->        '';
->      };
->  
-> +    isoImage.prependToMenuLabel = mkOption {
-> +      default = " Installer";
+- Package name: jetbrains.idea-ultimate jetbrains.idea-community
+- Latest released version: 2023.1
 
-```suggestion
-      default = "";
-```
-per your own docs this would otherwise result in labels like `InstallerNixOS [...] Installer`. this seems unwise.
+- Current version on the unstable channel: 2022.3.3
+- Current version on the stable/release channel: 2022.2.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@edwtjo
+@gytis-ivaskevicius
+@steinybot
+@AnatolyPopov
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223618
