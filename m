@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 112.0b6 -> 112.0b7
-Date: Tue, 28 Mar 2023 17:01:54 +0000
-Message-ID: <223544.c1487291592@nixpkgs.nixlore.dev>
-In-Reply-To: <223544@nixpkgs.nixlore.dev>
-References: <223544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-validate: 0.9.1 -> 0.10.1
+Date: Tue, 28 Mar 2023 17:45:32 +0000
+Message-ID: <223143.r1361625561@nixpkgs.nixlore.dev>
+In-Reply-To: <223143@nixpkgs.nixlore.dev>
+References: <223143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223544#issuecomment-1487291592
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223143#pullrequestreview-1361625561
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The beta/devedition source builds are not on the release branch yet, which is why I removed the backport label.
+Approved.
+
+Reviewed-by: matthewpi <matthewpi@users.noreply.github.com>
