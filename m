@@ -1,10 +1,10 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.testpath: embeds .exe executables
-Date: Tue, 28 Mar 2023 14:27:36 +0000
-Message-ID: <223583@nixpkgs.nixlore.dev>
+Subject: linuxKernel.packages.linux_6_1.zfs: unreproducible kernel modules
+Date: Tue, 28 Mar 2023 14:35:35 +0000
+Message-ID: <223584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223584
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,17 @@ Fixing bit-by-bit reproducibility also has additional advantages, such as avoidi
 
 ### Steps To Reproduce
 ```
-nix-build '<nixpkgs>' -A python3Packages.testpath --check --keep-failed
+nix-build '<nixpkgs>' -A linuxKernel.packages.linux_6_1.zfs --check --keep-failed
 ```
 You can use `diffoscope` to analyze the differences in the output of the two builds.
 
 To view the build log of the build that produced the artifact in the binary cache:
 ```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A python3Packages.testpath)
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A linuxKernel.packages.linux_6_1.zfs)
 ```
 ### Additional context
 
-https://github.com/jupyter/testpath/blob/master/testpath/commands.py#L128 suggests these executables are only used on Windows, so perhaps we should just strip them out of the package when on unix architectures?
-
-/cc @austinbutler @costrouc
+There seem to be different symbols included - perhaps some architecture/feature sniffing leaking through?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223583
+GitHub: https://github.com/NixOS/nixpkgs/issues/223584
