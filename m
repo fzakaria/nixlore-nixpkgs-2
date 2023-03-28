@@ -1,15 +1,20 @@
-From: "mar-jac" <mar-jac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] Merge branch 'master' of https://github.com/mar-jac/nixpkgs
-Date: Tue, 28 Mar 2023 21:09:26 +0000
-Message-ID: <223631.patch.3c9fce9a458d@nixpkgs.nixlore.dev>
-In-Reply-To: <223631@nixpkgs.nixlore.dev>
-References: <223631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] firefox-devedition-bin-unwrapped: 112.0b5 -> 112.0b6
+Date: Tue, 28 Mar 2023 21:12:57 +0000
+Message-ID: <223632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/3c9fce9a458d3c37b59e51bb34d48c4d9aa7fd60
-X-GitHub-Login: mar-jac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223632
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3c9fce9a458d3c37b59e51bb34d48c4d9aa7fd60 is a merge and has no patch of its own.]
+Bot-based backport to `release-22.11`, triggered by a label in #222918.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223632
+base-commit: be093f200f6ac6404c5904ac4c3e745c18fffcc9
