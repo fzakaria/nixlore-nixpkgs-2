@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mwdomino" <mwdomino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add pointer to related nix option
-Date: Tue, 28 Mar 2023 13:52:14 +0000
-Message-ID: <222405.rc1150652580@nixpkgs.nixlore.dev>
-In-Reply-To: <222405.patch.136e3dbdae82@nixpkgs.nixlore.dev>
-References: <222405@nixpkgs.nixlore.dev> <222405.patch.136e3dbdae82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: init at 0.8.0
+Date: Tue, 28 Mar 2023 14:31:55 +0000
+Message-ID: <222232.c1487008351@nixpkgs.nixlore.dev>
+In-Reply-To: <222232@nixpkgs.nixlore.dev>
+References: <222232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222405#discussion_r1150652580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232#issuecomment-1487008351
+X-GitHub-Login: mwdomino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -254,6 +254,11 @@ rec {
->      meta = with lib; {
->        homepage = "https://www.docker.com/";
->        description = "An open source project to pack, ship and run any application as a lightweight container";
-> +      longDescription = ''
-> +        Docker is a platform designed to help developers build, share, and run modern applications.
-> +
-> +        To enable the docker daemon on NixOS, set the `virtualisation.docker.enable` to `true`.
-
-```suggestion
-        To enable the docker daemon on NixOS, set the `virtualisation.docker.enable` option to `true`.
-```
-what was I thinking
+Awesome, thanks for the tips. I tested this on my Macbook and after adding `pkgs` it seems to fix the build and the app seemed to be working well on Darwin.
