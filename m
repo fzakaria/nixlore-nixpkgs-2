@@ -1,40 +1,91 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/iso-image: prepend to ISO menu labels
-Date: Tue, 28 Mar 2023 18:37:05 +0000
-Message-ID: <223610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/iso-image: prepend to ISO menu labels
+Date: Tue, 28 Mar 2023 18:37:06 +0000
+Message-ID: <223610.patch.c281a355fef9@nixpkgs.nixlore.dev>
+In-Reply-To: <223610@nixpkgs.nixlore.dev>
+References: <223610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223610/commits/c281a355fef9f01c06816327be230e7c5cd6b699
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We can append to menu labels. Why not also prepend? :upside_down_face:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223610
-base-commit: b6ec248dd40c63ce52cf6ea2b1a9130cd0a7aab2
+ nixos/modules/installer/cd-dvd/iso-image.nix | 24 +++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index e22bb866927b..86412ef5307f 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -52,7 +52,7 @@ let
+   buildMenuAdditionalParamsGrub2 = additional:
+   let
+     finalCfg = {
+-      name = "${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}";
++      name = "${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}";
+       params = "init=${config.system.build.toplevel}/init ${additional} ${toString config.boot.kernelParams}";
+       image = "/boot/${config.system.boot.loader.kernelFile}";
+       initrd = "/boot/initrd";
+@@ -109,35 +109,35 @@ let
+     DEFAULT boot
+ 
+     LABEL boot
+-    MENU LABEL ${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
++    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
+     LINUX /boot/${config.system.boot.loader.kernelFile}
+     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}
+     INITRD /boot/${config.system.boot.loader.initrdFile}
+ 
+     # A variant to boot with 'nomodeset'
+     LABEL boot-nomodeset
+-    MENU LABEL ${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (nomodeset)
++    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (nomodeset)
+     LINUX /boot/${config.system.boot.loader.kernelFile}
+     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} nomodeset
+     INITRD /boot/${config.system.boot.loader.initrdFile}
+ 
+     # A variant to boot with 'copytoram'
+     LABEL boot-copytoram
+-    MENU LABEL ${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (copytoram)
++    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (copytoram)
+     LINUX /boot/${config.system.boot.loader.kernelFile}
+     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} copytoram
+     INITRD /boot/${config.system.boot.loader.initrdFile}
+ 
+     # A variant to boot with verbose logging to the console
+     LABEL boot-debug
+-    MENU LABEL ${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (debug)
++    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (debug)
+     LINUX /boot/${config.system.boot.loader.kernelFile}
+     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} loglevel=7
+     INITRD /boot/${config.system.boot.loader.initrdFile}
+ 
+     # A variant to boot with a serial console enabled
+     LABEL boot-serial
+-    MENU LABEL ${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (serial console=ttyS0,115200n8)
++    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (serial console=ttyS0,115200n8)
+     LINUX /boot/${config.system.boot.loader.kernelFile}
+     APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} console=ttyS0,115200n8
+     INITRD /boot/${config.system.boot.loader.initrdFile}
+@@ -616,6 +616,18 @@ in
+       '';
+     };
+ 
++    isoImage.prependToMenuLabel = mkOption {
++      default = "";
++      example = "Install ";
++      description = lib.mdDoc ''
++        The string to prepend before the menu label for the NixOS system.
++        This will be directly prepended (without whitespace) to the NixOS version
++        string, like for example if it is set to `XXX`:
++
++        `XXXNixOS 99.99-pre666`
++      '';
++    };
++
+     isoImage.appendToMenuLabel = mkOption {
+       default = " Installer";
+       example = " Live System";
