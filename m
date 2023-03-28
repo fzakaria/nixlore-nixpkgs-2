@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime: 1.68.3 -> 1.70.0
-Date: Tue, 28 Mar 2023 22:18:54 +0000
-Message-ID: <222643.closed.1680041934@nixpkgs.nixlore.dev>
-In-Reply-To: <222643@nixpkgs.nixlore.dev>
-References: <222643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.55 -> 2.4.56
+Date: Tue, 28 Mar 2023 23:14:27 +0000
+Message-ID: <223055.merged.1680045267@nixpkgs.nixlore.dev>
+In-Reply-To: <223055@nixpkgs.nixlore.dev>
+References: <223055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222643
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223055
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e911a4d6cdb2783fb9c3b6d4afc968548c43839c.
