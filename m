@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.27.7 -> 0.27.9
-Date: Tue, 28 Mar 2023 08:42:39 +0000
-Message-ID: <223513.merged.1679992959@nixpkgs.nixlore.dev>
-In-Reply-To: <223513@nixpkgs.nixlore.dev>
-References: <223513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: assign ids to many headings
+Date: Tue, 28 Mar 2023 08:42:51 +0000
+Message-ID: <223442.r1360522113@nixpkgs.nixlore.dev>
+In-Reply-To: <223442@nixpkgs.nixlore.dev>
+References: <223442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223513
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223442#pullrequestreview-1360522113
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 889cdb4460c24979565007df50c2e33bb008687d.
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
