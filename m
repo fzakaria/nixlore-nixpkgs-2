@@ -1,34 +1,62 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/auto-cpufreq: Add configuration support.
-Date: Tue, 28 Mar 2023 22:10:02 +0000
-Message-ID: <223645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/auto-cpufreq: Add configuration support.
+Date: Tue, 28 Mar 2023 22:10:03 +0000
+Message-ID: <223645.patch.deab2b3bf768@nixpkgs.nixlore.dev>
+In-Reply-To: <223645@nixpkgs.nixlore.dev>
+References: <223645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223645/commits/deab2b3bf768fc6158142e4d59e20ef016197438
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added `services.auto-cpufreq.settings` option.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Tested, as applicable:
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223645
-base-commit: 20a99ed3b43a0a4b06326d16b9097896ff965ede
+ .../modules/services/hardware/auto-cpufreq.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
+index 9698e72eb31e..5a8b7c8e43c5 100644
+--- a/nixos/modules/services/hardware/auto-cpufreq.nix
++++ b/nixos/modules/services/hardware/auto-cpufreq.nix
+@@ -2,21 +2,39 @@
+ with lib;
+ let
+   cfg = config.services.auto-cpufreq;
++  cfgFilename = "auto-cpufreq.conf";
++  cfgFile = format.generate cfgFilename cfg.settings;
++
++  format = pkgs.formats.ini {};
+ in {
+   options = {
+     services.auto-cpufreq = {
+       enable = mkEnableOption (lib.mdDoc "auto-cpufreq daemon");
++
++      settings = mkOption {
++        description = lib.mdDoc ''
++          Configuration for `auto-cpufreq`.
++
++          See its [example configuration file] for supported settings.
++          [example configuration file]: https://github.com/AdnanHodzic/auto-cpufreq/blob/master/auto-cpufreq.conf-example
++          '';
++
++        default = {};
++        type = types.submodule { freeformType = format.type; };
++      };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.auto-cpufreq ];
++    environment.etc.${cfgFilename}.source = cfgFile;
+ 
+     systemd = {
+       packages = [ pkgs.auto-cpufreq ];
+       services.auto-cpufreq = {
+         # Workaround for https://github.com/NixOS/nixpkgs/issues/81138
+         wantedBy = [ "multi-user.target" ];
++        restartTriggers = [ cfgFile ];
+         path = with pkgs; [ bash coreutils ];
+       };
+     };
