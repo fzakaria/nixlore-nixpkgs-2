@@ -1,21 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Tue, 28 Mar 2023 21:36:21 +0000
-Message-ID: <222524.c1487625698@nixpkgs.nixlore.dev>
-In-Reply-To: <222524@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 21:41:03 +0000
+Message-ID: <222524.rc1151178608@nixpkgs.nixlore.dev>
+In-Reply-To: <222524.rc1151128482@nixpkgs.nixlore.dev>
+References: <222524@nixpkgs.nixlore.dev> <222524.rc1151128482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#issuecomment-1487625698
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151178608
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see that in a lot of places we explicitly say `duneVersion = "3"`. I think it would be better to just remove these entirely and rely on the default value. If we ever bump duneVersion to 4, then we can always override packages where there is breakage. Otherwise, it is going to be a big pain to update all of these separately.
+> diff --git a/pkgs/development/ocaml-modules/nonstd/default.nix b/pkgs/development/ocaml-modules/nonstd/default.nix
+> @@ -11,8 +11,12 @@ buildDunePackage rec {
+>      sha256 = "0ccjwcriwm8fv29ij1cnbc9win054kb6pfga3ygzdbjpjb778j46";
+>    };
+>  
+> -  useDune2 = lib.versionAtLeast ocaml.version "4.12";
+> -  postPatch = lib.optionalString useDune2 "dune upgrade";
+> +  duneVersion = if lib.versionAtLeast ocaml.version "4.12" then "3" else "1";
+> +  # patch to build with dune instead of jbuild
+> +  patches = fetchpatch {
 
-This PR is part of an attempt of advancing OCaml package ecosystem to reach dune version 3. After bump, default `duneVersion` may be removed. What stops removal is downstream breakage and some stabilization has to happen.
-
-IMO, as the PR is large, would be best to focus on fixing actual Dune 3 downstream packages issues, avoiding matters that are specific to packages and unrelated to main goal.
-
-[I'm trying to convey the general idea of not combining different matters and making something already large, massive.]
+I see thanks. My worry was with a download link becoming unavailable, but then I was kindly reminded that fetchpath would be available in cache.nixos.org.
