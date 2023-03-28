@@ -1,42 +1,87 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teos: add update script
-Date: Tue, 28 Mar 2023 20:21:05 +0000
-Message-ID: <223628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teos: add update script
+Date: Tue, 28 Mar 2023 20:21:06 +0000
+Message-ID: <223628.patch.511d699e4e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <223628@nixpkgs.nixlore.dev>
+References: <223628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223628/commits/511d699e4e4a29756cdd481ca92a6e3ae8e4aec2
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add update script for `passthru.updateScript`.
-
-CC: @prusnak
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223628
-base-commit: fd46812f7e1145a6d178afcaf2d752d16a02e35f
+ .../applications/blockchains/teos/default.nix |  5 +++
+ pkgs/applications/blockchains/teos/update.sh  | 31 +++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100755 pkgs/applications/blockchains/teos/update.sh
+
+diff --git a/pkgs/applications/blockchains/teos/default.nix b/pkgs/applications/blockchains/teos/default.nix
+index a8ce5ca24207..fbd8c08575d5 100644
+--- a/pkgs/applications/blockchains/teos/default.nix
++++ b/pkgs/applications/blockchains/teos/default.nix
+@@ -24,6 +24,7 @@ let
+     license = licenses.mit;
+     maintainers = with maintainers; [ seberm ];
+   };
++  updateScript = ./update.sh;
+ in
+ {
+   teos = rustPlatform.buildRustPackage {
+@@ -43,6 +44,8 @@ in
+       darwin.apple_sdk.frameworks.Security
+     ];
+ 
++    passthru.updateScript = updateScript;
++
+     __darwinAllowLocalNetworking = true;
+ 
+     meta = meta // {
+@@ -70,6 +73,8 @@ in
+       darwin.apple_sdk.frameworks.SystemConfiguration
+     ];
+ 
++    passthru.updateScript = updateScript;
++
+     __darwinAllowLocalNetworking = true;
+ 
+     meta = meta // {
+diff --git a/pkgs/applications/blockchains/teos/update.sh b/pkgs/applications/blockchains/teos/update.sh
+new file mode 100755
+index 000000000000..b7e344cda844
+--- /dev/null
++++ b/pkgs/applications/blockchains/teos/update.sh
+@@ -0,0 +1,31 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils curl jq git gnupg common-updater-scripts
++set -euo pipefail
++
++# Fetch latest release, update derivation
++scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
++nixpkgs=$(realpath "$scriptDir"/../../../..)
++
++oldVersion=$(nix-instantiate --eval -E "(import \"$nixpkgs\" { config = {}; overlays = []; }).teos.version" | tr -d '"')
++version=$(curl -s --show-error "https://api.github.com/repos/talaia-labs/rust-teos/releases/latest" | jq -r '.tag_name' | tail -c +2)
++
++if [[ $version == $oldVersion ]]; then
++  echo "Already at latest version $version"
++  exit 0
++fi
++echo "New version: $version"
++
++tmpdir=$(mktemp -d /tmp/teos.XXX)
++repo="${tmpdir}/repo"
++trap 'rm -rf $tmpdir' EXIT
++
++git clone --depth 1 --branch "v${version}" -c advice.detachedHead=false 'https://github.com/talaia-labs/rust-teos' "$repo"
++git -C "$repo" checkout "tags/v${version}"
++
++rm -rf "${repo}/.git"
++hashcheck=$(nix hash path "$repo")
++
++(cd "$nixpkgs" && update-source-version teos "$version" "$hashcheck")
++sed -i 's|cargoHash = .*|cargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";|' "${scriptDir}/default.nix"
++echo
++echo "rust-teos: $oldVersion -> $version"
