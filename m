@@ -1,53 +1,37 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] ocamlPackages.callipyge: use Dune 3
-Date: Tue, 28 Mar 2023 09:28:13 +0000
-Message-ID: <223540.patch.ad6bb1a8169b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] ocamlPackages.eqaf: use Dune 3
+Date: Tue, 28 Mar 2023 09:28:14 +0000
+Message-ID: <223540.patch.7da5c6a3038a@nixpkgs.nixlore.dev>
 In-Reply-To: <223540@nixpkgs.nixlore.dev>
 References: <223540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223540/commits/ad6bb1a8169b30c31eeac884b4904c8e66935460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223540/commits/7da5c6a3038aa0e2134cfcd9e1a8490115b81201
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/callipyge/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/eqaf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/callipyge/default.nix b/pkgs/development/ocaml-modules/callipyge/default.nix
-index 2004f8868caf..68ba880a7987 100644
---- a/pkgs/development/ocaml-modules/callipyge/default.nix
-+++ b/pkgs/development/ocaml-modules/callipyge/default.nix
-@@ -1,8 +1,6 @@
- { lib
- , buildDunePackage
- , fetchurl
--, ocaml
--
- , alcotest
- , eqaf
- , fmt
-@@ -14,17 +12,16 @@ buildDunePackage rec {
+diff --git a/pkgs/development/ocaml-modules/eqaf/default.nix b/pkgs/development/ocaml-modules/eqaf/default.nix
+index d3e29be3c688..d777755253c2 100644
+--- a/pkgs/development/ocaml-modules/eqaf/default.nix
++++ b/pkgs/development/ocaml-modules/eqaf/default.nix
+@@ -2,12 +2,13 @@
+ 
+ buildDunePackage rec {
+   minimalOCamlVersion = "4.07";
++  duneVersion = "3";
+   pname = "eqaf";
+   version = "0.9";
  
    src = fetchurl {
-     url = "https://github.com/oklm-wsh/Callipyge/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "sha256-T/94a88xvK51TggjXecdKc9kyTE9aIyueIt5T24sZB0=";
-+    hash = "sha256-T/94a88xvK51TggjXecdKc9kyTE9aIyueIt5T24sZB0=";
+     url = "https://github.com/mirage/eqaf/releases/download/v${version}/eqaf-${version}.tbz";
+-    sha256 = "sha256-7A4oqUasaBf5XVhU8FqZYa46hAi7YQ55z60BubJV3+A=";
++    hash = "sha256-7A4oqUasaBf5XVhU8FqZYa46hAi7YQ55z60BubJV3+A=";
    };
  
--  useDune2 = true;
-+  duneVersion = "3";
- 
--  minimumOCamlVersion = "4.03";
-+  minimalOCamlVersion = "4.08";
- 
-   propagatedBuildInputs = [ fmt eqaf ];
- 
--  # alcotest isn't available for OCaml < 4.08 due to fmt
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
-   checkInputs = [ alcotest ];
- 
-   meta = {
+   propagatedBuildInputs = [ cstruct ];
