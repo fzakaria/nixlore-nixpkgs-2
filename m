@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Tue, 28 Mar 2023 13:32:08 +0000
-Message-ID: <187032.rc1150619624@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 13:32:16 +0000
+Message-ID: <187032.rc1150619858@nixpkgs.nixlore.dev>
 In-Reply-To: <187032.patch.5f0eee0e79eb@nixpkgs.nixlore.dev>
 References: <187032@nixpkgs.nixlore.dev> <187032.patch.5f0eee0e79eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r1150619624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r1150619858
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
 > @@ -0,0 +1,192 @@
 > [...]
-> +, altair
-> +, fastapi
-> +, ffmpy
-> +, markdown-it-py
-> +, mdit-py-plugins
-> +, markupsafe
-> +#, linkify-it-py
-> +#, mdit-py-plugins
+> +    markdown-it-py
+> +    mdit-py-plugins
+> +    markupsafe
+> +    matplotlib
+> +    numpy
+> +    orjson
+> +    pandas
+> +    #paramiko
 
-please remove commented inputs
+```suggestion
+```
