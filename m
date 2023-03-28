@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.30.2 -> 0.31.3
-Date: Tue, 28 Mar 2023 15:20:03 +0000
-Message-ID: <222156.c1487094667@nixpkgs.nixlore.dev>
-In-Reply-To: <222156@nixpkgs.nixlore.dev>
-References: <222156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell_gpt: init at 0.7.3
+Date: Tue, 28 Mar 2023 15:30:51 +0000
+Message-ID: <222240.c1487125319@nixpkgs.nixlore.dev>
+In-Reply-To: <222240@nixpkgs.nixlore.dev>
+References: <222240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222156#issuecomment-1487094667
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222240#issuecomment-1487125319
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-222156-to-release-22.11 origin/release-22.11
-cd .worktree/backport-222156-to-release-22.11
-git checkout -b backport-222156-to-release-22.11
-ancref=$(git merge-base af8b2c25eefae494a3f9c427f0a27e2de13b0684 a06e5ea36566fd4e7dcf7477402b6497fa17417f)
-git cherry-pick -x $ancref..a06e5ea36566fd4e7dcf7477402b6497fa17417f
-```
+it's using nix-update under the hood, it should work for any nix package. you can test it by trying nix-update on your package, if it works, then you are good to go.
