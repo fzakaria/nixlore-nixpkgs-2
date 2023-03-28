@@ -1,78 +1,15 @@
-From: "mar-jac" <marjac@meta.com>
+From: "mar-jac" <mar-jac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] Revert "tmpreaper: init at 1.6.17"
-Date: Tue, 28 Mar 2023 21:09:13 +0000
-Message-ID: <223631.patch.182256f913c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] Merge branch 'master' of https://github.com/mar-jac/nixpkgs
+Date: Tue, 28 Mar 2023 21:09:14 +0000
+Message-ID: <223631.patch.2353c0ffd895@nixpkgs.nixlore.dev>
 In-Reply-To: <223631@nixpkgs.nixlore.dev>
 References: <223631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/182256f913c7adb6c03c4467189a2f0ca753203e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/2353c0ffd8951b3af600e2123e2b3853758b99eb
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 308549031e83961b46e3fc78d1fd94356a9f34b4.
----
- maintainers/maintainer-list.nix       |  6 ------
- pkgs/tools/misc/tmpreaper/default.nix | 20 --------------------
- pkgs/top-level/all-packages.nix       |  2 --
- 3 files changed, 28 deletions(-)
- delete mode 100644 pkgs/tools/misc/tmpreaper/default.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 77d7a3875f6d..4eefe3bea0f5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9305,12 +9305,6 @@
-     github = "marius851000";
-     githubId = 22586596;
-   };
--  mar-jac = {
--    name = "marjac";
--    email = "mar.jacq0296@gmail.com";
--    github = "mar-jac";
--    githubId = 55053226";
--  };
-   markbeep = {
-     email = "mrkswrn@gmail.com";
-     github = "markbeep";
-diff --git a/pkgs/tools/misc/tmpreaper/default.nix b/pkgs/tools/misc/tmpreaper/default.nix
-deleted file mode 100644
-index bea25aa69f79..000000000000
---- a/pkgs/tools/misc/tmpreaper/default.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--{ lib, stdenv, fetchurl, e2fsprogs }:
--
--stdenv.mkDerivation rec {
--  pname = "tmpreaper";
--  version = "1.6.17";
--  src = fetchurl {
--    url = "https://deb.debian.org/debian/pool/main/t/tmpreaper/tmpreaper_${version}.tar.gz";
--    sha256 = "1ca94d156eb68160ec9b6ed8b97d70fbee996de21437f0cf7d0c3b46709fecbc";
--  };
--
--  nativeBuildInputs = [ e2fsprogs.dev ];
--
--  meta = with lib; {
--    description = "Clean up files in directories based on their age";
--    homepage = "https://packages.debian.org/sid/tmpreaper";
--    license = "lib.licenses.gpl2Only";
--    platforms = [ "x86_64-darwin" "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
--    maintainers = with maintainers; [ mar-jac ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 963087467663..00fd1bb285e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12797,8 +12797,6 @@ with pkgs;
- 
-   tmate-ssh-server = callPackage ../servers/tmate-ssh-server { };
- 
--  tmpreaper = callPackage ../tools/misc/tmpreaper  { };
--
-   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
- 
-   tmpmail = callPackage ../applications/networking/tmpmail { };
+[nixlore: commit 2353c0ffd8951b3af600e2123e2b3853758b99eb is a merge and has no patch of its own.]
