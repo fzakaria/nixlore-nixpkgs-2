@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] apacheHttpd: 2.4.55 -> 2.4.56
-Date: Tue, 28 Mar 2023 23:15:08 +0000
-Message-ID: <223657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpd: 2.4.55 -> 2.4.56
+Date: Tue, 28 Mar 2023 23:15:09 +0000
+Message-ID: <223657.patch.bf51c1ef7c85@nixpkgs.nixlore.dev>
+In-Reply-To: <223657@nixpkgs.nixlore.dev>
+References: <223657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223657/commits/bf51c1ef7c85cc2268562950d571c8cdc1a38d5b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #223055.
+Fixes CVE-2023-27522 and CVE-2023-25690.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://downloads.apache.org/httpd/CHANGES_2.4.56
+(cherry picked from commit 5475dfc18d95153fdfda20ac6dc005bade7ce718)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223657
-base-commit: 6cfba1a8e778b5073b212234383147e5d4bba363
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index fa20e4605540..11d97faaaf46 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.55";
++  version = "2.4.56";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "sha256-Eda6GeNsC5PKYuR+b/wtLyiElCaUvODyPznHG9xfaaw=";
++    sha256 = "sha256-2NRfE5i6hO3QW7M8p1k6wpibF8ucegyv5UQtQa/bLXw=";
+   };
+ 
+   # FIXME: -dev depends on -doc
