@@ -1,31 +1,31 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zfs: remove myself from maintainers
-Date: Tue, 28 Mar 2023 14:22:03 +0000
-Message-ID: <223581.patch.f79bec0b3a3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] transmission: remove myself from maintainers
+Date: Tue, 28 Mar 2023 14:22:04 +0000
+Message-ID: <223581.patch.ce251cd8a948@nixpkgs.nixlore.dev>
 In-Reply-To: <223581@nixpkgs.nixlore.dev>
 References: <223581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223581/commits/f79bec0b3a3f3d56fe7ad39b280da7a0ac7a9477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223581/commits/ce251cd8a948e3d82047b4a3d3825c680af63bd7
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zfs/default.nix | 2 +-
+ pkgs/applications/networking/p2p/transmission/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 750586ff1b1d..8655bd2ed323 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -210,7 +210,7 @@ let
-         changelog = "https://github.com/openzfs/zfs/releases/tag/zfs-${version}";
-         license = lib.licenses.cddl;
-         platforms = lib.platforms.linux;
--        maintainers = with lib.maintainers; [ jcumming jonringer wizeman globin raitobezarius ];
-+        maintainers = with lib.maintainers; [ jcumming jonringer globin raitobezarius ];
-         mainProgram = "zfs";
-         # If your Linux kernel version is not yet supported by zfs, try zfsUnstable.
-         # On NixOS set the option boot.zfs.enableUnstable.
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index 8f44d79f817d..403b0bc9e87c 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -142,7 +142,7 @@ in stdenv.mkDerivation {
+     '';
+     homepage = "http://www.transmissionbt.com/";
+     license = lib.licenses.gpl2Plus; # parts are under MIT
+-    maintainers = with lib.maintainers; [ astsmtl vcunat wizeman ];
++    maintainers = with lib.maintainers; [ astsmtl vcunat ];
+     platforms = lib.platforms.unix;
+   };
+ 
