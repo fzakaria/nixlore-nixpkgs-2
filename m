@@ -1,30 +1,29 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cudaPackages.cudatoolkit: hotfix the libstdc++ mismatch caused by cudatoolkit-vendored copy of the library
-Date: Tue, 28 Mar 2023 23:42:01 +0000
-Message-ID: <223664.patch.3af299f0148e@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Tue, 28 Mar 2023 23:59:13 +0000
+Message-ID: <223664.rc1151266294@nixpkgs.nixlore.dev>
+In-Reply-To: <223664.patch.bd62420fd387@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev> <223664.patch.bd62420fd387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664/commits/3af299f0148ebc81d9f628bbaa8aedba78b57314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1151266294
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cudatoolkit/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
+> @@ -0,0 +1,10 @@
+> [...]
+> +, stdenv
+> +, compatibleStdenv
+> +}:
+> +
+> +overrideCC stdenv (wrapCCWith rec {
+> +  cc = compatibleStdenv.cc.cc;
+> +  libcxx = stdenv.cc.cc.lib;
+> +})
 
-diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-index e4ad19406b72..8b3ceff890e9 100644
---- a/pkgs/development/compilers/cudatoolkit/common.nix
-+++ b/pkgs/development/compilers/cudatoolkit/common.nix
-@@ -205,6 +205,7 @@ backendStdenv.mkDerivation rec {
- 
-       mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
-       mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
-+      rm $out/host-linux-x64/libstdc++.so*
-     ''}
- 
-     rm -f $out/tools/CUDA_Occupancy_Calculator.xls # FIXME: why?
+I've never used `wrapCCWith` and `overrideCC` before, so I've no idea if I'm doing this correctly. I'm also probably abusing the `libcxx` argument, I guess it's a hatch for clang, but it did the job for me somehow
+
+I'd really appreciate a comment from @FRidh who had suggested `overrideCC` at some point
