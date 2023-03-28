@@ -1,40 +1,43 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] calcmysky: 0.2.1 -> unstable-203-02-11
-Date: Tue, 28 Mar 2023 10:29:59 +0000
-Message-ID: <223549.patch.bacc56f476a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stellarium: 1.2 -> 23.1
+Date: Tue, 28 Mar 2023 10:30:00 +0000
+Message-ID: <223549.patch.7534d6d885d7@nixpkgs.nixlore.dev>
 In-Reply-To: <223549@nixpkgs.nixlore.dev>
 References: <223549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223549/commits/bacc56f476a092570399bd346d90fa61b3395c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223549/commits/7534d6d885d7865cebad00d099eed7c037ba98ae
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 733e7c52c2f9ef8e083b7442a85e4e7711b37b89)
----
- pkgs/applications/science/astronomy/calcmysky/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/Stellarium/stellarium/releases/tag/v23.1
 
-diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
-index 3b66284e8b0c..bcbc90fa3717 100644
---- a/pkgs/applications/science/astronomy/calcmysky/default.nix
-+++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
-@@ -10,13 +10,13 @@
+Mitigates https://github.com/advisories/GHSA-7vmm-m8vp-g5h3
+
+(cherry picked from commit d19f5dedec60d27391fcadfeb61c4bcae07bf5b0)
+---
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 89ba8bf0e9d9..c3880b0b1d2b 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "calcmysky";
--  version = "0.2.1";
-+  version = "unstable-2023-02-11";
+   pname = "stellarium";
+-  version = "1.2";
++  version = "23.1";
  
    src = fetchFromGitHub {
-     owner = "10110111";
-     repo = "CalcMySky";
--    rev = "v${version}";
--    hash = "sha256-7Yj6OlZ7weenekXYGhK5EWcME20oCHiLPOxz5KEuKy4=";
-+    rev = "c5f281452816d8de775b13a70fb90e79427c93c4";
-+    hash = "sha256-mzxtu6YTaZpR17m2WGiSDo/bAPXGJdQskyz7aqtxGoQ=";
+     owner = "Stellarium";
+     repo = "stellarium";
+     rev = "v${version}";
+-    sha256 = "sha256-0/ZSe6QfM2zVsqcbyqefl9hiuex72KPxJvVMRNCnpZg=";
++    hash = "sha256-7jzS3pRklPsCTgCr3nrywfHCNlBDHuyuGGvrVoI9+A0=";
    };
  
-   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+   nativeBuildInputs = [
