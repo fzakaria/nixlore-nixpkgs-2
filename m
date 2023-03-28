@@ -1,17 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: do not override extraLibraries in default package
-Date: Mon, 27 Mar 2023 23:53:49 +0000
-Message-ID: <222624.c1486010620@nixpkgs.nixlore.dev>
-In-Reply-To: <222624@nixpkgs.nixlore.dev>
-References: <222624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.nvidia_x11: 525.89.02 -> 530.41.03
+Date: Tue, 28 Mar 2023 00:22:17 +0000
+Message-ID: <222762.c1486035827@nixpkgs.nixlore.dev>
+In-Reply-To: <222762@nixpkgs.nixlore.dev>
+References: <222762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222624#issuecomment-1486010620
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222762#issuecomment-1486035827
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand it `override` comes from `makeOverridable` via `callPackage` and `overrideAttrs` from `mkDerivation`. We need the former to override steam's `extraLibraries` not `overrideAttrs`.
-
-`override` also has a function form, this is what I am referring to.
+Just random rants in a group chat, no proper bug report. If it works for you, we are good.
