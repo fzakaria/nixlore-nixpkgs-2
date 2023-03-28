@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.5.1 -> 13.6.0
-Date: Tue, 28 Mar 2023 06:53:33 +0000
-Message-ID: <223355.merged.1679986413@nixpkgs.nixlore.dev>
-In-Reply-To: <223355@nixpkgs.nixlore.dev>
-References: <223355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-urllib3: 1.26.25.8 -> 1.26.25.9
+Date: Tue, 28 Mar 2023 06:53:55 +0000
+Message-ID: <223356.merged.1679986435@nixpkgs.nixlore.dev>
+In-Reply-To: <223356@nixpkgs.nixlore.dev>
+References: <223356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223356
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b55dc19991d893e89222435a68bf770ea8116a.
+Merged into master as ae8da65cd7fe6069525286701de35d750d4c71f9.
