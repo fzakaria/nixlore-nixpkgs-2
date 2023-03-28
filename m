@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.16.0 -> 0.17.1
-Date: Tue, 28 Mar 2023 05:12:15 +0000
-Message-ID: <223470.merged.1679980335@nixpkgs.nixlore.dev>
-In-Reply-To: <223470@nixpkgs.nixlore.dev>
-References: <223470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: treesitter-endwise, auto-hlsearch, update
+Date: Tue, 28 Mar 2023 05:24:08 +0000
+Message-ID: <223493.c1486235878@nixpkgs.nixlore.dev>
+In-Reply-To: <223493@nixpkgs.nixlore.dev>
+References: <223493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223470
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223493#issuecomment-1486235878
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5a096f9a7ef97291f00888b896eff1906821b0a.
+All mini.nvim plugins are already available in mini-nvim.
