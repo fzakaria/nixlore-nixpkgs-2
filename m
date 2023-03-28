@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: assign ids to many headings
-Date: Tue, 28 Mar 2023 19:42:05 +0000
-Message-ID: <223442.merged.1680032525@nixpkgs.nixlore.dev>
-In-Reply-To: <223442@nixpkgs.nixlore.dev>
-References: <223442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-hypervisor-firmware: init at 0.4.2
+Date: Tue, 28 Mar 2023 19:42:40 +0000
+Message-ID: <223168.rc1151079240@nixpkgs.nixlore.dev>
+In-Reply-To: <223168.rc1151065572@nixpkgs.nixlore.dev>
+References: <223168@nixpkgs.nixlore.dev> <223168.rc1151065572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223442
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223168#discussion_r1151079240
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d27ebc35b05d0fbe00b6494f6f73fba05f71cf.
+> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-hKk5pcop8rb5Q+IVchcl+XhMc3DCBBPn5P+AkAb9XxI=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
+> +
+> +  RUSTC_BOOTSTRAP = 1;
+
+(otherwise feel free to resolve)
