@@ -1,27 +1,17 @@
-From: "naturallaw777" <naturallaw777@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland crashes gdm (Gnome) on nixos-unstable
-Date: Tue, 28 Mar 2023 01:55:58 +0000
-Message-ID: <223458.c1486094246@nixpkgs.nixlore.dev>
-In-Reply-To: <223458@nixpkgs.nixlore.dev>
-References: <223458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.mutter: 43.3 -> 43.4
+Date: Tue, 28 Mar 2023 01:58:06 +0000
+Message-ID: <223106.c1486096181@nixpkgs.nixlore.dev>
+In-Reply-To: <223106@nixpkgs.nixlore.dev>
+References: <223106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223458#issuecomment-1486094246
-X-GitHub-Login: naturallaw777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223106#issuecomment-1486096181
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just hit the same issue. After updating to latest nixos-unstable, the boot hangs just before login screen I think this is related to #223331, at least the workaround posted there worked for me also
-> 
-> > The workaround for now is to rollback to mesa 22 with `hardware.opengl.mesaPackage = pkgs.mesa_22;`
+> (Though we probably need to re-read the changes and figure out why this happens first...)
 
-Would #223331 be relevant with a machine without AMD graphics and without KDE? As, I am running Intel's build in graphics and using Gnome. 
-
-Also, I did find a "workaround" by disabling wayland in gdm then nixos-unstable will boot.
-
-```
-	services.xserver.displayManager.gdm.enable = true;
-	services.xserver.desktopManager.gnome.enable = true;
-	services.xserver.displayManager.gdm.wayland = false;
-```
+It sounds like the MR does cause other regressions https://gitlab.gnome.org/GNOME/mutter/-/issues/2690, so I guess the GNOME 44 PR will also be blocked by this? :upside_down_face:
