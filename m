@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
-Date: Tue, 28 Mar 2023 02:38:07 +0000
-Message-ID: <217619.rc1149964312@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 05:05:15 +0000
+Message-ID: <217619.rc1150031387@nixpkgs.nixlore.dev>
 In-Reply-To: <217619.rc1149875352@nixpkgs.nixlore.dev>
 References: <217619@nixpkgs.nixlore.dev> <217619.rc1149875352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1149964312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1150031387
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    cuda_cccl
 > +    cuda_cccl #include <nv/target>
 
-When I had tested it I needed it on all versions of CUDA iirc. I can test again later but I remember getting errors until I did that.
+@connorbaker reminder to test when I get a chance
