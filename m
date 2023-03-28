@@ -1,31 +1,61 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "dcarosone" <dcarosone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mastodon
-Date: Tue, 28 Mar 2023 08:59:24 +0000
-Message-ID: <223534@nixpkgs.nixlore.dev>
+Subject: Mesa 23 breaks gdm on my Intel laptop
+Date: Tue, 28 Mar 2023 09:00:21 +0000
+Message-ID: <223535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223534
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223535
+X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Issue description
 
-Steps to reproduce the behavior:
-1. build mastodon
+The laptop screen freezes with the current contents (systemd startup messages) at the point `display-manager.service` starts. Nothing else visible happens.
 
-### Build log
+I can switch VT's back to text consoles, switching back to VT7 again just freezes the display. All the normal processes seem to be running, but they don't draw anything. I'm using gnome and wayland.
 
-https://hydra.nixos.org/log/xx1wqfjx6avcwc70xinxz2712s6h3k1s-mastodon-modules-4.1.1.drv
+### Steps to reproduce
 
-### Additional context
+Updated to today's `-unstable` (4361ba)
 
-One of the dependencies of mastodon isn't built correctly since https://github.com/NixOS/nixpkgs/pull/218114 (more specifically, the rubygems bump included in that PR). See https://github.com/Gargron/blurhash/pull/19 for more context. It was fixed in version 0.1.7 of the blurhash gem, but the current mastodon version still uses 0.1.6.
+Booted previous system generation, was working again.
 
-### Notify maintainers
+With some excellent help on Matrix from @K900, I have confirmed that:
+ * building from previous branch revision (5f9d1b) and switching (no reboot) makes gdm work again.
+ * building from current revision (4361ba) with `hardware.opengl.mesaPackage = pkgs.mesa_22` also works.
+ * building from the previous revision with that line fails to evaluate, because the multi-version package change isn't there yet.
 
-@marsam @ghuntley @Izorkin @erictapen
+So #217883 / #223238 are clearly implicated.
+
+K900 suggested raising this as an upstream Mesa bug. I had some issues registering there, but may try again later and will add a link here in case
+ 
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05pre468261.4361baa782d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - channels(dan): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+bits of relevant config:
+
+``` nix
+  services.xserver.enable = true;
+  services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
+  services.xserver.desktopManager.gnome.enable = true;
+  services.xserver.displayManager.defaultSession = "gnome";
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.displayManager.gdm.wayland = true;
+```
+
+note that the displaylink driver is not in use (no device connected) at this point, it's all on the internal display only.
+
+Hardware is a Dell XPS 13 9360
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223534
+GitHub: https://github.com/NixOS/nixpkgs/issues/223535
