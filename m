@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: misc CUDA-related updates and fixes; add enableLto
-Date: Tue, 28 Mar 2023 00:01:17 +0000
-Message-ID: <221370.r1360020965@nixpkgs.nixlore.dev>
-In-Reply-To: <221370@nixpkgs.nixlore.dev>
-References: <221370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammaray: init at 2.11.3
+Date: Tue, 28 Mar 2023 07:28:26 +0000
+Message-ID: <221141.c1486352128@nixpkgs.nixlore.dev>
+In-Reply-To: <221141@nixpkgs.nixlore.dev>
+References: <221141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221370#pullrequestreview-1360020965
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221141#issuecomment-1486352128
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2003
