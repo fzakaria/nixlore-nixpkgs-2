@@ -1,15 +1,28 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dagger: 0.4.1 -> 0.4.2
-Date: Tue, 28 Mar 2023 15:28:51 +0000
-Message-ID: <223552.merged.1680017331@nixpkgs.nixlore.dev>
-In-Reply-To: <223552@nixpkgs.nixlore.dev>
-References: <223552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
+Date: Tue, 28 Mar 2023 15:29:35 +0000
+Message-ID: <223117.rc1150804999@nixpkgs.nixlore.dev>
+In-Reply-To: <223117.rc1150612600@nixpkgs.nixlore.dev>
+References: <223117@nixpkgs.nixlore.dev> <223117.rc1150612600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223552
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#discussion_r1150804999
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b3d2a8e8110584b2a8ad2eef851a2d58852769e.
+> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+> @@ -1,72 +1,64 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    mv * $out
+>  
+> -    pushd $M
+> -    bash scripts/prepare.sh
+> -    popd
+> -  '';
+> +    ln -s $out/fluffychat $out/bin/fluffychat
+
+@SuperSandro2000 would it be better for all files to be in share?
+Also, do we have a policy against things being in /?
