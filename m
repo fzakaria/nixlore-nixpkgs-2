@@ -1,67 +1,53 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems/inspect.nix: factor out toPretty
-Date: Tue, 28 Mar 2023 23:28:00 +0000
-Message-ID: <223660.patch.5f0bbb412310@nixpkgs.nixlore.dev>
-In-Reply-To: <223660@nixpkgs.nixlore.dev>
-References: <223660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules/config/resolvconf.nix: Don't add systemPackages if the module is disabled
+Date: Tue, 28 Mar 2023 23:31:09 +0000
+Message-ID: <223661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223660/commits/5f0bbb4123101652b5eadb95c8fac75b49f705d9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223661
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit factors out the pattern-list pretty printer added to
-`check-meta.nix` in #222852 so it can be used elsewhere.
+###### Description of changes
+Fixes #221641. Essentially making sure that the `nixos/modules/config/resolvconf.nix` module respects the `networking.resolvconf.enable` option, instead of unconditionally adding the `networking.resolvconf.package` to the `environment.systemPackages` list.
 
-It also disables (by default) multiline output and filters
-informationless entries like parsed={} before printing.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+###### Testing
+Tested by building a system profile with my changes, see the log [here](https://github.com/filakhtov/test-proof-artifacts/blob/8f7ba9c36cfb0d93d4e1dd7c46d5498769b2b423/gh/nixos/nixpkgs/221785/nixos-rebuild.log). Here are the steps taken:
+
+1. Identified the commit which is currently running on my system, which ended up being `7067edc68c0`
+2. Checked out that specific commit
+3. Cherry-picked my change from this branch
+4. Ran `nixos-rebuild switch -p resolvconf-test -I nixpkgs=.` to build a new system profile using the modified nixpkgs tree
+5. Identified the store path for the new profile
+6. Queried the store path to ensure that `openresolv` package is no longer in the package list, unlike before
+
+Note: for testing above I have both `networking.resolvconf.enable` and `services.resolved.enable` set to `false`.
+
+Then I changed the `networking.resolvconf.enable` to `true` and ran another `nixos-rebuild` and verified that `openresolv` is now installed as expected. See [this log](https://github.com/filakhtov/test-proof-artifacts/blob/b3e3a4dcb571757aa7c384ab880e1983a420a858/gh/nixos/nixpkgs/221785/nixos-rebuild.log) for details.
+
 ---
- lib/systems/inspect.nix            | 18 ++++++++++++++++++
- pkgs/stdenv/generic/check-meta.nix |  5 +----
- 2 files changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index b32c8630107b..619f8d814e31 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -105,4 +105,22 @@ rec {
-   platformPatterns = mapAttrs (_: p: { parsed = {}; } // p) {
-     isStatic = { isStatic = true; };
-   };
-+
-+  # Converts a pattern, string, or list thereof into readable form
-+  # for debugging.  The first argument can be used to override the
-+  # options passed to `lib.generators.toPretty`.
-+  toPretty =
-+    options:
-+    platforms:
-+    let
-+      options' = {
-+        allowPrettyValues = true;
-+        multiline = false;
-+      } // options;
-+      # remove extraneous `parsed={}` entries which convey no information
-+      simplify = pat:
-+        if lib.isAttrs pat
-+        then lib.filterAttrs (k: v: !(k == "parsed" && v == {})) pat
-+        else pat;
-+    in lib.generators.toPretty options' (map simplify (lib.toList platforms));
- }
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 7f317c787b04..45d8d492be5d 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -368,10 +368,7 @@ let
-     else if !allowBroken && attrs.meta.broken or false then
-       { valid = "no"; reason = "broken"; errormsg = "is marked as broken"; }
-     else if !allowUnsupportedSystem && hasUnsupportedPlatform attrs then
--      let toPretty = lib.generators.toPretty {
--            allowPrettyValues = true;
--            indent = "  ";
--          };
-+      let toPretty = lib.systems.inspect.toPretty { };
-       in { valid = "no"; reason = "unsupported";
-            errormsg = ''
-              is not available on the requested hostPlatform:
+GitHub: https://github.com/NixOS/nixpkgs/pull/223661
+base-commit: ed65ee50e00427211dc082b64a0487451ab42aba
