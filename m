@@ -1,15 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: Pull upstream patches for flicker-free boot
-Date: Tue, 28 Mar 2023 12:14:16 +0000
-Message-ID: <220261.merged.1680005656@nixpkgs.nixlore.dev>
-In-Reply-To: <220261@nixpkgs.nixlore.dev>
-References: <220261@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.backendStdenv: mismatch with stdenv causes libstdc++ errors
+Date: Tue, 28 Mar 2023 14:14:54 +0000
+Message-ID: <220341.c1486978242@nixpkgs.nixlore.dev>
+In-Reply-To: <220341@nixpkgs.nixlore.dev>
+References: <220341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220261
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220341#issuecomment-1486978242
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24f22a5801697d872c55330731682809063bdf69.
+Another failure: `easyocr`.
+I'm beginning to think that package-level `override`s are less sustainable than rebuilding the entire nixpkgs with a compatible stdenv
