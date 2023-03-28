@@ -1,23 +1,25 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Tue, 28 Mar 2023 21:35:53 +0000
-Message-ID: <209870.c1487625275@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 21:36:17 +0000
+Message-ID: <209870.rc1151175217@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.rc1150872541@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.rc1150872541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1487625275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1151175217
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's merge soon #223562
+> diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+> @@ -97,7 +98,7 @@ in rec {
+>      constituents = lib.flatten [
+>        [
+>          "nixos.channel"
+> -        "nixpkgs.tarball"
+> +        #"nixpkgs.tarball"   # times out: https://hydra.nixos.org/build/213230807
 
-> I think you want to remove this before we land it.
+I will drop the last two commits before merging.
 
-@vcunat, is it okay for me to merge this PR at 4b2dc7fce474721d09bf62d96b7a463d71872202?
-
-In other words, drop the last two commits and then immediately merge.
-
-Edit: I just don't want Hydra to start a new run of the jobset with the workarounds missing, since that jobset will fail.  If there is some way to prevent Hydra from spawning a new jobset let me know.
+https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1487625275
