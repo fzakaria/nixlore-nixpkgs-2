@@ -1,22 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.4.1 -> 13.4.2
-Date: Tue, 28 Mar 2023 22:19:22 +0000
-Message-ID: <223643.c1487675718@nixpkgs.nixlore.dev>
-In-Reply-To: <223643@nixpkgs.nixlore.dev>
-References: <223643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix build for `openai-hs`
+Date: Tue, 28 Mar 2023 22:22:31 +0000
+Message-ID: <223590.rc1151208296@nixpkgs.nixlore.dev>
+In-Reply-To: <223590.patch.58aec3d12a98@nixpkgs.nixlore.dev>
+References: <223590@nixpkgs.nixlore.dev> <223590.patch.58aec3d12a98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223643#issuecomment-1487675718
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223590#discussion_r1151208296
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -210814,7 +210814,6 @@ self: {
+>         description = "Unofficial OpenAI client";
+>         license = lib.licenses.bsd3;
+>         hydraPlatforms = lib.platforms.none;
 
-  4 packages built:
+```suggestion
+```
 
-- python310Packages.peaqevcore
-- python310Packages.peaqevcore.dist
-- python311Packages.peaqevcore
-- python311Packages.peaqevcore.dist
+You'll also need to remove this line, otherwise Hydra won't build the package.
+
+You can also run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` instead of modifying this file yourself.
