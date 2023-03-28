@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Tue, 28 Mar 2023 14:39:09 +0000
-Message-ID: <221129.rc1150730175@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 15:47:45 +0000
+Message-ID: <221129.rc1150829319@nixpkgs.nixlore.dev>
 In-Reply-To: <221129.rc1150681906@nixpkgs.nixlore.dev>
 References: <221129@nixpkgs.nixlore.dev> <221129.rc1150681906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1150730175
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1150829319
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      ANDROID =                { optional = true; tristate = whenAtLeast "5.0" "y";};
 > +      ANDROID =                { optional = true; tristate = whenBetween "5.0" "5.19" "y";};
 
-That should be its own PR probably; small and simple. Target it at staging as it's just a warning fix and we don't need that to cause rebuilds.
+Ok, will try to create new PR for isolate this change.
