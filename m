@@ -1,59 +1,40 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.reason-native.qcheck-rely: remove
-Date: Tue, 28 Mar 2023 18:15:15 +0000
-Message-ID: <223606.patch.a5ba4a2ad46b@nixpkgs.nixlore.dev>
-In-Reply-To: <223606@nixpkgs.nixlore.dev>
-References: <223606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cypress: add aarch64-linux support
+Date: Tue, 28 Mar 2023 18:28:05 +0000
+Message-ID: <223607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223606/commits/a5ba4a2ad46b6807fb74a22d2ddbf9965f195bdd
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223607
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/reason-native/default.nix   |  1 -
- .../reason-native/qcheck-rely.nix             | 21 -------------------
- 2 files changed, 22 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
-index d20f994b832d..d54a1fd1322b 100644
---- a/pkgs/development/ocaml-modules/reason-native/default.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/default.nix
-@@ -36,7 +36,6 @@ in
-     fp = generic ./fp.nix;
-     pastel = generic ./pastel.nix;
-     pastel-console = generic ./pastel-console.nix;
--    qcheck-rely = generic ./qcheck-rely.nix;
-     refmterr = generic ./refmterr.nix;
-     rely = generic ./rely.nix;
-     rely-junit-reporter = generic ./rely-junit-reporter.nix;
-diff --git a/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix b/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
-deleted file mode 100644
-index 1250dc2d3a71..000000000000
---- a/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ qcheck-core, reason, console, rely, ... }:
--
--{
--  pname = "qcheck-rely";
--
--  nativeBuildInputs = [
--    reason
--  ];
--
--  propagatedBuildInputs = [
--    qcheck-core
--    console
--    rely
--  ];
--
--  meta = {
--    description = "A library containing custom Rely matchers allowing for easily using QCheck with Rely. QCheck is a 'QuickCheck inspired property-based testing for OCaml, and combinators to generate random values to run tests on'";
--    downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/qcheck-rely";
--    broken = true;
--  };
--}
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I tested this one indirectly by building and running [Polaris](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/polaris/default.nix) on aarch64-linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223607
+base-commit: 3e168dab643a81e80a525a66015f8b54349e8155
