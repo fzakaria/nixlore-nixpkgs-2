@@ -1,35 +1,33 @@
-From: "sotommi" <tomas.sopko@me.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Removing blank spaces in default.nix
-Date: Tue, 28 Mar 2023 21:20:23 +0000
-Message-ID: <223633.patch.855ef172221a@nixpkgs.nixlore.dev>
-In-Reply-To: <223633@nixpkgs.nixlore.dev>
-References: <223633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pychromecast: 13.0.4 -> 13.0.6
+Date: Tue, 28 Mar 2023 21:23:38 +0000
+Message-ID: <223621.c1487611993@nixpkgs.nixlore.dev>
+In-Reply-To: <223621@nixpkgs.nixlore.dev>
+References: <223621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223633/commits/855ef172221add88741d9789171044100d5df36d
-X-GitHub-Login: sotommi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223621#issuecomment-1487611993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/medicine/curo-ui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 223621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/medicine/curo-ui/default.nix b/pkgs/applications/science/medicine/curo-ui/default.nix
-index 406ab50c0dbd..c678eb3d8af5 100644
---- a/pkgs/applications/science/medicine/curo-ui/default.nix
-+++ b/pkgs/applications/science/medicine/curo-ui/default.nix
-@@ -13,10 +13,10 @@ let
-     inherit pname version src;
-   };
- 
--in 
-+in
- appimageTools.wrapType2 {
-   inherit pname version src;
--  
-+
-   extraInstallCommands = ''
-     mv $out/bin/${pname}-${version} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/curo.desktop $out/share/applications/curo.desktop
+  15 packages built:
+
+- displaycal
+- displaycal.dist
+- gnomecast
+- gnomecast.dist
+- home-assistant-component-tests.cast
+- home-assistant-component-tests.lovelace
+- mkchromecast
+- mkchromecast.dist
+- pulseaudio-dlna
+- pulseaudio-dlna.dist
+- python310Packages.pychromecast
+- python310Packages.pychromecast.dist
+- python311Packages.pychromecast
+- python311Packages.pychromecast.dist
+- tauon
