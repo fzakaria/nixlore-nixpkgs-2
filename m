@@ -1,16 +1,22 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/auto-cpufreq: Add configuration support.
-Date: Tue, 28 Mar 2023 22:17:08 +0000
-Message-ID: <223645.c1487668987@nixpkgs.nixlore.dev>
-In-Reply-To: <223645@nixpkgs.nixlore.dev>
-References: <223645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.4.1 -> 13.4.2
+Date: Tue, 28 Mar 2023 22:19:22 +0000
+Message-ID: <223643.c1487675718@nixpkgs.nixlore.dev>
+In-Reply-To: <223643@nixpkgs.nixlore.dev>
+References: <223643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223645#issuecomment-1487668987
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223643#issuecomment-1487675718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presumably, this doesn't need a release note entry, since there is no functional difference for existing users:
-an empty `/etc/auto-cpufreq.conf` is created, when `services.auto-cpufreq.settings` is unset/default, but that doesn't change the behavior of `auto-cpufreq`.
+Result of `nixpkgs-review pr 223643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.peaqevcore
+- python310Packages.peaqevcore.dist
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist
