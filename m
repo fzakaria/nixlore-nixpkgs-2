@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: enable multiple proxyCachePath support
-Date: Tue, 28 Mar 2023 13:00:25 +0000
-Message-ID: <223085.r1361021816@nixpkgs.nixlore.dev>
-In-Reply-To: <223085@nixpkgs.nixlore.dev>
-References: <223085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: use dotnet from PATH
+Date: Tue, 28 Mar 2023 13:00:27 +0000
+Message-ID: <223441.r1361021886@nixpkgs.nixlore.dev>
+In-Reply-To: <223441@nixpkgs.nixlore.dev>
+References: <223441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#pullrequestreview-1361021816
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223441#pullrequestreview-1361021886
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Reviewed-by: corngood <corngood@users.noreply.github.com>
