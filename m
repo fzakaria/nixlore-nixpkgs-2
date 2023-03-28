@@ -1,15 +1,22 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecation of `dhclient` breaks cloud-init's network-config.
-Date: Mon, 27 Mar 2023 22:19:06 +0000
-Message-ID: <215571.c1485935477@nixpkgs.nixlore.dev>
-In-Reply-To: <215571@nixpkgs.nixlore.dev>
-References: <215571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
+Date: Tue, 28 Mar 2023 02:06:27 +0000
+Message-ID: <215905.rc1149950355@nixpkgs.nixlore.dev>
+In-Reply-To: <215905.rc1130345107@nixpkgs.nixlore.dev>
+References: <215905@nixpkgs.nixlore.dev> <215905.rc1130345107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215571#issuecomment-1485935477
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1149950355
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently working on a patch that allows cloud-init to utilize udhcpc instead of dhclient. Udhcpc, which is coming from busybox and is already employed by [initrd-network](https://github.com/NixOS/nixpkgs/blob/5a14c3026691eec4b0e6618a48d7957c2e6d4c3f/nixos/modules/system/boot/initrd-network.nix#L132), offers a potential alternative solution. However, I am not sure this kind of patch would be accepted upstream.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -68,6 +68,7 @@ let
+>            ++ lib.optional (cfg.enableGnomeExtensions or false) gnome-browser-connector
+>            ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
+>            ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma5Packages.plasma-browser-integration
+> +          ++ lib.optional (cfg.enableFirefoxPwa or false) firefoxpwa.unwrapped
+
+This can also be added to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/firefox.nix.
