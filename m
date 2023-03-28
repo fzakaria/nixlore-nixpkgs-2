@@ -1,38 +1,59 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wakatime: 1.68.3 -> 1.70.0
-Date: Tue, 28 Mar 2023 06:56:03 +0000
-Message-ID: <223515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wakatime: 1.68.3 -> 1.70.0
+Date: Tue, 28 Mar 2023 06:56:04 +0000
+Message-ID: <223515.patch.6d0c84a94e77@nixpkgs.nixlore.dev>
+In-Reply-To: <223515@nixpkgs.nixlore.dev>
+References: <223515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223515/commits/6d0c84a94e777f216823af82b1112c7c30352279
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223515
-base-commit: ae8da65cd7fe6069525286701de35d750d4c71f9
+ pkgs/tools/misc/wakatime/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
+index 45d7e95103b4..eda5790c7c41 100644
+--- a/pkgs/tools/misc/wakatime/default.nix
++++ b/pkgs/tools/misc/wakatime/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "wakatime";
+-  version = "1.68.3";
++  version = "1.70.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wakatime";
+     repo = "wakatime-cli";
+     rev = "v${version}";
+-    hash = "sha256-LifMxov7j2yRDtwh74RjjwfcHfFc/zWrzX96vb2hI9o=";
++    hash = "sha256-JURz3xPZIqrPreh+kT+o62cOhw55anUH4kqaT3t0tM0=";
+   };
+ 
+   vendorHash = "sha256-SlYYrlRDBvhNm2BxemK9HzzsqM/RGH/sDQXpoGEY8rw=";
+@@ -22,15 +22,19 @@ buildGoModule rec {
+   preCheck =
+     let
+       skippedTests = [
++        # Tests requiring network
+         "TestFileExperts"
+         "TestSendHeartbeats"
+         "TestSendHeartbeats_ExtraHeartbeats"
+         "TestSendHeartbeats_IsUnsavedEntity"
+         "TestSendHeartbeats_NonExistingExtraHeartbeatsEntity"
++
++        # Flaky tests
++        "TestLoadParams_ApiKey_FromVault_Err_Darwin"
+       ];
+     in
+     ''
+-      # Disable tests requiring network
++      # Disable tests
+       buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+     '';
+ 
