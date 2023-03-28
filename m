@@ -1,28 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg 5.1.2
-Date: Tue, 28 Mar 2023 14:16:04 +0000
-Message-ID: <223454.c1486980382@nixpkgs.nixlore.dev>
-In-Reply-To: <223454@nixpkgs.nixlore.dev>
-References: <223454@nixpkgs.nixlore.dev>
+Subject: Re: Pleroma 2.5.1 crashes at startup
+Date: Tue, 28 Mar 2023 14:17:13 +0000
+Message-ID: <223518.c1486982452@nixpkgs.nixlore.dev>
+In-Reply-To: <223518@nixpkgs.nixlore.dev>
+References: <223518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223454#issuecomment-1486980382
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223518#issuecomment-1486982452
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packageOverrides, huh? I've never used that because overlays are generally the preferred method of overlaying changes to the package set. Please try using overlays. I have a hunch that it's due to the `.override` shennanigans we do for ffmpeg in all-packages and that packageOverrides doesn't like that.
+It seems like the right libcrypt gets loaded (the one coming from unstable). I'm not sure what's happening here, I'm really not a Elixir/Erlang expert, sorry.
 
-Alternatively, this would be a great opportunity to test [https://github.com/NixOS/nixpkgs/pull/213378](https://github.com/NixOS/nixpkgs/pull/213378)'s improved `programs.steam.package` option like this:
+I guess your best bet might be looking at the Elixir/OTP docs and see if there's a way to make this DSO loader more chatty.
 
-```Nix
-  programs.steam.enable = true;
-  programs.steam.package = pkgs.steam.override {
-    extraPkgs = pkgs: [ pkgs.icu ];
-  };
-```
-
-;)
-
-(PS: icu is in Steam's fhsenv by default. Only `steam-small` doesn't have it.)
+Maybe strac-ing the process might show what the OTP is exactly trying to do before crashing.
