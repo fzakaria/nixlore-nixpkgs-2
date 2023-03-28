@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.json-stream: 2.2.0 -> 2.2.1
-Date: Tue, 28 Mar 2023 19:10:22 +0000
-Message-ID: <223475.merged.1680030622@nixpkgs.nixlore.dev>
-In-Reply-To: <223475@nixpkgs.nixlore.dev>
-References: <223475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-hypervisor-firmware: init at 0.4.2
+Date: Tue, 28 Mar 2023 19:25:59 +0000
+Message-ID: <223168.c1487480761@nixpkgs.nixlore.dev>
+In-Reply-To: <223168@nixpkgs.nixlore.dev>
+References: <223168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223475
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223168#issuecomment-1487480761
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 402cc3633cc60dfc50378197305c984518b30773.
+I am testing it with cloud-hypervisor in some seconds.
