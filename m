@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.31.2 -> 1.31.3
-Date: Tue, 28 Mar 2023 03:14:37 +0000
-Message-ID: <223483.patch.19a5f996beaf@nixpkgs.nixlore.dev>
-In-Reply-To: <223483@nixpkgs.nixlore.dev>
-References: <223483@nixpkgs.nixlore.dev>
+Subject: Re: Wayland crashes gdm (Gnome) on nixos-unstable
+Date: Tue, 28 Mar 2023 03:14:48 +0000
+Message-ID: <223458.c1486143285@nixpkgs.nixlore.dev>
+In-Reply-To: <223458@nixpkgs.nixlore.dev>
+References: <223458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223483/commits/19a5f996beaf748b3c3fee24bcbe43bfe3023d79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223458#issuecomment-1486143285
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I managed to work around this issue with `hardware.opengl.mesaPackage = pkgs.mesa;` on GNOME Wayland.
+> 
+> Graphic card: Intel® Xe Graphics (TGL GT2)
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index 3eb2cf20ee77..0f77b225f9a5 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mpg123";
--  version = "1.31.2";
-+  version = "1.31.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-sX8ikF4x9DtrQB399qce0Ru30Fb2jbRJ1wufmug5x94=";
-+    sha256 = "sha256-HKd9Omml/4RbegU294P+5VThBBE5prl49q/hT1gUrRo=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optionals withConplay [ "conplay" ];
+Totally worked! Thanks @samhug and @SamLukeYes !  
+
+Should I leave this open as this is a bug or a new config that needs to be applied to 23.05?
