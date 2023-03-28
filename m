@@ -1,17 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages_git.llvm: run the tests on macOS
-Date: Tue, 28 Mar 2023 15:51:43 +0000
-Message-ID: <222220.r1361428701@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 16:03:58 +0000
+Message-ID: <222220.merged.1680019438@nixpkgs.nixlore.dev>
 In-Reply-To: <222220@nixpkgs.nixlore.dev>
 References: <222220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220#pullrequestreview-1361428701
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222220
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+Merged into master as 43c847c90309d6671f5358589873d06cd0b1f541.
