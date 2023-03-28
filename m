@@ -1,248 +1,302 @@
 From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdenlive: starting from application menu crashes
-Date: Tue, 28 Mar 2023 22:32:27 +0000
-Message-ID: <223649@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive: starting from application menu crashes
+Date: Tue, 28 Mar 2023 22:34:35 +0000
+Message-ID: <223649.c1487692471@nixpkgs.nixlore.dev>
+In-Reply-To: <223649@nixpkgs.nixlore.dev>
+References: <223649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223649#issuecomment-1487692471
 X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If I start kdenlive from the application menu (KDE plasma on X11), or krunner, it crashes on launch systematically.
-Resetting configuration files does not help.
-If I run it from terminal, it opens.
-If I open a project from Dolphin, open with kdenlive, it also opens fine.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start kdenlive from application menu
-
-### Expected behavior
-kdenlive opens
-
-### Logs
+### Logs part 2/2 (message was too long for GitHub
 
 Fold/Unfold
 ```
-29.03.2023 03:52:21:849	systemd	Started Kdenlive - Video Editor.
-29.03.2023 03:52:22:229	plasmashell	Could not detect package type, probably default? App dir is "/nix/store/zrgfjwa1r4nqf8zhph00armv9aa4fic7-kdenlive-22.12.3/bin"
-29.03.2023 03:52:22:292	plasmashell	No LADSPA plugins were found!
-29.03.2023 03:52:22:292	plasmashell	Check your LADSPA_PATH environment variable.
-29.03.2023 03:52:22:584	plasmashell	profilePath from KdenliveSetting::mltPath:  "/nix/store/r8jvr8y6wgpzaqnl5awqfnq89fl88clb-mlt-7.14.0/share/mlt-7/profiles"
-29.03.2023 03:52:22:584	plasmashell	meltPath from KdenliveSetting::rendererPath:  "/nix/store/r8jvr8y6wgpzaqnl5awqfnq89fl88clb-mlt-7.14.0/bin/melt"
-29.03.2023 03:52:22:593	plasmashell	Empty metadata for  "audiochannels"
-29.03.2023 03:52:22:593	plasmashell	Empty metadata for  "audioconvert"
-29.03.2023 03:52:22:594	plasmashell	Empty metadata for  "imageconvert"
-29.03.2023 03:52:22:728	plasmashell	Empty metadata for  "avcolour_space"
-29.03.2023 03:52:22:728	plasmashell	Empty metadata for  "avcolor_space"
-29.03.2023 03:52:22:728	plasmashell	Empty metadata for  "avdeinterlace"
-29.03.2023 03:52:22:728	plasmashell	Empty metadata for  "swscale"
-29.03.2023 03:52:22:744	plasmashell	Empty metadata for  "swresample"
-29.03.2023 03:52:22:747	plasmashell	Empty metadata for  "glsl.manager"
-29.03.2023 03:52:22:747	plasmashell	Empty metadata for  "movit.convert"
-29.03.2023 03:52:22:747	plasmashell	Empty metadata for  "movit.crop"
-29.03.2023 03:52:22:748	plasmashell	Empty metadata for  "movit.resample"
-29.03.2023 03:52:22:748	plasmashell	Empty metadata for  "movit.resize"
-29.03.2023 03:52:22:749	plasmashell	Empty metadata for  "telecide"
-29.03.2023 03:52:22:749	plasmashell	Empty metadata for  "deinterlace"
-29.03.2023 03:52:22:755	plasmashell	plugin not available: "avfilter.acompressor"
-29.03.2023 03:52:22:755	plasmashell	plugin not available: "avfilter.aecho"
-29.03.2023 03:52:22:755	plasmashell	plugin not available: "avfilter.agate"
-29.03.2023 03:52:22:757	plasmashell	plugin not available: "avfilter.atadenoise"
-29.03.2023 03:52:22:758	plasmashell	plugin not available: "avfilter.bs2b"
-29.03.2023 03:52:22:758	plasmashell	plugin not available: "avfilter.bwdif"
-29.03.2023 03:52:22:761	plasmashell	plugin not available: "avfilter.deblock"
-29.03.2023 03:52:22:761	plasmashell	plugin not available: "avfilter.dedot"
-29.03.2023 03:52:22:761	plasmashell	plugin not available: "avfilter.deflate"
-29.03.2023 03:52:22:762	plasmashell	plugin not available: "avfilter.derain"
-29.03.2023 03:52:22:762	plasmashell	plugin not available: "avfilter.doubleweave"
-29.03.2023 03:52:22:763	plasmashell	plugin not available: "avfilter.field"
-29.03.2023 03:52:22:764	plasmashell	plugin not available: "avfilter.framestep"
-29.03.2023 03:52:22:764	plasmashell	plugin not available: "avfilter.fspp"
-29.03.2023 03:52:22:764	plasmashell	plugin not available: "avfilter.graphmonitor"
-29.03.2023 03:52:22:765	plasmashell	plugin not available: "avfilter.hqdn3d"
-29.03.2023 03:52:22:765	plasmashell	plugin not available: "avfilter.inflate"
-29.03.2023 03:52:22:766	plasmashell	plugin not available: "avfilter.lagfun"
-29.03.2023 03:52:22:766	plasmashell	plugin not available: "avfilter.loudnorm"
-29.03.2023 03:52:22:766	plasmashell	plugin not available: "avfilter.mcdeint"
-29.03.2023 03:52:22:767	plasmashell	plugin not available: "avfilter.random"
-29.03.2023 03:52:22:768	plasmashell	plugin not available: "avfilter.removegrain"
-29.03.2023 03:52:22:768	plasmashell	plugin not available: "avfilter.separatefields"
-29.03.2023 03:52:22:769	plasmashell	plugin not available: "avfilter.shuffleplanes"
-29.03.2023 03:52:22:769	plasmashell	plugin not available: "avfilter.sofalizer"
-29.03.2023 03:52:22:769	plasmashell	plugin not available: "avfilter.sr"
-29.03.2023 03:52:22:770	plasmashell	plugin not available: "avfilter.tmix"
-29.03.2023 03:52:22:771	plasmashell	plugin not available: "avfilter.w3fdif"
-29.03.2023 03:52:22:771	plasmashell	plugin not available: "avfilter.weave"
-29.03.2023 03:52:22:771	plasmashell	plugin not available: "avfilter.yadif"
-29.03.2023 03:52:22:774	plasmashell	plugin not available: "frei0r.baltan"
-29.03.2023 03:52:22:774	plasmashell	plugin not available: "frei0r.bgsubtract0r"
-29.03.2023 03:52:22:774	plasmashell	plugin not available: "frei0r.bigsh0t_eq_mask"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_rect"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_stereo"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_hemi_to_eq"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_rect_to_eq"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_stabilize_360"
-29.03.2023 03:52:22:775	plasmashell	plugin not available: "frei0r.bigsh0t_transform_360"
-29.03.2023 03:52:22:777	plasmashell	plugin not available: "frei0r.delay0r"
-29.03.2023 03:52:22:777	plasmashell	plugin not available: "frei0r.delaygrab"
-29.03.2023 03:52:22:780	plasmashell	plugin not available: "frei0r.lightgraffiti"
-29.03.2023 03:52:22:780	plasmashell	plugin not available: "frei0r.lightgraffiti"
-29.03.2023 03:52:22:781	plasmashell	plugin not available: "frei0r.rgbparade"
-29.03.2023 03:52:22:781	plasmashell	plugin not available: "frei0r.scale0tilt"
-29.03.2023 03:52:22:783	plasmashell	plugin not available: "frei0r.tehRoxx0r"
-29.03.2023 03:52:22:783	plasmashell	plugin not available: "frei0r.vectorscope"
-29.03.2023 03:52:22:784	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:784	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:784	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:784	plasmashell	plugin not available: "ladspa.9354877"
-29.03.2023 03:52:22:784	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:785	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:788	plasmashell	plugin not available: "movit.unsharp_mask"
-29.03.2023 03:52:22:791	plasmashell	plugin not available: "timewarp"
-29.03.2023 03:52:22:793	plasmashell	plugin not available: "avfilter.acompressor"
-29.03.2023 03:52:22:794	plasmashell	plugin not available: "avfilter.aecho"
-29.03.2023 03:52:22:794	plasmashell	plugin not available: "avfilter.agate"
-29.03.2023 03:52:22:796	plasmashell	plugin not available: "avfilter.atadenoise"
-29.03.2023 03:52:22:797	plasmashell	plugin not available: "avfilter.bs2b"
-29.03.2023 03:52:22:797	plasmashell	plugin not available: "avfilter.bwdif"
-29.03.2023 03:52:22:800	plasmashell	plugin not available: "avfilter.deblock"
-29.03.2023 03:52:22:800	plasmashell	plugin not available: "avfilter.dedot"
-29.03.2023 03:52:22:800	plasmashell	plugin not available: "avfilter.deflate"
-29.03.2023 03:52:22:800	plasmashell	plugin not available: "avfilter.derain"
-29.03.2023 03:52:22:800	plasmashell	plugin not available: "avfilter.doubleweave"
-29.03.2023 03:52:22:803	plasmashell	plugin not available: "avfilter.field"
-29.03.2023 03:52:22:803	plasmashell	plugin not available: "avfilter.framestep"
-29.03.2023 03:52:22:803	plasmashell	plugin not available: "avfilter.fspp"
-29.03.2023 03:52:22:803	plasmashell	plugin not available: "avfilter.graphmonitor"
-29.03.2023 03:52:22:804	plasmashell	plugin not available: "avfilter.hqdn3d"
-29.03.2023 03:52:22:804	plasmashell	plugin not available: "avfilter.inflate"
-29.03.2023 03:52:22:805	plasmashell	plugin not available: "avfilter.lagfun"
-29.03.2023 03:52:22:805	plasmashell	plugin not available: "avfilter.loudnorm"
-29.03.2023 03:52:22:806	plasmashell	plugin not available: "avfilter.mcdeint"
-29.03.2023 03:52:22:807	plasmashell	plugin not available: "avfilter.random"
-29.03.2023 03:52:22:807	plasmashell	plugin not available: "avfilter.removegrain"
-29.03.2023 03:52:22:807	plasmashell	plugin not available: "avfilter.separatefields"
-29.03.2023 03:52:22:807	plasmashell	plugin not available: "avfilter.shuffleplanes"
-29.03.2023 03:52:22:808	plasmashell	plugin not available: "avfilter.sofalizer"
-29.03.2023 03:52:22:808	plasmashell	plugin not available: "avfilter.sr"
-29.03.2023 03:52:22:809	plasmashell	plugin not available: "avfilter.tmix"
-29.03.2023 03:52:22:809	plasmashell	plugin not available: "avfilter.w3fdif"
-29.03.2023 03:52:22:810	plasmashell	plugin not available: "avfilter.weave"
-29.03.2023 03:52:22:810	plasmashell	plugin not available: "avfilter.yadif"
-29.03.2023 03:52:22:812	plasmashell	plugin not available: "frei0r.baltan"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bgsubtract0r"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bigsh0t_eq_mask"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_rect"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_stereo"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bigsh0t_hemi_to_eq"
-29.03.2023 03:52:22:813	plasmashell	plugin not available: "frei0r.bigsh0t_rect_to_eq"
-29.03.2023 03:52:22:814	plasmashell	plugin not available: "frei0r.bigsh0t_stabilize_360"
-29.03.2023 03:52:22:814	plasmashell	plugin not available: "frei0r.bigsh0t_transform_360"
-29.03.2023 03:52:22:815	plasmashell	plugin not available: "frei0r.delay0r"
-29.03.2023 03:52:22:815	plasmashell	plugin not available: "frei0r.delaygrab"
-29.03.2023 03:52:22:818	plasmashell	plugin not available: "frei0r.lightgraffiti"
-29.03.2023 03:52:22:818	plasmashell	plugin not available: "frei0r.lightgraffiti"
-29.03.2023 03:52:22:819	plasmashell	plugin not available: "frei0r.rgbparade"
-29.03.2023 03:52:22:819	plasmashell	plugin not available: "frei0r.scale0tilt"
-29.03.2023 03:52:22:821	plasmashell	plugin not available: "frei0r.tehRoxx0r"
-29.03.2023 03:52:22:821	plasmashell	plugin not available: "frei0r.vectorscope"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa.9354877"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:822	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:823	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:823	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:823	plasmashell	plugin not available: "ladspa"
-29.03.2023 03:52:22:825	plasmashell	plugin not available: "movit.unsharp_mask"
-29.03.2023 03:52:22:827	plasmashell	plugin not available: "timewarp"
-29.03.2023 03:52:22:883	plasmashell	plugin not available: "region"
-29.03.2023 03:52:22:886	plasmashell	plugin not available: "region"
-29.03.2023 03:52:22:936	plasmashell	=== /// CANNOT ACCESS SPEECH DICTIONARIES FOLDER
-29.03.2023 03:52:23:101	plasmashell	qrc:/qml/kdenliveclipmonitor.qml:526:13: Type TextField unavailable
-29.03.2023 03:52:23:101	plasmashell	                 TextField {
-29.03.2023 03:52:23:101	plasmashell	                 ^
-29.03.2023 03:52:23:101	plasmashell	file:///nix/store/v195sqyskwdm4y3csmrasq1ldkcb003z-qqc2-desktop-style-5.104.0-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/org.kde.desktop/TextField.qml: Type TextFieldContextMenu unavailable
-29.03.2023 03:52:23:101	plasmashell	file:///nix/store/v195sqyskwdm4y3csmrasq1ldkcb003z-qqc2-desktop-style-5.104.0-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/org.kde.desktop/private/TextFieldContextMenu.qml:131:17: Type Action unavailable
-29.03.2023 03:52:23:101	plasmashell	             action: Action {
-29.03.2023 03:52:23:101	plasmashell	                     ^
-29.03.2023 03:52:23:101	plasmashell	file:///nix/store/npy9bickfm381gbf987ikghyzpxsc4zv-qtquickcontrols2-5.15.8-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/qmldir: plugin cannot be loaded for module "QtQuick.Controls": Cannot install type 'VerticalHeaderView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'HorizontalHeaderView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install element 'SplitHandle' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'SplitView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install element 'Overlay' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'MenuBarItem' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'MenuBar' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'ActionGroup' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'Action' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'ScrollView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'DelayButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'ToolSeparator' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'RoundButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'MenuSeparator' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:101	plasmashell	<Unknown File>: Cannot install type 'DialogButtonBox' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'Dialog' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'Tumbler' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'ToolTip' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'ToolButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'ToolBar' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'TextField' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'TextArea' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'TabButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'TabBar' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'SwitchDelegate' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'Switch' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'SwipeView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'SwipeDelegate' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'StackView' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'SpinBox' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'Slider' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'ScrollIndicator' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'ScrollBar' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'RangeSlider' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:102	plasmashell	<Unknown File>: Cannot install type 'RadioDelegate' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	kernel	.kdenlive-wrapp[193570]: segfault at 8 ip 00007fd284502127 sp 00007ffc8216fb30 error 4 in libQt5Core.so.5.15.8[7fd284297000+316000] likely on CPU 9 (core 3, socket 0)
-29.03.2023 03:52:23:103	kernel	Code: 48 8b 7f 08 48 8b 30 e8 57 33 ff ff eb 9a 90 0f 1f 40 00 41 57 41 56 41 55 41 54 49 89 d4 55 48 89 f5 53 48 89 fb 48 83 ec 58 <4c> 8b 77 08 64 48 8b 04 25 28 00 00 00 48 89 44 24 48 31 c0 48 8b
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'RadioButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'ProgressBar' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Popup' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Pane' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'PageIndicator' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Page' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'MenuItem' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Menu' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Label' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'ItemDelegate' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'GroupBox' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Frame' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Drawer' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Dial' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Control' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'Container' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'ComboBox' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'CheckDelegate' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'CheckBox' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:103	plasmashell	<Unknown File>: Cannot install type 'ButtonGroup' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:104	plasmashell	<Unknown File>: Cannot install type 'Button' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:104	plasmashell	<Unknown File>: Cannot install type 'BusyIndicator' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:104	plasmashell	<Unknown File>: Cannot install type 'ApplicationWindow' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:104	plasmashell	<Unknown File>: Cannot install type 'AbstractButton' into protected module 'QtQuick.Controls' version '2'
-29.03.2023 03:52:23:149	systemd	Started Process Core Dump (PID 193608/UID 0).
-29.03.2023 03:52:24:049	systemd-coredump	Process 193570 (.kdenlive-wrapp) of user 1000 dumped core.
+
+29.03.2023 03:52:24:093	systemd	systemd-coredump@219-193608-0.service: Deactivated successfully.
+29.03.2023 03:52:24:107	systemd	app-org.kde.kdenlive-8f3a7578141d4d3eb7173451061017b1.scope: Consumed 1.822s CPU time.
+29.03.2023 03:52:27:700	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:52:27:700	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:52:28:744	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:52:28:744	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:52:53:528	plasmashell	Could not find the Plasmoid for Plasma::FrameSvgItem(0x5118320) QQmlContext(0x1982280) QUrl("file:///nix/store/dcspr3rfwj9zbdj0yil894gp1mg3768l-plasma-workspace-5.27.3/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui/global/Globals.qml")
+29.03.2023 03:52:53:528	plasmashell	Could not find the Plasmoid for Plasma::FrameSvgItem(0x5118320) QQmlContext(0x1982280) QUrl("file:///nix/store/dcspr3rfwj9zbdj0yil894gp1mg3768l-plasma-workspace-5.27.3/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui/global/Globals.qml")
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:52:53:637	vlc.desktop	enu
+29.03.2023 03:53:08:269	plasmashell	sse heartbeat 240
+29.03.2023 03:53:08:269	plasmashell	scheduling to check sse in 288 seconds
+29.03.2023 03:53:29:342	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:53:29:343	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:53:49:455	plasmashell	file:///nix/store/zb3ybl8lr1wkyxk9nlsvz4i4j6l7lcpi-plasma-framework-5.104.0-bin/lib/qt-5.15.8/qml/org/kde/plasma/extras/PlaceholderMessage.qml:238:5: QML Heading: Binding loop detected for property "verticalAlignment"
+29.03.2023 03:53:50:894	plasmashell	file:///nix/store/zb3ybl8lr1wkyxk9nlsvz4i4j6l7lcpi-plasma-framework-5.104.0-bin/lib/qt-5.15.8/qml/org/kde/plasma/extras/PlaceholderMessage.qml:238:5: QML Heading: Binding loop detected for property "verticalAlignment"
+29.03.2023 03:53:50:904	plasmashell	kf.sonnet.core: No language dictionaries for the language: "en_US"
+29.03.2023 03:53:55:750	systemd	Started KSystemLog - System Log Viewer.
+29.03.2023 03:53:59:460	plasmashell	qt.xkb.compose: failed to create compose table
+29.03.2023 03:54:01:291	su	Successful su for root by aroun
+29.03.2023 03:54:01:295	su	pam_unix(su:session): session opened for user root(uid=0) by (uid=1000)
+29.03.2023 03:54:01:380	su	pam_unix(su:session): session closed for user root
+29.03.2023 03:54:01:532	su	Successful su for root by aroun
+29.03.2023 03:54:01:536	su	pam_unix(su:session): session opened for user root(uid=0) by (uid=1000)
+29.03.2023 03:54:01:710	dbus-daemon	[session uid=0 pid=194228] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=0 pid=194224 comm="/run/current-system/sw/bin/ksystemlog -qwindowtitl" label="kernel")
+29.03.2023 03:54:01:729	dbus-daemon	[session uid=0 pid=194228] Activating service name='org.freedesktop.portal.Documents' requested by ':1.1' (uid=0 pid=194233 comm="/nix/store/hkbhwp6fyqg6h8n8z11x59fxbdp6wasd-xdg-de" label="kernel")
+29.03.2023 03:54:01:740	dbus-daemon	[session uid=0 pid=194228] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.2' (uid=0 pid=194238 comm="/nix/store/hkbhwp6fyqg6h8n8z11x59fxbdp6wasd-xdg-de" label="kernel")
+29.03.2023 03:54:01:748	dbus-daemon	[session uid=0 pid=194228] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+29.03.2023 03:54:01:749	dbus-daemon	[session uid=0 pid=194228] Successfully activated service 'org.freedesktop.portal.Documents'
+29.03.2023 03:54:01:784	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:54:01:784	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:54:01:785	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:54:01:785	dbus-daemon	[session uid=0 pid=194228] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.1' (uid=0 pid=194233 comm="/nix/store/hkbhwp6fyqg6h8n8z11x59fxbdp6wasd-xdg-de" label="kernel")
+29.03.2023 03:54:01:902	org.freedesktop.impl.portal.desktop.kde	QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+29.03.2023 03:54:01:989	org.freedesktop.impl.portal.desktop.kde	QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+29.03.2023 03:54:01:996	dbus-daemon	[session uid=0 pid=194228] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'
+29.03.2023 03:54:02:021	user@1000.service	Failed connect to PipeWire: Couldn't connect to PipeWire
+29.03.2023 03:54:02:025	dbus-daemon	[session uid=0 pid=194228] Activating service name='org.freedesktop.secrets' requested by ':1.1' (uid=0 pid=194233 comm="/nix/store/hkbhwp6fyqg6h8n8z11x59fxbdp6wasd-xdg-de" label="kernel")
+29.03.2023 03:54:02:039	org.freedesktop.secrets	gnome-keyring-daemon: failed dropping capabilities - -9, aborting
+29.03.2023 03:54:02:040	dbus-daemon	[session uid=0 pid=194228] Activated service 'org.freedesktop.secrets' failed: Process org.freedesktop.secrets exited with status 1
+29.03.2023 03:54:02:040	user@1000.service	Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.secrets: Process org.freedesktop.secrets exited with status 1
+29.03.2023 03:54:02:040	user@1000.service	No skeleton to export
+29.03.2023 03:54:02:044	dbus-daemon	[session uid=0 pid=194228] Successfully activated service 'org.freedesktop.portal.Desktop'
+29.03.2023 03:54:02:045	dbus-daemon	[system] Activating via systemd: service name='net.hadess.PowerProfiles' unit='power-profiles-daemon.service' requested by ':1.976' (uid=0 pid=194233 comm="/nix/store/hkbhwp6fyqg6h8n8z11x59fxbdp6wasd-xdg-de" label="kernel")
+29.03.2023 03:54:02:046	systemd	Stopping auto-cpufreq - Automatic CPU speed & power optimizer for Linux...
+29.03.2023 03:54:02:079	systemd	Starting Power Profiles daemon...
+29.03.2023 03:54:02:079	systemd	auto-cpufreq.service: Deactivated successfully.
+29.03.2023 03:54:02:088	systemd	Stopped auto-cpufreq - Automatic CPU speed & power optimizer for Linux.
+29.03.2023 03:54:02:088	systemd	auto-cpufreq.service: Consumed 13.975s CPU time, no IP traffic.
+29.03.2023 03:54:02:097	dbus-daemon	[system] Successfully activated service 'net.hadess.PowerProfiles'
+29.03.2023 03:54:02:098	systemd	Started Power Profiles daemon.
+29.03.2023 03:54:04:111	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:54:04:111	rtkit-daemon	Supervising 11 threads of 8 processes of 1 users.
+29.03.2023 03:54:36:831	plasmashell	file:///nix/store/zb3ybl8lr1wkyxk9nlsvz4i4j6l7lcpi-plasma-framework-5.104.0-bin/lib/qt-5.15.8/qml/org/kde/plasma/extras/PlaceholderMessage.qml:238:5: QML Heading: Binding loop detected for property "verticalAlignment"
+29.03.2023 03:54:37:510	plasmashell	file:///nix/store/zb3ybl8lr1wkyxk9nlsvz4i4j6l7lcpi-plasma-framework-5.104.0-bin/lib/qt-5.15.8/qml/org/kde/plasma/extras/PlaceholderMessage.qml:238:5: QML Heading: Binding loop detected for property "verticalAlignment"
+29.03.2023 03:54:37:519	plasmashell	kf.sonnet.core: No language dictionaries for the language: "en_US"
+29.03.2023 03:54:43:197	systemd	Started Kdenlive - Video Editor.
+29.03.2023 03:54:43:406	plasmashell	Could not detect package type, probably default? App dir is "/nix/store/zrgfjwa1r4nqf8zhph00armv9aa4fic7-kdenlive-22.12.3/bin"
+29.03.2023 03:54:47:527	kwin_x11	kwin_core: XCB error: 152 (BadDamage), sequence: 35085, resource id: 44873881, major code: 143 (DAMAGE), minor code: 3 (Subtract)
+29.03.2023 03:54:47:543	plasmashell	No LADSPA plugins were found!
+29.03.2023 03:54:47:543	plasmashell	Check your LADSPA_PATH environment variable.
+29.03.2023 03:54:47:734	plasmashell	profilePath from KdenliveSetting::mltPath:  "/nix/store/r8jvr8y6wgpzaqnl5awqfnq89fl88clb-mlt-7.14.0/share/mlt-7/profiles"
+29.03.2023 03:54:47:734	plasmashell	meltPath from KdenliveSetting::rendererPath:  "/nix/store/r8jvr8y6wgpzaqnl5awqfnq89fl88clb-mlt-7.14.0/bin/melt"
+29.03.2023 03:54:47:740	plasmashell	Empty metadata for  "audiochannels"
+29.03.2023 03:54:47:740	plasmashell	Empty metadata for  "audioconvert"
+29.03.2023 03:54:47:741	plasmashell	Empty metadata for  "imageconvert"
+29.03.2023 03:54:47:835	plasmashell	Empty metadata for  "avcolour_space"
+29.03.2023 03:54:47:835	plasmashell	Empty metadata for  "avcolor_space"
+29.03.2023 03:54:47:835	plasmashell	Empty metadata for  "avdeinterlace"
+29.03.2023 03:54:47:835	plasmashell	Empty metadata for  "swscale"
+29.03.2023 03:54:47:846	plasmashell	Empty metadata for  "swresample"
+29.03.2023 03:54:47:849	plasmashell	Empty metadata for  "glsl.manager"
+29.03.2023 03:54:47:849	plasmashell	Empty metadata for  "movit.convert"
+29.03.2023 03:54:47:849	plasmashell	Empty metadata for  "movit.crop"
+29.03.2023 03:54:47:849	plasmashell	Empty metadata for  "movit.resample"
+29.03.2023 03:54:47:849	plasmashell	Empty metadata for  "movit.resize"
+29.03.2023 03:54:47:850	plasmashell	Empty metadata for  "telecide"
+29.03.2023 03:54:47:850	plasmashell	Empty metadata for  "deinterlace"
+29.03.2023 03:54:47:853	plasmashell	plugin not available: "avfilter.acompressor"
+29.03.2023 03:54:47:853	plasmashell	plugin not available: "avfilter.aecho"
+29.03.2023 03:54:47:853	plasmashell	plugin not available: "avfilter.agate"
+29.03.2023 03:54:47:855	plasmashell	plugin not available: "avfilter.atadenoise"
+29.03.2023 03:54:47:855	plasmashell	plugin not available: "avfilter.bs2b"
+29.03.2023 03:54:47:855	plasmashell	plugin not available: "avfilter.bwdif"
+29.03.2023 03:54:47:857	plasmashell	plugin not available: "avfilter.deblock"
+29.03.2023 03:54:47:857	plasmashell	plugin not available: "avfilter.dedot"
+29.03.2023 03:54:47:858	plasmashell	plugin not available: "avfilter.deflate"
+29.03.2023 03:54:47:858	plasmashell	plugin not available: "avfilter.derain"
+29.03.2023 03:54:47:858	plasmashell	plugin not available: "avfilter.doubleweave"
+29.03.2023 03:54:47:859	plasmashell	plugin not available: "avfilter.field"
+29.03.2023 03:54:47:859	plasmashell	plugin not available: "avfilter.framestep"
+29.03.2023 03:54:47:859	plasmashell	plugin not available: "avfilter.fspp"
+29.03.2023 03:54:47:859	plasmashell	plugin not available: "avfilter.graphmonitor"
+29.03.2023 03:54:47:860	plasmashell	plugin not available: "avfilter.hqdn3d"
+29.03.2023 03:54:47:860	plasmashell	plugin not available: "avfilter.inflate"
+29.03.2023 03:54:47:860	plasmashell	plugin not available: "avfilter.lagfun"
+29.03.2023 03:54:47:861	plasmashell	plugin not available: "avfilter.loudnorm"
+29.03.2023 03:54:47:861	plasmashell	plugin not available: "avfilter.mcdeint"
+29.03.2023 03:54:47:862	plasmashell	plugin not available: "avfilter.random"
+29.03.2023 03:54:47:862	plasmashell	plugin not available: "avfilter.removegrain"
+29.03.2023 03:54:47:862	plasmashell	plugin not available: "avfilter.separatefields"
+29.03.2023 03:54:47:862	plasmashell	plugin not available: "avfilter.shuffleplanes"
+29.03.2023 03:54:47:863	plasmashell	plugin not available: "avfilter.sofalizer"
+29.03.2023 03:54:47:863	plasmashell	plugin not available: "avfilter.sr"
+29.03.2023 03:54:47:863	plasmashell	plugin not available: "avfilter.tmix"
+29.03.2023 03:54:47:864	plasmashell	plugin not available: "avfilter.w3fdif"
+29.03.2023 03:54:47:864	plasmashell	plugin not available: "avfilter.weave"
+29.03.2023 03:54:47:864	plasmashell	plugin not available: "avfilter.yadif"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.baltan"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bgsubtract0r"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_eq_mask"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_rect"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_stereo"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_hemi_to_eq"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_rect_to_eq"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_stabilize_360"
+29.03.2023 03:54:47:866	plasmashell	plugin not available: "frei0r.bigsh0t_transform_360"
+29.03.2023 03:54:47:868	plasmashell	plugin not available: "frei0r.delay0r"
+29.03.2023 03:54:47:868	plasmashell	plugin not available: "frei0r.delaygrab"
+29.03.2023 03:54:47:869	plasmashell	plugin not available: "frei0r.lightgraffiti"
+29.03.2023 03:54:47:869	plasmashell	plugin not available: "frei0r.lightgraffiti"
+29.03.2023 03:54:47:870	plasmashell	plugin not available: "frei0r.rgbparade"
+29.03.2023 03:54:47:870	plasmashell	plugin not available: "frei0r.scale0tilt"
+29.03.2023 03:54:47:871	plasmashell	plugin not available: "frei0r.tehRoxx0r"
+29.03.2023 03:54:47:871	plasmashell	plugin not available: "frei0r.vectorscope"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa.9354877"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:872	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:874	plasmashell	plugin not available: "movit.unsharp_mask"
+29.03.2023 03:54:47:876	plasmashell	plugin not available: "timewarp"
+29.03.2023 03:54:47:878	plasmashell	plugin not available: "avfilter.acompressor"
+29.03.2023 03:54:47:878	plasmashell	plugin not available: "avfilter.aecho"
+29.03.2023 03:54:47:878	plasmashell	plugin not available: "avfilter.agate"
+29.03.2023 03:54:47:879	plasmashell	plugin not available: "avfilter.atadenoise"
+29.03.2023 03:54:47:880	plasmashell	plugin not available: "avfilter.bs2b"
+29.03.2023 03:54:47:880	plasmashell	plugin not available: "avfilter.bwdif"
+29.03.2023 03:54:47:881	plasmashell	plugin not available: "avfilter.deblock"
+29.03.2023 03:54:47:882	plasmashell	plugin not available: "avfilter.dedot"
+29.03.2023 03:54:47:882	plasmashell	plugin not available: "avfilter.deflate"
+29.03.2023 03:54:47:882	plasmashell	plugin not available: "avfilter.derain"
+29.03.2023 03:54:47:882	plasmashell	plugin not available: "avfilter.doubleweave"
+29.03.2023 03:54:47:883	plasmashell	plugin not available: "avfilter.field"
+29.03.2023 03:54:47:883	plasmashell	plugin not available: "avfilter.framestep"
+29.03.2023 03:54:47:883	plasmashell	plugin not available: "avfilter.fspp"
+29.03.2023 03:54:47:883	plasmashell	plugin not available: "avfilter.graphmonitor"
+29.03.2023 03:54:47:884	plasmashell	plugin not available: "avfilter.hqdn3d"
+29.03.2023 03:54:47:884	plasmashell	plugin not available: "avfilter.inflate"
+29.03.2023 03:54:47:884	plasmashell	plugin not available: "avfilter.lagfun"
+29.03.2023 03:54:47:884	plasmashell	plugin not available: "avfilter.loudnorm"
+29.03.2023 03:54:47:885	plasmashell	plugin not available: "avfilter.mcdeint"
+29.03.2023 03:54:47:885	plasmashell	plugin not available: "avfilter.random"
+29.03.2023 03:54:47:885	plasmashell	plugin not available: "avfilter.removegrain"
+29.03.2023 03:54:47:886	plasmashell	plugin not available: "avfilter.separatefields"
+29.03.2023 03:54:47:886	plasmashell	plugin not available: "avfilter.shuffleplanes"
+29.03.2023 03:54:47:886	plasmashell	plugin not available: "avfilter.sofalizer"
+29.03.2023 03:54:47:886	plasmashell	plugin not available: "avfilter.sr"
+29.03.2023 03:54:47:886	plasmashell	plugin not available: "avfilter.tmix"
+29.03.2023 03:54:47:887	plasmashell	plugin not available: "avfilter.w3fdif"
+29.03.2023 03:54:47:887	plasmashell	plugin not available: "avfilter.weave"
+29.03.2023 03:54:47:887	plasmashell	plugin not available: "avfilter.yadif"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.baltan"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bgsubtract0r"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_eq_mask"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_rect"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_eq_to_stereo"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_hemi_to_eq"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_rect_to_eq"
+29.03.2023 03:54:47:889	plasmashell	plugin not available: "frei0r.bigsh0t_stabilize_360"
+29.03.2023 03:54:47:890	plasmashell	plugin not available: "frei0r.bigsh0t_transform_360"
+29.03.2023 03:54:47:891	plasmashell	plugin not available: "frei0r.delay0r"
+29.03.2023 03:54:47:891	plasmashell	plugin not available: "frei0r.delaygrab"
+29.03.2023 03:54:47:892	plasmashell	plugin not available: "frei0r.lightgraffiti"
+29.03.2023 03:54:47:892	plasmashell	plugin not available: "frei0r.lightgraffiti"
+29.03.2023 03:54:47:893	plasmashell	plugin not available: "frei0r.rgbparade"
+29.03.2023 03:54:47:893	plasmashell	plugin not available: "frei0r.scale0tilt"
+29.03.2023 03:54:47:894	plasmashell	plugin not available: "frei0r.tehRoxx0r"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "frei0r.vectorscope"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa.9354877"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:895	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:896	plasmashell	plugin not available: "ladspa"
+29.03.2023 03:54:47:897	plasmashell	plugin not available: "movit.unsharp_mask"
+29.03.2023 03:54:47:899	plasmashell	plugin not available: "timewarp"
+29.03.2023 03:54:47:937	plasmashell	plugin not available: "region"
+29.03.2023 03:54:47:939	plasmashell	plugin not available: "region"
+29.03.2023 03:54:47:972	plasmashell	=== /// CANNOT ACCESS SPEECH DICTIONARIES FOLDER
+29.03.2023 03:54:48:072	plasmashell	qrc:/qml/kdenliveclipmonitor.qml:526:13: Type TextField unavailable
+29.03.2023 03:54:48:072	plasmashell	                 TextField {
+29.03.2023 03:54:48:072	plasmashell	                 ^
+29.03.2023 03:54:48:072	plasmashell	file:///nix/store/v195sqyskwdm4y3csmrasq1ldkcb003z-qqc2-desktop-style-5.104.0-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/org.kde.desktop/TextField.qml: Type TextFieldContextMenu unavailable
+29.03.2023 03:54:48:072	plasmashell	file:///nix/store/v195sqyskwdm4y3csmrasq1ldkcb003z-qqc2-desktop-style-5.104.0-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/org.kde.desktop/private/TextFieldContextMenu.qml:131:17: Type Action unavailable
+29.03.2023 03:54:48:072	plasmashell	             action: Action {
+29.03.2023 03:54:48:072	plasmashell	                     ^
+29.03.2023 03:54:48:072	plasmashell	file:///nix/store/npy9bickfm381gbf987ikghyzpxsc4zv-qtquickcontrols2-5.15.8-bin/lib/qt-5.15.8/qml/QtQuick/Controls.2/qmldir: plugin cannot be loaded for module "QtQuick.Controls": Cannot install type 'VerticalHeaderView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'HorizontalHeaderView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install element 'SplitHandle' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'SplitView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install element 'Overlay' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'MenuBarItem' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'MenuBar' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'ActionGroup' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'Action' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'ScrollView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'DelayButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'ToolSeparator' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'RoundButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'MenuSeparator' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	plasmashell	<Unknown File>: Cannot install type 'DialogButtonBox' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:072	kernel	.kdenlive-wrapp[194370]: segfault at 8 ip 00007f2c03102127 sp 00007ffefefa0490 error 4 in libQt5Core.so.5.15.8[7f2c02e97000+316000] likely on CPU 10 (core 4, socket 0)
+29.03.2023 03:54:48:072	kernel	Code: 48 8b 7f 08 48 8b 30 e8 57 33 ff ff eb 9a 90 0f 1f 40 00 41 57 41 56 41 55 41 54 49 89 d4 55 48 89 f5 53 48 89 fb 48 83 ec 58 <4c> 8b 77 08 64 48 8b 04 25 28 00 00 00 48 89 44 24 48 31 c0 48 8b
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Dialog' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Tumbler' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ToolTip' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ToolButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ToolBar' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'TextField' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'TextArea' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'TabButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'TabBar' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'SwitchDelegate' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Switch' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'SwipeView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'SwipeDelegate' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'StackView' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'SpinBox' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Slider' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ScrollIndicator' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ScrollBar' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'RangeSlider' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'RadioDelegate' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'RadioButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ProgressBar' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Popup' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Pane' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'PageIndicator' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Page' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'MenuItem' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Menu' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Label' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ItemDelegate' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'GroupBox' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Frame' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Drawer' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Dial' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Control' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Container' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ComboBox' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'CheckDelegate' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'CheckBox' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ButtonGroup' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'Button' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'BusyIndicator' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'ApplicationWindow' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:073	plasmashell	<Unknown File>: Cannot install type 'AbstractButton' into protected module 'QtQuick.Controls' version '2'
+29.03.2023 03:54:48:104	systemd	Started Process Core Dump (PID 194398/UID 0).
+29.03.2023 03:54:48:837	systemd-coredump	Process 194370 (.kdenlive-wrapp) of user 1000 dumped core.
 
 Module libqmlplugin.so without build-id.
 Module libqqc2desktopstyleplugin.so without build-id.
@@ -420,6 +474,7 @@ Module libcelt0.so.2 without build-id.
 Module libjack.so.0 without build-id.
 Module libmltjackrack.so without build-id.
 Module libmltnormalize.so without build-id.
+Module FrameworkIntegrationPlugin.so without build-id.
 Module libqpdf.so without build-id.
 Module libqsvg.so without build-id.
 Module libqjpeg.so without build-id.
@@ -626,188 +681,169 @@ Module libKF5NotifyConfig.so.5 without build-id.
 Module libKF5Bookmarks.so.5 without build-id.
 Module libKF5KIOFileWidgets.so.5 without build-id.
 Module .kdenlive-wrapped without build-id.
-Stack trace of thread 193570:
-#0  0x00007fd284502127 _ZN7QObject11setPropertyEPKcRK8QVariant (libQt5Core.so.5 + 0x302127)
+Stack trace of thread 194370:
+#0  0x00007f2c03102127 _ZN7QObject11setPropertyEPKcRK8QVariant (libQt5Core.so.5 + 0x302127)
 #1  0x000000000081b54c _ZN10QmlManager8setSceneEN8Kdenlive9MonitorIdE16MonitorSceneType5QSized5QRectdi (.kdenlive-wrapped + 0x41b54c)
 #2  0x00000000008012ad _ZN7Monitor12loadQmlSceneE16MonitorSceneTypeRK8QVariant (.kdenlive-wrapped + 0x4012ad)
 #3  0x0000000000807321 _ZN7MonitorC2EN8Kdenlive9MonitorIdEP14MonitorManagerP7QWidget (.kdenlive-wrapped + 0x407321)
 #4  0x0000000000ac4be9 _ZN10MainWindow4initERK7QString (.kdenlive-wrapped + 0x6c4be9)
 #5  0x0000000000a8b8e1 _ZN4Core7initGUIEbRK7QStringRK4QUrlS2_ (.kdenlive-wrapped + 0x68b8e1)
 #6  0x00000000004bbc2d main (.kdenlive-wrapped + 0xbbc2d)
-#7  0x00007fd283a2924e __libc_start_call_main (libc.so.6 + 0x2924e)
-#8  0x00007fd283a29309 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x29309)
+#7  0x00007f2c0262924e __libc_start_call_main (libc.so.6 + 0x2924e)
+#8  0x00007f2c02629309 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x29309)
 #9  0x00000000004bd595 _start (.kdenlive-wrapped + 0xbd595)
 
-Stack trace of thread 193572:
-#0  0x00007fd283b02759 __poll (libc.so.6 + 0x102759)
-#1  0x00007fd284eb6d12 _xcb_conn_wait (libxcb.so.1 + 0xdd12)
-#2  0x00007fd284eb8fea xcb_wait_for_event (libxcb.so.1 + 0xffea)
-#3  0x00007fd27ff5f1f0 n/a (libQt5XcbQpa.so.5 + 0x691f0)
-#4  0x00007fd2842d55fc n/a (libQt5Core.so.5 + 0xd55fc)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194379:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193575:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194377:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193576:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194386:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193573:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194382:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193581:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194381:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193585:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194397:
+#0  0x00007f2c02702759 __poll (libc.so.6 + 0x102759)
+#1  0x00007f2c022f380e g_main_context_iterate.constprop.0 (libglib-2.0.so.0 + 0x5880e)
+#2  0x00007f2c022f392c g_main_context_iteration (libglib-2.0.so.0 + 0x5892c)
+#3  0x00007f2c03123f66 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt5Core.so.5 + 0x323f66)
+#4  0x00007f2c030c9fc3 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt5Core.so.5 + 0x2c9fc3)
+#5  0x00007f2c02ed4287 _ZN7QThread4execEv (libQt5Core.so.5 + 0xd4287)
+#6  0x00007f2c0392ffb5 n/a (libQt5Qml.so.5 + 0x32ffb5)
+#7  0x00007f2c02ed55fc n/a (libQt5Core.so.5 + 0xd55fc)
+#8  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#9  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193587:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88524 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x88524)
-#2  0x00007fd2842db49c _ZN14QWaitCondition4waitEP6QMutex14QDeadlineTimer (libQt5Core.so.5 + 0xdb49c)
-#3  0x00007fd2842d8a65 n/a (libQt5Core.so.5 + 0xd8a65)
-#4  0x00007fd2842d55fc n/a (libQt5Core.so.5 + 0xd55fc)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194373:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193578:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194371:
+#0  0x00007f2c02702759 __poll (libc.so.6 + 0x102759)
+#1  0x00007f2c022f380e g_main_context_iterate.constprop.0 (libglib-2.0.so.0 + 0x5880e)
+#2  0x00007f2c022f392c g_main_context_iteration (libglib-2.0.so.0 + 0x5892c)
+#3  0x00007f2c03123f66 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt5Core.so.5 + 0x323f66)
+#4  0x00007f2c030c9fc3 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt5Core.so.5 + 0x2c9fc3)
+#5  0x00007f2c02ed4287 _ZN7QThread4execEv (libQt5Core.so.5 + 0xd4287)
+#6  0x00007f2c04c554b7 n/a (libQt5DBus.so.5 + 0x194b7)
+#7  0x00007f2c02ed55fc n/a (libQt5Core.so.5 + 0xd55fc)
+#8  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#9  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193579:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194378:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193607:
-#0  0x00007fd283b02759 __poll (libc.so.6 + 0x102759)
-#1  0x00007fd28369d80e g_main_context_iterate.constprop.0 (libglib-2.0.so.0 + 0x5880e)
-#2  0x00007fd28369d92c g_main_context_iteration (libglib-2.0.so.0 + 0x5892c)
-#3  0x00007fd284523f66 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt5Core.so.5 + 0x323f66)
-#4  0x00007fd2844c9fc3 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt5Core.so.5 + 0x2c9fc3)
-#5  0x00007fd2842d4287 _ZN7QThread4execEv (libQt5Core.so.5 + 0xd4287)
-#6  0x00007fd284d2ffb5 n/a (libQt5Qml.so.5 + 0x32ffb5)
-#7  0x00007fd2842d55fc n/a (libQt5Core.so.5 + 0xd55fc)
-#8  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#9  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194372:
+#0  0x00007f2c02702759 __poll (libc.so.6 + 0x102759)
+#1  0x00007f2c03be2d12 _xcb_conn_wait (libxcb.so.1 + 0xdd12)
+#2  0x00007f2c03be4fea xcb_wait_for_event (libxcb.so.1 + 0xffea)
+#3  0x00007f2bfe91f1f0 n/a (libQt5XcbQpa.so.5 + 0x691f0)
+#4  0x00007f2c02ed55fc n/a (libQt5Core.so.5 + 0xd55fc)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193571:
-#0  0x00007fd283b02759 __poll (libc.so.6 + 0x102759)
-#1  0x00007fd28369d80e g_main_context_iterate.constprop.0 (libglib-2.0.so.0 + 0x5880e)
-#2  0x00007fd28369d92c g_main_context_iteration (libglib-2.0.so.0 + 0x5892c)
-#3  0x00007fd284523f66 _ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE (libQt5Core.so.5 + 0x323f66)
-#4  0x00007fd2844c9fc3 _ZN10QEventLoop4execE6QFlagsINS_17ProcessEventsFlagEE (libQt5Core.so.5 + 0x2c9fc3)
-#5  0x00007fd2842d4287 _ZN7QThread4execEv (libQt5Core.so.5 + 0xd4287)
-#6  0x00007fd285f024b7 n/a (libQt5DBus.so.5 + 0x194b7)
-#7  0x00007fd2842d55fc n/a (libQt5Core.so.5 + 0xd55fc)
-#8  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#9  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194376:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193586:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194374:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193574:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194380:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193580:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194375:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193577:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194394:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688524 pthread_cond_timedwait@@GLIBC_2.3.2 (libc.so.6 + 0x88524)
+#2  0x00007f2c02edb49c _ZN14QWaitCondition4waitEP6QMutex14QDeadlineTimer (libQt5Core.so.5 + 0xdb49c)
+#3  0x00007f2c02ed8a65 n/a (libQt5Core.so.5 + 0xd8a65)
+#4  0x00007f2c02ed55fc n/a (libQt5Core.so.5 + 0xd55fc)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 
-Stack trace of thread 193582:
-#0  0x00007fd283a857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
-#1  0x00007fd283a88202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
-#2  0x00007fd27cb0cd09 cnd_wait (iris_dri.so + 0x10cd09)
-#3  0x00007fd27cabeb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
-#4  0x00007fd27cb0cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
-#5  0x00007fd283a88e86 start_thread (libc.so.6 + 0x88e86)
-#6  0x00007fd283b0fd30 __clone3 (libc.so.6 + 0x10fd30)
+Stack trace of thread 194385:
+#0  0x00007f2c026857d5 __futex_abstimed_wait_common (libc.so.6 + 0x857d5)
+#1  0x00007f2c02688202 pthread_cond_wait@@GLIBC_2.3.2 (libc.so.6 + 0x88202)
+#2  0x00007f2bf610cd09 cnd_wait (iris_dri.so + 0x10cd09)
+#3  0x00007f2bf60beb1b util_queue_thread_func (iris_dri.so + 0xbeb1b)
+#4  0x00007f2bf610cc47 impl_thrd_routine (iris_dri.so + 0x10cc47)
+#5  0x00007f2c02688e86 start_thread (libc.so.6 + 0x88e86)
+#6  0x00007f2c0270fd30 __clone3 (libc.so.6 + 0x10fd30)
 ELF object binary architecture: AMD x86-64
 
-
+29.03.2023 03:54:48:879	systemd	systemd-coredump@220-194398-0.service: Deactivated successfully.
+29.03.2023 03:54:48:898	systemd	app-org.kde.kdenlive-cc43b0decab9474a8ce4115d8c6b581c.scope: Consumed 1.230s CPU time.
 ```
-### Notify maintainers
-
-@turion
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05pre468444.4bb072f0a8b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(aroun): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223649
