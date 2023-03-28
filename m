@@ -1,17 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add alsa-plugins path to ALSA_PLUGIN_DIR
-Date: Tue, 28 Mar 2023 01:14:42 +0000
-Message-ID: <222807.c1486069872@nixpkgs.nixlore.dev>
-In-Reply-To: <222807@nixpkgs.nixlore.dev>
-References: <222807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrors: add cran mirrors
+Date: Tue, 28 Mar 2023 01:25:38 +0000
+Message-ID: <222993.c1486076326@nixpkgs.nixlore.dev>
+In-Reply-To: <222993@nixpkgs.nixlore.dev>
+References: <222993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222807#issuecomment-1486069872
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222993#issuecomment-1486076326
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be
-
-Sorry, I immediately jumped to `Writing good commit messages`! Thanks for the patience.
+Sure, I'll change it to posit then
