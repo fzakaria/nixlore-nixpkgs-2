@@ -1,17 +1,17 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Tue, 28 Mar 2023 15:36:05 +0000
-Message-ID: <223117.c1487138588@nixpkgs.nixlore.dev>
-In-Reply-To: <223117@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svls: 0.2.7 -> 0.2.8
+Date: Tue, 28 Mar 2023 15:36:28 +0000
+Message-ID: <223490.r1361398731@nixpkgs.nixlore.dev>
+In-Reply-To: <223490@nixpkgs.nixlore.dev>
+References: <223490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#issuecomment-1487138588
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223490#pullrequestreview-1361398731
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume you checked out the first commit, but the second one is the one that actually makes it function (needed a jsoncpp bump).
+Approved.
 
-Will change commit order.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
