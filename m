@@ -1,44 +1,52 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "Varun Madiath" <git@madiathv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karabiner-elements: Add updateScript
-Date: Tue, 28 Mar 2023 11:20:44 +0000
-Message-ID: <223558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karabiner-elements: Add updateScript
+Date: Tue, 28 Mar 2023 11:20:45 +0000
+Message-ID: <223558.patch.dbf278b976e3@nixpkgs.nixlore.dev>
+In-Reply-To: <223558@nixpkgs.nixlore.dev>
+References: <223558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223558/commits/dbf278b976e3f2a8a3d100fa4ec897f537d65563
 X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added an update script to automate updates to this package.
-Created https://github.com/NixOS/nixpkgs/pull/223557 using this script.
-
-I'm unsure if this should be a separate PR, or part of the version bump.
-Happy to change/merge/close as necessary.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223558
-base-commit: 98f3b08f58ff125ef02d55cd52a83f44f245f2ea
+ .../darwin/karabiner-elements/default.nix           |  2 ++
+ .../darwin/karabiner-elements/updater.sh            | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100755 pkgs/os-specific/darwin/karabiner-elements/updater.sh
+
+diff --git a/pkgs/os-specific/darwin/karabiner-elements/default.nix b/pkgs/os-specific/darwin/karabiner-elements/default.nix
+index 6444c7f0e0ff..2156d7b86824 100644
+--- a/pkgs/os-specific/darwin/karabiner-elements/default.nix
++++ b/pkgs/os-specific/darwin/karabiner-elements/default.nix
+@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
+     cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
+   '';
+ 
++  passthru.updateScript = ./updater.sh;
++
+   meta = with lib; {
+     description = "Karabiner-Elements is a powerful utility for keyboard customization on macOS Sierra (10.12) or later.";
+     homepage = "https://karabiner-elements.pqrs.org/";
+diff --git a/pkgs/os-specific/darwin/karabiner-elements/updater.sh b/pkgs/os-specific/darwin/karabiner-elements/updater.sh
+new file mode 100755
+index 000000000000..eb0dd7b9ce5c
+--- /dev/null
++++ b/pkgs/os-specific/darwin/karabiner-elements/updater.sh
+@@ -0,0 +1,13 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
++set -eo pipefail
++
++new_version="$(curl -s  "https://api.github.com/repos/pqrs-org/Karabiner-Elements/releases/latest" | jq -r '.tag_name | ltrimstr("v")')"
++old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
++
++if [[ "$new_version" == "$old_version" ]]; then
++  echo "Already up to date!"
++  exit 0
++fi
++
++update-source-version karabiner-elements "${new_version}"
