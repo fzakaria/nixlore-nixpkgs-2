@@ -1,21 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrors: add cran mirrors
-Date: Tue, 28 Mar 2023 01:11:36 +0000
-Message-ID: <222993.c1486067918@nixpkgs.nixlore.dev>
-In-Reply-To: <222993@nixpkgs.nixlore.dev>
-References: <222993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add alsa-plugins path to ALSA_PLUGIN_DIR
+Date: Tue, 28 Mar 2023 01:14:42 +0000
+Message-ID: <222807.c1486069872@nixpkgs.nixlore.dev>
+In-Reply-To: <222807@nixpkgs.nixlore.dev>
+References: <222807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222993#issuecomment-1486067918
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222807#issuecomment-1486069872
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The naming is misleading as it's not an official CRAN mirror (see
-https://cran.r-project.org/mirrors.html) and as it's not official it has
-a different directory layout and so is not interchangeable.
+> It should be
 
-There seems little advantage to refactoring posit out into a list of
-mirrors at this point, as I am not aware of any posit snapshot mirrors
-(hence my question).
+Sorry, I immediately jumped to `Writing good commit messages`! Thanks for the patience.
