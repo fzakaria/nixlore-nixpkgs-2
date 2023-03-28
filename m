@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Tue, 28 Mar 2023 21:49:55 +0000
-Message-ID: <222524.rc1151184746@nixpkgs.nixlore.dev>
-In-Reply-To: <222524.rc1151126610@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev> <222524.rc1151126610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.11.1 -> 3.11.2
+Date: Tue, 28 Mar 2023 22:41:28 +0000
+Message-ID: <222175.merged.1680043288@nixpkgs.nixlore.dev>
+In-Reply-To: <222175@nixpkgs.nixlore.dev>
+References: <222175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151184746
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222175
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-> @@ -1,17 +1,22 @@
-> [...]
->  
-> -  inherit (dune_2) src version patches;
-> +  inherit (dune_3) src version patches;
->  
-> -  duneVersion = "2";
-> +  # This fixes finding csexp
-> +  postPatch = ''
-> +    rm -rf ./vendor
-
-Bumping `csexp` and avoiding vendoring seems good.
+Merged into master as 7a17643bcc285997c442a1d233cb2c9a254e9ef0.
