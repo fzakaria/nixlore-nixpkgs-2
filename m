@@ -1,39 +1,44 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rizin: 0.5.1 -> 0.5.2
-Date: Tue, 28 Mar 2023 19:57:45 +0000
-Message-ID: <223626.patch.d561b555b6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <223626@nixpkgs.nixlore.dev>
-References: <223626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: add aarch64-linux support
+Date: Tue, 28 Mar 2023 19:58:03 +0000
+Message-ID: <223607.rc1151092518@nixpkgs.nixlore.dev>
+In-Reply-To: <223607.patch.716892066a14@nixpkgs.nixlore.dev>
+References: <223607@nixpkgs.nixlore.dev> <223607.patch.716892066a14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223626/commits/d561b555b6c9e8dc6d6ad7262e286ae5d59ea670
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223607#discussion_r1151092518
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-27590.
+> diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+> @@ -14,13 +14,20 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> +let
+> +  platform = if (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isLinux)
+> +             then "linux-arm64"
+> +             else "linux-x64";
+> +  checksum = if (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isLinux)
+> +             then "sha256-gcf/MJ5aNUPoH6qz0n9vjviTec1rcxB0UzF+++6bUTs="
+> +             else "sha256-26mkizwkF0qPX2+0rkjep28ZuNlLGPljCvVO73t34Lk=";
 
-https://github.com/rizinorg/rizin/releases/tag/v0.5.2
----
- pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nice addition. Just some suggestions to make this a bit more correct and nicer for users when their platform is unsupported:
 
-diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
-index 2e1a77eda918..276057583f4e 100644
---- a/pkgs/development/tools/analysis/rizin/default.nix
-+++ b/pkgs/development/tools/analysis/rizin/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rizin";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchurl {
-     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
--    hash = "sha256-96EzipCd5GX1bkpZIXZp1ZUVO+Oe4t5bhthGZHUVmFk=";
-+    hash = "sha256-cauA/DyKycgKEAANg4EoryigXTGg7hg5AMLFxuNQ7KM=";
-   };
- 
-   mesonFlags = [
+Instead of `targetPlatform`, could you use `hostPlatform`? `target` would only be relevant for compilers.
+
+Instead of `if then else`, could you use a lookup table with an error message? Something like:
+
+```nix
+let
+  allBinaries = {
+    x86_64-linux = {
+      platform = "linux-x64";
+      checksum = ...;
+    };
+  };
+  inherit (stdenv.hostPlatform) system;
+  binaries = allBinaries.${system} or (throw "cypress: No binaries available for system ${system}");
+  inherit (binaries) platform checksum;
+```
