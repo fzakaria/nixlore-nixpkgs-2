@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] python3Packages.cairosvg: apply patch for CVE-2023-27586
-Date: Tue, 28 Mar 2023 23:11:25 +0000
-Message-ID: <223623.merged.1680045085@nixpkgs.nixlore.dev>
-In-Reply-To: <223623@nixpkgs.nixlore.dev>
-References: <223623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] librewolf-unwrapped: 111.0-3 -> 111.0.1-1
+Date: Tue, 28 Mar 2023 23:11:28 +0000
+Message-ID: <223656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223623
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223656
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6cfba1a8e778b5073b212234383147e5d4bba363.
+Bot-based backport to `release-22.11`, triggered by a label in #223370.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223656
+base-commit: 6cfba1a8e778b5073b212234383147e5d4bba363
