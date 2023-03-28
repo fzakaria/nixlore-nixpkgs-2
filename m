@@ -1,15 +1,15 @@
-From: "dunk1452" <dunk1452@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-vaapi-driver
-Date: Tue, 28 Mar 2023 07:48:08 +0000
-Message-ID: <223520.closed.1679989688@nixpkgs.nixlore.dev>
-In-Reply-To: <223520@nixpkgs.nixlore.dev>
-References: <223520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiodiscover: 1.4.14 -> 1.4.15
+Date: Tue, 28 Mar 2023 07:48:17 +0000
+Message-ID: <223508.merged.1679989697@nixpkgs.nixlore.dev>
+In-Reply-To: <223508@nixpkgs.nixlore.dev>
+References: <223508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223520
-X-GitHub-Login: dunk1452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cfe5833be50b3f0a3c77cb03b43483f139c9ec04.
