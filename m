@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.pcap-format:_0.5.2_=E2=86=92_0.6.?= =?utf-8?q?0?=
-Date: Tue, 28 Mar 2023 06:21:04 +0000
-Message-ID: <223375.r1360283536@nixpkgs.nixlore.dev>
-In-Reply-To: <223375@nixpkgs.nixlore.dev>
-References: <223375@nixpkgs.nixlore.dev>
+Subject: Re: Liferea 1.14.1 through 1.14.3 (release-22.11) hangs, crashes on startup
+Date: Tue, 28 Mar 2023 06:21:49 +0000
+Message-ID: <223128.c1486281355@nixpkgs.nixlore.dev>
+In-Reply-To: <223128@nixpkgs.nixlore.dev>
+References: <223128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223375#pullrequestreview-1360283536
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223128#issuecomment-1486281355
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Fixed by #222944?
