@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] stellarium: 1.1 -> 1.2
-Date: Tue, 28 Mar 2023 09:49:00 +0000
-Message-ID: <223543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stellarium: 1.1 -> 1.2
+Date: Tue, 28 Mar 2023 09:49:01 +0000
+Message-ID: <223543.patch.8ca81e21c7a4@nixpkgs.nixlore.dev>
+In-Reply-To: <223543@nixpkgs.nixlore.dev>
+References: <223543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223543/commits/8ca81e21c7a401f6bc5a6fa00de323b9762e0676
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #207719.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://github.com/Stellarium/stellarium/releases/tag/v1.2
+(cherry picked from commit f791b667ce8f4d041e51d7000012d7d879d3d655)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223543
-base-commit: b1e751d1637c7bfa47aab1cd8c5e0e9edcde8d13
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 914b3f1f343c..89ba8bf0e9d9 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stellarium";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Stellarium";
+     repo = "stellarium";
+     rev = "v${version}";
+-    sha256 = "sha256-ellfBZWOkvlRauuwug96C7P/WjQ6dXiDnT0b3KH5zRM=";
++    sha256 = "sha256-0/ZSe6QfM2zVsqcbyqefl9hiuex72KPxJvVMRNCnpZg=";
+   };
+ 
+   nativeBuildInputs = [
