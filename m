@@ -1,22 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpbench: init at 1.2.10
-Date: Tue, 28 Mar 2023 09:18:12 +0000
-Message-ID: <223365.rc1150285370@nixpkgs.nixlore.dev>
-In-Reply-To: <223365.rc1150283546@nixpkgs.nixlore.dev>
-References: <223365@nixpkgs.nixlore.dev> <223365.rc1150283546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] argocd: 2.5.12 -> 2.5.16
+Date: Tue, 28 Mar 2023 09:19:03 +0000
+Message-ID: <223516.r1360593131@nixpkgs.nixlore.dev>
+In-Reply-To: <223516@nixpkgs.nixlore.dev>
+References: <223516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365#discussion_r1150285370
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223516#pullrequestreview-1360593131
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17232,6 +17232,8 @@ with pkgs;
->  
->    ansible-doctor = with python3.pkgs; toPythonApplication ansible-doctor;
->  
-> +  phpbench = callPackage ../development/tools/misc/phpbench { };
+Approved.
 
-Ok will do the change.
+Reviewed-by: wegank <wegank@users.noreply.github.com>
