@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.trimesh: 3.20.2 -> 3.21.0
-Date: Tue, 28 Mar 2023 05:08:40 +0000
-Message-ID: <222951.merged.1679980120@nixpkgs.nixlore.dev>
-In-Reply-To: <222951@nixpkgs.nixlore.dev>
-References: <222951@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.mirage-block:_3.0.0_=E2=86=92_3.0?= =?utf-8?q?.2?=
+Date: Tue, 28 Mar 2023 06:04:32 +0000
+Message-ID: <223050.c1486267075@nixpkgs.nixlore.dev>
+In-Reply-To: <223050@nixpkgs.nixlore.dev>
+References: <223050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222951
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223050#issuecomment-1486267075
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff60566e5a6d3776d5b766f6def0d3d1352b1b6f.
+> Nixpkgs review is giving me nothing to be built. Is that normal?
+
+I get the same thing, I assume there are no dependents of these packages.
