@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: assign ids to many headings
-Date: Tue, 28 Mar 2023 06:37:24 +0000
-Message-ID: <223442.c1486295343@nixpkgs.nixlore.dev>
-In-Reply-To: <223442@nixpkgs.nixlore.dev>
-References: <223442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] mutt: 2.2.9 -> 2.2.10
+Date: Tue, 28 Mar 2023 06:37:52 +0000
+Message-ID: <223499.merged.1679985472@nixpkgs.nixlore.dev>
+In-Reply-To: <223499@nixpkgs.nixlore.dev>
+References: <223499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223442#issuecomment-1486295343
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223499
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is nrd?
-
-I suppose the end goal is to be strict about this in the Nixpkgs manual?
+Merged into release-22.11 as b1e751d1637c7bfa47aab1cd8c5e0e9edcde8d13.
