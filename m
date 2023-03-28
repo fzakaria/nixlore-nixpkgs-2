@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Tue, 28 Mar 2023 13:28:30 +0000
-Message-ID: <223117.rc1150614015@nixpkgs.nixlore.dev>
-In-Reply-To: <223117.patch.01b3e4487a56@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev> <223117.patch.01b3e4487a56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svu: init at 1.10.2
+Date: Tue, 28 Mar 2023 13:29:32 +0000
+Message-ID: <223393.rc1150615526@nixpkgs.nixlore.dev>
+In-Reply-To: <223393.rc1149579051@nixpkgs.nixlore.dev>
+References: <223393@nixpkgs.nixlore.dev> <223393.rc1149579051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#discussion_r1150614015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223393#discussion_r1150615526
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-> @@ -1,72 +1,64 @@
+> diff --git a/pkgs/tools/misc/svu/default.nix b/pkgs/tools/misc/svu/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->  
-> -  src = fetchFromGitLab {
-> -    owner = "famedly";
-> -    repo = "fluffychat";
-> -    rev = "v${version}";
-> -    hash = "sha256-PJH3jMQc6u9R6Snn+9rNN8t+8kt6l3Xt7zKPbpqj13E=";
-> +  src = fetchzip {
-> +    url = "https://gitlab.com/api/v4/projects/16112282/packages/generic/fluffychat/${version}/fluffychat-${platformUrl}.tar.gz";
+> +    sha256 = "37AT+ygN7u3KfFqr26M9c7aTt15z8m4PBrSd+G5mJcE=";
+> +  };
+> +
+> +  vendorHash = "sha256-+e1oL08KvBSNaRepGR2SBBrEDJaGxl5V9rOBysGEfQs=";
+> +
+> +  ldflags =
+> +    [ "-s" "-w" "-X main.version=${version}" "-X main.builtBy=nixpkgs" ];
+> +
 
-```suggestion
-    url = "https://gitlab.com/api/v4/projects/16112282/packages/generic/fluffychat/${version}/fluffychat-${platformMap.${stdenv.hostPlatform.system}}.tar.gz";
-```
+> does it have git though?
+
+It does only if you add it
