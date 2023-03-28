@@ -1,56 +1,38 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] libowfat: 0.32 -> 0.33
-Date: Tue, 28 Mar 2023 21:09:17 +0000
-Message-ID: <223631.patch.a82ab2997862@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] opentracker: 2018-05-26 -> 2021-08-23
+Date: Tue, 28 Mar 2023 21:09:18 +0000
+Message-ID: <223631.patch.8f9d7ce44717@nixpkgs.nixlore.dev>
 In-Reply-To: <223631@nixpkgs.nixlore.dev>
 References: <223631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/a82ab2997862499c259512318528f7fdf66a6f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/8f9d7ce44717b576af38cb9f81d581b4625400c7
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libowfat/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/applications/networking/p2p/opentracker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libowfat/default.nix b/pkgs/development/libraries/libowfat/default.nix
-index 3dfb910f1cd6..a04050458edf 100644
---- a/pkgs/development/libraries/libowfat/default.nix
-+++ b/pkgs/development/libraries/libowfat/default.nix
-@@ -2,21 +2,13 @@
+diff --git a/pkgs/applications/networking/p2p/opentracker/default.nix b/pkgs/applications/networking/p2p/opentracker/default.nix
+index ac0aeba97215..ebc105147d3d 100644
+--- a/pkgs/applications/networking/p2p/opentracker/default.nix
++++ b/pkgs/applications/networking/p2p/opentracker/default.nix
+@@ -2,12 +2,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "libowfat";
--  version = "0.32";
-+  version = "0.33";
+ stdenv.mkDerivation {
+   pname = "opentracker";
+-  version = "unstable-2018-05-26";
++  version = "unstable-2021-08-23";
  
-   src = fetchurl {
-     url = "https://www.fefe.de/libowfat/${pname}-${version}.tar.xz";
--    sha256 = "1hcqg7pvy093bxx8wk7i4gvbmgnxz2grxpyy7b4mphidjbcv7fgl";
-+    sha256 = "sha256-MR7Is/S3K7RC4yP7ATqY+Vb6dFVH8ryUVih7INAnzX0=";
+   src = fetchgit {
+     url = "https://erdgeist.org/gitweb/opentracker";
+-    rev = "6411f1567f64248b0d145493c2e61004d2822623";
+-    sha256 = "110nfb6n4clykwdzpk54iccsfjawq0krjfqhg114i1z0ri5dyl8j";
++    rev = "110868ec4ebe60521d5a4ced63feca6a1cf0aa2a";
++    sha256 = "sha256-SuElfmk7zONolTiyg0pyvbfvyJRn3r9OrXwpTzLw8LI=";
    };
  
--  patches = [
--    (fetchurl {
--      name = "first_deferred.patch";
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/libowfat/files/libowfat-0.32-gcc10.patch?id=129f4ab9f8571c651937c46ba7bd4c82d6d052a2";
--      sha256 = "zxWb9qq5dkDucOsiPfGG1Gb4BZ6HmhBjgSe3tBnydP4=";
--    })
--  ];
--
-   # Fix for glibc 2.34 from Gentoo
-   # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=914a4aa87415dabfe77181a2365766417a5919a4
-   postPatch = ''
-@@ -26,6 +18,9 @@ stdenv.mkDerivation rec {
-     # remove unneeded definition of __deprecated__
-     sed '/^#define __deprecated__$/d' -i scan/scan_iso8601.c scan/scan_httpdate.c || die
-   '';
-+  preBuild = ''
-+    make headers
-+  '';
- 
-   makeFlags = [ "prefix=$(out)" ];
-   enableParallelBuilding = true;
+   buildInputs = [ libowfat zlib ];
