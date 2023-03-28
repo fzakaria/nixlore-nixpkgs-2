@@ -1,21 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "V0ldek" <V0ldek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] octave: 7.3.0 -> 8.1.0
-Date: Tue, 28 Mar 2023 10:39:05 +0000
-Message-ID: <223237.c1486620216@nixpkgs.nixlore.dev>
-In-Reply-To: <223237@nixpkgs.nixlore.dev>
-References: <223237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsonpath: init at 0.3.2
+Date: Tue, 28 Mar 2023 10:41:28 +0000
+Message-ID: <223333.rc1150388134@nixpkgs.nixlore.dev>
+In-Reply-To: <223333.patch.2799851afb30@nixpkgs.nixlore.dev>
+References: <223333@nixpkgs.nixlore.dev> <223333.patch.2799851afb30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223237#issuecomment-1486620216
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223333#discussion_r1150388134
+X-GitHub-Login: V0ldek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the build of `octave.withPackages` with one of those failing packages and with `--disable-lib-visibility-flags` and it didn't help with the `verror` issue..
+> diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Blazing fast Rust JSONPath query engine";
+> +    homepage = "https://github.com/v0ldek/rsonpath";
+> +    changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ figsoda ];
+> +    # build fails on platforms without simd support, even when withSimd = false
 
-It seems that the fix is simple:
-
-https://sourceforge.net/p/octave/parallel/ci/a6f7afbb598e80b27433b041a54a4b8d77f490f7/tree/src/error-helpers.h?diff=be599f1d43a757953fd6f1738814be1e973e53f6
-
-We'll need to iterate all of these packages and fix the issue ourselves so it seems, until there are new releases..
+Hey @figsoda, I'm the dev of the `rsonpath` package. Would you be able to share a repro of this issue, so I can dig into it and resolve? The build log itself might be enough for me to track down the issue.
