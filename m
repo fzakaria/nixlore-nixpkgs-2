@@ -1,26 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Tue, 28 Mar 2023 15:15:36 +0000
-Message-ID: <223317.rc1150783730@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 15:16:26 +0000
+Message-ID: <223317.rc1150784828@nixpkgs.nixlore.dev>
 In-Reply-To: <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
 References: <223317@nixpkgs.nixlore.dev> <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1150783730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1150784828
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/abcl/update.sh b/pkgs/development/compilers/abcl/update.sh
-> @@ -0,0 +1,7 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p nix-update curl
+> diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
+> @@ -15,29 +17,42 @@ stdenv.mkDerivation rec {
+> [...]
+> -      (lib.versionAtLeast jre.version "17")
+> -      "--add-opens=java.base/java.util.jar=ALL-UNNAMED";
 > +
-> +new_version=$(curl https://armedbear.common-lisp.dev/ | grep abcl-src | sed 's;[^>]*>abcl-src-\(.*\).tar[^$]*;\1;' | head -n 1)
-> +nix-update abcl --version "$new_version"
-> +
-> +
+> +  javaWrapperArgs =
+> +    []
+> +    ++ (lib.optional (lib.versionAtLeast jre.version "17") [
+> +      ""
+> +    ]);
 
-```suggestion
-```
+Why the empty string here?
