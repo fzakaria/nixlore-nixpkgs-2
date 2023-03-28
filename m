@@ -1,17 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyedropper: 0.5.1 -> 0.6.0
-Date: Tue, 28 Mar 2023 01:48:17 +0000
-Message-ID: <218134.r1360086008@nixpkgs.nixlore.dev>
-In-Reply-To: <218134@nixpkgs.nixlore.dev>
-References: <218134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] gcc/11: apply upstream fix 103910 so openjdk builds
+Date: Tue, 28 Mar 2023 07:07:42 +0000
+Message-ID: <218468.merged.1679987262@nixpkgs.nixlore.dev>
+In-Reply-To: <218468@nixpkgs.nixlore.dev>
+References: <218468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218134#pullrequestreview-1360086008
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218468
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zendo <zendo@users.noreply.github.com>
+Merged into staging-22.11 as 4ff81bec91cd5e6e6a0327c9ee4ee43ad3b72812.
