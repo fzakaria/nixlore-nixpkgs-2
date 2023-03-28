@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: 3.11.1 -> 3.11.2
-Date: Tue, 28 Mar 2023 18:04:24 +0000
-Message-ID: <222175.c1487377539@nixpkgs.nixlore.dev>
-In-Reply-To: <222175@nixpkgs.nixlore.dev>
-References: <222175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: 0.30.2 -> 0.31.3
+Date: Tue, 28 Mar 2023 18:38:39 +0000
+Message-ID: <222156.c1487425981@nixpkgs.nixlore.dev>
+In-Reply-To: <222156@nixpkgs.nixlore.dev>
+References: <222156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222175#issuecomment-1487377539
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222156#issuecomment-1487425981
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> ```shell
+> git cherry-pick -x $ancref..a06e5ea36566fd4e7dcf7477402b6497fa17417f
+> ```
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/881
+Got it, let's forget about my attempt, I will let you do it :).
