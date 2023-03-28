@@ -1,27 +1,26 @@
 From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Tue, 28 Mar 2023 20:36:48 +0000
-Message-ID: <222524.rc1151126610@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 20:39:01 +0000
+Message-ID: <222524.rc1151128482@nixpkgs.nixlore.dev>
 In-Reply-To: <222524@nixpkgs.nixlore.dev>
 References: <222524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151126610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151128482
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-> @@ -1,17 +1,22 @@
-> [...]
+> diff --git a/pkgs/development/ocaml-modules/nonstd/default.nix b/pkgs/development/ocaml-modules/nonstd/default.nix
+> @@ -11,8 +11,12 @@ buildDunePackage rec {
+>      sha256 = "0ccjwcriwm8fv29ij1cnbc9win054kb6pfga3ygzdbjpjb778j46";
+>    };
 >  
-> -  inherit (dune_2) src version patches;
-> +  inherit (dune_3) src version patches;
->  
-> -  duneVersion = "2";
-> +  # This fixes finding csexp
-> +  postPatch = ''
-> +    rm -rf ./vendor
+> -  useDune2 = lib.versionAtLeast ocaml.version "4.12";
+> -  postPatch = lib.optionalString useDune2 "dune upgrade";
+> +  duneVersion = if lib.versionAtLeast ocaml.version "4.12" then "3" else "1";
+> +  # patch to build with dune instead of jbuild
+> +  patches = fetchpatch {
 
-I don't think this is correct. We should always use the vendored version for Dune libraries. While there is no circular depndency here, it could be the case that the vendored library differs from the one packaged here.
+Can we include the patch locally in nonstd/?
