@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.pytaglib: disable on unsupported Python releases
-Date: Tue, 28 Mar 2023 01:49:44 +0000
-Message-ID: <223474.patch.8066817ecc0d@nixpkgs.nixlore.dev>
-In-Reply-To: <223474@nixpkgs.nixlore.dev>
-References: <223474@nixpkgs.nixlore.dev>
+Subject: Re: Wayland crashes gdm (Gnome) on nixos-unstable
+Date: Tue, 28 Mar 2023 01:55:58 +0000
+Message-ID: <223458.c1486094246@nixpkgs.nixlore.dev>
+In-Reply-To: <223458@nixpkgs.nixlore.dev>
+References: <223458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223474/commits/8066817ecc0d44859733883c52d82fa5175137bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223458#issuecomment-1486094246
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add format
----
- pkgs/development/python-modules/pytaglib/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> I just hit the same issue. After updating to latest nixos-unstable, the boot hangs just before login screen I think this is related to #223331, at least the workaround posted there worked for me also
+> 
+> > The workaround for now is to rollback to mesa 22 with `hardware.opengl.mesaPackage = pkgs.mesa_22;`
 
-diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
-index 6540171acd32..0b57dce5ec1a 100644
---- a/pkgs/development/python-modules/pytaglib/default.nix
-+++ b/pkgs/development/python-modules/pytaglib/default.nix
-@@ -4,11 +4,15 @@
- , taglib
- , cython
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pytaglib";
-   version = "2.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "supermihi";
+Would #223331 be relevant with a machine without AMD graphics and without KDE? As, I am running Intel's build in graphics and using Gnome. 
+
+Also, I did find a "workaround" by disabling wayland in gdm then nixos-unstable will boot.
+
+```
+	services.xserver.displayManager.gdm.enable = true;
+	services.xserver.desktopManager.gnome.enable = true;
+	services.xserver.displayManager.gdm.wayland = false;
+```
