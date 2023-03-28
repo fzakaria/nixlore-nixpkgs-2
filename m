@@ -1,58 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] stdenv, gcc: rename postPostInstall -> preFixup
-Date: Tue, 28 Mar 2023 21:33:46 +0000
-Message-ID: <223634.patch.132e7d110ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <223634@nixpkgs.nixlore.dev>
-References: <223634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parsec-bin: fix ffmpeg link errors
+Date: Tue, 28 Mar 2023 21:35:08 +0000
+Message-ID: <223635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223634/commits/132e7d110ff979f72ac6f70f98f82300d2923c0b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223635
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit implements @SuperSandro2000's suggestion here:
+###### Description of changes
 
-  https://github.com/NixOS/nixpkgs/pull/209870#pullrequestreview-1358126339
+Resolves the following error:
+```
+libavcodec58 not found on your system [-22]
+```
+###### Things done
 
-I am submitting it as a separate PR in order to avoid a full rebuild
-on Hydra.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/gcc/common/libgcc.nix | 4 ++--
- pkgs/stdenv/linux/default.nix                    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index 95d223e73f62..e35239360196 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -12,8 +12,8 @@ in
-   outputs = previousAttrs.outputs ++ lib.optionals enableLibGccOutput [ "libgcc" ];
-   # This is a separate phase because gcc assembles its phase scripts
-   # in bash instead of nix (we should fix that).
--  preFixupPhases = (previousAttrs.preFixupPhases or []) ++ [ "postPostInstallPhase" ];
--  postPostInstallPhase =
-+  preFixupPhases = (previousAttrs.preFixupPhases or []) ++ [ "preFixupLibGccPhase" ];
-+  preFixupLibGccPhase =
-     # delete extra/unused builds of libgcc_s in non-langC builds
-     # (i.e. libgccjit, gnat, etc) to avoid potential confusion
-     lib.optionalString (!langC) ''
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 506ef9e4b2c9..181936de5ded 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -371,11 +371,11 @@ in
- 
-             # This is a separate phase because gcc assembles its phase scripts
-             # in bash instead of nix (we should fix that).
--            preFixupPhases = (a.preFixupPhases or []) ++ [ "postPostInstallPhaseXgcc" ];
-+            preFixupPhases = (a.preFixupPhases or []) ++ [ "preFixupXgccPhase" ];
- 
-             # This is needed to prevent "error: cycle detected in build of '...-xgcc-....drv'
-             # in the references of output 'lib' from output 'out'"
--            postPostInstallPhaseXgcc = ''
-+            preFixupXgccPhase = ''
-               find $lib/lib/ -name \*.so\* -exec patchelf --shrink-rpath {} \; || true
-             '';
-           });
+GitHub: https://github.com/NixOS/nixpkgs/pull/223635
+base-commit: f8efa87fb581c6a63eca14a552988bbb097af4ed
