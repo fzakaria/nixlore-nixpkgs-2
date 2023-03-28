@@ -1,17 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: init at 1.48.9
-Date: Tue, 28 Mar 2023 12:30:13 +0000
-Message-ID: <223495.c1486800799@nixpkgs.nixlore.dev>
-In-Reply-To: <223495@nixpkgs.nixlore.dev>
-References: <223495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] vscode-extensions: clean up
+Date: Tue, 28 Mar 2023 12:31:20 +0000
+Message-ID: <223434.r1360960159@nixpkgs.nixlore.dev>
+In-Reply-To: <223434@nixpkgs.nixlore.dev>
+References: <223434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495#issuecomment-1486800799
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434#pullrequestreview-1360960159
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I appreciate this as a raycast user, but IMO we should avoid having packages depend on user infrastructure like this. I like your action approach, but could you host the artifacts on the internet archive? In the past, we've used it for packages without a stable download endpoint.
+Approved.
 
-See: https://archive.org/developers/tutorial-create-item.html
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
