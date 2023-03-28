@@ -1,40 +1,40 @@
 From: "Drew Risinger" <10198051+drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] docs: add intel-mpi existence
-Date: Tue, 28 Mar 2023 01:26:12 +0000
-Message-ID: <223471.patch.aae4e9949f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mkl: fix static build
+Date: Tue, 28 Mar 2023 01:26:13 +0000
+Message-ID: <223471.patch.b0d3c22d75bd@nixpkgs.nixlore.dev>
 In-Reply-To: <223471@nixpkgs.nixlore.dev>
 References: <223471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223471/commits/aae4e9949f46a521b70f4be06844b9086e50543f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223471/commits/b0d3c22d75bd34fc016e2e92aab9f4d8f35b88a1
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Path in the MKL derivation when enableStatic = true was incorrect. It was also missing several pkgconfig config files that might be useful
 ---
- doc/using/overlays.chapter.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/science/math/mkl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
-index a51aa9ee8fc5..0d00bf982219 100644
---- a/doc/using/overlays.chapter.md
-+++ b/doc/using/overlays.chapter.md
-@@ -147,7 +147,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index d6bc1050c5c5..f4331e283bc9 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -142,10 +142,15 @@ in stdenvNoCC.mkDerivation ({
  
- ### Switching the MPI implementation {#sec-overlays-alternatives-mpi}
- 
--All programs that are built with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) support use the generic attribute `mpi` as an input. At the moment Nixpkgs natively provides two different MPI implementations:
-+All programs that are built with [MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface) support use the generic attribute `mpi` as an input. Nixpkgs natively provides different MPI implementations:
- 
- -   [Open MPI](https://www.open-mpi.org/) (default), attribute name
-     `openmpi`
-@@ -156,6 +156,8 @@ All programs that are built with [MPI](https://en.wikipedia.org/wiki/Message_Pas
- 
- -   [MVAPICH](https://mvapich.cse.ohio-state.edu/), attribute name `mvapich`
- 
-+-   [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), attribute name `intel-mpi`
+     # CMake config
+     cp -r opt/intel/oneapi/mkl/${mklVersion}/lib/cmake $out/lib
 +
- To provide MPI enabled applications that use `MPICH`, instead of the default `Open MPI`, simply use the following overlay:
- 
- ```nix
++    # pkgconfig
++    # sdl: library for choosing mkl threading library at runtime
++    install -Dm0644 -t $out/lib/pkgconfig opt/intel/oneapi/mkl/${mklVersion}/lib/pkgconfig/mkl-sdl.pc
++    install -Dm0644 -t $out/lib/pkgconfig opt/intel/oneapi/compiler/${openmpVersion}/lib/pkgconfig/openmp.pc
+   '' +
+     (if enableStatic then ''
+       install -Dm0644 -t $out/lib opt/intel/oneapi/mkl/${mklVersion}/lib/intel64/*.a
+-      install -Dm0644 -t $out/lib/pkgconfig opt/intel/oneapi/mkl/${mklVersion}/tools/pkgconfig/*.pc
++      install -Dm0644 -t $out/lib/pkgconfig opt/intel/oneapi/mkl/${mklVersion}/lib/pkgconfig/*static*.pc
+     '' else ''
+       cp opt/intel/oneapi/mkl/${mklVersion}/lib/intel64/*.so* $out/lib
+       install -Dm0644 -t $out/lib/pkgconfig opt/intel/oneapi/mkl/${mklVersion}/lib/pkgconfig/*dynamic*.pc
