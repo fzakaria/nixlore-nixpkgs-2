@@ -1,42 +1,64 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "simeplejack-src" <44681794+simplejack-src@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce4-panel: Allow embedding plugins in derivation.
-Date: Tue, 28 Mar 2023 18:37:28 +0000
-Message-ID: <223611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce4-panel: Allow embedding plugins in derivation.
+Date: Tue, 28 Mar 2023 18:37:29 +0000
+Message-ID: <223611.patch.2926fb98af78@nixpkgs.nixlore.dev>
+In-Reply-To: <223611@nixpkgs.nixlore.dev>
+References: <223611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223611/commits/2926fb98af7853569b20d314b7c84795ed72e2be
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This change allows xfce4-panel plugins to be embedded in the xfce4-panel derivation and be subsequently found when the xfce4-panel program is launched. This allows xfce4-panel plugins to be used outside of a NixOS system configuration (i.e. non-NixOS systems, home-manger, etc.). This is a non-breaking change (NixOS users continue to specify their plugins as usual).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@teams.xfce.members: @romildo @muscaln
-
+This change allows xfce4-panel plugins to be embedded in the xfce4-panel derivation and be subesquently found when the xfce4-panel program is launched. This allows xfce4-panel plugins to be used outside of a NixOS system configuration (i.e. non-NixOS systems, home-manger, etc.). This is a non-breaking change (NixOS users continue to specify their plugins as usual).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223611
-base-commit: a4f8bf22482e61377a062497ea39bed813834d72
+ .../xfce/core/xfce4-panel/default.nix         | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+index c5489cc88022..ad14e1afadfa 100644
+--- a/pkgs/desktops/xfce/core/xfce4-panel/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+@@ -11,8 +11,17 @@
+ , tzdata
+ , vala
+ , xfconf
++, isNixOS ? true
++, lndir
++, embedPlugins ? []
+ }:
+ 
++assert lib.assertMsg (if isNixOS
++                      then (embedPlugins == [])
++                      else true) ''
++  NixOS does not embed xfce4-panel plugins (use systemPackages instead)
++'';
++
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-panel";
+@@ -40,13 +49,21 @@ mkXfceDerivation {
+     libxfce4util
+   ];
+ 
+-  patches = [ ./xfce4-panel-datadir.patch ];
++  patches = lib.optional isNixOS [ ./xfce4-panel-datadir.patch ];
+ 
+   postPatch = ''
+     substituteInPlace plugins/clock/clock.c \
+        --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+   '';
+ 
++  inherit embedPlugins;
++  passAsFile = [ "embedPlugins" ];
++  postInstall = lib.optionalString (embedPlugins != []) ''
++    for p in $(cat "$embedPluginsPath"); do
++      ${lndir}/bin/lndir "$p" "$out"
++    done 2>&1
++  '';
++
+   meta = with lib; {
+     description = "Panel for the Xfce desktop environment";
+     maintainers = with maintainers; [ ] ++ teams.xfce.members;
