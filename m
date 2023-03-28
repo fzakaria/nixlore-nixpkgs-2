@@ -1,27 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
-Date: Tue, 28 Mar 2023 05:05:15 +0000
-Message-ID: <217619.rc1150031387@nixpkgs.nixlore.dev>
-In-Reply-To: <217619.rc1149875352@nixpkgs.nixlore.dev>
-References: <217619@nixpkgs.nixlore.dev> <217619.rc1149875352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
+Date: Tue, 28 Mar 2023 12:42:39 +0000
+Message-ID: <218037.merged.1680007359@nixpkgs.nixlore.dev>
+In-Reply-To: <218037@nixpkgs.nixlore.dev>
+References: <218037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#discussion_r1150031387
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
-> @@ -1,46 +1,43 @@
-> [...]
-> +    which
->    ];
-> 
->    buildInputs = [
-> -    cuda_cudart
-> -  ] ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0.0") [
-> -    cuda_cccl
-> +    cuda_cccl #include <nv/target>
-
-@connorbaker reminder to test when I get a chance
+Merged into master as 656670527ad638f22a7ff3ff24da7bc1fc55e422.
