@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeolus: Add stops file to fix the UI
-Date: Tue, 28 Mar 2023 21:39:39 +0000
-Message-ID: <223089.c1487628673@nixpkgs.nixlore.dev>
-In-Reply-To: <223089@nixpkgs.nixlore.dev>
-References: <223089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.7.0 -> 2.8.0
+Date: Tue, 28 Mar 2023 21:40:03 +0000
+Message-ID: <223188.merged.1680039603@nixpkgs.nixlore.dev>
+In-Reply-To: <223188@nixpkgs.nixlore.dev>
+References: <223188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223089#issuecomment-1487628673
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223188
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to propose some changes, mostly stylistic, but too many to provide in comments of this PR. Please see #223636
+Merged into master as 735b207a455b784f7f33d6a4cc6010411bdbebc6.
