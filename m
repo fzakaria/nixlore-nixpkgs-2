@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] booster: 0.9 -> 0.10
-Date: Tue, 28 Mar 2023 21:30:35 +0000
-Message-ID: <223082.merged.1680039035@nixpkgs.nixlore.dev>
-In-Reply-To: <223082@nixpkgs.nixlore.dev>
-References: <223082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datovka: 4.21.1 -> 4.22.0
+Date: Tue, 28 Mar 2023 21:32:02 +0000
+Message-ID: <223087.merged.1680039122@nixpkgs.nixlore.dev>
+In-Reply-To: <223087@nixpkgs.nixlore.dev>
+References: <223087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223087
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bfb8e8b82511388b98432ceb9ee6cf0ac99a924.
+Merged into master as fce0b0a108e6f73d371624c29aa22114263c79c8.
