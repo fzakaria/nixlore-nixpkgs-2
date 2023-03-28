@@ -1,54 +1,42 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] matrix-commander: 3.5.0 > 6.0.1 (#223371)
-Date: Tue, 28 Mar 2023 21:09:20 +0000
-Message-ID: <223631.patch.200684ea263b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] nixos/proxychains: add package option
+Date: Tue, 28 Mar 2023 21:09:21 +0000
+Message-ID: <223631.patch.3f949f045183@nixpkgs.nixlore.dev>
 In-Reply-To: <223631@nixpkgs.nixlore.dev>
 References: <223631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/200684ea263b4d6536924608d3567fbb5b9a8813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223631/commits/3f949f0451832e88abeabfeace0cb904e0b826f6
 X-GitHub-Login: mar-jac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/matrix-commander/default.nix         | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/programs/proxychains.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-index d80d2b2f4df5..a9e27186feb7 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-@@ -7,7 +7,6 @@
- , python-magic
- , markdown
- , pillow
--, urllib3
- , aiofiles
- , notify2
- , dbus-python
-@@ -17,13 +16,13 @@
+diff --git a/nixos/modules/programs/proxychains.nix b/nixos/modules/programs/proxychains.nix
+index a52783aa6698..9bdd5d405668 100644
+--- a/nixos/modules/programs/proxychains.nix
++++ b/nixos/modules/programs/proxychains.nix
+@@ -51,6 +51,10 @@ in {
  
- buildPythonApplication rec {
-   pname = "matrix-commander";
--  version = "3.5.0";
-+  version = "6.0.1";
+       enable = mkEnableOption (lib.mdDoc "installing proxychains configuration");
  
-   src = fetchFromGitHub {
-     owner = "8go";
-     repo = "matrix-commander";
-     rev = "v${version}";
--    sha256 = "sha256-/hNTaajZTyeIcGILIXqUVbBvZ8AUNZKBDsZ4Gr5RL2o=";
-+    sha256 = "sha256-NSoMGUQjy4TQXdzZcQfO2rUQDsuSzQnoGDpqFiLQHVQ=";
++      package = mkPackageOptionMD pkgs "proxychains" {
++        example = "pkgs.proxychains-ng";
++      };
++
+       chain = {
+         type = mkOption {
+           type = types.enum [ "dynamic" "strict" "random" ];
+@@ -159,7 +163,7 @@ in {
+       };
+ 
+     environment.etc."proxychains.conf".text = configFile;
+-    environment.systemPackages = [ pkgs.proxychains ];
++    environment.systemPackages = [ cfg.package ];
    };
  
-   format = "pyproject";
-@@ -45,7 +44,6 @@ buildPythonApplication rec {
-     python-magic
-     markdown
-     pillow
--    urllib3
-     aiofiles
-     notify2
-     dbus-python
+ }
