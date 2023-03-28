@@ -1,17 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] discord-ptb: 0.0.39 -> 0.0.41
-Date: Tue, 28 Mar 2023 20:29:58 +0000
-Message-ID: <223614.r1361860238@nixpkgs.nixlore.dev>
-In-Reply-To: <223614@nixpkgs.nixlore.dev>
-References: <223614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.59.2 -> 0.59.3
+Date: Tue, 28 Mar 2023 20:30:47 +0000
+Message-ID: <223613.r1361861315@nixpkgs.nixlore.dev>
+In-Reply-To: <223613@nixpkgs.nixlore.dev>
+References: <223613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223614#pullrequestreview-1361860238
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223613#pullrequestreview-1361861315
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
