@@ -1,17 +1,20 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt-cli: init at 0.6.0-beta
-Date: Tue, 28 Mar 2023 09:44:43 +0000
-Message-ID: <223502.r1360642834@nixpkgs.nixlore.dev>
-In-Reply-To: <223502@nixpkgs.nixlore.dev>
-References: <223502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] stellarium: 1.1 -> 1.2
+Date: Tue, 28 Mar 2023 09:49:00 +0000
+Message-ID: <223543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223502#pullrequestreview-1360642834
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223543
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #207719.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223543
+base-commit: b1e751d1637c7bfa47aab1cd8c5e0e9edcde8d13
