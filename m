@@ -1,44 +1,30 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] faissWithCuda: do not leak the old libstdc++
-Date: Tue, 28 Mar 2023 23:42:00 +0000
-Message-ID: <223664.patch.13c47d64aa7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cudaPackages.cudatoolkit: hotfix the libstdc++ mismatch caused by cudatoolkit-vendored copy of the library
+Date: Tue, 28 Mar 2023 23:42:01 +0000
+Message-ID: <223664.patch.3af299f0148e@nixpkgs.nixlore.dev>
 In-Reply-To: <223664@nixpkgs.nixlore.dev>
 References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664/commits/13c47d64aa7b3374cf414ae7d362d0d003cacb4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664/commits/3af299f0148ebc81d9f628bbaa8aedba78b57314
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/faiss/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/cudatoolkit/common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-index 2a6f144d862f..9d0265a9ce88 100644
---- a/pkgs/development/libraries/science/math/faiss/default.nix
-+++ b/pkgs/development/libraries/science/math/faiss/default.nix
-@@ -25,7 +25,7 @@
-   builtins.head optLevels
- , faiss # To run demos in the tests
- , runCommand
--}:
-+}@inputs:
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+index e4ad19406b72..8b3ceff890e9 100644
+--- a/pkgs/development/compilers/cudatoolkit/common.nix
++++ b/pkgs/development/compilers/cudatoolkit/common.nix
+@@ -205,6 +205,7 @@ backendStdenv.mkDerivation rec {
  
- assert cudaSupport -> nvidia-thrust.cudaSupport;
+       mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
+       mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
++      rm $out/host-linux-x64/libstdc++.so*
+     ''}
  
-@@ -33,9 +33,11 @@ let
-   pname = "faiss";
-   version = "1.7.2";
- 
--  inherit (cudaPackages) cudaFlags;
-+  inherit (cudaPackages) cudaFlags backendStdenv;
-   inherit (cudaFlags) cudaCapabilities dropDot;
- 
-+  stdenv = if cudaSupport then backendStdenv else inputs.stdenv;
-+
-   cudaJoined = symlinkJoin {
-     name = "cuda-packages-unsplit";
-     paths = with cudaPackages; [
+     rm -f $out/tools/CUDA_Occupancy_Calculator.xls # FIXME: why?
