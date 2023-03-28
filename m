@@ -1,15 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg 5.1.2
-Date: Tue, 28 Mar 2023 12:58:44 +0000
-Message-ID: <223454.c1486841738@nixpkgs.nixlore.dev>
-In-Reply-To: <223454@nixpkgs.nixlore.dev>
-References: <223454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: enable multiple proxyCachePath support
+Date: Tue, 28 Mar 2023 13:00:25 +0000
+Message-ID: <223085.r1361021816@nixpkgs.nixlore.dev>
+In-Reply-To: <223085@nixpkgs.nixlore.dev>
+References: <223085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223454#issuecomment-1486841738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#pullrequestreview-1361021816
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried, removing the override works.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
