@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Tue, 28 Mar 2023 15:16:26 +0000
-Message-ID: <223317.rc1150784828@nixpkgs.nixlore.dev>
-In-Reply-To: <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
-References: <223317@nixpkgs.nixlore.dev> <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 15:16:54 +0000
+Message-ID: <223317.rc1150785442@nixpkgs.nixlore.dev>
+In-Reply-To: <223317.rc1150784828@nixpkgs.nixlore.dev>
+References: <223317@nixpkgs.nixlore.dev> <223317.rc1150784828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1150784828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1150785442
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ""
 > +    ]);
 
-Why the empty string here?
+Also, this does not seen to be used anywhere (the previous `javaOpts` was used during the `installPhase`).
