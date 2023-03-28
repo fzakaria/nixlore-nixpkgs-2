@@ -1,48 +1,44 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cudaPackages.cudnn: fix libstdc++ mismatch
-Date: Tue, 28 Mar 2023 23:41:59 +0000
-Message-ID: <223664.patch.ab9c46d27ee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] faissWithCuda: do not leak the old libstdc++
+Date: Tue, 28 Mar 2023 23:42:00 +0000
+Message-ID: <223664.patch.13c47d64aa7b@nixpkgs.nixlore.dev>
 In-Reply-To: <223664@nixpkgs.nixlore.dev>
 References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664/commits/ab9c46d27ee48291f4bc7547b3dc1aed1c650334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664/commits/13c47d64aa7b3374cf414ae7d362d0d003cacb4b
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/cudnn/generic.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/science/math/faiss/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-index b2844ae6b074..cdfa924b2242 100644
---- a/pkgs/development/libraries/science/math/cudnn/generic.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
-@@ -1,4 +1,4 @@
--{
-+{ stdenv,
-   backendStdenv,
-   lib,
-   zlib,
-@@ -26,7 +26,6 @@
-   maxCudaVersion,
- }:
- assert useCudatoolkitRunfile || (libcublas != null); let
--  inherit (backendStdenv) cc;
-   inherit (lib) lists strings trivial versions;
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index 2a6f144d862f..9d0265a9ce88 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -25,7 +25,7 @@
+   builtins.head optLevels
+ , faiss # To run demos in the tests
+ , runCommand
+-}:
++}@inputs:
  
-   # majorMinorPatch :: String -> String
-@@ -63,7 +62,10 @@ in
+ assert cudaSupport -> nvidia-thrust.cudaSupport;
  
-     # Used by autoPatchelfHook
-     buildInputs = [
--      cc.cc.lib # libstdc++
-+      # Note this libstdc++ isn't from the (possibly older) nvcc-compatible
-+      # stdenv, but from the (newer) stdenv that the rest of nixpkgs uses
-+      stdenv.cc.cc.lib
+@@ -33,9 +33,11 @@ let
+   pname = "faiss";
+   version = "1.7.2";
+ 
+-  inherit (cudaPackages) cudaFlags;
++  inherit (cudaPackages) cudaFlags backendStdenv;
+   inherit (cudaFlags) cudaCapabilities dropDot;
+ 
++  stdenv = if cudaSupport then backendStdenv else inputs.stdenv;
 +
-       zlib
-       cudatoolkit_root
-     ];
+   cudaJoined = symlinkJoin {
+     name = "cuda-packages-unsplit";
+     paths = with cudaPackages; [
