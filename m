@@ -1,18 +1,27 @@
-From: "stepech" <stepech@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 2.3.0 -> 3.0.21
-Date: Tue, 28 Mar 2023 22:31:36 +0000
-Message-ID: <223647.c1487686852@nixpkgs.nixlore.dev>
-In-Reply-To: <223647@nixpkgs.nixlore.dev>
-References: <223647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: obtain commit hash through `git rev-parse HEAD`
+Date: Tue, 28 Mar 2023 22:31:50 +0000
+Message-ID: <223648.rc1151213886@nixpkgs.nixlore.dev>
+In-Reply-To: <223648.patch.81220956c198@nixpkgs.nixlore.dev>
+References: <223648@nixpkgs.nixlore.dev> <223648.patch.81220956c198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223647#issuecomment-1487686852
-X-GitHub-Login: stepech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223648#discussion_r1151213886
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand the issue.
-Similar PR was merged 10 hours ago in #221297 where the build works, etc. and it is now [being propagated](https://nixpk.gs/pr-tracker.html?pr=221297) to unstable branch. You can either switch to unstable for this package, or if you think it's worth backporting, you can create backport PR to release-21-11 branch
+> diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+> @@ -18,30 +19,23 @@
+> [...]
+> +  version = "1.25.1";
+>    bazel = bazel_5;
+>    src = fetchFromGitHub {
+>      owner = "envoyproxy";
+>      repo = "envoy";
+> -    inherit (srcVer) rev;
+> +    rev = "v${version}";
+>      sha256 = "sha256-qA3+bta2vXGtAYX3mg+CmSIEitk4576JQB/QLPsj9Vc=";
 
-Sorry, I think I misunderstood your issue, don't mind this comment
+ℹ️ This hash is still the same after this change
