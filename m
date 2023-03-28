@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluespec: 2022.1 -> 2023.1
-Date: Tue, 28 Mar 2023 11:30:55 +0000
-Message-ID: <222815.merged.1680003055@nixpkgs.nixlore.dev>
-In-Reply-To: <222815@nixpkgs.nixlore.dev>
-References: <222815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.30.5 -> 0.30.7
+Date: Tue, 28 Mar 2023 11:53:49 +0000
+Message-ID: <222889.r1360879062@nixpkgs.nixlore.dev>
+In-Reply-To: <222889@nixpkgs.nixlore.dev>
+References: <222889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222815
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222889#pullrequestreview-1360879062
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 236410c7a63fd2d521c72094ceff39523900aaa2.
+Approved.
+
+Tested locally, works fine :)
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>
