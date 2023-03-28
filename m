@@ -1,38 +1,50 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firectl: unstable-2022-07-12 -> 0.2.0
-Date: Tue, 28 Mar 2023 11:07:51 +0000
-Message-ID: <223556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firectl: unstable-2022-07-12 -> 0.2.0
+Date: Tue, 28 Mar 2023 11:07:52 +0000
+Message-ID: <223556.patch.85613c34bb80@nixpkgs.nixlore.dev>
+In-Reply-To: <223556@nixpkgs.nixlore.dev>
+References: <223556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223556/commits/85613c34bb80eff6fcfadb86ab1dda5a1707a293
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223556
-base-commit: 98f3b08f58ff125ef02d55cd52a83f44f245f2ea
+ .../virtualization/firectl/default.nix            | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/firectl/default.nix b/pkgs/applications/virtualization/firectl/default.nix
+index 64c933a5d325..66ab59e58bd8 100644
+--- a/pkgs/applications/virtualization/firectl/default.nix
++++ b/pkgs/applications/virtualization/firectl/default.nix
+@@ -1,19 +1,20 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
+ 
+ buildGoModule rec {
+   pname = "firectl";
+-  # The latest upstream 0.1.0 is incompatible with firecracker
+-  # v0.1.0. See issue: https://github.com/firecracker-microvm/firectl/issues/82
+-  version = "unstable-2022-07-12";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "firecracker-microvm";
+     repo = pname;
+-    rev = "ec72798240c0561dea8341d828e8c72bb0cc36c5";
+-    sha256 = "sha256-RAl1DaeMR7eYYwqVAvm6nib5gEGaM/t7TR8u1IpqOIM=";
++    rev = "v${version}";
++    hash = "sha256-3MNNgFRq4goWdHFyqWNMAl2K0eKfd03BF05i82FIzNE=";
+   };
+ 
+-  vendorSha256 = "sha256-dXAJOifRtzcTyGzUTFu9+daGAlL/5dQSwcjerkZDuKA=";
++  vendorHash = "sha256-rD+QCQKgCZU5ktItV8NYqoyQPR7lk8sutvJwSJxFfZQ=";
+ 
+   doCheck = false;
+ 
