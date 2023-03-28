@@ -1,21 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tfupdate: init at 0.6.7
-Date: Tue, 28 Mar 2023 19:58:32 +0000
-Message-ID: <222288.r1361818126@nixpkgs.nixlore.dev>
-In-Reply-To: <222288@nixpkgs.nixlore.dev>
-References: <222288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
+Date: Tue, 28 Mar 2023 20:36:48 +0000
+Message-ID: <222524.rc1151126610@nixpkgs.nixlore.dev>
+In-Reply-To: <222524@nixpkgs.nixlore.dev>
+References: <222524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222288#pullrequestreview-1361818126
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151126610
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
+> @@ -1,17 +1,22 @@
+> [...]
+>  
+> -  inherit (dune_2) src version patches;
+> +  inherit (dune_3) src version patches;
+>  
+> -  duneVersion = "2";
+> +  # This fixes finding csexp
+> +  postPatch = ''
+> +    rm -rf ./vendor
 
-In the future, could you fill out the PR template? It helps to know how you've tested your package and what platforms you've tested it on, as well as getting a basic description of what package you're adding
-
-Aside from that, this looks good to me though. Thank you!
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+I don't think this is correct. We should always use the vendored version for Dune libraries. While there is no circular depndency here, it could be the case that the vendored library differs from the one packaged here.
