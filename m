@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pytaglib: 1.5.0-1 -> 2.0.0
-Date: Tue, 28 Mar 2023 01:49:42 +0000
-Message-ID: <223474.patch.45615f788d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pytaglib: add changelog to meta
+Date: Tue, 28 Mar 2023 01:49:43 +0000
+Message-ID: <223474.patch.c26e9c8ee2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <223474@nixpkgs.nixlore.dev>
 References: <223474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223474/commits/45615f788d42bb238fcd3ff2befc60bed292f6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223474/commits/c26e9c8ee2e8fcc98a6f8cfaadc0831d40698a05
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytaglib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytaglib/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
-index 909dad99fb8f..b8810a874bae 100644
+index b8810a874bae..6540171acd32 100644
 --- a/pkgs/development/python-modules/pytaglib/default.nix
 +++ b/pkgs/development/python-modules/pytaglib/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pytaglib";
--  version = "1.5.0-1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
      owner = "supermihi";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "1nssiqzlzvzdd3pc5xd1qwgwgkyazynmq8qiljz0dhy0c8j6mkfp";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-CEpyRxC9d7EuxupMQaX7WUCZ7lhyE6LhQY7Koe0NJ1A=";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-CEpyRxC9d7EuxupMQaX7WUCZ7lhyE6LhQY7Koe0NJ1A=";
++    hash = "sha256-CEpyRxC9d7EuxupMQaX7WUCZ7lhyE6LhQY7Koe0NJ1A=";
    };
  
    buildInputs = [
+@@ -26,11 +26,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "taglib" ];
++  pythonImportsCheck = [
++    "taglib"
++  ];
+ 
+   meta = with lib; {
+     description = "Python bindings for the Taglib audio metadata library";
+     homepage = "https://github.com/supermihi/pytaglib";
++    changelog = "https://github.com/supermihi/pytaglib/blob/v${version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ mrkkrp ];
+   };
