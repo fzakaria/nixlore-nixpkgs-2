@@ -1,64 +1,121 @@
 From: "simeplejack-src" <44681794+simplejack-src@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xfce4-panel: Allow embedding plugins in derivation.
-Date: Tue, 28 Mar 2023 19:02:46 +0000
-Message-ID: <223616.patch.2926fb98af78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xfce4-panel: 4.18.2 -> 4.19.0 libxfce4windowing: init at 4.19.1
+Date: Tue, 28 Mar 2023 19:02:47 +0000
+Message-ID: <223616.patch.20b3aeb6c20a@nixpkgs.nixlore.dev>
 In-Reply-To: <223616@nixpkgs.nixlore.dev>
 References: <223616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223616/commits/2926fb98af7853569b20d314b7c84795ed72e2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223616/commits/20b3aeb6c20ad184c2034d068c271ae8260ebaa2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change allows xfce4-panel plugins to be embedded in the xfce4-panel derivation and be subesquently found when the xfce4-panel program is launched. This allows xfce4-panel plugins to be used outside of a NixOS system configuration (i.e. non-NixOS systems, home-manger, etc.). This is a non-breaking change (NixOS users continue to specify their plugins as usual).
+Update xfce4-panel to 4.19.0, libxfce4windowing is a new dependency (along with gtk-layer-shell).
 ---
- .../xfce/core/xfce4-panel/default.nix         | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ .../xfce/core/libxfce4windowing/default.nix   | 40 +++++++++++++++++++
+ .../xfce/core/xfce4-panel/default.nix         |  9 ++++-
+ pkgs/desktops/xfce/default.nix                |  2 +
+ 3 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/desktops/xfce/core/libxfce4windowing/default.nix
 
+diff --git a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+new file mode 100644
+index 000000000000..e576eff82455
+--- /dev/null
++++ b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, mkXfceDerivation
++, gobject-introspection
++, gtk3
++, gdk-pixbuf
++, libwnck
++, wayland
++, wayland-protocols
++, wayland-scanner}:
++
++mkXfceDerivation {
++  category = "xfce";
++  pname = "libxfce4windowing";
++  version = "4.19.1";
++
++  sha256 = "sha256-vxdNHDVWBKuyU7JBbjRAsojbwwwl1y5eUSDzJSvUAqw=";
++
++  nativeBuildInputs = [
++    gobject-introspection
++    wayland
++    wayland-protocols
++    wayland-scanner
++  ];
++
++  buildInputs =  [ gtk3 gdk-pixbuf libwnck ];
++
++  configureFlags = [
++    "--with-vendor-info='NixOS'"
++  ];
++
++  meta = with lib; {
++    description = ''
++      An abstraction library that attempts to present windowing concepts
++      (screens, toplevel windows, workspaces, etc.) in a
++      windowing-system-independent manner.
++    '';
++    license = with licenses; [ lgpl21Plus ];
++    maintainers = with maintainers; [ ] ++ teams.xfce.members;
++  };
++}
 diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
-index c5489cc88022..ad14e1afadfa 100644
+index ad14e1afadfa..704ad15cac94 100644
 --- a/pkgs/desktops/xfce/core/xfce4-panel/default.nix
 +++ b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
-@@ -11,8 +11,17 @@
+@@ -11,6 +11,8 @@
  , tzdata
  , vala
  , xfconf
-+, isNixOS ? true
-+, lndir
-+, embedPlugins ? []
- }:
- 
-+assert lib.assertMsg (if isNixOS
-+                      then (embedPlugins == [])
-+                      else true) ''
-+  NixOS does not embed xfce4-panel plugins (use systemPackages instead)
-+'';
-+
++, libxfce4windowing
++, gtk-layer-shell
+ , isNixOS ? true
+ , lndir
+ , embedPlugins ? []
+@@ -25,9 +27,9 @@ assert lib.assertMsg (if isNixOS
  mkXfceDerivation {
    category = "xfce";
    pname = "xfce4-panel";
-@@ -40,13 +49,21 @@ mkXfceDerivation {
-     libxfce4util
+-  version = "4.18.2";
++  version = "4.19.0";
+ 
+-  sha256 = "sha256-kqc+5pClmAPEkyNWKj4uPgwFFKBDWrwFHqRDWjYrwa4=";
++  sha256 = "sha256-fm3xLNc53QY1H93hOJp5tEPXiP1ZL+a/yQ7p3zTgI58=";
+ 
+   nativeBuildInputs = [
+     gobject-introspection
+@@ -42,11 +44,14 @@ mkXfceDerivation {
+     libwnck
+     xfconf
+     tzdata
++    libxfce4windowing
++    gtk-layer-shell
    ];
  
--  patches = [ ./xfce4-panel-datadir.patch ];
-+  patches = lib.optional isNixOS [ ./xfce4-panel-datadir.patch ];
+   propagatedBuildInputs = [
+     gtk3
+     libxfce4util
++    libxfce4windowing
+   ];
  
-   postPatch = ''
-     substituteInPlace plugins/clock/clock.c \
-        --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
-   '';
+   patches = lib.optional isNixOS [ ./xfce4-panel-datadir.patch ];
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 5dc21338a72c..0aff15c7bd8f 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -39,6 +39,8 @@ makeScopeWithSplicing
  
-+  inherit embedPlugins;
-+  passAsFile = [ "embedPlugins" ];
-+  postInstall = lib.optionalString (embedPlugins != []) ''
-+    for p in $(cat "$embedPluginsPath"); do
-+      ${lndir}/bin/lndir "$p" "$out"
-+    done 2>&1
-+  '';
+       libxfce4util = callPackage ./core/libxfce4util { };
+ 
++      libxfce4windowing = callPackage ./core/libxfce4windowing { };
 +
-   meta = with lib; {
-     description = "Panel for the Xfce desktop environment";
-     maintainers = with maintainers; [ ] ++ teams.xfce.members;
+       thunar = callPackage ./core/thunar {
+         thunarPlugins = [ ];
+       };
