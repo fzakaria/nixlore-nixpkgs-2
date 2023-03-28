@@ -1,80 +1,41 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Using both virtualisation.docker.rootless.enable and virtualisation.docker.enableNvidia fails
-Date: Tue, 28 Mar 2023 09:19:43 +0000
-Message-ID: <223538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5: 5.0.22 -> 5.0.23
+Date: Tue, 28 Mar 2023 09:21:38 +0000
+Message-ID: <223539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223538
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223539
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/fcitx/fcitx5/compare/5.0.22...5.0.23
 
-I am trying to use an Nvidia GPU in a rootless docker install.
-This seems possible as per https://github.com/NVIDIA/nvidia-docker/issues/1155.
+Release note: https://groups.google.com/g/fcitx-announce/c/Y-emd_4H4ZA
+###### Description of changes
 
-### Steps To Reproduce
+###### Things done
 
-Steps to reproduce the behavior:
-1. ensure `virtualisation.docker.rootless.enable = true;` and `virtualisation.docker.enableNvidia = true;`
-2. `nixos-rebuild switch ...`
-3. `docker run --runtime=nvidia --rm nvidia/cuda:10.0-base nvidia-smi` fails
-
-### Expected behavior
-
-Currently this feature seems available if `cgroups` are disabled in `/etc/nvidia-container-runtime/config.toml` (with `no-cgroups = true`), I expected that https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/applications/virtualization/nvidia-container-runtime/default.nix would set this option.
-
-### Screenshots
-
-```console
-❯ docker run --runtime=nvidia --rm nvidia/cuda:10.0-base nvidia-smi
-docker: Error response from daemon: Unknown runtime specified nvidia.
-See 'docker run --help'.
-
-❯ sudo docker run --runtime=nvidia --rm nvidia/cuda:10.0-base nvidia-smi
-Tue Mar 28 09:07:42 2023
-+-----------------------------------------------------------------------------+
-| NVIDIA-SMI 525.89.02    Driver Version: 525.89.02    CUDA Version: 12.0     |
-|-------------------------------+----------------------+----------------------+
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  NVIDIA GeForce ...  Off  | 00000000:01:00.0 Off |                  N/A |
-| N/A   42C    P8     3W /  35W |      4MiB /  4096MiB |      0%      Default |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-
-+-----------------------------------------------------------------------------+
-| Processes:                                                                  |
-|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
-|        ID   ID                                                   Usage      |
-|=============================================================================|
-+-----------------------------------------------------------------------------+
-```
-
-### Additional context
-
-I have tried to add the `no-cgroups` option through a flake overlay to modify the `nvidia-container-runtime` `postinstall` behavior but I am not proficient enough in Nix flakes to make this work.
-
-### Notify maintainers
-
-@lovesegfault
-@zowoq
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.20, NixOS, 23.05 (Stoat), 23.05.20230319.812b74c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223538
+GitHub: https://github.com/NixOS/nixpkgs/pull/223539
+base-commit: 147d90b84d4d69df7ab4a94eaa83794158995b1f
