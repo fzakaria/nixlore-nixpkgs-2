@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] python3Packages.cairosvg: apply patch for CVE-2023-27586
-Date: Tue, 28 Mar 2023 19:49:17 +0000
-Message-ID: <223623.r1361805803@nixpkgs.nixlore.dev>
-In-Reply-To: <223623@nixpkgs.nixlore.dev>
-References: <223623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/x11: set XKB_CONFIG_ROOT from config
+Date: Tue, 28 Mar 2023 19:51:02 +0000
+Message-ID: <223605.r1361808080@nixpkgs.nixlore.dev>
+In-Reply-To: <223605@nixpkgs.nixlore.dev>
+References: <223605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223623#pullrequestreview-1361805803
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223605#pullrequestreview-1361808080
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
