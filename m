@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.39 -> 0.0.41
-Date: Tue, 28 Mar 2023 03:10:24 +0000
-Message-ID: <223481.patch.19746a83aa3b@nixpkgs.nixlore.dev>
-In-Reply-To: <223481@nixpkgs.nixlore.dev>
-References: <223481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-03-28
+Date: Tue, 28 Mar 2023 03:12:12 +0000
+Message-ID: <223482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223481/commits/19746a83aa3b3936fbb2e55fd53c7408bfec1da9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223482
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 804deb10eb8c..b7becb715bc8 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.25";
--    ptb = "0.0.39";
-+    ptb = "0.0.41";
-     canary = "0.0.150";
-   } else {
-     stable = "0.0.273";
-@@ -18,7 +18,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        sha256 = "LoDg3iwK18rDszU/dQEK0/J8DIxrqydsfflZo8IARks=";
-+        sha256 = "AhiZXgkXG/lroG7XAgcvJ7r5PSvzMFhamsxB1cXJOak=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+https://github.com/NixOS/nixpkgs/actions/runs/4538814108
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223482
+base-commit: ca46c51067ede8a3e257b5b818fb1315a6579ff8
