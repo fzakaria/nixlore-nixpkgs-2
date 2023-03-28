@@ -1,23 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: remove poppler_gi variant
-Date: Tue, 28 Mar 2023 13:50:43 +0000
-Message-ID: <223577.rc1150649628@nixpkgs.nixlore.dev>
-In-Reply-To: <223577.patch.4fbffe0a9f09@nixpkgs.nixlore.dev>
-References: <223577@nixpkgs.nixlore.dev> <223577.patch.4fbffe0a9f09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.68.1 -> 1.68.2
+Date: Tue, 28 Mar 2023 13:53:13 +0000
+Message-ID: <223573.rc1150654311@nixpkgs.nixlore.dev>
+In-Reply-To: <223573.patch.6d1ac5ecad4e@nixpkgs.nixlore.dev>
+References: <223573@nixpkgs.nixlore.dev> <223573.patch.6d1ac5ecad4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223577#discussion_r1150649628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223573#discussion_r1150654311
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -114019,7 +114019,7 @@ self: {
->    "gi-poppler" = callPackage
->      ({ mkDerivation, base, bytestring, Cabal, containers, gi-cairo
->       , gi-gio, gi-glib, gi-gobject, haskell-gi, haskell-gi-base
-> -     , haskell-gi-overloading, poppler_gi, text, transformers
-> +     , haskell-gi-overloading, poppler, text, transformers
+> diff --git a/pkgs/development/compilers/rust/1_68.nix b/pkgs/development/compilers/rust/1_68.nix
+> @@ -17,12 +17,11 @@
+>  , makeRustPlatform
+>  , llvmPackages_11
+>  , llvmPackages_15, llvm_15
+> -, fetchpatch
 
-@NixOS/haskell does this need some update in the tooling?
+Could we move this to a separate commit?
