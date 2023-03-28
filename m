@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpbench: init at 1.2.10
-Date: Tue, 28 Mar 2023 09:17:49 +0000
-Message-ID: <223365.rc1150284911@nixpkgs.nixlore.dev>
-In-Reply-To: <223365.rc1150282576@nixpkgs.nixlore.dev>
-References: <223365@nixpkgs.nixlore.dev> <223365.rc1150282576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt-cli: init at 0.6.0-beta
+Date: Tue, 28 Mar 2023 09:18:02 +0000
+Message-ID: <223502.c1486503498@nixpkgs.nixlore.dev>
+In-Reply-To: <223502@nixpkgs.nixlore.dev>
+References: <223502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365#discussion_r1150284911
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223502#issuecomment-1486503498
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/phpbench/default.nix b/pkgs/development/tools/misc/phpbench/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchurl, makeBinaryWrapper, lib, php80 }:
+> Maybe change the name from `chatgpt` to `chatgpt-cli` as to not raise any confusion that this could be something official by OpenAI.
 
-`php81`  is throwing deprecations.
+OK, thanks for your suggestion, it's been modified
