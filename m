@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: 3.0.18 -> 3.0.21
-Date: Tue, 28 Mar 2023 12:25:49 +0000
-Message-ID: <221297.merged.1680006349@nixpkgs.nixlore.dev>
-In-Reply-To: <221297@nixpkgs.nixlore.dev>
-References: <221297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
+Date: Tue, 28 Mar 2023 12:42:05 +0000
+Message-ID: <221229.c1486817790@nixpkgs.nixlore.dev>
+In-Reply-To: <221229@nixpkgs.nixlore.dev>
+References: <221229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1486817790
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1625c828842c926053bd781c713c1e488f47d76b.
+Leave as is. As soon as the dep is unbroken, Anki should either build and work fine or we mark it as broken.
