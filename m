@@ -1,27 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: first-class PROXY protocol support
-Date: Mon, 27 Mar 2023 16:30:12 +0000
-Message-ID: <213510.rc1149505298@nixpkgs.nixlore.dev>
-In-Reply-To: <213510.rc1149501044@nixpkgs.nixlore.dev>
-References: <213510@nixpkgs.nixlore.dev> <213510.rc1149501044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-ffi: init at 0.9.2 and make possible to build Apache mod_tls with it
+Date: Tue, 28 Mar 2023 12:41:00 +0000
+Message-ID: <213168.rc1150545686@nixpkgs.nixlore.dev>
+In-Reply-To: <213168.rc1148652418@nixpkgs.nixlore.dev>
+References: <213168@nixpkgs.nixlore.dev> <213168.rc1148652418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213510#discussion_r1149505298
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213168#discussion_r1150545686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -290,24 +290,43 @@ let
-> [...]
-> -        listenString = { addr, port, ssl, extraParameters ? [], ... }:
-> +        listenString = { addr, port, ssl, proxyProtocol ? false, extraParameters ? [], ... }:
->            (if ssl && vhost.http3 then "
->            # UDP listener for **QUIC+HTTP/3
->            listen ${addr}:${toString port} http3 "
->            + optionalString vhost.default "default_server "
->            + optionalString vhost.reuseport "reuseport "
-> +          + optionalString proxyProtocol "proxy_protocol "
+> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+> @@ -2,6 +2,7 @@
+>  , nixosTests
+>  , proxySupport ? true
+>  , sslSupport ? true, openssl
+> +, tlsSupport ? false, rustls-ffi, Foundation
 
-Yeah, I will fix this PR once yours land in master :P. Thank you for the reminder.
+Hmmm, I see. Renaming to modTlsSupport seems like a good option.
