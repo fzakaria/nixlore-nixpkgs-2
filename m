@@ -1,44 +1,48 @@
-From: "ajs124" <git@ajs124.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/66] tzdata: 2023a -> 2023b
-Date: Tue, 28 Mar 2023 16:52:29 +0000
-Message-ID: <223595.patch.5d77d53a048e@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/66] libmicrohttpd: Apply patch for CVE-2023-27371
+Date: Tue, 28 Mar 2023 16:52:30 +0000
+Message-ID: <223595.patch.b8dafaad6e63@nixpkgs.nixlore.dev>
 In-Reply-To: <223595@nixpkgs.nixlore.dev>
 References: <223595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223595/commits/5d77d53a048efc4b55ef2e12aaef4963b2f515ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223595/commits/b8dafaad6e638164eb2fbbad13f30d3248928905
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mm.icann.org/pipermail/tz-announce/2023-March/000078.html
-(cherry picked from commit f0c809adfd6635c1ddace0ea259127c137cd1a9e)
+https://lists.gnu.org/archive/html/libmicrohttpd/2023-02/msg00000.html
+(cherry picked from commit e31ac7227e68934c80a8219c8f617d66539241d0)
 ---
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/libraries/libmicrohttpd/generic.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index cde31c3a2e8f..68edd93fc98c 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/libraries/libmicrohttpd/generic.nix b/pkgs/development/libraries/libmicrohttpd/generic.nix
+index 0af066c71238..d5bc619e9042 100644
+--- a/pkgs/development/libraries/libmicrohttpd/generic.nix
++++ b/pkgs/development/libraries/libmicrohttpd/generic.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, libgcrypt, curl, gnutls, pkg-config, libiconv, libintl, version, src, meta ? {} }:
++{ lib, stdenv, libgcrypt, curl, gnutls, pkg-config, libiconv, libintl, version, src, meta ? {}, fetchpatch }:
  
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2023a";
-+  version = "2023b";
+ let
+   meta_ = meta;
+@@ -8,6 +8,17 @@ stdenv.mkDerivation rec {
+   pname = "libmicrohttpd";
+   inherit version src;
  
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--      hash = "sha256-oqJ+23r1o4TPzv2une+tan7SPz8s/a89U5TB6CmXELw=";
-+      hash = "sha256-m3j9Jk+VYR/ph6lXIUVs1arJ9V5pFb5KnKKZe8fODmw=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--      hash = "sha256-bczNJqE6S3HFPlc6C/MrmN5GeqMxa4Lf0l//22yfxGo=";
-+      hash = "sha256-EVSC47pm3LZRyI8s2nnFcQNqz5tjhzF41qBELNO+E9I=";
-     })
-   ];
- 
++  patches = lib.optionals (lib.versionOlder version "0.9.76") [
++    (fetchpatch {
++      name = "CVE-2023-27371.patch";
++      url = "https://git.gnunet.org/libmicrohttpd.git/patch/?id=e0754d1638c602382384f1eface30854b1defeec";
++      hash = "sha256-vzrq9HPysGpc13rFEk6zLPgpUqp/ST4q/Wp30Dam97k=";
++      excludes = [
++        "ChangeLog"
++      ];
++    })
++  ];
++
+   outputs = [ "out" "dev" "devdoc" "info" ];
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libgcrypt curl gnutls libiconv libintl ];
