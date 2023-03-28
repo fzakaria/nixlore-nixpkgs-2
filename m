@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] partition-manager: add indication for the nix option
-Date: Tue, 28 Mar 2023 13:22:42 +0000
-Message-ID: <222397.rc1150605479@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2023 13:23:20 +0000
+Message-ID: <222397.rc1150606332@nixpkgs.nixlore.dev>
 In-Reply-To: <222397.patch.00afa18aff64@nixpkgs.nixlore.dev>
 References: <222397@nixpkgs.nixlore.dev> <222397.patch.00afa18aff64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222397#discussion_r1150605479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222397#discussion_r1150606332
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,10 @@ Content-Transfer-Encoding: 8bit
 >      description = "KDE Partition Manager";
 > +    longDescription = ''
 > +      KDE Partition Manager is a utility to help you manage the disks, partitions, and file systems on your computer. It allows you to easily create, copy, move, delete, back up, restore, and resize them without losing data. It supports a large number of file systems, including ext2/3/4, btrfs, reiserfs, NTFS, FAT16/32, JFS, XFS and more.
+> +
+> +      To install on NixOS, please use the option `programs.partition-manager.enable = true`.
 
 ```suggestion
-      KDE Partition Manager is a utility to help you manage the disks, partitions, and file systems on your computer.
-      It allows you to easily create, copy, move, delete, back up, restore, and resize them without losing data.
-      It supports a large number of file systems, including ext2/3/4, btrfs, reiserfs, NTFS, FAT16/32, JFS, XFS and more.
+      To install on NixOS, use the option `programs.partition-manager.enable = true`.
 ```
+we should stronger indicate that this must be done otherwise things are not working
