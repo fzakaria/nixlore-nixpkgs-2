@@ -1,46 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cairosvg: apply patch for CVE-2023-27586
-Date: Tue, 28 Mar 2023 19:28:57 +0000
-Message-ID: <223623.patch.76ccb80b90f4@nixpkgs.nixlore.dev>
-In-Reply-To: <223623@nixpkgs.nixlore.dev>
-References: <223623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: make desktop icon themable
+Date: Tue, 28 Mar 2023 19:47:48 +0000
+Message-ID: <223624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223623/commits/76ccb80b90f40b7dee8d5ac4c338d5f30e870d8b
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223624
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kozea/CairoSVG/security/advisories/GHSA-rwmf-w63j-p7gv
----
- pkgs/development/python-modules/cairosvg/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index df6600e3faac..5f0dc1c9dd67 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , isPy3k
- , cairocffi
- , cssselect2
-@@ -20,6 +21,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-sLmSnPXboAUXjXRqgDb88AJVUPSYylTbYYczIjhHg7w=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-27586.patch";
-+      url = "https://github.com/Kozea/CairoSVG/commit/12d31c653c0254fa9d9853f66b04ea46e7397255.patch";
-+      hash = "sha256-6ElTepPjEmhbv59jkzTnw+qhY7JlqS/lToIzZtfkh08=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
- 
-   propagatedNativeBuildInputs = [ cairocffi ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+The hard-coded icon in the desktop file made it hard to override the icon on a per-user basis. Now it can be themed with ease.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223624
+base-commit: 2345d940988cbf48ba3909c7ae5f299f1a7556b7
