@@ -1,23 +1,20 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woob: remove unused dependencies
-Date: Tue, 28 Mar 2023 12:39:19 +0000
-Message-ID: <223568.c1486813981@nixpkgs.nixlore.dev>
-In-Reply-To: <223568@nixpkgs.nixlore.dev>
-References: <223568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] microsoft-edge: 107.0.1418.52 -> 111.0.1661.44
+Date: Tue, 28 Mar 2023 12:43:27 +0000
+Message-ID: <223570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223568#issuecomment-1486813981
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223570
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #218037.
 
-  5 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- kmymoney
-- python310Packages.woob
-- python310Packages.woob.dist
-- python311Packages.woob
-- python311Packages.woob.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223570
+base-commit: f40ef8be0e2aeacf6e6bfd4654a1ac88ebe9dc1f
