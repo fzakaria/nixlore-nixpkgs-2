@@ -1,40 +1,31 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "Joshua Trees" <me@jtrees.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: make desktop icon themable
-Date: Tue, 28 Mar 2023 19:47:48 +0000
-Message-ID: <223624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: make desktop icon themable
+Date: Tue, 28 Mar 2023 19:47:49 +0000
+Message-ID: <223624.patch.c178a2a120a7@nixpkgs.nixlore.dev>
+In-Reply-To: <223624@nixpkgs.nixlore.dev>
+References: <223624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223624/commits/c178a2a120a7e8fadf6a4ad9469d140f9ffd3550
 X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-The hard-coded icon in the desktop file made it hard to override the icon on a per-user basis. Now it can be themed with ease.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223624
-base-commit: 2345d940988cbf48ba3909c7ae5f299f1a7556b7
+ .../networking/instant-messengers/slack/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index f524dec3ef1e..57892ba31d46 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -177,7 +177,7 @@ let
+       # Fix the desktop link
+       substituteInPlace $out/share/applications/slack.desktop \
+         --replace /usr/bin/ $out/bin/ \
+-        --replace /usr/share/ $out/share/ \
++        --replace /usr/share/pixmaps/slack.png slack \
+         --replace bin/slack "bin/slack -s"
+ 
+       runHook postInstall
