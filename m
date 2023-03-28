@@ -1,32 +1,39 @@
 From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] zabbix40: 4.0.37 -> 4.0.44
-Date: Tue, 28 Mar 2023 15:52:09 +0000
-Message-ID: <223592.patch.34eb88e5c234@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] zabbix: agent2 is not supported for v4
+Date: Tue, 28 Mar 2023 15:52:10 +0000
+Message-ID: <223592.patch.ed513f71d7d5@nixpkgs.nixlore.dev>
 In-Reply-To: <223592@nixpkgs.nixlore.dev>
 References: <223592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223592/commits/34eb88e5c23454eb8b707e63a2c77277b8764c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223592/commits/ed513f71d7d54de71ecf58f95eacc5eb1963256f
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 0d68a20b8253..c36cd1487e70 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -12,7 +12,7 @@ generic: {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bef39c0d7c1..a7e32c4f9781 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24615,7 +24615,6 @@ with pkgs;
+ 
+   zabbixFor = version: rec {
+     agent = (callPackages ../servers/monitoring/zabbix/agent.nix {}).${version};
+-    agent2 = (callPackages ../servers/monitoring/zabbix/agent2.nix {}).${version};
+     proxy-mysql = (callPackages ../servers/monitoring/zabbix/proxy.nix { mysqlSupport = true; }).${version};
+     proxy-pgsql = (callPackages ../servers/monitoring/zabbix/proxy.nix { postgresqlSupport = true; }).${version};
+     proxy-sqlite = (callPackages ../servers/monitoring/zabbix/proxy.nix { sqliteSupport = true; }).${version};
+@@ -24625,6 +24624,8 @@ with pkgs;
+ 
+     # backwards compatibility
+     server = server-pgsql;
++  } // lib.optionalAttrs ( version != "v40" ) {  # agent2 is not supported in v4
++    agent2 = (callPackages ../servers/monitoring/zabbix/agent2.nix {}).${version};
    };
  
-   v40 = generic {
--    version = "4.0.37";
--    sha256 = "sha256-Wuexl8I2zA63jyTRDe8bMSP++imwSOxc4LEdUnH8jps=";
-+    version = "4.0.44";
-+    sha256 = "sha256-qB3hSHnPffenBC6gv/QQXJuVpj4/oN4/jt/O6QmiX+c=";
-   };
- }
+   zabbix60 = recurseIntoAttrs (zabbixFor "v60");
