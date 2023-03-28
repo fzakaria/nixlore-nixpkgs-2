@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 23-03-21-2 -> 23-03-28
-Date: Tue, 28 Mar 2023 13:21:55 +0000
-Message-ID: <223541.r1361059221@nixpkgs.nixlore.dev>
-In-Reply-To: <223541@nixpkgs.nixlore.dev>
-References: <223541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gst-plugins-base: enable graphene and re-enable gstgl on aarch64-darwin
+Date: Tue, 28 Mar 2023 13:25:22 +0000
+Message-ID: <223248.c1486884562@nixpkgs.nixlore.dev>
+In-Reply-To: <223248@nixpkgs.nixlore.dev>
+References: <223248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223541#pullrequestreview-1361059221
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223248#issuecomment-1486884562
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Is there a PR/issue for the SDK bump you can link to? Is it currently in staging?
 
-please remove `postPatch` since it is outdated
+It'll still be a while, it's been in progress for a long time. See #101229 and it seems there was a recently opened one #222717
