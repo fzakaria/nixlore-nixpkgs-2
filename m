@@ -1,16 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: 0.5.4 -> 0.6.0
-Date: Tue, 28 Mar 2023 21:39:35 +0000
-Message-ID: <223068.c1487628617@nixpkgs.nixlore.dev>
-In-Reply-To: <223068@nixpkgs.nixlore.dev>
-References: <223068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aeolus: Add stops file to fix the UI
+Date: Tue, 28 Mar 2023 21:39:39 +0000
+Message-ID: <223089.c1487628673@nixpkgs.nixlore.dev>
+In-Reply-To: <223089@nixpkgs.nixlore.dev>
+References: <223089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223068#issuecomment-1487628617
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223089#issuecomment-1487628673
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nanovna-saver
-(not sure whether this would show the issue - let's see)
+I would like to propose some changes, mostly stylistic, but too many to provide in comments of this PR. Please see #223636
