@@ -1,15 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.jax` build failure on x86_64-linux as of `b7a30876`
-Date: Tue, 28 Mar 2023 14:13:03 +0000
-Message-ID: <221739.c1486974797@nixpkgs.nixlore.dev>
-In-Reply-To: <221739@nixpkgs.nixlore.dev>
-References: <221739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add runtime file to etc/xdg/nvim
+Date: Tue, 28 Mar 2023 15:13:29 +0000
+Message-ID: <221832.rc1150780551@nixpkgs.nixlore.dev>
+In-Reply-To: <221832.rc1141358813@nixpkgs.nixlore.dev>
+References: <221832@nixpkgs.nixlore.dev> <221832.rc1141358813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221739#issuecomment-1486974797
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221832#discussion_r1150780551
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/220341
+> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+> @@ -169,9 +169,9 @@ in {
+> [...]
+>        configure = cfg.configure // {
+>  
+> -        customRC = (cfg.configure.customRC or "") + ''
+> -          set runtimepath^=${runtime}/etc
+> -        '';
+> +        customRC = ''
+> +          set runtimepath^=${runtime}
+> +        '' + (cfg.configure.customRC or "");
+
+in general we tend to setup the rtp before running any custom code, we even wrap nvim with `-u` commands to do that. So setting the rtp earlier sounds good. Even better would be to move the runtime in a location read by default by nvim. See `:help 'runtime'` for a list. For instance writing the runtime to /etc/xdg/nvim it would be picked up automatically.
