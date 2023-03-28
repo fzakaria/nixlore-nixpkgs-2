@@ -1,47 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osv-scanner: 1.2.0 -> 1.3.1
-Date: Tue, 28 Mar 2023 20:25:26 +0000
-Message-ID: <223629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osv-scanner: 1.2.0 -> 1.3.1
+Date: Tue, 28 Mar 2023 20:25:27 +0000
+Message-ID: <223629.patch.fb1a7a47914d@nixpkgs.nixlore.dev>
+In-Reply-To: <223629@nixpkgs.nixlore.dev>
+References: <223629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223629/commits/fb1a7a47914d41099cae4e4fb6bac2d3416cee7c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/google/osv-scanner/releases/tag/v1.3.0
 https://github.com/google/osv-scanner/releases/tag/v1.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- osv-scanner
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223629
-base-commit: 642ee2373c7ecba2f7fb84de2e25af3151c154aa
+ pkgs/tools/security/osv-scanner/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/osv-scanner/default.nix b/pkgs/tools/security/osv-scanner/default.nix
+index 588370bd3a4b..4df86e487a6c 100644
+--- a/pkgs/tools/security/osv-scanner/default.nix
++++ b/pkgs/tools/security/osv-scanner/default.nix
+@@ -6,16 +6,20 @@
+ }:
+ buildGoModule rec {
+   pname = "osv-scanner";
+-  version = "1.2.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-5078mJbqiWu+Q0oOWaCJ8YUlSTRDLjmztAhtVyFlvN8=";
++    hash = "sha256-0P7mcrswWvyqv7a/jyONt/3BSim0IvQUgzjO7swTWn0=";
+   };
+ 
+-  vendorHash = "sha256-LxwP1eK88H/XsGsu8YA3ksZnYJcOr7OzqWmZDRHO5kU=";
++  vendorHash = "sha256-MMEkgGyetwMEiD242CPYh619o4bo4zj87jnl7HvS0OE=";
++
++  subPackages = [
++    "cmd/osv-scanner"
++  ];
+ 
+   ldflags = [
+     "-s"
