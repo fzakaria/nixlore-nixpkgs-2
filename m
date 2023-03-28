@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: octavePackages.image doesn't build
-Date: Thu, 23 Mar 2023 00:21:50 +0000
-Message-ID: <186928.closed.1679530910@nixpkgs.nixlore.dev>
-In-Reply-To: <186928@nixpkgs.nixlore.dev>
-References: <186928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Tue, 28 Mar 2023 13:32:08 +0000
+Message-ID: <187032.rc1150619624@nixpkgs.nixlore.dev>
+In-Reply-To: <187032.patch.5f0eee0e79eb@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev> <187032.patch.5f0eee0e79eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186928
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r1150619624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +, altair
+> +, fastapi
+> +, ffmpy
+> +, markdown-it-py
+> +, mdit-py-plugins
+> +, markupsafe
+> +#, linkify-it-py
+> +#, mdit-py-plugins
+
+please remove commented inputs
