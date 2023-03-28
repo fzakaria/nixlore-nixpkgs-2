@@ -1,95 +1,40 @@
 From: "StepBroBD" <Hi@StepBroBD.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] raycast: init at 1.48.9
-Date: Tue, 28 Mar 2023 04:55:26 +0000
-Message-ID: <223495.patch.281d7c21c8f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] raycast: 1.48.9 -> 1.49.0
+Date: Tue, 28 Mar 2023 04:55:27 +0000
+Message-ID: <223495.patch.6db14a3392f2@nixpkgs.nixlore.dev>
 In-Reply-To: <223495@nixpkgs.nixlore.dev>
 References: <223495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495/commits/281d7c21c8f64285a9bbd0d4d8d06197fcad23e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495/commits/6db14a3392f2aff688937a8ee7712a2c2aab97a7
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* raycast: init at 1.48.9, change github release url to internet archive url
-
-* raycast: adding documentation explaining the reason we are using Internet Archive URL
-
-* raycast: add lovesegfault to maintainers
-
-Co-authored-by: Bernardo Meurer <bernardo@meurer.org>
 ---
- pkgs/os-specific/darwin/raycast/default.nix | 49 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/raycast/default.nix
+ pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-new file mode 100644
-index 000000000000..6dd15fc92a11
---- /dev/null
+index 6dd15fc92a11..ea635312d1f2 100644
+--- a/pkgs/os-specific/darwin/raycast/default.nix
 +++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, undmg
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "raycast";
-+  version = "1.48.9";
-+
-+  src = fetchurl {
-+    # https://github.com/NixOS/nixpkgs/pull/223495
-+    # official download API: https://api.raycast.app/v2/download
-+    # this returns an AWS CloudFront signed URL with expiration timestamp and signature
-+    # the returned URL will always be the latest Raycast which might result in an impure derivation
-+    # the package maintainer created a repo (https://github.com/stepbrobd/raycast-overlay)
-+    # to host GitHub Actions to periodically check for updates
-+    # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
-+    url = "https://archive.org/download/raycast/raycast-${version}.dmg";
-+    sha256 = "sha256-PSK/PLIOLUrqHAvEfOVMuGojLjwrCR4Vm9okE9d/5dE=";
-+  };
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = "Raycast.app";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications/Raycast.app
-+    cp -R . $out/Applications/Raycast.app
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Control your tools with a few keystrokes";
-+    homepage = "https://raycast.app/";
-+    license = licenses.unfree;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ lovesegfault stepbrobd ];
-+    platforms = platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 452fb8108891..32d61db1ac8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36080,6 +36080,8 @@ with pkgs;
+@@ -6,7 +6,7 @@
  
-   raylib-games = callPackage ../games/raylib-games { };
+ stdenvNoCC.mkDerivation rec {
+   pname = "raycast";
+-  version = "1.48.9";
++  version = "1.49.0";
  
-+  raycast = callPackage ../os-specific/darwin/raycast { };
-+
-   redeclipse = callPackage ../games/redeclipse { };
+   src = fetchurl {
+     # https://github.com/NixOS/nixpkgs/pull/223495
+@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
+     # to host GitHub Actions to periodically check for updates
+     # and re-release the `.dmg` file to Internet Archive (https://archive.org/details/raycast)
+     url = "https://archive.org/download/raycast/raycast-${version}.dmg";
+-    sha256 = "sha256-PSK/PLIOLUrqHAvEfOVMuGojLjwrCR4Vm9okE9d/5dE=";
++    sha256 = "sha256-6j5PyzJ7g3p+5gE2CQHlZrLj5b3rLdpodl+By7xxcjo=";
+   };
  
-   rftg = callPackage ../games/rftg { };
+   dontPatch = true;
