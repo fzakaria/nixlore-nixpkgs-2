@@ -1,21 +1,23 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pleroma 2.5.1 crashes at startup
-Date: Tue, 28 Mar 2023 10:31:00 +0000
-Message-ID: <223518.c1486608468@nixpkgs.nixlore.dev>
-In-Reply-To: <223518@nixpkgs.nixlore.dev>
-References: <223518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.goodwe: 0.2.28 -> 0.2.29
+Date: Tue, 28 Mar 2023 10:31:21 +0000
+Message-ID: <223532.c1486608890@nixpkgs.nixlore.dev>
+In-Reply-To: <223532@nixpkgs.nixlore.dev>
+References: <223532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223518#issuecomment-1486608468
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223532#issuecomment-1486608890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mic92's suggestion: could you set `LD_DEBUG=libs` to figure out which libcrypt is loaded?
+Result of `nixpkgs-review pr 223532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EG:
+  5 packages built:
 
-```nix
-systemd.services.pleroma.environment.LD_DEBUG = "libs"
-```
+- home-assistant-component-tests.goodwe
+- python310Packages.goodwe
+- python310Packages.goodwe.dist
+- python311Packages.goodwe
+- python311Packages.goodwe.dist
