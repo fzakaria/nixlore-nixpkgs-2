@@ -1,120 +1,42 @@
-From: "ners" <50560955+ners@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/iso-image: add some types
-Date: Tue, 28 Mar 2023 18:37:07 +0000
-Message-ID: <223610.patch.afdf7705ade5@nixpkgs.nixlore.dev>
-In-Reply-To: <223610@nixpkgs.nixlore.dev>
-References: <223610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-panel: Allow embedding plugins in derivation.
+Date: Tue, 28 Mar 2023 18:37:28 +0000
+Message-ID: <223611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223610/commits/afdf7705ade56663b6a16a3546c303decc6f1999
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 86412ef5307f..00b869a7b714 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -452,6 +452,7 @@ in
- 
-     isoImage.isoName = mkOption {
-       default = "${config.isoImage.isoBaseName}.iso";
-+      type = lib.types.str;
-       description = lib.mdDoc ''
-         Name of the generated ISO image file.
-       '';
-@@ -459,6 +460,7 @@ in
- 
-     isoImage.isoBaseName = mkOption {
-       default = config.system.nixos.distroId;
-+      type = lib.types.str;
-       description = lib.mdDoc ''
-         Prefix of the name of the generated ISO image file.
-       '';
-@@ -466,6 +468,7 @@ in
- 
-     isoImage.compressImage = mkOption {
-       default = false;
-+      type = lib.types.bool;
-       description = lib.mdDoc ''
-         Whether the ISO image should be compressed using
-         {command}`zstd`.
-@@ -479,15 +482,16 @@ in
-                 + lib.optionalString isAarch "-Xbcj arm"
-                 + lib.optionalString (isPower && is32bit && isBigEndian) "-Xbcj powerpc"
-                 + lib.optionalString (isSparc) "-Xbcj sparc";
-+      type = lib.types.str;
-       description = lib.mdDoc ''
-         Compression settings to use for the squashfs nix store.
-       '';
-       example = "zstd -Xcompression-level 6";
--      type = types.str;
-     };
- 
-     isoImage.edition = mkOption {
-       default = "";
-+      type = lib.types.str;
-       description = lib.mdDoc ''
-         Specifies which edition string to use in the volume ID of the generated
-         ISO image.
-@@ -497,6 +501,7 @@ in
-     isoImage.volumeID = mkOption {
-       # nixos-$EDITION-$RELEASE-$ARCH
-       default = "nixos${optionalString (config.isoImage.edition != "") "-${config.isoImage.edition}"}-${config.system.nixos.release}-${pkgs.stdenv.hostPlatform.uname.processor}";
-+      type = lib.types.str;
-       description = lib.mdDoc ''
-         Specifies the label or volume ID of the generated ISO image.
-         Note that the label is used by stage 1 of the boot process to
-@@ -527,6 +532,7 @@ in
- 
-     isoImage.includeSystemBuildDependencies = mkOption {
-       default = false;
-+      type = lib.types.bool;
-       description = lib.mdDoc ''
-         Set this option to include all the needed sources etc in the
-         image. It significantly increases image size. Use that when
-@@ -538,6 +544,7 @@ in
- 
-     isoImage.makeBiosBootable = mkOption {
-       default = false;
-+      type = lib.types.bool;
-       description = lib.mdDoc ''
-         Whether the ISO image should be a BIOS-bootable disk.
-       '';
-@@ -545,6 +552,7 @@ in
- 
-     isoImage.makeEfiBootable = mkOption {
-       default = false;
-+      type = lib.types.bool;
-       description = lib.mdDoc ''
-         Whether the ISO image should be an EFI-bootable volume.
-       '';
-@@ -552,6 +560,7 @@ in
- 
-     isoImage.makeUsbBootable = mkOption {
-       default = false;
-+      type = lib.types.bool;
-       description = lib.mdDoc ''
-         Whether the ISO image should be bootable from CD as well as USB.
-       '';
-@@ -618,6 +627,7 @@ in
- 
-     isoImage.prependToMenuLabel = mkOption {
-       default = "";
-+      type = types.str;
-       example = "Install ";
-       description = lib.mdDoc ''
-         The string to prepend before the menu label for the NixOS system.
-@@ -630,6 +640,7 @@ in
- 
-     isoImage.appendToMenuLabel = mkOption {
-       default = " Installer";
-+      type = types.str;
-       example = " Live System";
-       description = lib.mdDoc ''
-         The string to append after the menu label for the NixOS system.
+This change allows xfce4-panel plugins to be embedded in the xfce4-panel derivation and be subsequently found when the xfce4-panel program is launched. This allows xfce4-panel plugins to be used outside of a NixOS system configuration (i.e. non-NixOS systems, home-manger, etc.). This is a non-breaking change (NixOS users continue to specify their plugins as usual).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@teams.xfce.members: @romildo @muscaln
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223611
+base-commit: a4f8bf22482e61377a062497ea39bed813834d72
