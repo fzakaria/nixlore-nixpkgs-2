@@ -1,42 +1,43 @@
-From: "kangaroo" <kangaroo@users.noreply.github.com>
+From: "Geoff Norton" <geoff.norton@sony.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [riscv] Fix compilation error of libjxl 0.8.1 on riscv
-Date: Tue, 28 Mar 2023 23:33:41 +0000
-Message-ID: <223662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [riscv] Fix compilation error of libjxl 0.8.1 on riscv
+Date: Tue, 28 Mar 2023 23:33:42 +0000
+Message-ID: <223662.patch.b942b4b53477@nixpkgs.nixlore.dev>
+In-Reply-To: <223662@nixpkgs.nixlore.dev>
+References: <223662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223662/commits/b942b4b53477d0e1424626ffa612b208bc606d41
 X-GitHub-Login: kangaroo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-libjxml v0.8.1 currently fails to build on riscv due to a missing include of `<atomic>`. Upstream has this fixed but not merged into any release yet, so pulling in the patch for now to allow riscv to build.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Successfully built on pkgsCross.riscv64 and on riscv64 hardware.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223662
-base-commit: ed65ee50e00427211dc082b64a0487451ab42aba
+ pkgs/development/libraries/libjxl/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+index 7dc0ae5b8ce2..7a87a4ef7055 100644
+--- a/pkgs/development/libraries/libjxl/default.nix
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub
++{ stdenv, lib, fetchFromGitHub, fetchpatch
+ , brotli
+ , cmake
+ , giflib
+@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  # v0.8.1 of libjxl for riscv64 is currently broken https://github.com/libjxl/libjxl/pull/2211
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/libjxl/libjxl/commit/22d12d74e7bc56b09cfb1973aa89ec8d714fa3fc.diff";
++      hash = "sha256-X4fbYTMS+kHfZRbeGzSdBW5jQKw8UN44FEyFRUtw0qo=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     gtest
