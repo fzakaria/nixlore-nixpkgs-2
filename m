@@ -1,39 +1,16 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.2.9 -> 2.2.10
-Date: Tue, 28 Mar 2023 05:37:50 +0000
-Message-ID: <223499.patch.f476e80b1faa@nixpkgs.nixlore.dev>
-In-Reply-To: <223499@nixpkgs.nixlore.dev>
-References: <223499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.2.9 -> 2.2.10
+Date: Tue, 28 Mar 2023 05:37:51 +0000
+Message-ID: <223244.c1486247809@nixpkgs.nixlore.dev>
+In-Reply-To: <223244@nixpkgs.nixlore.dev>
+References: <223244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223499/commits/f476e80b1faa3166524747faf03b04660d6243d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223244#issuecomment-1486247809
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit 3257a92f244ed8811f9fd64412583477d1325737)
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index dfa92fc42c98..131c699b54a5 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.2.9";
-+  version = "2.2.10";
-   outputs = [ "out" "doc" "info" ];
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "+lMbIx1Y/h8wztoO1iZoPqnr37ds5H74uyfC93Qiz/s=";
-+    sha256 = "sha256-TXc/IkIveQlve5S1e+5FZUrZolFl27NkY8WClbTNPYg=";
-   };
- 
-   patches = lib.optional smimeSupport (fetchpatch {
+Successfully created backport PR for `release-22.11`:
+- #223499
