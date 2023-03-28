@@ -1,38 +1,76 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatgpt-cli: init at 0.6.0-beta
-Date: Tue, 28 Mar 2023 06:00:41 +0000
-Message-ID: <223502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatgpt-cli: init at 0.6.0-beta
+Date: Tue, 28 Mar 2023 06:00:42 +0000
+Message-ID: <223502.patch.f0a09cc1658c@nixpkgs.nixlore.dev>
+In-Reply-To: <223502@nixpkgs.nixlore.dev>
+References: <223502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223502/commits/f0a09cc1658c000790f9becf3dc7fd7c55e18948
 X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+chatgpt-cli: init at 0.6.0-beta
 
-###### Things done
+chatgpt-cli: init at 0.6.0-beta
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+chatgpt-cli: init at 0.6.0-beta
 
+chatgpt-cli: init at 0.6.0-beta
+
+chatgpt-cli: init at 0.6.0-beta
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223502
-base-commit: 147d90b84d4d69df7ab4a94eaa83794158995b1f
+ pkgs/tools/misc/chatgpt-cli/default.nix | 28 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/chatgpt-cli/default.nix
+
+diff --git a/pkgs/tools/misc/chatgpt-cli/default.nix b/pkgs/tools/misc/chatgpt-cli/default.nix
+new file mode 100644
+index 000000000000..0818e860b5ce
+--- /dev/null
++++ b/pkgs/tools/misc/chatgpt-cli/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++,
++}:
++buildGoModule rec {
++  pname = "chatgpt";
++  version = "0.6.0-beta";
++
++  src = fetchFromGitHub {
++    owner = "j178";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-qIa0eU3aFyDC5cm/J/BmZfcJe1DARqAtmpUMqlaqsF4=";
++  };
++
++  vendorHash = "sha256-JlBAPHtMm5mq91aOtsNMDu48net9i3W/AxCiKalYkm4=";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Interactive CLI for ChatGPT";
++    homepage = "https://github.com/j178/chatgpt";
++    license = licenses.mit;
++    mainProgram = "chatgpt";
++    maintainers = with maintainers; [ Ruixi-rebirth ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 452fb8108891..fd86d9ec1de0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -402,6 +402,8 @@ with pkgs;
+ 
+   cewl = callPackage ../tools/security/cewl { };
+ 
++  chatgpt-cli = callPackage ../tools/misc/chatgpt-cli { };
++
+   checkov = callPackage ../development/tools/analysis/checkov {
+     python3 = python311;
+   };
