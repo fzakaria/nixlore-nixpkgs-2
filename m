@@ -1,115 +1,44 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uamqp: use github source, unpin openssl_1_1, enable tests
-Date: Wed, 29 Mar 2023 15:28:38 +0000
-Message-ID: <223764.patch.b8b706b0708e@nixpkgs.nixlore.dev>
-In-Reply-To: <223764@nixpkgs.nixlore.dev>
-References: <223764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
+Date: Wed, 29 Mar 2023 15:31:03 +0000
+Message-ID: <223765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223764/commits/b8b706b0708e7c61b7dd715f0fab9bd7b9e627c7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uamqp/default.nix          | 37 +++++++++++--------
- pkgs/top-level/python-packages.nix            |  1 -
- 2 files changed, 22 insertions(+), 16 deletions(-)
+We bump the HoTT library to 8.17 and switch to using Dune for the build.
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index e60d55094786..24d2b7b34630 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -1,27 +1,28 @@
- { lib
- , stdenv
- , buildPythonPackage
-+, fetchFromGitHub
-+, cython
- , certifi
- , CFNetwork
- , cmake
- , CoreFoundation
--, enum34
--, fetchpatch
--, fetchPypi
--, isPy3k
- , libcxxabi
- , openssl
- , Security
--, six
-+, pytestCheckHook
-+, pytest-asyncio
- }:
- 
- buildPythonPackage rec {
-   pname = "uamqp";
-   version = "1.6.4";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-IYMzJDXveIL60ick4/L2PT/VpRx/DGNdY0h5SLAuN0k=";
-+  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = "azure-uamqp-python";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-OjZTroaBuUB/dakl5gAYigJkim9EFiCwUEBo7z35vhQ=";
-   };
- 
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-@@ -43,9 +44,12 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    cython
-   ];
- 
--  buildInputs = lib.optionals stdenv.isDarwin [
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-     CoreFoundation
-     CFNetwork
-     Security
-@@ -53,10 +57,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     certifi
--    openssl
--    six
--  ] ++ lib.optionals (!isPy3k) [
--    enum34
-   ];
- 
-   LDFLAGS = lib.optionals stdenv.isDarwin [
-@@ -65,8 +65,15 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
--  # Project has no tests
--  doCheck = false;
-+  preCheck = ''
-+    # remove src module, so tests use the installed module instead
-+    rm -r uamqp
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
- 
-   pythonImportsCheck = [
-     "uamqp"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a784017465c..ad3822ea8aca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12204,7 +12204,6 @@ self: super: with self; {
-   rustworkx = callPackage ../development/python-modules/rustworkx { };
- 
-   uamqp = callPackage ../development/python-modules/uamqp {
--    openssl = pkgs.openssl_1_1;
-     inherit (pkgs.darwin.apple_sdk.frameworks) CFNetwork CoreFoundation Security;
-   };
- 
+I attempted to include the 8.10 - 8.13 builds but I couldn't get autoconf to work the way I wanted so I gave up in the end.
+
+ping @NixOS/coq
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223765
+base-commit: 4b1f9bc616805e8ef365b00b8ac9d1059ef0523c
