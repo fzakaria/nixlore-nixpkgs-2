@@ -1,17 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: 0.5.4 -> 0.6.0
-Date: Wed, 29 Mar 2023 19:09:04 +0000
-Message-ID: <223068.r1363782114@nixpkgs.nixlore.dev>
-In-Reply-To: <223068@nixpkgs.nixlore.dev>
-References: <223068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raycast: init at 1.48.9
+Date: Wed, 29 Mar 2023 19:24:54 +0000
+Message-ID: <223495.c1489177164@nixpkgs.nixlore.dev>
+In-Reply-To: <223495@nixpkgs.nixlore.dev>
+References: <223495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223068#pullrequestreview-1363782114
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495#issuecomment-1489177164
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This looks good!
 
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+One last thing: could you add a comment in the derivation explaining why it's coming from archive.org (like you did in the PR) and a link to your updater repo?
