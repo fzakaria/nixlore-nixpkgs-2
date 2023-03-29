@@ -1,36 +1,47 @@
 From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] grafana-loki,promtail: remove unnecessary go 1.19 pin since v2.7.4
-Date: Wed, 29 Mar 2023 14:29:40 +0000
-Message-ID: <223757.patch.b6cd53d22d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] grafana-loki,promtail: 2.7.4 -> 2.8.0
+Date: Wed, 29 Mar 2023 14:29:41 +0000
+Message-ID: <223757.patch.d3763a6f2cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <223757@nixpkgs.nixlore.dev>
 References: <223757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223757/commits/b6cd53d22d0cfe61afc957c7cdd0575651cbd99b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223757/commits/d3763a6f2cddca53348463341d3dbb7ad3420dcd
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have slipped through #219885 (a119b197e068a518dc6f4d048b9166b520c94b6f)
-
-See https://github.com/grafana/loki/releases/tag/v2.7.4
+https://github.com/grafana/loki/releases/tag/v2.8.0
+https://github.com/grafana/loki/releases/tag/v2.7.5
+https://github.com/grafana/loki/blob/4ff61d4a1b70c1f64fa7fd367295eaee336cf070/CHANGELOG.md#280-2023-04-04
+diff: https://github.com/grafana/loki/compare/v2.7.4...v2.8.0
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/servers/monitoring/loki/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fefc525beaa..272cbe003c2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24831,9 +24831,7 @@ with pkgs;
-     buildGoModule = buildGo119Module; # nixosTests.grafana-agent go 1.20 failure
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 8179d5bfca65..7672b2ef8ade 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -8,17 +8,17 @@
+ }:
+ 
+ buildGoModule rec {
+-  version = "2.7.4";
++  version = "2.8.0";
+   pname = "grafana-loki";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "loki";
+-    sha256 = "sha256-afa4uInoNyEgNDJ7nB1yr+YYoOsU+S7XWhKvkeApgRQ=";
++    hash = "sha256-RPa3G1zrWzunyQOdNUQ/dZGJ/7sh2OGvoEqeYaT7Qv0=";
    };
  
--  grafana-loki = callPackage ../servers/monitoring/loki {
--    buildGoModule = buildGo119Module; # nixosTests.loki go 1.20 failure
--  };
-+  grafana-loki = callPackage ../servers/monitoring/loki { };
-   promtail = callPackage ../servers/monitoring/loki/promtail.nix { };
+-  vendorSha256 = null;
++  vendorHash = null;
  
-   mimir = callPackage ../servers/monitoring/mimir { };
+   subPackages = [
+     # TODO split every executable into its own package
