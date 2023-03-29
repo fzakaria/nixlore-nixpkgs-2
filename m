@@ -1,27 +1,15 @@
-From: "V0ldek" <V0ldek@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsonpath: init at 0.3.2
-Date: Wed, 29 Mar 2023 10:07:00 +0000
-Message-ID: <223333.rc1151701652@nixpkgs.nixlore.dev>
-In-Reply-To: <223333.rc1150388134@nixpkgs.nixlore.dev>
-References: <223333@nixpkgs.nixlore.dev> <223333.rc1150388134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove self from maintainer-list.nix
+Date: Wed, 29 Mar 2023 10:20:48 +0000
+Message-ID: <223527.c1488330804@nixpkgs.nixlore.dev>
+In-Reply-To: <223527@nixpkgs.nixlore.dev>
+References: <223527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223333#discussion_r1151701652
-X-GitHub-Login: V0ldek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223527#issuecomment-1488330804
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Blazing fast Rust JSONPath query engine";
-> +    homepage = "https://github.com/v0ldek/rsonpath";
-> +    changelog = "https://github.com/v0ldek/rsonpath/blob/${src.rev}/CHANGELOG.md";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ figsoda ];
-> +    # build fails on platforms without simd support, even when withSimd = false
-
-Thanks, this is fixed in v0.3.3 now :)
+We could ask some people that last worked on the package if they want to take over maintainership, e.g. @FliegendeWurst or @jiegec
