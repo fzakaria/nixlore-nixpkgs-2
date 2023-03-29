@@ -1,18 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.ITree:_4.0.0_=E2=86=92_5.1.0?=
-Date: Wed, 29 Mar 2023 12:52:47 +0000
-Message-ID: <220042.c1488547835@nixpkgs.nixlore.dev>
-In-Reply-To: <220042@nixpkgs.nixlore.dev>
-References: <220042@nixpkgs.nixlore.dev>
+Subject: Re: obs-ndi does not build
+Date: Wed, 29 Mar 2023 17:18:45 +0000
+Message-ID: <219578.c1489002280@nixpkgs.nixlore.dev>
+In-Reply-To: <219578@nixpkgs.nixlore.dev>
+References: <219578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220042#issuecomment-1488547835
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219578#issuecomment-1489002280
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well spotted. Sorry about that.
-
-I like the following fix most:
-> override the ITree version when building VST 2.9 for Coq 8.13,
+Heads up the version of NDI from their website is now newer and no longer works with the existing obs-ndi version in the repo.
