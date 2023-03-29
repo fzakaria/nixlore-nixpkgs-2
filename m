@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxr-loader: 1.0.26 -> 1.0.27
-Date: Wed, 29 Mar 2023 22:30:20 +0000
-Message-ID: <223809.patch.847e48c659f2@nixpkgs.nixlore.dev>
-In-Reply-To: <223809@nixpkgs.nixlore.dev>
-References: <223809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
+Date: Wed, 29 Mar 2023 22:39:25 +0000
+Message-ID: <223745.rc1152555105@nixpkgs.nixlore.dev>
+In-Reply-To: <223745.patch.f3110378434d@nixpkgs.nixlore.dev>
+References: <223745@nixpkgs.nixlore.dev> <223745.patch.f3110378434d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223809/commits/847e48c659f2a1ceed2b7e909983de9d9631ee1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#discussion_r1152555105
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/bitstring/ppx.nix b/pkgs/development/ocaml-modules/bitstring/ppx.nix
+> @@ -9,7 +9,9 @@ else
+>  
+>  buildDunePackage rec {
+>    pname = "ppx_bitstring";
+> -  inherit (bitstring) version useDune2 src;
+> +  inherit (bitstring) version src;
+> +
+> +  duneVersion = "3";
 
-diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
-index 4cd1490fd4bf..23bfac2fe51d 100644
---- a/pkgs/development/libraries/openxr-loader/default.nix
-+++ b/pkgs/development/libraries/openxr-loader/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.0.26";
-+  version = "1.0.27";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     rev = "release-${version}";
--    sha256 = "sha256-Ou6IwCvRJE4pB/69Sjmc5fZPMvjaDvPOs0Qgol9rTEA=";
-+    sha256 = "sha256-QvwSNuIph/ea3dAGQ0VhOiOmPmQtnqleCEebRpH2SgE=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 pkg-config ];
+```suggestion
+  inherit (bitstring) version duneVersion src;
+```
+
+Same for many other package ? It could then be automated (just one sed)
