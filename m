@@ -1,15 +1,16 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: fix the guard variable for /etc/set-environment
-Date: Wed, 29 Mar 2023 11:32:32 +0000
-Message-ID: <223696.c1488428497@nixpkgs.nixlore.dev>
-In-Reply-To: <223696@nixpkgs.nixlore.dev>
-References: <223696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
+Date: Wed, 29 Mar 2023 11:33:54 +0000
+Message-ID: <223722.c1488432434@nixpkgs.nixlore.dev>
+In-Reply-To: <223722@nixpkgs.nixlore.dev>
+References: <223722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223696#issuecomment-1488428497
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223722#issuecomment-1488432434
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, using a quoted heredoc (i.e: `<< 'EOF'`, notice the quotes) would also have worked since you don't actually need any variable interpolation in this instance.
+@ofborg build python3.pkgs.blis
+@ofborg build python311.pkgs.blis
