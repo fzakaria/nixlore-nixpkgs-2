@@ -1,40 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calcmysky: unstable-2023-02-11 -> 0.3.0
-Date: Wed, 29 Mar 2023 11:30:15 +0000
-Message-ID: <223733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calcmysky: unstable-2023-02-11 -> 0.3.0
+Date: Wed, 29 Mar 2023 11:30:16 +0000
+Message-ID: <223733.patch.2f73fede2ab7@nixpkgs.nixlore.dev>
+In-Reply-To: <223733@nixpkgs.nixlore.dev>
+References: <223733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223733/commits/2f73fede2ab74d688627a94e51d32ef3391ce422
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/10110111/CalcMySky/compare/c5f281452816d8de775b13a70fb90e79427c93c4...v0.3.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223733
-base-commit: c2ae278eb895dec96d6373f86e0852394e03c694
+ pkgs/applications/science/astronomy/calcmysky/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
+index bcbc90fa3717..bff3f39e8975 100644
+--- a/pkgs/applications/science/astronomy/calcmysky/default.nix
++++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "calcmysky";
+-  version = "unstable-2023-02-11";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "10110111";
+     repo = "CalcMySky";
+-    rev = "c5f281452816d8de775b13a70fb90e79427c93c4";
+-    hash = "sha256-mzxtu6YTaZpR17m2WGiSDo/bAPXGJdQskyz7aqtxGoQ=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QVKyPyod0pxoFge/GAcle9AWXPCLR/seBVWRfs9I9tE=";
+   };
+ 
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];
