@@ -1,15 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SPSDK fix and Pynitrokey 0.4.31 -> 0.4.34
-Date: Wed, 29 Mar 2023 15:41:01 +0000
-Message-ID: <221656.c1488864134@nixpkgs.nixlore.dev>
-In-Reply-To: <221656@nixpkgs.nixlore.dev>
-References: <221656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux-sessionizer: init at 0.2.0
+Date: Wed, 29 Mar 2023 17:54:21 +0000
+Message-ID: <221798.rc1152301772@nixpkgs.nixlore.dev>
+In-Reply-To: <221798.rc1151181378@nixpkgs.nixlore.dev>
+References: <221798@nixpkgs.nixlore.dev> <221798.rc1151181378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221656#issuecomment-1488864134
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221798#discussion_r1152301772
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message "python310Packages.spsdk: fix build by relaxing versions" could be misleading, because it not only affects python310Packages. Previous commits have used "python3Packages.spsdk" prefix (but also "python310Packages.spsdk" occurs at least once).
+> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cargoSha256 = "sha256-3DyLYegAzNbPpW6MUIDLm1QUqmGg8zH0Ps1dbdaSezs=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+> +
+> +  meta = with lib; {
+> +    description = "The fastest way to manage projects as tmux sessions";
+
+added!
