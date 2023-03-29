@@ -1,17 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshoptimizer: init at unstable-2023-03-22
-Date: Wed, 29 Mar 2023 14:51:15 +0000
-Message-ID: <223572.c1488776681@nixpkgs.nixlore.dev>
-In-Reply-To: <223572@nixpkgs.nixlore.dev>
-References: <223572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system: disallow system.copySystemConfiguration in pure eval mode
+Date: Wed, 29 Mar 2023 14:51:47 +0000
+Message-ID: <223760.r1363317542@nixpkgs.nixlore.dev>
+In-Reply-To: <223760@nixpkgs.nixlore.dev>
+References: <223760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223572#issuecomment-1488776681
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223760#pullrequestreview-1363317542
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have adjusted the commits over at my branch https://github.com/NixOS/nixpkgs/compare/master...nagy:nixpkgs:add-gltfpack . You can pick those commits if you want. I tried to push to your branch, but I dont have access.
+Approved.
 
-While the `gltfpack` binary works now, none of the outputs contain the include files or library files of the library itself. That is a bit unfortunate, maybe we want to try to fix that as well.
++1000
+
+Reviewed-by: motiejus <motiejus@users.noreply.github.com>
