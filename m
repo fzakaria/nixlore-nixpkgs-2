@@ -1,51 +1,43 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setbfree: build GUI
-Date: Wed, 29 Mar 2023 07:16:33 +0000
-Message-ID: <223707.patch.f398b52c5b39@nixpkgs.nixlore.dev>
-In-Reply-To: <223707@nixpkgs.nixlore.dev>
-References: <223707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ripe-atlas-tools: 3.0.3 -> 3.1.0
+Date: Wed, 29 Mar 2023 07:25:02 +0000
+Message-ID: <223708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223707/commits/f398b52c5b3923393c3fedfc1fffea76c2a424b8
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223708
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/setbfree/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Diff: https://github.com/RIPE-NCC/ripe-atlas-tools/compare/refs/tags/v3.0.3...v3.1.0
 
-diff --git a/pkgs/applications/audio/setbfree/default.nix b/pkgs/applications/audio/setbfree/default.nix
-index ce2b17caf86d..1d43d11c60cf 100644
---- a/pkgs/applications/audio/setbfree/default.nix
-+++ b/pkgs/applications/audio/setbfree/default.nix
-@@ -14,9 +14,9 @@ stdenv.mkDerivation  rec {
-   };
- 
-   postPatch = ''
--    sed 's#/usr/local#$(out)#g' -i common.mak
--    sed 's#/usr/share/fonts/truetype/ttf-bitstream-vera#${ttf_bitstream_vera}/share/fonts/truetype#g' \
--      -i b_synth/Makefile
-+    substituteInPlace common.mak \
-+      --replace /usr/local "$out" \
-+      --replace /usr/share/fonts/truetype/ttf-bitstream-vera "${ttf_bitstream_vera}/share/fonts/truetype"
-   '';
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,6 +25,15 @@ stdenv.mkDerivation  rec {
-     ttf_bitstream_vera
-   ];
- 
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''(
-+    set -x
-+    test -e $out/bin/setBfreeUI
-+  )'';
-+
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "A DSP tonewheel organ emulator";
-     homepage = "https://setbfree.org";
+Changelog: https://github.com/RIPE-NCC/ripe-atlas-tools/blob/v3.1.0/CHANGES.rst
+
+###### Description of changes
+Fix build (https://hydra.nixos.org/build/213903105)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223708
+base-commit: 3ac65fce5c05275b1c81361fb956072eec183a0a
