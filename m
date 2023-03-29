@@ -1,15 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer-latest: 2.4.58.3 -> 2.4.58.5
-Date: Tue, 28 Mar 2023 23:34:01 +0000
-Message-ID: <195185.c1487741008@nixpkgs.nixlore.dev>
-In-Reply-To: <195185@nixpkgs.nixlore.dev>
-References: <195185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: add macOS builds
+Date: Wed, 29 Mar 2023 11:30:54 +0000
+Message-ID: <195473.c1488426539@nixpkgs.nixlore.dev>
+In-Reply-To: <195473@nixpkgs.nixlore.dev>
+References: <195473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195185#issuecomment-1487741008
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#issuecomment-1488426539
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have anyone been successful setting up a development environment for it?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/883
