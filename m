@@ -1,25 +1,27 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: obs-teleport
-Date: Wed, 29 Mar 2023 17:27:21 +0000
-Message-ID: <223775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
+Date: Wed, 29 Mar 2023 17:28:12 +0000
+Message-ID: <223745.rc1152274455@nixpkgs.nixlore.dev>
+In-Reply-To: <223745.rc1152167300@nixpkgs.nixlore.dev>
+References: <223745@nixpkgs.nixlore.dev> <223745.rc1152167300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223775
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#discussion_r1152274455
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
+> @@ -1,17 +1,23 @@
+> [...]
+> -  inherit (dune_2) src version patches;
+> +  inherit (dune_3) src version patches;
+>  
+> -  duneVersion = "2";
+> +  # This fixes finding csexp
+> +  postPatch = ''
+> +    rm -rf ./vendor
+> +    rm -rf vendor/pp vendor/csexp
 
-An alternative to NDI, called obs-teleport. It's an OBS plugin that does a similar job to NDI but without the license issues.
-
-**Metadata**
-
-* homepage URL: https://github.com/fzwoch/obs-teleport
-* source URL: https://github.com/fzwoch/obs-teleport/
-* license: [gpl2+](https://github.com/fzwoch/obs-teleport/blob/main/LICENSE)
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223775
+Fixed and pushed
