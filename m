@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin.apple_sdk_11_0.clang{12-15}Stdenv: init
-Date: Tue, 28 Mar 2023 19:39:17 +0000
-Message-ID: <219431.rc1151076336@nixpkgs.nixlore.dev>
-In-Reply-To: <219431.rc1148664931@nixpkgs.nixlore.dev>
-References: <219431@nixpkgs.nixlore.dev> <219431.rc1148664931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
+Date: Wed, 29 Mar 2023 04:29:56 +0000
+Message-ID: <219498.c1487929659@nixpkgs.nixlore.dev>
+In-Reply-To: <219498@nixpkgs.nixlore.dev>
+References: <219498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219431#discussion_r1151076336
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#issuecomment-1487929659
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-> @@ -56,28 +56,51 @@ let
-> [...]
-> +          darwinSdkVersion = "11.0";
-> +        };
-> +      };
-> +
-> +  stdenvs = {
-> +    stdenv = mkStdenv stdenv;
-> +  } // builtins.listToAttrs (map
-> +    (v: { name = "clang${v}Stdenv"; value = mkStdenv pkgs."llvmPackages_${v}".stdenv; })
+> We'd need both Orca and gsettings in PATH, which I'm not sure is a good idea for all users...
 
-I would start researching at https://github.com/NixOS/nixpkgs/pull/115288 where the aliases where introduced
+![Screenshot_20230329_072037](https://user-images.githubusercontent.com/110625473/228426075-53817477-7e44-458a-b57f-0027d23df430.png)
+orca not needed, user can install if it is not in the path
+but gsettings with correct schemas are neded to open settings when orca installed
+
+gsettings should'nt be a problem to ship with kcm's
