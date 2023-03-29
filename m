@@ -1,23 +1,27 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "lillycham" <lillycham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
-Date: Wed, 29 Mar 2023 10:22:05 +0000
-Message-ID: <223722.rc1151718374@nixpkgs.nixlore.dev>
-In-Reply-To: <223722.rc1151713463@nixpkgs.nixlore.dev>
-References: <223722@nixpkgs.nixlore.dev> <223722.rc1151713463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshoptimizer: init at unstable-2023-03-22
+Date: Wed, 29 Mar 2023 10:29:21 +0000
+Message-ID: <223572.rc1151726001@nixpkgs.nixlore.dev>
+In-Reply-To: <223572.rc1151577897@nixpkgs.nixlore.dev>
+References: <223572@nixpkgs.nixlore.dev> <223572.rc1151577897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223722#discussion_r1151718374
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223572#discussion_r1151726001
+X-GitHub-Login: lillycham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -45,10 +45,15 @@ buildPythonPackage rec {
->      "blis"
->    ];
->  
-> +  passthru = {
-> +    skipBulkUpdate = true;
+> diff --git a/pkgs/applications/graphics/gltfpack/default.nix b/pkgs/applications/graphics/gltfpack/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "gltfpack";
+> +  version = "0.18";
+> +  src = fetchFromGitHub {
+> +    owner = "zeux";
+> +    repo  = "meshoptimizer";
+> +    hash  = "sha256-OWeptdnKFvTyfkz0sFCpiTI7323GfVE8vb8bNUBnslA=";
+> +    rev   = "49d9222";
 
-added.
+Is it acceptable to downgrade the version to 0.17? I can't actually get the 0.18 to build reproducibly w/a binary output on my machine.
