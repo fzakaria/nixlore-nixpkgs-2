@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oslo-log: 5.1.0 -> 5.2.0
-Date: Wed, 29 Mar 2023 15:56:15 +0000
-Message-ID: <223767.patch.f3fc34c55742@nixpkgs.nixlore.dev>
-In-Reply-To: <223767@nixpkgs.nixlore.dev>
-References: <223767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
+Date: Wed, 29 Mar 2023 15:57:37 +0000
+Message-ID: <223745.rc1152165876@nixpkgs.nixlore.dev>
+In-Reply-To: <223745.patch.58873ca7f157@nixpkgs.nixlore.dev>
+References: <223745@nixpkgs.nixlore.dev> <223745.patch.58873ca7f157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223767/commits/f3fc34c5574298bb5197a02dd1e4f8b0b3597b71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#discussion_r1152165876
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-log/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/gsl/default.nix b/pkgs/development/ocaml-modules/gsl/default.nix
+> @@ -1,18 +1,43 @@
+> [...]
+> -  useDune2 = true;
+> -
+>    minimumOCamlVersion = "4.08";
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/mmottl/gsl-ocaml/releases/download/${version}/gsl-${version}.tbz";
+> -    sha256 = "1mpzcgbrha2l8iikqbmn32668v2mnnsykxg5n5jgs0qnskn2nvrn";
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 7d8443a14b3b..751160ed74fa 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-log";
--  version = "5.1.0";
-+  version = "5.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "oslo.log";
-     inherit version;
--    hash = "sha256-9qw3r5WRjgXXod19CwVSuosisuQwhi6zNt5ZLSXITyk=";
-+    hash = "sha256-YiYzbVtu4YhfBXtl2+3oTEqcXk5K51oOjn84PBY+xIA=";
-   };
- 
-   propagatedBuildInputs = [
+I suppose you are changing to `fetchFromGithub` because patches don't apply cleanly when using release package.
