@@ -1,15 +1,27 @@
-From: "mwdomino" <mwdomino@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aichat: init at 0.8.0
-Date: Wed, 29 Mar 2023 18:43:22 +0000
-Message-ID: <222232.c1489118584@nixpkgs.nixlore.dev>
-In-Reply-To: <222232@nixpkgs.nixlore.dev>
-References: <222232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Wed, 29 Mar 2023 19:59:42 +0000
+Message-ID: <222273.rc1152421777@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232#issuecomment-1489118584
-X-GitHub-Login: mwdomino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1152421777
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya - no worries! Rebased with new changes. I've built this on x86 Darwin and x86_64 NixOS without issues so I think we're making progress :sunglasses:
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +  llvm = (llvmPackages.llvm.override {
+> +    llvmTargetsToBuild = [ "NATIVE" "NVPTX" ];
+> +    # Upstream CI sets these too:
+> +    # targetProjects = [ "mlir" ];
+> +    extraCMakeFlags = [
+> +      "-DLLVM_INSTALL_UTILS=ON"
+> +    ];
+> +  });
+
+Don't override at the package level, instead expose e.g. at `llvmPackages_rocm.llvmWithCuda`  and consume as an argument so that users can substitute it? Not sure if it's worth the effort
