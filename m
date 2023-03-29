@@ -1,2148 +1,953 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.0
-Date: Wed, 29 Mar 2023 13:27:55 +0000
-Message-ID: <223751.patch.98dd9c8bf9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.treewide: use dune 3 as default
+Date: Wed, 29 Mar 2023 13:27:56 +0000
+Message-ID: <223751.patch.eeeb2e29997a@nixpkgs.nixlore.dev>
 In-Reply-To: <223751@nixpkgs.nixlore.dev>
 References: <223751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223751/commits/98dd9c8bf9e25fdb5a2fa61f25f567cd4a29da03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223751/commits/eeeb2e29997a7b43efe0535e0d69bb7636b3bfa5
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/alt-ergo/default.nix           |  3 +++
- pkgs/development/compilers/stanc/default.nix     |  2 ++
- pkgs/development/ocaml-modules/alcotest/lwt.nix  |  2 ++
- pkgs/development/ocaml-modules/alsa/default.nix  |  2 ++
- .../ocaml-modules/angstrom-async/default.nix     |  4 +++-
- .../ocaml-modules/angstrom-lwt-unix/default.nix  |  4 +++-
- .../ocaml-modules/angstrom-unix/default.nix      |  4 +++-
- .../ocaml-modules/angstrom/default.nix           |  3 ++-
- pkgs/development/ocaml-modules/ao/default.nix    |  2 ++
- .../ocaml-modules/bisect_ppx/default.nix         |  2 ++
- .../ocaml-modules/bitstring/default.nix          |  4 ++--
- pkgs/development/ocaml-modules/bitstring/ppx.nix |  4 +++-
- pkgs/development/ocaml-modules/bjack/default.nix |  2 ++
- .../ocaml-modules/brisk-reconciler/default.nix   |  2 ++
- .../development/ocaml-modules/cairo2/default.nix |  2 +-
- .../ocaml-modules/camlimages/default.nix         |  8 ++++----
- pkgs/development/ocaml-modules/caqti/async.nix   |  2 ++
- pkgs/development/ocaml-modules/caqti/default.nix |  2 ++
- .../ocaml-modules/caqti/driver-mariadb.nix       |  2 ++
- .../ocaml-modules/caqti/driver-postgresql.nix    |  2 ++
- pkgs/development/ocaml-modules/caqti/dynload.nix |  6 ++++--
- pkgs/development/ocaml-modules/caqti/lwt.nix     |  2 ++
- .../ocaml-modules/caqti/type-calendar.nix        |  2 ++
- .../ocaml-modules/ctypes_stubs_js/default.nix    |  2 ++
- pkgs/development/ocaml-modules/dssi/default.nix  |  4 ++--
- pkgs/development/ocaml-modules/duff/default.nix  |  2 ++
- .../ocaml-modules/dune-configurator/default.nix  | 16 +++++++++++-----
- pkgs/development/ocaml-modules/duppy/default.nix |  2 ++
- pkgs/development/ocaml-modules/elpi/default.nix  |  2 ++
- .../development/ocaml-modules/encore/default.nix |  2 +-
- pkgs/development/ocaml-modules/faad/default.nix  |  2 ++
- pkgs/development/ocaml-modules/faraday/async.nix |  2 ++
- .../ocaml-modules/faraday/default.nix            |  2 ++
- .../ocaml-modules/faraday/lwt-unix.nix           |  2 ++
- pkgs/development/ocaml-modules/faraday/lwt.nix   |  2 ++
- .../development/ocaml-modules/fdkaac/default.nix |  2 ++
- pkgs/development/ocaml-modules/flac/default.nix  |  2 ++
- .../development/ocaml-modules/frei0r/default.nix |  2 ++
- .../ocaml-modules/genspio/default.nix            |  2 ++
- .../ocaml-modules/graphics/default.nix           |  4 ++--
- pkgs/development/ocaml-modules/gsl/default.nix   |  4 ++--
- .../ocaml-modules/gstreamer/default.nix          |  2 ++
- .../ocaml-modules/hack_parallel/default.nix      |  3 ++-
- pkgs/development/ocaml-modules/hpack/default.nix |  2 ++
- .../development/ocaml-modules/httpaf/default.nix |  4 ++--
- pkgs/development/ocaml-modules/hxd/default.nix   |  2 ++
- .../ocaml-modules/inotify/default.nix            |  2 ++
- .../ocaml-modules/integers_stubs_js/default.nix  |  2 ++
- .../ocaml-modules/irmin-watcher/default.nix      |  4 ++--
- pkgs/development/ocaml-modules/iter/default.nix  |  2 ++
- .../janestreet/janePackage_0_14.nix              |  3 ++-
- .../janestreet/janePackage_0_15.nix              |  3 ++-
- .../development/ocaml-modules/jingoo/default.nix |  5 ++---
- .../ocaml-modules/json-data-encoding/bson.nix    |  2 ++
- .../ocaml-modules/json-data-encoding/default.nix |  2 ++
- pkgs/development/ocaml-modules/kafka/default.nix |  4 ++--
- pkgs/development/ocaml-modules/kafka/lwt.nix     |  4 +++-
- .../ocaml-modules/lablgtk3/default.nix           |  2 ++
- .../ocaml-modules/lablgtk3/gtkspell3.nix         |  1 +
- .../ocaml-modules/lablgtk3/sourceview3.nix       |  1 +
- .../development/ocaml-modules/lacaml/default.nix |  4 ++--
- .../development/ocaml-modules/ladspa/default.nix |  4 ++--
- pkgs/development/ocaml-modules/lame/default.nix  |  2 ++
- .../development/ocaml-modules/lastfm/default.nix |  4 ++--
- pkgs/development/ocaml-modules/lens/default.nix  |  4 ++--
- pkgs/development/ocaml-modules/lilv/default.nix  |  2 ++
- pkgs/development/ocaml-modules/lo/default.nix    |  2 ++
- .../ocaml-modules/lwt-canceler/default.nix       |  3 ++-
- .../ocaml-modules/lwt-dllist/default.nix         |  4 ++--
- .../ocaml-modules/lwt-exit/default.nix           |  4 ++--
- .../ocaml-modules/lwt-watcher/default.nix        |  2 +-
- pkgs/development/ocaml-modules/lwt/default.nix   |  2 ++
- .../ocaml-modules/lwt_log/default.nix            |  2 ++
- .../ocaml-modules/lwt_react/default.nix          |  4 ++--
- .../ocaml-modules/lwt_ssl/default.nix            |  2 ++
- pkgs/development/ocaml-modules/mad/default.nix   |  2 ++
- .../mirage-bootvar-unix/default.nix              |  4 ++--
- .../ocaml-modules/mirage-clock/unix.nix          |  4 +++-
- .../ocaml-modules/mirage-device/default.nix      |  4 ++--
- pkgs/development/ocaml-modules/mparser/pcre.nix  |  3 ++-
- pkgs/development/ocaml-modules/notty/default.nix |  2 ++
- .../ocaml-modules/ocaml-gettext/stub.nix         |  4 +++-
- .../ocaml-modules/ocaml-monadic/default.nix      |  4 ++--
- .../ocaml-modules/ocamlfuse/default.nix          |  2 ++
- pkgs/development/ocaml-modules/ocf/default.nix   |  3 ++-
- pkgs/development/ocaml-modules/ocf/ppx.nix       |  4 +++-
- .../ocaml-modules/ocsigen-ppx-rpc/default.nix    |  2 ++
- pkgs/development/ocaml-modules/ogg/default.nix   |  2 ++
- .../development/ocaml-modules/parmap/default.nix |  2 ++
- pkgs/development/ocaml-modules/pcre/default.nix  |  4 ++--
- .../ocaml-modules/portaudio/default.nix          |  2 ++
- .../ocaml-modules/postgresql/default.nix         |  4 ++--
- pkgs/development/ocaml-modules/pp/default.nix    |  2 +-
- .../ocaml-modules/ppx_bap/default.nix            |  5 ++++-
- .../ocaml-modules/ppx_blob/default.nix           |  4 ++--
- .../ocaml-modules/ppx_deriving/default.nix       |  6 +++---
- .../ppx_deriving_cmdliner/default.nix            |  2 ++
- .../ppx_deriving_protobuf/default.nix            |  4 ++--
- .../ppx_deriving_yojson/default.nix              |  2 ++
- .../ocaml-modules/ppx_gen_rec/default.nix        |  2 +-
- .../ocaml-modules/ppx_import/default.nix         |  2 ++
- .../development/ocaml-modules/ppxlib/default.nix |  2 +-
- .../ocaml-modules/pulseaudio/default.nix         |  2 ++
- .../ocaml-modules/resource-pooling/default.nix   |  2 ++
- pkgs/development/ocaml-modules/ringo/default.nix |  2 ++
- pkgs/development/ocaml-modules/ringo/lwt.nix     |  2 ++
- .../ocaml-modules/samplerate/default.nix         |  4 ++--
- .../ocaml-modules/secp256k1/default.nix          |  2 ++
- pkgs/development/ocaml-modules/shine/default.nix |  2 +-
- .../ocaml-modules/soundtouch/default.nix         |  2 ++
- pkgs/development/ocaml-modules/speex/default.nix |  4 ++--
- pkgs/development/ocaml-modules/srt/default.nix   |  2 ++
- pkgs/development/ocaml-modules/ssl/default.nix   |  2 ++
- .../development/ocaml-modules/taglib/default.nix |  2 ++
- .../ocaml-modules/unstrctrd/default.nix          |  2 +-
- pkgs/development/ocaml-modules/uri/default.nix   |  4 ++--
- pkgs/development/ocaml-modules/uri/sexp.nix      |  4 +++-
- .../ocaml-modules/visitors/default.nix           |  4 ++--
- pkgs/development/ocaml-modules/vlq/default.nix   |  2 +-
- .../ocaml-modules/xmlplaylist/default.nix        |  4 ++--
- .../tools/ocaml/ocaml-top/default.nix            |  2 ++
- .../tools/ocaml/ocamlformat/generic.nix          |  4 +---
- pkgs/tools/typesetting/tex/advi/default.nix      | 10 ++++++++--
- 123 files changed, 266 insertions(+), 100 deletions(-)
+ pkgs/applications/misc/orpie/default.nix      |  2 +-
+ pkgs/applications/misc/stog/default.nix       |  2 +-
+ .../google-drive-ocamlfuse/default.nix        |  2 +-
+ .../instant-messengers/jackline/default.nix   |  2 +-
+ .../science/logic/alt-ergo/default.nix        |  6 +-
+ .../science/logic/anders/default.nix          |  2 +-
+ .../science/logic/beluga/default.nix          |  2 +-
+ pkgs/build-support/ocaml/dune.nix             |  2 +-
+ pkgs/development/compilers/ligo/default.nix   |  1 -
+ pkgs/development/compilers/stanc/default.nix  |  1 -
+ .../ocaml-modules/alcotest/lwt.nix            |  1 -
+ .../ocaml-modules/alcotest/mirage.nix         |  1 -
+ .../ocaml-modules/alsa/default.nix            |  1 -
+ .../ocaml-modules/angstrom-async/default.nix  |  1 -
+ .../angstrom-lwt-unix/default.nix             |  1 -
+ .../ocaml-modules/angstrom-unix/default.nix   |  1 -
+ .../ocaml-modules/angstrom/default.nix        |  1 -
+ pkgs/development/ocaml-modules/ao/default.nix |  1 -
+ .../development/ocaml-modules/arp/default.nix |  1 -
+ .../asn1-combinators/default.nix              |  1 -
+ .../development/ocaml-modules/awa/default.nix |  1 -
+ pkgs/development/ocaml-modules/awa/lwt.nix    |  1 -
+ pkgs/development/ocaml-modules/awa/mirage.nix |  1 -
+ .../ocaml-modules/base64/default.nix          |  1 -
+ .../ocaml-modules/bigstring/default.nix       |  1 -
+ .../ocaml-modules/biocaml/default.nix         |  1 -
+ .../ocaml-modules/bisect_ppx/default.nix      |  1 -
+ .../ocaml-modules/bistro/default.nix          |  1 -
+ .../ocaml-modules/bitstring/default.nix       |  1 -
+ .../ocaml-modules/bitstring/ppx.nix           |  1 -
+ .../ocaml-modules/bjack/default.nix           |  1 -
+ .../bls12-381-signature/default.nix           |  1 -
+ .../ocaml-modules/bls12-381/default.nix       |  1 -
+ .../ocaml-modules/bls12-381/gen.nix           |  1 -
+ .../ocaml-modules/bls12-381/legacy.nix        |  1 -
+ .../brisk-reconciler/default.nix              |  1 -
+ .../ocaml-modules/ca-certs-nss/default.nix    |  1 -
+ .../ocaml-modules/ca-certs/default.nix        |  1 -
+ .../ocaml-modules/cairo2/default.nix          |  1 -
+ .../ocaml-modules/callipyge/default.nix       |  1 -
+ .../ocaml-modules/camlimages/default.nix      |  1 -
+ .../development/ocaml-modules/caqti/async.nix |  1 -
+ .../ocaml-modules/caqti/default.nix           |  1 -
+ .../ocaml-modules/caqti/driver-mariadb.nix    |  1 -
+ .../ocaml-modules/caqti/driver-postgresql.nix |  1 -
+ .../ocaml-modules/caqti/driver-sqlite3.nix    |  1 -
+ .../ocaml-modules/caqti/dynload.nix           |  1 -
+ pkgs/development/ocaml-modules/caqti/lwt.nix  |  1 -
+ .../ocaml-modules/caqti/type-calendar.nix     |  1 -
+ .../ocaml-modules/carton/default.nix          |  1 -
+ pkgs/development/ocaml-modules/carton/git.nix |  1 -
+ pkgs/development/ocaml-modules/carton/lwt.nix |  1 -
+ .../ocaml-modules/cfstream/default.nix        |  1 -
+ .../ocaml-modules/chacha/default.nix          |  1 -
+ .../ocaml-modules/checkseum/default.nix       |  1 -
+ .../ocaml-modules/chrome-trace/default.nix    |  1 -
+ .../ocaml-modules/class_group_vdf/default.nix |  1 -
+ .../ocaml-modules/cohttp/async.nix            |  1 -
+ .../ocaml-modules/cohttp/default.nix          |  1 -
+ .../ocaml-modules/cohttp/lwt-unix.nix         |  1 -
+ pkgs/development/ocaml-modules/cohttp/lwt.nix |  1 -
+ .../ocaml-modules/cohttp/mirage.nix           |  1 -
+ .../ocaml-modules/conduit/async.nix           |  1 -
+ .../ocaml-modules/conduit/default.nix         |  1 -
+ .../ocaml-modules/conduit/lwt-unix.nix        |  1 -
+ .../development/ocaml-modules/conduit/lwt.nix |  1 -
+ .../ocaml-modules/conduit/mirage.nix          |  1 -
+ .../ocaml-modules/containers/data.nix         |  1 -
+ .../ocaml-modules/containers/default.nix      |  1 -
+ .../ocaml-modules/cooltt/default.nix          |  2 -
+ .../development/ocaml-modules/cow/default.nix | 11 ++-
+ .../ocaml-modules/cryptokit/default.nix       |  1 -
+ .../ocaml-modules/cstruct/async.nix           |  1 -
+ .../ocaml-modules/cstruct/default.nix         |  1 -
+ .../development/ocaml-modules/cstruct/lwt.nix |  1 -
+ .../development/ocaml-modules/cstruct/ppx.nix |  1 -
+ .../ocaml-modules/cstruct/sexp.nix            |  1 -
+ .../ocaml-modules/cstruct/unix.nix            |  1 -
+ .../development/ocaml-modules/csv/csvtool.nix |  1 -
+ .../development/ocaml-modules/csv/default.nix |  1 -
+ pkgs/development/ocaml-modules/csv/lwt.nix    |  1 -
+ .../ocaml-modules/ctypes_stubs_js/default.nix |  1 -
+ .../ocaml-modules/curly/default.nix           |  1 -
+ .../development/ocaml-modules/dap/default.nix | 14 ++-
+ .../ocaml-modules/data-encoding/default.nix   |  1 -
+ .../development/ocaml-modules/dbf/default.nix |  1 -
+ .../ocaml-modules/decompress/default.nix      |  1 -
+ .../ocaml-modules/digestif/default.nix        |  1 -
+ .../development/ocaml-modules/dns/certify.nix |  1 -
+ pkgs/development/ocaml-modules/dns/cli.nix    |  1 -
+ .../ocaml-modules/dns/client-lwt.nix          |  1 -
+ .../ocaml-modules/dns/client-mirage.nix       |  1 -
+ pkgs/development/ocaml-modules/dns/client.nix |  1 -
+ .../development/ocaml-modules/dns/default.nix |  1 -
+ pkgs/development/ocaml-modules/dns/dnssec.nix |  1 -
+ pkgs/development/ocaml-modules/dns/mirage.nix |  1 -
+ .../ocaml-modules/dns/resolver.nix            |  1 -
+ pkgs/development/ocaml-modules/dns/server.nix |  1 -
+ pkgs/development/ocaml-modules/dns/stub.nix   |  1 -
+ pkgs/development/ocaml-modules/dns/tsig.nix   |  1 -
+ .../ocaml-modules/domainslib/default.nix      |  1 -
+ .../ocaml-modules/dscheck/default.nix         |  1 -
+ .../ocaml-modules/dssi/default.nix            |  1 -
+ .../ocaml-modules/duff/default.nix            |  1 -
+ .../dune-action-plugin/default.nix            |  1 -
+ .../dune-configurator/default.nix             |  1 -
+ .../ocaml-modules/dune-glob/default.nix       |  1 -
+ .../dune-private-libs/default.nix             |  1 -
+ .../ocaml-modules/dune-rpc/default.nix        |  1 -
+ .../ocaml-modules/dune-site/default.nix       |  1 -
+ .../ocaml-modules/duppy/default.nix           |  1 -
+ .../ocaml-modules/duration/default.nix        |  1 -
+ .../development/ocaml-modules/dyn/default.nix |  1 -
+ .../ocaml-modules/earlybird/default.nix       |  1 -
+ .../ocaml-modules/elpi/default.nix            |  1 -
+ .../ocaml-modules/emile/default.nix           |  1 -
+ .../ocaml-modules/encore/default.nix          |  1 -
+ .../ocaml-modules/eqaf/default.nix            |  1 -
+ .../ocaml-modules/ethernet/default.nix        |  1 -
+ .../ocaml-modules/ezjsonm/default.nix         |  1 -
+ .../ocaml-modules/faad/default.nix            |  1 -
+ .../ocaml-modules/faraday/async.nix           |  1 -
+ .../ocaml-modules/faraday/default.nix         |  1 -
+ .../ocaml-modules/faraday/lwt-unix.nix        |  1 -
+ .../development/ocaml-modules/faraday/lwt.nix |  1 -
+ .../ocaml-modules/fdkaac/default.nix          |  1 -
+ .../development/ocaml-modules/ffmpeg/base.nix |  1 -
+ .../ocaml-modules/ffmpeg/default.nix          |  7 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-av.nix        | 13 ++-
+ .../ocaml-modules/ffmpeg/ffmpeg-avcodec.nix   | 12 ++-
+ .../ocaml-modules/ffmpeg/ffmpeg-avdevice.nix  | 14 ++-
+ .../ocaml-modules/ffmpeg/ffmpeg-avfilter.nix  | 12 ++-
+ .../ocaml-modules/ffmpeg/ffmpeg-avutil.nix    | 13 ++-
+ .../ffmpeg/ffmpeg-swresample.nix              | 13 ++-
+ .../ocaml-modules/ffmpeg/ffmpeg-swscale.nix   | 12 ++-
+ .../ocaml-modules/fiber/default.nix           |  1 -
+ .../ocaml-modules/flac/default.nix            |  1 -
+ .../ocaml-modules/frei0r/default.nix          |  1 -
+ .../ocaml-modules/functoria/default.nix       | 21 ++--
+ .../ocaml-modules/gapi-ocaml/default.nix      |  1 -
+ .../development/ocaml-modules/gen/default.nix |  1 -
+ .../ocaml-modules/gen_js_api/default.nix      |  1 -
+ .../ocaml-modules/gen_js_api/ojs.nix          |  1 -
+ .../ocaml-modules/genspio/default.nix         |  1 -
+ .../development/ocaml-modules/git/default.nix |  1 -
+ pkgs/development/ocaml-modules/git/mirage.nix |  1 -
+ pkgs/development/ocaml-modules/git/paf.nix    |  1 -
+ pkgs/development/ocaml-modules/git/unix.nix   |  1 -
+ .../ocaml-modules/gluten/default.nix          |  1 -
+ .../ocaml-modules/gluten/lwt-unix.nix         |  1 -
+ pkgs/development/ocaml-modules/gluten/lwt.nix |  1 -
+ .../ocaml-modules/graphics/default.nix        |  1 -
+ .../ocaml-modules/graphql/cohttp.nix          |  1 -
+ .../ocaml-modules/graphql/default.nix         |  1 -
+ .../development/ocaml-modules/graphql/lwt.nix |  1 -
+ .../ocaml-modules/graphql/parser.nix          |  1 -
+ .../ocaml-modules/graphql_ppx/default.nix     |  1 -
+ .../development/ocaml-modules/gsl/default.nix |  1 -
+ .../ocaml-modules/gstreamer/default.nix       |  1 -
+ pkgs/development/ocaml-modules/h2/default.nix |  1 -
+ .../ocaml-modules/hack_parallel/default.nix   |  1 -
+ .../ocaml-modules/happy-eyeballs/default.nix  |  1 -
+ .../ocaml-modules/happy-eyeballs/lwt.nix      |  1 -
+ .../ocaml-modules/happy-eyeballs/mirage.nix   |  1 -
+ .../development/ocaml-modules/hex/default.nix |  1 -
+ .../ocaml-modules/hidapi/default.nix          |  1 -
+ .../ocaml-modules/higlo/default.nix           |  1 -
+ .../ocaml-modules/hkdf/default.nix            |  1 -
+ .../ocaml-modules/hpack/default.nix           |  1 -
+ .../http-mirage-client/default.nix            | 15 +--
+ .../ocaml-modules/httpaf/default.nix          |  1 -
+ .../ocaml-modules/httpaf/lwt-unix.nix         |  4 +-
+ .../development/ocaml-modules/hxd/default.nix |  1 -
+ .../ocaml-modules/imagelib/default.nix        |  1 -
+ .../ocaml-modules/index/default.nix           |  1 -
+ .../ocaml-modules/inotify/default.nix         |  1 -
+ .../integers_stubs_js/default.nix             |  1 -
+ .../ocaml-modules/io-page/default.nix         |  1 -
+ .../ocaml-modules/ipaddr/cstruct.nix          |  1 -
+ .../ocaml-modules/ipaddr/default.nix          |  1 -
+ .../development/ocaml-modules/ipaddr/sexp.nix |  1 -
+ .../development/ocaml-modules/iri/default.nix |  1 -
+ .../ocaml-modules/irmin-watcher/default.nix   |  1 -
+ .../development/ocaml-modules/irmin/chunk.nix |  1 -
+ .../ocaml-modules/irmin/containers.nix        |  1 -
+ .../ocaml-modules/irmin/default.nix           |  1 -
+ pkgs/development/ocaml-modules/irmin/fs.nix   |  1 -
+ pkgs/development/ocaml-modules/irmin/git.nix  |  1 -
+ .../ocaml-modules/irmin/graphql.nix           |  1 -
+ pkgs/development/ocaml-modules/irmin/http.nix |  1 -
+ .../ocaml-modules/irmin/mirage-git.nix        |  1 -
+ .../ocaml-modules/irmin/mirage-graphql.nix    |  1 -
+ .../ocaml-modules/irmin/mirage.nix            |  1 -
+ pkgs/development/ocaml-modules/irmin/pack.nix |  1 -
+ pkgs/development/ocaml-modules/irmin/ppx.nix  |  1 -
+ pkgs/development/ocaml-modules/irmin/test.nix |  1 -
+ .../development/ocaml-modules/irmin/tezos.nix |  1 -
+ .../ocaml-modules/iter/default.nix            |  1 -
+ .../ocaml-modules/janestreet/0.14.nix         |  6 --
+ .../ocaml-modules/janestreet/0.15.nix         | 11 ---
+ .../janestreet/janePackage_0_14.nix           |  1 -
+ .../janestreet/janePackage_0_15.nix           |  1 -
+ .../ocaml-modules/jingoo/default.nix          |  1 -
+ .../ocaml-modules/json-data-encoding/bson.nix |  1 -
+ .../json-data-encoding/default.nix            |  1 -
+ .../ocaml-modules/jwto/default.nix            |  1 -
+ .../ocaml-modules/kafka/default.nix           |  1 -
+ pkgs/development/ocaml-modules/kafka/lwt.nix  |  1 -
+ .../ocaml-modules/lablgtk3/default.nix        |  1 -
+ .../ocaml-modules/lablgtk3/gtkspell3.nix      |  1 -
+ .../ocaml-modules/lablgtk3/sourceview3.nix    |  1 -
+ .../ocaml-modules/lacaml/default.nix          |  1 -
+ .../ocaml-modules/ladspa/default.nix          |  1 -
+ .../ocaml-modules/lambdapi/default.nix        |  1 -
+ .../ocaml-modules/lame/default.nix            |  1 -
+ .../ocaml-modules/lastfm/default.nix          |  1 -
+ .../ocaml-modules/lens/default.nix            |  1 -
+ .../ocaml-modules/letsencrypt/app.nix         |  1 -
+ .../ocaml-modules/letsencrypt/default.nix     |  1 -
+ .../ocaml-modules/letsencrypt/dns.nix         |  1 -
+ .../ocaml-modules/letsencrypt/mirage.nix      |  1 -
+ .../ocaml-modules/lilv/default.nix            |  1 -
+ pkgs/development/ocaml-modules/lo/default.nix |  1 -
+ .../ocaml-modules/lockfree/default.nix        |  1 -
+ .../development/ocaml-modules/lru/default.nix |  1 -
+ .../ocaml-modules/lustre-v6/default.nix       |  1 -
+ .../development/ocaml-modules/lwd/default.nix |  1 -
+ .../ocaml-modules/lwd/nottui-lwt.nix          |  1 -
+ .../ocaml-modules/lwd/nottui-pretty.nix       |  1 -
+ pkgs/development/ocaml-modules/lwd/nottui.nix |  1 -
+ .../ocaml-modules/lwd/tyxml-lwd.nix           |  1 -
+ .../ocaml-modules/lwt-canceler/default.nix    |  1 -
+ .../ocaml-modules/lwt-dllist/default.nix      |  1 -
+ .../ocaml-modules/lwt-exit/default.nix        |  1 -
+ .../ocaml-modules/lwt-watcher/default.nix     |  1 -
+ .../development/ocaml-modules/lwt/default.nix |  1 -
+ pkgs/development/ocaml-modules/lwt/ppx.nix    |  1 -
+ .../ocaml-modules/lwt_log/default.nix         |  1 -
+ .../ocaml-modules/lwt_react/default.nix       |  1 -
+ .../ocaml-modules/lwt_ssl/default.nix         |  1 -
+ .../ocaml-modules/macaddr/cstruct.nix         |  1 -
+ .../ocaml-modules/macaddr/default.nix         |  1 -
+ .../ocaml-modules/macaddr/sexp.nix            |  1 -
+ .../development/ocaml-modules/mad/default.nix |  1 -
+ .../ocaml-modules/magic-trace/default.nix     |  1 -
+ .../development/ocaml-modules/mdx/default.nix |  1 -
+ .../development/ocaml-modules/mec/default.nix |  1 -
+ .../ocaml-modules/metrics/default.nix         |  1 -
+ .../ocaml-modules/metrics/influx.nix          |  1 -
+ .../development/ocaml-modules/metrics/lwt.nix |  1 -
+ .../ocaml-modules/metrics/rusage.nix          |  1 -
+ .../ocaml-modules/metrics/unix.nix            |  1 -
+ .../ocaml-modules/mimic/default.nix           |  1 -
+ .../ocaml-modules/mimic/happy-eyeballs.nix    |  1 -
+ .../mirage-block-ramdisk/default.nix          |  1 -
+ .../mirage-block-unix/default.nix             |  1 -
+ .../mirage-block/combinators.nix              |  1 -
+ .../ocaml-modules/mirage-block/default.nix    |  1 -
+ .../mirage-bootvar-unix/default.nix           |  1 -
+ .../mirage-bootvar-xen/default.nix            |  1 -
+ .../ocaml-modules/mirage-channel/default.nix  |  1 -
+ .../ocaml-modules/mirage-clock/unix.nix       |  1 -
+ .../ocaml-modules/mirage-console/default.nix  |  1 -
+ .../ocaml-modules/mirage-console/unix.nix     |  1 -
+ .../ocaml-modules/mirage-crypto/default.nix   |  1 -
+ .../ocaml-modules/mirage-crypto/ec.nix        |  1 -
+ .../ocaml-modules/mirage-crypto/pk.nix        |  1 -
+ .../ocaml-modules/mirage-crypto/rng-async.nix |  1 -
+ .../ocaml-modules/mirage-crypto/rng-lwt.nix   |  1 -
+ .../mirage-crypto/rng-mirage.nix              |  1 -
+ .../ocaml-modules/mirage-crypto/rng.nix       |  1 -
+ .../ocaml-modules/mirage-device/default.nix   |  1 -
+ .../ocaml-modules/mirage-flow/combinators.nix |  1 -
+ .../ocaml-modules/mirage-flow/default.nix     |  1 -
+ .../ocaml-modules/mirage-flow/unix.nix        |  1 -
+ .../ocaml-modules/mirage-fs/default.nix       |  1 -
+ .../ocaml-modules/mirage-kv/default.nix       |  5 +-
+ .../ocaml-modules/mirage-logs/default.nix     |  1 -
+ .../ocaml-modules/mirage-nat/default.nix      |  1 -
+ .../ocaml-modules/mirage-net-xen/default.nix  |  1 -
+ .../ocaml-modules/mirage-net/default.nix      |  1 -
+ .../ocaml-modules/mirage-profile/default.nix  |  1 -
+ .../mirage-protocols/default.nix              |  1 -
+ .../mirage-random-test/default.nix            |  1 -
+ .../ocaml-modules/mirage-random/default.nix   |  1 -
+ .../ocaml-modules/mirage-stack/default.nix    |  1 -
+ .../ocaml-modules/mirage-time/default.nix     |  1 -
+ .../ocaml-modules/mirage-time/unix.nix        |  1 -
+ .../ocaml-modules/mirage-unix/default.nix     |  1 -
+ .../ocaml-modules/mirage-vnetif/default.nix   |  1 -
+ .../ocaml-modules/mirage-xen/default.nix      |  1 -
+ .../ocaml-modules/mirage/default.nix          |  1 -
+ .../ocaml-modules/mirage/runtime.nix          |  1 -
+ .../ocaml-modules/mldoc/default.nix           |  1 -
+ pkgs/development/ocaml-modules/mm/default.nix |  1 -
+ .../ocaml-modules/mparser/pcre.nix            |  1 -
+ .../ocaml-modules/mrmime/default.nix          |  1 -
+ .../multipart-form-data/default.nix           |  1 -
+ .../ocaml-modules/mustache/default.nix        |  1 -
+ .../ocaml-modules/netchannel/default.nix      |  1 -
+ .../ocaml-modules/notty/default.nix           |  1 -
+ .../development/ocaml-modules/npy/default.nix |  1 -
+ .../ocaml-modules/ocaml-gettext/stub.nix      |  1 -
+ .../ocaml-modules/ocaml-monadic/default.nix   |  1 -
+ .../ocaml-modules/ocaml-r/default.nix         |  1 -
+ .../ocaml-modules/ocaml-vdom/default.nix      |  1 -
+ .../ocaml-modules/ocamlc-loc/default.nix      |  1 -
+ .../ocaml-modules/ocamlfuse/default.nix       |  1 -
+ .../development/ocaml-modules/ocf/default.nix |  1 -
+ pkgs/development/ocaml-modules/ocf/ppx.nix    |  1 -
+ .../ocaml-modules/ocsigen-ppx-rpc/default.nix |  1 -
+ .../ocaml-modules/ocsigen-server/default.nix  | 74 +++++++++++---
+ .../ocaml-modules/ocsipersist/default.nix     |  1 -
+ .../ocaml-modules/ocsipersist/lib.nix         |  1 -
+ .../ocaml-modules/ocsipersist/pgsql.nix       |  1 -
+ .../ocaml-modules/ocsipersist/sqlite.nix      |  1 -
+ .../ocaml-modules/odoc/default.nix            |  3 -
+ .../development/ocaml-modules/ogg/default.nix |  1 -
+ .../ocaml-modules/opium/default.nix           |  1 -
+ .../ocaml-modules/opus/default.nix            |  1 -
+ .../ocaml-modules/ordering/default.nix        |  1 -
+ .../ocaml-modules/oseq/default.nix            |  1 -
+ .../development/ocaml-modules/otr/default.nix |  1 -
+ .../ocaml-modules/ounit2/default.nix          |  2 +-
+ .../ocaml-modules/owl-base/default.nix        |  1 -
+ .../development/ocaml-modules/owl/default.nix |  1 -
+ pkgs/development/ocaml-modules/paf/cohttp.nix |  1 -
+ .../development/ocaml-modules/paf/default.nix |  1 -
+ pkgs/development/ocaml-modules/paf/le.nix     |  1 -
+ .../ocaml-modules/parany/default.nix          |  1 -
+ .../ocaml-modules/parmap/default.nix          |  1 -
+ .../ocaml-modules/pbkdf/default.nix           |  1 -
+ .../ocaml-modules/pcap-format/default.nix     |  1 -
+ .../ocaml-modules/pcre/default.nix            |  1 -
+ .../ocaml-modules/pgocaml/default.nix         |  1 -
+ .../development/ocaml-modules/pgocaml/ppx.nix |  1 -
+ .../ocaml-modules/phylogenetics/default.nix   |  1 -
+ .../ocaml-modules/piaf/default.nix            |  1 -
+ .../ocaml-modules/plotkicadsch/default.nix    |  1 -
+ .../ocaml-modules/portaudio/default.nix       |  1 -
+ .../ocaml-modules/postgresql/default.nix      |  1 -
+ pkgs/development/ocaml-modules/pp/default.nix |  1 -
+ .../ocaml-modules/ppx_bap/default.nix         |  1 -
+ .../ocaml-modules/ppx_blob/default.nix        |  1 -
+ .../ocaml-modules/ppx_cstubs/default.nix      |  1 -
+ .../ocaml-modules/ppx_deriving/default.nix    |  1 -
+ .../ppx_deriving_cmdliner/default.nix         |  1 -
+ .../ppx_deriving_protobuf/default.nix         |  1 -
+ .../ppx_deriving_rpc/default.nix              |  1 -
+ .../ppx_deriving_yaml/default.nix             |  1 -
+ .../ppx_deriving_yojson/default.nix           |  1 -
+ .../ocaml-modules/ppx_gen_rec/default.nix     |  1 -
+ .../ocaml-modules/ppx_import/default.nix      |  1 -
+ .../ocaml-modules/ppx_tools/default.nix       | 99 ++++++++++---------
+ .../ocaml-modules/ppx_yojson_conv/default.nix | 19 ++--
+ .../ocaml-modules/prettym/default.nix         |  1 -
+ .../ocaml-modules/progress/default.nix        |  1 -
+ .../ocaml-modules/promise_jsoo/default.nix    |  1 -
+ .../development/ocaml-modules/psq/default.nix |  1 -
+ .../ocaml-modules/pulseaudio/default.nix      |  1 -
+ .../ocaml-modules/randomconv/default.nix      |  1 -
+ .../ocaml-modules/reactivedata/default.nix    |  1 -
+ .../ocaml-modules/repr/default.nix            |  1 -
+ pkgs/development/ocaml-modules/repr/ppx.nix   |  1 -
+ .../resource-pooling/default.nix              |  1 -
+ pkgs/development/ocaml-modules/resto/acl.nix  |  1 -
+ .../ocaml-modules/resto/cohttp-client.nix     |  1 -
+ .../resto/cohttp-self-serving-client.nix      |  1 -
+ .../ocaml-modules/resto/cohttp-server.nix     |  1 -
+ .../ocaml-modules/resto/cohttp.nix            |  1 -
+ .../ocaml-modules/resto/default.nix           |  1 -
+ .../ocaml-modules/resto/directory.nix         |  1 -
+ pkgs/development/ocaml-modules/resto/json.nix |  1 -
+ .../ocaml-modules/ringo/default.nix           |  1 -
+ pkgs/development/ocaml-modules/ringo/lwt.nix  |  1 -
+ .../ocaml-modules/rock/default.nix            |  1 -
+ .../ocaml-modules/rosetta/default.nix         |  1 -
+ .../ocaml-modules/routes/default.nix          |  1 -
+ .../ocaml-modules/rpclib/default.nix          |  1 -
+ pkgs/development/ocaml-modules/rpclib/lwt.nix |  1 -
+ .../ocaml-modules/rusage/default.nix          |  1 -
+ .../ocaml-modules/sail/default.nix            |  1 -
+ .../ocaml-modules/samplerate/default.nix      |  1 -
+ .../secp256k1-internal/default.nix            |  1 -
+ .../ocaml-modules/secp256k1/default.nix       |  1 -
+ .../ocaml-modules/sedlex/default.nix          |  1 -
+ .../development/ocaml-modules/sha/default.nix |  1 -
+ .../shared-memory-ring/default.nix            |  1 -
+ .../ocaml-modules/shared-memory-ring/lwt.nix  |  1 -
+ .../ocaml-modules/shine/default.nix           |  1 -
+ .../ocaml-modules/soundtouch/default.nix      |  1 -
+ .../ocaml-modules/spacetime_lib/default.nix   |  1 -
+ .../ocaml-modules/speex/default.nix           |  1 -
+ .../ocaml-modules/spelll/default.nix          |  1 -
+ .../ocaml-modules/sqlite3/default.nix         |  4 +-
+ .../development/ocaml-modules/srt/default.nix |  1 -
+ .../development/ocaml-modules/ssl/default.nix |  1 -
+ .../ocaml-modules/stdint/default.nix          |  1 -
+ .../ocaml-modules/stdune/default.nix          |  1 -
+ .../ocaml-modules/taglib/default.nix          |  1 -
+ .../development/ocaml-modules/tar/default.nix |  1 -
+ pkgs/development/ocaml-modules/tar/unix.nix   |  1 -
+ .../ocaml-modules/tcpip/default.nix           |  1 -
+ .../ocaml-modules/telegraml/default.nix       |  1 -
+ .../ocaml-modules/terminal_size/default.nix   |  1 -
+ .../ocaml-modules/tezos-base58/default.nix    |  1 -
+ .../tezos-bls12-381-polynomial/default.nix    |  1 -
+ .../tezos-bls12-381-polynomial/plompiler.nix  |  1 -
+ .../tezos-bls12-381-polynomial/plonk.nix      |  1 -
+ .../ocaml-modules/theora/default.nix          |  1 -
+ pkgs/development/ocaml-modules/tls/async.nix  |  1 -
+ .../development/ocaml-modules/tls/default.nix |  1 -
+ pkgs/development/ocaml-modules/tls/lwt.nix    |  1 -
+ pkgs/development/ocaml-modules/tls/mirage.nix |  1 -
+ .../ocaml-modules/toml/default.nix            |  1 -
+ .../ocaml-modules/torch/default.nix           |  5 +-
+ .../ocaml-modules/tsdl-image/default.nix      |  1 -
+ .../ocaml-modules/tsdl-mixer/default.nix      |  1 -
+ .../ocaml-modules/tsdl-ttf/default.nix        |  1 -
+ .../ocaml-modules/tuntap/default.nix          |  1 -
+ .../ocaml-modules/uecc/default.nix            |  1 -
+ .../ocaml-modules/unstrctrd/default.nix       |  1 -
+ .../development/ocaml-modules/uri/default.nix |  1 -
+ pkgs/development/ocaml-modules/uri/sexp.nix   |  1 -
+ .../ocaml-modules/uuuu/default.nix            |  1 -
+ .../ocaml-modules/vchan/default.nix           |  1 -
+ .../ocaml-modules/visitors/default.nix        |  2 -
+ .../development/ocaml-modules/vlq/default.nix |  1 -
+ .../ocaml-modules/vorbis/default.nix          |  1 -
+ .../ocaml-modules/wayland/default.nix         |  1 -
+ .../ocaml-modules/webmachine/default.nix      |  1 -
+ .../ocaml-modules/x509/default.nix            |  1 -
+ .../development/ocaml-modules/xdg/default.nix |  1 -
+ .../ocaml-modules/xenstore-tool/default.nix   |  1 -
+ .../ocaml-modules/xenstore/default.nix        |  1 -
+ .../xenstore_transport/default.nix            |  1 -
+ .../ocaml-modules/xml-light/default.nix       |  1 -
+ .../ocaml-modules/xmlplaylist/default.nix     |  1 -
+ .../ocaml-modules/xtmpl/default.nix           |  1 -
+ pkgs/development/ocaml-modules/xtmpl/ppx.nix  |  1 -
+ .../ocaml-modules/yaml/default.nix            |  1 -
+ .../ocaml-modules/yaml/yaml-sexp.nix          |  1 -
+ .../development/ocaml-modules/zed/default.nix | 10 +-
+ .../development/ocaml-modules/zmq/default.nix |  1 -
+ pkgs/development/ocaml-modules/zmq/lwt.nix    |  1 -
+ pkgs/development/tools/comby/default.nix      |  1 -
+ .../tools/ocaml/dune-release/default.nix      |  1 -
+ .../tools/ocaml/js_of_ocaml/compiler.nix      | 15 ++-
+ .../tools/ocaml/js_of_ocaml/default.nix       |  1 -
+ .../tools/ocaml/js_of_ocaml/lwt.nix           |  1 -
+ .../tools/ocaml/js_of_ocaml/ppx.nix           |  1 -
+ .../ocaml/js_of_ocaml/ppx_deriving_json.nix   |  1 -
+ .../tools/ocaml/js_of_ocaml/toplevel.nix      |  1 -
+ .../tools/ocaml/js_of_ocaml/tyxml.nix         |  1 -
+ pkgs/development/tools/ocaml/merlin/4.x.nix   |  1 -
+ .../tools/ocaml/obelisk/default.nix           |  1 -
+ .../ocaml/ocaml-recovery-parser/default.nix   |  1 -
+ .../tools/ocaml/ocaml-top/default.nix         |  1 -
+ .../tools/ocaml/ocamlformat/generic.nix       |  1 -
+ .../tools/ocaml/opam/installer.nix            |  1 -
+ pkgs/development/tools/ocaml/utop/default.nix | 92 +++++++++--------
+ pkgs/tools/misc/flitter/default.nix           |  2 +-
+ pkgs/tools/typesetting/satysfi/default.nix    |  4 +-
+ pkgs/tools/typesetting/soupault/default.nix   |  2 +-
+ pkgs/tools/typesetting/tex/advi/default.nix   |  2 +-
+ .../wayland/wayland-proxy-virtwl/default.nix  |  2 +-
+ 466 files changed, 326 insertions(+), 641 deletions(-)
 
+[nixlore: this patch is 265365 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/misc/orpie/default.nix b/pkgs/applications/misc/orpie/default.nix
+diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
 diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index 75288b5ff80b..c309dd6ecadd 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -17,6 +17,7 @@ in
- let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-lib";
-   inherit version src configureScript;
-+  duneVersion = "3";
-   configureFlags = [ pname ];
-   nativeBuildInputs = [ which ];
-   buildInputs = with ocamlPackages; [ dune-configurator ];
-@@ -29,6 +30,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
- let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-parsers";
-   inherit version src configureScript;
-+  duneVersion = "3";
-   configureFlags = [ pname ];
-   nativeBuildInputs = [ which ocamlPackages.menhir ];
-   propagatedBuildInputs = [ alt-ergo-lib ] ++ (with ocamlPackages; [ camlzip psmt2-frontend ]);
-@@ -38,6 +40,7 @@ ocamlPackages.buildDunePackage {
- 
-   inherit pname version src configureScript;
- 
-+  duneVersion = "3";
-   configureFlags = [ pname ];
- 
-   nativeBuildInputs = [ which ocamlPackages.menhir ];
+diff --git a/pkgs/applications/science/logic/anders/default.nix b/pkgs/applications/science/logic/anders/default.nix
+diff --git a/pkgs/applications/science/logic/beluga/default.nix b/pkgs/applications/science/logic/beluga/default.nix
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
 diff --git a/pkgs/development/compilers/stanc/default.nix b/pkgs/development/compilers/stanc/default.nix
-index b4d0c5e68230..de43662fe00c 100644
---- a/pkgs/development/compilers/stanc/default.nix
-+++ b/pkgs/development/compilers/stanc/default.nix
-@@ -22,6 +22,8 @@ ocamlPackages.buildDunePackage rec {
-       --replace "if Sys.file_exists (to_windows path) then to_windows cmd else cmd" "cmd"
-   '';
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = with ocamlPackages; [
-     menhir
-   ];
 diff --git a/pkgs/development/ocaml-modules/alcotest/lwt.nix b/pkgs/development/ocaml-modules/alcotest/lwt.nix
-index c52079f5ccb6..cffac7b674d7 100644
---- a/pkgs/development/ocaml-modules/alcotest/lwt.nix
-+++ b/pkgs/development/ocaml-modules/alcotest/lwt.nix
-@@ -7,6 +7,8 @@ buildDunePackage {
- 
-   inherit (alcotest) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ alcotest logs lwt fmt ];
- 
-   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/alcotest/mirage.nix b/pkgs/development/ocaml-modules/alcotest/mirage.nix
 diff --git a/pkgs/development/ocaml-modules/alsa/default.nix b/pkgs/development/ocaml-modules/alsa/default.nix
-index 988ca8280dcc..749f718b22a5 100644
---- a/pkgs/development/ocaml-modules/alsa/default.nix
-+++ b/pkgs/development/ocaml-modules/alsa/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "1qy22g73qc311rmv41w005rdlj5mfnn4yj1dx1jhqzr31zixl8hj";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ alsa-lib ];
- 
 diff --git a/pkgs/development/ocaml-modules/angstrom-async/default.nix b/pkgs/development/ocaml-modules/angstrom-async/default.nix
-index 8c9f97f81abc..6aad498c682d 100644
---- a/pkgs/development/ocaml-modules/angstrom-async/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom-async/default.nix
-@@ -3,10 +3,12 @@
- buildDunePackage rec {
-   pname = "angstrom-async";
- 
--  inherit (angstrom) version useDune2 src;
-+  inherit (angstrom) version src;
- 
-   minimumOCamlVersion = "4.04.1";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ angstrom async ];
- 
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix
-index 1bb8833cf079..a4abd8499c13 100644
---- a/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix
-@@ -3,10 +3,12 @@
- buildDunePackage rec {
-   pname = "angstrom-lwt-unix";
- 
--  inherit (angstrom) version useDune2 src;
-+  inherit (angstrom) version src;
- 
-   minimumOCamlVersion = "4.03";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ angstrom ocaml_lwt ];
- 
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/angstrom-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-unix/default.nix
-index af72c7f8d2d9..fe5483b0295c 100644
---- a/pkgs/development/ocaml-modules/angstrom-unix/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom-unix/default.nix
-@@ -3,10 +3,12 @@
- buildDunePackage rec {
-   pname = "angstrom-unix";
- 
--  inherit (angstrom) version useDune2 src;
-+  inherit (angstrom) version src;
- 
-   minimumOCamlVersion = "4.03";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ angstrom ];
- 
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
-index 502bd2ad44d7..4abe8959ec8e 100644
---- a/pkgs/development/ocaml-modules/angstrom/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom/default.nix
-@@ -3,7 +3,6 @@
- buildDunePackage rec {
-   pname = "angstrom";
-   version = "0.15.0";
--  useDune2 = true;
- 
-   minimumOCamlVersion = "4.04";
- 
-@@ -14,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "1hmrkdcdlkwy7rxhngf3cv3sa61cznnd9p5lmqhx20664gx2ibrh";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [ alcotest ppx_let ];
-   buildInputs = [ ocaml-syntax-shims ];
-   propagatedBuildInputs = [ bigstringaf result ];
 diff --git a/pkgs/development/ocaml-modules/ao/default.nix b/pkgs/development/ocaml-modules/ao/default.nix
-index 6abc7f98f639..b4314b7039aa 100644
---- a/pkgs/development/ocaml-modules/ao/default.nix
-+++ b/pkgs/development/ocaml-modules/ao/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-HhJdb4i9B4gz3emgDCDT4riQuAsY4uP/47biu7EZ+sk=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libao ];
- 
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/lwt.nix b/pkgs/development/ocaml-modules/awa/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/awa/mirage.nix b/pkgs/development/ocaml-modules/awa/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
+diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
 diff --git a/pkgs/development/ocaml-modules/bisect_ppx/default.nix b/pkgs/development/ocaml-modules/bisect_ppx/default.nix
-index 4ecfea79e155..d72876dbbac3 100644
---- a/pkgs/development/ocaml-modules/bisect_ppx/default.nix
-+++ b/pkgs/development/ocaml-modules/bisect_ppx/default.nix
-@@ -28,6 +28,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.08";
- 
-+  duneVersion = "3";
-+
-   buildInputs = [
-     cmdliner
-     ppxlib
+diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
 diff --git a/pkgs/development/ocaml-modules/bitstring/default.nix b/pkgs/development/ocaml-modules/bitstring/default.nix
-index 12ed4ae787da..0ab8dbf79ed4 100644
---- a/pkgs/development/ocaml-modules/bitstring/default.nix
-+++ b/pkgs/development/ocaml-modules/bitstring/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "bitstring";
-   version = "4.1.0";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "xguerin";
-     repo = pname;
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0mghsl8b2zd2676mh1r9142hymhvzy9cw8kgkjmirxkn56wbf56b";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ stdlib-shims ];
- 
-   meta = with lib; {
 diff --git a/pkgs/development/ocaml-modules/bitstring/ppx.nix b/pkgs/development/ocaml-modules/bitstring/ppx.nix
-index 9eb4c74f574c..87370ef64b20 100644
---- a/pkgs/development/ocaml-modules/bitstring/ppx.nix
-+++ b/pkgs/development/ocaml-modules/bitstring/ppx.nix
-@@ -9,7 +9,9 @@ else
- 
- buildDunePackage rec {
-   pname = "ppx_bitstring";
--  inherit (bitstring) version useDune2 src;
-+  inherit (bitstring) version src;
-+
-+  duneVersion = "3";
- 
-   buildInputs = [ bitstring ppxlib ];
- 
 diff --git a/pkgs/development/ocaml-modules/bjack/default.nix b/pkgs/development/ocaml-modules/bjack/default.nix
-index 197d31638d61..50df6b4d43ed 100644
---- a/pkgs/development/ocaml-modules/bjack/default.nix
-+++ b/pkgs/development/ocaml-modules/bjack/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     hash = "sha256-jIxxqBVWphWYyLh+24rTxk4WWfPPdGCvNdevFJEKw70=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreAudio ];
-   propagatedBuildInputs = [ libsamplerate libjack2 ];
- 
+diff --git a/pkgs/development/ocaml-modules/bls12-381-signature/default.nix b/pkgs/development/ocaml-modules/bls12-381-signature/default.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/default.nix b/pkgs/development/ocaml-modules/bls12-381/default.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/gen.nix b/pkgs/development/ocaml-modules/bls12-381/gen.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/legacy.nix b/pkgs/development/ocaml-modules/bls12-381/legacy.nix
 diff --git a/pkgs/development/ocaml-modules/brisk-reconciler/default.nix b/pkgs/development/ocaml-modules/brisk-reconciler/default.nix
-index 925f899995f0..22818e29c6e1 100644
---- a/pkgs/development/ocaml-modules/brisk-reconciler/default.nix
-+++ b/pkgs/development/ocaml-modules/brisk-reconciler/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-AAB4ZzBnwfwFXOAqX/sIT6imOl70F0YNMt96SWOOE9w=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ reason ];
- 
-   buildInputs = [
+diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+diff --git a/pkgs/development/ocaml-modules/ca-certs/default.nix b/pkgs/development/ocaml-modules/ca-certs/default.nix
 diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
-index 0b560f2004f6..8532a5297aa0 100644
---- a/pkgs/development/ocaml-modules/cairo2/default.nix
-+++ b/pkgs/development/ocaml-modules/cairo2/default.nix
-@@ -11,7 +11,7 @@ buildDunePackage rec {
-   };
- 
-   minimalOCamlVersion = "4.02";
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ cairo dune-configurator ] ++ lib.optionals stdenv.isDarwin [ ApplicationServices ];
+diff --git a/pkgs/development/ocaml-modules/callipyge/default.nix b/pkgs/development/ocaml-modules/callipyge/default.nix
 diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
-index b6768cfe8c1a..4c5eaf095cde 100644
---- a/pkgs/development/ocaml-modules/camlimages/default.nix
-+++ b/pkgs/development/ocaml-modules/camlimages/default.nix
-@@ -1,13 +1,11 @@
- { lib, fetchFromGitLab, buildDunePackage, dune-configurator, cppo
--, graphics, lablgtk, stdio
-+, graphics, lablgtk, stdio, findlib
- }:
- 
- buildDunePackage rec {
-   pname = "camlimages";
-   version = "5.0.4";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.07";
- 
-   src = fetchFromGitLab {
-@@ -17,8 +15,10 @@ buildDunePackage rec {
-     sha256 = "1m2c76ghisg73dikz2ifdkrbkgiwa0hcmp21f2fm2rkbf02rq3f4";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
--  buildInputs = [ dune-configurator graphics lablgtk stdio ];
-+  buildInputs = [ dune-configurator graphics lablgtk stdio findlib ];
- 
-   meta = with lib; {
-     branch = "5.0";
 diff --git a/pkgs/development/ocaml-modules/caqti/async.nix b/pkgs/development/ocaml-modules/caqti/async.nix
-index 148694770777..328cf37986d2 100644
---- a/pkgs/development/ocaml-modules/caqti/async.nix
-+++ b/pkgs/development/ocaml-modules/caqti/async.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "caqti-async";
-   inherit (caqti) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ async_kernel async_unix caqti core_kernel ];
- 
-   meta = caqti.meta // { description = "Async support for Caqti"; };
 diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
-index 18b55b9857ef..e65c312cac28 100644
---- a/pkgs/development/ocaml-modules/caqti/default.nix
-+++ b/pkgs/development/ocaml-modules/caqti/default.nix
-@@ -14,6 +14,8 @@ buildDunePackage rec {
-     sha256 = "sha256-PQBgJBNx3IcE6/vyNIf26a2xStU22LBhff8eM6UPaJ4=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
-   propagatedBuildInputs = [ logs ptime uri bigstringaf ];
-   checkInputs = [ re cmdliner alcotest ];
 diff --git a/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix b/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix
-index bff515eff381..b70ada03a835 100644
---- a/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix
-+++ b/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "caqti-driver-mariadb";
-   inherit (caqti) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ caqti mariadb ];
- 
-   meta = caqti.meta // {
 diff --git a/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix b/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix
-index f33e38fab8df..d48ae1186bf7 100644
---- a/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix
-+++ b/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "caqti-driver-postgresql";
-   inherit (caqti) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ caqti postgresql ];
- 
-   meta = caqti.meta // {
+diff --git a/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix b/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix
 diff --git a/pkgs/development/ocaml-modules/caqti/dynload.nix b/pkgs/development/ocaml-modules/caqti/dynload.nix
-index 8e6a30a1a312..dfd52e24dd1e 100644
---- a/pkgs/development/ocaml-modules/caqti/dynload.nix
-+++ b/pkgs/development/ocaml-modules/caqti/dynload.nix
-@@ -1,10 +1,12 @@
--{ lib, buildDunePackage, caqti }:
-+{ lib, buildDunePackage, caqti, findlib }:
- 
- buildDunePackage {
-   pname = "caqti-dynload";
-   inherit (caqti) version src;
- 
--  propagatedBuildInputs = [ caqti ];
-+  duneVersion = "3";
-+
-+  propagatedBuildInputs = [ caqti findlib ];
- 
-   meta = caqti.meta // {
-     description = "Dynamic linking of Caqti drivers using findlib.dynload";
 diff --git a/pkgs/development/ocaml-modules/caqti/lwt.nix b/pkgs/development/ocaml-modules/caqti/lwt.nix
-index d06421136280..66e5a7ce293d 100644
---- a/pkgs/development/ocaml-modules/caqti/lwt.nix
-+++ b/pkgs/development/ocaml-modules/caqti/lwt.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "caqti-lwt";
-   inherit (caqti) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ caqti logs lwt ];
- 
-   meta = caqti.meta // { description = "Lwt support for Caqti"; };
 diff --git a/pkgs/development/ocaml-modules/caqti/type-calendar.nix b/pkgs/development/ocaml-modules/caqti/type-calendar.nix
-index 26b0887f20e8..db4d5983aedf 100644
---- a/pkgs/development/ocaml-modules/caqti/type-calendar.nix
-+++ b/pkgs/development/ocaml-modules/caqti/type-calendar.nix
-@@ -4,6 +4,8 @@ buildDunePackage {
-   pname = "caqti-type-calendar";
-   inherit (caqti) src version;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ calendar caqti ];
- 
-   meta = caqti.meta // {
+diff --git a/pkgs/development/ocaml-modules/carton/default.nix b/pkgs/development/ocaml-modules/carton/default.nix
+diff --git a/pkgs/development/ocaml-modules/carton/git.nix b/pkgs/development/ocaml-modules/carton/git.nix
+diff --git a/pkgs/development/ocaml-modules/carton/lwt.nix b/pkgs/development/ocaml-modules/carton/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+diff --git a/pkgs/development/ocaml-modules/chacha/default.nix b/pkgs/development/ocaml-modules/chacha/default.nix
+diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
+diff --git a/pkgs/development/ocaml-modules/chrome-trace/default.nix b/pkgs/development/ocaml-modules/chrome-trace/default.nix
+diff --git a/pkgs/development/ocaml-modules/class_group_vdf/default.nix b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/async.nix b/pkgs/development/ocaml-modules/cohttp/async.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/mirage.nix b/pkgs/development/ocaml-modules/cohttp/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/async.nix b/pkgs/development/ocaml-modules/conduit/async.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt-unix.nix b/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt.nix b/pkgs/development/ocaml-modules/conduit/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/mirage.nix b/pkgs/development/ocaml-modules/conduit/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
+diff --git a/pkgs/development/ocaml-modules/cow/default.nix b/pkgs/development/ocaml-modules/cow/default.nix
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/async.nix b/pkgs/development/ocaml-modules/cstruct/async.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/sexp.nix b/pkgs/development/ocaml-modules/cstruct/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/unix.nix b/pkgs/development/ocaml-modules/cstruct/unix.nix
+diff --git a/pkgs/development/ocaml-modules/csv/csvtool.nix b/pkgs/development/ocaml-modules/csv/csvtool.nix
+diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
+diff --git a/pkgs/development/ocaml-modules/csv/lwt.nix b/pkgs/development/ocaml-modules/csv/lwt.nix
 diff --git a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
-index edb31f1836bf..1ee01b2810a8 100644
---- a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
-+++ b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
-@@ -18,6 +18,8 @@ buildDunePackage rec {
-     sha256 = "sha256-OJIzg2hnwkXkQHd4bRR051eLf4HNWa/XExxbj46SyUs=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ integers_stubs_js ];
-   nativeCheckInputs = [
-     nodejs
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+diff --git a/pkgs/development/ocaml-modules/dap/default.nix b/pkgs/development/ocaml-modules/dap/default.nix
+diff --git a/pkgs/development/ocaml-modules/data-encoding/default.nix b/pkgs/development/ocaml-modules/data-encoding/default.nix
+diff --git a/pkgs/development/ocaml-modules/dbf/default.nix b/pkgs/development/ocaml-modules/dbf/default.nix
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/certify.nix b/pkgs/development/ocaml-modules/dns/certify.nix
+diff --git a/pkgs/development/ocaml-modules/dns/cli.nix b/pkgs/development/ocaml-modules/dns/cli.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client-lwt.nix b/pkgs/development/ocaml-modules/dns/client-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client-mirage.nix b/pkgs/development/ocaml-modules/dns/client-mirage.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client.nix b/pkgs/development/ocaml-modules/dns/client.nix
+diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/dnssec.nix b/pkgs/development/ocaml-modules/dns/dnssec.nix
+diff --git a/pkgs/development/ocaml-modules/dns/mirage.nix b/pkgs/development/ocaml-modules/dns/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/dns/resolver.nix b/pkgs/development/ocaml-modules/dns/resolver.nix
+diff --git a/pkgs/development/ocaml-modules/dns/server.nix b/pkgs/development/ocaml-modules/dns/server.nix
+diff --git a/pkgs/development/ocaml-modules/dns/stub.nix b/pkgs/development/ocaml-modules/dns/stub.nix
+diff --git a/pkgs/development/ocaml-modules/dns/tsig.nix b/pkgs/development/ocaml-modules/dns/tsig.nix
+diff --git a/pkgs/development/ocaml-modules/domainslib/default.nix b/pkgs/development/ocaml-modules/domainslib/default.nix
+diff --git a/pkgs/development/ocaml-modules/dscheck/default.nix b/pkgs/development/ocaml-modules/dscheck/default.nix
 diff --git a/pkgs/development/ocaml-modules/dssi/default.nix b/pkgs/development/ocaml-modules/dssi/default.nix
-index b8235cef9690..3c9e04db8a36 100644
---- a/pkgs/development/ocaml-modules/dssi/default.nix
-+++ b/pkgs/development/ocaml-modules/dssi/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "dssi";
-   version = "0.1.5";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-dssi";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "1frbmx1aznwp60r6bkx1whqyr6mkflvd9ysmjg7s7b80mh0s4ix6";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ ladspa alsa-lib ];
- 
 diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
-index 583949cf1da4..89fc1817b3eb 100644
---- a/pkgs/development/ocaml-modules/duff/default.nix
-+++ b/pkgs/development/ocaml-modules/duff/default.nix
-@@ -18,6 +18,8 @@ buildDunePackage rec {
-     sha256 = "sha256-0eqpfPWNOHYjkcjXRnZUTUFF0/L9E+TNoOqKCETN5hI=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ fmt ];
- 
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
+diff --git a/pkgs/development/ocaml-modules/dune-action-plugin/default.nix b/pkgs/development/ocaml-modules/dune-action-plugin/default.nix
 diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-index cdb1e3fc2005..ba3c5d514781 100644
---- a/pkgs/development/ocaml-modules/dune-configurator/default.nix
-+++ b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-@@ -1,17 +1,23 @@
--{ lib, buildDunePackage, dune_2, csexp, result }:
-+{ lib, buildDunePackage, dune_3, csexp }:
- 
- buildDunePackage rec {
-   pname = "dune-configurator";
- 
--  inherit (dune_2) src version patches;
-+  inherit (dune_3) src version patches;
- 
--  duneVersion = "2";
-+  # This fixes finding csexp
-+  postPatch = ''
-+    rm -rf ./vendor
-+    rm -rf vendor/pp vendor/csexp
-+  '';
- 
--  minimalOCamlVersion = "4.03";
-+  duneVersion = "3";
-+
-+  minimalOCamlVersion = "4.04";
- 
-   dontAddPrefix = true;
- 
--  propagatedBuildInputs = [ csexp result ];
-+  propagatedBuildInputs = [ csexp ];
- 
-   meta = with lib; {
-     description = "Helper library for gathering system configuration";
+diff --git a/pkgs/development/ocaml-modules/dune-glob/default.nix b/pkgs/development/ocaml-modules/dune-glob/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-private-libs/default.nix b/pkgs/development/ocaml-modules/dune-private-libs/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-rpc/default.nix b/pkgs/development/ocaml-modules/dune-rpc/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-site/default.nix b/pkgs/development/ocaml-modules/dune-site/default.nix
 diff --git a/pkgs/development/ocaml-modules/duppy/default.nix b/pkgs/development/ocaml-modules/duppy/default.nix
-index 48d360deb23f..d0ef4e826d9a 100644
---- a/pkgs/development/ocaml-modules/duppy/default.nix
-+++ b/pkgs/development/ocaml-modules/duppy/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "132dawca1p5s965m40ldmnihlpgfm47y62kfbzgim7sgsdwxxw5y";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ocaml_pcre ];
- 
-   meta = with lib; {
+diff --git a/pkgs/development/ocaml-modules/duration/default.nix b/pkgs/development/ocaml-modules/duration/default.nix
+diff --git a/pkgs/development/ocaml-modules/dyn/default.nix b/pkgs/development/ocaml-modules/dyn/default.nix
+diff --git a/pkgs/development/ocaml-modules/earlybird/default.nix b/pkgs/development/ocaml-modules/earlybird/default.nix
 diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index e921ffd06456..3c9c4b63b9bb 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -36,6 +36,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.04";
- 
-+  duneVersion = "3";
-+
-   # atdgen is both a library and executable
-   nativeBuildInputs = [ perl ]
-   ++ [ (if lib.versionAtLeast version "1.15" || version == "dev" then menhir else camlp5) ]
+diff --git a/pkgs/development/ocaml-modules/emile/default.nix b/pkgs/development/ocaml-modules/emile/default.nix
 diff --git a/pkgs/development/ocaml-modules/encore/default.nix b/pkgs/development/ocaml-modules/encore/default.nix
-index 7c15edabd589..13e73d7e691b 100644
---- a/pkgs/development/ocaml-modules/encore/default.nix
-+++ b/pkgs/development/ocaml-modules/encore/default.nix
-@@ -19,7 +19,7 @@ buildDunePackage rec {
-     sha256 = "a406bc9863b04bb424692045939d6c170a2bb65a98521ae5608d25b0559344f6";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [ angstrom fmt bigstringaf ];
-   checkInputs = [ alcotest ];
+diff --git a/pkgs/development/ocaml-modules/eqaf/default.nix b/pkgs/development/ocaml-modules/eqaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ethernet/default.nix b/pkgs/development/ocaml-modules/ethernet/default.nix
+diff --git a/pkgs/development/ocaml-modules/ezjsonm/default.nix b/pkgs/development/ocaml-modules/ezjsonm/default.nix
 diff --git a/pkgs/development/ocaml-modules/faad/default.nix b/pkgs/development/ocaml-modules/faad/default.nix
-index a2705a27d929..e39732aa193f 100644
---- a/pkgs/development/ocaml-modules/faad/default.nix
-+++ b/pkgs/development/ocaml-modules/faad/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-3ayKZhgJAgsoOqn0InSrM5f3TImRHOQMtWETICo4t3o=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ faad2 ];
 diff --git a/pkgs/development/ocaml-modules/faraday/async.nix b/pkgs/development/ocaml-modules/faraday/async.nix
-index f24866a815c1..230699adf591 100644
---- a/pkgs/development/ocaml-modules/faraday/async.nix
-+++ b/pkgs/development/ocaml-modules/faraday/async.nix
-@@ -6,6 +6,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.08";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ faraday core_unix async ];
- 
-   meta = faraday.meta // {
 diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
-index 0dcfd5ec02de..08351ccbf77b 100644
---- a/pkgs/development/ocaml-modules/faraday/default.nix
-+++ b/pkgs/development/ocaml-modules/faraday/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "sha256-wR4kDocR1t3OLRuudXH8IccYde552O6Gvo5BHNxRbAI=";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ bigstringaf ];
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/faraday/lwt-unix.nix b/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
-index a184011e9137..d0fd89e2ff87 100644
---- a/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
-+++ b/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "faraday-lwt-unix";
-   inherit (faraday) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ lwt faraday-lwt ];
- 
-   meta = faraday.meta // {
 diff --git a/pkgs/development/ocaml-modules/faraday/lwt.nix b/pkgs/development/ocaml-modules/faraday/lwt.nix
-index 2db306254f3f..735235c84043 100644
---- a/pkgs/development/ocaml-modules/faraday/lwt.nix
-+++ b/pkgs/development/ocaml-modules/faraday/lwt.nix
-@@ -4,6 +4,8 @@ buildDunePackage rec {
-   pname = "faraday-lwt";
-   inherit (faraday) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ faraday lwt ];
- 
-   meta = faraday.meta // {
 diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
-index f31a94e2c7d6..9370081f6fe5 100644
---- a/pkgs/development/ocaml-modules/fdkaac/default.nix
-+++ b/pkgs/development/ocaml-modules/fdkaac/default.nix
-@@ -12,6 +12,8 @@ buildDunePackage rec {
-     hash = "sha256-cTPPQKBq0EFo35eK7TXlszbodHYIg1g7v+yQ/rG7Y9I=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ fdk_aac ];
- 
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/base.nix b/pkgs/development/ocaml-modules/ffmpeg/base.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/default.nix b/pkgs/development/ocaml-modules/ffmpeg/default.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix
+diff --git a/pkgs/development/ocaml-modules/fiber/default.nix b/pkgs/development/ocaml-modules/fiber/default.nix
 diff --git a/pkgs/development/ocaml-modules/flac/default.nix b/pkgs/development/ocaml-modules/flac/default.nix
-index d79416b7053a..aa5408c133a1 100644
---- a/pkgs/development/ocaml-modules/flac/default.nix
-+++ b/pkgs/development/ocaml-modules/flac/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-oMmxZtphEX/OPfyTumjkWQJidAjSRqriygaTjVJTCG0=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ ogg flac.dev ];
 diff --git a/pkgs/development/ocaml-modules/frei0r/default.nix b/pkgs/development/ocaml-modules/frei0r/default.nix
-index 4f4a64d220a4..b1d2a6420e6f 100644
---- a/pkgs/development/ocaml-modules/frei0r/default.nix
-+++ b/pkgs/development/ocaml-modules/frei0r/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-eh/ymZO/3a1z6uvZdnXgma/7AU2NBVs2lddA+R/kuQA=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ frei0r ];
+diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/gen/default.nix b/pkgs/development/ocaml-modules/gen/default.nix
+diff --git a/pkgs/development/ocaml-modules/gen_js_api/default.nix b/pkgs/development/ocaml-modules/gen_js_api/default.nix
+diff --git a/pkgs/development/ocaml-modules/gen_js_api/ojs.nix b/pkgs/development/ocaml-modules/gen_js_api/ojs.nix
 diff --git a/pkgs/development/ocaml-modules/genspio/default.nix b/pkgs/development/ocaml-modules/genspio/default.nix
-index 44742cba04ab..54b2292ff688 100644
---- a/pkgs/development/ocaml-modules/genspio/default.nix
-+++ b/pkgs/development/ocaml-modules/genspio/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "sha256:1788cnn10idp5i1hggg4pys7k0w8m3h2p4xa42jipfg4cpj7shaf";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ base fmt ];
- 
-   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
+diff --git a/pkgs/development/ocaml-modules/git/mirage.nix b/pkgs/development/ocaml-modules/git/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/git/paf.nix b/pkgs/development/ocaml-modules/git/paf.nix
+diff --git a/pkgs/development/ocaml-modules/git/unix.nix b/pkgs/development/ocaml-modules/git/unix.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/default.nix b/pkgs/development/ocaml-modules/gluten/default.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/lwt-unix.nix b/pkgs/development/ocaml-modules/gluten/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/lwt.nix b/pkgs/development/ocaml-modules/gluten/lwt.nix
 diff --git a/pkgs/development/ocaml-modules/graphics/default.nix b/pkgs/development/ocaml-modules/graphics/default.nix
-index 38db74fc9faf..b09cbe527454 100644
---- a/pkgs/development/ocaml-modules/graphics/default.nix
-+++ b/pkgs/development/ocaml-modules/graphics/default.nix
-@@ -5,13 +5,13 @@ buildDunePackage rec {
-   pname = "graphics";
-   version = "5.1.2";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/ocaml/graphics/releases/download/${version}/graphics-${version}.tbz";
-     sha256 = "sha256-QA/YHSPxy0FGuWl5NCwkeXHdVPWHn/0vgOx80CEuMtQ=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libX11 ];
- 
+diff --git a/pkgs/development/ocaml-modules/graphql/cohttp.nix b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/default.nix b/pkgs/development/ocaml-modules/graphql/default.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/lwt.nix b/pkgs/development/ocaml-modules/graphql/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/parser.nix b/pkgs/development/ocaml-modules/graphql/parser.nix
+diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
 diff --git a/pkgs/development/ocaml-modules/gsl/default.nix b/pkgs/development/ocaml-modules/gsl/default.nix
-index 4588d0c04b04..ef262dc950fc 100644
---- a/pkgs/development/ocaml-modules/gsl/default.nix
-+++ b/pkgs/development/ocaml-modules/gsl/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "gsl";
-   version = "1.24.3";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.08";
- 
-   src = fetchurl {
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "1mpzcgbrha2l8iikqbmn32668v2mnnsykxg5n5jgs0qnskn2nvrn";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator gsl ];
-   propagatedBuildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Accelerate ];
 diff --git a/pkgs/development/ocaml-modules/gstreamer/default.nix b/pkgs/development/ocaml-modules/gstreamer/default.nix
-index 34407299914a..c4a5c7e8f7c1 100644
---- a/pkgs/development/ocaml-modules/gstreamer/default.nix
-+++ b/pkgs/development/ocaml-modules/gstreamer/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0y8xi1q0ld4hrk96bn6jfh9slyjrxmnlhm662ynacp3yzalp8jji";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ] ++ lib.optionals stdenv.isDarwin [ AppKit Foundation ];
-   propagatedBuildInputs = [ glib.dev gst_all_1.gstreamer.dev gst_all_1.gst-plugins-base ];
+diff --git a/pkgs/development/ocaml-modules/h2/default.nix b/pkgs/development/ocaml-modules/h2/default.nix
 diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-index afd49b871656..f72008f66277 100644
---- a/pkgs/development/ocaml-modules/hack_parallel/default.nix
-+++ b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-@@ -3,7 +3,6 @@
- buildDunePackage rec {
-   pname = "hack_parallel";
-   version = "1.0.1";
--  useDune2 = true;
-   minimumOcamlVersion = "4.04.1";
- 
-   src = fetchFromGitHub {
-@@ -13,6 +12,8 @@ buildDunePackage rec {
-     sha256 = "0qjlkw35r4q2cm0n2x0i73zvx1xgrp6axaia2nm8zxpm49mid629";
-   };
- 
-+  duneVersion = "3";
-+
-   patches = [ ./hack_parallel.patch ];
- 
-   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix b/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix b/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/hex/default.nix b/pkgs/development/ocaml-modules/hex/default.nix
+diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
+diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
+diff --git a/pkgs/development/ocaml-modules/hkdf/default.nix b/pkgs/development/ocaml-modules/hkdf/default.nix
 diff --git a/pkgs/development/ocaml-modules/hpack/default.nix b/pkgs/development/ocaml-modules/hpack/default.nix
-index 5ebb14f30b88..606b7a6d575d 100644
---- a/pkgs/development/ocaml-modules/hpack/default.nix
-+++ b/pkgs/development/ocaml-modules/hpack/default.nix
-@@ -16,6 +16,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.04";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     angstrom
-     faraday
+diff --git a/pkgs/development/ocaml-modules/http-mirage-client/default.nix b/pkgs/development/ocaml-modules/http-mirage-client/default.nix
 diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
-index 508b2e4b7f76..a65381b0b969 100644
---- a/pkgs/development/ocaml-modules/httpaf/default.nix
-+++ b/pkgs/development/ocaml-modules/httpaf/default.nix
-@@ -6,8 +6,6 @@ buildDunePackage rec {
-   pname = "httpaf";
-   version = "0.7.1";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "inhabitedtype";
-     repo = pname;
-@@ -15,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "0zk78af3qyvf6w66mg8sxygr6ndayzqw5s3zfxibvn121xwni26z";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ angstrom faraday ];
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
+diff --git a/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix b/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix
 diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-index 54ce87de99ee..dc725c1cfead 100644
---- a/pkgs/development/ocaml-modules/hxd/default.nix
-+++ b/pkgs/development/ocaml-modules/hxd/default.nix
-@@ -14,6 +14,8 @@ buildDunePackage rec {
-     sha256 = "a00290abb8538e79b32ddc22ed9b301b9806bc4c03eb1e5105b14af47dabec9f";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = lib.optional withLwt lwt;
- 
-   buildInputs = [
+diff --git a/pkgs/development/ocaml-modules/imagelib/default.nix b/pkgs/development/ocaml-modules/imagelib/default.nix
+diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
 diff --git a/pkgs/development/ocaml-modules/inotify/default.nix b/pkgs/development/ocaml-modules/inotify/default.nix
-index 2dce9320afd4..1cb7c455405a 100644
---- a/pkgs/development/ocaml-modules/inotify/default.nix
-+++ b/pkgs/development/ocaml-modules/inotify/default.nix
-@@ -14,6 +14,8 @@ buildDunePackage rec {
-     hash = "sha256-2ATFF3HeATjhWgW4dG4jheQ9m1oE8xTQ7mpMT/1Jdp8=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ lwt ];
- 
-   checkInputs = [ ounit2 fileutils ];
 diff --git a/pkgs/development/ocaml-modules/integers_stubs_js/default.nix b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
-index 59d47d2daf5f..832f061f5a84 100644
---- a/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
-+++ b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
-@@ -16,6 +16,8 @@ buildDunePackage rec {
-     sha256 = "sha256-lg5cX9/LQlVmR42XcI17b6KaatnFO2L9A9ZXfID8mTY=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ zarith_stubs_js ];
-   doCheck = true;
- 
+diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/cstruct.nix b/pkgs/development/ocaml-modules/ipaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/default.nix b/pkgs/development/ocaml-modules/ipaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/sexp.nix b/pkgs/development/ocaml-modules/ipaddr/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/iri/default.nix b/pkgs/development/ocaml-modules/iri/default.nix
 diff --git a/pkgs/development/ocaml-modules/irmin-watcher/default.nix b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-index 7304528b7dc5..ea91e3f33626 100644
---- a/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-+++ b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
-@@ -6,13 +6,13 @@ buildDunePackage rec {
-   pname = "irmin-watcher";
-   version = "0.5.0";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/mirage/irmin-watcher/releases/download/${version}/irmin-watcher-${version}.tbz";
-     sha256 = "sha256-vq4kwaz4QUG9x0fGEbQMAuDGjlT3/6lm8xiXTUqJmZM=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ astring fmt logs ocaml_lwt ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/irmin/chunk.nix b/pkgs/development/ocaml-modules/irmin/chunk.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/containers.nix b/pkgs/development/ocaml-modules/irmin/containers.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/fs.nix b/pkgs/development/ocaml-modules/irmin/fs.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/git.nix b/pkgs/development/ocaml-modules/irmin/git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/http.nix b/pkgs/development/ocaml-modules/irmin/http.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-git.nix b/pkgs/development/ocaml-modules/irmin/mirage-git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix b/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage.nix b/pkgs/development/ocaml-modules/irmin/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/test.nix b/pkgs/development/ocaml-modules/irmin/test.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/tezos.nix b/pkgs/development/ocaml-modules/irmin/tezos.nix
 diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
-index 26adaf06d1ee..3ea2c5f846bb 100644
---- a/pkgs/development/ocaml-modules/iter/default.nix
-+++ b/pkgs/development/ocaml-modules/iter/default.nix
-@@ -14,6 +14,8 @@ buildDunePackage rec {
-     sha256 = "sha256-FbM/Vk/h4wkrBjyf9/QXTvTOA0nNqsdHP1mDnVkg1is=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ result seq ];
- 
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
 diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
-index e3c3efc9999e..8873cb5acdd9 100644
---- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
-@@ -9,7 +9,6 @@
- , ...}@args:
- 
- buildDunePackage (args // {
--  useDune2 = true;
-   inherit version buildInputs;
- 
-   inherit minimumOCamlVersion;
-@@ -21,6 +20,8 @@ buildDunePackage (args // {
-     sha256 = hash;
-   };
- 
-+  duneVersion = "3";
-+
-   inherit doCheck;
- 
-   meta = {
 diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
-index 7306ce46bf99..837a389df489 100644
---- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
-@@ -9,7 +9,6 @@
- , ...}@args:
- 
- buildDunePackage (args // {
--  useDune2 = true;
-   inherit version buildInputs;
- 
-   inherit minimumOCamlVersion;
-@@ -21,6 +20,8 @@ buildDunePackage (args // {
-     sha256 = hash;
-   };
- 
-+  duneVersion = "3";
-+
-   inherit doCheck;
- 
-   meta = {
 diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
-index 5ee48d3ed2d6..a5bf2220c823 100644
---- a/pkgs/development/ocaml-modules/jingoo/default.nix
-+++ b/pkgs/development/ocaml-modules/jingoo/default.nix
-@@ -6,8 +6,6 @@ buildDunePackage rec {
-   pname = "jingoo";
-   version = "1.4.4";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.04";
- 
-   src = fetchFromGitHub {
-@@ -17,12 +15,13 @@ buildDunePackage rec {
-     sha256 = "sha256-qIw69OE7wYyZYKnIc9QrmF8MzY5Fg5pBFyIpexmaYxA=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ menhir ];
-   propagatedBuildInputs = [ ppxlib ppx_deriving re uutf uucp ];
-   checkInputs = [ ounit2 ];
-   doCheck = true;
- 
--
-   meta = with lib; {
-     homepage = "https://github.com/tategakibunko/jingoo";
-     description = "OCaml template engine almost compatible with jinja2";
 diff --git a/pkgs/development/ocaml-modules/json-data-encoding/bson.nix b/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
-index 46810ab1566b..c0d1a5260bc7 100644
---- a/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
-+++ b/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
-@@ -5,6 +5,8 @@ buildDunePackage {
- 
-   inherit (json-data-encoding) version src doCheck;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     json-data-encoding
-     ocplib-endian
 diff --git a/pkgs/development/ocaml-modules/json-data-encoding/default.nix b/pkgs/development/ocaml-modules/json-data-encoding/default.nix
-index 13b81d9c5271..3f970543900e 100644
---- a/pkgs/development/ocaml-modules/json-data-encoding/default.nix
-+++ b/pkgs/development/ocaml-modules/json-data-encoding/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-4FNUU82sq3ylgw0lxHlwi1OV58NRRh9zJqE47YyQZSc=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     uri
-   ];
+diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
 diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
-index 7636942033a9..ecf62b8cb845 100644
---- a/pkgs/development/ocaml-modules/kafka/default.nix
-+++ b/pkgs/development/ocaml-modules/kafka/default.nix
-@@ -5,13 +5,13 @@ buildDunePackage rec {
-   pname = "kafka";
-   version = "0.5";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/didier-wenzek/ocaml-kafka/releases/download/${version}/kafka-${version}.tbz";
-     sha256 = "0m9212yap0a00hd0f61i4y4fna3141p77qj3mm7jl1h4q60jdhvy";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ rdkafka zlib ];
- 
-   meta = with lib; {
 diff --git a/pkgs/development/ocaml-modules/kafka/lwt.nix b/pkgs/development/ocaml-modules/kafka/lwt.nix
-index a6cef66b2761..c3c3bea24c6e 100644
---- a/pkgs/development/ocaml-modules/kafka/lwt.nix
-+++ b/pkgs/development/ocaml-modules/kafka/lwt.nix
-@@ -7,7 +7,9 @@
- buildDunePackage rec {
-   pname = "kafka_lwt";
- 
--  inherit (kafka) version useDune2 src;
-+  inherit (kafka) version src;
-+
-+  duneVersion = "3";
- 
-   buildInputs = [ cmdliner ];
- 
 diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-index bd820e8042a7..d31c9a624535 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-@@ -16,6 +16,8 @@ buildDunePackage rec {
-     sha256 = "sha256-1kXJP+tKudP3qfosTgZAQueNK46H9aLevEj6wxPKDWY=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator camlp-streams ];
-   propagatedBuildInputs = [ gtk3 cairo2 ];
 diff --git a/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix b/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix
-index be57c7e7146f..41d5e7e5f271 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix
-@@ -2,6 +2,7 @@
- 
- buildDunePackage {
-   pname = "lablgtk3-gtkspell3";
-+  duneVersion = "3";
-   buildInputs = [ gtkspell3 ] ++ lablgtk3.buildInputs;
-   propagatedBuildInputs = [ lablgtk3 ];
-   inherit (lablgtk3) src version meta nativeBuildInputs;
 diff --git a/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix b/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix
-index 0e8ba3ef3ffe..e4a90b61bdc5 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix
-@@ -2,6 +2,7 @@
- 
- buildDunePackage {
-   pname = "lablgtk3-sourceview3";
-+  duneVersion = "3";
-   buildInputs = lablgtk3.buildInputs ++ [ gtksourceview ];
-   propagatedBuildInputs = [ lablgtk3 ];
-   inherit (lablgtk3) src version meta nativeBuildInputs;
 diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
-index fc2327b736e9..63b206c6cd3f 100644
---- a/pkgs/development/ocaml-modules/lacaml/default.nix
-+++ b/pkgs/development/ocaml-modules/lacaml/default.nix
-@@ -8,8 +8,6 @@ buildDunePackage rec {
-   pname = "lacaml";
-   version = "11.0.8";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.08";
- 
-   src = fetchurl {
-@@ -17,6 +15,8 @@ buildDunePackage rec {
-     sha256 = "1i47wqnd9iy6ndbi9zfahpb592gahp6im26rgpwch13vgzk3kifd";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ lapack blas ] ++
-     lib.optionals stdenv.isDarwin
 diff --git a/pkgs/development/ocaml-modules/ladspa/default.nix b/pkgs/development/ocaml-modules/ladspa/default.nix
-index b037a61a0fb4..2317c2045986 100644
---- a/pkgs/development/ocaml-modules/ladspa/default.nix
-+++ b/pkgs/development/ocaml-modules/ladspa/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "ladspa";
-   version = "0.2.2";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-ladspa";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "1y83infjaz9apzyvaaqw331zqdysmn3bpidfab061v3bczv4jzbz";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ ladspaH ];
- 
+diff --git a/pkgs/development/ocaml-modules/lambdapi/default.nix b/pkgs/development/ocaml-modules/lambdapi/default.nix
 diff --git a/pkgs/development/ocaml-modules/lame/default.nix b/pkgs/development/ocaml-modules/lame/default.nix
-index 85d02538ab0b..307a77a5ee13 100644
---- a/pkgs/development/ocaml-modules/lame/default.nix
-+++ b/pkgs/development/ocaml-modules/lame/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "sha256-oRxP1OM0pGdz8CB+ou7kbbrNaB1x9z9KTfciLsivFnI=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ lame ];
 diff --git a/pkgs/development/ocaml-modules/lastfm/default.nix b/pkgs/development/ocaml-modules/lastfm/default.nix
-index 41bdac459b31..4337bfd7474f 100644
---- a/pkgs/development/ocaml-modules/lastfm/default.nix
-+++ b/pkgs/development/ocaml-modules/lastfm/default.nix
-@@ -12,8 +12,6 @@ buildDunePackage rec {
-   pname = "lastfm";
-   version = "0.3.3";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-lastfm";
-@@ -21,6 +19,8 @@ buildDunePackage rec {
-     sha256 = "1sz400ny9h7fs20k7600q475q164x49ba30ls3q9y35rhm3g2y2b";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ xmlplaylist ocaml_pcre ocamlnet ];
- 
-   meta = with lib; {
 diff --git a/pkgs/development/ocaml-modules/lens/default.nix b/pkgs/development/ocaml-modules/lens/default.nix
-index c9cd5572bc7f..dd4b8f88dfb1 100644
---- a/pkgs/development/ocaml-modules/lens/default.nix
-+++ b/pkgs/development/ocaml-modules/lens/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "lens";
-   version = "1.2.5";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "pdonadeo";
-     repo = "ocaml-lens";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "1k23n7pa945fk6nbaq6nlkag5kg97wsw045ghz4gqp8b9i2im3vn";
-   };
- 
-+  duneVersion = "3";
-+
-   minimalOCamlVersion = "4.10";
-   buildInputs = [ ppx_deriving ppxlib ];
- 
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/app.nix b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/default.nix b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/dns.nix b/pkgs/development/ocaml-modules/letsencrypt/dns.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/mirage.nix b/pkgs/development/ocaml-modules/letsencrypt/mirage.nix
 diff --git a/pkgs/development/ocaml-modules/lilv/default.nix b/pkgs/development/ocaml-modules/lilv/default.nix
-index 501182db7a96..681ef9bc32cb 100644
---- a/pkgs/development/ocaml-modules/lilv/default.nix
-+++ b/pkgs/development/ocaml-modules/lilv/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.03.0";
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ ctypes lilv ];
- 
 diff --git a/pkgs/development/ocaml-modules/lo/default.nix b/pkgs/development/ocaml-modules/lo/default.nix
-index 57e7dea51604..45345e6e4563 100644
---- a/pkgs/development/ocaml-modules/lo/default.nix
-+++ b/pkgs/development/ocaml-modules/lo/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0mi8h6f6syxjkxz493l5c3l270pvxx33pz0k3v5465wqjsnppar2";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ liblo ];
- 
+diff --git a/pkgs/development/ocaml-modules/lockfree/default.nix b/pkgs/development/ocaml-modules/lockfree/default.nix
+diff --git a/pkgs/development/ocaml-modules/lru/default.nix b/pkgs/development/ocaml-modules/lru/default.nix
+diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwd/default.nix b/pkgs/development/ocaml-modules/lwd/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwd/nottui-lwt.nix b/pkgs/development/ocaml-modules/lwd/nottui-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/lwd/nottui-pretty.nix b/pkgs/development/ocaml-modules/lwd/nottui-pretty.nix
+diff --git a/pkgs/development/ocaml-modules/lwd/nottui.nix b/pkgs/development/ocaml-modules/lwd/nottui.nix
+diff --git a/pkgs/development/ocaml-modules/lwd/tyxml-lwd.nix b/pkgs/development/ocaml-modules/lwd/tyxml-lwd.nix
 diff --git a/pkgs/development/ocaml-modules/lwt-canceler/default.nix b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
-index 97b27157265e..a77930af2711 100644
---- a/pkgs/development/ocaml-modules/lwt-canceler/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
-@@ -10,7 +10,8 @@ buildDunePackage rec {
-     rev = "v${version}";
-     sha256 = "1xbb7012hp901b755kxmfgg293rz34rkhwzg2z9i6sakwd7i0h9p";
-   };
--  useDune2 = true;
-+
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     lwt
 diff --git a/pkgs/development/ocaml-modules/lwt-dllist/default.nix b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-index b28981b1b779..7a3909be2b18 100644
---- a/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "lwt-dllist";
-   version = "1.0.1";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.02";
- 
-   src = fetchurl {
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "e86ce75e40f00d51514cf8b2e71e5184c4cb5dae96136be24613406cfc0dba6e";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [
-     lwt
-   ];
 diff --git a/pkgs/development/ocaml-modules/lwt-exit/default.nix b/pkgs/development/ocaml-modules/lwt-exit/default.nix
-index a2a6f14524f9..f00bb3838971 100644
---- a/pkgs/development/ocaml-modules/lwt-exit/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-exit/default.nix
-@@ -15,10 +15,10 @@ buildDunePackage rec {
-     sha256 = "1k763bmj1asj9ijar39rh3h1d59rckmsf21h2y8966lgglsf42bd";
-   };
- 
--  useDune2 = true;
--
-   minimalOCamlVersion = "4.08";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     lwt
-     ptime
 diff --git a/pkgs/development/ocaml-modules/lwt-watcher/default.nix b/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-index db94ce3d62d1..9cc660aa98de 100644
---- a/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt-watcher/default.nix
-@@ -14,7 +14,7 @@ buildDunePackage rec {
-     sha256 = "sha256-35Z73bSzEEgTabNH2cD9lRdDczsyIMZR2ktyKx4aN9k=";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     lwt
 diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index 8004cfcd4bb4..709db5019f8b 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -15,6 +15,8 @@ buildDunePackage rec {
-     sha256 = "sha256-XstKs0tMwliCyXnP0Vzi5WC27HKJGnATUYtbbQmH1TE=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libev ocplib-endian ];
+diff --git a/pkgs/development/ocaml-modules/lwt/ppx.nix b/pkgs/development/ocaml-modules/lwt/ppx.nix
 diff --git a/pkgs/development/ocaml-modules/lwt_log/default.nix b/pkgs/development/ocaml-modules/lwt_log/default.nix
-index 5a57c31969e9..8df5830f480d 100644
---- a/pkgs/development/ocaml-modules/lwt_log/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt_log/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "sha256-ODTD3KceEnrEzD01CeuNg4BNKOtKZEpYaDIB+RIte1U=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ lwt ];
- 
-   meta = {
 diff --git a/pkgs/development/ocaml-modules/lwt_react/default.nix b/pkgs/development/ocaml-modules/lwt_react/default.nix
-index f6f2bc0f4ef3..aefd598ac278 100644
---- a/pkgs/development/ocaml-modules/lwt_react/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt_react/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage {
-   pname = "lwt_react";
-   version = "1.1.5";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "ocsigen";
-     repo = "lwt";
-@@ -13,6 +11,8 @@ buildDunePackage {
-     sha256 = "sha256:1jbjz2rsz3j56k8vh5qlmm87hhkr250bs2m3dvpy9vsri8rkzj9z";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
- 
-   propagatedBuildInputs = [ lwt react ];
 diff --git a/pkgs/development/ocaml-modules/lwt_ssl/default.nix b/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-index c33f623529a6..2e3088a50110 100644
---- a/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt_ssl/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-d/jkTI/D2LVi9nrndRGgqg6ca1FcmRKknR7YXyA7gWw=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ssl lwt ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/macaddr/cstruct.nix b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/sexp.nix b/pkgs/development/ocaml-modules/macaddr/sexp.nix
 diff --git a/pkgs/development/ocaml-modules/mad/default.nix b/pkgs/development/ocaml-modules/mad/default.nix
-index 79e2fd035f5a..100ada5d97eb 100644
---- a/pkgs/development/ocaml-modules/mad/default.nix
-+++ b/pkgs/development/ocaml-modules/mad/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-iJjANV2M68v3C3db1n9Y8V6yJKuDBDSjtMteamndN7U=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libmad ];
- 
+diff --git a/pkgs/development/ocaml-modules/magic-trace/default.nix b/pkgs/development/ocaml-modules/magic-trace/default.nix
+diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
+diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/default.nix b/pkgs/development/ocaml-modules/metrics/default.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/influx.nix b/pkgs/development/ocaml-modules/metrics/influx.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/lwt.nix b/pkgs/development/ocaml-modules/metrics/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/rusage.nix b/pkgs/development/ocaml-modules/metrics/rusage.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/unix.nix b/pkgs/development/ocaml-modules/metrics/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mimic/default.nix b/pkgs/development/ocaml-modules/mimic/default.nix
+diff --git a/pkgs/development/ocaml-modules/mimic/happy-eyeballs.nix b/pkgs/development/ocaml-modules/mimic/happy-eyeballs.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix b/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block-unix/default.nix b/pkgs/development/ocaml-modules/mirage-block-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block/combinators.nix b/pkgs/development/ocaml-modules/mirage-block/combinators.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block/default.nix b/pkgs/development/ocaml-modules/mirage-block/default.nix
 diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
-index d34513afef9f..df9afb053eac 100644
---- a/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
-@@ -6,13 +6,13 @@ buildDunePackage rec {
-   pname = "mirage-bootvar-unix";
-   version = "0.1.0";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-bootvar-unix/releases/download/${version}/mirage-bootvar-unix-${version}.tbz";
-     sha256 = "0r92s6y7nxg0ci330a7p0hii4if51iq0sixn20cnm5j4a2clprbf";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ lwt parse-argv ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-channel/default.nix b/pkgs/development/ocaml-modules/mirage-channel/default.nix
 diff --git a/pkgs/development/ocaml-modules/mirage-clock/unix.nix b/pkgs/development/ocaml-modules/mirage-clock/unix.nix
-index 355cffaaa157..3a7eabab6d15 100644
---- a/pkgs/development/ocaml-modules/mirage-clock/unix.nix
-+++ b/pkgs/development/ocaml-modules/mirage-clock/unix.nix
-@@ -3,7 +3,9 @@
- buildDunePackage {
-   pname = "mirage-clock-unix";
- 
--  inherit (mirage-clock) version useDune2 src;
-+  inherit (mirage-clock) version src;
-+
-+  duneVersion = "3";
- 
-   buildInputs = [ dune-configurator ];
- 
+diff --git a/pkgs/development/ocaml-modules/mirage-console/default.nix b/pkgs/development/ocaml-modules/mirage-console/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-console/unix.nix b/pkgs/development/ocaml-modules/mirage-console/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/ec.nix b/pkgs/development/ocaml-modules/mirage-crypto/ec.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng.nix
 diff --git a/pkgs/development/ocaml-modules/mirage-device/default.nix b/pkgs/development/ocaml-modules/mirage-device/default.nix
-index d233277b7a79..e8a31d1f4046 100644
---- a/pkgs/development/ocaml-modules/mirage-device/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-device/default.nix
-@@ -4,13 +4,13 @@ buildDunePackage rec {
-   pname = "mirage-device";
-   version = "2.0.0";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-device/releases/download/v${version}/mirage-device-v${version}.tbz";
-     sha256 = "18alxyi6wlxqvb4lajjlbdfkgcajsmklxi9xqmpcz07j51knqa04";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ fmt ocaml_lwt ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/combinators.nix b/pkgs/development/ocaml-modules/mirage-flow/combinators.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/default.nix b/pkgs/development/ocaml-modules/mirage-flow/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/unix.nix b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-fs/default.nix b/pkgs/development/ocaml-modules/mirage-fs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-kv/default.nix b/pkgs/development/ocaml-modules/mirage-kv/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-logs/default.nix b/pkgs/development/ocaml-modules/mirage-logs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net-xen/default.nix b/pkgs/development/ocaml-modules/mirage-net-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net/default.nix b/pkgs/development/ocaml-modules/mirage-net/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-profile/default.nix b/pkgs/development/ocaml-modules/mirage-profile/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-protocols/default.nix b/pkgs/development/ocaml-modules/mirage-protocols/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random/default.nix b/pkgs/development/ocaml-modules/mirage-random/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-stack/default.nix b/pkgs/development/ocaml-modules/mirage-stack/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-time/default.nix b/pkgs/development/ocaml-modules/mirage-time/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-time/unix.nix b/pkgs/development/ocaml-modules/mirage-time/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-unix/default.nix b/pkgs/development/ocaml-modules/mirage-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-vnetif/default.nix b/pkgs/development/ocaml-modules/mirage-vnetif/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-xen/default.nix b/pkgs/development/ocaml-modules/mirage-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/default.nix b/pkgs/development/ocaml-modules/mirage/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/mldoc/default.nix b/pkgs/development/ocaml-modules/mldoc/default.nix
+diff --git a/pkgs/development/ocaml-modules/mm/default.nix b/pkgs/development/ocaml-modules/mm/default.nix
 diff --git a/pkgs/development/ocaml-modules/mparser/pcre.nix b/pkgs/development/ocaml-modules/mparser/pcre.nix
-index 0f26e140ed87..225036b63492 100644
---- a/pkgs/development/ocaml-modules/mparser/pcre.nix
-+++ b/pkgs/development/ocaml-modules/mparser/pcre.nix
-@@ -2,10 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "mparser-pcre";
--  useDune2 = true;
- 
-   inherit (mparser) src version;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ocaml_pcre mparser ];
- 
-   meta = mparser.meta // { description = "PCRE-based regular expressions"; };
+diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+diff --git a/pkgs/development/ocaml-modules/multipart-form-data/default.nix b/pkgs/development/ocaml-modules/multipart-form-data/default.nix
+diff --git a/pkgs/development/ocaml-modules/mustache/default.nix b/pkgs/development/ocaml-modules/mustache/default.nix
+diff --git a/pkgs/development/ocaml-modules/netchannel/default.nix b/pkgs/development/ocaml-modules/netchannel/default.nix
 diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
-index 9bab0482668e..726b60fd4789 100644
---- a/pkgs/development/ocaml-modules/notty/default.nix
-+++ b/pkgs/development/ocaml-modules/notty/default.nix
-@@ -14,6 +14,8 @@ buildDunePackage rec {
-     sha256 = "sha256-dGWfsUBz20Q4mJiRqyTyS++Bqkl9rBbZpn+aHJwgCCQ=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
- 
-   propagatedBuildInputs = [ lwt uutf ];
+diff --git a/pkgs/development/ocaml-modules/npy/default.nix b/pkgs/development/ocaml-modules/npy/default.nix
 diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-index 75e739959c3c..7e266a15c333 100644
---- a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-@@ -6,6 +6,8 @@ buildDunePackage rec {
- 
-   inherit (ocaml_gettext) src version;
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
- 
-   propagatedBuildInputs = [ ocaml_gettext ];
-@@ -14,5 +16,5 @@ buildDunePackage rec {
- 
-   checkInputs = [ ounit ];
- 
--  meta = builtins.removeAttrs ocaml_gettext.meta  [ "mainProgram" ];
-+  meta = builtins.removeAttrs ocaml_gettext.meta [ "mainProgram" ];
- }
 diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-index 9a6dd1f7cb66..c3fe27519c97 100644
---- a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
-@@ -6,8 +6,6 @@ buildDunePackage rec {
-   pname = "ocaml-monadic";
-   version = "0.5.0";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "zepalmer";
-     repo = pname;
-@@ -15,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "1ynv3yhdqmkhkgnz6c5kv6ryjcc934sdvw9rhh8rjg2dlzlffgbw";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ ppxlib ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-vdom/default.nix b/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlc-loc/default.nix b/pkgs/development/ocaml-modules/ocamlc-loc/default.nix
 diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
-index 1efcbf382dbf..ee3cb225ec89 100644
---- a/pkgs/development/ocaml-modules/ocamlfuse/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "6nmPXZx38hBGlg+gV9nnlRpPfeSAqDj4zBPcjUNvTRo=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ camlidl ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ camlidl fuse ];
 diff --git a/pkgs/development/ocaml-modules/ocf/default.nix b/pkgs/development/ocaml-modules/ocf/default.nix
-index 30f589e75613..879fc324d747 100644
---- a/pkgs/development/ocaml-modules/ocf/default.nix
-+++ b/pkgs/development/ocaml-modules/ocf/default.nix
-@@ -3,7 +3,6 @@
- buildDunePackage rec {
-   pname = "ocf";
-   version = "0.8.0";
--  useDune2 = true;
-   minimalOCamlVersion = "4.03";
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-@@ -13,6 +12,8 @@ buildDunePackage rec {
-     sha256 = "sha256:00ap3q5yjqmpk87lxqv1j2wkc7583ynhjr1jjrfn9r0j2h9pfd60";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ yojson ];
- 
-   meta = with lib; {
 diff --git a/pkgs/development/ocaml-modules/ocf/ppx.nix b/pkgs/development/ocaml-modules/ocf/ppx.nix
-index 0b1f6998ccad..7538bdeca167 100644
---- a/pkgs/development/ocaml-modules/ocf/ppx.nix
-+++ b/pkgs/development/ocaml-modules/ocf/ppx.nix
-@@ -4,7 +4,9 @@ buildDunePackage {
-   pname = "ocf_ppx";
-   minimalOCamlVersion = "4.11";
- 
--  inherit (ocf) src version useDune2;
-+  inherit (ocf) src version;
-+
-+  duneVersion = "3";
- 
-   buildInputs = [ ppxlib ocf ];
- 
 diff --git a/pkgs/development/ocaml-modules/ocsigen-ppx-rpc/default.nix b/pkgs/development/ocaml-modules/ocsigen-ppx-rpc/default.nix
-index 0db40c254bd0..3b36e87e26a8 100644
---- a/pkgs/development/ocaml-modules/ocsigen-ppx-rpc/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-ppx-rpc/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256:0qgasd89ayamgl2rfyxsipznmwa3pjllkyq9qg0g1f41h8ixpsfh";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ppxlib ];
- 
-   meta = {
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/default.nix b/pkgs/development/ocaml-modules/ocsipersist/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/lib.nix b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/pgsql.nix b/pkgs/development/ocaml-modules/ocsipersist/pgsql.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/sqlite.nix b/pkgs/development/ocaml-modules/ocsipersist/sqlite.nix
+diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
 diff --git a/pkgs/development/ocaml-modules/ogg/default.nix b/pkgs/development/ocaml-modules/ogg/default.nix
-index c450d6ad1522..ffab5ae1d119 100644
---- a/pkgs/development/ocaml-modules/ogg/default.nix
-+++ b/pkgs/development/ocaml-modules/ogg/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.08";
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libogg ];
- 
+diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
+diff --git a/pkgs/development/ocaml-modules/opus/default.nix b/pkgs/development/ocaml-modules/opus/default.nix
+diff --git a/pkgs/development/ocaml-modules/ordering/default.nix b/pkgs/development/ocaml-modules/ordering/default.nix
+diff --git a/pkgs/development/ocaml-modules/oseq/default.nix b/pkgs/development/ocaml-modules/oseq/default.nix
+diff --git a/pkgs/development/ocaml-modules/otr/default.nix b/pkgs/development/ocaml-modules/otr/default.nix
+diff --git a/pkgs/development/ocaml-modules/ounit2/default.nix b/pkgs/development/ocaml-modules/ounit2/default.nix
+diff --git a/pkgs/development/ocaml-modules/owl-base/default.nix b/pkgs/development/ocaml-modules/owl-base/default.nix
+diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
+diff --git a/pkgs/development/ocaml-modules/paf/cohttp.nix b/pkgs/development/ocaml-modules/paf/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/paf/default.nix b/pkgs/development/ocaml-modules/paf/default.nix
+diff --git a/pkgs/development/ocaml-modules/paf/le.nix b/pkgs/development/ocaml-modules/paf/le.nix
+diff --git a/pkgs/development/ocaml-modules/parany/default.nix b/pkgs/development/ocaml-modules/parany/default.nix
 diff --git a/pkgs/development/ocaml-modules/parmap/default.nix b/pkgs/development/ocaml-modules/parmap/default.nix
-index 18e1975b698d..82ccea8d9dfc 100644
---- a/pkgs/development/ocaml-modules/parmap/default.nix
-+++ b/pkgs/development/ocaml-modules/parmap/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.03";
- 
-+  duneVersion = "3";
-+
-   buildInputs = [
-     dune-configurator
-   ];
+diff --git a/pkgs/development/ocaml-modules/pbkdf/default.nix b/pkgs/development/ocaml-modules/pbkdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/pcap-format/default.nix b/pkgs/development/ocaml-modules/pcap-format/default.nix
 diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
-index ca3cc203f968..9d5489464339 100644
---- a/pkgs/development/ocaml-modules/pcre/default.nix
-+++ b/pkgs/development/ocaml-modules/pcre/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "pcre";
-   version = "7.5.0";
- 
--  useDune2 = true;
--
-   minimalOCamlVersion = "4.12";
- 
-   src = fetchurl {
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-ZxFC9AtthhccvAZyU/qt+QMBkWHVdIi9D7bFRWwsvRo=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
- 
-   propagatedBuildInputs = [ pcre ];
+diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/pgocaml/ppx.nix b/pkgs/development/ocaml-modules/pgocaml/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+diff --git a/pkgs/development/ocaml-modules/piaf/default.nix b/pkgs/development/ocaml-modules/piaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/plotkicadsch/default.nix b/pkgs/development/ocaml-modules/plotkicadsch/default.nix
 diff --git a/pkgs/development/ocaml-modules/portaudio/default.nix b/pkgs/development/ocaml-modules/portaudio/default.nix
-index 9a6b450b5c4e..dd7e10f22062 100644
---- a/pkgs/development/ocaml-modules/portaudio/default.nix
-+++ b/pkgs/development/ocaml-modules/portaudio/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-rMSE+ta7ughjjCnz4oho1D3VGaAsUlLtxizvxZT0/cQ=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ portaudio ];
- 
 diff --git a/pkgs/development/ocaml-modules/postgresql/default.nix b/pkgs/development/ocaml-modules/postgresql/default.nix
-index d87f6b39efb8..f871dbf5549e 100644
---- a/pkgs/development/ocaml-modules/postgresql/default.nix
-+++ b/pkgs/development/ocaml-modules/postgresql/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "postgresql";
-   version = "5.0.0";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-@@ -15,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "1i4pnh2v00i0s7s9pcwz1x6s4xcd77d08gjjkvy0fmda6mqq6ghn";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ postgresql ];
-   buildInputs = [ dune-configurator ];
- 
 diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
-index 7602d7024524..41578bb15919 100644
---- a/pkgs/development/ocaml-modules/pp/default.nix
-+++ b/pkgs/development/ocaml-modules/pp/default.nix
-@@ -13,7 +13,7 @@ buildDunePackage rec {
-     sha256 = "1l1im054pxrkj7zk8m6yj4qfdpxkajpjfvy818ggf0j4nxkaihc5";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
- 
-   checkInputs = [ ppx_expect ];
 diff --git a/pkgs/development/ocaml-modules/ppx_bap/default.nix b/pkgs/development/ocaml-modules/ppx_bap/default.nix
-index b1229643ae6a..8f7d9de95c8c 100644
---- a/pkgs/development/ocaml-modules/ppx_bap/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_bap/default.nix
-@@ -1,4 +1,5 @@
--{ lib, buildDunePackage
-+{ lib
-+, buildDunePackage
- , fetchFromGitHub
- , ppx_assert
- , ppx_bench
-@@ -26,6 +27,8 @@ buildDunePackage rec {
-     sha256 = "1c6rcdp8bicdiwqc2mb59cl9l2vxlp3y8hmnr9x924fq7acly248";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [
-     ppx_optcomp
-     ppx_sexp_value
 diff --git a/pkgs/development/ocaml-modules/ppx_blob/default.nix b/pkgs/development/ocaml-modules/ppx_blob/default.nix
-index 6248e4e6a945..98e645382179 100644
---- a/pkgs/development/ocaml-modules/ppx_blob/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_blob/default.nix
-@@ -4,13 +4,13 @@ buildDunePackage rec {
-   pname = "ppx_blob";
-   version = "0.7.2";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/johnwhitington/${pname}/releases/download/${version}/ppx_blob-${version}.tbz";
-     sha256 = "00haz1cmplk3j9ysh6j656zrldy60585fmlndmfhpd5332mxrfdw";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ ppxlib ];
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
+diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
 diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-index e1c31c3ec28e..14eda5ca2df4 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-@@ -10,6 +10,7 @@
- , ounit2
- , ocaml-migrate-parsetree
- , ocaml-migrate-parsetree-2
-+, findlib
- }:
- 
- let params =
-@@ -32,14 +33,12 @@ buildDunePackage rec {
-   pname = "ppx_deriving";
-   inherit (params) version;
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/ocaml-ppx/ppx_deriving/releases/download/v${version}/ppx_deriving-v${version}.tbz";
-     inherit (params) sha256;
-   };
- 
--  strictDeps = true;
-+  duneVersion = "3";
- 
-   nativeBuildInputs = [ cppo ];
-   buildInputs = [ ppxlib ];
-@@ -49,6 +48,7 @@ buildDunePackage rec {
-     else ocaml-migrate-parsetree)
-     ppx_derivers
-     result
-+    findlib
-   ];
- 
-   doCheck = lib.versionOlder ocaml.version "5.0";
 diff --git a/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
-index 5bf70a056507..f4eee424f287 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
-@@ -22,6 +22,8 @@ buildDunePackage rec {
-     sha256 = "sha256-/22KLQnxu3e2ZSca6ZLxTJDfv/rsmgCUkJnZC0RwRi8";
-   };
- 
-+  duneVersion = "3";
-+
-   patches = [
-     # Ppxlib.0.26.0 compatibility
-     # remove when a new version is released
 diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-index 43cc2992c2a0..108d40e90e30 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
-@@ -6,13 +6,13 @@ buildDunePackage rec {
-   pname = "ppx_deriving_protobuf";
-   version = "3.0.0";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/ocaml-ppx/ppx_deriving_protobuf/releases/download/v${version}/ppx_deriving_protobuf-v${version}.tbz";
-     sha256 = "1dc1vxnkd0cnrgac5v3zbaj2lq1d2w8118mp1cmsdxylp06yz1sj";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ cppo ];
-   buildInputs = [ ppxlib dune-configurator ];
-   propagatedBuildInputs = [ ppx_deriving ];
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_rpc/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_rpc/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
 diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-index 4fef3c0619f3..86db01f1e92e 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-@@ -25,6 +25,8 @@ buildDunePackage rec {
-     inherit (param) sha256;
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ppxlib ppx_deriving yojson ];
- 
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-index ee801f6adfd8..1577dda34821 100644
---- a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-   };
- 
-   minimumOCamlVersion = "4.07";
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   buildInputs = [ ppxlib ];
- 
 diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
-index 120ce1893b27..f38db5b55357 100644
---- a/pkgs/development/ocaml-modules/ppx_import/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_import/default.nix
-@@ -32,6 +32,8 @@ buildDunePackage rec {
-     inherit (param) sha256;
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     ppxlib
-   ];
-diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-index bc683033eaca..8ec18c2eab37 100644
---- a/pkgs/development/ocaml-modules/ppxlib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
-@@ -66,7 +66,7 @@ buildDunePackage rec {
-   pname = "ppxlib";
-   inherit version;
- 
--  duneVersion = if param.useDune2 or true then "2" else "1";
-+  duneVersion = if param.useDune2 or true then "3" else "1";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-ppx/ppxlib/releases/download/${version}/ppxlib-${version}.tbz";
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_yojson_conv/default.nix b/pkgs/development/ocaml-modules/ppx_yojson_conv/default.nix
+diff --git a/pkgs/development/ocaml-modules/prettym/default.nix b/pkgs/development/ocaml-modules/prettym/default.nix
+diff --git a/pkgs/development/ocaml-modules/progress/default.nix b/pkgs/development/ocaml-modules/progress/default.nix
+diff --git a/pkgs/development/ocaml-modules/promise_jsoo/default.nix b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
+diff --git a/pkgs/development/ocaml-modules/psq/default.nix b/pkgs/development/ocaml-modules/psq/default.nix
 diff --git a/pkgs/development/ocaml-modules/pulseaudio/default.nix b/pkgs/development/ocaml-modules/pulseaudio/default.nix
-index 75f5e0f414fb..42b2b381fccf 100644
---- a/pkgs/development/ocaml-modules/pulseaudio/default.nix
-+++ b/pkgs/development/ocaml-modules/pulseaudio/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-eG2HS5g3ycDftRDyXGBwPJE7VRnLXNUgcEgNfVm//ds=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ pulseaudio ];
+diff --git a/pkgs/development/ocaml-modules/randomconv/default.nix b/pkgs/development/ocaml-modules/randomconv/default.nix
+diff --git a/pkgs/development/ocaml-modules/reactivedata/default.nix b/pkgs/development/ocaml-modules/reactivedata/default.nix
+diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
+diff --git a/pkgs/development/ocaml-modules/repr/ppx.nix b/pkgs/development/ocaml-modules/repr/ppx.nix
 diff --git a/pkgs/development/ocaml-modules/resource-pooling/default.nix b/pkgs/development/ocaml-modules/resource-pooling/default.nix
-index 463f8b386f24..d365f3e9b1f4 100644
---- a/pkgs/development/ocaml-modules/resource-pooling/default.nix
-+++ b/pkgs/development/ocaml-modules/resource-pooling/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
-     sha256 = "sha256-GNYPxjMTo7y40y7aQdseuFyeVF/hSCZKXfEaH/WIO9w=";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ lwt_log ];
- 
-   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/resto/acl.nix b/pkgs/development/ocaml-modules/resto/acl.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-client.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-server.nix b/pkgs/development/ocaml-modules/resto/cohttp-server.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp.nix b/pkgs/development/ocaml-modules/resto/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/resto/default.nix b/pkgs/development/ocaml-modules/resto/default.nix
+diff --git a/pkgs/development/ocaml-modules/resto/directory.nix b/pkgs/development/ocaml-modules/resto/directory.nix
+diff --git a/pkgs/development/ocaml-modules/resto/json.nix b/pkgs/development/ocaml-modules/resto/json.nix
 diff --git a/pkgs/development/ocaml-modules/ringo/default.nix b/pkgs/development/ocaml-modules/ringo/default.nix
-index 87a64beaa50d..40d9cee160c8 100644
---- a/pkgs/development/ocaml-modules/ringo/default.nix
-+++ b/pkgs/development/ocaml-modules/ringo/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-lPb+WrRsmtOow9BX9FW4HoILlsTuuMrVlK0XPcXWZ9U=";
-   };
- 
-+  duneVersion = "3";
-+
-   minimalOCamlVersion = "4.05";
- 
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/ringo/lwt.nix b/pkgs/development/ocaml-modules/ringo/lwt.nix
-index 7fb8fb7054e1..cbadc0788b48 100644
---- a/pkgs/development/ocaml-modules/ringo/lwt.nix
-+++ b/pkgs/development/ocaml-modules/ringo/lwt.nix
-@@ -6,6 +6,8 @@ buildDunePackage {
- 
-   minimalOCamlVersion = "4.08";
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [
-     ringo
-     lwt
+diff --git a/pkgs/development/ocaml-modules/rock/default.nix b/pkgs/development/ocaml-modules/rock/default.nix
+diff --git a/pkgs/development/ocaml-modules/rosetta/default.nix b/pkgs/development/ocaml-modules/rosetta/default.nix
+diff --git a/pkgs/development/ocaml-modules/routes/default.nix b/pkgs/development/ocaml-modules/routes/default.nix
+diff --git a/pkgs/development/ocaml-modules/rpclib/default.nix b/pkgs/development/ocaml-modules/rpclib/default.nix
+diff --git a/pkgs/development/ocaml-modules/rpclib/lwt.nix b/pkgs/development/ocaml-modules/rpclib/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/rusage/default.nix b/pkgs/development/ocaml-modules/rusage/default.nix
+diff --git a/pkgs/development/ocaml-modules/sail/default.nix b/pkgs/development/ocaml-modules/sail/default.nix
 diff --git a/pkgs/development/ocaml-modules/samplerate/default.nix b/pkgs/development/ocaml-modules/samplerate/default.nix
-index c101cfc0c279..af66b2e9fe82 100644
---- a/pkgs/development/ocaml-modules/samplerate/default.nix
-+++ b/pkgs/development/ocaml-modules/samplerate/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "samplerate";
-   version = "0.1.6";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-samplerate";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0h0i9v9p9n2givv3wys8qrfi1i7vp8kq7lnkf14s7d3m4r8x4wrp";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ libsamplerate ];
- 
+diff --git a/pkgs/development/ocaml-modules/secp256k1-internal/default.nix b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
 diff --git a/pkgs/development/ocaml-modules/secp256k1/default.nix b/pkgs/development/ocaml-modules/secp256k1/default.nix
-index 00233beefd94..4694e5f4e225 100644
---- a/pkgs/development/ocaml-modules/secp256k1/default.nix
-+++ b/pkgs/development/ocaml-modules/secp256k1/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     hash = "sha256-22+dZb3MC1W5Qvsz3+IHV1/XiGCRmJHTH+6IW2QX2hU=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ base stdio dune-configurator secp256k1 ];
- 
-   meta = with lib; {
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
+diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/default.nix b/pkgs/development/ocaml-modules/shared-memory-ring/default.nix
+diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix b/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix
 diff --git a/pkgs/development/ocaml-modules/shine/default.nix b/pkgs/development/ocaml-modules/shine/default.nix
-index f6acd6b937b6..7d376481bd3c 100644
---- a/pkgs/development/ocaml-modules/shine/default.nix
-+++ b/pkgs/development/ocaml-modules/shine/default.nix
-@@ -4,7 +4,7 @@ buildDunePackage rec {
-   pname = "shine";
-   version = "0.2.3";
- 
--  duneVersion = "2";
-+  duneVersion = "3";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
 diff --git a/pkgs/development/ocaml-modules/soundtouch/default.nix b/pkgs/development/ocaml-modules/soundtouch/default.nix
-index fc79664d06bb..b98d12e80054 100644
---- a/pkgs/development/ocaml-modules/soundtouch/default.nix
-+++ b/pkgs/development/ocaml-modules/soundtouch/default.nix
-@@ -11,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "sha256-81Mhk4PZx4jGrVIevzMslvVbKzipzDzHWnbtOjeZCI8=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ soundtouch ];
- 
+diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
 diff --git a/pkgs/development/ocaml-modules/speex/default.nix b/pkgs/development/ocaml-modules/speex/default.nix
-index 1bf5f308ecf2..ff2eb214eff6 100644
---- a/pkgs/development/ocaml-modules/speex/default.nix
-+++ b/pkgs/development/ocaml-modules/speex/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "speex";
-   version = "0.4.1";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-speex";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0p4ip37kihlz9qy604llak2kzd00g45ix1yiihnrri2nm01scfab";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ ogg speex.dev ];
- 
+diff --git a/pkgs/development/ocaml-modules/spelll/default.nix b/pkgs/development/ocaml-modules/spelll/default.nix
+diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
 diff --git a/pkgs/development/ocaml-modules/srt/default.nix b/pkgs/development/ocaml-modules/srt/default.nix
-index 2755b06d9c71..3d345169377c 100644
---- a/pkgs/development/ocaml-modules/srt/default.nix
-+++ b/pkgs/development/ocaml-modules/srt/default.nix
-@@ -15,6 +15,8 @@ buildDunePackage rec {
-     sha256 = "sha256-rnM50IzeiKOrpFf79jTHp+fXn0tdx+vrLuD3kzqLh5g=";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ posix-socket srt ];
- 
 diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
-index 7eca606f93fc..b0f4814f2fb4 100644
---- a/pkgs/development/ocaml-modules/ssl/default.nix
-+++ b/pkgs/development/ocaml-modules/ssl/default.nix
-@@ -19,6 +19,8 @@ buildDunePackage rec {
-     sha256 = "sha256-Ws7QZOvZVy0QixMiBFJZEOnYzYlCWrZ1d95gOp/a5a0=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ openssl ];
+diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+diff --git a/pkgs/development/ocaml-modules/stdune/default.nix b/pkgs/development/ocaml-modules/stdune/default.nix
 diff --git a/pkgs/development/ocaml-modules/taglib/default.nix b/pkgs/development/ocaml-modules/taglib/default.nix
-index 95b5ae04578f..48bc606e7d89 100644
---- a/pkgs/development/ocaml-modules/taglib/default.nix
-+++ b/pkgs/development/ocaml-modules/taglib/default.nix
-@@ -13,6 +13,8 @@ buildDunePackage rec {
- 
-   minimalOCamlVersion = "4.05.0"; # Documented version 4.02.0. 4.05.0 actually required.
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ taglib zlib ];
+diff --git a/pkgs/development/ocaml-modules/tar/default.nix b/pkgs/development/ocaml-modules/tar/default.nix
+diff --git a/pkgs/development/ocaml-modules/tar/unix.nix b/pkgs/development/ocaml-modules/tar/unix.nix
+diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
+diff --git a/pkgs/development/ocaml-modules/telegraml/default.nix b/pkgs/development/ocaml-modules/telegraml/default.nix
+diff --git a/pkgs/development/ocaml-modules/terminal_size/default.nix b/pkgs/development/ocaml-modules/terminal_size/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-base58/default.nix b/pkgs/development/ocaml-modules/tezos-base58/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/default.nix b/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/plompiler.nix b/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/plompiler.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/plonk.nix b/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/plonk.nix
+diff --git a/pkgs/development/ocaml-modules/theora/default.nix b/pkgs/development/ocaml-modules/theora/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/async.nix b/pkgs/development/ocaml-modules/tls/async.nix
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/lwt.nix b/pkgs/development/ocaml-modules/tls/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/tls/mirage.nix b/pkgs/development/ocaml-modules/tls/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/toml/default.nix b/pkgs/development/ocaml-modules/toml/default.nix
+diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsdl-image/default.nix b/pkgs/development/ocaml-modules/tsdl-image/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsdl-mixer/default.nix b/pkgs/development/ocaml-modules/tsdl-mixer/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsdl-ttf/default.nix b/pkgs/development/ocaml-modules/tsdl-ttf/default.nix
+diff --git a/pkgs/development/ocaml-modules/tuntap/default.nix b/pkgs/development/ocaml-modules/tuntap/default.nix
+diff --git a/pkgs/development/ocaml-modules/uecc/default.nix b/pkgs/development/ocaml-modules/uecc/default.nix
 diff --git a/pkgs/development/ocaml-modules/unstrctrd/default.nix b/pkgs/development/ocaml-modules/unstrctrd/default.nix
-index 104cabfd0fae..f9e287e21620 100644
---- a/pkgs/development/ocaml-modules/unstrctrd/default.nix
-+++ b/pkgs/development/ocaml-modules/unstrctrd/default.nix
-@@ -21,7 +21,7 @@ buildDunePackage rec {
-     sha256 = "0mjm4v7kk75iwwsfnpmxc3bsl8aisz53y7z21sykdp60f4rxnah7";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     angstrom
 diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
-index f669a98c4def..2a2eb448ab3e 100644
---- a/pkgs/development/ocaml-modules/uri/default.nix
-+++ b/pkgs/development/ocaml-modules/uri/default.nix
-@@ -7,13 +7,13 @@ buildDunePackage rec {
-   pname = "uri";
-   version = "4.2.0";
- 
--  useDune2 = true;
--
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
-     sha256 = "0szifda6yism5vn5jdizkha3ad0xk6zw4xgfl8g77dnv83ci7h65";
-   };
- 
-+  duneVersion = "3";
-+
-   checkInputs = [ ounit ];
-   propagatedBuildInputs = [ angstrom stringext ];
-   doCheck = true;
 diff --git a/pkgs/development/ocaml-modules/uri/sexp.nix b/pkgs/development/ocaml-modules/uri/sexp.nix
-index ba970b1d6c51..61aa01fad8ba 100644
---- a/pkgs/development/ocaml-modules/uri/sexp.nix
-+++ b/pkgs/development/ocaml-modules/uri/sexp.nix
-@@ -6,7 +6,9 @@ else
- 
- buildDunePackage {
-   pname = "uri-sexp";
--  inherit (uri) version useDune2 src meta;
-+  inherit (uri) version src meta;
-+
-+  duneVersion = "3";
- 
-   checkInputs = [ ounit ];
-   propagatedBuildInputs = [ ppx_sexp_conv sexplib0 uri ];
+diff --git a/pkgs/development/ocaml-modules/uuuu/default.nix b/pkgs/development/ocaml-modules/uuuu/default.nix
+diff --git a/pkgs/development/ocaml-modules/vchan/default.nix b/pkgs/development/ocaml-modules/vchan/default.nix
 diff --git a/pkgs/development/ocaml-modules/visitors/default.nix b/pkgs/development/ocaml-modules/visitors/default.nix
-index 42c077e24a87..55da879c0bfa 100644
---- a/pkgs/development/ocaml-modules/visitors/default.nix
-+++ b/pkgs/development/ocaml-modules/visitors/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "visitors";
-   version = "20210608";
- 
--  useDune2 = true;
--
-   minimumOCamlVersion = "4.08";
- 
-   src = fetchFromGitLab {
-@@ -16,6 +14,8 @@ buildDunePackage rec {
-     sha256 = "1p75x5yqwbwv8yb2gz15rfl3znipy59r45d1f4vcjdghhjws6q2a";
-   };
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ ppxlib ppx_deriving result ];
- 
-   meta = with lib; {
 diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
-index 41991cbf7486..2143bd94be3c 100644
---- a/pkgs/development/ocaml-modules/vlq/default.nix
-+++ b/pkgs/development/ocaml-modules/vlq/default.nix
-@@ -11,7 +11,7 @@ buildDunePackage rec {
-     sha256 = "02wr9ph4q0nxmqgbc67ydf165hmrdv9b655krm2glc3ahb6larxi";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
- 
-   buildInputs = [ dune-configurator ];
- 
+diff --git a/pkgs/development/ocaml-modules/vorbis/default.nix b/pkgs/development/ocaml-modules/vorbis/default.nix
+diff --git a/pkgs/development/ocaml-modules/wayland/default.nix b/pkgs/development/ocaml-modules/wayland/default.nix
+diff --git a/pkgs/development/ocaml-modules/webmachine/default.nix b/pkgs/development/ocaml-modules/webmachine/default.nix
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+diff --git a/pkgs/development/ocaml-modules/xdg/default.nix b/pkgs/development/ocaml-modules/xdg/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore_transport/default.nix b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
+diff --git a/pkgs/development/ocaml-modules/xml-light/default.nix b/pkgs/development/ocaml-modules/xml-light/default.nix
 diff --git a/pkgs/development/ocaml-modules/xmlplaylist/default.nix b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
-index a30172573506..a9f4b3aa2407 100644
---- a/pkgs/development/ocaml-modules/xmlplaylist/default.nix
-+++ b/pkgs/development/ocaml-modules/xmlplaylist/default.nix
-@@ -4,8 +4,6 @@ buildDunePackage rec {
-   pname = "xmlplaylist";
-   version = "0.1.5";
- 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-xmlplaylist";
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "1x5lbwkr2ip00x8vyfbl8936yy79j138vx8a16ix7g9p2j5qsfcq";
-   };
- 
-+  duneVersion = "3";
-+
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ xmlm ];
- 
+diff --git a/pkgs/development/ocaml-modules/xtmpl/default.nix b/pkgs/development/ocaml-modules/xtmpl/default.nix
+diff --git a/pkgs/development/ocaml-modules/xtmpl/ppx.nix b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
+diff --git a/pkgs/development/ocaml-modules/zed/default.nix b/pkgs/development/ocaml-modules/zed/default.nix
+diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+diff --git a/pkgs/development/ocaml-modules/zmq/lwt.nix b/pkgs/development/ocaml-modules/zmq/lwt.nix
+diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
+diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix b/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ppx.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ppx.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix b/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix b/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+diff --git a/pkgs/development/tools/ocaml/obelisk/default.nix b/pkgs/development/tools/ocaml/obelisk/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
 diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-index 18ea26ca22a8..9b524d4b6e84 100644
---- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-@@ -11,6 +11,8 @@ with ocamlPackages; buildDunePackage rec {
-     hash = "sha256-xmPGGB/zUpfeAxUIhR1PhfoESAJq7sTpqHuf++EH3Lw=";
-   };
- 
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ ocp-build ];
-   buildInputs = [ ncurses lablgtk3-sourceview3 ocp-index ];
- 
 diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-index 325ab8227b72..673d759d773e 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-@@ -28,9 +28,7 @@ buildDunePackage {
- 
-   minimumOCamlVersion = "4.08";
- 
--  useDune2 = true;
--
--  strictDeps = true;
-+  duneVersion = "3";
- 
-   nativeBuildInputs = [
-     menhir
+diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+diff --git a/pkgs/tools/misc/flitter/default.nix b/pkgs/tools/misc/flitter/default.nix
+diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
 diff --git a/pkgs/tools/typesetting/tex/advi/default.nix b/pkgs/tools/typesetting/tex/advi/default.nix
-index 0be4d4a9574c..8fb8702213c3 100644
---- a/pkgs/tools/typesetting/tex/advi/default.nix
-+++ b/pkgs/tools/typesetting/tex/advi/default.nix
-@@ -34,8 +34,6 @@ ocamlPackages.buildDunePackage rec {
-   pname = "advi";
-   version = "2.0.0";
- 
--  useDune2 = true;
--
-   minimalOCamlVersion = "4.11";
- 
-   src = fetchurl {
-@@ -43,6 +41,14 @@ ocamlPackages.buildDunePackage rec {
-     hash = "sha256-c0DQHlvdekJyXCxmR4+Ut/njtoCzmqX6hNazNv8PpBQ=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace ./Makefile \
-+      --replace "\$(DUNE) install \$(DUNEROOT) --display=short" \
-+      "\$(DUNE) install \$(DUNEROOT) --prefix $out --docdir $out/share/doc --mandir $out/share/man"
-+  '';
-+
-+  duneVersion = "3";
-+
-   nativeBuildInputs = [ fake-opam kpsexpand makeWrapper texlive.combined.scheme-medium which ];
-   buildInputs = with ocamlPackages; [ camlimages ghostscriptX graphics ];
- 
+diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/eeeb2e29997a7b43efe0535e0d69bb7636b3bfa5.patch
