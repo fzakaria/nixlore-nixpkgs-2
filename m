@@ -1,17 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: build from source
-Date: Tue, 28 Mar 2023 18:02:11 +0000
-Message-ID: <218923.r1361642203@nixpkgs.nixlore.dev>
-In-Reply-To: <218923@nixpkgs.nixlore.dev>
-References: <218923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: add support for args with spaces in makeWrapperArgs
+Date: Wed, 29 Mar 2023 06:49:18 +0000
+Message-ID: <218991.c1488033997@nixpkgs.nixlore.dev>
+In-Reply-To: <218991@nixpkgs.nixlore.dev>
+References: <218991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218923#pullrequestreview-1361642203
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218991#issuecomment-1488033997
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall I think adding an `npmWorkspace` arg can be workable for now to deal with workspaces. Please add it to the documentation too, if you can
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've also noticed npm sometimes tries to reach out to the registry even when the entire lockfile is cached when workspaces are involved, so if doing it like this avoids that, then great! I was dreading eventually having to look into that
+https://discourse.nixos.org/t/prs-already-reviewed/2617/882
