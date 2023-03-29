@@ -1,41 +1,39 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] containerd: 1.6.19 -> 1.7.0
-Date: Wed, 29 Mar 2023 03:34:24 +0000
-Message-ID: <223680.patch.80a051f96380@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] containerd: add kubernetes to passthru.tests
+Date: Wed, 29 Mar 2023 03:34:25 +0000
+Message-ID: <223680.patch.62931ea1f27e@nixpkgs.nixlore.dev>
 In-Reply-To: <223680@nixpkgs.nixlore.dev>
 References: <223680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223680/commits/80a051f96380ef2cbfe3305cb5c9506874d105ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223680/commits/62931ea1f27eb2f170b5b60caa2273ff13da3504
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containerd/containerd/compare/v1.6.19...v1.7.0
-
-Changelog: https://github.com/containerd/containerd/releases/tag/v1.7.0
 ---
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/containerd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index d5fb7df67f70..c5d1a4d68857 100644
+index c5d1a4d68857..dced2dca53f7 100644
 --- a/pkgs/applications/virtualization/containerd/default.nix
 +++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,13 +10,13 @@
+@@ -6,6 +6,7 @@
+ , installShellFiles
+ , util-linux
+ , nixosTests
++, kubernetes
+ }:
  
  buildGoModule rec {
-   pname = "containerd";
--  version = "1.6.19";
-+  version = "1.7.0";
+@@ -42,7 +43,7 @@ buildGoModule rec {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    hash = "sha256-Us7NEv2BngV1Q/Bkuv4XOjVjpqThL0LnIH+yciPG3L8=";
-+    hash = "sha256-OHgakSNqIbXYDC7cTw2fy0HlElQMilDbSD5SSjbYJhc=";
-   };
+-  passthru.tests = { inherit (nixosTests) docker; };
++  passthru.tests = { inherit (nixosTests) docker; } // kubernetes.tests;
  
-   vendorHash = null;
+   meta = with lib; {
+     changelog = "https://github.com/containerd/containerd/releases/tag/${src.rev}";
