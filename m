@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] identity: init at 0.5.0
-Date: Wed, 29 Mar 2023 15:34:14 +0000
-Message-ID: <223048.c1488854565@nixpkgs.nixlore.dev>
-In-Reply-To: <223048@nixpkgs.nixlore.dev>
-References: <223048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
+Date: Wed, 29 Mar 2023 15:38:03 +0000
+Message-ID: <222604.c1488859641@nixpkgs.nixlore.dev>
+In-Reply-To: <222604@nixpkgs.nixlore.dev>
+References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223048#issuecomment-1488854565
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1488859641
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- identity
+Ideally we wouldn't have releases that go EOL during the upcoming 23.05 release either.
