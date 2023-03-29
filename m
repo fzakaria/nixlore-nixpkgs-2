@@ -1,13 +1,13 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Wed, 29 Mar 2023 14:01:27 +0000
-Message-ID: <223554.rc1151994350@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 14:05:59 +0000
+Message-ID: <223554.rc1152000874@nixpkgs.nixlore.dev>
 In-Reply-To: <223554.rc1151971060@nixpkgs.nixlore.dev>
 References: <223554@nixpkgs.nixlore.dev> <223554.rc1151971060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1151994350
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#discussion_r1152000874
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "notes";
 > +    fetchSubmodules = true;
 
-How?
+disable `fetchSubmodules` and package those bundled ones.
+
+`qmarkdowntextedit` has already been in nixpkgs.
+
+Since auto-updating is disabled, which is good for nixpkgs, you do not need to package `QSimpleUpdater`.
