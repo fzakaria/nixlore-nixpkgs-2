@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rizin: 0.4.1 -> 0.5.2, cutter: 2.1.2 -> 2.2.0 (backport)
-Date: Wed, 29 Mar 2023 20:47:20 +0000
-Message-ID: <223699.merged.1680122840@nixpkgs.nixlore.dev>
-In-Reply-To: <223699@nixpkgs.nixlore.dev>
-References: <223699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
+Date: Wed, 29 Mar 2023 20:48:31 +0000
+Message-ID: <223765.rc1152469495@nixpkgs.nixlore.dev>
+In-Reply-To: <223765.patch.3c056b01abdc@nixpkgs.nixlore.dev>
+References: <223765@nixpkgs.nixlore.dev> <223765.patch.3c056b01abdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223699
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#discussion_r1152469495
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as a575c243c23e2851b78c00e9fa245232926ec32f.
+> diff --git a/pkgs/development/coq-modules/HoTT/default.nix b/pkgs/development/coq-modules/HoTT/default.nix
+> @@ -1,25 +1,48 @@
+> [...]
+> -    { case = range "8.14" "8.16"; out = coq.coq-version; }
+> -  ] null;
+> +  defaultVersion = with lib.versions;
+> +    lib.switch coq.coq-version [{
+> +      case = range "8.14" "8.17";
+> +      out = coq.coq-version;
+> +    }]
+> +      null;
+
+This new format looks unusual.
