@@ -1,43 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions: add 2 new extensions
-Date: Wed, 29 Mar 2023 09:10:38 +0000
-Message-ID: <223717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.nvarner.typst-lsp: init at 0.3.0
+Date: Wed, 29 Mar 2023 09:10:39 +0000
+Message-ID: <223717.patch.6a8b5e03f3a7@nixpkgs.nixlore.dev>
+In-Reply-To: <223717@nixpkgs.nixlore.dev>
+References: <223717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223717/commits/6a8b5e03f3a73b9cc03fd8a7bd1dd1582061adc1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR provides 2 new VSCode extensions:
-
-1. Since `typst` and [`typst-lsp`](https://github.com/NixOS/nixpkgs/pull/223720)is now in Nix, let's use the VSCode extension. This extension ship the `typst-lsp` binary, however it is not yet possible to customize a custom binary, there is an issue for that: https://github.com/nvarner/typst-lsp/issues/55
-2. New github extension: https://github.blog/changelog/2023-03-28-github-actions-visual-studio-code-extension-is-now-in-public-beta/
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223717
-base-commit: b7b94cd7f198a8d46c0019514cd12136789724e7
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 40ff07c7d4fc..c7e6bfd92a69 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2122,6 +2122,23 @@ let
+         };
+       };
+ 
++      nvarner.typst-lsp = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "typst-lsp";
++          publisher = "nvarner";
++          version = "0.3.0";
++          sha256 = "sha256-ek5zXK4ecXwSPMJ4Ihy2l3PMxCdHwJN7dbwZfQVjNG8=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/nvarner.typst-lsp/changelog";
++          description = "A VSCode extension for providing a language server for Typst";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=nvarner.typst-lsp";
++          homepage = "https://github.com/nvarner/typst-lsp";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.drupol ];
++        };
++      };
++
+       ocamllabs.ocaml-platform = buildVscodeMarketplaceExtension {
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/ocamllabs.ocaml-platform/changelog";
