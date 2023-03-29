@@ -1,40 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/system: disallow system.copySystemConfiguration in pure eval mode
-Date: Wed, 29 Mar 2023 14:50:26 +0000
-Message-ID: <223760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/system: disallow system.copySystemConfiguration in pure eval mode
+Date: Wed, 29 Mar 2023 14:50:27 +0000
+Message-ID: <223760.patch.48b2f723f58b@nixpkgs.nixlore.dev>
+In-Reply-To: <223760@nixpkgs.nixlore.dev>
+References: <223760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223760/commits/48b2f723f58b7b80f4398317108fb17a428b3a9c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This is already broken, so let's give it a better error message.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223760
-base-commit: 74213dbfdd2eb3862265186f96a3a728f08a0b45
+ nixos/modules/system/activation/top-level.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 896f8c0a6935..74ab7070fd0f 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -338,6 +338,12 @@ in
+ 
+ 
+   config = {
++    assertions = [
++      {
++        assertion = config.system.copySystemConfiguration -> !lib.inPureEvalMode;
++        message = "system.copySystemConfiguration is not supported with flakes";
++      }
++    ];
+ 
+     system.extraSystemBuilderCmds =
+       optionalString
