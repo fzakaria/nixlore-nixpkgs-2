@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.datadog: 0.44.0 -> 0.45.0
-Date: Wed, 29 Mar 2023 08:00:26 +0000
-Message-ID: <223160.merged.1680076826@nixpkgs.nixlore.dev>
-In-Reply-To: <223160@nixpkgs.nixlore.dev>
-References: <223160@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tmux-weather
+Date: Wed, 29 Mar 2023 08:08:07 +0000
+Message-ID: <223270.c1488129069@nixpkgs.nixlore.dev>
+In-Reply-To: <223270@nixpkgs.nixlore.dev>
+References: <223270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223160
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223270#issuecomment-1488129069
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 814fd17680495693e273b8a4606b47786397ff0c.
+I would like to try this out.
