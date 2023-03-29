@@ -1,38 +1,42 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "Alexis211" <Alexis211@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages_8_13.VST: fix by using compatible version of ITree
-Date: Wed, 29 Mar 2023 13:12:57 +0000
-Message-ID: <223748.patch.c36df51f5d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <223748@nixpkgs.nixlore.dev>
-References: <223748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wgautomesh: init at 0.1.0
+Date: Wed, 29 Mar 2023 13:15:27 +0000
+Message-ID: <223749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223748/commits/c36df51f5d3d685ac3d4a5c5e3dcd23549fd7ef0
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749
+X-GitHub-Login: Alexis211
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vincent Laporte <Vincent.Laporte@gmail.com>
----
- pkgs/top-level/coq-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 0b9148d2bb62..87291ca8f3df 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -112,10 +112,12 @@ let
-       trakt = callPackage ../development/coq-modules/trakt {};
-       Velisarios = callPackage ../development/coq-modules/Velisarios {};
-       Verdi = callPackage ../development/coq-modules/Verdi {};
--      VST = callPackage ../development/coq-modules/VST (lib.optionalAttrs
-+      VST = callPackage ../development/coq-modules/VST ((lib.optionalAttrs
-         (lib.versionAtLeast self.coq.version "8.14") {
-           compcert = self.compcert.override { version = "3.11"; };
--        });
-+        }) // (lib.optionalAttrs (lib.versions.isEq self.coq.coq-version "8.13") {
-+          ITree = self.ITree.override { version = "4.0.0"; };
-+       }));
-       zorns-lemma = callPackage ../development/coq-modules/zorns-lemma {};
-       filterPackages = doesFilter: if doesFilter then filterCoqPackages self else self;
-     };
+- add myself to maintainer list
+- add wgautomesh package
+- add wgautomesh service module
+
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223749
+base-commit: b55a4988418b73079e7c50ee574545a9c956ee0b
