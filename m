@@ -1,39 +1,48 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux-weather: init at unstable-2020-02-08
-Date: Wed, 29 Mar 2023 10:07:27 +0000
-Message-ID: <223723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux-weather: init at unstable-2020-02-08
+Date: Wed, 29 Mar 2023 10:07:28 +0000
+Message-ID: <223723.patch.e4ae75154e95@nixpkgs.nixlore.dev>
+In-Reply-To: <223723@nixpkgs.nixlore.dev>
+References: <223723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223723/commits/e4ae75154e955ec1e7a85226ec2e376bcdbdd050
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add tmux-weather plugin for tmux. This will close #223270
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223723
-base-commit: b5b11727d2af7cb92170ade667b172987be74007
+ pkgs/misc/tmux-plugins/default.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 91726891d235..374d299be48a 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -693,6 +693,25 @@ in rec {
+     };
+   };
+ 
++  weather = mkTmuxPlugin {
++    pluginName = "weather";
++    version = "unstable-2020-02-08";
++    src = fetchFromGitHub {
++      owner = "xamut";
++      repo = "tmux-weather";
++      rev = "28a5fbe75bb25a408193d454304e28ddd75e9338";
++      hash = "sha256-of9E/npEsF1JVc9ttwrbC5WkIAwCNBJAgTfExfj79i4=";
++    };
++
++    meta = with lib; {
++      homepage = "https://github.com/xamut/tmux-weather";
++      description = "Shows weather in the status line";
++      license = licenses.mit;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ jfvillablanca ];
++    };
++  };
++
+   yank = mkTmuxPlugin {
+     pluginName = "yank";
+     version = "unstable-2021-06-20";
