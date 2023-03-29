@@ -1,19 +1,19 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Update Darwin bootstrap files
-Date: Wed, 29 Mar 2023 17:23:32 +0000
-Message-ID: <222717.c1489008694@nixpkgs.nixlore.dev>
-In-Reply-To: <222717@nixpkgs.nixlore.dev>
-References: <222717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
+Date: Wed, 29 Mar 2023 18:07:37 +0000
+Message-ID: <222604.c1489070298@nixpkgs.nixlore.dev>
+In-Reply-To: <222604@nixpkgs.nixlore.dev>
+References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222717#issuecomment-1489008694
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1489070298
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode  I think you explained it well, thanks, and I won't dive in too much further here. Some specific questions for this issue:
-- What further updates to bootstrap-tools would help along experimentation in those areas, and which are not yet on `master`?
-  - I understand the `pbzx` stuff is already in, and it just needs an upload?
-  - Are updates to Clang or the SDK components we package inside bootstrap-tools helpful in any way? (Not sure what the minimum Clang is to bootstrap a 13.0 SDK stdenv, for example. But maybe we simply don't know yet.)
-- Is there any benefit to doing this within the 23.05 release window?
+> > Ideally we wouldn't have releases that go EOL during the upcoming 23.05 release either.
+> 
+> I don't know if I understand correctly. No version is going EOL before 23.05 but version 1.23 of K3s. Stable is not affected by changes here. Assuming removal changes aren't ported to stable.
+
+Yes because we wouldn't want to remove k3s versions it would be nice not to have them in the release in the first place. This way users can be sure they don't end up running an unsupported version at the end of the nixos release. So the question is not if they go end of life before but after the release and before the next one.
