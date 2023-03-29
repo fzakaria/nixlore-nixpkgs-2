@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.8.18 -> 0.9.0
-Date: Wed, 29 Mar 2023 01:26:00 +0000
-Message-ID: <223526.merged.1680053160@nixpkgs.nixlore.dev>
-In-Reply-To: <223526@nixpkgs.nixlore.dev>
-References: <223526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raycast: init at 1.48.9
+Date: Wed, 29 Mar 2023 01:36:07 +0000
+Message-ID: <223495.c1487825292@nixpkgs.nixlore.dev>
+In-Reply-To: <223495@nixpkgs.nixlore.dev>
+References: <223495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223526
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495#issuecomment-1487825292
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f510e7413bf2d3a3ad715eb0131e00b406c3de8.
+Thanks a lot for the suggestions!
+
+> we should avoid having packages depend on user infrastructure like this
+
+This is my first time encountering a unstable source, so I didn't realize this convention.
+
+I changed the raycast source to a internet archive url but it is still based off of GitHub Action.
+
+BTW, here's the Internet Archive link: https://archive.org/details/raycast
