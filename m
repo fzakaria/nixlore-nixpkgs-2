@@ -1,21 +1,21 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Oni2: Update Python and Update License
-Date: Wed, 29 Mar 2023 06:52:42 +0000
-Message-ID: <223107.c1488037017@nixpkgs.nixlore.dev>
-In-Reply-To: <223107@nixpkgs.nixlore.dev>
-References: <223107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpbench: init at 1.2.10
+Date: Wed, 29 Mar 2023 07:00:41 +0000
+Message-ID: <223365.rc1151476002@nixpkgs.nixlore.dev>
+In-Reply-To: <223365.rc1150282576@nixpkgs.nixlore.dev>
+References: <223365@nixpkgs.nixlore.dev> <223365.rc1150282576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223107#issuecomment-1488037017
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223365#discussion_r1151476002
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the build issue. Esy.sh doesn't have a proper Nix integration, so this derivation was made inherently impure, and I'm not surprised of it being broken.
+> diff --git a/pkgs/development/tools/misc/phpbench/default.nix b/pkgs/development/tools/misc/phpbench/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchurl, makeBinaryWrapper, lib, php80 }:
 
-There are two points of failure:
-1) `oni2-fetch-deps`. This derivation performs all the impure part and unsafely fetches external dependencies. If the `outputHash` is the same as the hard-coded one, then it succeeds and that means that the source code and all dependencies are still the same and I didn't mess up at some point.
-2) `oni2`. It performs almost all the building, and if it's broken, then it's some issue with updates made to Nixpkgs. 
+Here we go
 
-I'll have a look at this today or tomorrow. Thanks for raising this issue.
+![image](https://user-images.githubusercontent.com/252042/228452058-3f4a18c0-ca13-452b-84c2-386d6306ec54.png)
