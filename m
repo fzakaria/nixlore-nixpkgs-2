@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] {caddy2,h2o}: use hash of path as ETag in Nix store (take 2)
-Date: Wed, 29 Mar 2023 08:55:03 +0000
-Message-ID: <222354.c1488194860@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 10:45:00 +0000
+Message-ID: <222354.c1488363974@nixpkgs.nixlore.dev>
 In-Reply-To: <222354@nixpkgs.nixlore.dev>
 References: <222354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222354#issuecomment-1488194860
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222354#issuecomment-1488363974
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for my silence so far.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2005
+I discussed this very briefly over the past two days on the internal Caddy Slack :)
+Happy to share, that a fix for this can likely get upstreamed in https://github.com/caddyserver/caddy/ instead.
+
+I'll try to share more details soon™
+
+Can't speak for h2o, though, so that has to probably stay in nixpkgs :^)
