@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripe-atlas-tools: 3.0.3 -> 3.1.0
-Date: Wed, 29 Mar 2023 21:57:33 +0000
-Message-ID: <223708.merged.1680127053@nixpkgs.nixlore.dev>
-In-Reply-To: <223708@nixpkgs.nixlore.dev>
-References: <223708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zha-quirks: 0.0.94 -> 0.0.95
+Date: Wed, 29 Mar 2023 21:57:45 +0000
+Message-ID: <223769.merged.1680127065@nixpkgs.nixlore.dev>
+In-Reply-To: <223769@nixpkgs.nixlore.dev>
+References: <223769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e97c332aeefff58fa282f2049cc8b822bca2a51b.
+Merged into master as cd69c766a2c7eccff2034128a76a63cbccf5266b.
