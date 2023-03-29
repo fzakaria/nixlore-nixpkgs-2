@@ -1,15 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
-Date: Wed, 22 Mar 2023 15:28:26 +0000
-Message-ID: <199965.c1479780488@nixpkgs.nixlore.dev>
-In-Reply-To: <199965@nixpkgs.nixlore.dev>
-References: <199965@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 22:33:39 +0000
+Message-ID: <199965.rc1152551661@nixpkgs.nixlore.dev>
+In-Reply-To: <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev> <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#issuecomment-1479780488
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#discussion_r1152551661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case someone is running NixOS in servers in production and needs to keep old containers with dnsname running without recreating it: https://gist.github.com/PedroHLC/6634f606100296628a5adb8f79da2e01
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -164,11 +152,26 @@ in
+> [...]
+> +          id = "0000000000000000000000000000000000000000000000000000000000000000";
+> +          internal = false;
+> +          ipam_options = { driver = "host-local"; };
+> +          ipv6_enabled = false;
+> +          name = "podman";
+> +          network_interface = "podman0";
+> +          subnets = [{ gateway = "10.88.0.1"; subnet = "10.88.0.0/16"; }];
+> +        } // cfg.defaultNetwork.settings);
+
+Does this even has an effect? Wouldn't the conditional in line 156 deactivate the entire file?
