@@ -1,51 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.easyenergy: 0.2.2 -> 0.2.3
-Date: Wed, 29 Mar 2023 16:39:10 +0000
-Message-ID: <223768.patch.a1fa8cdc0454@nixpkgs.nixlore.dev>
-In-Reply-To: <223768@nixpkgs.nixlore.dev>
-References: <223768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.zha-quirks: 0.0.94 -> 0.0.95
+Date: Wed, 29 Mar 2023 16:39:21 +0000
+Message-ID: <223769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223768/commits/a1fa8cdc045419160cd02547c773e3786d2a263f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/klaasnicolaas/python-easyenergy/compare/refs/tags/v0.2.2...v0.2.3
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.95
 
-Changelog: https://github.com/klaasnicolaas/python-easyenergy/releases/tag/v0.2.3
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/easyenergy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/easyenergy/default.nix b/pkgs/development/python-modules/easyenergy/default.nix
-index a77cd77b05ca..cf16b6ac1424 100644
---- a/pkgs/development/python-modules/easyenergy/default.nix
-+++ b/pkgs/development/python-modules/easyenergy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "easyenergy";
--  version = "0.2.2";
-+  version = "0.2.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "klaasnicolaas";
-     repo = "python-easyenergy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jo9Gn5ZPm9jSTB4m1yy779hqzby9abFFDSnKLxYqccg=";
-+    hash = "sha256-xDrfOiAAH6qD7qv0ERlQDJ2+CXJiHgvNhxbSlbhpdtw=";
-   };
- 
-   postPatch = ''
-@@ -63,6 +63,7 @@ buildPythonPackage rec {
-     "test_gas_model"
-     "test_gas_none_data"
-     "test_no_gas_data"
-+    "test_electricity_midnight"
-   ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/223769
+base-commit: a16153a8a5a5797b6e4718690a6e442f9fad63f4
