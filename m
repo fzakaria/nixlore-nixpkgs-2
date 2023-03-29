@@ -1,45 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Maurice Zhou" <jasper@apvc.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyrosimple: init at 2.7.0
-Date: Wed, 29 Mar 2023 08:04:00 +0000
-Message-ID: <223712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ne9z
+Date: Wed, 29 Mar 2023 08:04:01 +0000
+Message-ID: <223712.patch.a56b0af5ff98@nixpkgs.nixlore.dev>
+In-Reply-To: <223712@nixpkgs.nixlore.dev>
+References: <223712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223712/commits/a56b0af5ff980f795b223bac9a03dcf8460ca5aa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-pyrosimple is a collection of tools for working with rTorrent and a Python3 rewrite of pyrocore.
-
-Homepage: https://kannibalox.github.io/pyrosimple/
-
-Its predecessor, pyrocore, has not been updated since 2017 and seems to be stuck with Python2.  See [its release page](https://github.com/pyroscope/pyrocore/releases).
-
-Related PR: #60982
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maurice Zhou <yuchen@apvc.uk>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223712
-base-commit: 545078d5d240ab2d6883ac545f5545a38c2e5ddb
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4eefe3bea0f5..c940532cf3ff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10678,6 +10678,12 @@
+     githubId = 137805;
+     name = "Alexander Tsvyashchenko";
+   };
++  ne9z = {
++    email = "yuchen@apvc.uk";
++    github = "ne9z";
++    githubId = 77314501;
++    name = "Maurice Zhou";
++  };
+   nebulka = {
+     email = "arapun@proton.me";
+     github = "nebulka1";
