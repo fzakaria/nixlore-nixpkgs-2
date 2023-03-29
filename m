@@ -1,37 +1,21 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "alinanorakari" <alinanorakari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-devedition-unwrapped: 112.0b7 -> 112.0b8
-Date: Wed, 29 Mar 2023 11:56:04 +0000
-Message-ID: <223736.patch.f1d3de408d5a@nixpkgs.nixlore.dev>
-In-Reply-To: <223736@nixpkgs.nixlore.dev>
-References: <223736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] correct key name in output of ssh-keygen command
+Date: Wed, 29 Mar 2023 11:57:24 +0000
+Message-ID: <223737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223736/commits/f1d3de408d5a4868282865fd1baea169ba398b69
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223737
+X-GitHub-Login: alinanorakari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the ssh-keygen example specifies `example-key` as the name for the key in the command line, then uses `test-key` in the example output. That's not the output that would be generated from executing the command and it's probably a remnant of a previous version of this example. Later in the example for the filesystem configuration, example-key is used as expected.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 96902fbfe5cc..0faef12c0d6c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -56,12 +56,12 @@ rec {
- 
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "112.0b7";
-+    version = "112.0b8";
-     applicationName = "Mozilla Firefox Developer Edition";
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "sha512-2g+2/0s2lp36P+W2Z+9zd8AaMKvDFXjV+JgRoqtFr57HPIC+HwW1f9Swg4dFUVN7oz1CQ7cZiPBuH+FmMT7Q6Q==";
-+      sha512 = "a77504bd80022bd0c908d2c6b59781f0d71d65e92be001bce993935b6a55775369bf36829c2979912f4d920e29e63c043b93c5e932669674ff47140e13a9519f";
-     };
- 
-     meta = {
+###### Description of changes
+
+I've corrected the two occurrences of `test-key` in the example to be `example-key` to bring them in line with the command and later on the same page the SSHFS configuration example.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223737
+base-commit: b6fd86564346424efe4526ec9c098fa3f4c9b9f9
