@@ -1,13 +1,13 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
-Date: Wed, 29 Mar 2023 21:00:20 +0000
-Message-ID: <223765.rc1152480170@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 21:01:08 +0000
+Message-ID: <223765.rc1152480810@nixpkgs.nixlore.dev>
 In-Reply-To: <223765.rc1152470490@nixpkgs.nixlore.dev>
 References: <223765@nixpkgs.nixlore.dev> <223765.rc1152470490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#discussion_r1152480170
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#discussion_r1152480810
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  opam-name = "coq-hott";
 > +  useDune = lib.versions.isEq "8.17" coq.coq-version;
 
-Ah I see what you mean. I was going to put a range originally but this didn't make sense so I changed it to isEq. I've now changed it to isLe.
+Cool. Thank.
