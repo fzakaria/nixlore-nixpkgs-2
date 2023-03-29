@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
-Date: Wed, 29 Mar 2023 11:52:20 +0000
-Message-ID: <222604.c1488459031@nixpkgs.nixlore.dev>
-In-Reply-To: <222604@nixpkgs.nixlore.dev>
-References: <222604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psautohint: Disable flaky test_hashmap_old_version test
+Date: Wed, 29 Mar 2023 12:56:55 +0000
+Message-ID: <222731.c1488554702@nixpkgs.nixlore.dev>
+In-Reply-To: <222731@nixpkgs.nixlore.dev>
+References: <222731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1488459031
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222731#issuecomment-1488554702
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Do you want me to add a comment with that information to top-level (where versions are listed)? (Will add dates for each version that ought to be removed.)
+I tested building this without using nixbuild.net 10 times sequentially, and 2 of the 10 builds failed with the exact same error as reported in https://github.com/NixOS/nixpkgs/issues/213854 so I'm fairly sure it's a general nix build problem, pointing to the tests actually being flaky
