@@ -1,27 +1,59 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ounit2: 2.2.6 -> 2.2.7
-Date: Wed, 29 Mar 2023 05:55:56 +0000
-Message-ID: <222524.rc1151426030@nixpkgs.nixlore.dev>
-In-Reply-To: <222524.rc1151126610@nixpkgs.nixlore.dev>
-References: <222524@nixpkgs.nixlore.dev> <222524.rc1151126610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: init at 0.8.0
+Date: Wed, 29 Mar 2023 07:00:07 +0000
+Message-ID: <222232.r1362374353@nixpkgs.nixlore.dev>
+In-Reply-To: <222232@nixpkgs.nixlore.dev>
+References: <222232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222524#discussion_r1151426030
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232#pullrequestreview-1362374353
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-> @@ -1,17 +1,22 @@
-> [...]
->  
-> -  inherit (dune_2) src version patches;
-> +  inherit (dune_3) src version patches;
->  
-> -  duneVersion = "2";
-> +  # This fixes finding csexp
-> +  postPatch = ''
-> +    rm -rf ./vendor
+Changes requested.
 
-Sorry, I misunderstood, I should change to follow that. Thanks for pointing it out!
+My bad once again, so sorry. Forgot to mention `stdenv` and `darwin`.
+
+I have tested the following on `x86_64-linux` only - but the definition is correct.
+
+```nix
+{ lib
+, stdenv
+, darwin
+, rustPlatform
+, fetchFromGitHub
+, pkg-config
+}:
+
+rustPlatform.buildRustPackage rec {
+  pname = "aichat";
+  version = "0.8.0";
+
+  src = fetchFromGitHub {
+    owner = "sigoden";
+    repo = "aichat";
+    rev = "v${version}";
+    hash = "sha256-E/QslRDeifFHlHUELv9rYHjfCAB1yXXiXlWOyPNkfps=";
+  };
+
+  cargoHash = "sha256-7TTHBeZ68G6k5eHBL1zDGsYiTyx27fBbN7Rl9AiZTng=";
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+
+  buildInputs = lib.optionals stdenv.isDarwin [
+    darwin.apple_sdk.frameworks.CoreFoundation
+    darwin.apple_sdk.frameworks.Security
+  ];
+
+  meta = with lib; {
+    description = "Chat with gpt-3.5/chatgpt in terminal.";
+    homepage = "https://github.com/sigoden/aichat";
+    license = licenses.mit;
+    maintainers = with maintainers; [ mwdomino ];
+  };
+}
+```
