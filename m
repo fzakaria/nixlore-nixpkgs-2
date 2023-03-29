@@ -1,41 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yara-python: 4.2.3 -> 4.3.0
-Date: Wed, 29 Mar 2023 06:52:04 +0000
-Message-ID: <223425.c1488036407@nixpkgs.nixlore.dev>
-In-Reply-To: <223425@nixpkgs.nixlore.dev>
-References: <223425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Oni2: Update Python and Update License
+Date: Wed, 29 Mar 2023 06:52:42 +0000
+Message-ID: <223107.c1488037017@nixpkgs.nixlore.dev>
+In-Reply-To: <223107@nixpkgs.nixlore.dev>
+References: <223107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223425#issuecomment-1488036407
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223107#issuecomment-1488037017
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Regarding the build issue. Esy.sh doesn't have a proper Nix integration, so this derivation was made inherently impure, and I'm not surprised of it being broken.
 
-  6 packages marked as broken and skipped:
+There are two points of failure:
+1) `oni2-fetch-deps`. This derivation performs all the impure part and unsafely fetches external dependencies. If the `outputHash` is the same as the hard-coded one, then it succeeds and that means that the source code and all dependencies are still the same and I didn't mess up at some point.
+2) `oni2`. It performs almost all the building, and if it's broken, then it's some issue with updates made to Nixpkgs. 
 
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-config-extractor
-- python310Packages.malduck
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-config-extractor
-- python311Packages.malduck
-
-  14 packages built:
-
-- acquire (python310Packages.acquire)
-- apkid
-- python310Packages.dissect
-- python310Packages.dissect-target
-- python310Packages.karton-yaramatcher
-- python310Packages.yara-python
-- python311Packages.acquire
-- python311Packages.dissect
-- python311Packages.dissect-target
-- python311Packages.karton-yaramatcher
-- python311Packages.yara-python
-- stacs
-- volatility3
-- yaralyzer
+I'll have a look at this today or tomorrow. Thanks for raising this issue.
