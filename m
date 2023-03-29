@@ -1,17 +1,25 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 3.0.13 -> 3.0.18
-Date: Wed, 29 Mar 2023 17:23:59 +0000
-Message-ID: <223681.r1363623491@nixpkgs.nixlore.dev>
-In-Reply-To: <223681@nixpkgs.nixlore.dev>
-References: <223681@nixpkgs.nixlore.dev>
+Subject: Package request: obs-teleport
+Date: Wed, 29 Mar 2023 17:27:21 +0000
+Message-ID: <223775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223681#pullrequestreview-1363623491
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223775
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>
+An alternative to NDI, called obs-teleport. It's an OBS plugin that does a similar job to NDI but without the license issues.
+
+**Metadata**
+
+* homepage URL: https://github.com/fzwoch/obs-teleport
+* source URL: https://github.com/fzwoch/obs-teleport/
+* license: [gpl2+](https://github.com/fzwoch/obs-teleport/blob/main/LICENSE)
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223775
