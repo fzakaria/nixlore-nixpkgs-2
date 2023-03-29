@@ -1,15 +1,15 @@
-From: "Hexadecimaaal" <Hexadecimaaal@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma: Keyboard does not work with Wayland
-Date: Wed, 29 Mar 2023 10:02:42 +0000
-Message-ID: <223074.c1488303300@nixpkgs.nixlore.dev>
-In-Reply-To: <223074@nixpkgs.nixlore.dev>
-References: <223074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dpath: 2.1.4 -> 2.1.5
+Date: Wed, 29 Mar 2023 10:03:33 +0000
+Message-ID: <223159.merged.1680084213@nixpkgs.nixlore.dev>
+In-Reply-To: <223159@nixpkgs.nixlore.dev>
+References: <223159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223074#issuecomment-1488303300
-X-GitHub-Login: Hexadecimaaal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, still not working.
+Merged into master as 4a643e8e3d6f1391d79c4180b19b22ff849085a4.
