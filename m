@@ -1,15 +1,26 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3: remove
-Date: Wed, 29 Mar 2023 14:13:25 +0000
-Message-ID: <222422.merged.1680099205@nixpkgs.nixlore.dev>
-In-Reply-To: <222422@nixpkgs.nixlore.dev>
-References: <222422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meraki: init at 1.30.0
+Date: Wed, 29 Mar 2023 18:17:13 +0000
+Message-ID: <222268.rc1152325281@nixpkgs.nixlore.dev>
+In-Reply-To: <222268.patch.c15de9948fa6@nixpkgs.nixlore.dev>
+References: <222268@nixpkgs.nixlore.dev> <222268.patch.c15de9948fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222422
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268#discussion_r1152325281
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 800426cf642dcfe7655c890c60e7fa395227189e.
+> diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib
+> +, stdenv
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python3
+> +}:
+> +
+> +with python3.pkgs;
+
+Do not do this, as it hides mistakes and makes static+visual analysis more difficult. You can take `aiohttp`, `requests`, `setuptools`, `typer`, etc as arguments at the top of this file
