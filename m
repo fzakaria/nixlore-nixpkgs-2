@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastly: 8.1.0 -> 8.1.2
-Date: Wed, 29 Mar 2023 11:57:50 +0000
-Message-ID: <223686.c1488466061@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 11:59:07 +0000
+Message-ID: <223686.merged.1680091147@nixpkgs.nixlore.dev>
 In-Reply-To: <223686@nixpkgs.nixlore.dev>
 References: <223686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223686#issuecomment-1488466061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223686
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223686` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fastly
+Merged into master as b6fd86564346424efe4526ec9c098fa3f4c9b9f9.
