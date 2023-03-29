@@ -1,67 +1,39 @@
 From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-cloud-sdk.withExtraComponents: fails due to missing libcrypt
-Date: Wed, 29 Mar 2023 21:46:28 +0000
-Message-ID: <223805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: add libxcrypt-legacy to buildInputs
+Date: Wed, 29 Mar 2023 21:47:54 +0000
+Message-ID: <223806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223806
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Fixes https://github.com/NixOS/nixpkgs/issues/223805
 
-`google-cloud-sdk.withExtraComponents` fails even with an empty array passed as an argument.
+###### Things done
 
-### Steps To Reproduce
-```bash
-$ cd $NIXPKGS_CHECKOUT
-$ nix build --impure --expr "with builtins.getFlake \"$PWD\"; legacyPackages.\${builtins.currentSystem}.google-cloud-sdk.withExtraComponents []"
-```
-### Expected behavior
-
-That it would build successfully.
-
-### Screenshots
-```bash
-$ nix build --impure --expr 'with builtins.getFlake "/home/john/code/repos/mine/JohnOS"; (builtins.elemAt nixosConfigurations.framework-laptop.config.home-manager.users.john.home.packages 30)'
-error: builder for '/nix/store/q00anv3nnrdvs3fbvd199nppsfvn5p9w-bundled-python3-unix-linux-x86_64-3.9.12.drv' failed with exit code 1;
-       last 10 log lines:
-       > auto-patchelf: 4 dependencies could not be satisfied
-       > error: auto-patchelf could not satisfy dependency libcrypt.so.1 wanted by /nix/store/is05j1lzydh3i0i32c838hnq4vvvr8f4-bundled-python3-unix-linux-x86_64-3.9.12/google-cloud-sdk/platform/bundledpythonunix/bin/python3
-       > error: auto-patchelf could not satisfy dependency libcrypt.so.1 wanted by /nix/store/is05j1lzydh3i0i32c838hnq4vvvr8f4-bundled-python3-unix-linux-x86_64-3.9.12/google-cloud-sdk/platform/bundledpythonunix/bin/python3.9
-       > error: auto-patchelf could not satisfy dependency libcrypt.so.1 wanted by /nix/store/is05j1lzydh3i0i32c838hnq4vvvr8f4-bundled-python3-unix-linux-x86_64-3.9.12/google-cloud-sdk/platform/bundledpythonunix/lib/libpython3.9.so.1.0
-       > error: auto-patchelf could not satisfy dependency libcrypt.so.1 wanted by /nix/store/is05j1lzydh3i0i32c838hnq4vvvr8f4-bundled-python3-unix-linux-x86_64-3.9.12/google-cloud-sdk/platform/bundledpythonunix/lib/libpython3.9.so
-       > auto-patchelf failed to find all the required dependencies.
-       > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
-       > /nix/store/gfjpk3574r2vzi04r25122mzyrb67h3j-stdenv-linux/setup: line 79: pop_var_context: head of shell_variables not a function context
-       > /nix/store/gfjpk3574r2vzi04r25122mzyrb67h3j-stdenv-linux/setup: line 1457: pop_var_context: head of shell_variables not a function context
-       > /nix/store/gfjpk3574r2vzi04r25122mzyrb67h3j-stdenv-linux/setup: line 1594: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/q00anv3nnrdvs3fbvd199nppsfvn5p9w-bundled-python3-unix-linux-x86_64-3.9.12.drv'.
-error (ignored): error: cannot unlink '/tmp/nix-build-rustc-bootstrap-1.66.1.drv-5/rust-1.66.1-x86_64-unknown-linux-gnu/rust-docs/share/doc/rust/html/core/arch/x86_64': Directory not empty
-error: 1 dependencies of derivation '/nix/store/a5491sbd2lvil9frmqdlgc27lrly8f33-google-cloud-sdk-408.0.1.drv' failed to build
-```
-### Additional contextf
-I've bisected the problem commit down to 578fb7fd1ff1bee335fbcfe6df745c6cab914e6d. But, I don't know why this would require a new dependency in `google-cloud-sdk` (and only when it's built `withExtraComponents`). But, I do have an open PR which solves this problem by adding `libxcrypt` to `buildInputs` of the derivation. Any commentary on _why_ this is happening is more than welcome.
-
-My best guess is that it's because `libxcrypt` now only exposes `libcrypt.so.2` (avoiding backward compatibility with `glibc`). `libxcrypt-legacy` has been added in the interim which exposes `libcrypt.so.1`. But, I'm still not sure why this only applies to the `gcloud` components.
-
-### Notify maintainers
-
-@iAmMrinal0 @pradyuman @stephenmw @zimbatm
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.6-JohnOS, NixOS, 23.05 (Stoat), 23.05.20230316.ae65ff2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.0pre20230315_eb56cb7`
- - nixpkgs: `/nix/store/4miq0lkk9yfgdn2cb27wy4y44vc9kxl0-source`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223805
+GitHub: https://github.com/NixOS/nixpkgs/pull/223806
+base-commit: 9a6aabc4740790ef3bbb246b86d029ccf6759658
