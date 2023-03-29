@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmenu-rs: fix issue 222351 and bump to 5.5.2
-Date: Wed, 29 Mar 2023 21:56:52 +0000
-Message-ID: <223667.merged.1680127012@nixpkgs.nixlore.dev>
-In-Reply-To: <223667@nixpkgs.nixlore.dev>
-References: <223667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.easyenergy: 0.2.2 -> 0.2.3
+Date: Wed, 29 Mar 2023 21:57:11 +0000
+Message-ID: <223768.merged.1680127031@nixpkgs.nixlore.dev>
+In-Reply-To: <223768@nixpkgs.nixlore.dev>
+References: <223768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223667
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223768
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f5adecdfcaa0aad658f8f78af503520a51a37f9.
+Merged into master as cd034835367f6ad3afcd7d4d07465ba4a433c5ed.
