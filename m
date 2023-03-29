@@ -1,43 +1,72 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] desktopToDarwinBundle: Parsing & icon conversion fixes
-Date: Wed, 29 Mar 2023 14:49:09 +0000
-Message-ID: <223759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] desktopToDarwinBundle: Return at most 1 literal match from desktop file
+Date: Wed, 29 Mar 2023 14:49:10 +0000
+Message-ID: <223759.patch.b48f6118c489@nixpkgs.nixlore.dev>
+In-Reply-To: <223759@nixpkgs.nixlore.dev>
+References: <223759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223759/commits/b48f6118c489beda224223dc66589195b387a9d0
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some fixes to desktopToDarwinBundle to make it work for GIMP (#223132), namely:
-
-- Conversion no longer breaks when the input desktop file contains certain localized keys (e.g. Name and Name[de])
-- Icon sizes above 16x are now created using the appropriate file of the same resolution if it exists, instead of upscaled from the 16x fallback.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes multiple entries being returned from getDesktopParam, e.g. in the
+case of localized key names: 'Name', 'Name[de]', and makes this function to
+match this key exactly instead of a pattern for the same reason.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223759
-base-commit: 74213dbfdd2eb3862265186f96a3a728f08a0b45
+ .../setup-hooks/desktop-to-darwin-bundle.sh   | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+index 83ea7de3ee21..f52b50608f94 100644
+--- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
++++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+@@ -2,12 +2,25 @@
+ fixupOutputHooks+=('convertDesktopFiles $prefix')
+ 
+ # Get a param out of a desktop file. First parameter is the file and the second
+-# is a pattern of the key who's value we should fetch.
++# is the key who's value we should fetch.
+ getDesktopParam() {
+-    local file="$1";
+-    local pattern="$2";
++    local file="$1"
++    local key="$2"
++    local line k v
++
++    while read -r line; do
++        if [[ "$line" = *=* ]]; then
++            k="${line%%=*}"
++            v="${line#*=}"
++
++            if [[ "$k" = "$key" ]]; then
++                echo "$v"
++                return
++            fi
++        fi
++    done < "$file"
+ 
+-    awk -F "=" "/${pattern}/ {print \$2}" "${file}"
++    return 1
+ }
+ 
+ # Convert a freedesktop.org icon theme for a given app to a .icns file. When possible, missing
+@@ -190,14 +203,14 @@ processExecFieldCodes() {
+ convertDesktopFile() {
+     local -r file=$1
+     local -r sharePath=$(dirname "$(dirname "$file")")
+-    local -r name=$(getDesktopParam "${file}" "^Name")
++    local -r name=$(getDesktopParam "${file}" "Name")
+     local -r macOSExec=$(getDesktopParam "${file}" "X-macOS-Exec")
+     if [[ "$macOSExec" ]]; then
+       local -r exec="$macOSExec"
+     else
+       local -r exec=$(processExecFieldCodes "${file}")
+     fi
+-    local -r iconName=$(getDesktopParam "${file}" "^Icon")
++    local -r iconName=$(getDesktopParam "${file}" "Icon")
+     local -r squircle=$(getDesktopParam "${file}" "X-macOS-SquircleIcon")
+ 
+     mkdir -p "${!outputBin}/Applications/${name}.app/Contents/MacOS"
