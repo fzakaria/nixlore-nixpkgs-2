@@ -1,22 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add coqPackages.mathcomp-apery
-Date: Wed, 29 Mar 2023 20:51:23 +0000
-Message-ID: <223753.rc1152471952@nixpkgs.nixlore.dev>
-In-Reply-To: <223753.patch.87d69cfe8bfe@nixpkgs.nixlore.dev>
-References: <223753@nixpkgs.nixlore.dev> <223753.patch.87d69cfe8bfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
+Date: Wed, 29 Mar 2023 20:53:38 +0000
+Message-ID: <223765.rc1152473887@nixpkgs.nixlore.dev>
+In-Reply-To: <223765.rc1152469495@nixpkgs.nixlore.dev>
+References: <223765@nixpkgs.nixlore.dev> <223765.rc1152469495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223753#discussion_r1152471952
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#discussion_r1152473887
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -85,6 +85,7 @@ let
->        mathcomp-zify = callPackage ../development/coq-modules/mathcomp-zify {};
->        mathcomp-algebra-tactics = callPackage ../development/coq-modules/mathcomp-algebra-tactics {};
->        mathcomp-tarjan = callPackage ../development/coq-modules/mathcomp-tarjan {};
-> +      mathcomp-apery = callPackage ../development/coq-modules/mathcomp-apery {};
+> diff --git a/pkgs/development/coq-modules/HoTT/default.nix b/pkgs/development/coq-modules/HoTT/default.nix
+> @@ -1,25 +1,48 @@
+> [...]
+> -    { case = range "8.14" "8.16"; out = coq.coq-version; }
+> -  ] null;
+> +  defaultVersion = with lib.versions;
+> +    lib.switch coq.coq-version [{
+> +      case = range "8.14" "8.17";
+> +      out = coq.coq-version;
+> +    }]
+> +      null;
 
-Isn’t this list supposed to be in alphabetical order?
+That was a mistake, let me fix.
