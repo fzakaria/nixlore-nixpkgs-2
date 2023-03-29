@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_QMPlay2_22.08.21_=E2=86=92_23.02.05?=
-Date: Wed, 29 Mar 2023 22:35:59 +0000
-Message-ID: <223060.closed.1680129359@nixpkgs.nixlore.dev>
-In-Reply-To: <223060@nixpkgs.nixlore.dev>
-References: <223060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmplay2: 22.08.21 -> 23.02.05
+Date: Wed, 29 Mar 2023 22:38:56 +0000
+Message-ID: <223325.c1489427433@nixpkgs.nixlore.dev>
+In-Reply-To: <223325@nixpkgs.nixlore.dev>
+References: <223325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223060
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223325#issuecomment-1489427433
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 223325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qmplay2
