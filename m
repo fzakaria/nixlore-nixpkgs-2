@@ -1,19 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
-Date: Wed, 29 Mar 2023 18:07:37 +0000
-Message-ID: <222604.c1489070298@nixpkgs.nixlore.dev>
-In-Reply-To: <222604@nixpkgs.nixlore.dev>
-References: <222604@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 18:09:49 +0000
+Message-ID: <222604.rc1152317640@nixpkgs.nixlore.dev>
+In-Reply-To: <222604.patch.32fdde110a80@nixpkgs.nixlore.dev>
+References: <222604@nixpkgs.nixlore.dev> <222604.patch.32fdde110a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1489070298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#discussion_r1152317640
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ideally we wouldn't have releases that go EOL during the upcoming 23.05 release either.
-> 
-> I don't know if I understand correctly. No version is going EOL before 23.05 but version 1.23 of K3s. Stable is not affected by changes here. Assuming removal changes aren't ported to stable.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31049,10 +31049,10 @@ with pkgs;
+> [...]
+>  
+> -  k3s_1_23 = callPackage ../applications/networking/cluster/k3s/1_23 { };
+> -  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
+> -  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
+> -  k3s_1_26 = callPackage ../applications/networking/cluster/k3s/1_26 { };
+> +  # Kubernetes version support matrix: https://endoflife.date/kubernetes
+> +  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { }; # Remove after 2023-07-28
+> +  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { }; # Remove after 2023-10-27
 
-Yes because we wouldn't want to remove k3s versions it would be nice not to have them in the release in the first place. This way users can be sure they don't end up running an unsupported version at the end of the nixos release. So the question is not if they go end of life before but after the release and before the next one.
+Looks like these two versions would go EOL before 23.11 would be released (end of November).
