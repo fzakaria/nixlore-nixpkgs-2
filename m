@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
-Date: Wed, 29 Mar 2023 06:43:20 +0000
-Message-ID: <221851.c1488028479@nixpkgs.nixlore.dev>
-In-Reply-To: <221851@nixpkgs.nixlore.dev>
-References: <221851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/config/resolvconf.nix: Don't add systemPackages if the module is disabled
+Date: Wed, 29 Mar 2023 08:16:45 +0000
+Message-ID: <221785.c1488140886@nixpkgs.nixlore.dev>
+In-Reply-To: <221785@nixpkgs.nixlore.dev>
+References: <221785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#issuecomment-1488028479
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221785#issuecomment-1488140886
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is in a pretty usable state now, so I'll ask the other way round now, any *objections* to merge it as-is?
-
-cc @SuperSandro2000 @mweinelt @RaitoBezarius @fpletz
+@bjornfor if you don't mind can you please re-approve the #223661 at your convenience? 🙏🏻
