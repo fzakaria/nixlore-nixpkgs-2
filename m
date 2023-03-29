@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Hexadecimaaal" <Hexadecimaaal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.17.13 -> 0.17.14
-Date: Wed, 29 Mar 2023 09:48:43 +0000
-Message-ID: <223330.merged.1680083323@nixpkgs.nixlore.dev>
-In-Reply-To: <223330@nixpkgs.nixlore.dev>
-References: <223330@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma: Keyboard does not work with Wayland
+Date: Wed, 29 Mar 2023 09:54:15 +0000
+Message-ID: <223074.c1488290962@nixpkgs.nixlore.dev>
+In-Reply-To: <223074@nixpkgs.nixlore.dev>
+References: <223074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223330
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223074#issuecomment-1488290962
+X-GitHub-Login: Hexadecimaaal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4163f2387e5043048c6530e578e75c8169f0990.
+Seems be all windows. Tried Firefox and Telegram and neither works. Konsole and systemsettings5 definitely doesn't. I do have fcitx5 installed and `XMODIFIERS` is set to `@im=fcitx`, and it does still work with kdeconnect remote input.
