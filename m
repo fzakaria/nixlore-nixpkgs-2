@@ -1,18 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.treewide: use dune 3 as default
-Date: Wed, 29 Mar 2023 21:31:27 +0000
-Message-ID: <223751.c1489355838@nixpkgs.nixlore.dev>
-In-Reply-To: <223751@nixpkgs.nixlore.dev>
-References: <223751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.55.0 -> 0.55.2
+Date: Wed, 29 Mar 2023 21:34:08 +0000
+Message-ID: <223801.c1489359087@nixpkgs.nixlore.dev>
+In-Reply-To: <223801@nixpkgs.nixlore.dev>
+References: <223801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223751#issuecomment-1489355838
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223801#issuecomment-1489359087
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought on deprecate useDune2 here
+Result of `nixpkgs-review pr 223801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Removing `useDune2` is valid idea but out of scope for this PR.
-Ideally we should get this merged first [to avoid conflicts]. We'll get there, eventually.
+  1 package built:
+
+- qovery-cli
