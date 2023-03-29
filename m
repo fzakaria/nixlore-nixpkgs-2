@@ -1,42 +1,51 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x42-plugins: 20221119 -> 20230315
-Date: Wed, 29 Mar 2023 02:30:10 +0000
-Message-ID: <223669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x42-plugins: 20221119 -> 20230315
+Date: Wed, 29 Mar 2023 02:30:11 +0000
+Message-ID: <223669.patch.1ae4b5349f86@nixpkgs.nixlore.dev>
+In-Reply-To: <223669@nixpkgs.nixlore.dev>
+References: <223669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223669/commits/1ae4b5349f86b99c7e598e9a71ab96665359e90d
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Regular update. Add myself to maintainers.
-
-/cc maintainer @magnetophon
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223669
-base-commit: 4a6f9a7bd647d21ff2629cd94ae8e24a3743b8e2
+ pkgs/applications/audio/x42-plugins/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index e4cbfacedc0b..bdd17b2f8f21 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
+@@ -3,12 +3,12 @@
+ , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20221119";
+   pname = "x42-plugins";
++  version = "20230315";
+ 
+   src = fetchurl {
+     url = "https://gareus.org/misc/x42-plugins/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-q5RiEzV2QKNWXP8KB6nQjyNCTftiYgeowcbD709PEIk=";
++    hash = "sha256-l7Wg+G795i4QFI94NHcPDnvJMYcfQONUkIJeyX2bZos=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -31,10 +31,12 @@ stdenv.mkDerivation rec {
+     sed -i 's|/usr/include/zita-convolver.h|${zita-convolver}/include/zita-convolver.h|g' ./convoLV2/Makefile
+   '';
+ 
++  enableParallelBuilding = true;
++
+   meta = with lib;
+     { description = "Collection of LV2 plugins by Robin Gareus";
+       homepage = "https://github.com/x42/x42-plugins";
+-      maintainers = with maintainers; [ magnetophon ];
++      maintainers = with maintainers; [ magnetophon orivej ];
+       license = licenses.gpl2;
+       platforms = [ "i686-linux" "x86_64-linux" ];
+     };
