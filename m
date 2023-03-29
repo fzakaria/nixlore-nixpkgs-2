@@ -1,15 +1,16 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
-Date: Mon, 27 Mar 2023 14:08:45 +0000
-Message-ID: <215316.c1485174262@nixpkgs.nixlore.dev>
-In-Reply-To: <215316@nixpkgs.nixlore.dev>
-References: <215316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
+Date: Wed, 29 Mar 2023 12:50:25 +0000
+Message-ID: <215109.c1488544402@nixpkgs.nixlore.dev>
+In-Reply-To: <215109@nixpkgs.nixlore.dev>
+References: <215109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1485174262
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1488544402
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't you just cherry-pick his commit, @ajs124?
+Thought I had marked this PR as ready for review already. Apologies for the delay.
+Friendly ping to @peti, @doronbehar, @trofi in case there isn't a notification about this PR draft now being a proper PR 🙂
