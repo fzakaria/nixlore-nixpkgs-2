@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
-Date: Wed, 29 Mar 2023 18:21:35 +0000
-Message-ID: <223745.c1489088886@nixpkgs.nixlore.dev>
-In-Reply-To: <223745@nixpkgs.nixlore.dev>
-References: <223745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: 2.2.4 -> 2.2.6
+Date: Wed, 29 Mar 2023 18:36:14 +0000
+Message-ID: <223691.c1489110131@nixpkgs.nixlore.dev>
+In-Reply-To: <223691@nixpkgs.nixlore.dev>
+References: <223691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#issuecomment-1489088886
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223691#issuecomment-1489110131
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Everything looks good to me. Can you have a look?
+@ofborg build cinny
