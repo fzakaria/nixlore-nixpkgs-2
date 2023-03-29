@@ -1,27 +1,17 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
-Date: Wed, 29 Mar 2023 11:03:27 +0000
-Message-ID: <223722.rc1151763086@nixpkgs.nixlore.dev>
-In-Reply-To: <223722.rc1151754725@nixpkgs.nixlore.dev>
-References: <223722@nixpkgs.nixlore.dev> <223722.rc1151754725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/config/resolvconf.nix: Don't add systemPackages if the module is disabled
+Date: Wed, 29 Mar 2023 11:08:11 +0000
+Message-ID: <223661.r1362829077@nixpkgs.nixlore.dev>
+In-Reply-To: <223661@nixpkgs.nixlore.dev>
+References: <223661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223722#discussion_r1151763086
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223661#pullrequestreview-1362829077
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-> @@ -45,10 +45,17 @@ buildPythonPackage rec {
-> [...]
-> +  };
-> +
->    meta = with lib; {
->      description = "BLAS-like linear algebra library";
->      homepage = "https://github.com/explosion/cython-blis";
->      license = licenses.bsd3;
->      maintainers = with maintainers; [ ];
-> +    platforms = platforms.x86_64;
+Approved.
 
-I removed this line.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
