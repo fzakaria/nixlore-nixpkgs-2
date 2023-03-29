@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.piano-transcription-inference: Fix run against librosa 0.10.0
-Date: Wed, 29 Mar 2023 01:19:15 +0000
-Message-ID: <223525.c1487812441@nixpkgs.nixlore.dev>
-In-Reply-To: <223525@nixpkgs.nixlore.dev>
-References: <223525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svdtools: 0.2.8 -> 0.3.0
+Date: Wed, 29 Mar 2023 01:23:38 +0000
+Message-ID: <223461.r1362124400@nixpkgs.nixlore.dev>
+In-Reply-To: <223461@nixpkgs.nixlore.dev>
+References: <223461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223525#issuecomment-1487812441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223461#pullrequestreview-1362124400
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2004
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
