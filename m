@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint-langserver: 0.0.7 -> 0.0.8
-Date: Wed, 29 Mar 2023 09:37:34 +0000
-Message-ID: <223668.merged.1680082654@nixpkgs.nixlore.dev>
-In-Reply-To: <223668@nixpkgs.nixlore.dev>
-References: <223668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 3.17 -> 3.39
+Date: Wed, 29 Mar 2023 09:39:53 +0000
+Message-ID: <223715.c1488272034@nixpkgs.nixlore.dev>
+In-Reply-To: <223715@nixpkgs.nixlore.dev>
+References: <223715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223715#issuecomment-1488272034
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e9ecad0903688f128ed64ef3b08ec238b80707.
+Result of `nixpkgs-review pr 223715` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nchat
