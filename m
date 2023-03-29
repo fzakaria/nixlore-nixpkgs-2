@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd DHCP cannot be used if not also using global `networking.useDHCP`
-Date: Wed, 29 Mar 2023 12:17:30 +0000
-Message-ID: <215908.c1488495305@nixpkgs.nixlore.dev>
-In-Reply-To: <215908@nixpkgs.nixlore.dev>
-References: <215908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] proxmox-backup-client: 2.2.1 -> 2.4.1; add man-pages and shell completions
+Date: Wed, 29 Mar 2023 18:55:37 +0000
+Message-ID: <215812.c1489135389@nixpkgs.nixlore.dev>
+In-Reply-To: <215812@nixpkgs.nixlore.dev>
+References: <215812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215908#issuecomment-1488495305
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215812#issuecomment-1489135389
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/169116 once merged.
+Updated the version in the pull request from 2.3.1 to 2.4.1, as that has been released in the meantime and this PR hasn't been reviewed yet.
