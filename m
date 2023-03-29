@@ -1,103 +1,39 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
-Date: Wed, 29 Mar 2023 13:30:00 +0000
-Message-ID: <223745.c1488616891@nixpkgs.nixlore.dev>
-In-Reply-To: <223745@nixpkgs.nixlore.dev>
-References: <223745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb-galera: 26.4.13 -> 26.4.14
+Date: Wed, 29 Mar 2023 13:32:34 +0000
+Message-ID: <223752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#issuecomment-1488616891
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223752
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Update mariadb-galera to version 26.4.14.
 
-  85 packages built:
+###### Things done
 
-- acgtk
-- advi
-- alt-ergo
-- beluga
-- cmdstan
-- coccinelle
-- comby
-- coqPackages.coq-elpi
-- coqPackages.coq-lsp
-- coqPackages.coqide
-- coqPackages.graph-theory
-- coqPackages.hierarchy-builder
-- coqPackages.mathcomp-algebra-tactics
-- coqPackages.mathcomp-analysis
-- coqPackages.mathcomp-classical
-- coqPackages.serapi
-- coqPackages.trakt
-- coq_8_10
-- coq_8_11
-- coq_8_12
-- coq_8_13
-- cvehound
-- cvehound.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- dune-release
-- easycrypt
-- eff
-- flitter
-- flow
-- framac
-- fstar
-- glsurf
-- google-drive-ocamlfuse
-- guestfs-tools
-- haxe (haxe_4_2)
-- haxePackages.format
-- haxePackages.heaps
-- haxePackages.hlopenal
-- haxePackages.hlsdl
-- hxcpp (haxePackages.hxcpp)
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- haxe_4_0
-- haxe_4_1
-- jackline
-- libbap
-- libguestfs
-- ligo
-- liquidsoap
-- ocaml-top
-- ocamlformat (ocamlformat_0_24_1)
-- ocamlformat_0_19_0
-- ocamlformat_0_20_0
-- ocamlformat_0_20_1
-- ocamlformat_0_21_0
-- ocamlformat_0_22_4
-- ocamlformat_0_23_0
-- orpie
-- patdiff
-- python310Packages.bap
-- python310Packages.bap.dist
-- python310Packages.guestfs
-- python310Packages.guestfs.dist
-- python311Packages.bap
-- python311Packages.bap.dist
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- reason
-- sail-riscv-rv32
-- sail-riscv-rv64
-- satysfi
-- sks
-- sks.webSamples
-- soupault
-- stanc
-- stog
-- unison
-- usync
-- vagrant
-- virt-top
-- wayland-proxy-virtwl
-- why3
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223752
+base-commit: c9ede3f41cb44524a72a52388748dbb292c269c3
