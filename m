@@ -1,23 +1,17 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Tue, 28 Mar 2023 15:47:45 +0000
-Message-ID: <221129.rc1150829319@nixpkgs.nixlore.dev>
-In-Reply-To: <221129.rc1150681906@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev> <221129.rc1150681906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: remove hard-coded `allow-query` config setting
+Date: Wed, 29 Mar 2023 05:28:13 +0000
+Message-ID: <221108.c1487968227@nixpkgs.nixlore.dev>
+In-Reply-To: <221108@nixpkgs.nixlore.dev>
+References: <221108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#discussion_r1150829319
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1487968227
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -966,7 +966,7 @@ let
->        FSL_MC_UAPI_SUPPORT = mkIf (stdenv.hostPlatform.system == "aarch64-linux") (whenAtLeast "5.12" yes);
->  
->        ASHMEM =                 { optional = true; tristate = whenBetween "5.0" "5.18" "y";};
-> -      ANDROID =                { optional = true; tristate = whenAtLeast "5.0" "y";};
-> +      ANDROID =                { optional = true; tristate = whenBetween "5.0" "5.19" "y";};
+Thanks, @teto, @peti!
 
-Ok, will try to create new PR for isolate this change.
+Now, how do we get this merged? I don't have write access...
