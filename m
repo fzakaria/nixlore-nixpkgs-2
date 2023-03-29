@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [riscv] Fix compilation error of libjxl 0.8.1 on riscv
-Date: Wed, 29 Mar 2023 01:56:21 +0000
-Message-ID: <223662.c1487837228@nixpkgs.nixlore.dev>
-In-Reply-To: <223662@nixpkgs.nixlore.dev>
-References: <223662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsec-bin: fix ffmpeg link errors
+Date: Wed, 29 Mar 2023 01:59:15 +0000
+Message-ID: <223635.c1487839215@nixpkgs.nixlore.dev>
+In-Reply-To: <223635@nixpkgs.nixlore.dev>
+References: <223635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223662#issuecomment-1487837228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223635#issuecomment-1487839215
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the same in https://github.com/NixOS/nixpkgs/pull/222282
+Maybe `parsec-bin: pin to ffmpeg_4` is a more informative commit message?
