@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naabu: 2.1.4 -> 2.1.5
-Date: Wed, 29 Mar 2023 20:50:31 +0000
-Message-ID: <223790.c1489296269@nixpkgs.nixlore.dev>
-In-Reply-To: <223790@nixpkgs.nixlore.dev>
-References: <223790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
+Date: Wed, 29 Mar 2023 20:51:21 +0000
+Message-ID: <223765.rc1152471901@nixpkgs.nixlore.dev>
+In-Reply-To: <223765.rc1152470490@nixpkgs.nixlore.dev>
+References: <223765@nixpkgs.nixlore.dev> <223765.rc1152470490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223790#issuecomment-1489296269
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#discussion_r1152471901
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/HoTT/default.nix b/pkgs/development/coq-modules/HoTT/default.nix
+> @@ -1,25 +1,48 @@
+> [...]
+>    release."8.14".sha256 = "sha256-7kXk2pmYsTNodHA+Qts3BoMsewvzmCbYvxw9Sgwyvq0=";
+> +  release."8.15".sha256 = "sha256-JfeiRZVnrjn3SQ87y6dj9DWNwCzrkK3HBogeZARUn9g=";
+> +  release."8.16".sha256 = "sha256-xcEbz4ZQ+U7mb0SEJopaczfoRc2GSgF2BGzUSWI0/HY=";
+> +  release."8.17".sha256 = "sha256-GjTUpzL9UzJm4C2ilCaYEufLG3hcj7rJPc5Op+OMal8=";
+> +
+> +  # 8.17 and onwards uses dune
+> +  opam-name = "coq-hott";
+> +  useDune = lib.versions.isEq "8.17" coq.coq-version;
 
-  1 package built:
-
-- naabu
+Maybe I should say "HoTT library for Coq 8.17 and onwards will use dune"?
