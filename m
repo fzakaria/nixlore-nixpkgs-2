@@ -1,48 +1,93 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clash-verge: init module
-Date: Wed, 29 Mar 2023 11:08:24 +0000
-Message-ID: <223730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/clash-verge: init module
+Date: Wed, 29 Mar 2023 11:08:25 +0000
+Message-ID: <223730.patch.907bd4927b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <223730@nixpkgs.nixlore.dev>
+References: <223730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223730/commits/907bd4927b7f11d715249729ea055dd64eb60f91
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #223287
-
-https://github.com/zzzgydi/clash-verge/commit/54a5007c0105cc0cdbc61b6d1a755d7fbdbd0346#diff-150cf3f5cd514e14b71a620e86929af66d1cea7497ac5a4d6f07763b2e91dad4R21-R29
-```
-  programs.clash-verge = {
-    enable = true;
-    tunMode = true;
-    autoStart = true;
-  };
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223730
-base-commit: 820ad5f296d4ada512ff54d53ac786c577a4e5e3
+ .../manual/release-notes/rl-2305.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/clash-verge.nix        | 41 +++++++++++++++++++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 nixos/modules/programs/clash-verge.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 85fce98b88c0..3f4765528246 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -36,6 +36,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [cups-pdf-to-pdf](https://github.com/alexivkin/CUPS-PDF-to-PDF), a pdf-generating cups backend based on [cups-pdf](https://www.cups-pdf.de/). Available as [services.printing.cups-pdf](#opt-services.printing.cups-pdf.enable).
+ 
++- [clash-verge](https://github.com/zzzgydi/clash-verge), A Clash GUI based on tauri. Available as [programs.clash-verge](#opt-programs.clash-verge.enable).
++
+ - [Cloudlog](https://www.magicbug.co.uk/cloudlog/), a web-based Amateur Radio logging application. Available as [services.cloudlog](#opt-services.cloudlog.enable).
+ 
+ - [fzf](https://github.com/junegunn/fzf), a command line fuzzyfinder. Available as [programs.fzf](#opt-programs.fzf.fuzzyCompletion).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index abd88d285a99..a80cfb895c51 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -148,6 +148,7 @@
+   ./programs/cdemu.nix
+   ./programs/cfs-zen-tweaks.nix
+   ./programs/chromium.nix
++  ./programs/clash-verge.nix
+   ./programs/cnping.nix
+   ./programs/command-not-found/command-not-found.nix
+   ./programs/criu.nix
+diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+new file mode 100644
+index 000000000000..29977be3858f
+--- /dev/null
++++ b/nixos/modules/programs/clash-verge.nix
+@@ -0,0 +1,41 @@
++{ config, lib, pkgs, ... }:
++
++{
++  options.programs.clash-verge = {
++    enable = lib.mkEnableOption (lib.mdDoc ''
++      Clash Verge.
++    '');
++
++    autoStart = lib.mkEnableOption (lib.mdDoc ''
++      Clash Verge Auto Launch.
++    '');
++
++    tunMode = lib.mkEnableOption (lib.mdDoc ''
++      Clash Verge Tun Mode.
++    '');
++  };
++
++  config =
++    let
++      cfg = config.programs.clash-verge;
++    in
++    lib.mkIf cfg.enable {
++
++      environment.systemPackages = [
++        pkgs.clash-verge
++        (lib.mkIf cfg.autoStart (pkgs.makeAutostartItem {
++          name = "clash-verge";
++          package = pkgs.clash-verge;
++        }))
++      ];
++
++      security.wrappers.clash-verge = lib.mkIf cfg.tunMode {
++        owner = "root";
++        group = "root";
++        capabilities = "cap_net_bind_service,cap_net_admin=+ep";
++        source = "${lib.getExe pkgs.clash-verge}";
++      };
++    };
++
++  meta.maintainers = with lib.maintainers; [ zendo ];
++}
