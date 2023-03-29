@@ -1,27 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Wed, 29 Mar 2023 13:09:10 +0000
-Message-ID: <223664.rc1151918930@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.patch.bd62420fd387@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.patch.bd62420fd387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] element-desktop: 1.11.25 -> 1.11.26
+Date: Wed, 29 Mar 2023 13:09:57 +0000
+Message-ID: <223747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1151918930
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223747
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-> @@ -30,11 +31,11 @@ backendStdenv.mkDerivation {
-> [...]
-> -    # autoPatchelfHook will search for a libstdc++ and we're giving it a
-> -    # "compatible" libstdc++ from the same toolchain that NVCC uses.
-> -    #
-> +    # autoPatchelfHook will search for a libstdc++ and we're giving it
-> +    # one that is compatible with the rest of nixpkgs, even when
-> +    # nvcc forces us to use an older gcc
->      # NB: We don't actually know if this is the right thing to do
-> -    backendStdenv.cc.cc.lib
+Bot-based backport to `release-22.11`, triggered by a label in #223724.
 
-I probably should leave a warning somewhere, but if one accidentally uses `backendStdenv.cc.cc.lib` they'll end up breaking things by linking against the old `libstdc++`: `.lib` is just an output that `cc` happens to have, and `wrapCCWith` doesn't expose any passthru for `libcxx`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223747
+base-commit: a1e104bc45ccef01aca27dd63bcbd365b535ac2c
