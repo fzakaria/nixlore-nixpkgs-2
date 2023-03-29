@@ -1,27 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshoptimizer: init at unstable-2023-03-22
-Date: Wed, 29 Mar 2023 08:29:53 +0000
-Message-ID: <223572.rc1151575160@nixpkgs.nixlore.dev>
-In-Reply-To: <223572.r1362524341@nixpkgs.nixlore.dev>
-References: <223572@nixpkgs.nixlore.dev> <223572.r1362524341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add libxcrypt-legacy
+Date: Wed, 29 Mar 2023 08:30:14 +0000
+Message-ID: <223685.merged.1680078614@nixpkgs.nixlore.dev>
+In-Reply-To: <223685@nixpkgs.nixlore.dev>
+References: <223685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223572#discussion_r1151575160
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223685
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gltfpack/default.nix b/pkgs/applications/graphics/gltfpack/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    cmake --build . --target gltfpack --config Release
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv gltfpack $out/bin
-> +  '';
-> +}
-
-This needs a meta block as well.
+Merged into master as 84a8ceb383cbf481edb2a070ed96c1cc38c1fa53.
