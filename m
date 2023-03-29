@@ -1,15 +1,18 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Sun, 19 Mar 2023 18:27:08 +0000
-Message-ID: <201562.c1475354165@nixpkgs.nixlore.dev>
-In-Reply-To: <201562@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine, winetricks: add updateScript
+Date: Wed, 29 Mar 2023 16:04:28 +0000
+Message-ID: <201917.c1488896150@nixpkgs.nixlore.dev>
+In-Reply-To: <201917@nixpkgs.nixlore.dev>
+References: <201917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1475354165
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201917#issuecomment-1488896150
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @jdbaldry ; can I do something to help you get this PR to the finish line? I would really love to try it. :)
+I don't know if it's normal for nixpkgs-update to take that long, but Wine 8.4 released 12 days ago and there has been no automatic update yet.
+
+(Though I don't know if it should be done manually in this case, because https://www.winehq.org/announce/8.4 says:)
+> Initial step of the Wayland graphics driver.
