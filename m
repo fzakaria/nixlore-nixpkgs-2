@@ -1,45 +1,29 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.copilot-vim: set default g:copilot_node_command
-Date: Wed, 29 Mar 2023 10:37:30 +0000
-Message-ID: <223726.patch.9821e338d4ee@nixpkgs.nixlore.dev>
-In-Reply-To: <223726@nixpkgs.nixlore.dev>
-References: <223726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshoptimizer: init at unstable-2023-03-22
+Date: Wed, 29 Mar 2023 10:38:40 +0000
+Message-ID: <223572.rc1151736341@nixpkgs.nixlore.dev>
+In-Reply-To: <223572.rc1151577897@nixpkgs.nixlore.dev>
+References: <223572@nixpkgs.nixlore.dev> <223572.rc1151577897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223726/commits/9821e338d4eeaadbbef77a6155b87af0e1e0b4bb
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223572#discussion_r1151736341
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-copilot-vim requires NodeJS to function properly since the plugin
-bundles JS files. You can set the path to the NodeJS that should be
-used manually, in your configuration.
+> diff --git a/pkgs/applications/graphics/gltfpack/default.nix b/pkgs/applications/graphics/gltfpack/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "gltfpack";
+> +  version = "0.18";
+> +  src = fetchFromGitHub {
+> +    owner = "zeux";
+> +    repo  = "meshoptimizer";
+> +    hash  = "sha256-OWeptdnKFvTyfkz0sFCpiTI7323GfVE8vb8bNUBnslA=";
+> +    rev   = "49d9222";
 
-We can set the default value to a valid NodeJS binary, so in the general
-case, users don't need to do anything for this plugin to work.
+> Is it acceptable to downgrade the version to 0.17? I can't actually get the 0.18 to build reproducibly w/a binary output on my machine.
 
-Users can still set g:copilot_node_command manually, if they want to.
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e6c70d60a0e7..e2c1a9dad5c1 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -301,6 +301,14 @@ self: super: {
-     dependencies = with self; [ completion-nvim nvim-treesitter ];
-   });
- 
-+  copilot-vim = super.copilot-vim.overrideAttrs (old: {
-+    postInstall = ''
-+      substituteInPlace $out/autoload/copilot/agent.vim \
-+        --replace "  let node = get(g:, 'copilot_node_command', ''\'''\')" \
-+                  "  let node = get(g:, 'copilot_node_command', '${nodejs}/bin/node')"
-+    '';
-+  });
-+
-   cpsm = super.cpsm.overrideAttrs (old: {
-     nativeBuildInputs = [ cmake ];
-     buildInputs = [
+We don't have to downgrade. We can use this commit with the unstable version attribute.
