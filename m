@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu: black screen after resume from suspend
-Date: Wed, 29 Mar 2023 11:03:23 +0000
-Message-ID: <223690.c1488388449@nixpkgs.nixlore.dev>
-In-Reply-To: <223690@nixpkgs.nixlore.dev>
-References: <223690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
+Date: Wed, 29 Mar 2023 11:03:27 +0000
+Message-ID: <223722.rc1151763086@nixpkgs.nixlore.dev>
+In-Reply-To: <223722.rc1151754725@nixpkgs.nixlore.dev>
+References: <223722@nixpkgs.nixlore.dev> <223722.rc1151754725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223690#issuecomment-1488388449
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223722#discussion_r1151763086
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does it say 6.2.0 in your log? Are you actually running 6.2.6? Please confirm with `uname -a`.
+> diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+> @@ -45,10 +45,17 @@ buildPythonPackage rec {
+> [...]
+> +  };
+> +
+>    meta = with lib; {
+>      description = "BLAS-like linear algebra library";
+>      homepage = "https://github.com/explosion/cython-blis";
+>      license = licenses.bsd3;
+>      maintainers = with maintainers; [ ];
+> +    platforms = platforms.x86_64;
+
+I removed this line.
