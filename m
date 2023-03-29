@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
-Date: Wed, 29 Mar 2023 14:54:30 +0000
-Message-ID: <223745.c1488783494@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 15:01:37 +0000
+Message-ID: <223745.c1488797636@nixpkgs.nixlore.dev>
 In-Reply-To: <223745@nixpkgs.nixlore.dev>
 References: <223745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#issuecomment-1488783494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#issuecomment-1488797636
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -663,9 +663,3 @@ Result of `nixpkgs-review pr 223745` run on x86_64-linux [1](https://github.com/
 - virt-top
 - wayland-proxy-virtwl
 - why3
-
-orpie is related to ocaml4.12.1-gsl:
-![image](https://user-images.githubusercontent.com/5861043/228582206-c12345f2-8b2b-4f3e-b685-b8bbe7ab2859.png)
-
-Git log as: (nixpkgs-review rebases the PR)
-![image](https://user-images.githubusercontent.com/5861043/228582788-ce32b4a9-f9ef-4e48-8ea9-6a9595ba0872.png)
