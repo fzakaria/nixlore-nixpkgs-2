@@ -1,28 +1,23 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Tue, 28 Mar 2023 23:26:21 +0000
-Message-ID: <169116.rc1151244993@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.dd392d7c7694@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.dd392d7c7694@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 00:03:11 +0000
+Message-ID: <169116.rc1151268062@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1149872155@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1149872155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1151244993
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1151268062
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -359,6 +405,45 @@ in {
-> [...]
-> +      '';
-> +
-> +      "modules-load.d/nixos.conf".text = concatStringsSep "\n" config.boot.initrd.kernelModules;
-> +
-> +      "passwd".text = ''
-> +        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: { uid, group }: let
-> +          g = cfg.groups.${group};
-> +        in "${n}:x:${toString uid}:${toString g.gid}:::") cfg.users)}
+> diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
+> @@ -40,7 +40,7 @@ rec {
+>        enable = mkEnableOption (lib.mdDoc "copying of this file and symlinking it") // { default = true; };
+>  
+>        target = mkOption {
+> -        type = types.path;
+> +        type = types.str;
 
-The emergency shell complains `Could not chdir to home directory : No such file or directory, Logging in with home = "/"`
-Set root account home to  '/root', and other accounts to '/var/empty'?
+@mweinelt the issue with `types.path` was that it doesn't work for `boot.initrd.environment.etc`, since it requires the first character to be `/`. Though, as I said before, I'm thinking we can probably get rid of `boot.initrd.environment.etc` because I bared even used it in this PR and it's easy to deal without.
