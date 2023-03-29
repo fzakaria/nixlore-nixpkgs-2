@@ -1,17 +1,33 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Mon, 27 Mar 2023 15:03:08 +0000
-Message-ID: <216737.c1485283710@nixpkgs.nixlore.dev>
-In-Reply-To: <216737@nixpkgs.nixlore.dev>
-References: <216737@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2023 03:55:33 +0000
+Message-ID: <216737.rc1151366262@nixpkgs.nixlore.dev>
+In-Reply-To: <216737.rc1109247859@nixpkgs.nixlore.dev>
+References: <216737@nixpkgs.nixlore.dev> <216737.rc1109247859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1485283710
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1151366262
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I commonly rebase to nixos-unstable (not master unless merge conflicts, since if you are not lucky you sometimes need to build webkitgtk) `git fetch origin nixos-unstable:nixos-unstable && git rebase nixos-unstable` (all my branches are unshallowed, this is actually more convenient to me after the first full clone tbh).
+> diff --git a/pkgs/desktops/budgie/budgie-control-center/paths.patch b/pkgs/desktops/budgie/budgie-control-center/paths.patch
+> @@ -0,0 +1,198 @@
+> [...]
+> +--- a/panels/user-accounts/user-utils.c
+> ++++ b/panels/user-accounts/user-utils.c
+> +@@ -497,7 +497,7 @@ is_valid_username_async (const gchar *username,
+> +          * future, so it would be nice to have some official way for this
+> +          * instead of relying on the current "--login" implementation.
+> +          */
+> +-        argv[0] = "/usr/sbin/usermod";
+> ++        argv[0] = "@shadow@/bin/usermod";
 
-I will actually also recommend testing this against the GNOME 44 PR (though if you rebase against this you cannot push the rebased commits here since things will mess up), the most recent finished eval is 7c49b47b5dfbc89252fa7c0618c5178939ec613f, mainly for mutter 44 (I think budgie should already support that) and glib 2.76 (for the slice allocator removal).
+> Is adding users in *-control-center actually works with e.g. users.mutableUsers enabled
+
+I was able to create a new user and log in with its account.
+
+Screenshots
+![Captura desde 2023-03-29 00-51-47](https://user-images.githubusercontent.com/62166915/228422379-2ded9ce1-08c0-4568-b4fb-5255cda2be81.png)
+![imagen](https://user-images.githubusercontent.com/62166915/228422686-5a3b5f44-bf0e-49a3-8bb7-8dce9a660407.png)
