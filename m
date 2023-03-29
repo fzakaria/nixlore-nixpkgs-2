@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] railway: 3.0.13 -> 3.0.18
-Date: Wed, 29 Mar 2023 03:44:02 +0000
-Message-ID: <223681.patch.cd678a01f0d3@nixpkgs.nixlore.dev>
-In-Reply-To: <223681@nixpkgs.nixlore.dev>
-References: <223681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] functiontrace-server: init at 0.5.2
+Date: Wed, 29 Mar 2023 03:47:35 +0000
+Message-ID: <223682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223681/commits/cd678a01f0d35dad7c89ad418a86afaba7eab517
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223682
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/railway/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/railway/default.nix b/pkgs/development/tools/railway/default.nix
-index 0dc9249d5589..ea1bf907d48a 100644
---- a/pkgs/development/tools/railway/default.nix
-+++ b/pkgs/development/tools/railway/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "railway";
--  version = "3.0.13";
-+  version = "3.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-ZLzIbA/eIu8cP9F6xSl8exFXDuyw7cYLAy0Zg+dJEzw=";
-+    hash = "sha256-CL75WefdcBmGSoqReHM2eecsQPcciRfat7ULhc4TfV4=";
-   };
- 
--  cargoHash = "sha256-1CqGs1pT/QaA+fFfuhP/O74wpFeVCHFsubIIo+UVLf8=";
-+  cargoHash = "sha256-/uiz7dmuuByS99y7rXwyCtFGIR+DIenky4dusJCMFZg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Added initial version of the server-piece of https://functiontrace.com. 
+This is most useful with a functiontrace client, which depends on this and will therefore be added as a new package afterwards.
+
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223682
+base-commit: 7fcc8886dea1123d9b54462585cc50f5ccafcc1d
