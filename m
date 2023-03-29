@@ -1,27 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neovim: add runtime file to etc/xdg/nvim
-Date: Tue, 28 Mar 2023 23:08:46 +0000
-Message-ID: <221832.rc1151236329@nixpkgs.nixlore.dev>
-In-Reply-To: <221832.rc1141358813@nixpkgs.nixlore.dev>
-References: <221832@nixpkgs.nixlore.dev> <221832.rc1141358813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: implement opt-in JIT support
+Date: Wed, 29 Mar 2023 00:31:34 +0000
+Message-ID: <221851.rc1151280050@nixpkgs.nixlore.dev>
+In-Reply-To: <221851.patch.e2fb65175228@nixpkgs.nixlore.dev>
+References: <221851@nixpkgs.nixlore.dev> <221851.patch.e2fb65175228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221832#discussion_r1151236329
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221851#discussion_r1151280050
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-> @@ -169,9 +169,9 @@ in {
+> diff --git a/nixos/tests/postgresql-jit.nix b/nixos/tests/postgresql-jit.nix
+> @@ -0,0 +1,50 @@
 > [...]
->        configure = cfg.configure // {
->  
-> -        customRC = (cfg.configure.customRC or "") + ''
-> -          set runtimepath^=${runtime}/etc
-> -        '';
-> +        customRC = ''
-> +          set runtimepath^=${runtime}
-> +        '' + (cfg.configure.customRC or "");
+> +        enable = true;
+> +        enableJIT = true;
+> +        package = pkgs.${packageName};
+> +        initialScript = pkgs.writeText "init.sql" ''
+> +          create table demo (id int);
+> +          ${lib.concatStrings (lib.genList (n: ''
+> +            insert into demo (id) values (${toString (n+1)});
+> +          '') 5)}
 
-yes
+```suggestion
+          insert into demo (id) select generate_series(1, 5);
+```
