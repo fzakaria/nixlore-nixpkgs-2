@@ -1,31 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "asonix" <asonix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
-Date: Wed, 29 Mar 2023 15:58:43 +0000
-Message-ID: <223745.rc1152167300@nixpkgs.nixlore.dev>
-In-Reply-To: <223745.patch.f3110378434d@nixpkgs.nixlore.dev>
-References: <223745@nixpkgs.nixlore.dev> <223745.patch.f3110378434d@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: `exec: "k3s-server": cannot run executable found relative to current directory` with k3s_1_26
+Date: Wed, 29 Mar 2023 15:59:21 +0000
+Message-ID: <223766.c1488888986@nixpkgs.nixlore.dev>
+In-Reply-To: <223766@nixpkgs.nixlore.dev>
+References: <223766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#discussion_r1152167300
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223766#issuecomment-1488888986
+X-GitHub-Login: asonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
-> @@ -1,17 +1,23 @@
-> [...]
-> -  inherit (dune_2) src version patches;
-> +  inherit (dune_3) src version patches;
->  
-> -  duneVersion = "2";
-> +  # This fixes finding csexp
-> +  postPatch = ''
-> +    rm -rf ./vendor
-> +    rm -rf vendor/pp vendor/csexp
-
-```suggestion
-    rm -rf vendor/pp vendor/csexp
-```
-
-Isn't it removing the same directory that was already removed in previous line?
+On first look - this doesn't seem related to the environmentFile change, but can you post more about your k3s configuration?
