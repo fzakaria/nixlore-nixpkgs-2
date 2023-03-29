@@ -1,10 +1,12 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "Ionut Nechita" <ionut_n2001@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android: with new kernel versions this option is no longer necessary
-Date: Wed, 29 Mar 2023 05:28:58 +0000
-Message-ID: <223694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android: with new kernel versions this option is no longer necessary
+Date: Wed, 29 Mar 2023 05:28:59 +0000
+Message-ID: <223694.patch.d645bba8c80a@nixpkgs.nixlore.dev>
+In-Reply-To: <223694@nixpkgs.nixlore.dev>
+References: <223694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223694/commits/d645bba8c80a377271e0d0d53617738fa4a00aed
 X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,32 +18,20 @@ Description:
 
 Change-Id: I34d6638e01eb539de34afe2152ff5927a317b68a
 Signed-off-by: Ionut Nechita <ionut_n2001@yahoo.com>
-
-###### Description of changes
-
-android: with new kernel versions this option is no longer necessary
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223694
-base-commit: 4929fad3c7e11acfdb53d70cabf69f254000a54d
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index faa98ee8fe32..bee04112ad60 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -966,7 +966,7 @@ let
+       FSL_MC_UAPI_SUPPORT = mkIf (stdenv.hostPlatform.system == "aarch64-linux") (whenAtLeast "5.12" yes);
+ 
+       ASHMEM =                 { optional = true; tristate = whenBetween "5.0" "5.18" "y";};
+-      ANDROID =                { optional = true; tristate = whenAtLeast "5.0" "y";};
++      ANDROID =                { optional = true; tristate = whenBetween "5.0" "5.19" "y";};
+       ANDROID_BINDER_IPC =     { optional = true; tristate = whenAtLeast "5.0" "y";};
+       ANDROID_BINDERFS =       { optional = true; tristate = whenAtLeast "5.0" "y";};
+       ANDROID_BINDER_DEVICES = { optional = true; freeform = whenAtLeast "5.0" "binder,hwbinder,vndbinder";};
