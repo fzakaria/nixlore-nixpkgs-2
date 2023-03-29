@@ -1,48 +1,27 @@
-From: "Joshua Campbell" <me@joshuadcampbell.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: adding aprutil and linking libcypto
-Date: Wed, 29 Mar 2023 21:36:06 +0000
-Message-ID: <223803.patch.9325558ea0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <223803@nixpkgs.nixlore.dev>
-References: <223803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages.reason-native.qcheck-rely: fix build
+Date: Wed, 29 Mar 2023 21:37:55 +0000
+Message-ID: <223793.rc1152509914@nixpkgs.nixlore.dev>
+In-Reply-To: <223793.rc1152492040@nixpkgs.nixlore.dev>
+References: <223793@nixpkgs.nixlore.dev> <223793.rc1152492040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223803/commits/9325558ea0b66db3b6951752571b510d3c33b7dc
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223793#discussion_r1152509914
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Davinci complained that libcrypt.so.1 was missing so linked libcrypto.so.1.0
-libcryt had a dependency on aprutil
----
- pkgs/applications/video/davinci-resolve/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>              owner = "reasonml";
+>              repo = "reason-native";
+> -            rev = "aec0ac681be7211b4d092262281689c46deb63e1";
+> -            sha256 = "sha256-QoyI50MBY3RJBmM1y90n7oXrLmHe0CQxKojv+7YbegE=";
+> +            rev = "a0ddab6ab25237961e32d8732b0a222ec2372d4a";
+> +            sha256 = "sha256-s2N5OFTwIbKXcv05gQRaBMCHO1Mj563yhryPeo8jMh8=";
+>            };
+>            useDune2 = true;
 
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 39af3876bf6f..c519d5254c3c 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -17,6 +17,7 @@
- , libarchive
- , libxcrypt
- , python2
-+, aprutil
- }:
- 
- let
-@@ -127,6 +128,7 @@ let
-             addOpenGLRunpath "$program"
-           fi
-         done
-+        ln -s $out/libs/libcrypto.so.1.1 $out/libs/libcrypt.so.1
-       '';
-     }
-   );
-@@ -159,6 +161,7 @@ buildFHSUserEnv {
-     python2
-     # currently they want python 3.6 which is EOL
-     #python3
-+    aprutil
-   ];
- 
-   runScript = "${bash}/bin/bash ${
+At least please get rid of the (deprecated) `useDune2` attribute.
