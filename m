@@ -1,22 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Tue, 28 Mar 2023 02:06:27 +0000
-Message-ID: <215905.rc1149950355@nixpkgs.nixlore.dev>
-In-Reply-To: <215905.rc1130345107@nixpkgs.nixlore.dev>
-References: <215905@nixpkgs.nixlore.dev> <215905.rc1130345107@nixpkgs.nixlore.dev>
+Subject: Re: initrd DHCP cannot be used if not also using global `networking.useDHCP`
+Date: Wed, 29 Mar 2023 12:17:30 +0000
+Message-ID: <215908.c1488495305@nixpkgs.nixlore.dev>
+In-Reply-To: <215908@nixpkgs.nixlore.dev>
+References: <215908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1149950355
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215908#issuecomment-1488495305
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -68,6 +68,7 @@ let
->            ++ lib.optional (cfg.enableGnomeExtensions or false) gnome-browser-connector
->            ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
->            ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma5Packages.plasma-browser-integration
-> +          ++ lib.optional (cfg.enableFirefoxPwa or false) firefoxpwa.unwrapped
-
-This can also be added to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/firefox.nix.
+Fixed by https://github.com/NixOS/nixpkgs/pull/169116 once merged.
