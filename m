@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.188.0 -> 1.189.0
-Date: Wed, 29 Mar 2023 15:34:00 +0000
-Message-ID: <223762.merged.1680104040@nixpkgs.nixlore.dev>
-In-Reply-To: <223762@nixpkgs.nixlore.dev>
-References: <223762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.HoTT: 8.16 -> 8.17
+Date: Wed, 29 Mar 2023 15:35:53 +0000
+Message-ID: <223765.c1488856558@nixpkgs.nixlore.dev>
+In-Reply-To: <223765@nixpkgs.nixlore.dev>
+References: <223765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223762
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223765#issuecomment-1488856558
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d359333fbe3308ec82a7f379829fff843cddabb.
+Result of `nixpkgs-review pr 223765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
