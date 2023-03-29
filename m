@@ -1,16 +1,18 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Wed, 29 Mar 2023 12:50:25 +0000
-Message-ID: <215109.c1488544402@nixpkgs.nixlore.dev>
-In-Reply-To: <215109@nixpkgs.nixlore.dev>
-References: <215109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.26.10 -> 6.28.06
+Date: Wed, 29 Mar 2023 20:59:01 +0000
+Message-ID: <215187.c1489311890@nixpkgs.nixlore.dev>
+In-Reply-To: <215187@nixpkgs.nixlore.dev>
+References: <215187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1488544402
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215187#issuecomment-1489311890
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thought I had marked this PR as ready for review already. Apologies for the delay.
-Friendly ping to @peti, @doronbehar, @trofi in case there isn't a notification about this PR draft now being a proper PR 🙂
+From a recent slide: 
+[RooFit LHCb 2023.pdf](https://github.com/NixOS/nixpkgs/files/11105462/RooFit.LHCb.2023.pdf)
+
+It looks to me that there might be significant performance gains in ROOT 6.30, and that might be released soon.
