@@ -1,19 +1,17 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: 5.0.22 -> 5.0.23
-Date: Tue, 28 Mar 2023 23:30:31 +0000
-Message-ID: <223539.r1362045786@nixpkgs.nixlore.dev>
-In-Reply-To: <223539@nixpkgs.nixlore.dev>
-References: <223539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.piano-transcription-inference: Fix run against librosa 0.10.0
+Date: Wed, 29 Mar 2023 01:19:15 +0000
+Message-ID: <223525.c1487812441@nixpkgs.nixlore.dev>
+In-Reply-To: <223525@nixpkgs.nixlore.dev>
+References: <223525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223539#pullrequestreview-1362045786
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223525#issuecomment-1487812441
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2004
