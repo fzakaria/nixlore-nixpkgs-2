@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Daniel Hancock" <dhancock@camelot.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] linux_xanmod: 6.1.16 -> 6.1.20, linux_xanmod_latest: 6.2.3 -> 6.2.7
-Date: Wed, 29 Mar 2023 10:35:13 +0000
-Message-ID: <223725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod_latest: 6.2.3 -> 6.2.7
+Date: Wed, 29 Mar 2023 10:35:14 +0000
+Message-ID: <223725.patch.f2c69a3a254f@nixpkgs.nixlore.dev>
+In-Reply-To: <223725@nixpkgs.nixlore.dev>
+References: <223725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223725/commits/f2c69a3a254feaf2d48755a2d10fd6d5cd0b4625
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #221987.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 20d11966ed9919cfe01846cec55f8870e602d91b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223725
-base-commit: b7984be672e04f90e4aa5da426d96925b11cc9b7
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 6e55d5fd3764..efc4051281e3 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -9,8 +9,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.2.3";
+-    hash = "sha256-C3Vwgk3UyD638CYeO2z+GBjmCTMVC2fwU7HyX8bxgxg=";
++    version = "6.2.7";
++    hash = "sha256-nxyEz+xXcr8tK8q+LWqNE3kYdWq4CXSy2vJfnlqKKRk=";
+     variant = "main";
+   };
+ 
