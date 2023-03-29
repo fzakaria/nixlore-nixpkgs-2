@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Wed, 29 Mar 2023 09:07:21 +0000
-Message-ID: <223117.c1488216686@nixpkgs.nixlore.dev>
-In-Reply-To: <223117@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] palemoon: 32.0.1 -> 32.1.0
+Date: Wed, 29 Mar 2023 09:17:46 +0000
+Message-ID: <223462.merged.1680081466@nixpkgs.nixlore.dev>
+In-Reply-To: <223462@nixpkgs.nixlore.dev>
+References: <223462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#issuecomment-1488216686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223462
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2006
+Merged into release-22.11 as b7984be672e04f90e4aa5da426d96925b11cc9b7.
