@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 2.2.4 -> 2.2.6
-Date: Wed, 29 Mar 2023 10:42:29 +0000
-Message-ID: <223691.c1488360717@nixpkgs.nixlore.dev>
-In-Reply-To: <223691@nixpkgs.nixlore.dev>
-References: <223691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meshoptimizer: init at unstable-2023-03-22
+Date: Wed, 29 Mar 2023 10:43:21 +0000
+Message-ID: <223572.c1488361856@nixpkgs.nixlore.dev>
+In-Reply-To: <223572@nixpkgs.nixlore.dev>
+References: <223572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223691#issuecomment-1488360717
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223572#issuecomment-1488361856
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add the release notes URL into the commit messages, as well as a reference to the CVE id.
+>  Should solve #223406.
+
+Also, if you use one of these described keywords over here https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword then the accompanying issue will be closed automatically, once this PR is merged.
