@@ -1,79 +1,107 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] apng2gif: init at 1.8
-Date: Thu, 30 Mar 2023 16:24:31 +0000
-Message-ID: <223931.patch.b606e811669a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gif2apng: init at 1.9
+Date: Thu, 30 Mar 2023 16:24:32 +0000
+Message-ID: <223931.patch.0c77de452ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <223931@nixpkgs.nixlore.dev>
 References: <223931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223931/commits/b606e811669a3f45d54740bb593d12058c3cbd4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223931/commits/0c77de452ccc9ba5b4f170738fa23d8fe04cfa02
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/apng2gif/default.nix | 41 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/graphics/apng2gif/default.nix
+ pkgs/tools/graphics/gif2apng/default.nix | 69 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/tools/graphics/gif2apng/default.nix
 
-diff --git a/pkgs/tools/graphics/apng2gif/default.nix b/pkgs/tools/graphics/apng2gif/default.nix
+diff --git a/pkgs/tools/graphics/gif2apng/default.nix b/pkgs/tools/graphics/gif2apng/default.nix
 new file mode 100644
-index 000000000000..d4fdd7d448c4
+index 000000000000..712dc395246f
 --- /dev/null
-+++ b/pkgs/tools/graphics/apng2gif/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/tools/graphics/gif2apng/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, stdenv
 +, fetchzip
-+, libpng
++, fetchpatch
++, zlib
++, zopfli
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "apng2gif";
-+  version = "1.8";
++  pname = "gif2apng";
++  version = "1.9";
 +
 +  src = fetchzip {
-+    url = "mirror://sourceforge/apng2gif/apng2gif-${version}-src.zip";
++    url = "mirror://sourceforge/gif2apng/gif2apng-${version}-src.zip";
 +    stripRoot = false;
-+    hash = "sha256-qX8gmE0Lu2p15kL0y6cmX/bI0uk5Ehfi8ygt07BbgmU=";
++    hash = "sha256-rt1Vp4hjeFAVWJOU04BdU2YvBwECe9Q1c7EpNpIN+uE=";
 +  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/gif2apng/1.9%2Bsrconly-3%2Bdeb11u1/debian/patches/10-7z.patch";
++      hash = "sha256-zQgSWP/CIGaTUIxP/X92zpAQVSGgVo8gQEoCCMn+XT0=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/gif2apng/1.9%2Bsrconly-3%2Bdeb11u1/debian/patches/CVE-2021-45909.patch";
++      hash = "sha256-ZDN3xgvktgahDEtrEpyVsL+4u+97Fo9vAB1RSKhu8KA=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/gif2apng/1.9%2Bsrconly-3%2Bdeb11u1/debian/patches/CVE-2021-45910.patch";
++      hash = "sha256-MzOUOC7kqH22DmTMXoDu+jZAMBJPndnFNJGAQv5FcdI=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/gif2apng/1.9%2Bsrconly-3%2Bdeb11u1/debian/patches/CVE-2021-45911.patch";
++      hash = "sha256-o2YDHsSaorCx/6bQQfudzkLHo9pakgyvs2Pbafplnek=";
++    })
++  ];
 +
 +  # Remove bundled libs
 +  postPatch = ''
-+    rm -r libpng zlib
++    rm -r 7z zlib zopfli
 +  '';
 +
 +  buildInputs = [
-+    libpng
++    zlib
++    zopfli
 +  ];
++
++  preBuild = ''
++    buildFlagsArray+=("LIBS=-lzopfli -lstdc++ -lz")
++  '';
 +
 +  makeFlags = [ "CC=${stdenv.cc.targetPrefix}c++" ];
 +
++  NIX_CFLAGS_COMPILE="-DENABLE_LOCAL_ZOPFLI";
++
 +  installPhase = ''
 +    runHook preInstall
-+    install -Dm755 apng2gif $out/bin/apng2gif
++    install -Dm755 gif2apng $out/bin/gif2apng
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://apng2gif.sourceforge.net/";
-+    description = "A simple program that converts APNG files to animated GIF format";
++    homepage = "https://gif2apng.sourceforge.net/";
++    description = "A simple program that converts animations from GIF to APNG format";
 +    license = licenses.zlib;
 +    maintainers = with maintainers; [ fgaz ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 496faefd0c91..e5b4b82302b8 100644
+index e5b4b82302b8..7149970d08fd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17326,6 +17326,8 @@ with pkgs;
-   apacheKafka_3_2 = callPackage ../servers/apache-kafka { majorVersion = "3.2"; };
-   apacheKafka_3_3 = callPackage ../servers/apache-kafka { majorVersion = "3.3"; };
+@@ -17328,6 +17328,8 @@ with pkgs;
  
-+  apng2gif = callPackage ../tools/graphics/apng2gif { };
+   apng2gif = callPackage ../tools/graphics/apng2gif { };
+ 
++  gif2apng = callPackage ../tools/graphics/gif2apng { };
 +
    kt = callPackage ../tools/misc/kt { };
  
