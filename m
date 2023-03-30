@@ -1,62 +1,25 @@
-From: "David Houston" <houstdav000@gmail.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Update houstdav000 -> cyntheticfox
-Date: Thu, 30 Mar 2023 22:42:29 +0000
-Message-ID: <223976.patch.6e8c2760ac13@nixpkgs.nixlore.dev>
-In-Reply-To: <223976@nixpkgs.nixlore.dev>
-References: <223976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
+Date: Thu, 30 Mar 2023 22:44:37 +0000
+Message-ID: <223932.c1491059406@nixpkgs.nixlore.dev>
+In-Reply-To: <223932@nixpkgs.nixlore.dev>
+References: <223932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223976/commits/6e8c2760ac1362a89bce32c57d211133616d2271
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1491059406
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               | 14 +++++++-------
- nixos/modules/virtualisation/linode-image.nix |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+> I think that specific issue is not exactly related, but I think there is a sort of issue. That seems to be more of an issue with `automount` home directories, which is another thing to consider.
+> 
+> systemd will take care of it in _most_ cases, because of the implicit ordering of mount units and because it does create intermediate directories when needed, but here's the problem that could come up: `systemd-tmpfiles-setup.service` can run _before_ a remote FS in the user's `$HOME` path is mounted. This can cause two things to happen.
+> 
+>     1. If the remote FS is mounted at `$HOME` directly, `systemd-tmpfiles-setup.service` will just make that directory exist beforehand, which is fine, although `homeMode` won't be set correctly once the FS is mounted.
+> 
+>     2. If the remote FS is a parent directory of `$HOME`, `systemd-tmpfiles-setup.service` will make the home directory _in the mountpoint directory_ and not in the FS, and then when the remote FS is mounted, it won't have the home directory in it.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index acfd0716e42b..b7f414317c3d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3252,6 +3252,13 @@
-       fingerprint = "2B1F 70F9 5F1B 48DA 2265 A7FA A6BC 8B8C EB31 659B";
-     }];
-   };
-+  cyntheticfox = {
-+    email = "houstdav000@gmail.com";
-+    github = "cyntheticfox";
-+    githubId = 17628961;
-+    matrix = "@houstdav000:gh0st.ems.host";
-+    name = "Cynthia Fox";
-+  };
-   cyounkins = {
-     name = "Craig Younkins";
-     email = "cyounkins@gmail.com";
-@@ -6170,13 +6177,6 @@
-     githubId = 25618740;
-     name = "Vincent Cui";
-   };
--  houstdav000 = {
--    email = "houstdav000@gmail.com";
--    github = "houstdav000";
--    githubId = 17628961;
--    matrix = "@houstdav000:gh0st.ems.host";
--    name = "David Houston";
--  };
-   hoverbear = {
-     email = "operator+nix@hoverbear.org";
-     matrix = "@hoverbear:matrix.org";
-diff --git a/nixos/modules/virtualisation/linode-image.nix b/nixos/modules/virtualisation/linode-image.nix
-index f8d212d9cda0..51f793ac011d 100644
---- a/nixos/modules/virtualisation/linode-image.nix
-+++ b/nixos/modules/virtualisation/linode-image.nix
-@@ -62,5 +62,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with maintainers; [ houstdav000 ];
-+  meta.maintainers = with maintainers; [ cyntheticfox ];
- }
+I see... `2` is I think the original root cause of the issue and `1` also seems a problem, but less egregious.
+
+Perhaps the oneshot services are the best way to go, here... what do you think?
