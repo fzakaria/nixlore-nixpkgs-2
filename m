@@ -1,65 +1,95 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Add changelog generation to build
-Date: Thu, 30 Mar 2023 20:54:32 +0000
-Message-ID: <223962.patch.1a0437511e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlModules.linol: init at 2023-04-25
+Date: Thu, 30 Mar 2023 20:54:33 +0000
+Message-ID: <223962.patch.4caad6d3b2ff@nixpkgs.nixlore.dev>
 In-Reply-To: <223962@nixpkgs.nixlore.dev>
 References: <223962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223962/commits/1a0437511e9e7d7e01ee8271cbaa5e862f71f42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223962/commits/4caad6d3b2ff9fd4197dd0fecca02b31d6f87a7a
 X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ligo/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../ocaml-modules/linol/default.nix           | 27 +++++++++++++++++++
+ pkgs/development/ocaml-modules/linol/lwt.nix  | 19 +++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 +++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/linol/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/linol/lwt.nix
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index efa20930e0c1..b38687379b6b 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -6,6 +6,9 @@
- , ocamlPackages
- , cacert
- , ocaml-crunch
-+, jq
-+, mustache-go
-+, yaml2json
- }:
- 
- ocamlPackages.buildDunePackage rec {
-@@ -21,6 +24,7 @@ ocamlPackages.buildDunePackage rec {
- 
-   # The build picks this up for ligo --version
-   LIGO_VERSION = version;
-+  CHANGELOG_PATH = "./changelog.txt";
- 
-   duneVersion = "3";
- 
-@@ -33,6 +37,10 @@ ocamlPackages.buildDunePackage rec {
-     ocamlPackages.crunch
-     ocamlPackages.menhir
-     ocamlPackages.ocaml-recovery-parser
-+    # deps for changelog
-+    jq
-+    mustache-go
-+    yaml2json
-   ];
- 
-   buildInputs = with ocamlPackages; [
-@@ -102,6 +110,13 @@ ocamlPackages.buildDunePackage rec {
-     ocamlPackages.ca-certs
-   ];
- 
-+  preBuild = ''
-+    # The scripts use `nix-shell` in the shebang which seems to fail
-+    sed -i -e '1,5d' ./scripts/changelog-generation.sh
-+    sed -i -e '1,5d' ./scripts/changelog-json.sh
-+    ./scripts/changelog-generation.sh
-+  '';
+diff --git a/pkgs/development/ocaml-modules/linol/default.nix b/pkgs/development/ocaml-modules/linol/default.nix
+new file mode 100644
+index 000000000000..64aace8851b7
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/linol/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitHub, buildDunePackage, yojson, logs, lsp, ppx_yojson_conv_lib }:
 +
-   doCheck = false; # Tests fail, but could not determine the reason
++buildDunePackage
++rec {
++  pname = "linol";
++  version = "2023-04-25";
++
++  minimalOCamlVersion = "4.08";
++  duneVersion = "3";
++
++  src = fetchFromGitHub {
++    owner = "c-cube";
++    repo = "linol";
++    # Brings support for newer LSP
++    rev = "439534e0c5b7a3fbf93ba05fae7d171426153763";
++    sha256 = "sha256-EW35T7KUc/L1Zy4+oaJOC6mlVpbvhTfnU3NNFGoZAJg=";
++  };
++
++  propagatedBuildInputs = [ yojson logs lsp ppx_yojson_conv_lib ];
++
++  meta = with lib; {
++    description = "LSP server library";
++    license = licenses.mit;
++    maintainers = [ maintainers.ulrikstrid ];
++    homepage = "https://github.com/c-cube/linol";
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/linol/lwt.nix b/pkgs/development/ocaml-modules/linol/lwt.nix
+new file mode 100644
+index 000000000000..b40c3771b6c8
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/linol/lwt.nix
+@@ -0,0 +1,19 @@
++{ lib, buildDunePackage, linol, jsonrpc, lwt, yojson }:
++
++buildDunePackage {
++  pname = "linol-lwt";
++  inherit (linol) version src;
++
++  duneVersion = "3";
++
++  propagatedBuildInputs = [
++    linol
++    jsonrpc
++    lwt
++    yojson
++  ];
++
++  meta = linol.meta // {
++    description = "LSP server library (with Lwt for concurrency)";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 06c982d7e5d7..d1a412bceedb 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -845,6 +845,10 @@ let
  
-   meta = with lib; {
+     linksem = callPackage ../development/ocaml-modules/linksem { };
+ 
++    linol = callPackage ../development/ocaml-modules/linol { };
++
++    linol-lwt = callPackage ../development/ocaml-modules/linol/lwt.nix { };
++
+     llvm = callPackage ../development/ocaml-modules/llvm {
+       libllvm = pkgs.llvmPackages_10.libllvm;
+     };
