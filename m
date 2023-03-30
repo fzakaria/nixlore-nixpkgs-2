@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabianpage" <fabianpage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: start after network-online.target
-Date: Thu, 30 Mar 2023 10:58:10 +0000
-Message-ID: <223823.r1364854906@nixpkgs.nixlore.dev>
-In-Reply-To: <223823@nixpkgs.nixlore.dev>
-References: <223823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdt-language-server: 1.20.0 -> 1.21.0
+Date: Thu, 30 Mar 2023 10:58:38 +0000
+Message-ID: <223898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223823#pullrequestreview-1364854906
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223898
+X-GitHub-Login: fabianpage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+also remove the option noverify as it was depricated in JDK 13 (https://github.com/eclipse/eclipse.jdt.ls/blob/master/CHANGELOG.md#1160-september-29th-2022)
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223898
+base-commit: 62d5fcc12cca592022133807ff01e642c9e15a91
