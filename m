@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pandas-stubs: 1.5.3.230214 -> 1.5.3.230321
-Date: Thu, 30 Mar 2023 11:12:44 +0000
-Message-ID: <223899.c1490119160@nixpkgs.nixlore.dev>
-In-Reply-To: <223899@nixpkgs.nixlore.dev>
-References: <223899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android: with new kernel versions this option is no longer necessary
+Date: Thu, 30 Mar 2023 11:12:53 +0000
+Message-ID: <223694.c1490119324@nixpkgs.nixlore.dev>
+In-Reply-To: <223694@nixpkgs.nixlore.dev>
+References: <223694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223899#issuecomment-1490119160
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223694#issuecomment-1490119324
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hi @Atemu,
 
-  2 packages built:
-
-- openai-full
-- python310Packages.pandas-stubs
+Is possible to merge this change? Because is minor fix from android option for kernel configuration.
