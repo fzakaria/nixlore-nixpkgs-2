@@ -1,27 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Thu, 30 Mar 2023 19:01:36 +0000
-Message-ID: <223932.rc1153678152@nixpkgs.nixlore.dev>
-In-Reply-To: <223932.rc1153667700@nixpkgs.nixlore.dev>
-References: <223932@nixpkgs.nixlore.dev> <223932.rc1153667700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.16.0 -> 1.17.0
+Date: Thu, 30 Mar 2023 19:03:15 +0000
+Message-ID: <223941.c1490787670@nixpkgs.nixlore.dev>
+In-Reply-To: <223941@nixpkgs.nixlore.dev>
+References: <223941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1153678152
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223941#issuecomment-1490787670
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -749,6 +749,24 @@ in {
-> [...]
-> +          chmod ${lib.escapeShellArg user.homeMode} ${lib.escapeShellArg user.home}
-> +        '';
-> +
-> +        wantedBy = [ "multi-user.target" ];
-> +
-> +        serviceConfig.Type = "oneshot";
-> +
-> +        unitConfig.RequiresMountsFor = [ (lib.escapeShellArg user.home) ];
+Result of `nixpkgs-review pr 223941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, also, we would want to require mount points for the parent directory of the home directory, not the home directory itself.
+  1 package built:
+
+- komikku
