@@ -1,43 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python310Packages.aiomysensors: 0.3.6 -> 0.3.9
-Date: Thu, 30 Mar 2023 08:58:30 +0000
-Message-ID: <223891.patch.38921dcb59c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python310Packages.aiofiles: update disabled
+Date: Thu, 30 Mar 2023 08:58:31 +0000
+Message-ID: <223891.patch.1084cae74997@nixpkgs.nixlore.dev>
 In-Reply-To: <223891@nixpkgs.nixlore.dev>
 References: <223891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/38921dcb59c7c42897840cfdc8374163e6fa7a7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/1084cae74997b42f90c205f1ecbee23f9aa3439f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiomysensors/compare/refs/tags/v0.3.6...v0.3.9
-
-Changelog: https://github.com/MartinHjelmare/aiomysensors/releases/tag/v0.3.9
 ---
- pkgs/development/python-modules/aiomysensors/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiofiles/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomysensors/default.nix b/pkgs/development/python-modules/aiomysensors/default.nix
-index 548da127834a..0e3fde70d79a 100644
---- a/pkgs/development/python-modules/aiomysensors/default.nix
-+++ b/pkgs/development/python-modules/aiomysensors/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiomysensors";
--  version = "0.3.6";
-+  version = "0.3.9";
+diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
+index 8d32dd9fc35b..28d4f5f368dc 100644
+--- a/pkgs/development/python-modules/aiofiles/default.nix
++++ b/pkgs/development/python-modules/aiofiles/default.nix
+@@ -13,12 +13,12 @@ buildPythonPackage rec {
+   version = "23.1.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Tinche";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oYYr7LuTvw7e99930vF7odl2dWA/QPOTEW02l8cqXlc=";
-+    hash = "sha256-hLUITEPUoUKGqN3AnacahnKwoKdfGN3mp34df74gsbE=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-ouBqqt0CJYxxQqbG9jn4p8zO+nKjqZgPjZpiZic67ss=";
    };
  
-   nativeBuildInputs = [
+@@ -45,10 +45,10 @@ buildPythonPackage rec {
+     "aiofiles"
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "File support for asyncio";
+     homepage = "https://github.com/Tinche/aiofiles";
+-    license = with lib.licenses; [ asl20 ];
+-    maintainers = with lib.maintainers; [ fridh ];
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fridh ];
+   };
+ }
