@@ -1,44 +1,49 @@
 From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/45] maintainers/haskell/update-stackage.sh: Strip out with-compiler from stackage config
-Date: Thu, 30 Mar 2023 00:57:13 +0000
-Message-ID: <223827.patch.d7c630ca17a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/45] haskellPackages: formatting
+Date: Thu, 30 Mar 2023 00:57:14 +0000
+Message-ID: <223827.patch.3173a1163602@nixpkgs.nixlore.dev>
 In-Reply-To: <223827@nixpkgs.nixlore.dev>
 References: <223827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827/commits/d7c630ca17a9657a7c9d994a3ab65b279d6061e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827/commits/3173a1163602f85df6220cdd8d8ea8588c6670ba
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was previously just being inserted alphabetically into the list
 ---
- maintainers/scripts/haskell/update-stackage.sh                   | 1 +
- .../haskell-modules/configuration-hackage2nix/stackage.yaml      | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-index 95efeff732b6..4acb76233c62 100755
---- a/maintainers/scripts/haskell/update-stackage.sh
-+++ b/maintainers/scripts/haskell/update-stackage.sh
-@@ -40,6 +40,7 @@ sed -r \
-     -e 's|^constraints:||' \
-     -e 's|^ +|  - |' \
-     -e 's|,$||' \
-+    -e '/^with-compiler:/d' \
-     -e '/installed$/d' \
-     -e '/^$/d' \
-     < "${tmpfile}" | sort --ignore-case >"${tmpfile_new}"
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-index 0ecc8dba7455..242fef5407cd 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-@@ -2902,7 +2902,6 @@ default-package-overrides:
-   - Win32-notify ==0.3.0.3
-   - windns ==0.1.0.1
-   - witch ==1.1.6.1
--with-compiler: ghc-9.2.7
-   - withdependencies ==0.3.0
-   - witherable ==0.4.2
-   - within ==0.2.0.1
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9f38c0f8cf04..8ceae6a45189 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -138,7 +138,7 @@ self: super: {
+     hash = "sha256-sBuqSmgCQSgbXV6KPEZcIP09wbx81q5xjSg7/slH2HQ=";
+   }) super.hls-test-utils;
+ 
+-  hls-rename-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal 
++  hls-rename-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal
+     (drv: {
+       prePatch = drv.prePatch or "" + ''
+         "${pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
+@@ -151,7 +151,7 @@ self: super: {
+       hash = "sha256-WPhCQmn3rjCOiQFJz23QQ84zfm43FNll0BfsNK5pkG0=";
+     }) super.hls-rename-plugin) else super.hls-rename-plugin;
+ 
+-  hls-floskell-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal 
++  hls-floskell-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal
+     (drv: {
+       prePatch = drv.prePatch or "" + ''
+         "${pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
+@@ -164,7 +164,7 @@ self: super: {
+       hash = "sha256-n2vuzGbdvhW6I8c7Q22SuNIKSX2LwGNBTVyLLHJIsiU=";
+     }) super.hls-floskell-plugin) else super.hls-floskell-plugin;
+ 
+-  hls-stylish-haskell-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal 
++  hls-stylish-haskell-plugin = if lib.versionAtLeast super.ghc.version "9.4" then overrideCabal
+     (drv: {
+       prePatch = drv.prePatch or "" + ''
+         "${pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
