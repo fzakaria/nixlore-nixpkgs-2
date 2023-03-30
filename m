@@ -1,67 +1,41 @@
-From: "Erik Skytthe" <ers@dbc.dk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] kubernetes-metrics-server: init at version 0.6.2
-Date: Thu, 30 Mar 2023 07:50:12 +0000
-Message-ID: <223877.patch.8a1e640c20f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] discord-canary: 0.0.148 -> 0.0.149
+Date: Thu, 30 Mar 2023 07:50:13 +0000
+Message-ID: <223877.patch.3e6b9451369a@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/8a1e640c20f99b2cfc50c5980877e201c1307f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/3e6b9451369a125a9e264758c7a240ad8df91a5d
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8c4c935e7b92f8b06735da970cbfbbf62ebfffc)
+(cherry picked from commit f421180fa56be1fbc5ce26191ac230ea45dd58c8)
 ---
- .../kubernetes-metrics-server/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix b/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
-new file mode 100644
-index 000000000000..d9a8e0693e79
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubernetes-metrics-server";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "kubernetes-sigs";
-+    repo = "metrics-server";
-+    rev = "v${version}";
-+    sha256 = "sha256-TTI+dNBQ/jKt6Yhud3/OO+zOkeO46CmUz6J6ByX26JE=";
-+  };
-+
-+  vendorSha256 = "sha256-lpSMvHYlPtlJQUqsdXJ6ewBEBiwLPvP/rsUgYzJhOxc=";
-+
-+  preCheck = ''
-+    # the e2e test breaks the sandbox, so let's skip that
-+    rm test/e2e_test.go
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/kubernetes-sigs/metrics-server";
-+    description = "Kubernetes container resource metrics collector";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ eskytthe ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ac710a98cfc..15828778aa25 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29933,6 +29933,8 @@ with pkgs;
-   kubectl = callPackage ../applications/networking/cluster/kubernetes/kubectl.nix { };
-   kubectl-convert = kubectl.convert;
- 
-+  kubernetes-metrics-server = callPackage ../applications/networking/cluster/kubernetes-metrics-server { };
-+
-   kubemqctl = callPackage ../applications/networking/cluster/kubemqctl { };
- 
-   kubent = callPackage ../applications/networking/cluster/kubent { };
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 8777bd249545..48ba7275fe74 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -3,7 +3,7 @@ let
+   versions = if stdenv.isLinux then {
+     stable = "0.0.25";
+     ptb = "0.0.39";
+-    canary = "0.0.148";
++    canary = "0.0.149";
+   } else {
+     stable = "0.0.264";
+     ptb = "0.0.59";
+@@ -22,7 +22,7 @@ let
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        sha256 = "sha256-2ZrSDyPj3AHriCWZ/bb303H3J97TTun//WjmInNEmwk=";
++        sha256 = "sha256-8DHr7adczIv9FXaxPxSfZPn+8ogWLWHRp9l0JpKhoiY=";
+       };
+     };
+     x86_64-darwin = {
