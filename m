@@ -1,20 +1,40 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Thu, 30 Mar 2023 22:38:38 +0000
-Message-ID: <223932.c1491055253@nixpkgs.nixlore.dev>
-In-Reply-To: <223932@nixpkgs.nixlore.dev>
-References: <223932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Update houstdav000 -> cyntheticfox
+Date: Thu, 30 Mar 2023 22:42:28 +0000
+Message-ID: <223976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1491055253
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223976
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that specific issue is not exactly related, but I think there is a sort of issue. That seems to be more of an issue with `automount` home directories, which is another thing to consider.
+###### Description of changes
 
-systemd will take care of it in *most* cases, because of the implicit ordering of mount units and because it does create intermediate directories when needed, but here's the problem that could come up: `systemd-tmpfiles-setup.service` can run *before* a remote FS in the user's `$HOME` path is mounted. This can cause two things to happen.
+Updating to reflect my change of preferred name and username. Still working on email and such.
 
-1. If the remote FS is mounted at `$HOME` directly, `systemd-tmpfiles-setup.service` will just make that directory exist beforehand, which is fine, although `homeMode` won't be set correctly once the FS is mounted.
-2. If the remote FS is a parent directory of `$HOME`, `systemd-tmpfiles-setup.service` will make the home directory *in the mountpoint directory* and not in the FS, and then when the remote FS is mounted, it won't have the home directory in it.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223976
+base-commit: e3652e0735fbec227f342712f180f4f21f0594f2
