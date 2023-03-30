@@ -1,34 +1,15 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] linux_xanmod_latest: 6.2.2 -> 6.2.3
-Date: Thu, 30 Mar 2023 07:49:58 +0000
-Message-ID: <223877.patch.77d93c6ecd98@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #220963 from NixOS/backport-220738-to-release-22.11
+Date: Thu, 30 Mar 2023 07:49:59 +0000
+Message-ID: <223877.patch.67f26c1cfc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/77d93c6ecd98b7d826ee407451045ce4be505de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/67f26c1cfc5d5783628231e776a81c1ade623e0b
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fbde5d93d2ae1d0b4aed2d98beb8c3a9e66cacc)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index de476edde672..6e55d5fd3764 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -9,8 +9,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.2.2";
--    hash = "sha256-YQSaIiGzszuOSO3rYnuBeucvhVlnue24b3ECRTH55bg=";
-+    version = "6.2.3";
-+    hash = "sha256-C3Vwgk3UyD638CYeO2z+GBjmCTMVC2fwU7HyX8bxgxg=";
-     variant = "main";
-   };
- 
+[nixlore: commit 67f26c1cfc5d5783628231e776a81c1ade623e0b is a merge and has no patch of its own.]
