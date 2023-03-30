@@ -1,30 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] gallia: relax aiofiles constraint
-Date: Thu, 30 Mar 2023 08:58:32 +0000
-Message-ID: <223891.patch.2c1f99f38e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python310Packages.slowapi: switch to pythonRelaxDepsHook
+Date: Thu, 30 Mar 2023 08:58:33 +0000
+Message-ID: <223891.patch.f79252abc3eb@nixpkgs.nixlore.dev>
 In-Reply-To: <223891@nixpkgs.nixlore.dev>
 References: <223891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/2c1f99f38e01102cedcc0e4c01a6d1cb7a37e1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/f79252abc3eb82b49e3f1de4720891a629e24b1f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gallia/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/slowapi/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index 438c22f0046c..715f9fe885e0 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/slowapi/default.nix b/pkgs/development/python-modules/slowapi/default.nix
+index b8f2741cc788..8d6131c811b8 100644
+--- a/pkgs/development/python-modules/slowapi/default.nix
++++ b/pkgs/development/python-modules/slowapi/default.nix
+@@ -9,6 +9,7 @@
+ , pytestCheckHook
+ , pythonAtLeast
+ , pythonOlder
++, pythonRelaxDepsHook
+ , redis
+ , starlette
+ }:
+@@ -27,8 +28,18 @@ buildPythonPackage rec {
+     hash = "sha256-IAB7JW8iVb5M610GVK0POXlSiya22KzNgr26BNvPC4Q=";
    };
  
-   pythonRelaxDeps = [
-+    "aiofiles"
-     "msgspec"
++  pythonRelaxDeps = [
++    "limits"
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '["redis^3.4.1"]' '["redis"]'
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
    ];
  
+   propagatedBuildInputs = [
+@@ -44,12 +55,6 @@ buildPythonPackage rec {
+     starlette
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'limits = "^1.5"' 'limits = "*"' \
+-      --replace 'redis = "^3.4.1"' 'redis = "*"'
+-  '';
+-
+   disabledTests = [
+     # AssertionError: Regex pattern 'parameter `request` must be an instance of starlette.requests.Request' does not match 'This portal is not running'.
+     "test_endpoint_request_param_invalid"
