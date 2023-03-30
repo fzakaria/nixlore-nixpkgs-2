@@ -1,37 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] liferea: 1.14.0 -> 1.14.1
-Date: Thu, 30 Mar 2023 07:50:15 +0000
-Message-ID: <223877.patch.1df2f6ede221@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] lua_5_3_compat, lua_5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
+Date: Thu, 30 Mar 2023 07:50:16 +0000
+Message-ID: <223877.patch.284d59a5189b@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/1df2f6ede2211372e8c68ea506792c9e8164cd2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/284d59a5189b12c51d6ceb75352da88c584b1813
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2fe92b1e4fc6ce54d0dc537a357453c70e6f2ff)
----
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes NixOS#218227
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index 24500423829f..8a4323acf010 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
+(cherry picked from commit 0f7886405d11f6f051bbdbc2180c95c80edd4e2a)
+---
+ pkgs/development/interpreters/lua-5/interpreter.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index c265785b8d85..5534ecad249d 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -32,6 +32,10 @@ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux
+        else if stdenv.hostPlatform.isBSD then "bsd"
+        else if stdenv.hostPlatform.isUnix then "posix"
+        else "generic";
++
++compatFlags = if (lib.versionOlder self.luaversion "5.3") then " -DLUA_COMPAT_ALL"
++              else if (lib.versionOlder self.luaversion "5.4") then " -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2"
++              else " -DLUA_COMPAT_5_3";
+ in
  
  stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.14.0";
-+  version = "1.14.1";
+@@ -89,7 +93,7 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     runHook preConfigure
  
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "uC3ksJ4nNXBjQYqNOS4qK6aCK6/Wzf27YXHbM73TpdU=";
-+    sha256 = "5g74oN+NiKm/hnBLZvDxnAcBuP6B4y1Nsvb6nShZBnw=";
-   };
+-    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat " -DLUA_COMPAT_ALL"} $(${
++    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat compatFlags} $(${
+       if lib.versionAtLeast luaversion "5.2" then "SYSCFLAGS" else "MYCFLAGS"})' )
+     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
  
-   nativeBuildInputs = [
