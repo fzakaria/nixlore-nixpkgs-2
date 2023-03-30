@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptfdisk: Backport upstream fix for popt 1.19
-Date: Thu, 30 Mar 2023 21:57:14 +0000
-Message-ID: <221066.c1491016108@nixpkgs.nixlore.dev>
-In-Reply-To: <221066@nixpkgs.nixlore.dev>
-References: <221066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: 9.2p1 -> 9.3p1
+Date: Thu, 30 Mar 2023 23:00:57 +0000
+Message-ID: <221511.c1491074060@nixpkgs.nixlore.dev>
+In-Reply-To: <221511@nixpkgs.nixlore.dev>
+References: <221511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221066#issuecomment-1491016108
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221511#issuecomment-1491074060
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can't this be `fetchpatch`d?
+`nixpkgs-review` reveals no new failures on macos 10.15
