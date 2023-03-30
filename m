@@ -1,21 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-early-access: fix build error due to warning as errors
-Date: Wed, 29 Mar 2023 12:43:11 +0000
-Message-ID: <220931.c1488533041@nixpkgs.nixlore.dev>
-In-Reply-To: <220931@nixpkgs.nixlore.dev>
-References: <220931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] haskellPackages: update stackage and hackage
+Date: Thu, 30 Mar 2023 00:52:18 +0000
+Message-ID: <220972.merged.1680137538@nixpkgs.nixlore.dev>
+In-Reply-To: <220972@nixpkgs.nixlore.dev>
+References: <220972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220931#issuecomment-1488533041
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220972
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed!
-
-Okay, so I know I suggested the patch you just used, but could you also add a short comment above the hook explaining its purpose?
-
-That way its function is clear and if upstream changes what they're doing, then it's clear when the hook can be removed
-
-Thank you!
+Merged into master as 366f8be46c25b1cb039822b2b0b054f20e53bca6.
