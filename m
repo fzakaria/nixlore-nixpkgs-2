@@ -1,32 +1,38 @@
 From: "Max Ammann" <max@maxammann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tracy: fix build on macos (fixes #223469)
-Date: Thu, 30 Mar 2023 01:49:35 +0000
-Message-ID: <223835.patch.b6ecc4fec128@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tracy: update from 0.9 to 0.9.1
+Date: Thu, 30 Mar 2023 01:49:36 +0000
+Message-ID: <223835.patch.24aff837bd92@nixpkgs.nixlore.dev>
 In-Reply-To: <223835@nixpkgs.nixlore.dev>
 References: <223835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835/commits/b6ecc4fec128fbd001ee587eb518a014b977cc95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835/commits/24aff837bd92cd9dfc5548d712c6d46ac8727413
 X-GitHub-Login: maxammann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The UniformTypeIdentifiers is required for apple SDK 11+.
-This patch fixes the build on newwer macOS versions.
 ---
- pkgs/development/tools/tracy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/tracy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
-index 00e121adc718..eca65a5c46f8 100644
+index eca65a5c46f8..b4378eef7859 100644
 --- a/pkgs/development/tools/tracy/default.nix
 +++ b/pkgs/development/tools/tracy/default.nix
-@@ -19,6 +19,7 @@ in stdenv.mkDerivation rec {
+@@ -6,13 +6,13 @@ let
+   disableLTO = stdenv.cc.isClang && stdenv.isDarwin;  # workaround issue #19098
+ in stdenv.mkDerivation rec {
+   pname = "tracy";
+-  version = "0.9";
++  version = "0.9.1";
  
-   buildInputs = [ glfw capstone ]
-     ++ lib.optionals stdenv.isDarwin [ Carbon AppKit freetype ]
-+    ++ lib.optionals (stdenv.isDarwin && lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") [ darwin.apple_sdk.frameworks.UniformTypeIdentifiers ]
-     ++ lib.optionals stdenv.isLinux [ gtk3 tbb dbus ];
+   src = fetchFromGitHub {
+     owner = "wolfpld";
+     repo = "tracy";
+     rev = "v${version}";
+-    sha256 = "sha256-cdVkY1dSag37JdbsoJp2/0QHO5G+zsftqwBVqRpMiew=";
++    sha256 = "sha256-K1lQNRS8+ju9HyKNVXtHqslrPWcPgazzTitvwkIO3P4";
+   };
  
-   env.NIX_CFLAGS_COMPILE = toString ([ ]
+   nativeBuildInputs = [ pkg-config ];
