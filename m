@@ -1,23 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
-Date: Thu, 30 Mar 2023 17:39:48 +0000
-Message-ID: <223861.rc1153585393@nixpkgs.nixlore.dev>
-In-Reply-To: <223861.rc1153153435@nixpkgs.nixlore.dev>
-References: <223861@nixpkgs.nixlore.dev> <223861.rc1153153435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Thu, 30 Mar 2023 17:40:55 +0000
+Message-ID: <223664.c1490684260@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861#discussion_r1153585393
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1490684260
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -115,8 +115,6 @@ let
->      ''
->        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
->        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-> -      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
-> -      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
+> As such, cc.cc.lib is so deep, I wouldn't expect anyone to touch it, and I wouldn't expect anyone to assume that it have any particular semantics... What could potentially be a problem is that there's a certain amount of advice on matrix and elsewhere, that suggests to just use stdenv.cc.cc.lib whenever something (usually a binary python package) complains about libstdc++
 
-Cross-compilation case is a great point! I'll spend some time today to understand how `nixpkgs` plumbs `rpath` details there and get back.
+Indeed, I have previously been a follower of such advice :) I like the idea of preemptively avoiding footguns entirely, but perhaps doing so is excessively onerous
+
+> Well, jax is still failing, I think because of cudatoolkit.cc. Honestly, we ought to unf#ck it already. We need to package openxla, and we need to force jaxlib's bazel to use our packaged version instead of one from WORKSPACE, by any means necessary. Like, cudatoolkit_cc_joined to work around bazel accessing /usr/bin/ar? Seriously?
+
+I love the idea of this change, but I don't think I can support merging something that breaks JAX since it is so central to the CUDA/ML package ecosystem. What do you think would be required to unf#ck jax?
+
+Also, perhaps we should target staging for a change this far-reaching? Wdyt?
