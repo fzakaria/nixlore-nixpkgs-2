@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] liferea: 1.14-RC2 -> 1.14-RC3
-Date: Thu, 30 Mar 2023 07:50:00 +0000
-Message-ID: <223877.patch.5b0e8625eb02@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] imagemagick: 7.1.1-0 -> 7.1.1-2
+Date: Thu, 30 Mar 2023 07:50:01 +0000
+Message-ID: <223877.patch.4382709ff709@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/5b0e8625eb026bc5c55ef4ad3c5fbc3e852f02df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/4382709ff709dc0e3097e2fa9aab19ffa16f7a2e
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d54ba96c0bd3aeef1d5400e4df83d3eafa621ae)
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-0...7.1.1-2
+(cherry picked from commit 497894e9ec454b20b1bdb65118dda637bfdb4267)
 ---
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index b96d906fc96b..362cdbbb0c30 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 4d16c69d216a..2dae244d4159 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -47,13 +47,13 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.14-RC2";
-+  version = "1.14-RC3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.1-0";
++  version = "7.1.1-2";
  
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "UTK82s+7bzL+SyT40qDsqX8KTkITTpWtR/0VY/+OpcA=";
-+    sha256 = "28xEGjzOKdrTlGF4OBEoDue9VVLrbiVgnoTKICfDp4M=";
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = finalAttrs.version;
+-    hash = "sha256-FaoiB8qnzgREaslEXRituToIbU9tK3FnvC5ptFkctjA=";
++    hash = "sha256-5B8grg05n+MkHZU76QBsrrU5Z3VZRGMRHX35HXtTbe8=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
