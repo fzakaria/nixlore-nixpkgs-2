@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 0.22.0 -> 0.23.0
-Date: Thu, 30 Mar 2023 19:39:47 +0000
-Message-ID: <223600.merged.1680205187@nixpkgs.nixlore.dev>
-In-Reply-To: <223600@nixpkgs.nixlore.dev>
-References: <223600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.redis: 4.5.1 -> 4.5.4
+Date: Thu, 30 Mar 2023 19:39:49 +0000
+Message-ID: <223831.c1490838275@nixpkgs.nixlore.dev>
+In-Reply-To: <223831@nixpkgs.nixlore.dev>
+References: <223831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223600
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223831#issuecomment-1490838275
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f95cdf44ba1a49dab1c2f57cadae44ebd0b1eec.
+This is another one of those packages we should gather some good reverse dependencies for `passthru.tests`.
