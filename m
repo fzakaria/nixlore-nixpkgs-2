@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratom: 0.6.8 -> 0.6.14
-Date: Thu, 30 Mar 2023 22:51:39 +0000
-Message-ID: <223221.merged.1680216699@nixpkgs.nixlore.dev>
-In-Reply-To: <223221@nixpkgs.nixlore.dev>
-References: <223221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: Update outstanding Gemfile to latest stable release
+Date: Thu, 30 Mar 2023 23:18:37 +0000
+Message-ID: <223205.c1491086287@nixpkgs.nixlore.dev>
+In-Reply-To: <223205@nixpkgs.nixlore.dev>
+References: <223205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223221
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223205#issuecomment-1491086287
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3926207e406659f895bc7a9b5c294a07f5c32ed2.
+Anyone up for reviewing this? I only updated the Gemfile, which should have been done with the update to 4.2.10.
