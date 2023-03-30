@@ -1,25 +1,31 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sphinx-intl
-Date: Thu, 30 Mar 2023 05:52:26 +0000
-Message-ID: <223863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: start after network-online.target
+Date: Thu, 30 Mar 2023 05:56:29 +0000
+Message-ID: <223823.rc1152767679@nixpkgs.nixlore.dev>
+In-Reply-To: <223823.patch.a180470959d4@nixpkgs.nixlore.dev>
+References: <223823@nixpkgs.nixlore.dev> <223823.patch.a180470959d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223863
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223823#discussion_r1152767679
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -147,8 +147,8 @@ in
+>  
+>      systemd.services.k3s = {
+>        description = "k3s service";
+> -      after = [ "network.service" "firewall.service" ];
+> -      wants = [ "network.service" "firewall.service" ];
+> +      after = [ "network-online.target" "firewall.service" ];
+> +      wants = [ "firewall.service" ];
 
-sphinx-intl is a utility tool that provides several features that make it easy to translate and to apply translation to Sphinx generated document. Optional: support the Transifex service for translation with Sphinx .
+```suggestion
+      wants = [ "firewall.service" "network-online.target" ];
+```
 
-**Metadata**
+`man systemd.special`
 
-* homepage URL: <https://sphinx-intl.readthedocs.io/>
-* source URL: <https://github.com/sphinx-doc/sphinx-intl>
-* license: bsd
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223863
+> Units that strictly require a configured network connection should pull in network-online.target (via a Wants= type dependency) and order themselves after it.
