@@ -1,22 +1,20 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add coqPackages.mathcomp-apery
-Date: Thu, 30 Mar 2023 11:12:30 +0000
-Message-ID: <223753.rc1153102323@nixpkgs.nixlore.dev>
-In-Reply-To: <223753.rc1152471952@nixpkgs.nixlore.dev>
-References: <223753@nixpkgs.nixlore.dev> <223753.rc1152471952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pandas-stubs: 1.5.3.230214 -> 1.5.3.230321
+Date: Thu, 30 Mar 2023 11:12:44 +0000
+Message-ID: <223899.c1490119160@nixpkgs.nixlore.dev>
+In-Reply-To: <223899@nixpkgs.nixlore.dev>
+References: <223899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223753#discussion_r1153102323
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223899#issuecomment-1490119160
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -85,6 +85,7 @@ let
->        mathcomp-zify = callPackage ../development/coq-modules/mathcomp-zify {};
->        mathcomp-algebra-tactics = callPackage ../development/coq-modules/mathcomp-algebra-tactics {};
->        mathcomp-tarjan = callPackage ../development/coq-modules/mathcomp-tarjan {};
-> +      mathcomp-apery = callPackage ../development/coq-modules/mathcomp-apery {};
+Result of `nixpkgs-review pr 223899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@vbgl : indeed, done
+  2 packages built:
+
+- openai-full
+- python310Packages.pandas-stubs
