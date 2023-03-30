@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.redis: 4.5.1 -> 4.5.4
-Date: Thu, 30 Mar 2023 19:39:49 +0000
-Message-ID: <223831.c1490838275@nixpkgs.nixlore.dev>
-In-Reply-To: <223831@nixpkgs.nixlore.dev>
-References: <223831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eggdrop: 1.9.4 -> 1.9.5
+Date: Thu, 30 Mar 2023 19:43:20 +0000
+Message-ID: <223672.merged.1680205400@nixpkgs.nixlore.dev>
+In-Reply-To: <223672@nixpkgs.nixlore.dev>
+References: <223672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223831#issuecomment-1490838275
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223672
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is another one of those packages we should gather some good reverse dependencies for `passthru.tests`.
+Merged into master as d7077b518a788e7d2a4025d45bb63db57dbf1eed.
