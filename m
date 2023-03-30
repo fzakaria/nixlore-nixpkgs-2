@@ -1,38 +1,30 @@
-From: "Todor Genov" <tgenov@gmail.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump tailscale up to 1.38.3
-Date: Thu, 30 Mar 2023 20:31:02 +0000
-Message-ID: <223957.patch.94598d1314a6@nixpkgs.nixlore.dev>
-In-Reply-To: <223957@nixpkgs.nixlore.dev>
-References: <223957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt-retrieval-plugin: init at unstable-2023-03-28
+Date: Thu, 30 Mar 2023 20:31:15 +0000
+Message-ID: <223955.rc1153757607@nixpkgs.nixlore.dev>
+In-Reply-To: <223955.patch.d01dbc1d6331@nixpkgs.nixlore.dev>
+References: <223955@nixpkgs.nixlore.dev> <223955.patch.d01dbc1d6331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223957/commits/94598d1314a650800894b392c78da52eb5997b53
-X-GitHub-Login: tgenov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223955#discussion_r1153757607
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tiktoken/default.nix b/pkgs/development/python-modules/tiktoken/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, libiconv
+> +, requests
+> +, regex
+> +, blobfile
+> +}:
+> +let
+> +  pname = "tiktoken";
+> +  version = "0.2.0";
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 998115f894c3..959ecb2f2a72 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.38.2";
-+  version = "1.38.3";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-5WNP1wVaKKTauny/dANODMCiQmyzOcWRd83RUInoCuk=";
-+    sha256 = "0jkkg0gn579vnncszpna8l388jbgbcv1lgkk6f0v2kf6l5wyg8jh";
-   };
-   vendorHash = "sha256-LIvaxSo+4LuHUk8DIZ27IaRQwaDnjW6Jwm5AEc/V95A=";
- 
+```suggestion
+  version = "0.3.3";
+```
+Is there a reason you chose an older version?
