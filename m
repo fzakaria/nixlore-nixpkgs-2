@@ -1,22 +1,15 @@
-From: "mavaa" <mavaa@users.noreply.github.com>
+From: "Zeki-Zhang" <Zeki-Zhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: Document dhcp requirement for listenAddress
-Date: Mon, 27 Mar 2023 13:28:51 +0000
-Message-ID: <214539.rc1149240325@nixpkgs.nixlore.dev>
-In-Reply-To: <214539.rc1145315531@nixpkgs.nixlore.dev>
-References: <214539@nixpkgs.nixlore.dev> <214539.rc1145315531@nixpkgs.nixlore.dev>
+Subject: Re: veusz: build failure
+Date: Thu, 30 Mar 2023 03:21:36 +0000
+Message-ID: <214079.c1489628005@nixpkgs.nixlore.dev>
+In-Reply-To: <214079@nixpkgs.nixlore.dev>
+References: <214079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214539#discussion_r1149240325
-X-GitHub-Login: mavaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214079#issuecomment-1489628005
+X-GitHub-Login: Zeki-Zhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -221,6 +221,10 @@ in
->            NOTE: this will override default listening on all local addresses and port 22.
->            NOTE: setting this option won't automatically enable given ports
->            in firewall configuration.
-> +          NOTE: If the IP address is not available at boot time, the following has
-
-Added a link, if the formatting is acceptable?
+issue still exits in unstable channel
