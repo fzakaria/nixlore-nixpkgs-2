@@ -1,42 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mailutils
-Date: Thu, 30 Mar 2023 21:23:26 +0000
-Message-ID: <223967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.redis: 4.5.1 -> 4.5.4
+Date: Thu, 30 Mar 2023 21:23:32 +0000
+Message-ID: <223831.r1365950988@nixpkgs.nixlore.dev>
+In-Reply-To: <223831@nixpkgs.nixlore.dev>
+References: <223831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223967
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223831#pullrequestreview-1365950988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. build `mailutils`
-
-### Build log
-
-https://pastebin.com/U5NEUP6k
-
-### Notify maintainers
-
-@orivej @vrthra
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[netali@satsuki:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05pre469092.9a6aabc4740`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/223967
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
