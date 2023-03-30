@@ -1,39 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] yutto: 2.0.0b20 -> 2.0.0b21
-Date: Thu, 30 Mar 2023 08:58:35 +0000
-Message-ID: <223891.patch.cfefae7ee6e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python310Packages.ypy-websocket: relax aiofiles constraint
+Date: Thu, 30 Mar 2023 08:58:36 +0000
+Message-ID: <223891.patch.540441dbc3c3@nixpkgs.nixlore.dev>
 In-Reply-To: <223891@nixpkgs.nixlore.dev>
 References: <223891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/cfefae7ee6e6b40dcc1bfe4c8d86fb4388667860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/540441dbc3c3b760263106fb6137ad9877c7ca9b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yutto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ypy-websocket/default.nix      | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/yutto/default.nix b/pkgs/tools/misc/yutto/default.nix
-index aeb0f7610921..56469e275ea4 100644
---- a/pkgs/tools/misc/yutto/default.nix
-+++ b/pkgs/tools/misc/yutto/default.nix
-@@ -9,14 +9,14 @@ with python3.pkgs;
+diff --git a/pkgs/development/python-modules/ypy-websocket/default.nix b/pkgs/development/python-modules/ypy-websocket/default.nix
+index ca5d5c695629..843c42b6283c 100644
+--- a/pkgs/development/python-modules/ypy-websocket/default.nix
++++ b/pkgs/development/python-modules/ypy-websocket/default.nix
+@@ -8,17 +8,17 @@
+ , y-py
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonRelaxDepsHook
+ , websockets
+ }:
  
- buildPythonApplication rec {
-   pname = "yutto";
--  version = "2.0.0b20";
-+  version = "2.0.0b21";
-   format = "pyproject";
+ buildPythonPackage rec {
+   pname = "ypy-websocket";
+   version = "0.8.4";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9tYc8MlKZ1pzuGMipy827RoUJkU+C6UQz/Cex48UhLQ=";
-+    hash = "sha256-x1ncWaNZ0MQ4hYCGnfwR4pU0Hp1IgiruxU8HMFL9dnk=";
+-  format = "pyproject";
+-
+   src = fetchFromGitHub {
+     owner = "y-crdt";
+     repo = "ypy-websocket";
+@@ -26,8 +26,13 @@ buildPythonPackage rec {
+     hash = "sha256-jl2ciIA3enJRfPgcu96MZN+BmNL+bBet54AFDBy3seY=";
    };
  
++  pythonRelaxDeps = [
++    "aiofiles"
++  ];
++
    nativeBuildInputs = [
+     hatchling
++    pythonRelaxDepsHook
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -36,7 +41,9 @@ buildPythonPackage rec {
+     y-py
+   ];
+ 
+-  pythonImportsCheck = [ "ypy_websocket" ];
++  pythonImportsCheck = [
++    "ypy_websocket"
++  ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -50,7 +57,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/y-crdt/ypy-websocket/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/y-crdt/ypy-websocket/blob/${version}/CHANGELOG.md";
+     description = "WebSocket Connector for Ypy";
+     homepage = "https://github.com/y-crdt/ypy-websocket";
+     license = lib.licenses.mit;
