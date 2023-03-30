@@ -1,136 +1,30 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
-Date: Thu, 30 Mar 2023 18:44:23 +0000
-Message-ID: <223939.c1490760355@nixpkgs.nixlore.dev>
-In-Reply-To: <223939@nixpkgs.nixlore.dev>
-References: <223939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Thu, 30 Mar 2023 18:50:14 +0000
+Message-ID: <223664.c1490771288@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#issuecomment-1490760355
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1490771288
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> JAX has been failing on master for quite some time now, last time I checked was 2 days ago: https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/3696
+It's just that I was hoping this PR would fix jax as well. My hypothesis is that it didn't because we use cudatoolkit.cc. I couldn't verify this, because I still needed to somehow keep bintools and cc together for bazel
 
-  5 packages failed to build:
+ah yes, those failures are a PITA! However, they should be fixed by https://github.com/NixOS/nixpkgs/pull/219778 which i'm hoping to get merged tomorrow. Maybe that will fix JAX 🤞
 
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+> I'm absolutely with you on this one. Only that in this case I feel we'd have to touch some internals of Nix, which would likely mean creating a new footgun
 
-  110 packages built:
+Mmm gotcha, I didn't realize this would require Nix-internals meddling...
 
-- bottles
-- bottles-unwrapped
-- bumblebee
-- gl-gsync-demo
-- gwe
-- heroic
-- linuxKernel.packages.linux_4_14.nvidia_x11
-- linuxKernel.packages.linux_4_14.nvidia_x11.bin
-- linuxKernel.packages.linux_4_14.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_14.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_14.nvidia_x11_beta_open
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_4_19.nvidia_x11
-- linuxKernel.packages.linux_4_19.nvidia_x11.bin
-- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_10.nvidia_x11
-- linuxKernel.packages.linux_5_10.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11
-- linuxKernel.packages.linux_5_15.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_4.nvidia_x11
-- linuxKernel.packages.linux_5_4.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11
-- linuxKernel.packages.linux_6_1.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11)
-- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_6_2.nvidia_x11
-- linuxKernel.packages.linux_6_2.nvidia_x11.bin
-- linuxKernel.packages.linux_6_2.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_2.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_2.nvidia_x11_beta_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_libre.nvidia_x11
-- linuxKernel.packages.linux_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11
-- linuxKernel.packages.linux_lqx.nvidia_x11.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.bin
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.firmware
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.lib32
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11
-- linuxKernel.packages.linux_zen.nvidia_x11.bin
-- linuxKernel.packages.linux_zen.nvidia_x11.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
-- mangohud
-- mangohud.doc
-- mangohud.man
-- monitor
-- nvfancontrol
-- primus
-- psensor
-- xpraWithNvenc
-- xpraWithNvenc.dist
+> Again, I apologize for the language (although I had rather got it out and apologized, than kept it).
+I think we need to vendor all of its dependencies. And all dependencies of tensorflow. And those of pytorch.
+Everything jax and tf got in their WORKSPACEs, and everything pytorch got in submodules.
+We need to vendor them, and we need to force our builds to use our vendored dependencies.
+That almost certainly means working with upstream and hoping they accept our changes, because right now it's almost impossible to re-gain the control that their bazels and setup.py's take
+
+Oh no apologies necessary -- i thought it was funny! Yeah, this would be an ideal scenario... Perhaps one day we can get there haha
