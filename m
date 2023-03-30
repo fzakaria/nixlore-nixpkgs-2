@@ -1,15 +1,23 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: init at 1.48.9
-Date: Thu, 30 Mar 2023 15:01:09 +0000
-Message-ID: <223495.c1490461623@nixpkgs.nixlore.dev>
-In-Reply-To: <223495@nixpkgs.nixlore.dev>
-References: <223495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] cross fixes
+Date: Thu, 30 Mar 2023 15:38:19 +0000
+Message-ID: <223142.rc1153450054@nixpkgs.nixlore.dev>
+In-Reply-To: <223142.rc1148687272@nixpkgs.nixlore.dev>
+References: <223142@nixpkgs.nixlore.dev> <223142.rc1148687272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495#issuecomment-1490461623
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142#discussion_r1153450054
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noted, will do in the next update.
+> diff --git a/pkgs/development/libraries/gmime/2.nix b/pkgs/development/libraries/gmime/2.nix
+> @@ -24,6 +26,10 @@ stdenv.mkDerivation rec {
+>        --replace /bin/mkdir mkdir
+>    '';
+>  
+> +  preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+> +    cp ${if stdenv.hostPlatform.isMusl then ./musl-iconv-detect.h else ./iconv-detect.h} ./iconv-detect.h
+
+there's no special emulator for musl so it won't work
