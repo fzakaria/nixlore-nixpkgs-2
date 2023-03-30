@@ -1,45 +1,42 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] lua_5_3_compat, lua_5_4_compat: set LUA_COMPAT_5_x as LUA_COMPAT_ALL was removed
-Date: Thu, 30 Mar 2023 07:50:16 +0000
-Message-ID: <223877.patch.284d59a5189b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] maddy: 0.6.2 -> 0.6.3
+Date: Thu, 30 Mar 2023 07:50:17 +0000
+Message-ID: <223877.patch.61bc76c9f709@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/284d59a5189b12c51d6ceb75352da88c584b1813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/61bc76c9f709264f35793e0b8e6249add2ea154b
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes NixOS#218227
+Fixes CVE-2023-27582 (CRITICAL).
 
-(cherry picked from commit 0f7886405d11f6f051bbdbc2180c95c80edd4e2a)
+https://github.com/foxcpp/maddy/releases/tag/v0.6.3
+(cherry picked from commit b638c8689b22ae30f49d01e9e55b5a2de684ebfb)
 ---
- pkgs/development/interpreters/lua-5/interpreter.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/servers/maddy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index c265785b8d85..5534ecad249d 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -32,6 +32,10 @@ plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux
-        else if stdenv.hostPlatform.isBSD then "bsd"
-        else if stdenv.hostPlatform.isUnix then "posix"
-        else "generic";
-+
-+compatFlags = if (lib.versionOlder self.luaversion "5.3") then " -DLUA_COMPAT_ALL"
-+              else if (lib.versionOlder self.luaversion "5.4") then " -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2"
-+              else " -DLUA_COMPAT_5_3";
- in
+diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
+index 6ea212840971..56679279bcb9 100644
+--- a/pkgs/servers/maddy/default.nix
++++ b/pkgs/servers/maddy/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-@@ -89,7 +93,7 @@ stdenv.mkDerivation rec {
-   configurePhase = ''
-     runHook preConfigure
+ buildGoModule rec {
+   pname = "maddy";
+-  version = "0.6.2";
++  version = "0.6.3";
  
--    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat " -DLUA_COMPAT_ALL"} $(${
-+    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat compatFlags} $(${
-       if lib.versionAtLeast luaversion "5.2" then "SYSCFLAGS" else "MYCFLAGS"})' )
-     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
+   src = fetchFromGitHub {
+     owner = "foxcpp";
+     repo = "maddy";
+     rev = "v${version}";
+-    sha256 = "sha256-DBSqC4EteESYb6RbC2xyS+6YczGviWYnyMz7QvCO3Uc=";
++    sha256 = "sha256-vf+jkXerdwvQhtyiOObBRxh8sYMEcgXC5vNzm5wquBs=";
+   };
  
+   vendorSha256 = "sha256-10cLNl9jWYX8XIKQkCxJ+/ymZC1YJRHUJWZQhq7zeV4=";
