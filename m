@@ -1,63 +1,92 @@
-From: "Elias Naur" <mail@eliasnaur.com>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: remove the NIX_LIB*_IN_SELF_RPATH environment variables
-Date: Thu, 30 Mar 2023 05:28:00 +0000
-Message-ID: <223861.patch.88fd6601d81d@nixpkgs.nixlore.dev>
-In-Reply-To: <223861@nixpkgs.nixlore.dev>
-References: <223861@nixpkgs.nixlore.dev>
+Subject: tblite-python is not importable / pkgconfig for mtclib, s-dftd3, dftd4
+Date: Thu, 30 Mar 2023 05:34:09 +0000
+Message-ID: <223862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861/commits/88fd6601d81da77eb9792b7aeceb1db95365ec89
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223862
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NIX_LIB64|32_IN_SELF_RPATH environment variables control whether
-to add lib64 and lib32 to rpaths. However, they're set depending
-on the build paltform, not the target platform and thus their values
-are incorrect for for cross-builds.
+### Describe the bug
+tblite is unusable in python at the moment, failing with
+```
+Traceback (most recent call last):
+  File "/nix/store/pzbm5ci2h0qlnrzkqxhdm9f0vwr5kal6-python3.10-tblite-0.3.0/lib/python3.10/site-packages/tblite/library.py", line 28, in <module>
+    from ._libtblite import ffi, lib
+ImportError: /nix/store/pzbm5ci2h0qlnrzkqxhdm9f0vwr5kal6-python3.10-tblite-0.3.0/lib/python3.10/site-packages/tblite/_libtblite.cpython-310-x86_64-linux-gnu.so: undefined symbol: __dftd3_model_MOD___vtab_dftd3_model_D3_model
 
-On the other hand, setting them according to the build platform introduce
-pointless differences in build outputs; see #221350 for details.
+During handling of the above exception, another exception occurred:
 
-This change fixes the issues by boldly removes the NIX_LIB*_IN_SELF_RPATH
-facility altogether, in the hope that it is no longer necessary. They
-were introduced in 2009, long before nixpkgs had good support for
-cross-builds.
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/pzbm5ci2h0qlnrzkqxhdm9f0vwr5kal6-python3.10-tblite-0.3.0/lib/python3.10/site-packages/tblite/interface.py", line 26, in <module>
+    from . import library
+  File "/nix/store/pzbm5ci2h0qlnrzkqxhdm9f0vwr5kal6-python3.10-tblite-0.3.0/lib/python3.10/site-packages/tblite/library.py", line 30, in <module>
+    raise ImportError("tblite C extension unimportable, cannot use C-API")
+ImportError: tblite C extension unimportable, cannot use C-API
+```
+I think this is due to incorrect pkgconfig setups - look at
+https://github.com/NixOS/nixpkgs/blob/e608c90a1cf381dde6ac9e0f085337150f2af3e2/pkgs/development/libraries/toml-f/default.nix#L26
 
-Fixes #221350
+which is correct and outputs
+```
+prefix=/nix/store/8irr24ds1c3r08wclk11gpxp3c7f0p7w-toml-f-0.3.1
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: toml-f
+Description: A TOML parser implementation for data serialization and deserialization in Fortran
+Version: 0.3.1
+Libs: -L${libdir} -ltoml-f
+Cflags: -I${includedir} -I${includedir}/toml-f/GNU-12.2.0
+
+```
+vs
+
+https://github.com/NixOS/nixpkgs/blob/e608c90a1cf381dde6ac9e0f085337150f2af3e2/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix#L27
+which is missing the trailing `/`
+
+Which results in a pkgconfig of
+```
+prefix=
+libdir=${prefix}//lib
+includedir=${prefix}//include
+
+Name: mctc-lib
+Description: Modular computation tool chain
+Requires: 
+Version: 0.3.1
+Libs: -L${libdir} -lmctc-lib
+Cflags: -I${includedir} -I${includedir}/mctc-lib/GNU-12.2.0
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a nix environment with python3Packages.tblite
+2. In the python interpreter, run `import tblite.interface as tb`
+3. See failure
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@sheepforce
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
 ---
- pkgs/stdenv/generic/setup.sh  | 6 ------
- pkgs/stdenv/linux/default.nix | 2 --
- 2 files changed, 8 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 734abb890c24..1861b044a394 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -311,12 +311,6 @@ _accumFlagsArray() {
- _addRpathPrefix() {
-     if [ "${NIX_NO_SELF_RPATH:-0}" != 1 ]; then
-         export NIX_LDFLAGS="-rpath $1/lib ${NIX_LDFLAGS-}"
--        if [ -n "${NIX_LIB64_IN_SELF_RPATH:-}" ]; then
--            export NIX_LDFLAGS="-rpath $1/lib64 ${NIX_LDFLAGS-}"
--        fi
--        if [ -n "${NIX_LIB32_IN_SELF_RPATH:-}" ]; then
--            export NIX_LDFLAGS="-rpath $1/lib32 ${NIX_LDFLAGS-}"
--        fi
-     fi
- }
- 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 51f217f03b27..10a374a213a0 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -115,8 +115,6 @@ let
-     ''
-       export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
-       export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
--      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
--      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
-     '';
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/223862
