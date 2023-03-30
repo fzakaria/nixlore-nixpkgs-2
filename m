@@ -1,38 +1,17 @@
 From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prismlauncher: add support for GameMode
-Date: Thu, 30 Mar 2023 14:57:03 +0000
-Message-ID: <223908.rc1153393921@nixpkgs.nixlore.dev>
-In-Reply-To: <223908.patch.86361b5767e6@nixpkgs.nixlore.dev>
-References: <223908@nixpkgs.nixlore.dev> <223908.patch.86361b5767e6@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2023 14:57:45 +0000
+Message-ID: <223908.r1365255959@nixpkgs.nixlore.dev>
+In-Reply-To: <223908@nixpkgs.nixlore.dev>
+References: <223908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223908#discussion_r1153393921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223908#pullrequestreview-1365255959
 X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -77,6 +79,7 @@ stdenv.mkDerivation rec {
->            libGL
->            glfw
->            openal
-> +          gamemode.lib
->            stdenv.cc.cc.lib
->          ];
+Generally good, it might be nice to add an option for this so we can avoid pulling in gamemode for people who don't use it (see suggestions). I think if we do that we should default to true so that it works OOTB for people who do need gamemode support
 
-(can't use a suggestion because the brackets are required and go outside the changed hunk)
-```nix
-        lib.makeLibraryPath ([
-          libX11
-          libXext
-          libXcursor
-          libXrandr
-          libXxf86vm
-          libpulseaudio
-          libGL
-          glfw
-          openal
-          stdenv.cc.cc.lib
-        ] ++ lib.optional enableGamemode gamemode.lib);
-```
+Otherwise good to go
