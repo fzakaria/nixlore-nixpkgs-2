@@ -1,27 +1,19 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Thu, 30 Mar 2023 12:56:17 +0000
-Message-ID: <223317.rc1153223790@nixpkgs.nixlore.dev>
-In-Reply-To: <223317.rc1150784828@nixpkgs.nixlore.dev>
-References: <223317@nixpkgs.nixlore.dev> <223317.rc1150784828@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2023 13:03:13 +0000
+Message-ID: <223317.c1490267571@nixpkgs.nixlore.dev>
+In-Reply-To: <223317@nixpkgs.nixlore.dev>
+References: <223317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1153223790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#issuecomment-1490267571
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
-> @@ -15,29 +17,42 @@ stdenv.mkDerivation rec {
-> [...]
-> -      (lib.versionAtLeast jre.version "17")
-> -      "--add-opens=java.base/java.util.jar=ALL-UNNAMED";
-> +
-> +  javaWrapperArgs =
-> +    []
-> +    ++ (lib.optional (lib.versionAtLeast jre.version "17") [
-> +      ""
-> +    ]);
+Result of `nixpkgs-review pr 223317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oops
+  1 package built:
+
+- abcl
