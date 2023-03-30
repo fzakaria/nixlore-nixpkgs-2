@@ -1,42 +1,43 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/45] stack: make sure to pin the hpack version to 0.35.0 to match upstream
-Date: Thu, 30 Mar 2023 00:57:09 +0000
-Message-ID: <223827.patch.cbc30e4bbc34@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/45] tamarin-prover: Allow compiling with maude-3.3
+Date: Thu, 30 Mar 2023 00:57:10 +0000
+Message-ID: <223827.patch.bd54a9047d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <223827@nixpkgs.nixlore.dev>
 References: <223827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827/commits/cbc30e4bbc341f1538bc87d7016cacd22eaede2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827/commits/bd54a9047d7d36463aa3ccfd29d28b848a67dc4d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix        | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../science/logic/tamarin-prover/default.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7f8a77fe5784..bcac42b6499f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1157,7 +1157,18 @@ self: super: {
-       jailbreak = assert drv.version == "1.0.9" && drv.revision == "1"; true;
-     }) super.dhall-nixpkgs);
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
+index 50824ab3c0c2..8e883374066d 100644
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
++++ b/pkgs/applications/science/logic/tamarin-prover/default.nix
+@@ -1,4 +1,4 @@
+-{ haskellPackages, mkDerivation, fetchFromGitHub, lib, stdenv
++{ haskellPackages, mkDerivation, fetchFromGitHub, fetchpatch, lib, stdenv
+ # the following are non-haskell dependencies
+ , makeWrapper, which, maude, graphviz, glibcLocales
+ }:
+@@ -67,6 +67,14 @@ mkDerivation (common "tamarin-prover" src // {
+   isLibrary = false;
+   isExecutable = true;
  
--  stack = self.generateOptparseApplicativeCompletions [ "stack" ] super.stack;
-+  stack =
-+    self.generateOptparseApplicativeCompletions
-+      [ "stack" ]
-+      (super.stack.override {
-+        # stack needs to use an exact hpack version.  When changing or removing
-+        # this override, double-check the upstream stack release to confirm
-+        # that we are using the correct hpack version. See
-+        # https://github.com/NixOS/nixpkgs/issues/223390 for more information.
-+        #
-+        # hpack tests fail because of https://github.com/sol/hpack/issues/528
-+        hpack = dontCheck self.hpack_0_35_0;
-+      });
- 
-   # Too strict version bound on hashable-time.
-   # Tests require newer package version.
++  patches = [
++    # Backport of https://github.com/tamarin-prover/tamarin-prover/pull/536 to 1.6.1
++    (fetchpatch {
++      url = "https://github.com/tamarin-prover/tamarin-prover/commit/95fbace0c5cbea57b5f320f6bb4d0387a4beab8d.patch";
++      sha256 = "sha256-Wjf7C208kcskEN1op//HQZnhoZopKQS42JvE8kV5NhI=";
++    })
++  ];
++
+   # strip out unneeded deps manually
+   doHaddock = false;
+   enableSharedExecutables = false;
