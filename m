@@ -1,34 +1,31 @@
-From: "TheSola10" <me@thesola.io>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] dduper: Updated btrfs patch
-Date: Thu, 30 Mar 2023 07:50:45 +0000
-Message-ID: <223877.patch.d937a7493745@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] cachix: disable tests for fsnotify override
+Date: Thu, 30 Mar 2023 07:50:46 +0000
+Message-ID: <223877.patch.471bad828cbe@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/d937a7493745f5720bf149b6e2d1f0aea86e3ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/471bad828cbee5b4ad973f82ec799d56ef7293a5
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #220681
 ---
- pkgs/tools/filesystems/dduper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
-index e7eecbf766ee..dc47342402a0 100644
---- a/pkgs/tools/filesystems/dduper/default.nix
-+++ b/pkgs/tools/filesystems/dduper/default.nix
-@@ -5,8 +5,8 @@ let
-     patches = [
-       (fetchpatch {
-         name = "0001-Print-csum-for-a-given-file-on-stdout.patch";
--        url = "https://raw.githubusercontent.com/Lakshmipathi/dduper/f45d04854a40cb52ae0e6736916d5955cb68b8ee/patch/btrfs-progs-v5.12.1/0001-Print-csum-for-a-given-file-on-stdout.patch";
--        sha256 = "0c7dd44q2ww6k9nk5dh6m0f0wbd8x84vb2m61fk6a44nsv2fwz1x";
-+        url = "https://raw.githubusercontent.com/Lakshmipathi/dduper/5416ebd5b98ed0b1e463fc088408770e51a74f9c/patch/btrfs-progs-v5.18/0001-Print-csum-for-a-given-file-on-stdout.patch";
-+        sha256 = "sha256-SnDiIAI/TInhAZqK+8RGDwF8ikcAHWueYaygNBO8dAc=";
-       })
-     ];
-   });
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f0d6c5842140..6ffcbbe3e732 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -925,7 +925,7 @@ self: super: builtins.intersectAttrs super {
+       rev = "v1.3.1";
+       sha256 = "sha256-fYQrAgxEMdtMAYadff9Hg4MAh0PSfGPiYw5Z4BrvgFU=";
+     };
+-    buildDepends = [ self.conduit-zstd self.conduit-concurrent-map self.fsnotify_0_4_1_0 hnix-store-core_0_6_1_0 ];
++    buildDepends = [ self.conduit-zstd self.conduit-concurrent-map (dontCheck self.fsnotify_0_4_1_0) hnix-store-core_0_6_1_0 ];
+     postUnpack = "sourceRoot=$sourceRoot/cachix";
+     postPatch = ''
+       sed -i 's/1.3/1.3.1/' cachix.cabal
