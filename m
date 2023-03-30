@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 30 Mar 2023 19:36:02 +0000
-Message-ID: <223664.c1490833514@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.3.0 -> 1.3.1
+Date: Thu, 30 Mar 2023 19:37:04 +0000
+Message-ID: <223935.r1365806257@nixpkgs.nixlore.dev>
+In-Reply-To: <223935@nixpkgs.nixlore.dev>
+References: <223935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1490833514
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223935#pullrequestreview-1365806257
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, they should be fixed by https://github.com/NixOS/nixpkgs/pull/219778 which i'm hoping to get merged tomorrow. Maybe that will fix JAX crossed_fingers
+Approved.
 
-As far as I can see, it's a different failure. The one observed in hercules logs is a libstdc++ mismatch on `x86_64-linux` with `cudaSupport=true`. The linked PR addresses aarch64-darwin/M1?
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
