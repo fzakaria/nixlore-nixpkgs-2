@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbreakouthd: 1.1.1 -> 1.1.2
-Date: Thu, 30 Mar 2023 19:58:02 +0000
-Message-ID: <223784.merged.1680206282@nixpkgs.nixlore.dev>
-In-Reply-To: <223784@nixpkgs.nixlore.dev>
-References: <223784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Thu, 30 Mar 2023 19:58:32 +0000
+Message-ID: <223926.c1490865632@nixpkgs.nixlore.dev>
+In-Reply-To: <223926@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#issuecomment-1490865632
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e9d5bfe824ce81d30959c0e6c8321cc8e0c8b15.
+Result of `nixpkgs-review pr 223926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- coder
+
+  2 packages built:
+
+- terraform
+- terraform_plugins_test
