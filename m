@@ -1,18 +1,15 @@
-From: "yipengsun" <yipengsun@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.26.10 -> 6.28.06
-Date: Wed, 29 Mar 2023 20:59:01 +0000
-Message-ID: <215187.c1489311890@nixpkgs.nixlore.dev>
-In-Reply-To: <215187@nixpkgs.nixlore.dev>
-References: <215187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Foundationdb: package 7.1.26
+Date: Thu, 30 Mar 2023 08:37:32 +0000
+Message-ID: <215336.c1489915128@nixpkgs.nixlore.dev>
+In-Reply-To: <215336@nixpkgs.nixlore.dev>
+References: <215336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215187#issuecomment-1489311890
-X-GitHub-Login: yipengsun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215336#issuecomment-1489915128
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a recent slide: 
-[RooFit LHCb 2023.pdf](https://github.com/NixOS/nixpkgs/files/11105462/RooFit.LHCb.2023.pdf)
-
-It looks to me that there might be significant performance gains in ROOT 6.30, and that might be released soon.
+I can confirm that this PR works, I'm using the resulting foundationdb71 as we speak.  What remains to be done to make this not a draft?
