@@ -1,39 +1,38 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: 6.0.22 -> 6.0.23
-Date: Thu, 30 Mar 2023 21:36:25 +0000
-Message-ID: <223969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: 6.0.22 -> 6.0.23
+Date: Thu, 30 Mar 2023 21:36:26 +0000
+Message-ID: <223969.patch.ef518da0c38a@nixpkgs.nixlore.dev>
+In-Reply-To: <223969@nixpkgs.nixlore.dev>
+References: <223969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223969/commits/ef518da0c38af4356adc4164a5fd57849e1bcef7
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- release on GitHub: https://github.com/zotero/zotero/releases/tag/6.0.23
-- changelog: https://www.zotero.org/support/changelog#changes_in_6023_march_13_2023
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/zotero/zotero/releases/tag/6.0.23
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223969
-base-commit: c47370e2cc335cb987577ff5fa26c9f29cc7774e
+ pkgs/applications/office/zotero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index f16e4cf146c6..2c18ce6b004c 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -41,12 +41,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zotero";
+-  version = "6.0.22";
++  version = "6.0.23";
+ 
+   src = fetchurl {
+     url =
+       "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
+-    sha256 = "sha256-OXlX4E5C6UEDR3+fDYB3O5isO8vABpd6hvrq+4kZ1iA=";
++    hash = "sha256-DPuUSEhZM6gRO82eXalf1ucDBQh2KvTBwOPjR5DEsqM=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
