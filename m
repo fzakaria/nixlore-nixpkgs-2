@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: 6.19.0 -> 6.19.1
-Date: Thu, 30 Mar 2023 10:09:36 +0000
-Message-ID: <223850.merged.1680170976@nixpkgs.nixlore.dev>
-In-Reply-To: <223850@nixpkgs.nixlore.dev>
-References: <223850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.5.10 -> 4.5.13
+Date: Thu, 30 Mar 2023 10:10:23 +0000
+Message-ID: <223798.c1490042855@nixpkgs.nixlore.dev>
+In-Reply-To: <223798@nixpkgs.nixlore.dev>
+References: <223798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223798#issuecomment-1490042855
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab5f00a41298e13bb321338e1909fb13e6e5b0d.
+Result of `nixpkgs-review pr 223798` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unciv
