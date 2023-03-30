@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: 8.2212.0 -> 8.2302.0
-Date: Thu, 30 Mar 2023 06:43:13 +0000
-Message-ID: <223869.patch.1480c69b767c@nixpkgs.nixlore.dev>
-In-Reply-To: <223869@nixpkgs.nixlore.dev>
-References: <223869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
+Date: Thu, 30 Mar 2023 06:44:20 +0000
+Message-ID: <223749.rc1152801781@nixpkgs.nixlore.dev>
+In-Reply-To: <223749.patch.a14d424d8512@nixpkgs.nixlore.dev>
+References: <223749@nixpkgs.nixlore.dev> <223749.patch.a14d424d8512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223869/commits/1480c69b767c499101068186bc755d214404d215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#discussion_r1152801781
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/rsyslog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/wgautomesh/default.nix b/pkgs/tools/networking/wgautomesh/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-DGDVjQ4fr4/F1RE0qVc5CWcXrrCEswCF7rQQwlKzMPA=";
+> +
+> +  meta = with lib; {
+> +    description = "A simple utility to help configure a full-mesh wireguard network";
+> +    homepage = "https://git.deuxfleurs.fr/Deuxfleurs/wgautomesh";
+> +    license = licenses.agpl3;
 
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index 859f66990c56..7440047797a9 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -62,11 +62,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rsyslog";
--  version = "8.2212.0";
-+  version = "8.2302.0";
- 
-   src = fetchurl {
-     url = "https://www.rsyslog.com/files/download/rsyslog/${pname}-${version}.tar.gz";
--    hash = "sha256-U7Wahy49xzhM3BSavpdEkWd29wV9kF899nItLrGwTzU=";
-+    hash = "sha256-JUFfhbZiYVzjyDB31TdYAp6HQ8tZKQRL/TVk49Ymo7k=";
-   };
- 
-   nativeBuildInputs = [
+`agpl3Only` or `agpl3Plus` is preferred.
