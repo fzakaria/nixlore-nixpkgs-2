@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.37.4 -> 0.37.5
-Date: Thu, 30 Mar 2023 10:38:49 +0000
-Message-ID: <223888.merged.1680172729@nixpkgs.nixlore.dev>
-In-Reply-To: <223888@nixpkgs.nixlore.dev>
-References: <223888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix: python3Packages.tblite by fixing the fortan deps pkgconfig and adding a patch to include multicharge to meson deps
+Date: Thu, 30 Mar 2023 10:38:53 +0000
+Message-ID: <223883.c1490077098@nixpkgs.nixlore.dev>
+In-Reply-To: <223883@nixpkgs.nixlore.dev>
+References: <223883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223888
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223883#issuecomment-1490077098
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a78690775b36b1d6d1b8911eb741005d96fbd08c.
+> Done, I hope :)
+
+Ah, not exactly, I am afraid :grimacing:  Now its one commit for all packages, instead of one per package. Sorry for the trouble :confused: 
+Basically something like such a list of commits
+
+  * dftd4: fix pkg-config
+  * mctc-lib: fix pkg-config
+  * mstore: fix pkg-config
+  * multicharge: fix pkg-config
+  * simple-dftd3: fix pkg-config
+  * tblite: fix python module
+
+If you wish I could also do this, if you allow me to push to your branch in the PR settings, [see here](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork)
+
+@markuskowa could you merge this when done?
