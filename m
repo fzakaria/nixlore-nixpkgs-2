@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages.apps.previewgenerator: init at 5.2.1
-Date: Thu, 30 Mar 2023 10:40:14 +0000
-Message-ID: <223785.r1364827242@nixpkgs.nixlore.dev>
-In-Reply-To: <223785@nixpkgs.nixlore.dev>
-References: <223785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: remove crypt
+Date: Thu, 30 Mar 2023 10:46:17 +0000
+Message-ID: <223895.c1490085636@nixpkgs.nixlore.dev>
+In-Reply-To: <223895@nixpkgs.nixlore.dev>
+References: <223895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223785#pullrequestreview-1364827242
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223895#issuecomment-1490085636
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+We do have `libxcrypt-legacy`, which ships with all algorithms, if another workaround is required for the time being.
