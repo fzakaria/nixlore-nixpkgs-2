@@ -1,27 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Thu, 30 Mar 2023 18:49:08 +0000
-Message-ID: <219778.rc1153662450@nixpkgs.nixlore.dev>
-In-Reply-To: <219778.rc1153629069@nixpkgs.nixlore.dev>
-References: <219778@nixpkgs.nixlore.dev> <219778.rc1153629069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: change `acmeCA` default to `null`, omit empty `bind` directive
+Date: Thu, 30 Mar 2023 21:42:31 +0000
+Message-ID: <219791.rc1153815691@nixpkgs.nixlore.dev>
+In-Reply-To: <219791.rc1136770656@nixpkgs.nixlore.dev>
+References: <219791@nixpkgs.nixlore.dev> <219791.rc1136770656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1153662450
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219791#discussion_r1153815691
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -231,16 +232,17 @@ let
-> [...]
-> -        if cudaSupport then
-> -          "sha256-n8wo+hD9ZYO1SsJKgyJzUmjRlsz45WT6tt5ZLleGvGY="
-> -        else {
-> -          x86_64-linux = "sha256-A0A18kxgGNGHNQ67ZPUzh3Yq2LEcRV7CqR9EfP80NQk=";
-> -          aarch64-linux = "sha256-mU2jzuDu89jVmaG/M5bA3jSd7n7lDi+h8sdhs1z8p1A=";
-> -          x86_64-darwin = "sha256-9nNTpetvjyipD/l8vKlregl1j/OnZKAcOCoZQeRBvts=";
-> -          aarch64-darwin = "sha256-dOGUsdFImeOLcZ3VtgrNnd8A/HgIs/LYuH9GQV7A+78=";
-> -        }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -245,15 +245,22 @@ in
+>      };
+>  
+>      acmeCA = mkOption {
+> -      default = "https://acme-v02.api.letsencrypt.org/directory";
+> +      default = null;
+>        example = "https://acme-staging-v02.api.letsencrypt.org/directory";
 
-yessir!! s/o to @uri-canva !
+@SuperSandro2000 can you please share what you had in mind?
