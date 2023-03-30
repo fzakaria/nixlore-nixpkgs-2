@@ -1,30 +1,15 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt-retrieval-plugin: init at unstable-2023-03-28
-Date: Thu, 30 Mar 2023 20:31:15 +0000
-Message-ID: <223955.rc1153757607@nixpkgs.nixlore.dev>
-In-Reply-To: <223955.patch.d01dbc1d6331@nixpkgs.nixlore.dev>
-References: <223955@nixpkgs.nixlore.dev> <223955.patch.d01dbc1d6331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/bigzilla: update information
+Date: Thu, 30 Mar 2023 20:32:16 +0000
+Message-ID: <223918.merged.1680208336@nixpkgs.nixlore.dev>
+In-Reply-To: <223918@nixpkgs.nixlore.dev>
+References: <223918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223955#discussion_r1153757607
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223918
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tiktoken/default.nix b/pkgs/development/python-modules/tiktoken/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +, libiconv
-> +, requests
-> +, regex
-> +, blobfile
-> +}:
-> +let
-> +  pname = "tiktoken";
-> +  version = "0.2.0";
-
-```suggestion
-  version = "0.3.3";
-```
-Is there a reason you chose an older version?
+Merged into master as 8cac5284f0b754e2ec1168f067247dbfd3c68e4d.
