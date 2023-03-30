@@ -1,15 +1,17 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Thu, 30 Mar 2023 22:21:23 +0000
-Message-ID: <223932.c1491043171@nixpkgs.nixlore.dev>
-In-Reply-To: <223932@nixpkgs.nixlore.dev>
-References: <223932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "terraform: add completion"
+Date: Thu, 30 Mar 2023 22:21:31 +0000
+Message-ID: <223973.r1366014701@nixpkgs.nixlore.dev>
+In-Reply-To: <223973@nixpkgs.nixlore.dev>
+References: <223973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1491043171
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223973#pullrequestreview-1366014701
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another question: does `local-fs.target` complete after network file systems? What if a home directory is on nfs?
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
