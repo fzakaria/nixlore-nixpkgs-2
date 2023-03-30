@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
-Date: Thu, 30 Mar 2023 15:31:47 +0000
-Message-ID: <222604.c1490510166@nixpkgs.nixlore.dev>
-In-Reply-To: <222604@nixpkgs.nixlore.dev>
-References: <222604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: switch to fork
+Date: Thu, 30 Mar 2023 15:52:40 +0000
+Message-ID: <222728.merged.1680191560@nixpkgs.nixlore.dev>
+In-Reply-To: <222728@nixpkgs.nixlore.dev>
+References: <222728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1490510166
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222728
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can backport new versions into the stable release to allow in-release upgrades, without updating the default. Would that help? That would be preferable to keeping old versions around.
+Merged into master as 5f6b338fb04b092b76714af770705077ee58bdd0.
