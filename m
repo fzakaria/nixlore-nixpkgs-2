@@ -1,31 +1,38 @@
-From: "wzy" <32936898+Freed-Wu@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix wrong URL of fetchPypi
-Date: Thu, 30 Mar 2023 07:48:40 +0000
-Message-ID: <223876.patch.47a3debeb08b@nixpkgs.nixlore.dev>
-In-Reply-To: <223876@nixpkgs.nixlore.dev>
-References: <223876@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Visidata
+Date: Thu, 30 Mar 2023 07:49:18 +0000
+Message-ID: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223876/commits/47a3debeb08bcf13a5756905acaac532e0098f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchpypi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/fetchpypi/default.nix b/pkgs/build-support/fetchpypi/default.nix
-index ebd277cd2bdf..27e63b1954e0 100644
---- a/pkgs/build-support/fetchpypi/default.nix
-+++ b/pkgs/build-support/fetchpypi/default.nix
-@@ -8,7 +8,7 @@ let
-     computeWheelUrl = {pname, version, dist ? "py2.py3", python ? "py2.py3", abi ? "none", platform ? "any"}:
-     # Fetch a wheel. By default we fetch an universal wheel.
-     # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
--      "https://files.pythonhosted.org/packages/${dist}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
-+      "https://files.pythonhosted.org/packages/${dist}/${builtins.substring 0 1 pname}/${pname}/${builtins.replaceStrings ["-"] ["_"] pname}-${version}-${python}-${abi}-${platform}.whl";
- 
-     computeSourceUrl = {pname, version, extension ? "tar.gz"}:
-     # Fetch a source tarball.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223877
+base-commit: b9ddecedfa9c08c44b8ea2f349911c5e4e25977a
