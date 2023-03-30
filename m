@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfix: 0.1.0 -> 0.2.0
-Date: Thu, 30 Mar 2023 14:07:31 +0000
-Message-ID: <223910.r1365216672@nixpkgs.nixlore.dev>
-In-Reply-To: <223910@nixpkgs.nixlore.dev>
-References: <223910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages.apps.previewgenerator: init at 5.2.1
+Date: Thu, 30 Mar 2023 14:11:57 +0000
+Message-ID: <223785.r1365226397@nixpkgs.nixlore.dev>
+In-Reply-To: <223785@nixpkgs.nixlore.dev>
+References: <223785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223910#pullrequestreview-1365216672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223785#pullrequestreview-1365226397
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
