@@ -1,27 +1,23 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Thu, 30 Mar 2023 04:03:59 +0000
-Message-ID: <219815.rc1152706584@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1145927471@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1145927471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 5.4.4 -> 5.4.8
+Date: Thu, 30 Mar 2023 13:46:19 +0000
+Message-ID: <219825.rc1153290502@nixpkgs.nixlore.dev>
+In-Reply-To: <219825.rc1140098946@nixpkgs.nixlore.dev>
+References: <219825@nixpkgs.nixlore.dev> <219825.rc1140098946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1152706584
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219825#discussion_r1153290502
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +           --ignore=tests/test_fileclient.py \
-> +           --ignore=tests/test_load_model_zoo.py \
-> +           --ignore=tests/test_runner/test_checkpoint.py \
-> +           --ignore=tests/test_video/test_processing.py \
-> +           --ignore=tests/test_utils/test_hub.py \
-> +           --ignore=tests/test_video/test_reader.py
-> +  '';
-> +  nativeCheckInputs = [ pytest ];
+> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+> @@ -2,7 +2,7 @@
+>  , buildGoModule
+>  , fetchFromGitHub
+>  , installShellFiles
+> -, k3sVersion ? null
+> +, k3sVersion ? "1.25.6-k3s1"
 
-what is pytestCheckInputs
+@06kellyjac Can you just add the comment and postpone update script?
