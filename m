@@ -1,24 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: add completion
-Date: Thu, 30 Mar 2023 18:50:44 +0000
-Message-ID: <223926.c1490772453@nixpkgs.nixlore.dev>
-In-Reply-To: <223926@nixpkgs.nixlore.dev>
-References: <223926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
+Date: Thu, 30 Mar 2023 18:51:27 +0000
+Message-ID: <223932.rc1153665708@nixpkgs.nixlore.dev>
+In-Reply-To: <223932.patch.034ae4044941@nixpkgs.nixlore.dev>
+References: <223932@nixpkgs.nixlore.dev> <223932.patch.034ae4044941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#issuecomment-1490772453
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1153665708
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -749,6 +749,24 @@ in {
+>          else null
+>        ));
+>  
+> +    systemd.services = lib.flip lib.mapAttrs' config.users.users (_: user: {
 
-  1 package failed to build:
-
-- coder
-
-  2 packages built:
-
-- terraform
-- terraform_plugins_test
+I believe this unit also needs `unitConfig.DefaultDependencies = false;`
