@@ -1,15 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
-Date: Thu, 30 Mar 2023 03:35:20 +0000
-Message-ID: <223827.c1489635318@nixpkgs.nixlore.dev>
-In-Reply-To: <223827@nixpkgs.nixlore.dev>
-References: <223827@nixpkgs.nixlore.dev>
+Subject: Package request: lua-prompt
+Date: Thu, 30 Mar 2023 03:37:15 +0000
+Message-ID: <223852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827#issuecomment-1489635318
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223852
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I removed some overrides for `cachix` in c69399d4fd8 in order to get it to build.  It looks like it has been bumped to 1.4 on hackage.  Just a heads-up.
+**Project description**
+
+lua-prompt is a lua REPL. It is useful for learning lua.
+
+**Metadata**
+
+* homepage URL: <https://github.com/dpapavas/luaprompt>
+* source URL: <https://github.com/dpapavas/luaprompt>
+* license: mit
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223852
