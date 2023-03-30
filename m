@@ -1,45 +1,47 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: Remove test
-Date: Thu, 30 Mar 2023 11:50:14 +0000
-Message-ID: <223903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: Remove test
+Date: Thu, 30 Mar 2023 11:50:15 +0000
+Message-ID: <223903.patch.479b38649ac0@nixpkgs.nixlore.dev>
+In-Reply-To: <223903@nixpkgs.nixlore.dev>
+References: <223903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223903/commits/479b38649ac031de89b162f4caa31ac5754be19d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We used to have a test for cypress, but I'm removing it as
-  - it broke, and ofborg didn't fail https://github.com/NixOS/ofborg/issues/629
-  - it had a large footprint in the repo; prefer RFC 92 or an ugly FOD fetcher?
-  - I've switched away from cypress.
-
-cc cypress maintainers @thorstenweber83 @mmahut @Craftzman7
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223903
-base-commit: 74cc8ab464a910f151dd9bdd18af586b8034d63b
+ .../cypress-example-kitchensink/README.md     |    24 -
+ .../cypress-example-kitchensink.nix           |    17 -
+ .../cypress-example-kitchensink/default.nix   |    59 -
+ .../cypress-example-kitchensink/node-env.nix  |   598 -
+ .../node-packages.nix                         | 10323 ----------------
+ .../cypress-example-kitchensink/regen-nix     |    21 -
+ .../cypress-example-kitchensink/regen-nix.nix |     8 -
+ .../cypress-example-kitchensink/src.nix       |     6 -
+ pkgs/development/web/cypress/default.nix      |     7 +-
+ 9 files changed, 6 insertions(+), 11057 deletions(-)
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/README.md
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/cypress-example-kitchensink.nix
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/default.nix
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/node-env.nix
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/node-packages.nix
+ delete mode 100755 pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix.nix
+ delete mode 100644 pkgs/development/web/cypress/cypress-example-kitchensink/src.nix
+
+[nixlore: this patch is 424166 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/README.md b/pkgs/development/web/cypress/cypress-example-kitchensink/README.md
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/cypress-example-kitchensink.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/cypress-example-kitchensink.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/default.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/default.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/node-env.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/node-env.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/node-packages.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/node-packages.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix b/pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/regen-nix.nix
+diff --git a/pkgs/development/web/cypress/cypress-example-kitchensink/src.nix b/pkgs/development/web/cypress/cypress-example-kitchensink/src.nix
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/479b38649ac031de89b162f4caa31ac5754be19d.patch
