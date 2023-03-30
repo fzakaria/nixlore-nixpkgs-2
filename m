@@ -1,15 +1,24 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.2.0 -> 1.3.0
-Date: Wed, 29 Mar 2023 21:08:16 +0000
-Message-ID: <222525.merged.1680124096@nixpkgs.nixlore.dev>
-In-Reply-To: <222525@nixpkgs.nixlore.dev>
-References: <222525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.ModuleBuild and .FileBaseDir: fix cross-compilation WIP
+Date: Thu, 30 Mar 2023 01:52:12 +0000
+Message-ID: <222427.rc1152650584@nixpkgs.nixlore.dev>
+In-Reply-To: <222427.patch.8795962f6d8b@nixpkgs.nixlore.dev>
+References: <222427@nixpkgs.nixlore.dev> <222427.patch.8795962f6d8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222525
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222427#discussion_r1152650584
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2ace396aacc4bf07fab9b2bad8ce35c3e0d82c.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -15233,6 +15233,10 @@ let
+>        url = "mirror://cpan/authors/id/L/LE/LEONT/Module-Build-0.4231.tar.gz";
+>        hash = "sha256-fg9MaSwXQMGshOoU1+o9i8eYsvsmwJh3Ip4E9DCytxc=";
+>      };
+> +    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+> +      # use fullperl since default perl do not support dynamic linking
+> +      export PATH="$fullperl/bin:$PATH"
+
+use `addToSearchPath PATH "$fullperl/bin"`
