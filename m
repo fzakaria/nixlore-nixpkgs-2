@@ -1,27 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: add completion
-Date: Thu, 30 Mar 2023 22:05:49 +0000
-Message-ID: <223926.rc1153834665@nixpkgs.nixlore.dev>
-In-Reply-To: <223926.patch.701f8d5f6d67@nixpkgs.nixlore.dev>
-References: <223926@nixpkgs.nixlore.dev> <223926.patch.701f8d5f6d67@nixpkgs.nixlore.dev>
+Subject: Package request: xymon
+Date: Thu, 30 Mar 2023 22:08:28 +0000
+Message-ID: <223971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1153834665
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223971
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-> @@ -28,45 +29,58 @@ let
-> [...]
-> -      meta = with lib; {
-> +      meta = {
->          description =
->            "Tool for building, changing, and versioning infrastructure";
->          homepage = "https://www.terraform.io/";
->          changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
-> -        license = licenses.mpl20;
-> -        maintainers = with maintainers; [
+**Project description**
 
-Why was this reformatted?
+Xymon is a system for monitoring servers and networks. It has a great deal of inspiration from the Big Brother monitor, but unlike Big Brother it is designed to work well whether you need to monitor small network with just a handful of hosts, or large networks with thousands of hosts.
+
+**Metadata**
+
+* homepage URL: https://xymon.sourceforge.io/
+* source URL: https://svn.code.sf.net/p/xymon/code/trunk (sorry, it's subversion: svn checkout svn://svn.code.sf.net/p/xymon/code/trunk xymon-code)
+* license: gpl2
+* platforms: unix, linux, darwin
+* additional: typically distributions package the client and server separately as xymon-client and xymon-server.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223971
