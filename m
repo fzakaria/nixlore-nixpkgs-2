@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: 1.26.2+k3s1 -> 1.26.3+k3s1
-Date: Thu, 30 Mar 2023 18:21:57 +0000
-Message-ID: <223740.r1365685330@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2023 18:22:05 +0000
+Message-ID: <223740.merged.1680200525@nixpkgs.nixlore.dev>
 In-Reply-To: <223740@nixpkgs.nixlore.dev>
 References: <223740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223740#pullrequestreview-1365685330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223740
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 0559aa4ef45e37ea875826b31e21a112312dfc85.
