@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ZTS: init zfs test suite nixos tests (WIP)
-Date: Tue, 22 Nov 2022 19:27:36 +0000
-Message-ID: <110873.c1324143935@nixpkgs.nixlore.dev>
-In-Reply-To: <110873@nixpkgs.nixlore.dev>
-References: <110873@nixpkgs.nixlore.dev>
+Subject: Re: Attaching files in zulip fails no GSettings
+Date: Thu, 30 Mar 2023 14:40:22 +0000
+Message-ID: <110749.c1490426421@nixpkgs.nixlore.dev>
+In-Reply-To: <110749@nixpkgs.nixlore.dev>
+References: <110749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#issuecomment-1324143935
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110749#issuecomment-1490426421
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased this on top of master, didn't change anything else for now (other than solve a minor merge conflict). Seems to be still working in this form.
+Did not confirm but this was fixed in https://github.com/NixOS/nixpkgs/pull/161739
