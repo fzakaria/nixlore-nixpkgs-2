@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux-sessionizer: init at 0.2.0
-Date: Thu, 30 Mar 2023 21:47:10 +0000
-Message-ID: <221798.merged.1680212830@nixpkgs.nixlore.dev>
-In-Reply-To: <221798@nixpkgs.nixlore.dev>
-References: <221798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squashfsTools: 4.5.1 -> 4.6
+Date: Thu, 30 Mar 2023 21:51:38 +0000
+Message-ID: <221855.c1491011789@nixpkgs.nixlore.dev>
+In-Reply-To: <221855@nixpkgs.nixlore.dev>
+References: <221855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221855#issuecomment-1491011789
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c47f4dae77b8b7bfe2c00c132d18869b13cfeb1.
+does this actually need to go through staging? seems like it's <500 rebuilds, so it can probably go straight to master.
