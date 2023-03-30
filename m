@@ -1,27 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Thu, 30 Mar 2023 22:04:48 +0000
-Message-ID: <223932.rc1153833761@nixpkgs.nixlore.dev>
-In-Reply-To: <223932.rc1153667700@nixpkgs.nixlore.dev>
-References: <223932@nixpkgs.nixlore.dev> <223932.rc1153667700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Thu, 30 Mar 2023 22:05:49 +0000
+Message-ID: <223926.rc1153834665@nixpkgs.nixlore.dev>
+In-Reply-To: <223926.patch.701f8d5f6d67@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev> <223926.patch.701f8d5f6d67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1153833761
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1153834665
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -749,6 +749,24 @@ in {
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -28,45 +29,58 @@ let
 > [...]
-> +          chmod ${lib.escapeShellArg user.homeMode} ${lib.escapeShellArg user.home}
-> +        '';
-> +
-> +        wantedBy = [ "multi-user.target" ];
-> +
-> +        serviceConfig.Type = "oneshot";
-> +
-> +        unitConfig.RequiresMountsFor = [ (lib.escapeShellArg user.home) ];
+> -      meta = with lib; {
+> +      meta = {
+>          description =
+>            "Tool for building, changing, and versioning infrastructure";
+>          homepage = "https://www.terraform.io/";
+>          changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+> -        license = licenses.mpl20;
+> -        maintainers = with maintainers; [
 
-Yes. The point is to *not* mount the user's home directory itself. We only need to create the directory, we don't need to mount the user's home directory there. There's a lot of set ups where that's mounted by some mechanism when the user logs in, not when the system starts up.
+Why was this reformatted?
