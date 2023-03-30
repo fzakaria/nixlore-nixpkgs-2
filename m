@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tgenov" <tgenov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/bigzilla: update information
-Date: Thu, 30 Mar 2023 20:32:16 +0000
-Message-ID: <223918.merged.1680208336@nixpkgs.nixlore.dev>
-In-Reply-To: <223918@nixpkgs.nixlore.dev>
-References: <223918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale 1.38.2 -> 1.38.3
+Date: Thu, 30 Mar 2023 20:32:57 +0000
+Message-ID: <223957.c1490914276@nixpkgs.nixlore.dev>
+In-Reply-To: <223957@nixpkgs.nixlore.dev>
+References: <223957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223918
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223957#issuecomment-1490914276
+X-GitHub-Login: tgenov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cac5284f0b754e2ec1168f067247dbfd3c68e4d.
+This is a [duplicate](https://github.com/NixOS/nixpkgs/pull/223841).
