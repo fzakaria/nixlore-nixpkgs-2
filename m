@@ -1,31 +1,42 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchpatch: always output in unified format
+Subject: Build failure: mailutils
 Date: Thu, 30 Mar 2023 21:23:26 +0000
-Message-ID: <223966.patch.f6445e834882@nixpkgs.nixlore.dev>
-In-Reply-To: <223966@nixpkgs.nixlore.dev>
-References: <223966@nixpkgs.nixlore.dev>
+Message-ID: <223967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223966/commits/f6445e8348823874c387933f4e660f013211db8b
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223967
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchpatch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
-index a3ca6685147d..38ef14cf3b81 100644
---- a/pkgs/build-support/fetchpatch/default.nix
-+++ b/pkgs/build-support/fetchpatch/default.nix
-@@ -71,7 +71,7 @@ fetchurl ({
-     fi
- 
-     ${patchutils}/bin/filterdiff \
--      -p1 \
-+      -p1 --format=unified \
-       ${builtins.toString (builtins.map (x: "-x ${lib.escapeShellArg x}") excludes)} \
-       ${builtins.toString (builtins.map (x: "-i ${lib.escapeShellArg x}") includes)} \
-       "$tmpfile" > "$out"
+Steps to reproduce the behavior:
+1. build `mailutils`
+
+### Build log
+
+https://pastebin.com/U5NEUP6k
+
+### Notify maintainers
+
+@orivej @vrthra
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[netali@satsuki:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05pre469092.9a6aabc4740`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/223967
