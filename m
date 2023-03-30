@@ -1,30 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python310Packages.aiomysensors: add changelog to meta
-Date: Thu, 30 Mar 2023 08:58:28 +0000
-Message-ID: <223891.patch.3556a065d5f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python310Packages.aiofiles: 22.1.0 -> 23.1.0
+Date: Thu, 30 Mar 2023 08:58:29 +0000
+Message-ID: <223891.patch.ca352354ed2a@nixpkgs.nixlore.dev>
 In-Reply-To: <223891@nixpkgs.nixlore.dev>
 References: <223891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/3556a065d5f0f25be330ae486970e186868f1bf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223891/commits/ca352354ed2acc700118ec249955a3fc26ba7533
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Tinche/aiofiles/compare/v22.1.0...v23.1.0
 ---
- pkgs/development/python-modules/aiomysensors/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/aiofiles/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomysensors/default.nix b/pkgs/development/python-modules/aiomysensors/default.nix
-index c2f06c583308..548da127834a 100644
---- a/pkgs/development/python-modules/aiomysensors/default.nix
-+++ b/pkgs/development/python-modules/aiomysensors/default.nix
-@@ -58,6 +58,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library to connect to MySensors gateways";
-     homepage = "https://github.com/MartinHjelmare/aiomysensors";
-+    changelog = "https://github.com/MartinHjelmare/aiomysensors/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
+diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
+index 893e8ddcdb75..8d32dd9fc35b 100644
+--- a/pkgs/development/python-modules/aiofiles/default.nix
++++ b/pkgs/development/python-modules/aiofiles/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiofiles";
+-  version = "22.1.0";
++  version = "23.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Tinche";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-2itjGYusJT6sbCAgvKsI9IXeAOP7VQV0bpifFBZmnAo=";
++    hash = "sha256-ouBqqt0CJYxxQqbG9jn4p8zO+nKjqZgPjZpiZic67ss=";
    };
+ 
+   nativeBuildInputs = [
