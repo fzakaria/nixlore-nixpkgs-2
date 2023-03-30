@@ -1,203 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 30 Mar 2023 16:11:14 +0000
-Message-ID: <223664.c1490568051@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix `NIXOS_OZONE_WL` not working with 1Password
+Date: Thu, 30 Mar 2023 16:12:01 +0000
+Message-ID: <223929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1490568051
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223929
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
 
-###### Failed derivations
+`makeWrapper` is creating a binary wrapper instead of a shell wrapper so we need to directly use `makeShellWrapper` instead as the logic for `NIXOS_OZONE_WL` relies on shell variable expansion.
 
-- [ ] Mathematica_13.2.1_BNDL_LINUX.sh.drv (derivation hash: qpvcybb4sh5w62c3g57fnvj20kjxqhg6)
-  - https://gist.github.com/SomeoneSerge/78c246903c36faa879b125411f47f59e
-- [ ] TensorRT-8.4.0.6.Linux.x86_64-gnu.cuda-11.6.cudnn8.3.tar.gz.drv (derivation hash: ddhsvk6j0027zlvip8125yx4m02xn289)
-  - https://gist.github.com/SomeoneSerge/a9c7e12de8e9cba1f13e20007fd2efe3
-- [ ] fractal-4.4.2-vendor.tar.gz.drv (derivation hash: nd1dnsq4xzxrkfzfwbkma1ng59kl2av7)
-  - https://gist.github.com/SomeoneSerge/ecf82609addd9cf2280b57db7e28dbdb
-- [ ] hqplayerd-4.34.0-100sse42.fc36.x86_64.rpm.drv (derivation hash: xddsbnch3i59mhmvxmvm8jjplqr6b5bv)
-  - https://gist.github.com/SomeoneSerge/85b924dd30538b510370080401e2e68e
-- [ ] CNTK-2.7.drv (derivation hash: sq04kwqka4gcpzs3d08bi1gcqzp3slwj)
-  - https://gist.github.com/SomeoneSerge/38078ef5a6685f2e2dc5952a1db13d9c
-- [ ] nvidia_driver-515.43.04.drv (derivation hash: 1ibxrcfvlyj5dfa73wbkmfk2znfksn1y)
-  - https://gist.github.com/SomeoneSerge/b9f9063a0a01307cfb88f50af009bd23
-- [ ] pygmo-2.19.0.drv (derivation hash: mh6039ppnhfkpjxrjm7x1n99vymk2sv1)
-  - https://gist.github.com/SomeoneSerge/78f5ab07975ab43ceae890367a1e7c6b
-- [ ] python3.10-avro3k-1.7.7-SNAPSHOT.drv (derivation hash: 0sx533c1aqhpvlh0c4p7n7zv0jcg9vl3)
-  - https://gist.github.com/SomeoneSerge/528f11911dcc06749c19ff08534c6f19
-- [ ] python3.10-catboost-1.1.1.drv (derivation hash: zlj8m10yjvbcvbq8h7qmydxvp0fwshyw)
-  - https://gist.github.com/SomeoneSerge/f7176bffba2710fed0697f45375a65f7
-- [ ] python3.10-dask-awkward-2023.1.0.drv (derivation hash: ypfb22cbvqcslq2gz70n0bkjv6iraaka)
-  - https://gist.github.com/SomeoneSerge/6fa0ed16dbb83ddbd1a1c29fd0c14c7d
-- [ ] python3.10-galois-0.3.3.drv (derivation hash: 1j0xk1skb3z7i23ddfi5gbsa8l7v8biz)
-  - https://gist.github.com/SomeoneSerge/031d024c476dc4016be3423fdc4943ba
-- [ ] python3.10-gpt-2-simple-0.8.1.drv (derivation hash: 7agx49r3hp2pi09q0p8lpci077vgqqhc)
-  - https://gist.github.com/SomeoneSerge/888848b28542eb3c298eeaeb7ca45b51
-- [ ] python3.10-gumath-unstable-2019-08-01.drv (derivation hash: 19hcsnyk9z0a6v7c7cgnq7iwkcaraqgq)
-  - https://gist.github.com/SomeoneSerge/e9fb6158d381c0242fba80734a95ec66
-- [ ] python3.10-hickle-5.0.2.drv (derivation hash: n5mycayakidqj0hhj1v661md4bkvn6wy)
-  - https://gist.github.com/SomeoneSerge/c627e20e4f84ffddac2e5f5f5dc8dd37
-- [ ] python3.10-datashader-0.14.4.drv (derivation hash: 8pv1584srp2aw87x4ribsk8592m36b0c)
-  - https://gist.github.com/SomeoneSerge/3ab8b1fd9787b9645f9be328418cab28
-- [ ] python3.10-glymur-0.9.3.drv (derivation hash: 7k52nh5hg3yiqhrhm9czbds3hlprbpy5)
-  - https://gist.github.com/SomeoneSerge/a5f10638c37bb6290c6c5838546c44fb
-- [ ] python3.10-imgaug-0.4.0.drv (derivation hash: yni7mc8ilwm78ckj395hk1kdq46aidq8)
-  - https://gist.github.com/SomeoneSerge/84c86afb8d13c265a906b4a24b7a8d09
-- [ ] python3.10-kmapper-2.0.1.drv (derivation hash: mhfd641ic2hb8idvjjfnzkdlsmimjjdi)
-  - https://gist.github.com/SomeoneSerge/6fc83f25f6106c0ce60ff0d5276b65fd
-- [ ] python3.10-persim-0.3.1.drv (derivation hash: rj346gl8rjj6b06safy0hrisvy7lbgg4)
-  - https://gist.github.com/SomeoneSerge/191b0ff26b3e817b19d18bb7b709b543
-- [ ] python3.10-pims-0.6.1.drv (derivation hash: q9y4g9jc98siqdwnw03gy4gxv1zyxf5g)
-  - https://gist.github.com/SomeoneSerge/08d0c125f1e7c11d0ea7f9edad374805
-- [ ] python3.10-pygbm-0.1.0.drv (derivation hash: z8rhx5vfgwbvdd408jgbx6qalqqbfr1j)
-  - https://gist.github.com/SomeoneSerge/3626c6a13f7e3ab47d4ed1388af3a6eb
-- [ ] python3.10-pymanopt-2.1.1.drv (derivation hash: j4rhc7xidq1fx42h929a9q3lmpj66krq)
-  - https://gist.github.com/SomeoneSerge/c582bb69671249651546fe0b6c1d717c
-- [ ] python3.10-rl-coach-1.0.1.drv (derivation hash: 7nnf0bzfjqjphv7ayin067gdww4g4s1k)
-  - https://gist.github.com/SomeoneSerge/da97fbf19688a6d83277c86f909074f6
-- [ ] python3.10-runway-python-0.6.1.drv (derivation hash: 8qy6nijiq7zd7q4z4yw6gjp1a5j0gzjl)
-  - https://gist.github.com/SomeoneSerge/b79168fcc20fad38e37ed712c3d98571
-- [ ] python3.10-scikit-fuzzy-unstable-2022-11-07.drv (derivation hash: 7k075rkf9ccmyk839wc2ms8y9bhvh0aq)
-  - https://gist.github.com/SomeoneSerge/a46b06104f8ca71283b35c7e7b173228
-- [ ] python3.10-skrl-0.10.1.drv (derivation hash: 10w8aqmr27fcpdab8pzm12rikqbvjqff)
-  - https://gist.github.com/SomeoneSerge/885a725f1d2dd27b12dba998709a7677
-- [ ] python3.10-skorch-0.12.1.drv (derivation hash: m0p741x3x6qy0p4sgjbzwhqr3wca6cwa)
-  - https://gist.github.com/SomeoneSerge/444b45e7ce01aeb3cd0434a2ff9ad36a
-- [ ] python3.10-slicer-0.0.7.drv (derivation hash: ba8qj797y8apqq5xdpidz0hnl8z240w3)
-  - https://gist.github.com/SomeoneSerge/b7cff6cd2a2e53afd19615e36ddbaaf6
-- [ ] mxnet-1.9.1.drv (derivation hash: 99a6jx7qbk6ky70mbb1snl5xdjaybwrm)
-  - https://gist.github.com/SomeoneSerge/19cf2303ee929406c7753f6748569017
-- [ ] python3.10-sunpy-4.1.3.drv (derivation hash: jzmiayvlr8zb1pry9kfc9h3qx3rvqqps)
-  - https://gist.github.com/SomeoneSerge/878caf3bb8699220165a09ece14d76cc
-- [ ] python3.10-scikit-optimize-0.9.0.drv (derivation hash: 531v5ml0912bip1b318w3vlv5m4hk0b0)
-  - https://gist.github.com/SomeoneSerge/66d629af2cb2f9d553e4e12d694ff491
-- [ ] python3.10-theano-1.0.5.drv (derivation hash: wvwmvvm3m3n9gaz96j0lxvw4a6n368qd)
-  - https://gist.github.com/SomeoneSerge/22772d8c815b54eb0d5e5c8a897aaa47
-- [ ] python3.10-thinc-8.1.8.drv (derivation hash: an9qfah48vcsvawn3axkjjvqy6z9whgb)
-  - https://gist.github.com/SomeoneSerge/a474babf70aebc47b8323311959aee0d
-- [ ] python3.10-retworkx-0.11.0.drv (derivation hash: 23km882yg0571n4csaqabj491ibn4q4y)
-  - https://gist.github.com/SomeoneSerge/64b8fc5731f46554bac2a2cc926dfce9
-- [ ] gdal-3.6.3.drv (derivation hash: 9ifrpm2l4l1inamn44gs105rhzxd8l2m)
-  - https://gist.github.com/SomeoneSerge/692fd1408b32665b7efc07e2a4dcc036
-- [ ] python3.10-spectral-cube-0.6.0.drv (derivation hash: 6f2dbxglqha0p38g53f4gqknc57s8wdp)
-  - https://gist.github.com/SomeoneSerge/be4d68d539eedc623ec517f885836ec5
-- [ ] mailnag-2.2.0.drv (derivation hash: 34jihvzqfp0c2v6rnl4safalq3brn9f1)
-  - https://gist.github.com/SomeoneSerge/37f8aba68f1ad2e098c74c6dc3150ab0
-- [ ] blueprint-compiler-0.6.0.drv (derivation hash: 9xqhw1hh7csnb7jsdk2f74sf0dr6xz76)
-  - https://gist.github.com/SomeoneSerge/2c8fa30ee4e08685169b1938eaca33f3
-- [ ] gtksourceview-5.6.2.drv (derivation hash: k0z922fs35ficaag1pcvgw1a0kjh6gg6)
-  - https://gist.github.com/SomeoneSerge/fa0dafc4658c4cd5d040ef121734f061
-- [ ] gtkmm-4.8.0.drv (derivation hash: inp9xh6pg5ys1y6j62y36mr4kp89b1sh)
-  - https://gist.github.com/SomeoneSerge/94687e9c1d04db9f693270bfc40597a0
-- [ ] openmvs-2.1.0.drv (derivation hash: qcgphyv5rsb82frqc2d7lab58ygpi5f2)
-  - https://gist.github.com/SomeoneSerge/567c33970d16b26df262ccfbde2b4bf2
-- [ ] python3.10-flammkuchen-1.0.2.drv (derivation hash: f5x3c25qnr3l80hsazvn27yzxy59d44q)
-  - https://gist.github.com/SomeoneSerge/6a8cacec826f95cd9a432fd08336ca41
-- [ ] python3.10-pandas-stubs-1.5.3.230214.drv (derivation hash: f15jfs3h0d5kms3kpbigsbp4xdbrcdmi)
-  - https://gist.github.com/SomeoneSerge/d520309b8acf875b8d6bfdbb9e77ae7d
-- [ ] manim-0.16.0.post0.drv (derivation hash: crg92x1haqkpznxywni9ghynqbypvb6q)
-  - https://gist.github.com/SomeoneSerge/c1a7b6dee68a6cde93cc474d19051908
-- [ ] python3.10-trackpy-0.6.1.drv (derivation hash: 7q6jdm6zrbvm8453mlql53kbyci2w229)
-  - https://gist.github.com/SomeoneSerge/e429dc518b8a25da2bab6a565919ddba
-- [ ] python3.10-torchinfo-1.64.drv (derivation hash: rf4max8v2c0bizivaazsmjb1844rg01r)
-  - https://gist.github.com/SomeoneSerge/9a6299f82ad1a19cf538ebdb48f3935c
-- [ ] python3.10-OpenSfM-unstable-2022-03-10.drv (derivation hash: jxwid4sid9k2zgjqfd5czyp0lkij5z22)
-  - https://gist.github.com/SomeoneSerge/c60663ff6076c7d62febf78e008cd8cb
-- [ ] python3.11-theano-1.0.5.drv (derivation hash: 16j8bk65armf57c6dmq5mxh7samy9sfr)
-  - https://gist.github.com/SomeoneSerge/6fabfb895bb24042794b14c0ad5742ce
-- [ ] jdk-8u281-linux-x64.tar.gz.drv (derivation hash: cv2bw19q55l5hllxq65k0qbv0lq0qhl6)
-  - https://gist.github.com/SomeoneSerge/420ef801419fd3913c534b9a83716838
-- [ ] linuxx64-23.2.0.10.tar.gz.drv (derivation hash: nldpqkn81d8s4yyw8abicqfbw068n1gs)
-  - https://gist.github.com/SomeoneSerge/b7c29ac5a2d1b2f366edd8e5880e594d
-- [ ] WolframEngine_13.1.0_LINUX.sh.drv (derivation hash: hs4qdzpn5k1jm1i97aa5y4dmda1ikv24)
-  - https://gist.github.com/SomeoneSerge/2e9f8d3017375ab5e262e5ee089432d1
-- [ ] ibtws_9542.jar.drv (derivation hash: yq8niziiy49z7znkxqh3l066haix3qgz)
-  - https://gist.github.com/SomeoneSerge/d298af36a46a5315ccc794cefc517f63
-- [ ] PI-linux-x64-1.8.9-1-20220518-c.tar.xz.drv (derivation hash: hps03q1d8g250bv8y2w173w8zqkh6yxp)
-  - https://gist.github.com/SomeoneSerge/6eea3b449b75a5b1774083dee83778ef
-- [ ] Install_NDI_SDK_v5_Linux.tar.gz.drv (derivation hash: mxqi34dirpskld0bvn6mg6p2bx3mg9q5)
-  - https://gist.github.com/SomeoneSerge/1f1a1496df90899b8bcc9e5b11d34adf
-- [ ] python3.11-OpenSfM-unstable-2022-03-10.drv (derivation hash: bhzyis755zanfs1gjb7cn11vlxng7jni)
-  - https://gist.github.com/SomeoneSerge/c93ada164621492b8f1d093bf6b51362
-- [ ] rtabmap-unstable-2022-09-24.drv (derivation hash: igpwxdyiljp6s2sis0w0cixr939hzvsx)
-  - https://gist.github.com/SomeoneSerge/2867f62a5eb4917bd1974eba2ffe5c15
-- [ ] python3.10-umap-learn-0.5.3.drv (derivation hash: k38ygwsv2pqaxb329rax2adwa993xgpy)
-  - https://gist.github.com/SomeoneSerge/1155f478e0e92dc1e8b77efd1036e3b4
-- [ ] python3.10-pytorch-metric-learning-2.0.1.drv (derivation hash: 40z46v4n0f4yf5lwz7bmyk1a3icqmbmg)
-  - https://gist.github.com/SomeoneSerge/fb8b90ebfd7337787ca39273a49811ce
-- [ ] gscrabble-unstable-2020-04-21.drv (derivation hash: 1rh93kwn26g3zq7dyiqqcxz888ycg642)
-  - https://gist.github.com/SomeoneSerge/51e26024f1613ca27c907dd6222c4d9a
-- [ ] python3.10-graspologic-2.0.1.drv (derivation hash: a92kaff0kmbibjw0j6spc08qzsdjwd7i)
-  - https://gist.github.com/SomeoneSerge/75e93d2b007790d09c8f30f94384eceb
-- [ ] megasync-4.9.0.0.drv (derivation hash: 9dkh5g94q42ndn2dmj1nsm2w8fsrg853)
-  - https://gist.github.com/SomeoneSerge/f502cc27949102362fb29d013d389729
-- [ ] tdlib-purple-0.8.1.drv (derivation hash: c5gxrsabzh4izhw96gcsrz5ka4v6dwxk)
-  - https://gist.github.com/SomeoneSerge/569ce86d5f6d830ef194c1a4b7e68270
-- [ ] tensorflow_probability-0.19.0-py2.py3-none-any.whl.drv (derivation hash: gjbm5iiwdb3q2q2d7fc6z194psyyxbr8)
-  - https://gist.github.com/SomeoneSerge/7686a07a47c69ebfab44ceb7941eabf0
-- [ ] truecrack-3.6.drv (derivation hash: dzkgbs3glvwxpm3h3lp1pb72jy4zkizl)
-  - https://gist.github.com/SomeoneSerge/d6438e98dda6fc7cc8056450b3611907
-- [ ] python3.11-python-efl-1.26.0.drv (derivation hash: rqqqp37qdzm3qiiqa47i126r85jkrm4a)
-  - https://gist.github.com/SomeoneSerge/77ade0e2f5ffdf594854e66bba5ac771
-- [ ] vstsdk369_01_03_2018_build_132.zip.drv (derivation hash: v5av4g94xg9bnvxllzlh2bb6plrsnnvw)
-  - https://gist.github.com/SomeoneSerge/0ce92d4e1ed0d8585d3a48205862561a
-- [ ] python3.10-torch-1.13.1.drv (derivation hash: 1824bzpsw4mb9g5945jpvdx5pn3h81bh)
-  - https://gist.github.com/SomeoneSerge/219fc9df122fe683b69302b9c7dc168c
-- [ ] python3.10-jax-0.4.1.drv (derivation hash: 94y7da44llxrkgd4f6mp9qcpbg8xi5f3)
-  - https://gist.github.com/SomeoneSerge/34900c52081f910edbba759d87d82a15
-- [ ] python3.10-paperwork-backend-2.1.2.drv (derivation hash: w0vprvdd4f8fawi122h23lmypgxar66a)
-  - https://gist.github.com/SomeoneSerge/bb9702a57a19617bd251eefdea031f12
-- [ ] python3.11-paperwork-backend-2.1.2.drv (derivation hash: 0ybpdq8lm7qsxwil1k94r35j5881mfv0)
-  - https://gist.github.com/SomeoneSerge/2445132389db42f6a6d871b248f2532f
-- [ ] python3.11-jax-0.4.1.drv (derivation hash: ibpx4fxyv6xblzpcrkw64znkcydrmq7q)
-  - https://gist.github.com/SomeoneSerge/b8e0d6b86f0d870cc6722575a042bf80
-- [ ] python3.10-pyscf-2.2.0.drv (derivation hash: li5y4fczr0b7j0kv0x3yx5jw082hczrb)
-  - https://gist.github.com/SomeoneSerge/6c23b63127de5ee2a5f2e0d59dc92463
-- [ ] notejot-3.5.1.drv (derivation hash: s72va3q35xmvb4plnrzf8w9kr3s0bjd2)
-  - https://gist.github.com/SomeoneSerge/5129344c307ca483f0e184cbc30f01be
-- [ ] chromium-unwrapped-113.0.5653.0.drv (derivation hash: nq6bwzfcsb0agh1cj9afmpfkwsf3wn0i)
-  - https://gist.github.com/SomeoneSerge/eae9b25f106cdd334b71bcd2fe231607
-- [ ] elementary-planner-2.7.drv (derivation hash: xbh6664akik625wnh1i5q4c3b2mdwl41)
-  - https://gist.github.com/SomeoneSerge/4ce396381ee1830a93a647f2390c37d5
-- [ ] elementary-tasks-6.3.0.drv (derivation hash: clilwmc1wdyq84i352pq38j745f1jk49)
-  - https://gist.github.com/SomeoneSerge/fd3034e9e7aa6b8708c0fc24dc58f908
-- [ ] nasc-0.8.0.drv (derivation hash: bkwqc327s0vyafrja0khydlrii0fw0c6)
-  - https://gist.github.com/SomeoneSerge/49353ffc5f980a580ea02eda7c3a6b49
-- [ ] mailnag-2.2.0.drv (derivation hash: 5mfvvi8sbjvqbp23r3rxqnq0n0jflyad)
-  - https://gist.github.com/SomeoneSerge/7caee3956576780f780d77e1aebd8302
-- [ ] nyxt_application_tests-20221106-git.drv (derivation hash: kyql5j8ql435zxgjcvkkiyi5mjb4jdzx)
-  - https://gist.github.com/SomeoneSerge/f1300089afdfb153c8c603c659e218d8
-- [ ] nyxt-ubuntu-package-20221106-git.drv (derivation hash: i3j0z8m7dlp67i5scwicw4d7bsvwi0mj)
-  - https://gist.github.com/SomeoneSerge/dfd1a3bc15c7056abfa2356786bdc0c8
-- [ ] nyxt_benchmark-20221106-git.drv (derivation hash: xi131cm6vbmpkzjkih554vvh89czay7d)
-  - https://gist.github.com/SomeoneSerge/c220b5fd063a3a2e4b3d894e87a74bf7
-- [ ] nyxt_gi-gtk_tests-20221106-git.drv (derivation hash: 5ddqa127ds0j48sj26ilcqgz5q7zl87j)
-  - https://gist.github.com/SomeoneSerge/ce3d364188dd92f56c5fb686a2aa5313
-- [ ] nyxt_documentation-20221106-git.drv (derivation hash: cdw9jply8qy3nbvxvkj3zh3zafxzmkgr)
-  - https://gist.github.com/SomeoneSerge/e64f2e002067d9daccd5515aa35ab067
-- [ ] nyxt_tests-20221106-git.drv (derivation hash: r2xpcfakzz650k40mvj5gfknd4vvvawj)
-  - https://gist.github.com/SomeoneSerge/aa75041d55fbf388c9d91a1528d97bef
-- [ ] nyxt_gi-gtk-20221106-git.drv (derivation hash: yv3h6cc86zl56a00wscm2bh6ik1p6x67)
-  - https://gist.github.com/SomeoneSerge/3b058026160659a2140ec146f647c73c
-- [ ] nyxt_gi-gtk-application-20221106-git.drv (derivation hash: bywfmfy187qvwihy4hs6j53f31sc5swz)
-  - https://gist.github.com/SomeoneSerge/d64dbdb8bee3af2d56bd78b089a95816
-- [ ] nyxt_version-20221106-git.drv (derivation hash: c9ynjsigi60spqly3s7d5vzjxl6nn6qv)
-  - https://gist.github.com/SomeoneSerge/bda21d819aea3d3919e5c8fae8cace39
-- [ ] skytemple-1.3.10.drv (derivation hash: b84yd2pjfaq3srnpzfx2kd60fzzfnh21)
-  - https://gist.github.com/SomeoneSerge/b08fa8dffb0a1e14fbcba006b7cbce96
-- [ ] xmonad-log-applet-gnomeflashback-unstable-2017-09-15.drv (derivation hash: qkrv2q0b7aqc4ydmdk1i5vfjlqch4s9q)
-  - https://gist.github.com/SomeoneSerge/ecae4315321d615a00a67f4b26a251e1
-- [ ] python3.10-cvxpy-1.3.0.drv (derivation hash: zb9k923rqy301g9lzwlmib2j0345jcbx)
-  - https://gist.github.com/SomeoneSerge/45f5a86547e281a671fbe5537f77e465
-- [x] python3.11-cvxpy-1.3.0.drv (derivation hash: qwdq5wh4n6yqnlw7rfc5719yigr0l5f8)
-  - https://gist.github.com/SomeoneSerge/0c267bcf8aa2a6824e86d53d6b774cbf
-- [ ] soundconverter-4.0.3.drv (derivation hash: nxcxdpldhlhvq8mc0zxfpxmzr83dvynf)
-  - https://gist.github.com/SomeoneSerge/aa8d95d51a6bf45ce71b0a67b96b430f
-- [x] python3.10-apache-beam-2.45.0.drv (derivation hash: 6p170p9wqqc55skz3id6iyg4kywypd7j)
-  - https://gist.github.com/SomeoneSerge/1732754990a10e9db5059e643b4de087
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223929
+base-commit: 1119d15f271f9bfa7dc94d670759bd86b5219592
