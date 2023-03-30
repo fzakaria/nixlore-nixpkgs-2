@@ -1,39 +1,27 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o: 1.26.2 -> 1.26.3
-Date: Thu, 30 Mar 2023 07:08:32 +0000
-Message-ID: <223872.patch.827f3c72920a@nixpkgs.nixlore.dev>
-In-Reply-To: <223872@nixpkgs.nixlore.dev>
-References: <223872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
+Date: Thu, 30 Mar 2023 07:09:54 +0000
+Message-ID: <223749.rc1152824524@nixpkgs.nixlore.dev>
+In-Reply-To: <223749.patch.a727a3d6769e@nixpkgs.nixlore.dev>
+References: <223749@nixpkgs.nixlore.dev> <223749.patch.a727a3d6769e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223872/commits/827f3c72920a280724ee68455a639d7e2b7d6566
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#discussion_r1152824524
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/wgautomesh.nix b/nixos/modules/services/networking/wgautomesh.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +      type = types.port;
+> +      description = mdDoc "wgautomesh gossip port, this MUST be the same number on all nodes in the wgautomesh network";
+> +      default = 1666;
+> +    };
+> +    enableGossipEncryption = mkOption {
+> +      type = types.bool;
+> +      default = true;
+> +      description = mdDoc "Enable encryption of gossip traffic. If this is set, a common secret key must be copied at /var/lib/wgautomesh/gossip_secret on all nodes.";
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 073237f4214d..cd27ceef5ac8 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.26.2";
-+  version = "1.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    sha256 = "sha256-Wo6COdbqRWuGP4qXjiCehDm8FlVjz1nZRouMOxlKocw=";
-+    sha256 = "sha256-mWhWL886lZggjow4xd02jbxaVl9PTEG24jiys4N19Lw=";
-   };
-   vendorSha256 = null;
- 
+`/var/lib/wgautomesh/gossip_secret` is used multiple times, what about assigning it to a variable or a module option?
