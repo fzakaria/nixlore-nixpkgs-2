@@ -1,15 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: add completion
-Date: Thu, 30 Mar 2023 18:37:39 +0000
-Message-ID: <223926.c1490752553@nixpkgs.nixlore.dev>
-In-Reply-To: <223926@nixpkgs.nixlore.dev>
-References: <223926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.9.1 -> 1.9.2
+Date: Thu, 30 Mar 2023 18:42:35 +0000
+Message-ID: <223687.r1365731077@nixpkgs.nixlore.dev>
+In-Reply-To: <223687@nixpkgs.nixlore.dev>
+References: <223687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#issuecomment-1490752553
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223687#pullrequestreview-1365731077
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@urandom `coder`is broken. It's broken in master too. Will mark it broken [here in this PR]. Please fix it, if you can.
+Approved.
+
+Diff and ofborg LGTM.
+
+Thanks bot!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
