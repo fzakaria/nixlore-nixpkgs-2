@@ -1,37 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] liferea: 1.14-RC3 -> 1.14.0
-Date: Thu, 30 Mar 2023 07:50:10 +0000
-Message-ID: <223877.patch.b6a09ad01fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] git-workspace: 1.1.0 -> 1.2.1
+Date: Thu, 30 Mar 2023 07:50:11 +0000
+Message-ID: <223877.patch.01a263d19149@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/b6a09ad01fb31218f01aa18f563a3d9e6d054961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/01a263d1914994c5dc6c5b83937839724ab38510
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc7386def270088ea11b6f6170bd60d948cd7ce1)
+https://github.com/orf/git-workspace/releases/tag/v1.2.1
+https://github.com/orf/git-workspace/compare/v1.1.0...v1.2.1
+(cherry picked from commit df70514c973227bf1be0b758ecec7a743e0cd0c8)
 ---
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../git-and-tools/git-workspace/default.nix                 | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index 362cdbbb0c30..24500423829f 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
+index 6ccfafeb70ee..e225d5b55ceb 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
+@@ -12,16 +12,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.14-RC3";
-+  version = "1.14.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "git-workspace";
+-  version = "1.1.0";
++  version = "1.2.1";
  
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "28xEGjzOKdrTlGF4OBEoDue9VVLrbiVgnoTKICfDp4M=";
-+    sha256 = "uC3ksJ4nNXBjQYqNOS4qK6aCK6/Wzf27YXHbM73TpdU=";
+   src = fetchFromGitHub {
+     owner = "orf";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rCy6+cjjFgcMqYn48Gfw+tTIMmsTD9lz8h14EfXWatI=";
++    sha256 = "sha256-Ppb42u31/iJd743vKX+5RdI7aITsWg9Jg0Aheguep5s=";
    };
  
-   nativeBuildInputs = [
+-  cargoSha256 = "sha256-aO9DYD20KQL2cLWy3uIQLJ1oR4PHNbgZLYi/Y8O6UHk=";
++  cargoSha256 = "sha256-O0wyNdgY1meEBJh/tEHxwzjNQdzxbKn5Ji+gdd146vQ=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
