@@ -1,44 +1,63 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "Elias Naur" <mail@eliasnaur.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
-Date: Thu, 30 Mar 2023 05:27:59 +0000
-Message-ID: <223861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: remove the NIX_LIB*_IN_SELF_RPATH environment variables
+Date: Thu, 30 Mar 2023 05:28:00 +0000
+Message-ID: <223861.patch.88fd6601d81d@nixpkgs.nixlore.dev>
+In-Reply-To: <223861@nixpkgs.nixlore.dev>
+References: <223861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861/commits/88fd6601d81da77eb9792b7aeceb1db95365ec89
 X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There doesn't seem to be a point in having separate /lib64 nor /lib32 directories in rpath in NixOS. Further, the setting of the environment variables `NIX_LIB64|32_IN_SELF_RPATH` depends on the build platform, not the target platform; see details in issues #221350.
+The NIX_LIB64|32_IN_SELF_RPATH environment variables control whether
+to add lib64 and lib32 to rpaths. However, they're set depending
+on the build paltform, not the target platform and thus their values
+are incorrect for for cross-builds.
+
+On the other hand, setting them according to the build platform introduce
+pointless differences in build outputs; see #221350 for details.
+
+This change fixes the issues by boldly removes the NIX_LIB*_IN_SELF_RPATH
+facility altogether, in the hope that it is no longer necessary. They
+were introduced in 2009, long before nixpkgs had good support for
+cross-builds.
 
 Fixes #221350
-
-This change removes a Chesterton's Fence, and so is probably incomplete as is. I'm posting it anyway to start the discussion: only packages that need `NIX_LIB64|32_IN_SELF_RPATH` should define them, and only for the required target platforms. If possible, support for `NIX_LIB64|32_IN_SELF_RPATH` should be removed altogether.
-
-Tested with  `nix run .#hello`. I can test with a more representative package set once the approach is validated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223861
-base-commit: 79260cac1dd1529a86a560a366e18b6299a67566
+ pkgs/stdenv/generic/setup.sh  | 6 ------
+ pkgs/stdenv/linux/default.nix | 2 --
+ 2 files changed, 8 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 734abb890c24..1861b044a394 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -311,12 +311,6 @@ _accumFlagsArray() {
+ _addRpathPrefix() {
+     if [ "${NIX_NO_SELF_RPATH:-0}" != 1 ]; then
+         export NIX_LDFLAGS="-rpath $1/lib ${NIX_LDFLAGS-}"
+-        if [ -n "${NIX_LIB64_IN_SELF_RPATH:-}" ]; then
+-            export NIX_LDFLAGS="-rpath $1/lib64 ${NIX_LDFLAGS-}"
+-        fi
+-        if [ -n "${NIX_LIB32_IN_SELF_RPATH:-}" ]; then
+-            export NIX_LDFLAGS="-rpath $1/lib32 ${NIX_LDFLAGS-}"
+-        fi
+     fi
+ }
+ 
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 51f217f03b27..10a374a213a0 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -115,8 +115,6 @@ let
+     ''
+       export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+       export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
+-      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
+-      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
+     '';
+ 
+ 
