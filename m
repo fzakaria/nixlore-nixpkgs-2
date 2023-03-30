@@ -1,33 +1,16 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mlflow: mark insecure
-Date: Thu, 30 Mar 2023 20:42:19 +0000
-Message-ID: <223959.patch.2ad0d880faa7@nixpkgs.nixlore.dev>
-In-Reply-To: <223959@nixpkgs.nixlore.dev>
-References: <223959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mlflow: mark insecure
+Date: Thu, 30 Mar 2023 20:42:20 +0000
+Message-ID: <223828.c1490925390@nixpkgs.nixlore.dev>
+In-Reply-To: <223828@nixpkgs.nixlore.dev>
+References: <223828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223959/commits/2ad0d880faa79603e0f7a427d235346be4af7547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223828#issuecomment-1490925390
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 744c81ef1c44531101665d14d6a3d0232d95ff21)
----
- pkgs/development/python-modules/mlflow/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index cc5abbdd3d2f..1311e02434e4 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -83,5 +83,9 @@ buildPythonPackage rec {
-     homepage = "https://github.com/mlflow/mlflow";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ tbenst ];
-+    knownVulnerabilities = [
-+      "CVE-2023-1176"
-+      "CVE-2023-1177"
-+    ];
-   };
- }
+Successfully created backport PR for `release-22.11`:
+- #223959
