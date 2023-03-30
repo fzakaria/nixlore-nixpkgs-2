@@ -1,27 +1,25 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: use dotnet from PATH
-Date: Thu, 30 Mar 2023 14:18:24 +0000
-Message-ID: <223441.rc1153336894@nixpkgs.nixlore.dev>
-In-Reply-To: <223441.rc1153322851@nixpkgs.nixlore.dev>
-References: <223441@nixpkgs.nixlore.dev> <223441.rc1153322851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.asyncpg: use pytestCheckHook
+Date: Thu, 30 Mar 2023 14:56:39 +0000
+Message-ID: <223296.c1490453998@nixpkgs.nixlore.dev>
+In-Reply-To: <223296@nixpkgs.nixlore.dev>
+References: <223296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223441#discussion_r1153336894
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223296#issuecomment-1490453998
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-> @@ -53,50 +49,35 @@ let finalPackage = buildDotnetModule rec {
-> [...]
-> -      --prefix LD_LIBRARY_PATH : ${sdk_6_0.icu}/lib \
-> -      --set-default DOTNET_ROOT ${sdk_6_0}
-> -  '';
-> +    cat << EOF > "$out/bin/OmniSharp"
-> +    #!${stdenv.shell}
-> +    export PATH="\''${PATH}:${sdk_6_0}/bin"
-> +    dotnet "$out/lib/omnisharp-roslyn/OmniSharp.dll" "\$@"
-> +    EOF
+> 8 packages failed to build:
+> * python310Packages.orm
+> * python310Packages.orm.dist
+> * python310Packages.ormar
+> * python310Packages.ormar.dist
+> * python311Packages.orm
+> * python311Packages.orm.dist
+> * python311Packages.ormar
+> * python311Packages.ormar.dist
 
-I tried, but I had a problem replicating what I wanted to do with this script (ie. running 'dotnet' before the dll) Do you know how I can achieve that with makeWrapper?
+Those are marked broken
