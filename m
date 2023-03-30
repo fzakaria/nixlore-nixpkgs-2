@@ -1,70 +1,39 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfortran: fix build for mingwW64
-Date: Thu, 30 Mar 2023 19:45:30 +0000
-Message-ID: <223947.patch.125494eb9983@nixpkgs.nixlore.dev>
-In-Reply-To: <223947@nixpkgs.nixlore.dev>
-References: <223947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.15.6_=E2=86=92_1.15.7?=
+Date: Thu, 30 Mar 2023 19:46:40 +0000
+Message-ID: <223948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223947/commits/125494eb99839edd39d85488fb829f782bd946be
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223948
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/11/default.nix       |  4 +++-
- pkgs/development/compilers/gcc/12/default.nix       |  4 +++-
- .../gcc/mingw-gfortran-no-pthread_t-alias.patch     | 13 +++++++++++++
- 3 files changed, 19 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/gcc/mingw-gfortran-no-pthread_t-alias.patch
+###### Description of changes
+[Changelog](https://github.com/skyjake/lagrange/releases)
 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index b2330abd4b75..54e5e9bbfcc2 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -87,7 +87,9 @@ let majorVersion = "11";
-       ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
- 
-       # openjdk build fails without this on -march=opteron; is upstream in gcc12
--      ++ [ ./gcc-issue-103910.patch ];
-+      ++ [ ./gcc-issue-103910.patch ]
-+
-+      ++ optional (langFortran && crossMingw) ../mingw-gfortran-no-pthread_t-alias.patch;
- 
-     /* Cross-gcc settings (build == host != target) */
-     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 78dc30a34463..76979647d184 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -121,7 +121,9 @@ let majorVersion = "12";
-       ++ optional (stdenv.isDarwin && langAda) ../gnat-darwin-dylib-install-name.patch
- 
-       # Obtain latest patch with ../update-mcfgthread-patches.sh
--      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch;
-+      ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
-+
-+      ++ optional (langFortran && crossMingw) ../mingw-gfortran-no-pthread_t-alias.patch;
- 
-     /* Cross-gcc settings (build == host != target) */
-     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
-diff --git a/pkgs/development/compilers/gcc/mingw-gfortran-no-pthread_t-alias.patch b/pkgs/development/compilers/gcc/mingw-gfortran-no-pthread_t-alias.patch
-new file mode 100644
-index 000000000000..20037c21bc4c
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/mingw-gfortran-no-pthread_t-alias.patch
-@@ -0,0 +1,13 @@
-+diff --git a/libgfortran/io/async.h b/libgfortran/io/async.h
-+index efd542a..d57722a 100644
-+--- a/libgfortran/io/async.h
-++++ b/libgfortran/io/async.h
-+@@ -351,7 +351,7 @@ typedef struct async_unit
-+   struct adv_cond work;
-+   struct adv_cond emptysignal;
-+   struct st_parameter_dt *pdt;
-+-  pthread_t thread;
-++  __gthread_t thread;
-+   struct transfer_queue *head;
-+   struct transfer_queue *tail;
-+ 
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223948
+base-commit: dec20813c37785587a7455443bbe955b007749dd
