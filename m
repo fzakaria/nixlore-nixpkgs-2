@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
-Date: Thu, 30 Mar 2023 10:10:57 +0000
-Message-ID: <223749.c1490043597@nixpkgs.nixlore.dev>
-In-Reply-To: <223749@nixpkgs.nixlore.dev>
-References: <223749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.5.10 -> 4.5.13
+Date: Thu, 30 Mar 2023 10:11:35 +0000
+Message-ID: <223798.merged.1680171095@nixpkgs.nixlore.dev>
+In-Reply-To: <223798@nixpkgs.nixlore.dev>
+References: <223798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#issuecomment-1490043597
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223798
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest using `nixpkgs-fmt` to format your code.
+Merged into master as 29f69da5eb8bccdd23534fe97753800491ede68a.
