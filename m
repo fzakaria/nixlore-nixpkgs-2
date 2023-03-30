@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.oslo-log: 5.1.0 -> 5.2.0
-Date: Thu, 30 Mar 2023 14:22:11 +0000
-Message-ID: <223767.r1365250304@nixpkgs.nixlore.dev>
-In-Reply-To: <223767@nixpkgs.nixlore.dev>
-References: <223767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-org-policy: 1.8.0 -> 1.8.1
+Date: Thu, 30 Mar 2023 14:22:30 +0000
+Message-ID: <223761.r1365251035@nixpkgs.nixlore.dev>
+In-Reply-To: <223761@nixpkgs.nixlore.dev>
+References: <223761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223767#pullrequestreview-1365250304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223761#pullrequestreview-1365251035
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
