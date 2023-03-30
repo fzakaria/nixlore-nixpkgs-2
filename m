@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ntopng: 5.2.1 -> 5.6, ndpi: 4.2 -> 4.6
-Date: Thu, 30 Mar 2023 19:14:00 +0000
-Message-ID: <223938.r1365776173@nixpkgs.nixlore.dev>
-In-Reply-To: <223938@nixpkgs.nixlore.dev>
-References: <223938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
+Date: Thu, 30 Mar 2023 19:14:38 +0000
+Message-ID: <223939.c1490802043@nixpkgs.nixlore.dev>
+In-Reply-To: <223939@nixpkgs.nixlore.dev>
+References: <223939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223938#pullrequestreview-1365776173
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#issuecomment-1490802043
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO it's better to have stand-alone "reformat expression" commits than do refactoring inside "add changelog to meta" commits.
+> Updated nvidia-modprobe to create symbolic links in /dev/char when creating the /dev/nvidia* device nodes. This resolves an issue that prevented the device nodes from working with newer versions of runc
+
+This probably requires changes to the udev rules in the `hardware/video/nvidia` module, pinging @nrdxp as the last person who touched those.
+
+> Added compatibility for Linux kernels with Indirect Branch Tracking (IBT).
+
+This also breaks the heuristic we use to disable ibt (drivers >= 530), might need to add a passthru override property.
