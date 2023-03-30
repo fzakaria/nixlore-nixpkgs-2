@@ -1,78 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ndpi: add changelog to meta
-Date: Thu, 30 Mar 2023 17:44:04 +0000
-Message-ID: <223938.patch.26773687e155@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ndpi: 4.2 -> 4.6
+Date: Thu, 30 Mar 2023 17:44:05 +0000
+Message-ID: <223938.patch.a9c29a7af72e@nixpkgs.nixlore.dev>
 In-Reply-To: <223938@nixpkgs.nixlore.dev>
 References: <223938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223938/commits/26773687e155a68ecafb8a333a660f7e339347ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223938/commits/a9c29a7af72e8f7ea1f193a52d60431a9a1aed09
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ntop/nDPI/compare/refs/tags/4.2...4.6
+
+Changelog: https://github.com/ntop/nDPI/blob/4.6/CHANGELOG.md
 ---
- pkgs/development/libraries/ndpi/default.nix | 27 ++++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/ndpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/ndpi/default.nix b/pkgs/development/libraries/ndpi/default.nix
-index b798320c6913..a3b247d08ca9 100644
+index a3b247d08ca9..d9d8f5895a2d 100644
 --- a/pkgs/development/libraries/ndpi/default.nix
 +++ b/pkgs/development/libraries/ndpi/default.nix
-@@ -1,13 +1,14 @@
- { lib
- , stdenv
--, fetchFromGitHub
--, which
- , autoconf
- , automake
--, libtool
--, libpcap
-+, fetchFromGitHub
- , json_c
--, pkg-config }:
-+, libpcap
-+, libtool
-+, pkg-config
-+, which
-+}:
+@@ -12,13 +12,13 @@
  
  stdenv.mkDerivation rec {
    pname = "ndpi";
-@@ -16,16 +17,23 @@ stdenv.mkDerivation rec {
+-  version = "4.2";
++  version = "4.6";
+ 
    src = fetchFromGitHub {
      owner = "ntop";
      repo = "nDPI";
--    rev = version;
--    sha256 = "sha256-ZWWuyPGl+hbrfXdtPvCBqMReuJ4FiGx+qiI7qCz6wtQ=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ZWWuyPGl+hbrfXdtPvCBqMReuJ4FiGx+qiI7qCz6wtQ=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ZWWuyPGl+hbrfXdtPvCBqMReuJ4FiGx+qiI7qCz6wtQ=";
++    hash = "sha256-S0lVh5FZewPbYG/1ikI2RroCSC7OI8Xmfeq73hYCHnY=";
    };
  
    configureScript = "./autogen.sh";
- 
--  nativeBuildInputs = [ which autoconf automake libtool pkg-config ];
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    pkg-config
-+    which
-+  ];
-+
-   buildInputs = [
--    libpcap
-     json_c
-+    libpcap
-   ];
- 
-   meta = with lib; {
-@@ -34,6 +42,7 @@ stdenv.mkDerivation rec {
-       nDPI is a library for deep-packet inspection based on OpenDPI.
-     '';
-     homepage = "https://www.ntop.org/products/deep-packet-inspection/ndpi/";
-+    changelog = "https://github.com/ntop/nDPI/blob/${version}/CHANGELOG.md";
-     license = with licenses; [ lgpl3Plus bsd3 ];
-     maintainers = with maintainers; [ takikawa ];
-     mainProgram = "ndpiReader";
