@@ -1,40 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] linux: 6.2.5 -> 6.2.6
-Date: Thu, 30 Mar 2023 07:50:09 +0000
-Message-ID: <223877.patch.de47bab216d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] liferea: 1.14-RC3 -> 1.14.0
+Date: Thu, 30 Mar 2023 07:50:10 +0000
+Message-ID: <223877.patch.b6a09ad01fb3@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/de47bab216d86de41452125f70dd5e454b0dfcd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/b6a09ad01fb31218f01aa18f563a3d9e6d054961
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b088383b8c19834c5daa4b476b533433daacaa63)
+(cherry picked from commit bc7386def270088ea11b6f6170bd60d948cd7ce1)
 ---
- pkgs/os-specific/linux/kernel/linux-6.2.nix | 4 ++--
+ pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.2.nix b/pkgs/os-specific/linux/kernel/linux-6.2.nix
-index e2e9e74a0a67..790d9aae9f14 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.2.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
+index 362cdbbb0c30..24500423829f 100644
+--- a/pkgs/applications/networking/newsreaders/liferea/default.nix
++++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
+@@ -24,11 +24,11 @@
  
- buildLinux (args // rec {
--  version = "6.2.5";
-+  version = "6.2.6";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ stdenv.mkDerivation rec {
+   pname = "liferea";
+-  version = "1.14-RC3";
++  version = "1.14.0";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1fg5rq40fi7xkx3pw54538gydygbizg492aqfnh0hn3fry903av5";
-+    sha256 = "179x1fqgi3drg1q1xy0648hvy7cpc79yzn2r248rq4mprvbz3qhz";
+     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "28xEGjzOKdrTlGF4OBEoDue9VVLrbiVgnoTKICfDp4M=";
++    sha256 = "uC3ksJ4nNXBjQYqNOS4qK6aCK6/Wzf27YXHbM73TpdU=";
    };
- } // (args.argsOverride or { }))
+ 
+   nativeBuildInputs = [
