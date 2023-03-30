@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 30 Mar 2023 16:42:20 +0000
-Message-ID: <223664.c1490609170@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fundoc: 0.4.2 -> 0.5.0
+Date: Thu, 30 Mar 2023 16:42:35 +0000
+Message-ID: <223755.merged.1680194555@nixpkgs.nixlore.dev>
+In-Reply-To: <223755@nixpkgs.nixlore.dev>
+References: <223755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1490609170
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223755
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, IIIUC, with this PR we would only need to use `backendStdenv` when building packages with `cudaSupport` enabled, but we would still use vanilla `stdenv` for all dependencies?
+Merged into master as 5261f7d809ea83d5bd64545cfe05ec0a935a623e.
