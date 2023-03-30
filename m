@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Thu, 30 Mar 2023 19:43:09 +0000
-Message-ID: <207115.c1490842584@nixpkgs.nixlore.dev>
-In-Reply-To: <207115@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxQuic: 3be953161026 -> 0af598651e33
+Date: Thu, 30 Mar 2023 19:46:53 +0000
+Message-ID: <207248.c1490849642@nixpkgs.nixlore.dev>
+In-Reply-To: <207248@nixpkgs.nixlore.dev>
+References: <207248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1490842584
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207248#issuecomment-1490849642
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw it appears that freeipa builds cleanly if you cherry-pick the commits from this PR onto the master branch.  It's going to take a while for me to build staging to see the failure.
+Update nginx-http3 test,
