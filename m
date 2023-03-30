@@ -1,35 +1,20 @@
-From: "Justin Speegle" <justin@speegs.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add jcspeegs
-Date: Thu, 30 Mar 2023 22:32:06 +0000
-Message-ID: <223975.patch.2a9a8f31e5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <223975@nixpkgs.nixlore.dev>
-References: <223975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
+Date: Thu, 30 Mar 2023 22:38:38 +0000
+Message-ID: <223932.c1491055253@nixpkgs.nixlore.dev>
+In-Reply-To: <223932@nixpkgs.nixlore.dev>
+References: <223932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223975/commits/2a9a8f31e5a25db9d1e2e8c5ac1d5286c25e5cf0
-X-GitHub-Login: jcspeegs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1491055253
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I think that specific issue is not exactly related, but I think there is a sort of issue. That seems to be more of an issue with `automount` home directories, which is another thing to consider.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index acfd0716e42b..fa75b0ad135c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6889,6 +6889,12 @@
-     githubId = 8685505;
-     name = "Jen-Chieh Shen";
-   };
-+  jcspeegs = {
-+    email = "justin@speegs.com";
-+    github = "jcspeegs";
-+    githubId = 34928409;
-+    name = "Justin Speegle";
-+  };
-   jcumming = {
-     email = "jack@mudshark.org";
-     github = "jcumming";
+systemd will take care of it in *most* cases, because of the implicit ordering of mount units and because it does create intermediate directories when needed, but here's the problem that could come up: `systemd-tmpfiles-setup.service` can run *before* a remote FS in the user's `$HOME` path is mounted. This can cause two things to happen.
+
+1. If the remote FS is mounted at `$HOME` directly, `systemd-tmpfiles-setup.service` will just make that directory exist beforehand, which is fine, although `homeMode` won't be set correctly once the FS is mounted.
+2. If the remote FS is a parent directory of `$HOME`, `systemd-tmpfiles-setup.service` will make the home directory *in the mountpoint directory* and not in the FS, and then when the remote FS is mounted, it won't have the home directory in it.
