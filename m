@@ -1,19 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.38.2 -> 1.38.3
-Date: Thu, 30 Mar 2023 02:17:20 +0000
-Message-ID: <223841.c1489587160@nixpkgs.nixlore.dev>
-In-Reply-To: <223841@nixpkgs.nixlore.dev>
-References: <223841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.0.259 -> 0.0.260
+Date: Thu, 30 Mar 2023 02:18:40 +0000
+Message-ID: <223802.c1489587942@nixpkgs.nixlore.dev>
+In-Reply-To: <223802@nixpkgs.nixlore.dev>
+References: <223802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223841#issuecomment-1489587160
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223802#issuecomment-1489587942
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223841` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Would using the newer sdk fix the x86_64-darwin failure?
 
-  1 package built:
-
-- tailscale
+Doesn't seem to work. The issue was already present (https://github.com/NixOS/nixpkgs/issues/223252), we are just getting the errors now because tests were disabled. @ahirner had success building it on github actions, so it is probably better to keep the tests enabled so failure happens build time and hydra doesn't cache something bad. Not sure what impurity got in that might have caused this though
