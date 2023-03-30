@@ -1,29 +1,31 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: add 2 new extensions
-Date: Thu, 30 Mar 2023 00:27:51 +0000
-Message-ID: <223717.rc1152615779@nixpkgs.nixlore.dev>
-In-Reply-To: <223717.patch.809ba2e2a6a6@nixpkgs.nixlore.dev>
-References: <223717@nixpkgs.nixlore.dev> <223717.patch.809ba2e2a6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/k3s: start after network-online.target
+Date: Thu, 30 Mar 2023 00:43:18 +0000
+Message-ID: <223823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223717#discussion_r1152615779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223823
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1256,6 +1256,16 @@ let
-> [...]
-> +      github.vscode-github-actions = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "vscode-github-actions";
-> +          publisher = "github";
-> +          version = "0.25.3";
-> +          sha256 = "sha256-0Ag+xXVt+WBfN+7VmWILYU4RsVs+CBDBpMfUTczDCkI=";
-> +        };
-> +        meta = { license = lib.licenses.mit; };
+nixos/k3s: start after network-online.target
 
-Please complete meta information:
-* Start description as `A Visual Studio Code extension...`.
-* Consider adding yourself as maintainer.
+Fixes #103158
+
+Wants `network.service` does not exist:
+
+![image](https://user-images.githubusercontent.com/5861043/228700434-c2c06f61-46d9-440e-8512-034bfd132617.png)
+
+Thought of `network.target`. But Arch Wiki says it is not necessary:
+
+![image](https://user-images.githubusercontent.com/5861043/228702017-f74a5a1b-8e71-4353-b6b7-88b7792b92ef.png)
+
+* https://wiki.archlinux.org/title/Systemd#Targets
+
+Will remove `wants = [ "network.target" ]` then.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223823
+base-commit: a8636efe2df64047cd58898010a72f73efd56722
