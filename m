@@ -1,28 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad(-unstable): bump to latest version, cleanup and fixes
-Date: Thu, 30 Mar 2023 16:19:43 +0000
-Message-ID: <221099.rc1153498641@nixpkgs.nixlore.dev>
-In-Reply-To: <221099.rc1153283779@nixpkgs.nixlore.dev>
-References: <221099@nixpkgs.nixlore.dev> <221099.rc1153283779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: cleanup expression
+Date: Thu, 30 Mar 2023 21:21:03 +0000
+Message-ID: <221323.c1490978329@nixpkgs.nixlore.dev>
+In-Reply-To: <221323@nixpkgs.nixlore.dev>
+References: <221323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221099#discussion_r1153498641
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221323#issuecomment-1490978329
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -97,48 +81,49 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # https://gitlab.com/kicad/code/kicad/-/issues/12491
-> +    # should be resolved in the next release
-> +    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;qa_eeschema'"
->    ]
-> -  ++ optionals (withScripting) [
-> -    "-DKICAD_SCRIPTING_WXPYTHON=ON"
-> +  ++ optionals (!stable) [ # workaround for https://gitlab.com/kicad/code/kicad/-/issues/14346
-> +    "-DPYTHON_SITE_PACKAGE_PATH=${placeholder "out"}/lib/python${lib.versions.majorMinor python.version}/site-packages"
-
-oh wow, here i was being happy there was a `majorMinor` function xD
-thanks!
+The diff itself here looks good to me. Is there any reason this is marked draft? (e.g. does it somehow break something?)
