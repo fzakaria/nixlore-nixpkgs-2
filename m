@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.reolink-aio: 0.5.7 -> 0.5.8
-Date: Thu, 30 Mar 2023 08:17:59 +0000
-Message-ID: <223885.c1489888650@nixpkgs.nixlore.dev>
-In-Reply-To: <223885@nixpkgs.nixlore.dev>
-References: <223885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.38.2 -> 1.38.3
+Date: Thu, 30 Mar 2023 08:18:51 +0000
+Message-ID: <223841.c1489889810@nixpkgs.nixlore.dev>
+In-Reply-To: <223841@nixpkgs.nixlore.dev>
+References: <223841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223885#issuecomment-1489888650
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223841#issuecomment-1489889810
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think you should replace `makeWrapper` with `makeBinaryWrapper` .
 
-  3 packages built:
-
-- home-assistant-component-tests.reolink
-- python310Packages.reolink-aio
-- python311Packages.reolink-aio
+There's a couple of PR about that:
+- https://github.com/NixOS/nixpkgs/pull/210228
+- https://github.com/NixOS/nixpkgs/pull/192653
+- https://github.com/NixOS/nixpkgs/pull/217715
