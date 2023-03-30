@@ -1,24 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visidata: fix #202165, add shell completions
-Date: Thu, 30 Mar 2023 11:11:15 +0000
-Message-ID: <223894.rc1153101125@nixpkgs.nixlore.dev>
-In-Reply-To: <223894.patch.33038e45421e@nixpkgs.nixlore.dev>
-References: <223894@nixpkgs.nixlore.dev> <223894.patch.33038e45421e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add coqPackages.mathcomp-apery
+Date: Thu, 30 Mar 2023 11:12:30 +0000
+Message-ID: <223753.rc1153102323@nixpkgs.nixlore.dev>
+In-Reply-To: <223753.rc1152471952@nixpkgs.nixlore.dev>
+References: <223753@nixpkgs.nixlore.dev> <223753.rc1152471952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223894#discussion_r1153101125
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223753#discussion_r1153102323
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-> @@ -130,6 +130,10 @@ buildPythonApplication rec {
->      bash dev/test.sh
->      runHook postCheck
->    '';
-> +  postInstall = ''
-> +    python dev/zsh-completion.py
-> +    install -Dm644 _${pname} -t $out/share/zsh/site-functions
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -85,6 +85,7 @@ let
+>        mathcomp-zify = callPackage ../development/coq-modules/mathcomp-zify {};
+>        mathcomp-algebra-tactics = callPackage ../development/coq-modules/mathcomp-algebra-tactics {};
+>        mathcomp-tarjan = callPackage ../development/coq-modules/mathcomp-tarjan {};
+> +      mathcomp-apery = callPackage ../development/coq-modules/mathcomp-apery {};
 
-No bash completion?
+@vbgl : indeed, done
