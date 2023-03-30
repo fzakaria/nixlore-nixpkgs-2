@@ -1,45 +1,67 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Erik Skytthe" <ers@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] git-workspace: 1.1.0 -> 1.2.1
-Date: Thu, 30 Mar 2023 07:50:11 +0000
-Message-ID: <223877.patch.01a263d19149@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] kubernetes-metrics-server: init at version 0.6.2
+Date: Thu, 30 Mar 2023 07:50:12 +0000
+Message-ID: <223877.patch.8a1e640c20f9@nixpkgs.nixlore.dev>
 In-Reply-To: <223877@nixpkgs.nixlore.dev>
 References: <223877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/01a263d1914994c5dc6c5b83937839724ab38510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223877/commits/8a1e640c20f99b2cfc50c5980877e201c1307f46
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/orf/git-workspace/releases/tag/v1.2.1
-https://github.com/orf/git-workspace/compare/v1.1.0...v1.2.1
-(cherry picked from commit df70514c973227bf1be0b758ecec7a743e0cd0c8)
+(cherry picked from commit d8c4c935e7b92f8b06735da970cbfbbf62ebfffc)
 ---
- .../git-and-tools/git-workspace/default.nix                 | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../kubernetes-metrics-server/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-index 6ccfafeb70ee..e225d5b55ceb 100644
---- a/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-workspace/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix b/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
+new file mode 100644
+index 000000000000..d9a8e0693e79
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubernetes-metrics-server/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubernetes-metrics-server";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "kubernetes-sigs";
++    repo = "metrics-server";
++    rev = "v${version}";
++    sha256 = "sha256-TTI+dNBQ/jKt6Yhud3/OO+zOkeO46CmUz6J6ByX26JE=";
++  };
++
++  vendorSha256 = "sha256-lpSMvHYlPtlJQUqsdXJ6ewBEBiwLPvP/rsUgYzJhOxc=";
++
++  preCheck = ''
++    # the e2e test breaks the sandbox, so let's skip that
++    rm test/e2e_test.go
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/kubernetes-sigs/metrics-server";
++    description = "Kubernetes container resource metrics collector";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ eskytthe ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ac710a98cfc..15828778aa25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29933,6 +29933,8 @@ with pkgs;
+   kubectl = callPackage ../applications/networking/cluster/kubernetes/kubectl.nix { };
+   kubectl-convert = kubectl.convert;
  
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.1.0";
-+  version = "1.2.1";
++  kubernetes-metrics-server = callPackage ../applications/networking/cluster/kubernetes-metrics-server { };
++
+   kubemqctl = callPackage ../applications/networking/cluster/kubemqctl { };
  
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rCy6+cjjFgcMqYn48Gfw+tTIMmsTD9lz8h14EfXWatI=";
-+    sha256 = "sha256-Ppb42u31/iJd743vKX+5RdI7aITsWg9Jg0Aheguep5s=";
-   };
- 
--  cargoSha256 = "sha256-aO9DYD20KQL2cLWy3uIQLJ1oR4PHNbgZLYi/Y8O6UHk=";
-+  cargoSha256 = "sha256-O0wyNdgY1meEBJh/tEHxwzjNQdzxbKn5Ji+gdd146vQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   kubent = callPackage ../applications/networking/cluster/kubent { };
