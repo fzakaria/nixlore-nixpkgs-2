@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: add 2 new extensions
-Date: Thu, 30 Mar 2023 11:01:51 +0000
-Message-ID: <223717.merged.1680174111@nixpkgs.nixlore.dev>
-In-Reply-To: <223717@nixpkgs.nixlore.dev>
-References: <223717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.38.2 -> 1.38.3
+Date: Thu, 30 Mar 2023 11:02:37 +0000
+Message-ID: <223841.c1490106131@nixpkgs.nixlore.dev>
+In-Reply-To: <223841@nixpkgs.nixlore.dev>
+References: <223841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223717
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223841#issuecomment-1490106131
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5f8239fe9e089920373669bfca3260e72b47b0b.
+> This is needed mostly on Darwin, where shebangs cannot point to scripts
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md?plain=1#LL1079C11-L1079C11
+
+Since it's just wrapping for Linux & there haven't been any issues so far I think leaving it is fine tbh.
