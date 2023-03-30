@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] kicad(-unstable): bump to latest version, cleanup and fixes
-Date: Thu, 30 Mar 2023 10:42:53 +0000
-Message-ID: <221099.rc1153072932@nixpkgs.nixlore.dev>
-In-Reply-To: <221099.patch.23849267ee0f@nixpkgs.nixlore.dev>
-References: <221099@nixpkgs.nixlore.dev> <221099.patch.23849267ee0f@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2023 10:47:57 +0000
+Message-ID: <221099.rc1153078271@nixpkgs.nixlore.dev>
+In-Reply-To: <221099.rc1153072932@nixpkgs.nixlore.dev>
+References: <221099@nixpkgs.nixlore.dev> <221099.rc1153072932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221099#discussion_r1153072932
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221099#discussion_r1153078271
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ optionals (stable) [
 > +    # upstream issue 12491, should be resolved in the next release
 
-can you put a link to it?
+done
