@@ -1,22 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: init at 1.48.9
-Date: Thu, 30 Mar 2023 11:22:16 +0000
-Message-ID: <223495.c1490130600@nixpkgs.nixlore.dev>
-In-Reply-To: <223495@nixpkgs.nixlore.dev>
-References: <223495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-hypervisor-firmware: init at 0.4.2
+Date: Thu, 30 Mar 2023 11:50:15 +0000
+Message-ID: <223168.rc1153143191@nixpkgs.nixlore.dev>
+In-Reply-To: <223168.rc1151605342@nixpkgs.nixlore.dev>
+References: <223168@nixpkgs.nixlore.dev> <223168.rc1151605342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223495#issuecomment-1490130600
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223168#discussion_r1153143191
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @StepBroBD!
+> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, targetPlatform
+> +, lld
+> +}:
+> +
+> +let
+> +  arch = targetPlatform.qemuArch;
+> +
+> +  target = ./. + "/${arch}-unknown-none.json";
 
-A possible follow-up, if you're interested:
-
-1. Make your updater repo publish tags on new releases
-2. Write an update script (`meta.updateScript`) that checks if a new tag is available and updates url/hash 
-
-Not needed, but would allow anyone to update this pkg easily by just running the script and making a PR.
+Should `lib.platforms` rather be the host platform, `x86_64-linux`?
