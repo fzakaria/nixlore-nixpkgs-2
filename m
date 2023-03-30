@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Wed, 29 Mar 2023 04:48:47 +0000
-Message-ID: <216737.rc1151390186@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2023 00:41:32 +0000
+Message-ID: <216737.rc1152621311@nixpkgs.nixlore.dev>
 In-Reply-To: <216737.rc1110475747@nixpkgs.nixlore.dev>
 References: <216737@nixpkgs.nixlore.dev> <216737.rc1110475747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1151390186
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1152621311
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix XDG_DATA_DIRS : "${budgie-desktop}/share"
 > +    )
 
-Assuming as said in https://github.com/NixOS/nixpkgs/commit/3acee13364ebb9bbfeff0478cc4a754955210790 we add this just for some GNOME specific desktop files removing this for Budgie sounds okay to me :thinking:
+I added a `gnomeShellSupport` parameter to `gnome-session`, it's working now :smile: 
+
+![Captura desde 2023-03-29 21-36-44](https://user-images.githubusercontent.com/62166915/228698741-dbf57a24-7244-438a-bc11-b5923f1f95d8.png)
