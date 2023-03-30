@@ -1,15 +1,17 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `plasmashell -v` segfaults
-Date: Tue, 28 Mar 2023 23:22:59 +0000
-Message-ID: <220168.c1487730651@nixpkgs.nixlore.dev>
-In-Reply-To: <220168@nixpkgs.nixlore.dev>
-References: <220168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.1.0-beta.2 -> 0.1.0-beta.3
+Date: Thu, 30 Mar 2023 21:30:56 +0000
+Message-ID: <220317.c1490990662@nixpkgs.nixlore.dev>
+In-Reply-To: <220317@nixpkgs.nixlore.dev>
+References: <220317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220168#issuecomment-1487730651
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220317#issuecomment-1490990662
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also reproduced in kdenlive https://github.com/NixOS/nixpkgs/issues/223654. This seems to be more of a libQt5DBus issue (has to do with futex?), see in previous comment the report to Qt https://bugreports.qt.io/browse/QTBUG-112258. Notifying the mainteners for qtbase @qknight @ttuegel @periklis @bkchr
+It looks like the FOD for this package was silently broken in #221716 when it was missed and not converted
+
+I'm really not certain what the way to deal with that is, but I'm assuming this package needs to be converted to use `importCargoLock` using the script at `maintainers/scripts/convert-to-import-cargo-lock.sh`
