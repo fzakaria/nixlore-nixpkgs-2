@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gdown: 4.6.4 -> 4.7.1
-Date: Thu, 30 Mar 2023 09:57:02 +0000
-Message-ID: <223879.merged.1680170222@nixpkgs.nixlore.dev>
-In-Reply-To: <223879@nixpkgs.nixlore.dev>
-References: <223879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
+Date: Thu, 30 Mar 2023 09:57:23 +0000
+Message-ID: <223749.rc1153023992@nixpkgs.nixlore.dev>
+In-Reply-To: <223749.rc1152821270@nixpkgs.nixlore.dev>
+References: <223749@nixpkgs.nixlore.dev> <223749.rc1152821270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223879
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#discussion_r1153023992
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b9dc3d1a587c62bff1fcf4eac55b11159810908.
+> diff --git a/nixos/modules/services/networking/wgautomesh.nix b/nixos/modules/services/networking/wgautomesh.nix
+
+Honestly, I'm not sure.
+
+I guess this is how we do it according to an [example](https://github.com/NixOS/nixpkgs/blob/f89354c12f9824c764036887d0fef905c26a81af/nixos/modules/services/security/kanidm.nix#L6) in nixpkgs.
