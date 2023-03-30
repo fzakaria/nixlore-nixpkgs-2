@@ -1,19 +1,16 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
-Date: Thu, 30 Mar 2023 09:57:23 +0000
-Message-ID: <223749.rc1153023992@nixpkgs.nixlore.dev>
-In-Reply-To: <223749.rc1152821270@nixpkgs.nixlore.dev>
-References: <223749@nixpkgs.nixlore.dev> <223749.rc1152821270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix: python3Packages.tblite by fixing the fortan deps pkgconfig and adding a patch to include multicharge to meson deps
+Date: Thu, 30 Mar 2023 09:57:24 +0000
+Message-ID: <223883.c1490024762@nixpkgs.nixlore.dev>
+In-Reply-To: <223883@nixpkgs.nixlore.dev>
+References: <223883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#discussion_r1153023992
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223883#issuecomment-1490024762
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wgautomesh.nix b/nixos/modules/services/networking/wgautomesh.nix
-
-Honestly, I'm not sure.
-
-I guess this is how we do it according to an [example](https://github.com/NixOS/nixpkgs/blob/f89354c12f9824c764036887d0fef905c26a81af/nixos/modules/services/security/kanidm.nix#L6) in nixpkgs.
+Last point: could you rebase your branch to have one commit per package with standard commit messages?
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
