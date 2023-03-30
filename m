@@ -1,31 +1,17 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kaniko: remove superherointj as maintainer
-Date: Thu, 30 Mar 2023 14:02:10 +0000
-Message-ID: <223914.patch.a51fb98f7347@nixpkgs.nixlore.dev>
-In-Reply-To: <223914@nixpkgs.nixlore.dev>
-References: <223914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfix: 0.1.0 -> 0.2.0
+Date: Thu, 30 Mar 2023 14:07:31 +0000
+Message-ID: <223910.r1365216672@nixpkgs.nixlore.dev>
+In-Reply-To: <223910@nixpkgs.nixlore.dev>
+References: <223910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223914/commits/a51fb98f7347cfc1cca6902a24afbcfee75dad3e
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223910#pullrequestreview-1365216672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kaniko/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/kaniko/default.nix b/pkgs/applications/networking/cluster/kaniko/default.nix
-index 6bae7297917b..a34c8634e182 100644
---- a/pkgs/applications/networking/cluster/kaniko/default.nix
-+++ b/pkgs/applications/networking/cluster/kaniko/default.nix
-@@ -47,7 +47,7 @@ buildGoModule rec {
-     homepage = "https://github.com/GoogleContainerTools/kaniko";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ jk superherointj ];
-+    maintainers = with lib.maintainers; [ jk ];
-     mainProgram = "executor";
-   };
- }
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
