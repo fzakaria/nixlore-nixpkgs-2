@@ -1,24 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
-Date: Thu, 30 Mar 2023 09:21:42 +0000
-Message-ID: <223749.rc1152979924@nixpkgs.nixlore.dev>
-In-Reply-To: <223749.patch.a727a3d6769e@nixpkgs.nixlore.dev>
-References: <223749@nixpkgs.nixlore.dev> <223749.patch.a727a3d6769e@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk.withExtraComponents: fails due to missing libcrypt
+Date: Thu, 30 Mar 2023 09:22:05 +0000
+Message-ID: <223805.c1489977712@nixpkgs.nixlore.dev>
+In-Reply-To: <223805@nixpkgs.nixlore.dev>
+References: <223805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#discussion_r1152979924
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223805#issuecomment-1489977712
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -85,6 +85,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [nimdow](https://github.com/avahe-kellenberger/nimdow), a window manager written in Nim, inspired by dwm.
->  
-> +- [wgautomesh](https://git.deuxfleurs.fr/Deuxfleurs/wgautomesh), a simple utility to help connect wireguard nodes together in a full mesh topology.
+@jboyens That's so annoying. I had opened this 7 hours prior to that: https://github.com/NixOS/nixpkgs/pull/223806 
 
-```suggestion
-- [wgautomesh](https://git.deuxfleurs.fr/Deuxfleurs/wgautomesh), a simple utility to help connect wireguard nodes together in a full mesh topology. Available as [services.wgautomesh](options.html#opt-services.wgautomesh.enable)
-```
+How can we avoid redundant work like this? I find this happens not-so-rarely when contributing to `nixpkgs` (a proposed PR submitted earlier is ignored in light of a newer PR introducing the same/similar work).
+
+Leaving Open to try to make sure that I figure out how to avoid being leapfrogged or avoid leapfrogging.
