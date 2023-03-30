@@ -1,15 +1,19 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using both virtualisation.docker.rootless.enable and virtualisation.docker.enableNvidia fails
-Date: Thu, 30 Mar 2023 05:48:52 +0000
-Message-ID: <223538.c1489734822@nixpkgs.nixlore.dev>
-In-Reply-To: <223538@nixpkgs.nixlore.dev>
-References: <223538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litehtml: don't search for non-existant gumbo cmake config
+Date: Thu, 30 Mar 2023 05:49:36 +0000
+Message-ID: <223361.r1364371737@nixpkgs.nixlore.dev>
+In-Reply-To: <223361@nixpkgs.nixlore.dev>
+References: <223361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223538#issuecomment-1489734822
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223361#pullrequestreview-1364371737
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been fixed two days ago. So I did a force-push for my PR, you can test for now or just patch that PR to your nixpkgs.channel.
+Approved.
+
+Thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
