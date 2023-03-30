@@ -1,22 +1,24 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "bfcns" <bfcns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [calamares-installer] try to create new partition schema but is not possible to clean lvm partitions
-Date: Thu, 30 Mar 2023 13:47:30 +0000
-Message-ID: <223912@nixpkgs.nixlore.dev>
+Subject: Opensnitch Rules
+Date: Thu, 30 Mar 2023 13:48:17 +0000
+Message-ID: <223913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223912
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223913
+X-GitHub-Login: bfcns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi NixOS Team,
+### Describe the bug
+This is not precisely a bug afaik, but seems like missing a very important feature.
+Cannot create rules with "list" types, as it needs to create "data" field from the definitions for it to be able to work, if I am not missing something.
 
-I try to install NixOS 22.11 version.
-In past i have QubesOS 4.1 with multiple lvm partition.
-With try to create new partitions in NixOS calamares; but this is not created by calamares because all old partitions is not deleted.
+Thanks for getting this beautiful software to nix.
 
-I think is necessary to delete old lvm, vg, pv to install new NixOS.
+### Notify maintainers
+
+@onny
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/223912
+GitHub: https://github.com/NixOS/nixpkgs/issues/223913
