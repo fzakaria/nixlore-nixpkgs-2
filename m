@@ -1,39 +1,109 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform: add completion
-Date: Thu, 30 Mar 2023 15:49:19 +0000
-Message-ID: <223926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform: add completion
+Date: Thu, 30 Mar 2023 15:49:20 +0000
+Message-ID: <223926.patch.701f8d5f6d67@nixpkgs.nixlore.dev>
+In-Reply-To: <223926@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926/commits/701f8d5f6d67a3dd3db7091ca59c0274839a60a0
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Terraform has completions support but  the way it's applied, by default, is through dotfile mutation. This pull request generates the completion files to allow completions without the mutation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223926
-base-commit: 05a166109f2ebf4867d53bce294b7c43ab8550c5
+ .../networking/cluster/terraform/default.nix  | 52 ++++++++++++-------
+ 1 file changed, 33 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 215e3a781866..4fc379ae2384 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -9,6 +9,7 @@
+ , writeText
+ , terraform-providers
+ , fetchpatch
++, installShellFiles
+ }:
+ 
+ let
+@@ -28,12 +29,38 @@ let
+ 
+       ldflags = [ "-s" "-w" ];
+ 
++      subPackages = [ "." ];
++
+       postConfigure = ''
+         # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
+         substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
+           --replace "/bin/stty" "${coreutils}/bin/stty"
+       '';
+ 
++      nativeBuildInputs = [ installShellFiles ];
++
++      preCheck = ''
++        export HOME=$TMPDIR
++        export TF_SKIP_REMOTE_TESTS=1
++      '';
++
++      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
++      completionBash = "complete -C terraform terraform\n";
++      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/zsh.go
++      completionZsh =  "complete -C terraform terraform\n";
++      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/fish.go#L56
++      completionFish = ''
++        function __complete_terraform
++            set -lx COMP_LINE (commandline -cp)
++            test -z (commandline -ct)
++            and set COMP_LINE "$COMP_LINE "
++            terraform
++        end
++        complete -f -c terraform -a "(__complete_terraform)"
++      '';
++
++      passAsFile = [ "completionBash" "completionZsh" "completionFish" ];
++
+       postInstall = ''
+         # remove all plugins, they are part of the main binary now
+         for i in $out/bin/*; do
+@@ -41,32 +68,19 @@ let
+             rm "$i"
+           fi
+         done
+-      '';
+ 
+-      preCheck = ''
+-        export HOME=$TMPDIR
+-        export TF_SKIP_REMOTE_TESTS=1
++        installShellCompletion --bash --name terraform $completionBashPath
++        installShellCompletion --zsh --name terraform $completionZshPath
++        installShellCompletion --fish --name terraform $completionFishPath
+       '';
+ 
+-      subPackages = [ "." ];
+-
+-      meta = with lib; {
++      meta = {
+         description =
+           "Tool for building, changing, and versioning infrastructure";
+         homepage = "https://www.terraform.io/";
+         changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+-        license = licenses.mpl20;
+-        maintainers = with maintainers; [
+-          Chili-Man
+-          babariviere
+-          kalbasit
+-          marsam
+-          maxeaubrey
+-          timstott
+-          zimbatm
+-          zowoq
+-          techknowlogick
+-        ];
++        license = lib.licenses.mpl20;
++        maintainers = with lib.maintainers; [ Chili-Man babariviere kalbasit marsam maxeaubrey techknowlogick timstott zimbatm zowoq ];
+       };
+     } // attrs');
+ 
