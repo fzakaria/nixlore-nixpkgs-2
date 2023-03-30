@@ -1,15 +1,15 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-ndi does not build
-Date: Wed, 29 Mar 2023 17:18:45 +0000
-Message-ID: <219578.c1489002280@nixpkgs.nixlore.dev>
-In-Reply-To: <219578@nixpkgs.nixlore.dev>
-References: <219578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
+Date: Thu, 30 Mar 2023 01:39:15 +0000
+Message-ID: <219778.c1489561948@nixpkgs.nixlore.dev>
+In-Reply-To: <219778@nixpkgs.nixlore.dev>
+References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219578#issuecomment-1489002280
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1489561948
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heads up the version of NDI from their website is now newer and no longer works with the existing obs-ndi version in the repo.
+snappy 1.1.10 has now left staging and landed onto master. I'll rebase this PR and we should be good to go.
