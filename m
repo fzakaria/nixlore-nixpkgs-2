@@ -1,40 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_rocm.llvm: mark as broken on aarch64-linux
-Date: Thu, 30 Mar 2023 11:17:07 +0000
-Message-ID: <223900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_rocm.llvm: mark as broken on aarch64-linux
+Date: Thu, 30 Mar 2023 11:17:08 +0000
+Message-ID: <223900.patch.a94d9447ef73@nixpkgs.nixlore.dev>
+In-Reply-To: <223900@nixpkgs.nixlore.dev>
+References: <223900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223900/commits/a94d9447ef7396751e0cd798d20743d02a820909
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://hydra.nixos.org/job/nixpkgs/staging-next/llvmPackages_rocm.llvm.aarch64-linux
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/223900
-base-commit: 515452c22371c7b05884e045f2a254bf9161851a
+ pkgs/development/compilers/llvm/rocm/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+index 75314a4b4633..7c82cc4330b9 100644
+--- a/pkgs/development/compilers/llvm/rocm/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/default.nix
+@@ -28,7 +28,9 @@
+ let
+   # Stage 1
+   # Base
+-  llvm = callPackage ./llvm.nix { };
++  llvm = callPackage ./llvm.nix {
++    isBroken = stdenv.isAarch64; # https://github.com/RadeonOpenCompute/ROCm/issues/1831#issuecomment-1278205344
++  };
+ 
+   # Projects
+   clang-unwrapped = callPackage ./llvm.nix rec {
