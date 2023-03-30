@@ -1,45 +1,28 @@
-From: "figsoda" <figsoda@pm.me>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typeshare: 1.3.0 -> 1.4.0
-Date: Thu, 30 Mar 2023 22:09:47 +0000
-Message-ID: <223972.patch.b02291c84fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <223972@nixpkgs.nixlore.dev>
-References: <223972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Thu, 30 Mar 2023 22:11:40 +0000
+Message-ID: <223926.rc1153838725@nixpkgs.nixlore.dev>
+In-Reply-To: <223926.rc1153834665@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev> <223926.rc1153834665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223972/commits/b02291c84fd048caaf9c778f8468a1a9fecf099c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1153838725
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/1password/typeshare/compare/v1.3.0...v1.4.0
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -28,45 +29,58 @@ let
+> [...]
+> -      meta = with lib; {
+> +      meta = {
+>          description =
+>            "Tool for building, changing, and versioning infrastructure";
+>          homepage = "https://www.terraform.io/";
+>          changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+> -        license = licenses.mpl20;
+> -        maintainers = with maintainers; [
 
-Changelog: https://github.com/1password/typeshare/blob/v1.4.0/CHANGELOG.md
----
- pkgs/development/tools/rust/typeshare/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/typeshare/default.nix b/pkgs/development/tools/rust/typeshare/default.nix
-index d8c3b80ad6f5..0f10859ae866 100644
---- a/pkgs/development/tools/rust/typeshare/default.nix
-+++ b/pkgs/development/tools/rust/typeshare/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typeshare";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "1password";
-     repo = "typeshare";
-     rev = "v${version}";
--    hash = "sha256-rP5d85/wGNimzOgsNDaX/QHZsGU5HoBAJsrETBKtRF4=";
-+    hash = "sha256-TGs7Czq13ghifKUhoz+n9I4UlOrzQosWTwBqBWv572E=";
-   };
- 
--  cargoHash = "sha256-55DBzItGgUs6TroDeOAJPd7Koy4cyUV8SdqxUhKXwrU=";
-+  cargoHash = "sha256-hF+1v9bHioKQixg0C46ligLy/ibU+iI/H85g4wQhne4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+To remove double `with` at meta.
+Reasoning: https://github.com/atorres1985-contrib/nixpkgs/commit/451dfa6d84586b5cb83e6a7254689dff66b4523a
