@@ -1,15 +1,16 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmms: Add support for Carla
-Date: Wed, 29 Mar 2023 23:44:03 +0000
-Message-ID: <223103.c1489479203@nixpkgs.nixlore.dev>
-In-Reply-To: <223103@nixpkgs.nixlore.dev>
-References: <223103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: init at 1.0.0-alpha.0
+Date: Thu, 30 Mar 2023 02:40:14 +0000
+Message-ID: <223521.c1489600933@nixpkgs.nixlore.dev>
+In-Reply-To: <223521@nixpkgs.nixlore.dev>
+References: <223521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223103#issuecomment-1489479203
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223521#issuecomment-1489600933
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Your help is welcome!
+Thanks for the review.
+With `importCargoLock.lockFile`, do I just manually copy the lockfile from the original repo or is there an automated/nix-way to generate it from github?
