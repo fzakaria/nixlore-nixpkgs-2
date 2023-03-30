@@ -1,33 +1,46 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: start after network-online
-Date: Thu, 30 Mar 2023 00:43:19 +0000
-Message-ID: <223823.patch.a180470959d4@nixpkgs.nixlore.dev>
-In-Reply-To: <223823@nixpkgs.nixlore.dev>
-References: <223823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twitter-color-emoji: 14.0.2 -> 14.1.2
+Date: Thu, 30 Mar 2023 00:48:23 +0000
+Message-ID: <223824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223823/commits/a180470959d4a9a1d42da590c2bd252d0ef6bf56
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223824
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/cluster/k3s/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-index 97c1e57f9b57..72b2f992a339 100644
---- a/nixos/modules/services/cluster/k3s/default.nix
-+++ b/nixos/modules/services/cluster/k3s/default.nix
-@@ -147,8 +147,8 @@ in
- 
-     systemd.services.k3s = {
-       description = "k3s service";
--      after = [ "network.service" "firewall.service" ];
--      wants = [ "network.service" "firewall.service" ];
-+      after = [ "firewall.service" "network-online.target" ];
-+      wants = [ "firewall.service" "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
-       path = optional config.boot.zfs.enabled config.boot.zfs.package;
-       serviceConfig = {
+This update switches to @jdecked's fork, which is now used by Discord.
+
+Elon Musk fired the employees who maintained Twemoji; @jdecked is one
+of the two former employees who maintained it, so it seems likely this
+could become the new upstream of its development.
+
+https://github.com/jdecked/twemoji/issues/10#issuecomment-1487768059
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/223824
+base-commit: 1807479e880782677fd68ab05cfe74582e54fe6e
