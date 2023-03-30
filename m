@@ -1,16 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv: --hwdec=nvdec dont work in unstable
-Date: Thu, 30 Mar 2023 15:13:04 +0000
-Message-ID: <218859.c1490482160@nixpkgs.nixlore.dev>
-In-Reply-To: <218859@nixpkgs.nixlore.dev>
-References: <218859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 4.10.1 -> 4.13.3
+Date: Thu, 30 Mar 2023 22:02:39 +0000
+Message-ID: <218989.c1491020975@nixpkgs.nixlore.dev>
+In-Reply-To: <218989@nixpkgs.nixlore.dev>
+References: <218989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218859#issuecomment-1490482160
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218989#issuecomment-1491020975
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@3JlOy-PYCCKUi can you
-- [ ] verify if the problem is gone with https://nixpk.gs/pr-tracker.html?pr=217044 being merged? If it's not there must some libs we forgot to patchelf, and we should just migrate ffmpeg from `addOpenGLRunpath` to `cudaPackages.autoAddOpenGLRunpathHook`
+4.14.1 is already out: https://matomo.org/changelog/matomo-4-14-0/
