@@ -1,27 +1,15 @@
-From: "2gn" <2gn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camelot: init at 0.11.0
-Date: Thu, 30 Mar 2023 08:40:48 +0000
-Message-ID: <222708.rc1152929817@nixpkgs.nixlore.dev>
-In-Reply-To: <222708.rc1152477266@nixpkgs.nixlore.dev>
-References: <222708@nixpkgs.nixlore.dev> <222708.rc1152477266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 3.29.0 -> 3.29.1
+Date: Thu, 30 Mar 2023 14:27:54 +0000
+Message-ID: <222912.merged.1680186474@nixpkgs.nixlore.dev>
+In-Reply-To: <222912@nixpkgs.nixlore.dev>
+References: <222912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222708#discussion_r1152929817
-X-GitHub-Login: 2gn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    click
-> +    pdfminer
-> +    openpyxl
-> +    pypdf
-> +    opencv3
-> +  ];
-> +
-> +  nativeCheckInputs = [
-
-Sorry, I didn't notice.
+Merged into master as 26c0789fbc2fb34c6b6e1ac3053d205cd6da1637.
