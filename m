@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: Update outstanding Gemfile to latest stable release
-Date: Fri, 31 Mar 2023 06:24:57 +0000
-Message-ID: <223205.c1491371419@nixpkgs.nixlore.dev>
-In-Reply-To: <223205@nixpkgs.nixlore.dev>
-References: <223205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdrangel: 7.10.0 -> 7.11.0
+Date: Fri, 31 Mar 2023 08:31:45 +0000
+Message-ID: <223124.r1357897643@nixpkgs.nixlore.dev>
+In-Reply-To: <223124@nixpkgs.nixlore.dev>
+References: <223124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223205#issuecomment-1491371419
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223124#pullrequestreview-1357897643
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #224028
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
