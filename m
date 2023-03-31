@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cython: 0.29.32 -> 0.29.33
-Date: Thu, 30 Mar 2023 19:56:52 +0000
-Message-ID: <211703.c1490862488@nixpkgs.nixlore.dev>
-In-Reply-To: <211703@nixpkgs.nixlore.dev>
-References: <211703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Assert that fish configuration is enabled if any user has fish as their shell
+Date: Fri, 31 Mar 2023 16:46:39 +0000
+Message-ID: <211603.c1492254800@nixpkgs.nixlore.dev>
+In-Reply-To: <211603@nixpkgs.nixlore.dev>
+References: <211603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211703#issuecomment-1490862488
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211603#issuecomment-1492254800
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be backported to nixos-22.11? It's causing this bug: https://github.com/cython/cython/issues/4804
+Is there an issue open for this? While I appreciate it's shoring up a previously existing gap, I feel like I'm in a position where I don't know the best way to proceed. For example, I don't really understand why flakes avoids potential pitfalls here. (It's simultaneously nice that flakes avoids it, and not-so-nice that this is one of the first times I've heard that use-of-flakes makes an actual difference post-build).
