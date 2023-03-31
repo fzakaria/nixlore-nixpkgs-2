@@ -1,60 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Soundtouch building with -Ofast causes numpy warnings
-Date: Fri, 31 Mar 2023 16:54:23 +0000
-Message-ID: <224097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tilemaker:_2.3.0_=E2=86=92_2.4.0?=
+Date: Fri, 31 Mar 2023 16:57:15 +0000
+Message-ID: <224098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224097
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224098
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+[Changelog](https://github.com/systemed/tilemaker/blob/v2.4.0/CHANGELOG.md)
 
-When Pitivi is run, the following warning will be logged to console:
-```
-/nix/store/0xhlg0vi0y8m5lxsm8khcqqma8rmy2jr-python3.10-numpy-1.24.2/lib/python3.10/site-packages/numpy/core/getlimits.py:518: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  setattr(self, word, getattr(machar, word).flat[0])
-/nix/store/0xhlg0vi0y8m5lxsm8khcqqma8rmy2jr-python3.10-numpy-1.24.2/lib/python3.10/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
-  return self._float_to_str(self.smallest_subnormal)
-```
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Run Pitivi
-2. Click _New_ button
-3. Click _Import_ button in the _Media Library_ and choose some video file.
-4. Drag the video thumbnail from the _Media Library_ to the timeline.
-5. Observe the warning.
-
-### Expected behavior
-
-No such warning should be produced.
-
-###  Possible solutions
-
-- Patch soundtouch to not build `-Ofast`.
-  - Might cause slowness.
-- Have `gst_all_1.gst-plugins-bad` use an overridden version built without `-Ofast`.
-  - Might cause issues when “fast” version is also linked.
-- Ignore the warning.
-  - Do not have the expertise to tell if it actually causes issues. Apparently, it can lead to [non-convergence of some algorithms](https://simonbyrne.github.io/notes/fastmath/#flushing_subnormals_to_zero).
-
-### Additional context
-
-- [Apparently](https://moyix.blogspot.com/2022/09/someones-been-messing-with-my-subnormals.html), “when `-ffast-math` is enabled, the compiler will link in a constructor that sets the FTZ/DAZ flags whenever the library is loaded — even on shared libraries, which means that any application that loads that library will have its floating point behavior changed for the whole process.” :vomiting_face:
-- Pitivi just [patches soundtouch](https://gitlab.gnome.org/GNOME/pitivi/-/merge_requests/452#note_1710912) to not use `-Ofast` for their Flatpak build.
-- I have opened an issue in soundtouch repo and they suggested this [should not be a problem for audio applications](https://codeberg.org/soundtouch/soundtouch/issues/12#issuecomment-857779) but Pitivi does video and who knows if the changed semantics does not e.g. break video encoding – it sounds to me awfully close to nasal daemons territory.
-
-### Notify maintainers
-
-cc @orivej
-
-### Metadata
-
-Nixpkgs 8f40f2f90b9c9032d1b824442cfbbe0dbabd0dbd
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224097
+GitHub: https://github.com/NixOS/nixpkgs/pull/224098
+base-commit: 1c0ae9981bda21df665db7f9692562589ef96eb1
