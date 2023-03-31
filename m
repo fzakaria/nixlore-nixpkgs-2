@@ -1,35 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "jrolfs" <jrolfs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ultima Underworld: The Stygian Abyss
-Date: Fri, 31 Mar 2023 07:36:25 +0000
-Message-ID: <219129.c1491448759@nixpkgs.nixlore.dev>
-In-Reply-To: <219129@nixpkgs.nixlore.dev>
-References: <219129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: fix build on darwin
+Date: Fri, 31 Mar 2023 17:35:00 +0000
+Message-ID: <219412.c1492341820@nixpkgs.nixlore.dev>
+In-Reply-To: <219412@nixpkgs.nixlore.dev>
+References: <219412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219129#issuecomment-1491448759
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219412#issuecomment-1492341820
+X-GitHub-Login: jrolfs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already had the extra Lutris packages; they weren't helping.
+Hi there, thank you so much for picking up on this so quickly... however I'm still unable to build the latest **atuin** on Darwin, and I'm a little confused as to why that's the case. It seems `xvfb-run.meta.available` is still evaluating to `true` despite the fact that it's definitely not available on `darwin`.
 
-`innoextract` + `dosbox -conf ./__support/app/dosboxULTIMA1.conf -conf ./__support/app/dosboxULTIMA1_single.conf` did work though. The main reason I wanted a package was to be able to really easily install it, as Nix is an excellent way to install games to run reliably. By packaging in nixpkgs we could also add community patches like [Ultima Hacks](https://github.com/JohnGlassmyer/UltimaHacks) in a way that would allow owners of this game to get the best possible experience with a single command.
+https://user-images.githubusercontent.com/288160/229189398-ef235dc4-645d-4fc6-bd4b-572dcbd3a104.png
 
-For example, to get UU running with Ultima Hacks and the [MIDI patch]([url](http://reconstruction.voyd.net/zips/Uwgm.zip)), I had to do something like this:
-
-1. Download the GOG files
-2. `innoextract` the installer
-3. Mount the extracted `game.gog` file as a loop device
-4. Copy the mounted directory somewhere read-writeable
-5. [Patch](https://johnglassmyer.github.io/UltimaHacks/patcher-site/) the `uu.exe` file
-6. Download the resulting file
-7. Replace the original `uu.exe` file
-8. Download the MIDI patch
-9. Extract the MIDI patch files into the sound directory
-10. Re-package the updated directory as an ISO-9660 file
-11. Replace the `game.gog` file with the new ISO.
-12. Go to the `UU1/__support` directory (yes, really)
-13. Run `dosbox -conf app/dosboxULTIMA1.conf -conf app/dosboxULTIMA1_single.conf`
-
-`nix-shell -p ultima-underworld` followed by `ultima-underworld &` seems preferable. :grin: Hopefully something like this would be possible by some relatively simple mechanism like specifying a GOG API key in a Nix configuration file. This sort of easy install of games potentially from a whole host of game providers could be a bit of a superpower of nixpkgs, IMO.
+I've hard-coded the value for now so this doesn't block me, but any insight here is very much appreciated. Thanks for all your hard work :)
