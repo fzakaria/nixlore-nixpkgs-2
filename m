@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "MordragT" <MordragT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DisplayCAL Python 3
-Date: Fri, 03 Mar 2023 14:34:35 +0000
-Message-ID: <177623.closed.1677854075@nixpkgs.nixlore.dev>
-In-Reply-To: <177623@nixpkgs.nixlore.dev>
-References: <177623@nixpkgs.nixlore.dev>
+Subject: Re: c++ not working in mkShell with spaces in paths
+Date: Fri, 31 Mar 2023 23:32:54 +0000
+Message-ID: <177952.c1492720646@nixpkgs.nixlore.dev>
+In-Reply-To: <177952@nixpkgs.nixlore.dev>
+References: <177952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177623
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-1492720646
+X-GitHub-Login: MordragT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I guess not, I get a similar issue with rust (cargo) when building a subproject which resides inside a git repo with spaces in its name. 
+This is the ouput of the NIX_LDFLAGS variable:
+
+```
+-rpath /home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib64 -rpath /home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib -rpath '/home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib' -L/nix/store/w9saki3n1lnm8wlx2hcsv6114q3js9d8-rust-nightly-complete-with-std-2023-03-31/lib -L/nix/store/xh8mdn84clglsa9wygn5a23b5s767fb1-clippy-nightly-complete-with-std-2023-03-31/lib -L/nix/store/w9saki3n1lnm8wlx2hcsv6114q3js9d8-rust-nightly-complete-with-std-2023-03-31/lib -L/nix/store/xh8mdn84clglsa9wygn5a23b5s767fb1-clippy-nightly-complete-with-std-2023-03-31/lib
+```
