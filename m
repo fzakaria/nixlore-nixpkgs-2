@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchvision: switch to backendStdenv.cc from cudatoolkit.cc
-Date: Fri, 31 Mar 2023 14:38:02 +0000
-Message-ID: <221950.c1492026512@nixpkgs.nixlore.dev>
-In-Reply-To: <221950@nixpkgs.nixlore.dev>
-References: <221950@nixpkgs.nixlore.dev>
+Subject: Re: Package request: podman-desktop
+Date: Fri, 31 Mar 2023 20:06:10 +0000
+Message-ID: <221956.c1492548930@nixpkgs.nixlore.dev>
+In-Reply-To: <221956@nixpkgs.nixlore.dev>
+References: <221956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221950#issuecomment-1492026512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221956#issuecomment-1492548930
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
+Packaged in https://github.com/NixOS/nixpkgs/pull/222727
