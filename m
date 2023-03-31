@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-urllib3: 1.26.25.9 -> 1.26.25.10
-Date: Fri, 31 Mar 2023 08:19:35 +0000
-Message-ID: <224035.patch.8f9fdf3a4e47@nixpkgs.nixlore.dev>
-In-Reply-To: <224035@nixpkgs.nixlore.dev>
-References: <224035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tailscale: 1.38.2 -> 1.38.3
+Date: Fri, 31 Mar 2023 08:19:43 +0000
+Message-ID: <224036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224035/commits/8f9fdf3a4e4791487f17c7e03b15a2def673db3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224036
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-urllib3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #223841.
 
-diff --git a/pkgs/development/python-modules/types-urllib3/default.nix b/pkgs/development/python-modules/types-urllib3/default.nix
-index 34306f386f6f..b6bd6997bafd 100644
---- a/pkgs/development/python-modules/types-urllib3/default.nix
-+++ b/pkgs/development/python-modules/types-urllib3/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-urllib3";
--  version = "1.26.25.9";
-+  version = "1.26.25.10";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Fgcnh5vb5S8R9f7soJKkc/ONaO076Iq7RhtZzaQPubw=";
-+    hash = "sha256-xEiBzen8glbQWtayH1DEaB6yAJJVI1FXCrCooGUyhtY=";
-   };
- 
-   # Module doesn't have tests
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224036
+base-commit: fb7a702208260893129baa10a273effc4c8b9b2c
