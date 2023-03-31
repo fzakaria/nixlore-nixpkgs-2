@@ -1,25 +1,19 @@
-From: "marte26" <marte26@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gut
-Date: Fri, 31 Mar 2023 16:41:45 +0000
-Message-ID: <224096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: disable a dubiously failing test
+Date: Fri, 31 Mar 2023 16:45:30 +0000
+Message-ID: <224094.r1367274344@nixpkgs.nixlore.dev>
+In-Reply-To: <224094@nixpkgs.nixlore.dev>
+References: <224094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224096
-X-GitHub-Login: marte26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224094#pullrequestreview-1367274344
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Gut is a CLI designed to make Git easier to use.
+Didn't try building, but changes LGTM.
 
-**Metadata**
-
-* homepage URL: [https://gut-cli.dev](https://gut-cli.dev)
-* source URL: [https://github.com/julien040/gut](https://github.com/julien040/gut)
-* license: mit
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224096
+Reviewed-by: flokli <flokli@users.noreply.github.com>
