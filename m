@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: 3.0 -> 4.0.0
-Date: Fri, 31 Mar 2023 12:26:35 +0000
-Message-ID: <218267.merged.1680265595@nixpkgs.nixlore.dev>
-In-Reply-To: <218267@nixpkgs.nixlore.dev>
-References: <218267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn,python3Packages.tiny-cuda-nn: init 1.6
+Date: Fri, 31 Mar 2023 14:38:01 +0000
+Message-ID: <218166.c1492026479@nixpkgs.nixlore.dev>
+In-Reply-To: <218166@nixpkgs.nixlore.dev>
+References: <218166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218267
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218166#issuecomment-1492026479
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f17e8603153e86d731d4fef2695c10ab88ee0905.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
