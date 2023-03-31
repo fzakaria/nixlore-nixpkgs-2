@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cloudsplaining: 0.5.0 -> 0.5.1
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: update maintainers to geospatial team
 Date: Fri, 31 Mar 2023 09:48:10 +0000
-Message-ID: <224043.r1366626680@nixpkgs.nixlore.dev>
-In-Reply-To: <224043@nixpkgs.nixlore.dev>
-References: <224043@nixpkgs.nixlore.dev>
+Message-ID: <224052.c1491648916@nixpkgs.nixlore.dev>
+In-Reply-To: <224052@nixpkgs.nixlore.dev>
+References: <224052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224043#pullrequestreview-1366626680
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224052#issuecomment-1491648916
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://discourse.nixos.org/t/creating-nix-geospatial-team/23454/10
