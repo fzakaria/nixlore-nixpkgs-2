@@ -1,38 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dogtag-pki: use 'python-ldap', not an 'ldap' alias
-Date: Fri, 31 Mar 2023 05:35:52 +0000
-Message-ID: <224026.patch.562fc67aff9d@nixpkgs.nixlore.dev>
-In-Reply-To: <224026@nixpkgs.nixlore.dev>
-References: <224026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
+Date: Fri, 31 Mar 2023 05:48:22 +0000
+Message-ID: <223861.rc1154040641@nixpkgs.nixlore.dev>
+In-Reply-To: <223861.rc1153153435@nixpkgs.nixlore.dev>
+References: <223861@nixpkgs.nixlore.dev> <223861.rc1153153435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224026/commits/562fc67aff9d30376e6b37379204f8dddab108ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861#discussion_r1154040641
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dogtag-pki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -115,8 +115,6 @@ let
+>      ''
+>        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+>        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
+> -      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
+> -      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
 
-diff --git a/pkgs/development/python-modules/dogtag-pki/default.nix b/pkgs/development/python-modules/dogtag-pki/default.nix
-index 4176e603aed1..db41cf80847b 100644
---- a/pkgs/development/python-modules/dogtag-pki/default.nix
-+++ b/pkgs/development/python-modules/dogtag-pki/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchPypi, buildPythonPackage, cryptography,
--ldap, requests, six }:
-+python-ldap, requests, six }:
- 
- buildPythonPackage rec {
-   pname = "dogtag-pki";
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-     sha256 = "sha256-rQSnQPNYr5SyeNbKoFAbnGb2X/8utrfWLa8gu93hy2w=";
-   };
- 
--  buildInputs = [ cryptography ldap ];
-+  buildInputs = [ cryptography python-ldap ];
-   pythonImportsCheck = [ "pki" ];
-   propagatedBuildInputs = [ requests six ];
- 
+Yeah, let's remove those as well.
