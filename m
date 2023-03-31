@@ -1,12 +1,12 @@
 From: "Charles Zhang" <chzh4769@colorado.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/games/anki/bin.nix
-Date: Fri, 31 Mar 2023 19:51:37 +0000
-Message-ID: <224124.patch.5f2678d7d3df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/games/anki/bin.nix
+Date: Fri, 31 Mar 2023 19:51:38 +0000
+Message-ID: <224124.patch.052d58934700@nixpkgs.nixlore.dev>
 In-Reply-To: <224124@nixpkgs.nixlore.dev>
 References: <224124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224124/commits/5f2678d7d3dff2956b53fcd69c8dd22ac39e8521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224124/commits/052d58934700a81b270edc148c76e50e8ce90956
 X-GitHub-Login: chz101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,12 @@ Co-authored-by: Norbert Melzer <timmelzer@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index d824475f8fd8..76da2825571a 100644
+index 76da2825571a..cb07fcde442b 100644
 --- a/pkgs/games/anki/bin.nix
 +++ b/pkgs/games/anki/bin.nix
-@@ -57,7 +57,7 @@ let
-     targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg, zstd, commandLineArgs ? "" }:
++{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg, zstd, commandLineArgs ? [] }:
  
-     runScript = writeShellScript "anki-wrapper.sh" ''
--      exec ${unpacked}/bin/anki ${ lib.strings.escapeShellArg commandLineArgs }
-+      exec ${unpacked}/bin/anki ${ lib.strings.escapeShellArgs commandLineArgs }
-     '';
- 
-     extraInstallCommands = ''
+ let
+   pname = "anki-bin";
