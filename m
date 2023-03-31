@@ -1,40 +1,48 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "Matt Christ" <matt@christ.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg-server: 21.1.7 -> 21.1.8 fixes CVE-2023-1393
-Date: Fri, 31 Mar 2023 12:47:28 +0000
-Message-ID: <224067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg-server: 21.1.7 -> 21.1.8 fixes CVE-2023-1393
+Date: Fri, 31 Mar 2023 12:47:29 +0000
+Message-ID: <224067.patch.3a9aec90fc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <224067@nixpkgs.nixlore.dev>
+References: <224067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224067/commits/3a9aec90fc1b46ff3e2206e103b50ace4d21f1b7
 X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream announcement: https://lists.x.org/archives/xorg-announce/2023-March/003377.html
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224067
-base-commit: e2d484ff7fac2408e045a4aac60cf102c3960a01
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index f03e5205553b..953d4a3de80f 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -3324,11 +3324,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xorgserver = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, openssl, libX11, libXau, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile }: stdenv.mkDerivation {
+     pname = "xorg-server";
+-    version = "21.1.7";
++    version = "21.1.8";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/xserver/xorg-server-21.1.7.tar.xz";
+-      sha256 = "1fvpb1wr4bjksr1ag77mcvsz87qb947dn85blrn34lpcs0nhpinr";
++      url = "mirror://xorg/individual/xserver/xorg-server-21.1.8.tar.xz";
++      sha256 = "0lmimvaw9x0ymdhjfqsrbx689bcapy8c24ajw9705j2harrxpaiq";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 3ddb7665cb1a..05de84ed586f 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -217,4 +217,4 @@ mirror://xorg/individual/util/lndir-1.0.4.tar.xz
+ mirror://xorg/individual/util/makedepend-1.0.6.tar.bz2
+ mirror://xorg/individual/util/util-macros-1.19.3.tar.bz2
+ mirror://xorg/individual/util/xorg-cf-files-1.0.7.tar.bz2
+-mirror://xorg/individual/xserver/xorg-server-21.1.7.tar.xz
++mirror://xorg/individual/xserver/xorg-server-21.1.8.tar.xz
