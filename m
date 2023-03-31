@@ -1,23 +1,32 @@
-From: "dominikh" <dominikh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotraceui: init at 0.1.0
-Date: Fri, 31 Mar 2023 09:17:03 +0000
-Message-ID: <224032.rc1154236642@nixpkgs.nixlore.dev>
-In-Reply-To: <224032.rc1154225915@nixpkgs.nixlore.dev>
-References: <224032@nixpkgs.nixlore.dev> <224032.rc1154225915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Fri, 31 Mar 2023 09:18:07 +0000
+Message-ID: <223926.rc1154237766@nixpkgs.nixlore.dev>
+In-Reply-To: <223926.rc1154208291@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev> <223926.rc1154208291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224032#discussion_r1154236642
-X-GitHub-Login: dominikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1154237766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26782,6 +26782,11 @@ with pkgs;
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -28,45 +29,58 @@ let
+> [...]
+> -      '';
 >  
->    gosec = callPackage ../development/tools/gosec { };
->  
-> +  gotraceui = callPackage ../development/tools/gotraceui {
-> +    inherit (darwin.apple_sdk) MacOSX-SDK;
+> -      preCheck = ''
+> -        export HOME=$TMPDIR
+> -        export TF_SKIP_REMOTE_TESTS=1
+> +        installShellCompletion --bash --name terraform $completionBashPath
+> +        installShellCompletion --zsh --name terraform $completionZshPath
+> +        installShellCompletion --fish --name terraform $completionFishPath
 
-Like I said, I copied the Darwin dependencies from Gio's Nix flake, the GUI framework I use. I know nothing about macOS development myself. It's possible that the requirement is superfluous, but I have no way of testing that.
+I could have sworn that it was this:
+
+```
+        installShellCompletion --zsh --name terraform $completionFishPath
+        installShellCompletion --fish --name terraform $completionZshPath
+```
