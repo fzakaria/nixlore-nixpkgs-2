@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 2.2.0 -> 2.3.0
-Date: Fri, 31 Mar 2023 22:45:39 +0000
-Message-ID: <223713.merged.1680302739@nixpkgs.nixlore.dev>
-In-Reply-To: <223713@nixpkgs.nixlore.dev>
-References: <223713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.2.5 -> 0.2.7
+Date: Fri, 31 Mar 2023 22:50:22 +0000
+Message-ID: <223970.merged.1680303022@nixpkgs.nixlore.dev>
+In-Reply-To: <223970@nixpkgs.nixlore.dev>
+References: <223970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223713
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223970
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5863794c9ef791d428b4ca5fa0668478ff185178.
+Merged into master as 9ad06f6c734a349940fefa4c3b75568f113f7dcf.
