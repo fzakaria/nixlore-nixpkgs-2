@@ -1,41 +1,51 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: 3.7.4 -> 3.8.0
-Date: Fri, 31 Mar 2023 17:46:08 +0000
-Message-ID: <224102.patch.9b0c60a90fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <224102@nixpkgs.nixlore.dev>
-References: <224102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppzmq: make zeromq propagatedBuildInput
+Date: Fri, 31 Mar 2023 17:46:49 +0000
+Message-ID: <224099.c1492365184@nixpkgs.nixlore.dev>
+In-Reply-To: <224099@nixpkgs.nixlore.dev>
+References: <224099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224102/commits/9b0c60a90fdd3054bef569236663621988047790
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224099#issuecomment-1492365184
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nextcloud/desktop/compare/v3.7.4...v3.8.0
----
- pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 224099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index f121847e9aab..373bcc363b59 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -26,7 +26,7 @@
- 
- mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "3.7.4";
-+  version = "3.8.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -34,7 +34,7 @@ mkDerivation rec {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    sha256 = "sha256-K9P9avZdW+QR+K+GSp4kqWVZX5J7mHpu4gyuR4smmcU=";
-+    sha256 = "sha256-kwSETOz/0/LMypbTmwvMMrGzZdquBjkXfoSrLgTfPiQ=";
-   };
- 
-   patches = [
+  2 packages failed to build:
+
+- irods
+- irods-icommands
+
+  28 packages built:
+
+- aeon
+- cppzmq
+- gnss-sdr
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradio3_9Packages.gnuradio
+- gnuradio3_9Packages.grnet
+- gnuradioPackages.gnuradio
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- horizon-eda
+- inspectrum
+- libsForQt5.libopenshot
+- masari
+- openshot-qt
+- openshot-qt.dist
+- qradiolink
