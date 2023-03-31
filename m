@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mailutils
-Date: Fri, 31 Mar 2023 22:56:55 +0000
-Message-ID: <223967.c1492697039@nixpkgs.nixlore.dev>
-In-Reply-To: <223967@nixpkgs.nixlore.dev>
-References: <223967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 13.4.5 -> 13.4.10
+Date: Fri, 31 Mar 2023 23:06:27 +0000
+Message-ID: <224045.merged.1680303987@nixpkgs.nixlore.dev>
+In-Reply-To: <224045@nixpkgs.nixlore.dev>
+References: <224045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223967#issuecomment-1492697039
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4e300e071b97e1e3a6ba4d856cc65e5386366f6f is the first bad commit. It makes sense that password checks in the test suite stop working after this change.
+Merged into master as 5003b7f4535c4fdb4e320ebd144b971ffa7b863c.
