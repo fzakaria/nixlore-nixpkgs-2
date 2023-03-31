@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: Fix X11 video / Vulkan hardware acceleration
-Date: Fri, 31 Mar 2023 09:33:04 +0000
-Message-ID: <222718.merged.1680255184@nixpkgs.nixlore.dev>
-In-Reply-To: <222718@nixpkgs.nixlore.dev>
-References: <222718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.22.6 -> 3.22.10
+Date: Fri, 31 Mar 2023 11:58:49 +0000
+Message-ID: <222910.c1491818855@nixpkgs.nixlore.dev>
+In-Reply-To: <222910@nixpkgs.nixlore.dev>
+References: <222910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222718
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222910#issuecomment-1491818855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fc6e83eed0a39045dfb0bb6da609f77676332a0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/49
