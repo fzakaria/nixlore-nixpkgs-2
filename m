@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildDotnetModule`: `makeWrapperArgs` produces unexpected Bash array elements
-Date: Thu, 30 Mar 2023 23:19:57 +0000
-Message-ID: <218449.closed.1680218397@nixpkgs.nixlore.dev>
-In-Reply-To: <218449@nixpkgs.nixlore.dev>
-References: <218449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: 3.0 -> 4.0.0
+Date: Fri, 31 Mar 2023 11:36:45 +0000
+Message-ID: <218267.r1366774810@nixpkgs.nixlore.dev>
+In-Reply-To: <218267@nixpkgs.nixlore.dev>
+References: <218267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218449
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218267#pullrequestreview-1366774810
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: wkral <wkral@users.noreply.github.com>
