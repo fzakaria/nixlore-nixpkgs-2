@@ -1,48 +1,15 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvscode-server: 1.75.0 -> 1.76.2
-Date: Fri, 31 Mar 2023 22:52:23 +0000
-Message-ID: <224138.patch.47c8338d36e6@nixpkgs.nixlore.dev>
-In-Reply-To: <224138@nixpkgs.nixlore.dev>
-References: <224138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: remove superherointj
+Date: Fri, 31 Mar 2023 23:05:28 +0000
+Message-ID: <224122.merged.1680303928@nixpkgs.nixlore.dev>
+In-Reply-To: <224122@nixpkgs.nixlore.dev>
+References: <224122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224138/commits/47c8338d36e69abd445746b0e22c651e316830a1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224122
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 71b10457885cf0c9177ac9b833361b11f2fb7a3c)
----
- pkgs/servers/openvscode-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-index 9533dd2950d2..53dab24876e8 100644
---- a/pkgs/servers/openvscode-server/default.nix
-+++ b/pkgs/servers/openvscode-server/default.nix
-@@ -27,13 +27,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "openvscode-server";
--  version = "1.75.0";
-+  version = "1.76.2";
- 
-   src = fetchFromGitHub {
-     owner = "gitpod-io";
-     repo = "openvscode-server";
-     rev = "openvscode-server-v${version}";
--    sha256 = "ZR4gEE+bLVjcGxhoRYQqfxDjk0ulPmdb5IV041qf954=";
-+    sha256 = "IZyuMcu3f0jOflJsor/gMDoONgyOGU8Py+wRbRV38RU=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-KcGhHFglBJDyircYUxpsMLRtQblYx3u/BMQq35A0qhE=";
-+    outputHash = "sha256-zcT74h1bEPPwHCXPB2VoVDVelQlDW6FBO/b6SP1x8b4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as ce1d12621b3b4737b4452e2e818fd651dd43d89d.
