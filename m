@@ -1,29 +1,29 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] deepin.dde-dock: init at 5.5.81
-Date: Fri, 31 Mar 2023 03:48:56 +0000
-Message-ID: <224016.patch.082ee207f13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] deepin.dde-launcher: init at 5.6.1
+Date: Fri, 31 Mar 2023 03:48:57 +0000
+Message-ID: <224016.patch.ec1ecba26a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <224016@nixpkgs.nixlore.dev>
 References: <224016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/082ee207f13c27b3b9e6a35fa3d1631e127580c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/ec1ecba26a6b8065fe5d931e51df40914d801995
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/deepin/core/dde-dock/default.nix | 89 +++++++++++++++++++
+ .../deepin/core/dde-launcher/default.nix      | 73 +++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/dde-dock/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-launcher/default.nix
 
-diff --git a/pkgs/desktops/deepin/core/dde-dock/default.nix b/pkgs/desktops/deepin/core/dde-dock/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-launcher/default.nix b/pkgs/desktops/deepin/core/dde-launcher/default.nix
 new file mode 100644
-index 000000000000..32e8ca97b6d1
+index 000000000000..cd73cf8dc7e0
 --- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-dock/default.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/desktops/deepin/core/dde-launcher/default.nix
+@@ -0,0 +1,73 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
@@ -31,8 +31,6 @@ index 000000000000..32e8ca97b6d1
 +, dde-qt-dbus-factory
 +, qt5integration
 +, qt5platform-plugins
-+, dde-control-center
-+, deepin-desktop-schemas
 +, cmake
 +, qttools
 +, qtx11extras
@@ -40,33 +38,27 @@ index 000000000000..32e8ca97b6d1
 +, wrapQtAppsHook
 +, wrapGAppsHook
 +, gsettings-qt
-+, libdbusmenu
-+, xorg
 +, gtest
 +, qtbase
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dde-dock";
-+  version = "5.5.81";
++  pname = "dde-launcher";
++  version = "5.6.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-x8U5QPfIykaQLjwbErZiYbZC+JyPQQ+jd6MBjDQyUjs=";
++    sha256 = "sha256-Td8R91892tgJx7FLV2IZ/aPBzDb+o6EYKpk3D8On7Ag=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace plugins/tray/system-trays/systemtrayscontroller.cpp frame/controller/dockpluginscontroller.cpp \
-+      --replace "/usr/lib/dde-dock/plugins" "/run/current-system/sw/lib/dde-dock/plugins"
-+
-+    substituteInPlace plugins/show-desktop/showdesktopplugin.cpp frame/window/components/desktop_widget.cpp \
-+      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
-+
-+    substituteInPlace plugins/{dcc-dock-plugin/settings_module.cpp,tray/system-trays/systemtrayscontroller.cpp} \
++    substituteInPlace src/boxframe/{backgroundmanager.cpp,boxframe.cpp} \
++      --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds"
++    substituteInPlace dde-launcher.desktop dde-launcher-wapper src/dbusservices/com.deepin.dde.Launcher.service \
 +      --replace "/usr" "$out"
-+    '';
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -81,18 +73,10 @@ index 000000000000..32e8ca97b6d1
 +    dtkwidget
 +    qt5platform-plugins
 +    dde-qt-dbus-factory
-+    dde-control-center
-+    deepin-desktop-schemas
 +    qtx11extras
 +    gsettings-qt
-+    libdbusmenu
-+    xorg.libXcursor
-+    xorg.libXtst
-+    xorg.libXdmcp
 +    gtest
 +  ];
-+
-+  outputs = [ "out" "dev" ];
 +
 +  cmakeFlags = [ "-DVERSION=${version}" ];
 +
@@ -106,22 +90,22 @@ index 000000000000..32e8ca97b6d1
 +  '';
 +
 +  meta = with lib; {
-+    description = "Deepin desktop-environment - dock module";
-+    homepage = "https://github.com/linuxdeepin/dde-dock";
++    description = "Deepin desktop-environment - Launcher module";
++    homepage = "https://github.com/linuxdeepin/dde-launcher";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
-+    license = licenses.lgpl3Plus;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index de924812f7a9..ca0fa28c895a 100644
+index ca0fa28c895a..00918e1b16f8 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -32,6 +32,7 @@ let
-     #### CORE
+@@ -33,6 +33,7 @@ let
      dde-control-center = callPackage ./core/dde-control-center { };
      dde-calendar = callPackage ./core/dde-calendar { };
-+    dde-dock = callPackage ./core/dde-dock { };
+     dde-dock = callPackage ./core/dde-dock { };
++    dde-launcher = callPackage ./core/dde-launcher { };
      dde-polkit-agent = callPackage ./core/dde-polkit-agent { };
      dpa-ext-gnomekeyring = callPackage ./core/dpa-ext-gnomekeyring { };
  
