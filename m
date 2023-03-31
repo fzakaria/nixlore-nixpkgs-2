@@ -1,76 +1,63 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] deepin.dde-clipboard: init at 5.4.25
-Date: Fri, 31 Mar 2023 03:48:58 +0000
-Message-ID: <224016.patch.43fa3347164a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] deepin.dde-app-services: init at 0.0.20
+Date: Fri, 31 Mar 2023 03:48:59 +0000
+Message-ID: <224016.patch.b48842d5071e@nixpkgs.nixlore.dev>
 In-Reply-To: <224016@nixpkgs.nixlore.dev>
 References: <224016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/43fa3347164a954ea933b81bb722384eda94a415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/b48842d5071e93fa3e16302baaa3d7cbffa14b18
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-clipboard/default.nix     | 73 +++++++++++++++++++
+ .../deepin/core/dde-app-services/default.nix  | 56 +++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/dde-clipboard/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-app-services/default.nix
 
-diff --git a/pkgs/desktops/deepin/core/dde-clipboard/default.nix b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-app-services/default.nix b/pkgs/desktops/deepin/core/dde-app-services/default.nix
 new file mode 100644
-index 000000000000..47ec1c837b13
+index 000000000000..b6ab01e7c2b7
 --- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/desktops/deepin/core/dde-app-services/default.nix
+@@ -0,0 +1,56 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, dtkwidget
 +, qt5integration
 +, qt5platform-plugins
-+, dde-qt-dbus-factory
-+, gio-qt
 +, cmake
-+, qttools
-+, kwayland
-+, pkg-config
 +, wrapQtAppsHook
-+, glibmm
-+, gtest
++, qtbase
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dde-clipboard";
-+  version = "5.4.25";
++  pname = "dde-app-services";
++  version = "0.0.20";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-oFATOBXf4NvGxjVMlfxwfQkBffeKut8ao+X6T9twb/I=";
++    sha256 = "sha256-M9XXNV3N4CifOXitT6+UxaGsLoVuoNGqC5SO/mF+bLw=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "/etc/xdg" "$out/etc/xdg" \
-+      --replace "/lib/systemd/user" "$out/lib/systemd/user" \
-+      --replace "/usr/share" "$out/share"
-+
-+    substituteInPlace misc/com.deepin.dde.Clipboard.service \
-+      --replace "/usr/bin/qdbus" "${lib.getBin qttools}/bin/qdbus"
-+
-+    substituteInPlace misc/{dde-clipboard.desktop,dde-clipboard-daemon.service,com.deepin.dde.Clipboard.service} \
-+      --replace "/usr" "$out"
-+
-+    patchShebangs translate_generation.sh generate_gtest_report.sh
++    substituteInPlace dconfig-center/dde-dconfig-daemon/services/org.desktopspec.ConfigManager.service \
++      --replace "/usr/bin/dde-dconfig-daemon" "$out/bin/dde-dconfig-daemon"
++    substituteInPlace dconfig-center/dde-dconfig/main.cpp \
++      --replace "/bin/dde-dconfig-editor" "dde-dconfig-editor"
++    substituteInPlace dconfig-center/CMakeLists.txt \
++      --replace 'add_subdirectory("example")' " " \
++      --replace 'add_subdirectory("tests")'   " "
 +  '';
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
-+    qttools
 +    wrapQtAppsHook
 +  ];
 +
@@ -78,34 +65,30 @@ index 000000000000..47ec1c837b13
 +    dtkwidget
 +    qt5integration
 +    qt5platform-plugins
-+    dde-qt-dbus-factory
-+    gio-qt
-+    kwayland
-+    glibmm
-+    gtest
 +  ];
 +
 +  cmakeFlags = [
-+    "-DUSE_DEEPIN_WAYLAND=OFF"
++    "-DDVERSION=${version}"
++    "-DDSG_DATA_DIR=/run/current-system/sw/share/dsg"
 +  ];
 +
 +  meta = with lib; {
-+    description = "DDE optional clipboard manager componment";
-+    homepage = "https://github.com/linuxdeepin/dde-clipboard";
-+    license = licenses.gpl3Plus;
++    description = "Provids dbus service for reading and writing DSG configuration";
++    homepage = "https://github.com/linuxdeepin/dde-app-services";
++    license = licenses.lgpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 00918e1b16f8..e21db54a6cb9 100644
+index e21db54a6cb9..3b43e9ae2137 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -32,6 +32,7 @@ let
+@@ -30,6 +30,7 @@ let
+     udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
+ 
      #### CORE
++    dde-app-services = callPackage ./core/dde-app-services { };
      dde-control-center = callPackage ./core/dde-control-center { };
      dde-calendar = callPackage ./core/dde-calendar { };
-+    dde-clipboard = callPackage ./core/dde-clipboard { };
-     dde-dock = callPackage ./core/dde-dock { };
-     dde-launcher = callPackage ./core/dde-launcher { };
-     dde-polkit-agent = callPackage ./core/dde-polkit-agent { };
+     dde-clipboard = callPackage ./core/dde-clipboard { };
