@@ -1,36 +1,49 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
-Date: Fri, 31 Mar 2023 13:58:46 +0000
-Message-ID: <222604.c1491968312@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 14:26:53 +0000
+Message-ID: <222604.c1492008851@nixpkgs.nixlore.dev>
 In-Reply-To: <222604@nixpkgs.nixlore.dev>
 References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1491968312
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1492008851
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt 
+We can always track all supported version on master until they run out of support
 
-I agree that that flow makes sense as one possible resolution, but I think that flow still would mean we'd keep all supported versions on unstable, and then only trim when we cut actual release branches.
+On stable branches we can only ever keep versions around that survive the end of the release.
 
-To illustrate, let's again consider a 23.11 release, and let's assume we cut it with only k3s 1.29.
+All versions on all branches need to be maintained with updates (bugfixes, security issues, etc.) anyway.
 
-For someone to successfully upgrade from 23.05, originally cut with k3s 1.26, that means we would have had to backport 1.27 and 1.28 to 23.05.
+I imagine the cycle like this:
 
-If we backport those to 23.05, that means we also have a duty to backport further patch releases to those minor releases as long as they're supported, not the least of which because sometimes patch releases fix bugs in upgrading to the next release.
+---
 
-To backport those patch releases, I think that means we'd realistically want to also be maintaining those on unstable.
+We currently have 1.25 on NixOS 22.11. This means we need everything down to 1.26 in NixOS 23.05
+for users to be able to upgrade.
 
-So, in that scenario, we'd have:
+Right now this means:
+- We have NixOS 22.11 with just 1.25
+- We are going to have NixOS 23.05 with 1.26, 1.27, 1.28, 1.29 to support updates
+  - Everything except 1.29 will be EOL by the end of 23.05 :cry: 
 
-23.05 -- 1.26 (original release version), 1.27 (backported), 1.28 (backported)
-23.11 -- 1.29 (original release version)
-unstable -- 1.27 (as long as it's supported, so we can backport to 23.05), 1.28 (ditto), 1.29 (for backporting to 23.11)
+Then we change the paradigm. Backport new k3s versions into the old release, and don't cut a new
+NixOS release with versions we cannot support throughout the release lifetime. Communicate via
+the release notes, that users need to upgrade to the latest version on the old release, before upgrading.
 
-(with 1.26 absent from unstable since it no longer will receive upstream updates once 1.29 is around)
+This means:
+- Backport e.g., 1.30, 1.31, 1.32 into NixOS 23.05 so users can upgrade on the old release
+- Mark unsupported versions with `meta.knownVulnerabiltiies` on the stable release, once they've reached their end of life
+  - So that users notice they need to upgrade to a newer release
+- Remove end of life versions on master regularly
+- Launch NixOS 23.11 with just (for example) 1.33, since the previous NixOS release got backports up to 1.32
+  - because 1.32 is not supported throughout the NixOS 23.11 release cycle
 
-Does that seem like a reasonable option? Is there a better way to handle this?
-Should we instead prefer to backport directly to release branches for older versions without those patches ever hitting unstable directly?
+Releases past 1.29 are obviously fictional and I haven't looked into and don't know the release cycle or end of life dates right now.
+
+The default version on a release probably needs to stay at the oldest one, so we don't accidentally force anyone into a migration they're not ready for. Even if that release is marked as `knownVulnerable`. The remark in `meta.knownVulnerable` should probably say to look for a newer k3s version in the release and do the migration asap.
+
+Most importantly: Document this somewhere, where all present and future k3s maintainers can find, so the idea how to handle this doesn't get lost.
