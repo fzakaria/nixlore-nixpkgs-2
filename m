@@ -1,15 +1,20 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cartopy: fix failing tests with proj 9.2
-Date: Fri, 31 Mar 2023 22:50:05 +0000
-Message-ID: <224135.merged.1680303005@nixpkgs.nixlore.dev>
-In-Reply-To: <224135@nixpkgs.nixlore.dev>
-References: <224135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] openvscode-server: 1.75.0 -> 1.76.2
+Date: Fri, 31 Mar 2023 22:52:22 +0000
+Message-ID: <224138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224135
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224138
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b070b25f37d4c2d15442890b956b3450d4e6935.
+Bot-based backport to `release-22.11`, triggered by a label in #223327.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224138
+base-commit: 0fe7854d14b87b88abd914604309d7eb7aa55f0c
