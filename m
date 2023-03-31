@@ -1,18 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mtrack driver is now being maintained and needs restoring into nixpkgs
-Date: Wed, 29 Mar 2023 09:00:04 +0000
-Message-ID: <212607.c1488202640@nixpkgs.nixlore.dev>
-In-Reply-To: <212607@nixpkgs.nixlore.dev>
-References: <212607@nixpkgs.nixlore.dev>
+Subject: Re: zfs: Fail on boot due to `zfs` mount point being non-empty
+Date: Fri, 31 Mar 2023 06:03:01 +0000
+Message-ID: <212762.c1491344854@nixpkgs.nixlore.dev>
+In-Reply-To: <212762@nixpkgs.nixlore.dev>
+References: <212762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212607#issuecomment-1488202640
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212762#issuecomment-1491344854
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! I'll give it a try later.
+> I seem to be unable to reproduce this issue with [Root on ZFS](https://openzfs.github.io/openzfs-docs/Getting%20Started/NixOS/Root%20on%20ZFS.html) guide. That guide uses a separate dataset for `/home` and mounts it with legacy mount point in configuration.nix.
 
-Edit: 
-@nixinator can you give me the initial steps on what I should do/read? I'll work on this first thing tomorrow
+As I understand it, this issue is not a problem if you use `/home` (or other similar directory `systemd` uses) as a legacy mount point. In good guides and documentation this should be mentioned to avoid this issue as was done in the guide you linked.
