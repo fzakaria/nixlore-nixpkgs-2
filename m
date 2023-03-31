@@ -1,13 +1,13 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
-Date: Fri, 31 Mar 2023 02:00:42 +0000
-Message-ID: <223271.rc1153940700@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 02:03:49 +0000
+Message-ID: <223271.rc1153941950@nixpkgs.nixlore.dev>
 In-Reply-To: <223271.rc1153241513@nixpkgs.nixlore.dev>
 References: <223271@nixpkgs.nixlore.dev> <223271.rc1153241513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1153940700
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1153941950
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    set(qtattributionsscanner_bin "qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
 > ++    set(qhelpgenerator_bin "qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
 
-Should we  fallback to `doc_tools_bin`/`doc_tools_libexec` rather than `PATH` ？
+If all devtools are in `libexec`, then yes.
