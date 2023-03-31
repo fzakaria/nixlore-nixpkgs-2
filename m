@@ -1,109 +1,142 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.visions: init at 0.7.6
-Date: Fri, 31 Mar 2023 23:41:36 +0000
-Message-ID: <224144.patch.22e99916c031@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.ydata-profiling: init at 4.8.3
+Date: Fri, 31 Mar 2023 23:41:37 +0000
+Message-ID: <224144.patch.64f44ea88038@nixpkgs.nixlore.dev>
 In-Reply-To: <224144@nixpkgs.nixlore.dev>
 References: <224144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144/commits/22e99916c031bed4869663ffb67a4c9669024742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144/commits/64f44ea88038d8e6e8ee10fb9ac086cd4580f141
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/visions/default.nix        | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/visions/default.nix
+ .../ydata-profiling/default.nix               | 103 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ydata-profiling/default.nix
 
-diff --git a/pkgs/development/python-modules/visions/default.nix b/pkgs/development/python-modules/visions/default.nix
+diff --git a/pkgs/development/python-modules/ydata-profiling/default.nix b/pkgs/development/python-modules/ydata-profiling/default.nix
 new file mode 100644
-index 000000000000..6d3da09118f9
+index 000000000000..8ad3ac196714
 --- /dev/null
-+++ b/pkgs/development/python-modules/visions/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/ydata-profiling/default.nix
+@@ -0,0 +1,103 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, pytestCheckHook
-+, setuptools
-+, attrs
++, dacite
++, htmlmin
 +, imagehash
++, jinja2
 +, matplotlib
 +, multimethod
-+, networkx
++, numba
 +, numpy
 +, pandas
-+, pillow
-+, pydot
-+, pygraphviz
-+, shapely
++, phik
++, pyarrow
++, pydantic
++, pyyaml
++, requests
++, scipy
++, seaborn
++, statsmodels
++, tqdm
++, typeguard
++, visions
++, wordcloud
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "visions";
-+  version = "0.7.6";
++  pname = "ydata-profiling";
++  version = "4.8.3";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "dylan-profiler";
-+    repo = "visions";
-+    rev = "5fe9dd0c2a5ada0162a005c880bac5296686a5aa";  # no 0.7.6 tag in github
-+    hash = "sha256-SZzDXm+faAvrfSOT0fwwAf9IH7upNybwKxbjw1CrHj8=";
++    owner = "ydataai";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-tMwhoVnn65EvZK5NBvh/G36W8tH7I9qaL+NTK3IZVdI=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
++  preBuild = ''
++    echo ${version} > VERSION
++  '';
 +
 +  propagatedBuildInputs = [
-+    attrs
++    dacite
++    htmlmin
 +    imagehash
++    jinja2
++    matplotlib
 +    multimethod
-+    networkx
++    numba
 +    numpy
 +    pandas
++    phik
++    pydantic
++    pyyaml
++    requests
++    scipy
++    seaborn
++    statsmodels
++    tqdm
++    typeguard
++    visions
++    wordcloud
 +  ];
-+
-+  passthru.optional-dependencies = {
-+    type-geometry = [ shapely ];
-+    type-image-path = [ imagehash pillow ];
-+    plotting = [ matplotlib pydot pygraphviz ];
-+  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
++    pyarrow
++  ];
 +  disabledTestPaths = [
-+    # requires running Apache Spark:
-+    "tests/spark_/typesets/test_spark_standard_set.py"
++    # needs Spark:
++    "tests/backends/spark_backend"
++    # try to download data:
++    "tests/issues"
++    "tests/unit/test_console.py"
++    "tests/unit/test_dataset_schema.py"
++    "tests/unit/test_modular.py"
++  ];
++  disabledTests = [
++    # try to download data:
++    "test_decorator"
++    "test_example"
++    "test_load"
++    "test_urls"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "visions"
++    "ydata_profiling"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Type system for data analysis in Python";
-+    homepage = "https://dylan-profiler.github.io/visions";
-+    license = licenses.bsdOriginal;
++    description = "Create HTML profiling reports from Pandas DataFrames";
++    homepage = "https://ydata-profiling.ydata.ai";
++    changelog = "https://github.com/ydataai/ydata-profiling/releases/tag/${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ bcdarwin ];
++    mainProgram = "ydata_profiling";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 150965f1d205..2cedb539dfd9 100644
+index 2cedb539dfd9..d959609fbb63 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16678,6 +16678,8 @@ self: super: with self; {
+@@ -17207,6 +17207,8 @@ self: super: with self; {
  
-   virtualenvwrapper = callPackage ../development/python-modules/virtualenvwrapper { };
+   yacs = callPackage ../development/python-modules/yacs { };
  
-+  visions = callPackage ../development/python-modules/visions { };
++  ydata-profiling = callPackage ../development/python-modules/ydata-profiling { };
 +
-   visitor = callPackage ../development/python-modules/visitor { };
+   ydiff = callPackage ../development/python-modules/ydiff { };
  
-   vispy = callPackage ../development/python-modules/vispy { };
+   yeelight = callPackage ../development/python-modules/yeelight { };
