@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.rapidfuzz: 2.13.7 -> 2.14.0
-Date: Fri, 31 Mar 2023 18:33:56 +0000
-Message-ID: <224109.patch.cc1f75044bc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.psycopg: fix build with Cython 3.0.0b1
+Date: Fri, 31 Mar 2023 18:33:57 +0000
+Message-ID: <224109.patch.5c5dc43305f1@nixpkgs.nixlore.dev>
 In-Reply-To: <224109@nixpkgs.nixlore.dev>
 References: <224109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224109/commits/cc1f75044bc97dd832d4c33f991d74fba1d403ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224109/commits/5c5dc43305f18857eb6b32ab165dc795f359716f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v2.13.7...v2.14.0
-
-Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v2.14.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/rapidfuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/psycopg/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index 00abec7fda31..5d226835b79f 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index 1b84cc6140c8..7dbc28594eb6 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , fetchurl
+ , pythonOlder
+ , substituteAll
+@@ -48,6 +49,11 @@ let
+       libpq = "${postgresql.lib}/lib/libpq${stdenv.hostPlatform.extensions.sharedLibrary}";
+       libc = "${stdenv.cc.libc}/lib/libc.so.6";
+     })
++    (fetchpatch {
++      name = "cython-3.0.0b1-compat.patch";
++      url = "https://github.com/psycopg/psycopg/commit/573446a14312f36257ed9dcfb8eb2756b69d5d9b.patch";
++      hash = "sha256-NWItarNb/Yyfj1avb/SXTkinVGxvWUGH8y6tR/zhVmE=";
++    })
+   ];
  
- buildPythonPackage rec {
-   pname = "rapidfuzz";
--  version = "2.13.7";
-+  version = "2.14.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "maxbachmann";
-     repo = "RapidFuzz";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZovXYOoLriAmJHptolD135qCn7XHeVvzLJNzI08mqwY=";
-+    hash = "sha256-qZfVr1V7YBuMoFiMwRoEVosof6kCSiIb944gXzPn4P0=";
-   };
- 
-   nativeBuildInputs = [
+   baseMeta = {
