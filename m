@@ -1,15 +1,15 @@
-From: "chasecaleb" <chasecaleb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: patchelf chrome_crashpad_handler
-Date: Fri, 31 Mar 2023 14:07:11 +0000
-Message-ID: <223988.c1491981342@nixpkgs.nixlore.dev>
-In-Reply-To: <223988@nixpkgs.nixlore.dev>
-References: <223988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: 1.20.0 -> 1.21.0
+Date: Fri, 31 Mar 2023 14:30:54 +0000
+Message-ID: <223898.merged.1680273054@nixpkgs.nixlore.dev>
+In-Reply-To: <223898@nixpkgs.nixlore.dev>
+References: <223898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223988#issuecomment-1491981342
-X-GitHub-Login: chasecaleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223898
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm the one who noticed this issue, and I just tested this PR with `NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:johnrichardrinehart/nixpkgs/johnrichardrinehart/fix-postman-linker#postman` to confirm that it fixes the issue. This looks good to me, thank you!
+Merged into master as 3364b5b117f65fe1ce65a3cdd5612a078a3b31e3.
