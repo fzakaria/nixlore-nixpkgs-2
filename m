@@ -1,22 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notable: add seccomp-fix for AppImage
-Date: Fri, 31 Mar 2023 17:05:04 +0000
-Message-ID: <220154.rc1154709375@nixpkgs.nixlore.dev>
-In-Reply-To: <220154.rc1130178790@nixpkgs.nixlore.dev>
-References: <220154@nixpkgs.nixlore.dev> <220154.rc1130178790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/grub: Fixes to allow flicker-free boot, themes and bug fixes
+Date: Fri, 31 Mar 2023 21:58:35 +0000
+Message-ID: <220263.rc1154940688@nixpkgs.nixlore.dev>
+In-Reply-To: <220263.rc1150505450@nixpkgs.nixlore.dev>
+References: <220263@nixpkgs.nixlore.dev> <220263.rc1150505450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220154#discussion_r1154709375
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220263#discussion_r1154940688
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
-> @@ -34,6 +34,9 @@ appimageTools.wrapType2 rec {
->        $out/share/icons/hicolor/1024x1024/apps/notable.png
->      substituteInPlace $out/share/applications/notable.desktop \
->        --replace 'Exec=AppRun' 'Exec=${pname}'
-> +    source "${makeWrapper}/nix-support/setup-hook"
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -450,6 +451,26 @@ in
+> [...]
+>  
+> +      timeoutStyle = mkOption {
+> +        default = "menu";
+> +        type = types.enum [ "menu" "countdown" "hidden" ];
+> +        description = lib.mdDoc ''
+> +           - `menu` shows the menu.
+> +           - `countdown` uses a text-mode countdown.
+> +           - `hidden` hides GRUB entirely.
 
-That is definitely out of scope for this PR. Otherwise: I agree.
+(Note to self) Link to the upstream docs about the hidden mode, in addition to stating which keys can be used to show the menu.
