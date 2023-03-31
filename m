@@ -1,44 +1,32 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qtile: fix manual build
-Date: Fri, 31 Mar 2023 23:24:58 +0000
-Message-ID: <224143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qtile: fix manual build
+Date: Fri, 31 Mar 2023 23:24:59 +0000
+Message-ID: <224143.patch.858acb7bfce2@nixpkgs.nixlore.dev>
+In-Reply-To: <224143@nixpkgs.nixlore.dev>
+References: <224143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224143/commits/858acb7bfce270d5e9d1046819d4f07fda843603
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Follow-up to #220450 and #223464
-
-It looks like I missed that a docbook option snuck into the markdown for the qtile module and it broke the build for the NixOS manual (surprisingly it didn't break on unstable though somehow? seems it html-encoded the angle brackets)
-
-cc: @arjan-s 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224143
-base-commit: 4f48201a0dc61fd2d45e3387ee361002547bba8c
+ nixos/modules/services/x11/window-managers/qtile.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+index cc24522970f3..b07fd8a90428 100644
+--- a/nixos/modules/services/x11/window-managers/qtile.nix
++++ b/nixos/modules/services/x11/window-managers/qtile.nix
+@@ -27,8 +27,7 @@ in
+       type = types.enum [ "x11" "wayland" ];
+       default = "x11";
+       description = lib.mdDoc ''
+-          Backend to use in qtile:
+-          <option>x11</option> or <option>wayland</option>.
++          Backend to use in qtile: `x11` or `wayland`.
+       '';
+     };
+ 
