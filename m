@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Fri, 31 Mar 2023 13:29:52 +0000
-Message-ID: <219778.rc1154479369@nixpkgs.nixlore.dev>
-In-Reply-To: <219778.rc1153629069@nixpkgs.nixlore.dev>
-References: <219778@nixpkgs.nixlore.dev> <219778.rc1153629069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Fri, 31 Mar 2023 14:38:04 +0000
+Message-ID: <219815.c1492026571@nixpkgs.nixlore.dev>
+In-Reply-To: <219815@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154479369
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#issuecomment-1492026571
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -231,16 +232,17 @@ let
-> [...]
-> -        if cudaSupport then
-> -          "sha256-n8wo+hD9ZYO1SsJKgyJzUmjRlsz45WT6tt5ZLleGvGY="
-> -        else {
-> -          x86_64-linux = "sha256-A0A18kxgGNGHNQ67ZPUzh3Yq2LEcRV7CqR9EfP80NQk=";
-> -          aarch64-linux = "sha256-mU2jzuDu89jVmaG/M5bA3jSd7n7lDi+h8sdhs1z8p1A=";
-> -          x86_64-darwin = "sha256-9nNTpetvjyipD/l8vKlregl1j/OnZKAcOCoZQeRBvts=";
-> -          aarch64-darwin = "sha256-dOGUsdFImeOLcZ3VtgrNnd8A/HgIs/LYuH9GQV7A+78=";
-> -        }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ouch. I guess we'll need to a nixpkgs-review then
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
