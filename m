@@ -1,24 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mitmproxy-wireguard: 0.1.20 -> 0.1.21
-Date: Fri, 31 Mar 2023 10:09:00 +0000
-Message-ID: <224053.c1491675503@nixpkgs.nixlore.dev>
-In-Reply-To: <224053@nixpkgs.nixlore.dev>
-References: <224053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_helix_22.12_=E2=86=92_23.03?=
+Date: Fri, 31 Mar 2023 10:14:25 +0000
+Message-ID: <224054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224053#issuecomment-1491675503
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224054
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: helix
+- Latest released version: 23.03
 
-  6 packages built:
+- Current version on the unstable channel: 22.12
+- Current version on the stable/release channel: 22.08.1
 
-- mitmproxy (python310Packages.mitmproxy)
-- mitmproxy2swagger
-- python310Packages.mitmproxy-wireguard
-- python311Packages.mitmproxy
-- python311Packages.mitmproxy-wireguard
-- wapiti
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@danth @yusdacra
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224054
