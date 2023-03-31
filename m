@@ -1,52 +1,40 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscan2pdf: disable a dubiously failing test
-Date: Fri, 31 Mar 2023 16:36:38 +0000
-Message-ID: <224094.patch.cdaf166a67ed@nixpkgs.nixlore.dev>
-In-Reply-To: <224094@nixpkgs.nixlore.dev>
-References: <224094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lgogdownloader: 3.10 -> 3.11
+Date: Fri, 31 Mar 2023 16:38:20 +0000
+Message-ID: <224095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224094/commits/cdaf166a67edd1500407127db6e1d44652d0cd62
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224095
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This temporarily disable a test failing after a patch imagemagick
-update (https://github.com/NixOS/nixpkgs/pull/223277).
+###### Description of changes
 
-This might be either a regression in imagemagick or a picky matching
-in that particular test.
+Upgrade to [3.11](https://github.com/Sude-/lgogdownloader/releases/tag/v3.11) including these [changes](https://github.com/Sude-/lgogdownloader/compare/v3.10...v3.11).
 
-Nevertheless rest of the software remains usable,
-so I think we can simply disable this test for now.
+###### Things done
 
-Nixpkgs issue: https://github.com/NixOS/nixpkgs/issues/223446
-Upstream issue: https://sourceforge.net/p/gscan2pdf/bugs/417/
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/gscan2pdf/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-index 9e746cfbd7a6..d3323a827cec 100644
---- a/pkgs/applications/graphics/gscan2pdf/default.nix
-+++ b/pkgs/applications/graphics/gscan2pdf/default.nix
-@@ -102,6 +102,18 @@ perlPackages.buildPerlPackage rec {
-   ]);
- 
-   checkPhase = ''
-+    # Temporarily disable a test failing after a patch imagemagick update.
-+    # It might only due to the reporting and matching used in the test.
-+    # See https://github.com/NixOS/nixpkgs/issues/223446
-+    # See https://sourceforge.net/p/gscan2pdf/bugs/417/
-+    #
-+    #   Failed test 'valid TIFF created'
-+    #   at t/131_save_tiff.t line 44.
-+    #                   'test.tif TIFF 70x46 70x46+0+0 8-bit sRGB 10024B 0.000u 0:00.000
-+    # '
-+    #     doesn't match '(?^:test.tif TIFF 70x46 70x46\+0\+0 8-bit sRGB [7|9][.\d]+K?B)'
-+    rm t/131_save_tiff.t
-+
-     # Temporarily disable a dubiously failing test:
-     # t/169_import_scan.t ........................... 1/1
-     # #   Failed test 'variable-height scan imported with expected size'
+GitHub: https://github.com/NixOS/nixpkgs/pull/224095
+base-commit: 1c0ae9981bda21df665db7f9692562589ef96eb1
