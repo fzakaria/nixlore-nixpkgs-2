@@ -1,27 +1,30 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osv-scanner: 1.2.0 -> 1.3.1
-Date: Fri, 31 Mar 2023 21:11:24 +0000
-Message-ID: <223629.rc1154897574@nixpkgs.nixlore.dev>
-In-Reply-To: <223629.patch.fb1a7a47914d@nixpkgs.nixlore.dev>
-References: <223629@nixpkgs.nixlore.dev> <223629.patch.fb1a7a47914d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix build for `openai-hs`
+Date: Fri, 31 Mar 2023 21:11:33 +0000
+Message-ID: <223590.c1492612123@nixpkgs.nixlore.dev>
+In-Reply-To: <223590@nixpkgs.nixlore.dev>
+References: <223590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223629#discussion_r1154897574
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223590#issuecomment-1492612123
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/osv-scanner/default.nix b/pkgs/tools/security/osv-scanner/default.nix
-> @@ -6,16 +6,20 @@
-> [...]
-> +    hash = "sha256-4iDuj+FM2EJKH/UspmCHqSypdTd3IXUdLQEsEI/SofY=";
->    };
->  
-> -  vendorHash = "sha256-LxwP1eK88H/XsGsu8YA3ksZnYJcOr7OzqWmZDRHO5kU=";
-> +  vendorHash = "sha256-MMEkgGyetwMEiD242CPYh619o4bo4zj87jnl7HvS0OE=";
-> +
-> +  subPackages = [
-> +    "cmd/osv-scanner"
+hmm, i tried that but it fails with:
+```ShellSession
+$ maintainers/scripts/haskell/regenerate-hackage-packages.sh
+maintainers/scripts/haskell/regenerate-hackage-packages.sh: line 24: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Obtaining Hackage data
+Generating compiler configuration
+Starting hackage2nix to regenerate pkgs/development/haskell-modules/hackage-packages.nix ...
+hackage2nix: constraint doctest >=0.18 && <0.19 cannot be resolved in Hackage
+This could be due the package being missing in the hackage directory
+or the file system not being case sensitive.
 
-is there a reason to only build this package?
+CallStack (from HasCallStack):
+  error, called at hackage2nix/Main.hs:203:34 in main:Main
+hackage2nix: thread blocked indefinitely in an MVar operation
+```
+… so i went ahead and made the modification manually
