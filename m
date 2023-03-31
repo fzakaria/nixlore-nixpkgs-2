@@ -1,42 +1,62 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.14.0_=E2=86=92_2.14.1?=
-Date: Fri, 31 Mar 2023 19:19:46 +0000
-Message-ID: <224118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.14.0_=E2=86=92_2.14.1?=
+Date: Fri, 31 Mar 2023 19:19:47 +0000
+Message-ID: <224118.patch.ebe0a9d07a74@nixpkgs.nixlore.dev>
+In-Reply-To: <224118@nixpkgs.nixlore.dev>
+References: <224118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224118/commits/ebe0a9d07a740ad506f3bbba8450690359789275
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update the Mozilla VPN client from 2.14.0 to 2.14.1.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.14.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224118
-base-commit: 0c36f276067befc92b628a09aafe386e3b267928
+ pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index b51ea9e36e72..06263bfa107e 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -21,13 +21,13 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.14.0";
++  version = "2.14.1";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-4VoyBkJ5gm7/6j4XzgTvx9gHbCmukoYhb/cdEPvBtV0=";
++    hash = "sha256-xWm21guI+h0bKd/rEyxVMyxypCitLWEbVy7TaVBKh4o=";
+   };
+ 
+   netfilter-go-modules = (buildGoModule {
+@@ -40,19 +40,19 @@ let
+     inherit src;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-fOfi5f5lG5TZ6AbKSipCmgk7ZJXeEUoVSfEnoNchr8o=";
++    hash = "sha256-XW47EnNHm5JUWCqDU/iHB6ZRGny4v5x7Fs/1dv5TfzM=";
+   };
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-Dsw5IUri9cCpyjYEbaj7JKXxFihAxtKXhVBlwcR+JUI=";
++    hash = "sha256-CNPL1Orn+ZbX0HL+CHMaoXPI9G8MoC+hY8pJTJlWH1U=";
+   };
+   vpngleanDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-vpnglean";
+     preBuild = "cd vpnglean";
+-    hash = "sha256-xqVizA9puASSZi7ppE4Q+SSOb6CsdB+VqlxvXjM6gCo=";
++    hash = "sha256-5vazbCqzJG6iA0MFaTNha42jb1pgLhr0P9I8rQxSKtw=";
+   };
+ 
+ in
