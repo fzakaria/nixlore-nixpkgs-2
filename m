@@ -1,22 +1,29 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmms: Add support for Carla
-Date: Fri, 31 Mar 2023 11:56:42 +0000
-Message-ID: <223103.c1491816471@nixpkgs.nixlore.dev>
-In-Reply-To: <223103@nixpkgs.nixlore.dev>
-References: <223103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_16: init
+Date: Fri, 31 Mar 2023 12:47:42 +0000
+Message-ID: <223282.c1491875784@nixpkgs.nixlore.dev>
+In-Reply-To: <223282@nixpkgs.nixlore.dev>
+References: <223282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223103#issuecomment-1491816471
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1491875784
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here is the upstream issue: [LMMS/lmms#6395](https://github.com/LMMS/lmms/issues/6395) And here is the corresponding patch: [LMMS/lmms#6403](https://github.com/LMMS/lmms/pull/6403) Could you apply it with `fetchfatch`? (https://github.com/LMMS/lmms/commit/3518d307f47c79db06bd0e9430f39b91488673dc.patch) Fixes with `sed` are difficult to maintain, it is hard to know when they become obsolete.
+Thanks for the PR @RaitoBezarius! :)
 
-@orivej It looks like the files plugins/carlabase/carla.h were renamed to camelcase at some point so the patch doesn't apply. 
+IMO we should definitely cc the `llvm` team for completeness here (even though you already seem to be part of it :smile:): @dtzWill @ericson2314 @lovek323 @primeos @alyssais @raitobezarius @rrbutani @sternenseemann
 
-Even if we change the names it still doesn't apply because of this [line](https://github.com/PhysSong/lmms/blob/9c49a7747c38ac0a3dd1c21d30019a830155d500/plugins/CarlaBase/Carla.h#L3) (and others) which comes from [this](https://github.com/LMMS/lmms/pull/5846) feature
+Would be great if we could get this into a mergable state ASAP to test `chromiumDev` (M113 will become `chromiumBeta` in a few days and will be released on the 2nd of May so we don't have much time at all, unfortunately (given that we have to test Chromium, fix potential regressions, and backport LLVM 16 to NixOS 22.11, etc.)). IMO it'd be perfectly fine to mark a few "optional" packages as broken for now and fix them via additional PRs (I already used that approach in the past as I only had to add new versions for Chromium).
 
-[This](https://github.com/archlinux/svntogit-community/blob/packages/lmms/trunk/lmms-carla-export.patch) patch from Arch Linux  would apply or we could also include it ourselves.
-How do you suggest to proceed?
+> we should stop copying the entire directory and make changes to it, thats not in the nix spirit. probably out of scope for this but something that should eventually be improved.
+
+Definitely out of scope for this PR! :D
+
+> I fucked up my previous PR, but I will pull in the next time I try.
+
+This confuses me. What previous PR? You should be able to just rebase and force push without having to open a new PR.
+
+PS: I like my old approach of having a dedicated commit to copy the files (e.g., [llvmPackages_13: Copy from llvmPackages_git](https://github.com/NixOS/nixpkgs/pull/132643/commits/f3f86d47220e2c2332d60f6bd0a89b76a628529d) / https://github.com/NixOS/nixpkgs/pull/132643 / https://github.com/NixOS/nixpkgs/pull/162104) so that the other commits clearly show the relevant changes but IIRC that hasn't been done since then (and it also has its drawbacks so feel free to use a different approach).
