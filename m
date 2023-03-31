@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 102.9.0 -> 102.9.1
-Date: Fri, 31 Mar 2023 23:54:56 +0000
-Message-ID: <224147.patch.5c0ebf86beac@nixpkgs.nixlore.dev>
-In-Reply-To: <224147@nixpkgs.nixlore.dev>
-References: <224147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows: check NixOS/Nixpkgs manual builds for PRs to stable
+Date: Fri, 31 Mar 2023 23:58:48 +0000
+Message-ID: <224148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224147/commits/5c0ebf86beac77d7fac939d07c08079e665a1944
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224148
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4864ee8f0756fad9a8eed7a91382391e23899d37)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index d55b7f5d87fa..df05b4782e62 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -5,13 +5,13 @@ rec {
- 
-   thunderbird-102 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "102.9.0";
-+    version = "102.9.1";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "0de88cef22e7b239804e27705b577dd34a86487512bb2af29804b358d056628c14034a34cbbdded75612bda984fac2c04d116cca8040b9212a7fb0206c07c440";
-+      sha512 = "0a4aa344387d19ab6e8e70a08f27ea0e47e74f90e8cf47545870b7ef30b08babfae9be229b13bee31b6797c45683859ba54ecbc0d1e31c40f780851ae0c0a84b";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+Right now PRs to stable (backport or otherwise) do not build the manuals and so it is possible such a backport could break the manual builds when they change between stable/unstable
+
+This updates the GHA workflow definition to also build the manual on PRs to `release-*`. I tested it on my nixpkgs fork and the workflow did correctly run
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224148
+base-commit: 96f69d888372c65bcf046633819b905bfc084707
