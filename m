@@ -1,31 +1,34 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] faiss.tests: format = "other" now required
-Date: Fri, 31 Mar 2023 14:42:43 +0000
-Message-ID: <224083.patch.416dba1bbc18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] faiss.tests.pytest: disable a failing float-vs-double test
+Date: Fri, 31 Mar 2023 14:42:44 +0000
+Message-ID: <224083.patch.f66901ff23f2@nixpkgs.nixlore.dev>
 In-Reply-To: <224083@nixpkgs.nixlore.dev>
 References: <224083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224083/commits/416dba1bbc1826abc793eb6c7a62e482e500fec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224083/commits/f66901ff23f23d45b240bae2395627ded4e20f42
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/faiss/tests.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/science/math/faiss/tests.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/libraries/science/math/faiss/tests.nix b/pkgs/development/libraries/science/math/faiss/tests.nix
-index fdc8d9259e27..bd38dbfe9e31 100644
+index bd38dbfe9e31..858a980bfeaf 100644
 --- a/pkgs/development/libraries/science/math/faiss/tests.nix
 +++ b/pkgs/development/libraries/science/math/faiss/tests.nix
-@@ -11,6 +11,8 @@ buildPythonPackage {
-   pname = "faiss-pytest-suite";
-   inherit (faiss) version;
+@@ -23,6 +23,11 @@ buildPythonPackage {
+     "test_contrib.py"
+   ];
  
-+  format = "other";
++  disabledTests = [
++    # https://github.com/facebookresearch/faiss/issues/2836
++    "test_update_codebooks_with_double"
++  ];
 +
-   src = "${faiss.src}/tests";
- 
-   dontBuild = true;
+   nativeCheckInputs = [
+     faiss
+     pytestCheckHook
