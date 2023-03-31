@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crc: 2.14.0 -> 2.15.0
-Date: Fri, 31 Mar 2023 22:52:30 +0000
-Message-ID: <222219.merged.1680303150@nixpkgs.nixlore.dev>
-In-Reply-To: <222219@nixpkgs.nixlore.dev>
-References: <222219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: avoid unnecessary dependency on texlinks
+Date: Fri, 31 Mar 2023 23:34:53 +0000
+Message-ID: <222323.merged.1680305693@nixpkgs.nixlore.dev>
+In-Reply-To: <222323@nixpkgs.nixlore.dev>
+References: <222323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222219
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222323
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 242246ee1e58f54d2322227fc5eef53b4a616a31.
+Merged into staging as b459da3172f2546e6867bee886d03d7a8a80d297.
