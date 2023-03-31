@@ -1,40 +1,103 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongoose: 2.0.4 -> 3.0.4
-Date: Fri, 31 Mar 2023 13:17:24 +0000
-Message-ID: <224071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongoose: 2.0.4 -> 3.0.4
+Date: Fri, 31 Mar 2023 13:17:25 +0000
+Message-ID: <224071.patch.3d6a8c2ea5ac@nixpkgs.nixlore.dev>
+In-Reply-To: <224071@nixpkgs.nixlore.dev>
+References: <224071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224071/commits/3d6a8c2ea5acf343b380daa5d19bc2b9fd1bbe8c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#216401
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224071
-base-commit: 5d154ceb684920606af558a16c3f81bd19055204
+ .../science/math/mongoose/default.nix         | 57 +++++++++++++------
+ 1 file changed, 40 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/mongoose/default.nix b/pkgs/development/libraries/science/math/mongoose/default.nix
+index c7348c9e4a98..e48658b19b82 100644
+--- a/pkgs/development/libraries/science/math/mongoose/default.nix
++++ b/pkgs/development/libraries/science/math/mongoose/default.nix
+@@ -3,40 +3,63 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , cmake
++, blas
+ }:
+ 
++let
++  suitesparseVersion = "7.0.1";
++in
+ stdenv.mkDerivation rec {
+   pname = "mongoose";
+-  version = "2.0.4";
++  version = "3.0.4";
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+   src = fetchFromGitHub {
+-    owner = "ScottKolo";
+-    repo = "Mongoose";
+-    rev = "v${version}";
+-    sha256 = "0ymwd4n8p8s0ndh1vcbmjcsm0x2cc2b7v3baww5y6as12873bcrh";
++    owner = "DrTimothyAldenDavis";
++    repo = "SuiteSparse";
++    rev = "v${suitesparseVersion}";
++    hash = "sha256-EIreweeOx44YDxlnxnJ7l31Ie1jSx6y87VAyEX+4NsQ=";
+   };
+ 
+-  patches = [
+-    # TODO: remove on next release
+-    (fetchpatch {
+-      name = "add-an-option-to-disable-coverage.patch";
+-      url = "https://github.com/ScottKolo/Mongoose/commit/39f4a0059ff7bad5bffa84369f31839214ac7877.patch";
+-      sha256 = "sha256-V8lCq22ixCCzLmKtW6bUL8cvJFZzdgYoA4BFs4xYd3c=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
+ 
+-  # ld: file not found: libclang_rt.profile_osx.a
+-  cmakeFlags = lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-DENABLE_COVERAGE=OFF";
++  buildInputs = [
++    blas
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  cmakeFlags = [
++    "-DBLAS_LIBRARIES=${blas}"
++    "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
++  ];
++
++  buildPhase = ''
++    runHook preConfigure
++
++    for f in SuiteSparse_config Mongoose; do
++      (cd $f && cmakeConfigurePhase && make -j$NIX_BUILD_CORES)
++    done
++
++    runHook postConfigure
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    for f in SuiteSparse_config Mongoose; do
++      (cd $f/build && make install -j$NIX_BUILD_CORES)
++    done
++
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Graph Coarsening and Partitioning Library";
+-    homepage = "https://github.com/ScottKolo/Mongoose";
++    homepage = "https://github.com/DrTimothyAldenDavis/SuiteSparse/tree/dev/Mongoose";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ wegank ];
+     platforms = with platforms; unix;
