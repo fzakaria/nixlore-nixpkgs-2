@@ -1,15 +1,15 @@
-From: "maxammann" <maxammann@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tracy: fix build on macos (fixes #223469)
-Date: Fri, 31 Mar 2023 00:36:06 +0000
-Message-ID: <223835.c1491136079@nixpkgs.nixlore.dev>
-In-Reply-To: <223835@nixpkgs.nixlore.dev>
-References: <223835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.0.259 -> 0.0.260
+Date: Fri, 31 Mar 2023 00:36:07 +0000
+Message-ID: <223802.merged.1680222967@nixpkgs.nixlore.dev>
+In-Reply-To: <223802@nixpkgs.nixlore.dev>
+References: <223802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835#issuecomment-1491136079
-X-GitHub-Login: maxammann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223802
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oke, so this should work now, both on x86 and on latest Apple Silicon.
+Merged into master as 8440ec08d0610910f4773b643e2fc6541b7f5470.
