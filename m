@@ -1,51 +1,17 @@
-From: =?utf-8?q?Simon_K=C3=A4mpe?= <simon.kampe@gmail.com>
+From: "dominikh" <dominikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapmaker-luban: 4.4.0 -> 4.7.0
-Date: Fri, 31 Mar 2023 08:01:31 +0000
-Message-ID: <224034.patch.8f899444a06f@nixpkgs.nixlore.dev>
-In-Reply-To: <224034@nixpkgs.nixlore.dev>
-References: <224034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotraceui: init at 0.1.0
+Date: Fri, 31 Mar 2023 08:03:25 +0000
+Message-ID: <224032.c1491485548@nixpkgs.nixlore.dev>
+In-Reply-To: <224032@nixpkgs.nixlore.dev>
+References: <224032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224034/commits/8f899444a06fb2403343ddf3244202f1be707e53
-X-GitHub-Login: simonkampe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224032#issuecomment-1491485548
+X-GitHub-Login: dominikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Snapmaker/Luban/releases/tag/v4.7.0
----
- pkgs/applications/misc/snapmaker-luban/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+I could use some help with the Darwin failure (https://gist.github.com/GrahamcOfBorg/eaf6fd9838573e6958c192de995b210c). This derivation is an adaptation of [this flake](https://github.com/dominikh/gotraceui/blob/master/flake.nix), and the Darwin dependencies are copied from https://git.sr.ht/~eliasnaur/gio/tree/main/item/flake.nix – with the only change being that this derivation uses `darwin.apple_sdk` instead of `darwin.apple_sdk_11_0`
 
-diff --git a/pkgs/applications/misc/snapmaker-luban/default.nix b/pkgs/applications/misc/snapmaker-luban/default.nix
-index 9b8ea390af79..266eb511938e 100644
---- a/pkgs/applications/misc/snapmaker-luban/default.nix
-+++ b/pkgs/applications/misc/snapmaker-luban/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snapmaker-luban";
--  version = "4.4.0";
-+  version = "4.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Snapmaker/Luban/releases/download/v${version}/snapmaker-luban-${version}-linux-x64.tar.gz";
--    sha256 = "sha256-cXFnFWa6IDGuC6M46Ybnr9/LM8hG0KTUlkzcyuje5SI=";
-+    sha256 = "sha256-iIAK4XqxtdV+3FZHhzerMLcpfniKhNMGnfGA+W2inZc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +47,13 @@ stdenv.mkDerivation rec {
-     libXtst nspr nss libxcb pango libXScrnSaver udev
-   ];
- 
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libc.musl-x86_64.so.1"
-+  ];
-+
-   dontWrapGApps = true;
-+  dontConfigure = true;
-+  dontBuild = true;
- 
-   installPhase = ''
-     runHook preInstall
+I don't have a Darwin system to test this on myself.
