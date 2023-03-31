@@ -1,24 +1,30 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: setup completion only
-Date: Fri, 31 Mar 2023 03:46:21 +0000
-Message-ID: <224008.c1491246489@nixpkgs.nixlore.dev>
-In-Reply-To: <224008@nixpkgs.nixlore.dev>
-References: <224008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-03-31
+Date: Fri, 31 Mar 2023 03:47:10 +0000
+Message-ID: <224015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224008#issuecomment-1491246489
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224015
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-  1 package failed to build:
+https://github.com/NixOS/nixpkgs/actions/runs/4571135914
 
-- coder
+These providers failed to update:
+```
 
-  2 packages built:
+```
 
-- terraform
-- terraform_plugins_test
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224015
+base-commit: 8b5ca664320d665131ee670e1c081a49150c247b
