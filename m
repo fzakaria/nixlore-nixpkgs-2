@@ -1,24 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ModuleBuild and .FileBaseDir: fix cross-compilation WIP
-Date: Fri, 31 Mar 2023 08:44:51 +0000
-Message-ID: <222427.rc1154202079@nixpkgs.nixlore.dev>
-In-Reply-To: <222427.rc1152650584@nixpkgs.nixlore.dev>
-References: <222427@nixpkgs.nixlore.dev> <222427.rc1152650584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Fri, 31 Mar 2023 09:11:49 +0000
+Message-ID: <222273.rc1154231335@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1146700755@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1146700755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222427#discussion_r1154202079
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1154231335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -15233,6 +15233,10 @@ let
->        url = "mirror://cpan/authors/id/L/LE/LEONT/Module-Build-0.4231.tar.gz";
->        hash = "sha256-fg9MaSwXQMGshOoU1+o9i8eYsvsmwJh3Ip4E9DCytxc=";
->      };
-> +    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-> +      # use fullperl since default perl do not support dynamic linking
-> +      export PATH="$fullperl/bin:$PATH"
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,231 @@
+> [...]
+> +  checkInputs = [
+> +    cmake # ctest
+> +  ];
+> +  dontUseSetuptoolsCheck = true;
+> +  checkPhase =
+> +    # Requires torch (circular dependency) and probably needs GPUs:
+> +    # ''
+> +    #   (cd test/unit/ ; ${pytest}/bin/pytest)
 
-Your proposal doesn't work. The function addToSearchPath adds dir at the end off and not at the beginning.
+Add the cd to preCheck.
