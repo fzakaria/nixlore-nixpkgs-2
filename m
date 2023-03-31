@@ -1,15 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrors: add cran mirrors
-Date: Fri, 31 Mar 2023 17:05:07 +0000
-Message-ID: <222993.c1492275570@nixpkgs.nixlore.dev>
-In-Reply-To: <222993@nixpkgs.nixlore.dev>
-References: <222993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.2.5 -> 0.2.7
+Date: Fri, 31 Mar 2023 22:12:49 +0000
+Message-ID: <222583.c1492669583@nixpkgs.nixlore.dev>
+In-Reply-To: <222583@nixpkgs.nixlore.dev>
+References: <222583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222993#issuecomment-1492275570
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222583#issuecomment-1492669583
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that. Here you go
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2013
