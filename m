@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Fri, 31 Mar 2023 14:59:52 +0000
-Message-ID: <223664.c1492068314@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.31.2.6810-a607d384f -> 1.31.3.6868-28fc46b27
+Date: Fri, 31 Mar 2023 15:03:59 +0000
+Message-ID: <223991.r1367118324@nixpkgs.nixlore.dev>
+In-Reply-To: <223991@nixpkgs.nixlore.dev>
+References: <223991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1492068314
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223991#pullrequestreview-1367118324
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyhow, I was assuming that you were commenting build failures with JAX as opposed to runtime libstdc++ failures!
+Approved.
 
-Gotcha! I was referring to `python3Packages.jax` (the python wrapper) which has been failing in CI due to libstdc++ mismatches. At the same time, `python3Packages.jaxlib` has indeed been succeeding to build
+Upgrade worked great 👍
+
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
