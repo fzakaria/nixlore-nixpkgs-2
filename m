@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mako: Missing jq dependency for makoctl utility
-Date: Fri, 31 Mar 2023 09:34:05 +0000
-Message-ID: <217756.closed.1680255245@nixpkgs.nixlore.dev>
-In-Reply-To: <217756@nixpkgs.nixlore.dev>
-References: <217756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: refactor to fix #220340 and #221895
+Date: Fri, 31 Mar 2023 14:37:59 +0000
+Message-ID: <217619.c1492026416@nixpkgs.nixlore.dev>
+In-Reply-To: <217619@nixpkgs.nixlore.dev>
+References: <217619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217756
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217619#issuecomment-1492026416
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
