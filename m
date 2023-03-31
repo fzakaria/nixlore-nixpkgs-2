@@ -1,31 +1,25 @@
-From: "nviets" <nathan.viets@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Content Addressing for R Packages
-Date: Fri, 31 Mar 2023 20:26:51 +0000
-Message-ID: <224128.patch.d492fbbe4a26@nixpkgs.nixlore.dev>
-In-Reply-To: <224128@nixpkgs.nixlore.dev>
-References: <224128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: add commandLineArgs to package arguments
+Date: Fri, 31 Mar 2023 20:27:17 +0000
+Message-ID: <224124.rc1154868529@nixpkgs.nixlore.dev>
+In-Reply-To: <224124.patch.052d58934700@nixpkgs.nixlore.dev>
+References: <224124@nixpkgs.nixlore.dev> <224124.patch.052d58934700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224128/commits/d492fbbe4a26fb8101141efe81a1ee82f0e3448e
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224124#discussion_r1154868529
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/generic-builder.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+> @@ -57,7 +57,7 @@ let
+>      targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
+>  
+>      runScript = writeShellScript "anki-wrapper.sh" ''
+> -      exec ${unpacked}/bin/anki
+> +      exec ${unpacked}/bin/anki ${ lib.strings.escapeShellArgs commandLineArgs }
 
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index 5939a425aefa..d690816b3ed2 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -3,6 +3,8 @@
- { name, buildInputs ? [], requireX ? false, ... } @ attrs:
- 
- stdenv.mkDerivation ({
-+  __contentAddressed = true;
-+
-   buildInputs = buildInputs ++ [R gettext] ++
-                 lib.optionals requireX [util-linux xvfb-run] ++
-                 lib.optionals stdenv.isDarwin [Cocoa Foundation gfortran libiconv];
+```suggestion
+      exec ${unpacked}/bin/anki "$@"
+```
