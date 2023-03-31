@@ -1,38 +1,33 @@
-From: "examosa" <examosa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volta: init at 1.1.1
-Date: Fri, 31 Mar 2023 17:56:07 +0000
-Message-ID: <217233.rc1154750114@nixpkgs.nixlore.dev>
-In-Reply-To: <217233.patch.7921cbe15b49@nixpkgs.nixlore.dev>
-References: <217233@nixpkgs.nixlore.dev> <217233.patch.7921cbe15b49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: add support for reload
+Date: Fri, 31 Mar 2023 22:23:03 +0000
+Message-ID: <217536.rc1154953051@nixpkgs.nixlore.dev>
+In-Reply-To: <217536.rc1136776969@nixpkgs.nixlore.dev>
+References: <217536@nixpkgs.nixlore.dev> <217536.rc1136776969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217233#discussion_r1154750114
-X-GitHub-Login: examosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217536#discussion_r1154953051
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/volta/default.nix b/pkgs/development/tools/volta/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -267,6 +276,22 @@ in
 > [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-+j3WRpunV+3YfZnyuKA/CsiKr+gOaP2NbmnyoGMN+Mg=";
-> +  };
+> +      description = lib.mdDoc ''
+> +        Reload Caddy when configuration file changes (instead of restart).
+> +        The configuration file is exposed at {file}`/etc/${etcConfigFile}`.
 > +
-> +  cargoHash = "sha256-g6Ai0QN9cDiNX/YHdMM7/llJ/pCWZtv66wTaKvuN+bE=";
+> +        Note that enabling this option requires the [admin API](https://caddyserver.com/docs/caddyfile/options#admin)
+> +        to not be turned off.
 > +
-> +  buildInputs = lib.optionals stdenv.isDarwin [darwin.apple_sdk.frameworks.Security libiconv];
-> +
+> +        If you enable this option, consider setting [`grace_period`](https://caddyserver.com/docs/caddyfile/options#grace-period)
 
-In case you need any help with the completions, I had been working on a derivation for this as well:
-```suggestion
-  buildInputs = [installShellFiles]
-  ++ lib.optionals stdenv.isDarwin [darwin.apple_sdk.frameworks.Security libiconv];
+> You mean setting `grace_period`?
 
-  postInstall = ''
-    installShellCompletion --cmd volta \
-      --bash <($out/bin/volta completions bash) \
-      --fish <($out/bin/volta completions fish) \
-      --zsh <($out/bin/volta completions zsh)
-  '';
-```
+Maybe we don't. I thought this was a no brainer setting but actually this seems to be a worse implementation of nginx reload feature which does not block new connections.
+
+> It already deviates a quite a bit from upstream.
+
+That is not necessarily bad if the program is more secure or the option should almost always be turned on, which I don't think is the case here.
