@@ -1,40 +1,63 @@
-From: "Mertzenich" <Mertzenich@users.noreply.github.com>
+From: "Adam Mertzenich" <adam+git@mertzeni.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dra: init at 2022-08-13
-Date: Fri, 31 Mar 2023 08:45:52 +0000
-Message-ID: <224041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dra init at unstable-2022-08-13
+Date: Fri, 31 Mar 2023 08:45:53 +0000
+Message-ID: <224041.patch.61fc6e29abe2@nixpkgs.nixlore.dev>
+In-Reply-To: <224041@nixpkgs.nixlore.dev>
+References: <224041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224041/commits/61fc6e29abe2081f5098b9990ace14b242f3aa1f
 X-GitHub-Login: Mertzenich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add package (https://github.com/eastrocky/dra) which provides the Douay-Rheims 1899 American Edition Bible on the command line. Similar to [vul](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/vul/default.nix).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224041
-base-commit: 075dce259f6ced5cee1226dd76474d0674b54e64
+ pkgs/applications/misc/dra/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/dra/default.nix
+
+diff --git a/pkgs/applications/misc/dra/default.nix b/pkgs/applications/misc/dra/default.nix
+new file mode 100644
+index 000000000000..c0f0fcc6f0e1
+--- /dev/null
++++ b/pkgs/applications/misc/dra/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "dra";
++  version = "unstable-2022-08-13";
++
++  src = fetchFromGitHub {
++    owner = "eastrocky";
++    repo = pname;
++    rev = "9913d33ed811c24da5cb0a4221adde42edf6c174";
++    sha256 = "ecO268N6Ld60RZdwF6ZlDBf0yJHTqCDE9y5DySwBPJI=";
++  };
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  meta = with lib; {
++    description = "Douay-Rheims 1899 American Edition Bible on the Command Line";
++    homepage = "https://github.com/eastrocky/dra";
++    license = licenses.publicDomain;
++    maintainers = [ maintainers.mertzenich ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ce8460f0cf6..b73bf082fc39 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -504,6 +504,8 @@ with pkgs;
+ 
+   deadnix = callPackage ../development/tools/deadnix { };
+ 
++  dra = callPackage ../applications/misc/dra { };
++
+   dsq = callPackage ../tools/misc/dsq { };
+ 
+   dtv-scan-tables = callPackage ../data/misc/dtv-scan-tables { };
