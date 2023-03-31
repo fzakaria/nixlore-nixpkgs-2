@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotraceui: init at 0.1.0
-Date: Fri, 31 Mar 2023 09:06:40 +0000
-Message-ID: <224032.rc1154225915@nixpkgs.nixlore.dev>
-In-Reply-To: <224032.patch.6831ac7257c0@nixpkgs.nixlore.dev>
-References: <224032@nixpkgs.nixlore.dev> <224032.patch.6831ac7257c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Fri, 31 Mar 2023 09:09:26 +0000
+Message-ID: <223926.c1491595575@nixpkgs.nixlore.dev>
+In-Reply-To: <223926@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224032#discussion_r1154225915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#issuecomment-1491595575
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26782,6 +26782,11 @@ with pkgs;
->  
->    gosec = callPackage ../development/tools/gosec { };
->  
-> +  gotraceui = callPackage ../development/tools/gotraceui {
-> +    inherit (darwin.apple_sdk) MacOSX-SDK;
-
-Why do we need `MacOSX-SDK`?
+The maintainer should get to decide at what pace they want to work. If somebody merges something, without giving the opportunity to the maintainer to review it, and doubly so if the change is broken, then the best is to revert it, take a step back, and then re-try. It's not fair to ask the maintainer to rush to work on a fix that they didn't approve.
