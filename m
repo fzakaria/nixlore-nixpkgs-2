@@ -1,27 +1,17 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.31.0 -> 10.12.0
-Date: Fri, 31 Mar 2023 14:13:03 +0000
-Message-ID: <222113.c1491990000@nixpkgs.nixlore.dev>
-In-Reply-To: <222113@nixpkgs.nixlore.dev>
-References: <222113@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: torch-bin and friends should move to `autoPatchelfHook` and `autoAddOpenGLRunpathHook`
+Date: Fri, 31 Mar 2023 14:38:08 +0000
+Message-ID: <222473.c1492026675@nixpkgs.nixlore.dev>
+In-Reply-To: <222473@nixpkgs.nixlore.dev>
+References: <222473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222113#issuecomment-1491990000
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222473#issuecomment-1492026675
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for taking a couple days to get back to this, but looks like you've got it under control. Nice job!
-> 
-> > @chasecaleb Please give
-> > 
-> > ```shell
-> > NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:johnrichardrinehart/nixpkgs/johnrichardrinehart/fix-postman-linker#postman
-> > ```
-> > 
-> > a try.
-> 
-> @johnrichardrinehart verified - that works for me :100:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Haha, all good. I only put up this work less than a day ago. Thanks for confirming it fixes!
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
