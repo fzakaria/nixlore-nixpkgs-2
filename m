@@ -1,19 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Fri, 31 Mar 2023 02:07:02 +0000
-Message-ID: <223317.c1491187082@nixpkgs.nixlore.dev>
-In-Reply-To: <223317@nixpkgs.nixlore.dev>
-References: <223317@nixpkgs.nixlore.dev>
+Subject: Re: Using both virtualisation.docker.rootless.enable and virtualisation.docker.enableNvidia fails
+Date: Fri, 31 Mar 2023 04:40:45 +0000
+Message-ID: <223538.c1491278630@nixpkgs.nixlore.dev>
+In-Reply-To: <223538@nixpkgs.nixlore.dev>
+References: <223538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#issuecomment-1491187082
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223538#issuecomment-1491278630
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have reproduced your problem. But it is certain that the current problem is not one of the problems solved by my PR. 
 
-  1 package built:
-
-- abcl
+also tested with `no-cgroup = true` option.
+```
+docker run --runtime nvidia --rm nvidia/cuda:11.7.0-base-ubi7 nvidia-smi
+docker: Error response from daemon: Unknown runtime specified nvidia.
+See 'docker run --help'.
+ sudo docker run --runtime nvidia --rm nvidia/cuda:11.7.0-base-ubi7 nvidia-smi
+Failed to initialize NVML: Unknown Erro
+```
