@@ -1,30 +1,27 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ovftool for macOS
-Date: Fri, 31 Mar 2023 01:39:01 +0000
-Message-ID: <224002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Fri, 31 Mar 2023 01:43:59 +0000
+Message-ID: <223926.rc1153934311@nixpkgs.nixlore.dev>
+In-Reply-To: <223926.rc1153834665@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev> <223926.rc1153834665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224002
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1153934311
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -28,45 +29,58 @@ let
+> [...]
+> -      meta = with lib; {
+> +      meta = {
+>          description =
+>            "Tool for building, changing, and versioning infrastructure";
+>          homepage = "https://www.terraform.io/";
+>          changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+> -        license = licenses.mpl20;
+> -        maintainers = with maintainers; [
 
-VMware OVF Tool is a command-line utility that helps you import and export OVF packages to and from many VMware products.
-
-A package already exists for Linux ARM and x86-64.  VMWare ships package for macOS but, but support for it is missing from the package.
-
-**Metadata**
-
-* homepage URL: https://developer.vmware.com/web/tool/4.5.0/ovf-tool
-* source URL: 
-* license: unfree
-* platforms: darwin
-
-@numinit
-@WolfangAukang
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224002
+That's to remove the `with`. That was @superherointj idea, though.
