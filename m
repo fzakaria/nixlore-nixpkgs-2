@@ -1,17 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
-Date: Fri, 31 Mar 2023 22:00:23 +0000
-Message-ID: <223827.c1492660368@nixpkgs.nixlore.dev>
-In-Reply-To: <223827@nixpkgs.nixlore.dev>
-References: <223827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] zabbix: Add support for zabbix v6, update v5 and v4 to latest versions
+Date: Fri, 31 Mar 2023 22:00:43 +0000
+Message-ID: <223592.rc1154942417@nixpkgs.nixlore.dev>
+In-Reply-To: <223592.rc1151242370@nixpkgs.nixlore.dev>
+References: <223592@nixpkgs.nixlore.dev> <223592.rc1151242370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223827#issuecomment-1492660368
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223592#discussion_r1154942417
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This makes hls build, but I probably did things the wrong way, like putting a global override on ghcide deps in Nix code? So fyi this builds: https://github.com/NixOS/nixpkgs/compare/haskell-updates...hercules-ci:nixpkgs:haskell-updates-hls?expand=1
+> diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+> @@ -1,11 +1,18 @@
+>  generic: {
+> +  v60 = generic {
+> +    version = "6.0.14";
+> +    sha256 = "sha256-YxrVl12OBxkB/cEvlGR+mV7bTBe6nRi71wLCtZPCzlg=";
+> +    vendorSha256 = null;
 
-Thank you! I actually do think that a global override is the correct solution, but I would do it differently. otoh, I think we can simply to another hackage bump and starting working on hls 1.10.
+Oh. I'm not familiar enough with our `go` infrastructure off the top of my head to confirm... but the message seems pretty straight forward. Did you test that the specific package builds and runs for that version? If so I would suggest that we're good.
