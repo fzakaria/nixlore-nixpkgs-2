@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
-Date: Fri, 31 Mar 2023 05:48:22 +0000
-Message-ID: <223861.rc1154040641@nixpkgs.nixlore.dev>
-In-Reply-To: <223861.rc1153153435@nixpkgs.nixlore.dev>
-References: <223861@nixpkgs.nixlore.dev> <223861.rc1153153435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gutenprint: add perl to nativeBuildInputs
+Date: Fri, 31 Mar 2023 05:54:32 +0000
+Message-ID: <223978.merged.1680242072@nixpkgs.nixlore.dev>
+In-Reply-To: <223978@nixpkgs.nixlore.dev>
+References: <223978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861#discussion_r1154040641
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223978
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -115,8 +115,6 @@ let
->      ''
->        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
->        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-> -      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
-> -      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
-
-Yeah, let's remove those as well.
+Merged into master as eedfc5da91bec989c61803a05c041fcbe3b1035e.
