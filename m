@@ -1,44 +1,35 @@
-From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
+From: "stefan-bordei" <stefan.bordei13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rke2:init at 1.26.3+rke2r1
-Date: Fri, 31 Mar 2023 19:31:06 +0000
-Message-ID: <224120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zygot
+Date: Fri, 31 Mar 2023 19:31:07 +0000
+Message-ID: <224120.patch.edbacc42de6c@nixpkgs.nixlore.dev>
+In-Reply-To: <224120@nixpkgs.nixlore.dev>
+References: <224120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120/commits/edbacc42de6c82070f85ee603cc34450c431baf4
 X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding: https://github.com/rancher/rke2
-
-RKE2, also known as RKE Government, is Rancher's next-generation Kubernetes distribution.
-
-It is a fully conformant Kubernetes distribution that focuses on security and compliance within the U.S. Federal Government sector.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224120
-base-commit: c816bd50aa41bd3ab4adfeb62ac918566076d59f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b7f414317c3d..b0eb21d4e046 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17091,6 +17091,12 @@
+     githubId = 20029431;
+     name = "Zyansheep";
+   };
++  zygot = {
++    email = "stefan.bordei13@gmail.com";
++    github = "stefan-bordei";
++    githubId = 71881325;
++    name = "Stefan Bordei";
++  };
+   zzamboni = {
+     email = "diego@zzamboni.org";
+     github = "zzamboni";
