@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] chromium: 111.0.5563.110 -> 111.0.5563.146
-Date: Fri, 31 Mar 2023 11:51:13 +0000
-Message-ID: <224047.merged.1680263473@nixpkgs.nixlore.dev>
-In-Reply-To: <224047@nixpkgs.nixlore.dev>
-References: <224047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: 1.20.0 -> 1.21.0
+Date: Fri, 31 Mar 2023 11:52:42 +0000
+Message-ID: <223898.c1491812123@nixpkgs.nixlore.dev>
+In-Reply-To: <223898@nixpkgs.nixlore.dev>
+References: <223898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224047
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223898#issuecomment-1491812123
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9ecf8f5fbf551d12f82eb2e116a891697d12a16d.
+`jdt-language-server 1.20.0: -> 1.21.0` -> `jdt-language-server: 1.20.0 -> 1.21.0`  🤦‍♂️
