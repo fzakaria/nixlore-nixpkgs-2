@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.27.3 -> 0.28.0
-Date: Fri, 31 Mar 2023 13:58:46 +0000
-Message-ID: <224013.merged.1680271126@nixpkgs.nixlore.dev>
-In-Reply-To: <224013@nixpkgs.nixlore.dev>
-References: <224013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: patchelf chrome_crashpad_handler
+Date: Fri, 31 Mar 2023 14:07:11 +0000
+Message-ID: <223988.c1491981342@nixpkgs.nixlore.dev>
+In-Reply-To: <223988@nixpkgs.nixlore.dev>
+References: <223988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224013
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223988#issuecomment-1491981342
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c21eefc3662ac0e046f08df5ce71da28d693984.
+I'm the one who noticed this issue, and I just tested this PR with `NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:johnrichardrinehart/nixpkgs/johnrichardrinehart/fix-postman-linker#postman` to confirm that it fixes the issue. This looks good to me, thank you!
