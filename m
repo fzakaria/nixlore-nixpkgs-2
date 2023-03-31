@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libdeltachat: 1.112.0 -> 1.112.4
-Date: Fri, 31 Mar 2023 18:42:01 +0000
-Message-ID: <223783.merged.1680288121@nixpkgs.nixlore.dev>
-In-Reply-To: <223783@nixpkgs.nixlore.dev>
-References: <223783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
+Date: Fri, 31 Mar 2023 19:35:37 +0000
+Message-ID: <223932.c1492496306@nixpkgs.nixlore.dev>
+In-Reply-To: <223932@nixpkgs.nixlore.dev>
+References: <223932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223783
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#issuecomment-1492496306
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c36f276067befc92b628a09aafe386e3b267928.
+Adding one formatting commit along with your patch. Thank you very much @ElvishJerricco !
