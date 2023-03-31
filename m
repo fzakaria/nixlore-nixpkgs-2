@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapce: 0.2.5 -> 0.2.7
-Date: Fri, 31 Mar 2023 22:49:45 +0000
-Message-ID: <222583.closed.1680302985@nixpkgs.nixlore.dev>
-In-Reply-To: <222583@nixpkgs.nixlore.dev>
-References: <222583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
+Date: Fri, 31 Mar 2023 23:05:29 +0000
+Message-ID: <222604.closed.1680303929@nixpkgs.nixlore.dev>
+In-Reply-To: <222604@nixpkgs.nixlore.dev>
+References: <222604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222583
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
