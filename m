@@ -1,25 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbedtls: 3.3.0 -> 3.4.0, mbedtls_2: 2.28.2 -> 2.28.3
-Date: Fri, 31 Mar 2023 23:34:57 +0000
-Message-ID: <223612.c1492721469@nixpkgs.nixlore.dev>
-In-Reply-To: <223612@nixpkgs.nixlore.dev>
-References: <223612@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu: black screen after resume from suspend
+Date: Fri, 31 Mar 2023 23:37:05 +0000
+Message-ID: <223690.c1492722510@nixpkgs.nixlore.dev>
+In-Reply-To: <223690@nixpkgs.nixlore.dev>
+References: <223690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223612#issuecomment-1492721469
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223690#issuecomment-1492722510
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+>that's a known issue. You have too little free RAM to suspend as suspending means evacuating all VRAM into system memory
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-223612-to-release-22.11 origin/release-22.11
-cd .worktree/backport-223612-to-release-22.11
-git checkout -b backport-223612-to-release-22.11
-ancref=$(git merge-base 080bafb870eca3656aa3f410826e2d5fcfeaca94 98139063d4f6d91e3d2429495d813bb3dd309849)
-git cherry-pick -x $ancref..98139063d4f6d91e3d2429495d813bb3dd309849
-```
+i have 32 GB RAM, 32 GB SWAP and 8 GB VRAM. i see how that can be an issue in this context when RAM and VRAM are filled
+
+i had reported a similar issue before and there where multiple fixes
+
+https://gitlab.freedesktop.org/drm/amd/-/issues/2223
+https://github.com/torvalds/linux/commit/8d4de331f1b24a22d18e3c6116aa25228cf54854 (in 6.1)
+https://github.com/systemd/systemd/issues/25151 is still open
