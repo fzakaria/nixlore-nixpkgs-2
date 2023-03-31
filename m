@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Thu, 30 Mar 2023 14:37:02 +0000
-Message-ID: <186917.rc1153364256@nixpkgs.nixlore.dev>
-In-Reply-To: <186917.rc946771057@nixpkgs.nixlore.dev>
-References: <186917@nixpkgs.nixlore.dev> <186917.rc946771057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Fri, 31 Mar 2023 09:10:20 +0000
+Message-ID: <187032.rc1154229747@nixpkgs.nixlore.dev>
+In-Reply-To: <187032.rc1150621827@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev> <187032.rc1150621827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#discussion_r1153364256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r1154229747
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/vosk/kaldi.nix b/pkgs/tools/audio/vosk/kaldi.nix
-> @@ -0,0 +1,125 @@
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -0,0 +1,192 @@
 > [...]
-> +      "--enable-far"
-> +      "--enable-ngram-fsts"
-> +      "--enable-lookahead-fsts"
-> +      "--with-pic"
-> +    ];
-> +  });
-> +
-> +  # pinned in kaldi/tools/Makefile
+> +    "test_in_interface_as_output"
+> +    "test_should_warn_url_not_having_version"
+> +  ];
+> +  disabledTestPaths = [
+> +    # makes pytest freeze 50% of the time
+> +    "test/test_interfaces.py"
+> +  ];
+> +  #pytestFlagsArray = [ "-x" "-W" "ignore" ]; # uncomment me for debugging help
 
-This is not the same number as in line 14, is it?
+We can hide warnings by default, we do not really care about them anyway.
