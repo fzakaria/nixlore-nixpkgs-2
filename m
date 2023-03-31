@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Fri, 31 Mar 2023 14:44:20 +0000
-Message-ID: <219778.rc1154566381@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 14:47:20 +0000
+Message-ID: <219778.rc1154570535@nixpkgs.nixlore.dev>
 In-Reply-To: <219778.rc1153629069@nixpkgs.nixlore.dev>
 References: <219778@nixpkgs.nixlore.dev> <219778.rc1153629069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154566381
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154570535
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          aarch64-darwin = "sha256-dOGUsdFImeOLcZ3VtgrNnd8A/HgIs/LYuH9GQV7A+78=";
 > -        }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
 
-On x86_64-linux the `jaxlib`, `jaxlibWithCuda`, and `jax` derivations all built fine for me. (I did have to fiddle with the hash)
-
-Since aarch64-darwin has never been supported by the source build, and x86_64-darwin support is waning, presumed to be broken now, I think x86-64_linux is the only platform that we're really supporting the source build on atm. Do we really need a nixpkgs-review then?
+...well, it offloads the mental load to the machine
