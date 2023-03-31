@@ -1,116 +1,111 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] deepin.dde-session-shell: init at 5.6.4
-Date: Fri, 31 Mar 2023 03:49:00 +0000
-Message-ID: <224016.patch.6ee20da0650c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] deepin.dde-session-ui: init at 5.6.2
+Date: Fri, 31 Mar 2023 03:49:01 +0000
+Message-ID: <224016.patch.0c8b3d428520@nixpkgs.nixlore.dev>
 In-Reply-To: <224016@nixpkgs.nixlore.dev>
 References: <224016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/6ee20da0650c7343a576ac7caac4fc34b9246a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/0c8b3d428520c7bf7ecaf1d374f5e47f56266c0f
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-session-shell/default.nix | 112 ++++++++++++++++++
+ .../deepin/core/dde-session-ui/default.nix    | 108 ++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |   1 +
- 2 files changed, 113 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/dde-session-shell/default.nix
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-session-ui/default.nix
 
-diff --git a/pkgs/desktops/deepin/core/dde-session-shell/default.nix b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session-ui/default.nix b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
 new file mode 100644
-index 000000000000..ac5f5fbc7ec0
+index 000000000000..d07389c6646e
 --- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
-@@ -0,0 +1,112 @@
++++ b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
+@@ -0,0 +1,108 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, linkFarm
 +, dtkwidget
 +, qt5integration
 +, qt5platform-plugins
-+, dde-qt-dbus-factory
-+, cmake
 +, pkg-config
-+, qttools
-+, qtx11extras
-+, wrapQtAppsHook
-+, wrapGAppsHook
++, cmake
++, dde-dock
++, dde-qt-dbus-factory
++, deepin-gettext-tools
 +, gsettings-qt
 +, lightdm_qt
-+, linux-pam
++, qttools
++, qtx11extras
++, util-linux
 +, xorg
-+, kwayland
++, pcre
++, libselinux
++, libsepol
++, wrapQtAppsHook
 +, gtest
 +, xkeyboard_config
-+, dbus
 +, qtbase
-+, dde-session-shell
++, dbus
 +}:
++
 +stdenv.mkDerivation rec {
-+  pname = "dde-session-shell";
-+  version = "5.6.4";
++  pname = "dde-session-ui";
++  version = "5.6.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-mrdGu4t86d3No23IrnjypVLx1jxaySatr0xPMY9l5S4";
++    sha256 = "sha256-3lW/M07b6gXzGcvQYB+Ojqdq7TfJBaMIKfmfG7o3wWg=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace src/lightdm-deepin-greeter/greeterworker.cpp \
-+      --replace "/usr/include/shadow.h" "shadow.h"
++    substituteInPlace widgets/fullscreenbackground.cpp \
++      --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds" \
++      --replace "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
 +
-+    substituteInPlace scripts/lightdm-deepin-greeter files/wayland/lightdm-deepin-greeter-wayland \
-+      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
-+
-+    substituteInPlace src/session-widgets/auth_module.h \
-+      --replace "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
-+
-+    substituteInPlace src/global_util/plugin_manager/modules_loader.cpp \
-+      --replace "/usr/lib/dde-session-shell/modules" "/run/current-system/sw/lib/dde-session-shell/modules"
-+
-+    substituteInPlace src/{session-widgets/{lockcontent.cpp,userinfo.cpp},widgets/fullscreenbackground.cpp} \
-+      --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds"
-+
-+    substituteInPlace src/global_util/xkbparser.h \
++    substituteInPlace global_util/xkbparser.h \
 +      --replace "/usr/share/X11/xkb/rules/base.xml" "${xkeyboard_config}/share/X11/xkb/rules/base.xml"
 +
-+    substituteInPlace files/{com.deepin.dde.shutdownFront.service,com.deepin.dde.lockFront.service} \
++    substituteInPlace dde-warning-dialog/com.deepin.dde.WarningDialog.service dde-osd/files/dde-osd.desktop dde-welcome/com.deepin.dde.welcome.service \
++      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
++
++    substituteInPlace dde-osd/notification/bubbletool.cpp \
++      --replace "/usr/share" "/run/current-system/sw/share"
++
++    substituteInPlace dde-osd/files/{com.deepin.dde.Notification.service,com.deepin.dde.freedesktop.Notification.service,com.deepin.dde.osd.service} \
 +      --replace "/usr/bin/dbus-send" "${dbus}/bin/dbus-send" \
 +      --replace "/usr/share" "$out/share"
 +
-+    substituteInPlace src/global_util/{public_func.cpp,constants.h} scripts/lightdm-deepin-greeter files/{dde-lock.desktop,lightdm-deepin-greeter.desktop,wayland/lightdm-deepin-greeter-wayland.desktop} \
++     substituteInPlace dde-lowpower/main.cpp dmemory-warning-dialog/main.cpp dde-touchscreen-dialog/main.cpp dnetwork-secret-dialog/main.cpp dde-suspend-dialog/main.cpp \
++    dde-warning-dialog/main.cpp dde-bluetooth-dialog/main.cpp dde-welcome/main.cpp dde-hints-dialog/main.cpp dde-osd/main.cpp dde-wm-chooser/main.cpp \
++    dde-license-dialog/{content.cpp,main.cpp} dmemory-warning-dialog/com.deepin.dde.MemoryWarningDialog.service \
 +      --replace "/usr" "$out"
-+
-+    patchShebangs files/deepin-greeter
 +  '';
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
 +    qttools
++    deepin-gettext-tools
 +    wrapQtAppsHook
-+    wrapGAppsHook
 +  ];
-+  dontWrapGApps = true;
 +
 +  buildInputs = [
 +    dtkwidget
 +    qt5platform-plugins
++    dde-dock
 +    dde-qt-dbus-factory
 +    gsettings-qt
-+    lightdm_qt
 +    qtx11extras
-+    linux-pam
-+    kwayland
-+    xorg.libXcursor
-+    xorg.libXtst
-+    xorg.libXrandr
++    pcre
 +    xorg.libXdmcp
++    util-linux
++    libselinux
++    libsepol
 +    gtest
 +  ];
 +
@@ -123,28 +118,29 @@ index 000000000000..ac5f5fbc7ec0
 +    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
 +  '';
 +
-+  passthru.xgreeters = linkFarm "deepin-greeter-xgreeters" [{
-+    path = "${dde-session-shell}/share/xgreeters/lightdm-deepin-greeter.desktop";
-+    name = "lightdm-deepin-greeter.desktop";
-+  }];
++  postFixup = ''
++    for binary in $out/lib/deepin-daemon/*; do
++      wrapProgram $binary "''${qtWrapperArgs[@]}"
++    done
++  '';
 +
 +  meta = with lib; {
-+    description = "Deepin desktop-environment - session-shell module";
-+    homepage = "https://github.com/linuxdeepin/dde-session-shell";
++    description = "Deepin desktop-environment - Session UI module";
++    homepage = "https://github.com/linuxdeepin/dde-session-ui";
 +    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 3b43e9ae2137..efef25cbac8e 100644
+index efef25cbac8e..fda8091d5be6 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -36,6 +36,7 @@ let
-     dde-clipboard = callPackage ./core/dde-clipboard { };
+@@ -37,6 +37,7 @@ let
      dde-dock = callPackage ./core/dde-dock { };
      dde-launcher = callPackage ./core/dde-launcher { };
-+    dde-session-shell = callPackage ./core/dde-session-shell { };
+     dde-session-shell = callPackage ./core/dde-session-shell { };
++    dde-session-ui = callPackage ./core/dde-session-ui { };
      dde-polkit-agent = callPackage ./core/dde-polkit-agent { };
      dpa-ext-gnomekeyring = callPackage ./core/dpa-ext-gnomekeyring { };
  
