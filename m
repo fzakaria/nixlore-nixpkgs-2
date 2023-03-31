@@ -1,15 +1,16 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Fri, 31 Mar 2023 14:21:37 +0000
-Message-ID: <223117.c1492001779@nixpkgs.nixlore.dev>
-In-Reply-To: <223117@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gscan2pdf
+Date: Fri, 31 Mar 2023 16:40:15 +0000
+Message-ID: <223446.c1492248670@nixpkgs.nixlore.dev>
+In-Reply-To: <223446@nixpkgs.nixlore.dev>
+References: <223446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#issuecomment-1492001779
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223446#issuecomment-1492248670
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done now.
+Disabling the test temporarily in:
+https://github.com/NixOS/nixpkgs/pull/224094
