@@ -1,15 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "kevinboulain" <kevinboulain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Respect global config.cudaSupport
-Date: Fri, 31 Mar 2023 14:46:22 +0000
-Message-ID: <224068.c1492038863@nixpkgs.nixlore.dev>
-In-Reply-To: <224068@nixpkgs.nixlore.dev>
-References: <224068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: run compact after prune
+Date: Fri, 31 Mar 2023 14:47:57 +0000
+Message-ID: <224072.rc1154571242@nixpkgs.nixlore.dev>
+In-Reply-To: <224072.patch.d37ee8222bbc@nixpkgs.nixlore.dev>
+References: <224072@nixpkgs.nixlore.dev> <224072.patch.d37ee8222bbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224068#issuecomment-1492038863
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224072#discussion_r1154571242
+X-GitHub-Login: kevinboulain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woohoo! Yeah there's really no excuse for packages not to be using the `config.cudaSupport` and `config.cudaCapabilities` standard at this point
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -66,6 +66,7 @@ let
+>        ${mkKeepArgs cfg} \
+>        ${optionalString (cfg.prune.prefix != null) "--glob-archives ${escapeShellArg "${cfg.prune.prefix}*"}"} \
+>        $extraPruneArgs
+> +    borg compact
+
+(Not a maintainer.) I believe you should pass [`$extraArgs`](https://github.com/NixOS/nixpkgs/blob/a575c243c23e2851b78c00e9fa245232926ec32f/nixos/modules/services/backup/borgbackup.nix#L584-L592) to stay consistent with the module's API.
