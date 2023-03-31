@@ -1,111 +1,111 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] deepin.dde-launcher: init at 5.6.1
-Date: Fri, 31 Mar 2023 03:48:57 +0000
-Message-ID: <224016.patch.ec1ecba26a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] deepin.dde-clipboard: init at 5.4.25
+Date: Fri, 31 Mar 2023 03:48:58 +0000
+Message-ID: <224016.patch.43fa3347164a@nixpkgs.nixlore.dev>
 In-Reply-To: <224016@nixpkgs.nixlore.dev>
 References: <224016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/ec1ecba26a6b8065fe5d931e51df40914d801995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016/commits/43fa3347164a954ea933b81bb722384eda94a415
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-launcher/default.nix      | 73 +++++++++++++++++++
+ .../deepin/core/dde-clipboard/default.nix     | 73 +++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |  1 +
  2 files changed, 74 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/dde-launcher/default.nix
+ create mode 100644 pkgs/desktops/deepin/core/dde-clipboard/default.nix
 
-diff --git a/pkgs/desktops/deepin/core/dde-launcher/default.nix b/pkgs/desktops/deepin/core/dde-launcher/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-clipboard/default.nix b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
 new file mode 100644
-index 000000000000..cd73cf8dc7e0
+index 000000000000..47ec1c837b13
 --- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-launcher/default.nix
++++ b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
 @@ -0,0 +1,73 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, dtkwidget
-+, dde-qt-dbus-factory
 +, qt5integration
 +, qt5platform-plugins
++, dde-qt-dbus-factory
++, gio-qt
 +, cmake
 +, qttools
-+, qtx11extras
++, kwayland
 +, pkg-config
 +, wrapQtAppsHook
-+, wrapGAppsHook
-+, gsettings-qt
++, glibmm
 +, gtest
-+, qtbase
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dde-launcher";
-+  version = "5.6.1";
++  pname = "dde-clipboard";
++  version = "5.4.25";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-Td8R91892tgJx7FLV2IZ/aPBzDb+o6EYKpk3D8On7Ag=";
++    sha256 = "sha256-oFATOBXf4NvGxjVMlfxwfQkBffeKut8ao+X6T9twb/I=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace src/boxframe/{backgroundmanager.cpp,boxframe.cpp} \
-+      --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds"
-+    substituteInPlace dde-launcher.desktop dde-launcher-wapper src/dbusservices/com.deepin.dde.Launcher.service \
++    substituteInPlace CMakeLists.txt \
++      --replace "/etc/xdg" "$out/etc/xdg" \
++      --replace "/lib/systemd/user" "$out/lib/systemd/user" \
++      --replace "/usr/share" "$out/share"
++
++    substituteInPlace misc/com.deepin.dde.Clipboard.service \
++      --replace "/usr/bin/qdbus" "${lib.getBin qttools}/bin/qdbus"
++
++    substituteInPlace misc/{dde-clipboard.desktop,dde-clipboard-daemon.service,com.deepin.dde.Clipboard.service} \
 +      --replace "/usr" "$out"
++
++    patchShebangs translate_generation.sh generate_gtest_report.sh
 +  '';
 +
 +  nativeBuildInputs = [
 +    cmake
-+    qttools
 +    pkg-config
++    qttools
 +    wrapQtAppsHook
-+    wrapGAppsHook
 +  ];
-+  dontWrapGApps = true;
 +
 +  buildInputs = [
 +    dtkwidget
++    qt5integration
 +    qt5platform-plugins
 +    dde-qt-dbus-factory
-+    qtx11extras
-+    gsettings-qt
++    gio-qt
++    kwayland
++    glibmm
 +    gtest
 +  ];
 +
-+  cmakeFlags = [ "-DVERSION=${version}" ];
-+
-+  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
-+  qtWrapperArgs = [
-+    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
++  cmakeFlags = [
++    "-DUSE_DEEPIN_WAYLAND=OFF"
 +  ];
 +
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
 +  meta = with lib; {
-+    description = "Deepin desktop-environment - Launcher module";
-+    homepage = "https://github.com/linuxdeepin/dde-launcher";
++    description = "DDE optional clipboard manager componment";
++    homepage = "https://github.com/linuxdeepin/dde-clipboard";
 +    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index ca0fa28c895a..00918e1b16f8 100644
+index 00918e1b16f8..e21db54a6cb9 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -33,6 +33,7 @@ let
+@@ -32,6 +32,7 @@ let
+     #### CORE
      dde-control-center = callPackage ./core/dde-control-center { };
      dde-calendar = callPackage ./core/dde-calendar { };
++    dde-clipboard = callPackage ./core/dde-clipboard { };
      dde-dock = callPackage ./core/dde-dock { };
-+    dde-launcher = callPackage ./core/dde-launcher { };
+     dde-launcher = callPackage ./core/dde-launcher { };
      dde-polkit-agent = callPackage ./core/dde-polkit-agent { };
-     dpa-ext-gnomekeyring = callPackage ./core/dpa-ext-gnomekeyring { };
- 
