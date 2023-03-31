@@ -1,38 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asn: 0.73 -> 0.73.1
-Date: Fri, 31 Mar 2023 21:06:23 +0000
-Message-ID: <224130.patch.d938d7cce921@nixpkgs.nixlore.dev>
-In-Reply-To: <224130@nixpkgs.nixlore.dev>
-References: <224130@nixpkgs.nixlore.dev>
+Subject: CUPS fails to start due to missing gutenprint
+Date: Fri, 31 Mar 2023 21:09:02 +0000
+Message-ID: <224131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224130/commits/d938d7cce921bf94929bdf5aea9739ef8c5ed904
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224131
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/asn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+CUPS fails to start due to missing gutenprint
 
-diff --git a/pkgs/applications/networking/asn/default.nix b/pkgs/applications/networking/asn/default.nix
-index 14b42b930d51..fd296c531c76 100644
---- a/pkgs/applications/networking/asn/default.nix
-+++ b/pkgs/applications/networking/asn/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "asn";
--  version = "0.73";
-+  version = "0.73.1";
- 
-   src = fetchFromGitHub {
-     owner = "nitefood";
-     repo = "asn";
-     rev = "v${version}";
--    sha256 = "sha256-z0vjYU6k+6p/lASqOase91aqkUvmuy8sUBjsq2OPnxE=";
-+    sha256 = "sha256-W8Q6DOvLdp3iRi7OvTsvIdb8XnUatK/vt7bhtwtep/8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+### Steps To Reproduce
+Update system?
+
+### Expected behavior
+Cups starts
+
+### Logs
+```
+cups-pre-start[1550]: /nix/store/szcjgs0larwglkb121m9y6ms11ayf0qi-unit-script-cups-pre-start/bin/cups-pre-start: line 37: /nix/store/94nfgny9q8zkg3afi7ji87dpd7zzq3ic-gutenprint-5.3.4/bin/cups-genppdupdate: cannot execute: required file not found
+cups.service: Control process exited, code=exited, status=127/n/a
+```
+
+But:
+
+```console
+# stat /nix/store/94nfgny9q8zkg3afi7ji87dpd7zzq3ic-gutenprint-5.3.4/bin/cups-genppdupdate
+  File: /nix/store/94nfgny9q8zkg3afi7ji87dpd7zzq3ic-gutenprint-5.3.4/bin/cups-genppdupdate
+  Size: 28994     	Blocks: 64         IO Block: 4096   regular file
+Device: 0,31	Inode: 89053033    Links: 1
+Access: (0555/-r-xr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2023-03-31 11:41:28.000000000 -0700
+Modify: 1969-12-31 16:00:01.000000000 -0800
+Change: 2023-03-31 11:41:29.067238136 -0700
+ Birth: 2023-03-31 11:41:28.637238523 -0700
+```
+
+### Additional context
+```
+  services.printing.enable = true;
+  services.printing.drivers = [ pkgs.gutenprint ];
+```
+
+### Notify maintainers
+
+@matthewbauer 
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05pre469482.e3652e0735f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - channels(mpiechotka): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224131
