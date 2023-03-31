@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ameba: 1.4.2 -> 1.4.3
-Date: Fri, 31 Mar 2023 21:18:00 +0000
-Message-ID: <224132.patch.c5aaee7793d6@nixpkgs.nixlore.dev>
-In-Reply-To: <224132@nixpkgs.nixlore.dev>
-References: <224132@nixpkgs.nixlore.dev>
+Subject: Re: CUPS fails to start due to missing gutenprint
+Date: Fri, 31 Mar 2023 21:18:56 +0000
+Message-ID: <224131.c1492619050@nixpkgs.nixlore.dev>
+In-Reply-To: <224131@nixpkgs.nixlore.dev>
+References: <224131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224132/commits/c5aaee7793d671e3d73a41add25021e0d4978ee9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224131#issuecomment-1492619050
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ameba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
-index 9a03addaf03f..d3ca1d466638 100644
---- a/pkgs/development/tools/ameba/default.nix
-+++ b/pkgs/development/tools/ameba/default.nix
-@@ -2,13 +2,13 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "ameba";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "crystal-ameba";
-     repo = "ameba";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-coZU3cufQgSCid10zEvmHG7ddLbZhnrvl9ffw4Y6h74=";
-+    hash = "sha256-pc9mtVR/PBhM5l1PnDkm+y+McxbrfAmQzxmLi761VF4=";
-   };
- 
-   format = "make";
+think https://github.com/NixOS/nixpkgs/pull/223978 should resolve once it hits unstable.
