@@ -1,29 +1,38 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] seafile-client: 8.0.7 -> 9.0.2
-Date: Fri, 31 Mar 2023 17:46:50 +0000
-Message-ID: <223575.rc1154742430@nixpkgs.nixlore.dev>
-In-Reply-To: <223575.rc1154698976@nixpkgs.nixlore.dev>
-References: <223575@nixpkgs.nixlore.dev> <223575.rc1154698976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Fri, 31 Mar 2023 17:54:32 +0000
+Message-ID: <223664.c1492379972@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223575#discussion_r1154742430
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1492379972
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-> @@ -4,14 +4,12 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "haiwen";
->      repo = "seafile-client";
-> -    # Tag v8.0.7 used to point to this commit, but was re-tagged later to a state
-> -    # that fails to link properly
-> -    rev = "8b96abf64e6aa19e3beeff6b322bcd6d28120bdd";
-> +    rev = "v${version}";
->      sha256 = "00wfr7dvbyl7pg1xgssgz8a94c7c4n5r9266lhy9qcbz456hdcgj";
+In the hindsight, the way we (I) handled libstdc++ in https://github.com/NixOS/nixpkgs/pull/218265 was very much a mistake and we should remember it, because the failure is rather nasty: I just `isort`-ed inputs in a project I'm working on and suddenly I get libstdc++ errors:
+```bash
+unet-corresp/notebooks on  master [$!?] via 🐍 v3.10.10 via ❄️  impure (nix-shell-env) took 2s
+❯ python 2023-03-29.py
+Traceback (most recent call last):
+  File "/home/ss/Sources/unet-corresp/notebooks/2023-03-29.py", line 21, in <module>
+    import zmq
+  File "/nix/store/rjdykq4lhq711y7gbidap60754ma5wmc-python3-3.10.10-env/lib/python3.10/site-packages/zmq/__init__.py", line 103, in <module>
+    from zmq import backend
+  File "/nix/store/rjdykq4lhq711y7gbidap60754ma5wmc-python3-3.10.10-env/lib/python3.10/site-packages/zmq/backend/__init__.py", line 31, in <module>
+    raise original_error from None
+  File "/nix/store/rjdykq4lhq711y7gbidap60754ma5wmc-python3-3.10.10-env/lib/python3.10/site-packages/zmq/backend/__init__.py", line 26, in <module>
+    _ns = select_backend(first)
+  File "/nix/store/rjdykq4lhq711y7gbidap60754ma5wmc-python3-3.10.10-env/lib/python3.10/site-packages/zmq/backend/select.py", line 31, in select_backend
+    mod = import_module(name)
+  File "/nix/store/iw1vmh509hcbby8dbpsaanbri4zsq7dj-python3-3.10.10/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/nix/store/rjdykq4lhq711y7gbidap60754ma5wmc-python3-3.10.10-env/lib/python3.10/site-packages/zmq/backend/cython/__init__.py", line 6, in <module>
+    from . import (
+ImportError: /nix/store/205vsmbfhq1q2vhgskpqyymqvba4mscp-gcc-11.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by /nix/store/j4jznffk0l87frb77llh0ap3j0zahl5b-zeromq-4.3.4/lib/libzmq.so.5)
+```
+Moving `import zmq` back up above `import torch` "fixes" the symptom:)
 
-I've updated the hash.
-Due to not changing it in the first place, the source wasn't updated, so the build succeeded.
-I had to update two underlying libraries to get it built correctly.
+- [x] The current PR fixes these failures (I'll confirm when rebuilds are over)
