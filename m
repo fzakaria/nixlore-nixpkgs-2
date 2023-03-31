@@ -1,19 +1,17 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.1.0-beta.2 -> 0.1.0-beta.3
-Date: Fri, 31 Mar 2023 06:55:02 +0000
-Message-ID: <220317.c1491404461@nixpkgs.nixlore.dev>
-In-Reply-To: <220317@nixpkgs.nixlore.dev>
-References: <220317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] magma: fix #220343 and separate CUDA build/run-time dependencies
+Date: Fri, 31 Mar 2023 14:38:06 +0000
+Message-ID: <220366.c1492026627@nixpkgs.nixlore.dev>
+In-Reply-To: <220366@nixpkgs.nixlore.dev>
+References: <220366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220317#issuecomment-1491404461
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220366#issuecomment-1492026627
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the FOD for this package was silently broken in #221716 when it was missed and not converted
-> 
-> I'm really not certain what the way to deal with that is, but I'm assuming this package needs to be converted to use `importCargoLock` using the script at `maintainers/scripts/convert-to-import-cargo-lock.sh`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you, I have converted the package to use `importCargoLock`.
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
