@@ -1,23 +1,23 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't set NIX_LIB*_IN_SELF_RPATH by default
-Date: Fri, 31 Mar 2023 14:38:42 +0000
-Message-ID: <223861.rc1154559924@nixpkgs.nixlore.dev>
-In-Reply-To: <223861.rc1153153435@nixpkgs.nixlore.dev>
-References: <223861@nixpkgs.nixlore.dev> <223861.rc1153153435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Fri, 31 Mar 2023 14:39:10 +0000
+Message-ID: <223664.c1492028344@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223861#discussion_r1154559924
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1492028344
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -115,8 +115,6 @@ let
->      ''
->        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
->        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-> -      ${lib.optionalString (system == "x86_64-linux") "NIX_LIB64_IN_SELF_RPATH=1"}
-> -      ${lib.optionalString (system == "mipsel-linux") "NIX_LIB32_IN_SELF_RPATH=1"}
+> As far as I can see, it's a different failure. The one observed in hercules logs is a libstdc++ mismatch on x86_64-linux with cudaSupport=true. The linked PR addresses aarch64-darwin/M1?
 
-Done.
+Yes, that's correct. Perhaps I should be more specific: As far as I'm aware, what has happened recently is
+* The JAX build has been succeeding for a while but running JAX programs has been failing due to libstdc++ mismatch errors.
+* The JAX build was broken on aarch64-darwin which led me to open https://github.com/NixOS/nixpkgs/pull/219778.
+* Sometime between opening https://github.com/NixOS/nixpkgs/pull/219778 and now, the JAX actually stopped building successfully on x86_64-linux as well.
+* https://github.com/NixOS/nixpkgs/pull/219778 should fix the build on x86_64-linux and aarch64-darwin. It will not fix libstdc++ issues however.
+
+Anyhow, I was assuming that you were commenting build failures with JAX as opposed to runtime libstdc++ failures!
