@@ -1,29 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vsharathchandra" <vsharathchandra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Fri, 31 Mar 2023 14:52:05 +0000
-Message-ID: <219778.rc1154576676@nixpkgs.nixlore.dev>
-In-Reply-To: <219778.rc1153629069@nixpkgs.nixlore.dev>
-References: <219778@nixpkgs.nixlore.dev> <219778.rc1153629069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/druid: init module and package
+Date: Fri, 31 Mar 2023 19:11:15 +0000
+Message-ID: <219942.rc1154808820@nixpkgs.nixlore.dev>
+In-Reply-To: <219942.rc1139820691@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev> <219942.rc1139820691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154576676
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1154808820
+X-GitHub-Login: vsharathchandra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -231,16 +232,17 @@ let
+> diff --git a/nixos/modules/services/cluster/druid/default.nix b/nixos/modules/services/cluster/druid/default.nix
+> @@ -0,0 +1,210 @@
 > [...]
-> -        if cudaSupport then
-> -          "sha256-n8wo+hD9ZYO1SsJKgyJzUmjRlsz45WT6tt5ZLleGvGY="
-> -        else {
-> -          x86_64-linux = "sha256-A0A18kxgGNGHNQ67ZPUzh3Yq2LEcRV7CqR9EfP80NQk=";
-> -          aarch64-linux = "sha256-mU2jzuDu89jVmaG/M5bA3jSd7n7lDi+h8sdhs1z8p1A=";
-> -          x86_64-darwin = "sha256-9nNTpetvjyipD/l8vKlregl1j/OnZKAcOCoZQeRBvts=";
-> -          aarch64-darwin = "sha256-dOGUsdFImeOLcZ3VtgrNnd8A/HgIs/LYuH9GQV7A+78=";
-> -        }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+> +        services.druid.middleManager.internalConfig."druid.indexer.runner.javaOpts" =
+> +          (attrByPath [ "druid.indexer.runner.javaOpts" ] "" cfg.middleManager.config) + " -Dlog4j.configurationFile=file:${cfg.log4j}";
+> +        networking.firewall.allowedTCPPortRanges =
+> +          if (attrByPath [ "openFirewall" ] false cfg.middleManager.config) then
+> +            ([
+> +              {
+> +                from = 8100;
+> +                to = 65535;
 
-Ah @uri-canva you are correct: ofborg is failing https://gist.github.com/GrahamcOfBorg/819dce99401b0659eb259dd2e6d6e752
-
-Any objections to marking aarch64-linux as broken? Or perhaps removing it from `meta.platforms`?
+According to the [offical docs](https://druid.apache.org/docs/latest/configuration/index.html#middlemanager-and-peons) , the startPort and endPort default values are 8100 and 65535.
