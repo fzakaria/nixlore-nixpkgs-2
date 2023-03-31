@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid/syncoid: Add package options
-Date: Thu, 30 Mar 2023 20:33:53 +0000
-Message-ID: <221964.merged.1680208433@nixpkgs.nixlore.dev>
-In-Reply-To: <221964@nixpkgs.nixlore.dev>
-References: <221964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchvision: switch to backendStdenv.cc from cudatoolkit.cc
+Date: Fri, 31 Mar 2023 14:38:02 +0000
+Message-ID: <221950.c1492026512@nixpkgs.nixlore.dev>
+In-Reply-To: <221950@nixpkgs.nixlore.dev>
+References: <221950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221964
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221950#issuecomment-1492026512
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 003c2e395763e6e0a46ea1bd9283daf1fffa602f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-46/26872/1
