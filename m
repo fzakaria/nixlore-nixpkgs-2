@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Fri, 31 Mar 2023 14:47:20 +0000
-Message-ID: <219778.rc1154570535@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 14:52:05 +0000
+Message-ID: <219778.rc1154576676@nixpkgs.nixlore.dev>
 In-Reply-To: <219778.rc1153629069@nixpkgs.nixlore.dev>
 References: <219778@nixpkgs.nixlore.dev> <219778.rc1153629069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154570535
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#discussion_r1154576676
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -          aarch64-darwin = "sha256-dOGUsdFImeOLcZ3VtgrNnd8A/HgIs/LYuH9GQV7A+78=";
 > -        }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
 
-...well, it offloads the mental load to the machine
+Ah @uri-canva you are correct: ofborg is failing https://gist.github.com/GrahamcOfBorg/819dce99401b0659eb259dd2e6d6e752
+
+Any objections to marking aarch64-linux as broken? Or perhaps removing it from `meta.platforms`?
