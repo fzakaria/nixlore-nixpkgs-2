@@ -1,48 +1,19 @@
-From: "Alexandre Badez" <alexandre@badez.eu>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kustomize: 4.5.4 -> 5.0.2
-Date: Fri, 31 Mar 2023 13:52:07 +0000
-Message-ID: <224075.patch.86a6243b9885@nixpkgs.nixlore.dev>
-In-Reply-To: <224075@nixpkgs.nixlore.dev>
-References: <224075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix: 22.12 -> 23.03
+Date: Fri, 31 Mar 2023 13:54:36 +0000
+Message-ID: <224062.r1366990410@nixpkgs.nixlore.dev>
+In-Reply-To: <224062@nixpkgs.nixlore.dev>
+References: <224062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224075/commits/86a6243b988582f70ab7edb12df4421ee93ffa6f
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224062#pullrequestreview-1366990410
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kustomize/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-index 49bf3f35ad87..d69929f0ff66 100644
---- a/pkgs/development/tools/kustomize/default.nix
-+++ b/pkgs/development/tools/kustomize/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "kustomize";
--  version = "4.5.4";
-+  version = "5.0.2";
- 
-   ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
-     [
-@@ -15,13 +15,13 @@ buildGoModule rec {
-     owner = "kubernetes-sigs";
-     repo = pname;
-     rev = "kustomize/v${version}";
--    sha256 = "sha256-7Ode+ONgWJRNSbIpvIjhuT+oVvZgJfByFqS/iSUhcXw=";
-+    hash = "sha256-tsri90wvEZ6/UQpFz4fn7FgBQhji1IW1nPcx3jBaa3M=";
-   };
- 
-   # avoid finding test and development commands
-   modRoot = "kustomize";
--
--  vendorSha256 = "sha256-beIbeY/+k2NgotGw5zQFkYuqMKlwctoxuToZfiFlCm4=";
-+  proxyVendor = true;
-+  vendorHash = "sha256-9XOa3K5PBhnxwQo6eOPkdFcbp6axKTDYHFwzbAKxjEI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Thanks for creating a PR.
+The build is failing with `ERROR: The Cargo.lock contains git dependencies`.
+You can find more info [on the CI log of ofborg here](https://logs.nix.ci/?key=nixos/nixpkgs.224062&attempt_id=2421f93c-f1b9-4d22-b520-1abe6bdd3ab1).
