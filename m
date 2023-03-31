@@ -1,32 +1,24 @@
-From: "turbohz" <turbohz@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_lgogdownloader_3.10_=E2=86=92_3.11?=
-Date: Fri, 31 Mar 2023 11:00:56 +0000
-Message-ID: <224057@nixpkgs.nixlore.dev>
+Subject: sipsak: repo discontinued
+Date: Fri, 31 Mar 2023 11:04:21 +0000
+Message-ID: <224058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224057
-X-GitHub-Login: turbohz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224058
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: lgogdownloader
-- Latest released version: 3.11
+## Issue description
 
-- Current version on the unstable channel: 3.10
-- Current version on the stable/release channel: 3.9
+https://github.com/sipwise/sipsak
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/networking/sipsak/default.nix#L28
 
-> The current unstable release 3.10 contains a [bug](https://github.com/Sude-/lgogdownloader/commit/a81d63b3756c58578a35927535bf2967791d7ab0) that makes the tool almost unusable. 
+an active fork seem to be https://github.com/nils-ohlmeier/sipsak
 
-**Notify maintainers**
-
-@0x4A6F
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+@sheenobu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224057
+GitHub: https://github.com/NixOS/nixpkgs/issues/224058
