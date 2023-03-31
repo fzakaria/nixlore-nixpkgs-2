@@ -1,17 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Thu, 30 Mar 2023 05:40:42 +0000
-Message-ID: <216737.c1489729744@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 00:03:09 +0000
+Message-ID: <216737.c1491114262@nixpkgs.nixlore.dev>
 In-Reply-To: <216737@nixpkgs.nixlore.dev>
 References: <216737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1489729744
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#issuecomment-1491114262
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot set wallpaper in budgie-control-center (`cc-background-chooser-WARNING **: 13:30:46.767: could not general thumbnail file:///home/bobby285271/xxxx.png (image/png) Could not find thumbnailer for mime-type 'image/png'`). Did you remove [those support](https://github.com/NixOS/nixpkgs/blob/e608c90a1cf381dde6ac9e0f085337150f2af3e2/pkgs/desktops/gnome/core/gnome-control-center/default.nix#L157) by accident?
+I rewrote `budgie-control-center` using `gnome-control-center` as base, and added `budgie-backgrounds`.
 
-Otherwise with a brief testing this looks okay to me.
+Screenshot
+![Captura desde 2023-03-30 20-58-52](https://user-images.githubusercontent.com/62166915/228990545-9b5fccc8-59a0-4d40-9da7-2999b2b7ced4.png)
