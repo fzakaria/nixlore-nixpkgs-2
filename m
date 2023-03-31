@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitleaks: 8.16.1 -> 8.16.2
-Date: Fri, 31 Mar 2023 09:12:08 +0000
-Message-ID: <224046.patch.03952878b114@nixpkgs.nixlore.dev>
-In-Reply-To: <224046@nixpkgs.nixlore.dev>
-References: <224046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add completion
+Date: Fri, 31 Mar 2023 09:13:48 +0000
+Message-ID: <223926.rc1154233424@nixpkgs.nixlore.dev>
+In-Reply-To: <223926.rc1154208291@nixpkgs.nixlore.dev>
+References: <223926@nixpkgs.nixlore.dev> <223926.rc1154208291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224046/commits/03952878b11484ccb0607f98d50e3188d148a737
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223926#discussion_r1154233424
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zricethezav/gitleaks/compare/v8.16.1...v8.16.2
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -28,45 +29,58 @@ let
+> [...]
+> -      '';
+>  
+> -      preCheck = ''
+> -        export HOME=$TMPDIR
+> -        export TF_SKIP_REMOTE_TESTS=1
+> +        installShellCompletion --bash --name terraform $completionBashPath
+> +        installShellCompletion --zsh --name terraform $completionZshPath
+> +        installShellCompletion --fish --name terraform $completionFishPath
 
-Changelog: https://github.com/zricethezav/gitleaks/releases/tag/v8.16.2
----
- pkgs/tools/security/gitleaks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
-index eeffb2026dcd..87764f320a14 100644
---- a/pkgs/tools/security/gitleaks/default.nix
-+++ b/pkgs/tools/security/gitleaks/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.16.1";
-+  version = "8.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-zidRNnvbjqLxYE0fBRygYWWBf5pS9xLLYFpSB0dtNks=";
-+    hash = "sha256-AR/08O0wUp3clbIF+2Kw0klMQ6UorFkIRsnqfX4Q3SY=";
-   };
- 
-   vendorHash = "sha256-Ev0/CSpwJDmc+Dvu/bFDzsgsq80rWImJWXNAUqYHgoE=";
+Can you be more specific about what you think is incorrect here please?
