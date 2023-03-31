@@ -1,25 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki-bin: add commandLineArgs to package arguments
-Date: Fri, 31 Mar 2023 20:27:17 +0000
-Message-ID: <224124.rc1154868529@nixpkgs.nixlore.dev>
-In-Reply-To: <224124.patch.052d58934700@nixpkgs.nixlore.dev>
-References: <224124@nixpkgs.nixlore.dev> <224124.patch.052d58934700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element: 1.11.26 -> 1.11.28
+Date: Fri, 31 Mar 2023 20:39:02 +0000
+Message-ID: <224113.r1367570763@nixpkgs.nixlore.dev>
+In-Reply-To: <224113@nixpkgs.nixlore.dev>
+References: <224113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224124#discussion_r1154868529
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224113#pullrequestreview-1367570763
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-> @@ -57,7 +57,7 @@ let
->      targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
->  
->      runScript = writeShellScript "anki-wrapper.sh" ''
-> -      exec ${unpacked}/bin/anki
-> +      exec ${unpacked}/bin/anki ${ lib.strings.escapeShellArgs commandLineArgs }
+Approved.
 
-```suggestion
-      exec ${unpacked}/bin/anki "$@"
-```
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
