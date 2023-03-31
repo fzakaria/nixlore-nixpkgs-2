@@ -1,91 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "x418" <x418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.posix:_2.0.0_=E2=86=92_2.0.2?=
-Date: Fri, 31 Mar 2023 05:16:05 +0000
-Message-ID: <224023.patch.7a9da552fbc5@nixpkgs.nixlore.dev>
-In-Reply-To: <224023@nixpkgs.nixlore.dev>
-References: <224023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: 2022.3 -> 2023.1
+Date: Fri, 31 Mar 2023 05:17:46 +0000
+Message-ID: <224024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224023/commits/7a9da552fbc512d04d4707bd075a3766f6f2dd26
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224024
+X-GitHub-Login: x418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/posix/base.nix   | 7 ++++---
- pkgs/development/ocaml-modules/posix/socket.nix | 4 +++-
- pkgs/development/ocaml-modules/posix/time2.nix  | 2 ++
- pkgs/development/ocaml-modules/posix/types.nix  | 5 +++--
- 4 files changed, 12 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
-index a6fe690ebcc7..ab78d3737f9f 100644
---- a/pkgs/development/ocaml-modules/posix/base.nix
-+++ b/pkgs/development/ocaml-modules/posix/base.nix
-@@ -4,16 +4,17 @@
- 
- buildDunePackage rec {
-   pname = "posix-base";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-posix";
-     rev = "v${version}";
--    sha256 = "18px8hfqcfy2lk8105ki3hrxxigs44gs046ba0fqda6wzd0hr82b";
-+    hash = "sha256-xxNaPJZdcW+KnT7rYUuC7ZgmHtXTppZG2BOmpKweC/U=";
-   };
- 
--  useDune2 = true;
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.08";
- 
-   propagatedBuildInputs = [ ctypes integers ];
- 
-diff --git a/pkgs/development/ocaml-modules/posix/socket.nix b/pkgs/development/ocaml-modules/posix/socket.nix
-index 69a469bbeced..c998965a6189 100644
---- a/pkgs/development/ocaml-modules/posix/socket.nix
-+++ b/pkgs/development/ocaml-modules/posix/socket.nix
-@@ -3,7 +3,9 @@
- buildDunePackage {
-   pname = "posix-socket";
- 
--  inherit (posix-base) version src useDune2;
-+  inherit (posix-base) version src;
-+
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [ posix-base ];
- 
-diff --git a/pkgs/development/ocaml-modules/posix/time2.nix b/pkgs/development/ocaml-modules/posix/time2.nix
-index b4601c162bd1..c82da776b8fc 100644
---- a/pkgs/development/ocaml-modules/posix/time2.nix
-+++ b/pkgs/development/ocaml-modules/posix/time2.nix
-@@ -5,6 +5,8 @@ buildDunePackage {
- 
-   inherit (posix-base) version src;
- 
-+  duneVersion = "3";
-+
-   propagatedBuildInputs = [ posix-base posix-types unix-errno ];
- 
-   doCheck = true;
-diff --git a/pkgs/development/ocaml-modules/posix/types.nix b/pkgs/development/ocaml-modules/posix/types.nix
-index 2512fe892c13..c346ea86ac76 100644
---- a/pkgs/development/ocaml-modules/posix/types.nix
-+++ b/pkgs/development/ocaml-modules/posix/types.nix
-@@ -3,9 +3,10 @@
- buildDunePackage {
-   pname = "posix-types";
- 
--  inherit (posix-base) version src useDune2;
-+  inherit (posix-base) version src;
- 
--  minimumOCamlVersion = "4.03";
-+  minimalOCamlVersion = "4.03";
-+  duneVersion = "3";
- 
-   propagatedBuildInputs = [ posix-base ];
- 
+Update Jetbrains IDE(s) to [2023.1](https://blog.jetbrains.com/idea/2023/03/intellij-idea-2023-1/)
+
+Exceptions:
+* goland - 2022.3.3 -> 2022.3.4
+
+Followed the [Submitting Changes](https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes) guidelines. Versions were updated using `update.py`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224024
+base-commit: 9f691a92db5219f1d2ab1aa4be0d1d36b13e84fa
