@@ -1,21 +1,15 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrosimple: init at 2.7.0
-Date: Fri, 31 Mar 2023 02:11:45 +0000
-Message-ID: <223712.c1491189547@nixpkgs.nixlore.dev>
-In-Reply-To: <223712@nixpkgs.nixlore.dev>
-References: <223712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: setup completion only
+Date: Fri, 31 Mar 2023 02:12:06 +0000
+Message-ID: <224008.c1491189709@nixpkgs.nixlore.dev>
+In-Reply-To: <224008@nixpkgs.nixlore.dev>
+References: <224008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223712#issuecomment-1491189547
-X-GitHub-Login: vamega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224008#issuecomment-1491189709
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me.
-I had been wanting to do this, but was waiting for #215880 to get merged.
-
-I'd also gone and packaged dynaconf in #214863, but since then @kannibalox removed the dependency on dynaconf.
-
-You'll need to add yourself as a maintainer, it's why ofborg is failing.
-That should be a separate commit. You can see the feedback I got on this in https://github.com/NixOS/nixpkgs/pull/214856
+Apart from the refactoring how is this different from https://github.com/NixOS/nixpkgs/pull/223926?
