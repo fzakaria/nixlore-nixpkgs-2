@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcsh: fix cross compilation
-Date: Fri, 31 Mar 2023 02:17:20 +0000
-Message-ID: <224001.c1491192916@nixpkgs.nixlore.dev>
-In-Reply-To: <224001@nixpkgs.nixlore.dev>
-References: <224001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: setup completion only
+Date: Fri, 31 Mar 2023 02:18:37 +0000
+Message-ID: <224008.c1491193651@nixpkgs.nixlore.dev>
+In-Reply-To: <224008@nixpkgs.nixlore.dev>
+References: <224008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224001#issuecomment-1491192916
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224008#issuecomment-1491193651
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.riscv64.tcsh
+Result of `nixpkgs-review pr 224008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- coder
+
+  2 packages built:
+
+- terraform
+- terraform_plugins_test
