@@ -1,19 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform: setup completion only
-Date: Fri, 31 Mar 2023 03:10:29 +0000
-Message-ID: <224008.c1491229470@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2023 03:17:01 +0000
+Message-ID: <224008.c1491232775@nixpkgs.nixlore.dev>
 In-Reply-To: <224008@nixpkgs.nixlore.dev>
 References: <224008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224008#issuecomment-1491229470
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224008#issuecomment-1491232775
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the completion lib hardcodes paths that it installs to, could we patch the paths to $PWD and then install them?
+Zsh still doesn't work for me, it is in fpath but it doesn't work.
 
-It's possible. But the lib basically just generates a reference to the binary.
+Sourcing the file seems to work and matches with how it works in terraform, writing to zshrc.
 
-And upstream is studying to migrate to another completion library because that seems abandoned.
+Not sure if we're going to be able to get it to work as a normal, installed completion.
+
+I don't want to merge something that doesn't work so maybe just have bash completion and drop the rest?
