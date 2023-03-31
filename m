@@ -1,77 +1,56 @@
-From: "Scott Zhu Reeves" <327943+star-szr@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carapace: add ldflags for version
+Subject: [PATCH 0/1] rPackages: Content Addressing
 Date: Fri, 31 Mar 2023 20:26:50 +0000
-Message-ID: <224127.patch.0b39ed44dd08@nixpkgs.nixlore.dev>
-In-Reply-To: <224127@nixpkgs.nixlore.dev>
-References: <224127@nixpkgs.nixlore.dev>
+Message-ID: <224128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224127/commits/0b39ed44dd08d37a9364cd39bc20f097c1fb07b7
-X-GitHub-Login: star-szr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224128
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change, `carapace --version` returns the correct version
-rather than `develop`. I tested a binary downloaded from their releases
-page and this is the correct format, there should not be a v prefix or
-anything else.
----
- maintainers/maintainer-list.nix  |  6 ++++++
- pkgs/shells/carapace/default.nix | 12 ++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b7f414317c3d..70700e0cbe0a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14349,6 +14349,12 @@
-     githubId = 6362238;
-     name = "Christoph Honal";
-   };
-+  star-szr = {
-+    email = "nixpkgs@scottr.mailworks.org";
-+    github = "star-szr";
-+    githubId = 327943;
-+    name = "Scott Zhu Reeves";
-+  };
-   stasjok = {
-     name = "Stanislav Asunkin";
-     email = "nixpkgs@stasjok.ru";
-diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
-index b74085159098..dae5b9bc442d 100644
---- a/pkgs/shells/carapace/default.nix
-+++ b/pkgs/shells/carapace/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, testers, carapace }:
- 
- buildGoModule rec {
-   pname = "carapace";
-@@ -13,6 +13,12 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-s8U0ERAb/qLwen8ABfeZ21HLTgHWvHaYHazztSeP87c=";
- 
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-   subPackages = [ "./cmd/carapace" ];
- 
-   tags = [ "release" ];
-@@ -21,10 +27,12 @@ buildGoModule rec {
-     go generate ./...
-   '';
- 
-+  passthru.tests.version = testers.testVersion { package = carapace; };
-+
-   meta = with lib; {
-     description = "Multi-shell multi-command argument completer";
-     homepage = "https://rsteube.github.io/carapace-bin/";
--    maintainers = with maintainers; [ mredaelli ];
-+    maintainers = with maintainers; [ star-szr ];
-     license = licenses.mit;
-     platforms = platforms.unix;
-   };
+This draft PR enables [content-addressed derivations](https://www.tweag.io/blog/2020-09-10-nix-cas/) for R Packages in r-modules. CA Derivations for R Packages would be a good default features for several reasons:
+
+- R Packages naturally form complex dependency chains, and CA's [early cutoff](https://nixos.wiki/wiki/Ca-derivations) feature would be a good fit for Hydra and local builds and storage
+- Private CRAN and Bioconductor mirrors are common in enterprise settings, and the default input-addressing means the private mirrors result in different store paths
+
+@alexvorobiev @jbedo 
+
+## Some Questions
+
+- Is there any precedent for enabling CA Derivations early for specific packages like this?
+- Could/Should have an optional argument to opt-in or out in this particular case?
+- Would we expect any issues with Hydra on the cut over?
+
+## Example
+
+Without CA, we have:
+
+```
+➜ nix build -f default.nix rPackages.dplyr
+➜ nix path-info --sigs ./result
+/nix/store/5gx4m16ffxa7v960ixa8y2ccy4c1yaay-r-dplyr-1.0.10	cache.nixos.org-1:YiToJBODCEFbR4c7EYihJcP4hdX5iar57kLHWzDSfvx0WuwbhYrdaJB1FwlZyRL3S1ZuXWgPEcknTQdhgiC0Dw==
+```
+
+With CA enabled as is done in this PR, we have:
+
+```
+➜ nix build -f default.nix rPackages.dplyr
+➜ nix path-info --sigs ./result
+/nix/store/4m9pndyhk435fyxml4gfdrx6v9s355nz-r-dplyr-1.0.10	ultimate ca:fixed:r:sha256:0dair5p7dzi11miixcaskn4pa1vds3sf6fp0s68v6hj3yqb86h5v
+```
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224128
+base-commit: 737c94a12c7e622f295d6a352000a23db96ed6fa
