@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx: remove deprecation message ambiguity
-Date: Fri, 31 Mar 2023 10:30:49 +0000
-Message-ID: <224037.merged.1680258649@nixpkgs.nixlore.dev>
-In-Reply-To: <224037@nixpkgs.nixlore.dev>
-References: <224037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rasterio: update maintainers to geospatial team
+Date: Fri, 31 Mar 2023 10:38:33 +0000
+Message-ID: <224052.r1366697545@nixpkgs.nixlore.dev>
+In-Reply-To: <224052@nixpkgs.nixlore.dev>
+References: <224052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224037
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224052#pullrequestreview-1366697545
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ec0abfcb5d5d62d5dab272b926a9ef789d6171b.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
