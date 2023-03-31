@@ -1,19 +1,17 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.31.0 -> 10.12.0
-Date: Thu, 30 Mar 2023 23:57:06 +0000
-Message-ID: <222113.c1491107568@nixpkgs.nixlore.dev>
-In-Reply-To: <222113@nixpkgs.nixlore.dev>
-References: <222113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 2.8.5 -> 3.1
+Date: Fri, 31 Mar 2023 08:20:26 +0000
+Message-ID: <222197.c1491513354@nixpkgs.nixlore.dev>
+In-Reply-To: <222197@nixpkgs.nixlore.dev>
+References: <222197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222113#issuecomment-1491107568
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222197#issuecomment-1491513354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chasecaleb Please give 
-```bash
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:johnrichardrinehart/nixpkgs/johnrichardrinehart/fix-postman-linker#postman
-```
-a try.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/48
