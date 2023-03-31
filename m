@@ -1,40 +1,49 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] linux: 6.2.8 -> 6.2.9
-Date: Fri, 31 Mar 2023 17:42:44 +0000
-Message-ID: <224101.patch.e8ad1f5e63aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] linux-rt_5_10: 5.10.175-rt84 -> 5.10.176-rt86
+Date: Fri, 31 Mar 2023 17:42:45 +0000
+Message-ID: <224101.patch.65f695bcb567@nixpkgs.nixlore.dev>
 In-Reply-To: <224101@nixpkgs.nixlore.dev>
 References: <224101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224101/commits/e8ad1f5e63aaacc66a52e8fc41756cc590cfa1d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224101/commits/65f695bcb56735c8447de858e05eb8737700a0a8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0df5f9c97bde216c835105dfab5e50bfab077221)
+(cherry picked from commit f5ada026d740c07e68cfdd7fcb9e462eb2bf8ca2)
 ---
- pkgs/os-specific/linux/kernel/linux-6.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.2.nix b/pkgs/os-specific/linux/kernel/linux-6.2.nix
-index 41a48a5e0d5d..9b2a21a4af1a 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.2.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index 05f81676a034..e39857a39097 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
  
- buildLinux (args // rec {
--  version = "6.2.8";
-+  version = "6.2.9";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ let
+-  version = "5.10.175-rt84"; # updated by ./update-rt.sh
++  version = "5.10.176-rt86"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -18,14 +18,14 @@ in buildLinux (args // {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "0rgn8k9rhk819bazcaz7fbk5ba1hph02izqrw06ag0rgsj3svl7y";
-+    sha256 = "1xa3znandhyn1ygbfv4cl83mwn33hphj1jdc59s0wgy0ck0ljd4h";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-    sha256 = "1kkv63v5lc0ahkl8sjmwhqxahmwmbxcbf4mfcmkf6d7j50p5cxz2";
++    sha256 = "14zpdrrrpgxx44nxjn0rifrchnmsvvpkzpm1n82kw5q4p9h2q1yf";
    };
- } // (args.argsOverride or { }))
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "13pqr6lhngig7g2s1qb27vq8x9b3wilz7gx820icdlvdxx1mi27p";
++      sha256 = "0pjf9fdhfh562mp18q8zwk4mbwj736yhmvakj0vr41ax9r3frj0l";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 
