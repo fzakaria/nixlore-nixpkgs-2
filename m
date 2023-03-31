@@ -1,47 +1,40 @@
-From: "MaxMatti" <MaxMatti@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sublime text 4: cannot save files that require sudo (gksudo and pkexec not found)
-Date: Fri, 31 Mar 2023 13:40:46 +0000
-Message-ID: <224074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kustomize: 4.5.4 -> 5.0.2
+Date: Fri, 31 Mar 2023 13:52:06 +0000
+Message-ID: <224075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224074
-X-GitHub-Login: MaxMatti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224075
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Cannot save files that are only editable by root in sublime text 4, such as `/etc/nixos/configuration.nix`.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. open file in sublime text 4 (package `sublime4`, command `subl [filename]` when run as non-root user in the sudo group)
-2. change something
-3. hit ctrl+s
+https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.0.1
 
-### Expected behavior
-Dialog to enter sudo password appears
+###### Things done
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/1584478/229134979-d747b6c6-8834-4fac-b873-017f4dc65028.png)
-
-### Notify maintainers
-@jtojnar @wmertens @demin-dmitriy @zimbatm
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-╭─mstaff@platte-kiste ~ 
-╰─$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                    1 ↵
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05pre469092.9a6aabc4740`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224074
+GitHub: https://github.com/NixOS/nixpkgs/pull/224075
+base-commit: 849e9aa221faf64a5a60c346b36c2a3bb7dc1608
