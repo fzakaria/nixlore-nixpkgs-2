@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
-Date: Fri, 31 Mar 2023 22:29:20 +0000
-Message-ID: <223117.merged.1680301760@nixpkgs.nixlore.dev>
-In-Reply-To: <223117@nixpkgs.nixlore.dev>
-References: <223117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: use dotnet from PATH
+Date: Fri, 31 Mar 2023 22:32:10 +0000
+Message-ID: <223441.rc1154956892@nixpkgs.nixlore.dev>
+In-Reply-To: <223441.rc1153322851@nixpkgs.nixlore.dev>
+References: <223441@nixpkgs.nixlore.dev> <223441.rc1153322851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223441#discussion_r1154956892
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e464590ebd69ec541f0b9deea638b26e0dc0ac.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -53,50 +49,35 @@ let finalPackage = buildDotnetModule rec {
+> [...]
+> -      --prefix LD_LIBRARY_PATH : ${sdk_6_0.icu}/lib \
+> -      --set-default DOTNET_ROOT ${sdk_6_0}
+> -  '';
+> +    cat << EOF > "$out/bin/OmniSharp"
+> +    #!${stdenv.shell}
+> +    export PATH="\''${PATH}:${sdk_6_0}/bin"
+> +    dotnet "$out/lib/omnisharp-roslyn/OmniSharp.dll" "\$@"
+> +    EOF
+
+A tricky, you can only use makeWrapper on existing files.
