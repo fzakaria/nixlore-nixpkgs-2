@@ -1,45 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.miniaudio: 1.55 -> 1.56
-Date: Fri, 31 Mar 2023 21:31:19 +0000
-Message-ID: <224134.patch.ed4aff0eaf94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.miniaudio: unvendor miniaudio
+Date: Fri, 31 Mar 2023 21:31:20 +0000
+Message-ID: <224134.patch.fa0d4b174e8b@nixpkgs.nixlore.dev>
 In-Reply-To: <224134@nixpkgs.nixlore.dev>
 References: <224134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224134/commits/ed4aff0eaf94af48723e914515f731c4aa512ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224134/commits/fa0d4b174e8b2ca211959141a5b1f67cd20972aa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irmen/pyminiaudio/compare/refs/tags/v1.55...v1.56
-
-Changelog: https://github.com/irmen/pyminiaudio/releases/tag/v1.56
 ---
- pkgs/development/python-modules/miniaudio/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/miniaudio/default.nix | 10 ++++++++++
+ pkgs/top-level/python-packages.nix                    |  1 +
+ 2 files changed, 11 insertions(+)
 
 diff --git a/pkgs/development/python-modules/miniaudio/default.nix b/pkgs/development/python-modules/miniaudio/default.nix
-index 7c681d849b3a..bd640980f07d 100644
+index bd640980f07d..ccfab47ce1d1 100644
 --- a/pkgs/development/python-modules/miniaudio/default.nix
 +++ b/pkgs/development/python-modules/miniaudio/default.nix
-@@ -11,15 +11,17 @@
- 
- buildPythonPackage rec {
-   pname = "miniaudio";
--  version = "1.55";
-+  version = "1.56";
- 
-   disabled = pythonOlder "3.6";
- 
-+  format = "setuptools";
-+
-   src = fetchFromGitHub {
-     owner = "irmen";
-     repo = "pyminiaudio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-na8pnYIoawICbsVquzlmfYZtIagsVBudFOKJ62jSTGM=";
-+    hash = "sha256-vNh9BupU6T+Gfa8fdt8r3/vqtTtfVDyrxM9GkFUcDcI=";
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, miniaudio
+ , cffi
+ , pytestCheckHook
+ , AudioToolbox
+@@ -24,6 +25,15 @@ buildPythonPackage rec {
+     hash = "sha256-vNh9BupU6T+Gfa8fdt8r3/vqtTtfVDyrxM9GkFUcDcI=";
    };
  
++  postPatch = ''
++    rm -r miniaudio
++    ln -s ${miniaudio} miniaudio
++    substituteInPlace build_ffi_module.py \
++      --replace "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
++    substituteInPlace miniaudio.c \
++      --replace "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
++  '';
++
    buildInputs = lib.optionals stdenv.isDarwin [
+     AudioToolbox
+     CoreAudio
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2311f6b64082..b9a1842daa32 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6021,6 +6021,7 @@ self: super: with self; {
+   minexr = callPackage ../development/python-modules/minexr { };
+ 
+   miniaudio = callPackage ../development/python-modules/miniaudio {
++    inherit (pkgs) miniaudio;
+     inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox CoreAudio;
+   };
+ 
