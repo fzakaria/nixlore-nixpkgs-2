@@ -1,41 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nextcloud: add configureRedis option; nixos/nextcloud-notify_push: add bendDomainToLocalhost
-Date: Sat, 01 Apr 2023 21:00:22 +0000
-Message-ID: <224274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nextcloud: add configureRedis option
+Date: Sat, 01 Apr 2023 21:00:23 +0000
+Message-ID: <224274.patch.546d4d4b769f@nixpkgs.nixlore.dev>
+In-Reply-To: <224274@nixpkgs.nixlore.dev>
+References: <224274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224274/commits/546d4d4b769f214ba337dadc57277bbb32b6099d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-As promised in #201780
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224274
-base-commit: fe591def0ff61eb4fbe0cda139b6f0b807f1a982
+ nixos/modules/services/web-apps/nextcloud.nix | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 8edf270c8899..b7408c344aef 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -551,6 +551,19 @@ in {
+       default = true;
+     };
+ 
++    configureRedis = lib.mkOption {
++      type = lib.types.bool;
++      default = config.services.nextcloud.notify_push.enable;
++      defaultText = literalExpression "config.services.nextcloud.notify_push.enable";
++      description = lib.mdDoc ''
++        Wether to configure nextcloud to use the recommended redis settings for small instances.
++
++        ::: {.note}
++        The `notify_push` app requires redis to be configured. If this option is turned off, this must be configured manually.
++        :::
++      '';
++    };
++
+     caching = {
+       apcu = mkOption {
+         type = types.bool;
+@@ -1044,6 +1057,25 @@ in {
+         }];
+       };
+ 
++      services.redis.servers.nextcloud = lib.mkIf cfg.configureRedis {
++        enable = true;
++        user = "nextcloud";
++      };
++
++      services.nextcloud = lib.mkIf cfg.configureRedis {
++        caching.redis = true;
++        extraOptions = {
++          memcache = {
++            distributed = ''\OC\Memcache\Redis'';
++            locking = ''\OC\Memcache\Redis'';
++          };
++          redis = {
++            host = config.services.redis.servers.nextcloud.unixSocket;
++            port = 0;
++          };
++        };
++      };
++
+       services.nginx.enable = mkDefault true;
+ 
+       services.nginx.virtualHosts.${cfg.hostName} = {
