@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.0.1 -> 1.1.0
-Date: Sat, 01 Apr 2023 20:56:45 +0000
-Message-ID: <224189.r1367933729@nixpkgs.nixlore.dev>
-In-Reply-To: <224189@nixpkgs.nixlore.dev>
-References: <224189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-03-15 -> unstable-2023-03-31
+Date: Sat, 01 Apr 2023 20:57:40 +0000
+Message-ID: <224250.c1493118317@nixpkgs.nixlore.dev>
+In-Reply-To: <224250@nixpkgs.nixlore.dev>
+References: <224250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224189#pullrequestreview-1367933729
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224250#issuecomment-1493118317
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+  1 package built:
+
+- invidious
