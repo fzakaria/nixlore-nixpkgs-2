@@ -1,38 +1,92 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Mods
-Date: Sat, 01 Apr 2023 02:51:57 +0000
-Message-ID: <224161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] argbash: refactor
+Date: Sat, 01 Apr 2023 02:51:58 +0000
+Message-ID: <224161.patch.6a402f041c01@nixpkgs.nixlore.dev>
+In-Reply-To: <224161@nixpkgs.nixlore.dev>
+References: <224161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224161/commits/6a402f041c01589082f33f549eadb43323f5586e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, take maintenace to myself.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224161
-base-commit: 3ca932878732c44dcee10a8c04eeb835b3b68154
+ .../tools/misc/argbash/default.nix            | 47 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/argbash/default.nix b/pkgs/development/tools/misc/argbash/default.nix
+index 571050508146..1b157702b299 100644
+--- a/pkgs/development/tools/misc/argbash/default.nix
++++ b/pkgs/development/tools/misc/argbash/default.nix
+@@ -1,39 +1,50 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, runtimeShell, python3Packages, makeWrapper }:
+-
+-stdenv.mkDerivation rec {
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf
++, makeWrapper
++, python3Packages
++, runtimeShell
++}:
++
++stdenv.mkDerivation (self: {
+   pname = "argbash";
+-
+   version = "2.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matejak";
+     repo = "argbash";
+-    rev = version;
+-    sha256 = "1xdhpbnc0xjv6ydcm122hhdjcl77jhiqnccjfqjp3cd1lfmzvg8v";
++    rev = self.version;
++    hash = "sha256-G739q6OhsXEldpIxiyOU51AmG4RChMqaN1t2wOy6sPU=";
+   };
+ 
+-  sourceRoot = "source/resources";
+-
+   postPatch = ''
+-    chmod -R +w ..
+-    patchShebangs ..
+-    substituteInPlace Makefile \
++    patchShebangs .
++    substituteInPlace resources/Makefile \
+       --replace '/bin/bash' "${runtimeShell}"
+   '';
+ 
+-  nativeBuildInputs = [ autoconf python3Packages.docutils makeWrapper ];
++  nativeBuildInputs = [
++    autoconf
++    makeWrapper
++    python3Packages.docutils
++  ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  makeFlags = [
++    "-C" "resources"
++    "PREFIX=$(out)"
++  ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/argbash \
+       --prefix PATH : '${autoconf}/bin'
+   '';
+ 
+-  meta = with lib; {
+-    description = "Bash argument parsing code generator";
++  meta = {
+     homepage = "https://argbash.io/";
+-    license = licenses.free; # custom license.  See LICENSE in source repo.
+-    maintainers = with maintainers; [ rencire ];
++    description = "Bash argument parsing code generator";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.all;
+   };
+-}
++})
