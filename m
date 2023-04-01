@@ -1,15 +1,23 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visidata: fix #202165, add shell completions
-Date: Sat, 01 Apr 2023 12:17:09 +0000
-Message-ID: <223894.c1492955125@nixpkgs.nixlore.dev>
-In-Reply-To: <223894@nixpkgs.nixlore.dev>
-References: <223894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
+Date: Sat, 01 Apr 2023 12:20:11 +0000
+Message-ID: <223939.rc1155103980@nixpkgs.nixlore.dev>
+In-Reply-To: <223939.rc1155101971@nixpkgs.nixlore.dev>
+References: <223939@nixpkgs.nixlore.dev> <223939.rc1155101971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223894#issuecomment-1492955125
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#discussion_r1155103980
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can use `installShellCompletion`: <https://github.com/caarlos0/nixpkgs/blob/28c08a222e13bf9533e3f92fb54af08c1658a509/pkgs/tools/package-management/nfpm/default.nix#L31>
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -32,6 +32,8 @@
+>  , lib32 ? null
+>    # Whether to extract the GSP firmware
+>  , firmware ? openSha256 != null
+> +  # Override whether this includes IBT-compatible binary blobs
+> +, hasIbtSupport ? null
+
+I was trying to have it indicate that `null` = default behavior, but now realizing that doesn't really work. Will update in a minute
