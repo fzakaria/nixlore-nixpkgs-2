@@ -1,19 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
-Date: Sat, 01 Apr 2023 11:43:33 +0000
-Message-ID: <223939.c1492946568@nixpkgs.nixlore.dev>
-In-Reply-To: <223939@nixpkgs.nixlore.dev>
-References: <223939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] correct key name in output of ssh-keygen command
+Date: Sat, 01 Apr 2023 11:55:00 +0000
+Message-ID: <223737.c1492948612@nixpkgs.nixlore.dev>
+In-Reply-To: <223737@nixpkgs.nixlore.dev>
+References: <223737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#issuecomment-1492946568
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223737#issuecomment-1492948612
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This also breaks the heuristic we use to disable ibt (drivers >= 530), might need to add a passthru override property.
-> 
-> What about lowering the bar to `525.105`?
+@alinanorakari: Thanks for the fix!
 
-While that would work this time, the 470 branch is still officially supported and when that receives a IBT-compatible release we will need to implement an override anyway.
+Nitpick: Can you prefix the commit message with `nixos/doc: ...`, and start the commit message body with a capital letter, and wrap at 72 chars?
