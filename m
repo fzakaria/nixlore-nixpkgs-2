@@ -1,62 +1,46 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nextflow 22.10.6 : cannot connect to internet
-Date: Sat, 01 Apr 2023 16:36:37 +0000
-Message-ID: <224242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: add support for Rustls backend
+Date: Sat, 01 Apr 2023 16:43:36 +0000
+Message-ID: <224243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224242
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224243
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The latest update introduced a sandbox environment in nix package. It should be the way of doing things as the nextflow binary (actually a script with binary in it...) tries to download some dependencies apparently.
+###### Description of changes
 
-But execution fails on my test. A fix is to disable the sandbox as previous versions. Thanks !
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install 22.10.6 from unstable
-2. ./result/bin/nextflow gives
+No functional changes for the other TLS backend but it is now possible to build curl with `rustls-ffi`.
 ```
-
-ERROR: Cannot download nextflow required file -- make sure you can connect to the internet
-
-Alternatively you can try to download this file:
-    https://www.nextflow.io/releases/v22.10.6/nextflow-22.10.6-all.jar
-
-and save it as:
-    .//nix/store/md2b1ah4d7ivj82k8xxap30dmdci00pa-nextflow-22.10.6/bin/.nextflow-wrapped
+> ./result-bin/bin/curl --version
+curl 8.0.1 (x86_64-pc-linux-gnu) libcurl/8.0.1 rustls-ffi/0.9.2/rustls/0.20.8 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.2 libssh2/1.10.0 nghttp2/1.51.0
+Release-Date: 2023-03-20
+Protocols: dict file ftp ftps gopher gophers http https imap imaps mqtt pop3 pop3s rtsp scp sftp smtp smtps telnet tftp
+Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz SPNEGO SSL threadsafe UnixSockets zstd
 ```
-### Expected behavior
-Outputs help message.
+###### Things done
 
-### Additional context
-This did not occurred with 22.10.4
-
-### Notify maintainers
-@wegank
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/54sf9jdagbqrxzwbj59s8nfr2p7srs6v-nix-info
-copying path '/nix/store/54sf9jdagbqrxzwbj59s8nfr2p7srs6v-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.0-348.el8.0.2.x86_64, Rocky Linux, 8.5 (Green Obsidian), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `""`
- - channels(1565): `"nixpkgs"`
- - channels(1629): `"nixpkgs-22.05"`
- - channels(1696): `"nixpkgs"`
- - channels(1038): `"nixpkgs"`
- - nixpkgs: `/Home/Users/apraga/.nix-defexpr/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux (on top of `master`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224242
+GitHub: https://github.com/NixOS/nixpkgs/pull/224243
+base-commit: 9d596c3b866ada838b94cf454b7ac6e292f067a6
