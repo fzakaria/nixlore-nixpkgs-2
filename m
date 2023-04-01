@@ -1,18 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mailutils
-Date: Sat, 01 Apr 2023 02:14:37 +0000
-Message-ID: <223967.c1492794992@nixpkgs.nixlore.dev>
-In-Reply-To: <223967@nixpkgs.nixlore.dev>
-References: <223967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 0.22.0 -> 0.23.0
+Date: Sat, 01 Apr 2023 02:19:08 +0000
+Message-ID: <224020.merged.1680315548@nixpkgs.nixlore.dev>
+In-Reply-To: <224020@nixpkgs.nixlore.dev>
+References: <224020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223967#issuecomment-1492794992
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224020
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @SFrijters
-
-The test are failing since #220557
-I think I'd opt for building mailutils with libxcrypt-legacy for compatibility, rather than disabling tests, but I'm not sure.
+Merged into master as 9a0e1af424a4be808acb74de5cab02206c58f99e.
