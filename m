@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] netbox: 3.3.9 -> 3.4.7, netbox_3_3: init at 3.3.10, RFC42-style options, more tests
-Date: Wed, 29 Mar 2023 10:02:40 +0000
-Message-ID: <206983.rc1151695571@nixpkgs.nixlore.dev>
-In-Reply-To: <206983.patch.03497d4ab4c6@nixpkgs.nixlore.dev>
-References: <206983@nixpkgs.nixlore.dev> <206983.patch.03497d4ab4c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: use version info from tlpdb instead of hardcoding
+Date: Sat, 01 Apr 2023 13:07:36 +0000
+Message-ID: <206763.c1492966518@nixpkgs.nixlore.dev>
+In-Reply-To: <206763@nixpkgs.nixlore.dev>
+References: <206763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206983#discussion_r1151695571
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206763#issuecomment-1492966518
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/netbox/3.3.nix b/pkgs/servers/web-apps/netbox/3.3.nix
-> @@ -0,0 +1,114 @@
-> +{ lib
+Rebased against staging, and apologies to all the people I have just pinged by accident. Note that the tests used to pass on master.
 
-Please don't duplicate the entire file
+This includes the fix for texlive's `extraVersion` which we forgot to change during the last update.
