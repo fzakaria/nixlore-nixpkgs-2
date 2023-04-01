@@ -1,12 +1,12 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailutils: fix testsuite failure caused by unsupported weak hashes
-Date: Sat, 01 Apr 2023 11:50:12 +0000
-Message-ID: <224196.rc1155100172@nixpkgs.nixlore.dev>
-In-Reply-To: <224196.patch.f08a02991b6e@nixpkgs.nixlore.dev>
-References: <224196@nixpkgs.nixlore.dev> <224196.patch.f08a02991b6e@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 11:52:09 +0000
+Message-ID: <224196.rc1155100410@nixpkgs.nixlore.dev>
+In-Reply-To: <224196.rc1155100172@nixpkgs.nixlore.dev>
+References: <224196@nixpkgs.nixlore.dev> <224196.rc1155100172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224196#discussion_r1155100172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224196#discussion_r1155100410
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + set POP3D_ETC_DIR "$MU_DATA_DIR/etc"
 > ++set MU_PASSWD_HASH [exec mkpasswd --method=yescrypt guessme]
 
-Question: why yescrypt in particular?
+Also, can we be sure that `mkpasswd` is always available (outside of the nix expression / for generic distributions), or should autoconf look for it?
