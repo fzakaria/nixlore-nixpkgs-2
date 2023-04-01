@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzim: 8.1.0 -> 8.1.1
-Date: Sat, 01 Apr 2023 23:35:06 +0000
-Message-ID: <224229.merged.1680392106@nixpkgs.nixlore.dev>
-In-Reply-To: <224229@nixpkgs.nixlore.dev>
-References: <224229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: 1.7.0 -> 1.8.0
+Date: Sat, 01 Apr 2023 23:48:48 +0000
+Message-ID: <224137.merged.1680392928@nixpkgs.nixlore.dev>
+In-Reply-To: <224137@nixpkgs.nixlore.dev>
+References: <224137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224229
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224137
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a074c7c3163914b218b850e70e6286ba8a07a7dc.
+Merged into master as ab7a1650717d0a39eee2367a5cb058577253f2d8.
