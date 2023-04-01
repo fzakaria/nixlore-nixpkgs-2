@@ -1,21 +1,35 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "MordragT" <MordragT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: c++ not working in mkShell with spaces in paths
-Date: Sat, 01 Apr 2023 07:28:36 +0000
-Message-ID: <177952.c1492862960@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 11:10:37 +0000
+Message-ID: <177952.c1492940477@nixpkgs.nixlore.dev>
 In-Reply-To: <177952@nixpkgs.nixlore.dev>
 References: <177952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-1492862960
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-1492940477
+X-GitHub-Login: MordragT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess not, I get a similar issue with rust (cargo) when building a subproject which resides inside a git repo with spaces in its name. This is the ouput of the NIX_LDFLAGS variable:
-> 
-> ```
-> -rpath /home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib64 -rpath /home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib -rpath '/home/tom/Desktop/Studium/Information Systems Engineering/Mathematische Algorithmen/Praktika/01/outputs/out/lib' -L/nix/store/w9saki3n1lnm8wlx2hcsv6114q3js9d8-rust-nightly-complete-with-std-2023-03-31/lib -L/nix/store/xh8mdn84clglsa9wygn5a23b5s767fb1-clippy-nightly-complete-with-std-2023-03-31/lib -L/nix/store/w9saki3n1lnm8wlx2hcsv6114q3js9d8-rust-nightly-complete-with-std-2023-03-31/lib -L/nix/store/xh8mdn84clglsa9wygn5a23b5s767fb1-clippy-nightly-complete-with-std-2023-03-31/lib
-> ```
+Sure thing, thank you.
+So here is the repo https://github.com/MordragT/nix-ld-flags 
+When I try to build the project with `nix build` an error message shows,
+which pretty much explains why it isn't working:
 
-Can you share a minimal repro so I can help fixing ?
+```
+error: store path 'pbb8kcjyaw50p10pdpi0y550wfwj45xg-Mathematische Algorithmen' contains illegal character ' '
+```
+
+I don't know why in my other repository this is working, I will have to investigate that.
+But `nix develop` is working flawlessly.
+When trying to build the project with `cargo build` the linking fails, as the ' ' is used for separation:
+
+```
+/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Systems: No such file or directory
+          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Engineering/Mathematische: No such file or directory
+          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Algorithmen/outputs/out/lib64: No such file or directory
+          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Systems: No such file or directory
+          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Engineering/Mathematische: No such file or directory
+          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Algorithmen/outputs/out/lib: No such file or directory
+```
