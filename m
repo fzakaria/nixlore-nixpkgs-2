@@ -1,20 +1,24 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: Refactor RIME data support
-Date: Sat, 01 Apr 2023 06:09:33 +0000
-Message-ID: <224042.r1367816813@nixpkgs.nixlore.dev>
-In-Reply-To: <224042@nixpkgs.nixlore.dev>
-References: <224042@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 06:25:58 +0000
+Message-ID: <224042.rc1155065754@nixpkgs.nixlore.dev>
+In-Reply-To: <224042.patch.e4246ae1e7f7@nixpkgs.nixlore.dev>
+References: <224042@nixpkgs.nixlore.dev> <224042.patch.e4246ae1e7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224042#pullrequestreview-1367816813
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224042#discussion_r1155065754
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+> @@ -35,7 +38,14 @@ stdenv.mkDerivation rec {
+>      librime
+>    ];
+>  
+> -  patches = [ ./fcitx5-rime-with-nix-env-variable.patch ];
+> +  rimeDataDrv = symlinkJoin {
+> +    name = "ibus-rime-data";
 
-Generally LGTM and works for my plasma wayland + fcitx5-rime setup.
-It seems my rime deployment notifications are not working on this PR, but it indeed deploys successfully. May be unrelated though.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Is this a typo? Why ibus-rime-data appeared in fcitx5-rime?
