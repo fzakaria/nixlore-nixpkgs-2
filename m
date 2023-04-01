@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] argbash: refactor
-Date: Sat, 01 Apr 2023 02:51:58 +0000
-Message-ID: <224161.patch.6a402f041c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] base16-shell-preview: refactor
+Date: Sat, 01 Apr 2023 02:51:59 +0000
+Message-ID: <224161.patch.1fc9fe20a1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <224161@nixpkgs.nixlore.dev>
 References: <224161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224161/commits/6a402f041c01589082f33f549eadb43323f5586e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224161/commits/1fc9fe20a1d8c9728fe32806e2d487dbc009076e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,79 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Also, take maintenace to myself.
 ---
- .../tools/misc/argbash/default.nix            | 47 ++++++++++++-------
- 1 file changed, 29 insertions(+), 18 deletions(-)
+ pkgs/misc/base16-shell-preview/default.nix | 25 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/argbash/default.nix b/pkgs/development/tools/misc/argbash/default.nix
-index 571050508146..1b157702b299 100644
---- a/pkgs/development/tools/misc/argbash/default.nix
-+++ b/pkgs/development/tools/misc/argbash/default.nix
-@@ -1,39 +1,50 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, runtimeShell, python3Packages, makeWrapper }:
--
--stdenv.mkDerivation rec {
+diff --git a/pkgs/misc/base16-shell-preview/default.nix b/pkgs/misc/base16-shell-preview/default.nix
+index c5b806d65e5a..feb9df74dbb8 100644
+--- a/pkgs/misc/base16-shell-preview/default.nix
++++ b/pkgs/misc/base16-shell-preview/default.nix
+@@ -1,23 +1,28 @@
+-{ lib, python3Packages }:
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, makeWrapper
 +, python3Packages
-+, runtimeShell
 +}:
-+
-+stdenv.mkDerivation (self: {
-   pname = "argbash";
--
-   version = "2.10.0";
  
-   src = fetchFromGitHub {
-     owner = "matejak";
-     repo = "argbash";
--    rev = version;
--    sha256 = "1xdhpbnc0xjv6ydcm122hhdjcl77jhiqnccjfqjp3cd1lfmzvg8v";
-+    rev = self.version;
-+    hash = "sha256-G739q6OhsXEldpIxiyOU51AmG4RChMqaN1t2wOy6sPU=";
+-python3Packages.buildPythonApplication rec {
++let
+   pname = "base16-shell-preview";
+   version = "1.0.0";
++in
++python3Packages.buildPythonApplication {
++  inherit pname version;
+ 
+   src = python3Packages.fetchPypi {
+     inherit version;
+-    pname = "base16_shell_preview";
+-    sha256 = "098f3z81g3acgcrisipz0nh17n9kx7ld6h8dg26qz3nx31pngsxd";
++    pname = "${lib.replaceStrings ["-"] ["_"] pname}";
++    hash = "sha256-retnbxjdjo+NeA1B0+jpM9kToAX/Rh0ze0yNF9AfDiU=";
    };
  
--  sourceRoot = "source/resources";
--
-   postPatch = ''
--    chmod -R +w ..
--    patchShebangs ..
--    substituteInPlace Makefile \
-+    patchShebangs .
-+    substituteInPlace resources/Makefile \
-       --replace '/bin/bash' "${runtimeShell}"
-   '';
- 
--  nativeBuildInputs = [ autoconf python3Packages.docutils makeWrapper ];
-+  nativeBuildInputs = [
-+    autoconf
-+    makeWrapper
-+    python3Packages.docutils
-+  ];
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [
-+    "-C" "resources"
-+    "PREFIX=$(out)"
-+  ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/argbash \
-       --prefix PATH : '${autoconf}/bin'
-   '';
+-  # No tests
+-  # If enabled, will attempt to run '__init__.py, and will fail with "/homeless-shelter" as HOME
++  # If enabled, it will attempt to run '__init__.py, failing by trying to write
++  # at "/homeless-shelter" as HOME
+   doCheck = false;
  
 -  meta = with lib; {
--    description = "Bash argument parsing code generator";
+-    description = "Browse and preview Base16 Shell themes in your terminal";
 +  meta = {
-     homepage = "https://argbash.io/";
--    license = licenses.free; # custom license.  See LICENSE in source repo.
--    maintainers = with maintainers; [ rencire ];
-+    description = "Bash argument parsing code generator";
-+    license = lib.licenses.bsd3;
+     homepage = "https://github.com/nvllsvm/base16-shell-preview";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.rencire ];
++    description = "Browse and preview Base16 Shell themes in your terminal";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
    };
--}
-+})
+ }
