@@ -1,28 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cudaPackages: point nvcc at a compatible -ccbin
-Date: Sat, 01 Apr 2023 03:24:03 +0000
-Message-ID: <218265.rc1155049158@nixpkgs.nixlore.dev>
-In-Reply-To: <218265.patch.0c25f5aa7ffb@nixpkgs.nixlore.dev>
-References: <218265@nixpkgs.nixlore.dev> <218265.patch.0c25f5aa7ffb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
+Date: Sat, 01 Apr 2023 16:27:33 +0000
+Message-ID: <218331.c1493038531@nixpkgs.nixlore.dev>
+In-Reply-To: <218331@nixpkgs.nixlore.dev>
+References: <218331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218265#discussion_r1155049158
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#issuecomment-1493038531
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -146,14 +145,23 @@ stdenv.mkDerivation rec {
-> [...]
-> -
-> -    # Set the host compiler to be used by nvcc for CMake-based projects:
-> -    # https://cmake.org/cmake/help/latest/module/FindCUDA.html#input-variables
-> -    echo "cmakeFlags+=' -DCUDA_HOST_COMPILER=${gcc}/bin'" >> $out/nix-support/setup-hook
-> +    cat <<EOF >> $out/nix-support/setup-hook
-> +    cmakeFlags+=' -DCUDA_TOOLKIT_ROOT_DIR=$out'
-> +    cmakeFlags+=' -DCUDA_HOST_COMPILER=${backendStdenv.cc}/bin'
-> +    cmakeFlags+=' -DCMAKE_CUDA_HOST_COMPILER=${backendStdenv.cc}/bin'
+![image](https://user-images.githubusercontent.com/1962985/229302681-01bbdedf-cf8b-492f-b4ef-1de6a1ea675b.png)
 
-NOTE: `nvidia/thrust` treats this as a path to the executable, not parent directory
-TODO: check if maybe `nvidia/thrust` actually does this right
+Ok, performance is back under control (if barely). @veprbl we can go back to normal reviewing, and if you approve, I'll rebase to merge against staging.
