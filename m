@@ -1,31 +1,41 @@
-From: "Edgar B" <39066502+Guekka@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: add services.monica
+Subject: [PATCH 1/1] python310Packages.losant-rest: 1.17.2 -> 1.17.3
 Date: Sat, 01 Apr 2023 13:13:24 +0000
-Message-ID: <224212.patch.32d3f6a2d84f@nixpkgs.nixlore.dev>
-In-Reply-To: <224212@nixpkgs.nixlore.dev>
-References: <224212@nixpkgs.nixlore.dev>
+Message-ID: <224213.patch.a54e46b4cb59@nixpkgs.nixlore.dev>
+In-Reply-To: <224213@nixpkgs.nixlore.dev>
+References: <224213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224212/commits/32d3f6a2d84f13c5680f90e917e9e35d18f53e55
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224213/commits/a54e46b4cb5943037396df5a872874514e2fcff3
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Losant/losant-rest-python/compare/v1.17.2...v1.17.3
 ---
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/losant-rest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 8fa389313960..16be38d700a5 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -63,6 +63,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/development/python-modules/losant-rest/default.nix b/pkgs/development/python-modules/losant-rest/default.nix
+index 7c84d19a9ddc..b36221f15813 100644
+--- a/pkgs/development/python-modules/losant-rest/default.nix
++++ b/pkgs/development/python-modules/losant-rest/default.nix
+@@ -9,7 +9,7 @@
  
- - [opensearch](https://opensearch.org), a search server alternative to Elasticsearch. Available as [services.opensearch](options.html#opt-services.opensearch.enable).
+ buildPythonPackage rec {
+   pname = "losant-rest";
+-  version = "1.17.2";
++  version = "1.17.3";
+   format = "setuptools";
  
-+- [monica](https://www.monicahq.com), an open source personal CRM. Available as [services.monica](options.html#opt-services.monica.enable).
-+
- - [authelia](https://www.authelia.com/), is an open-source authentication and authorization server. Available under [services.authelia](options.html#opt-services.authelia.enable).
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Losant";
+     repo = "losant-rest-python";
+     rev = "v${version}";
+-    hash = "sha256-R17pMVK0T2LLQPNX7mwIlkmuRyNs8rx0sJZa8F60mvs=";
++    hash = "sha256-S4ypZ4yTncoyKi4INpXg0UtcD+CmKRwr3c/FuSoXVKs=";
+   };
  
- - [goeland](https://github.com/slurdge/goeland), an alternative to rss2email written in golang with many filters. Available as [services.goeland](#opt-services.goeland.enable).
+   propagatedBuildInputs = [
