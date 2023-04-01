@@ -1,15 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: set environment variables in zshenv instead of zprofile
-Date: Thu, 30 Mar 2023 09:44:24 +0000
-Message-ID: <217205.c1490007338@nixpkgs.nixlore.dev>
-In-Reply-To: <217205@nixpkgs.nixlore.dev>
-References: <217205@nixpkgs.nixlore.dev>
+Subject: Re: NixOS channels very slow on IPv6 network
+Date: Sat, 01 Apr 2023 08:45:16 +0000
+Message-ID: <217137.c1492880622@nixpkgs.nixlore.dev>
+In-Reply-To: <217137@nixpkgs.nixlore.dev>
+References: <217137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217205#issuecomment-1490007338
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217137#issuecomment-1492880622
+X-GitHub-Login: MasterMind2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+It's been a while and I didn't had any serious issues. I believe this is my ISP's problem.
+
+If there aren't any avenues to investigate, you may close this issue.
+
+Thanks for support!
