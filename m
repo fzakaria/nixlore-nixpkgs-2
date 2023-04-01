@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Sat, 01 Apr 2023 20:21:35 +0000
-Message-ID: <223932.rc1155166660@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 20:24:12 +0000
+Message-ID: <223932.rc1155166942@nixpkgs.nixlore.dev>
 In-Reply-To: <223932.rc1155165881@nixpkgs.nixlore.dev>
 References: <223932@nixpkgs.nixlore.dev> <223932.rc1155165881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1155166660
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1155166942
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.optionals user.createHome [
 > +          "d ${lib.escapeShellArg user.home} ${user.homeMode} ${user.name} ${user.group}"
 
-don't think so, almost certainly not by the rules systemd requires (tmpfiles also processes `%<x>` directives, so those need escaped as well)
+I see. Well it's probably not impossible...
