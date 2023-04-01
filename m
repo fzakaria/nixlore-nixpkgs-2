@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: use ninja
-Date: Sat, 01 Apr 2023 23:02:01 +0000
-Message-ID: <224260.r1367984899@nixpkgs.nixlore.dev>
-In-Reply-To: <224260@nixpkgs.nixlore.dev>
-References: <224260@nixpkgs.nixlore.dev>
+Subject: Re: Allow '-p' option to be customized in fetchpatch
+Date: Sat, 01 Apr 2023 23:02:07 +0000
+Message-ID: <224259.c1493164053@nixpkgs.nixlore.dev>
+In-Reply-To: <224259@nixpkgs.nixlore.dev>
+References: <224259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224260#pullrequestreview-1367984899
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224259#issuecomment-1493164053
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+you don't have to rename them, only make the specified hash invalid. it's true that this isn't ideal, but so far no good solution for these problems has materialized. :/
