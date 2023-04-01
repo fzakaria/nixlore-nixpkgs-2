@@ -1,38 +1,23 @@
-From: "betaboon" <betaboon@0x80.ninja>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdm: fix build failure introduced by #222304
-Date: Sat, 01 Apr 2023 13:43:52 +0000
-Message-ID: <224218.patch.b7a281f02868@nixpkgs.nixlore.dev>
-In-Reply-To: <224218@nixpkgs.nixlore.dev>
-References: <224218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.securetar: 2022.02.0 -> 2023.3.0
+Date: Sat, 01 Apr 2023 13:45:52 +0000
+Message-ID: <224205.c1492974348@nixpkgs.nixlore.dev>
+In-Reply-To: <224205@nixpkgs.nixlore.dev>
+References: <224205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224218/commits/b7a281f028688aababe526b64921c99c52f93466
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224205#issuecomment-1492974348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/pdm/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Result of `nixpkgs-review pr 224205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-index 53975a024b7a..08bb7fe2d2f3 100644
---- a/pkgs/tools/package-management/pdm/default.nix
-+++ b/pkgs/tools/package-management/pdm/default.nix
-@@ -7,6 +7,15 @@ let
-     # 3. Ansible being unable to upgrade to a later version of resolvelib
-     # see here for more details: https://github.com/NixOS/nixpkgs/pull/155380/files#r786255738
-     packageOverrides = self: super: {
-+      installer = super.installer.overridePythonAttrs (attrs: rec {
-+        version = "0.6.0";
-+        src = fetchFromGitHub {
-+          owner = "pradyunsg";
-+          repo = "installer";
-+          rev = version;
-+          hash = "sha256-IXznSrc/4LopgZDGFSC6cAOCbts+siKpdl5SvN1FFvA=";
-+        };
-+      });
-       resolvelib = super.resolvelib.overridePythonAttrs (attrs: rec {
-         version = "0.9.0";
-         src = fetchFromGitHub {
+  5 packages built:
+
+- home-assistant-component-tests.backup
+- python310Packages.securetar
+- python310Packages.securetar.dist
+- python311Packages.securetar
+- python311Packages.securetar.dist
