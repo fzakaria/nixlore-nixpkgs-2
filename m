@@ -1,15 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
-Date: Sat, 01 Apr 2023 08:26:01 +0000
-Message-ID: <207308.c1492877260@nixpkgs.nixlore.dev>
-In-Reply-To: <207308@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxQuic: 3be953161026 -> 0af598651e33
+Date: Sat, 01 Apr 2023 20:55:05 +0000
+Message-ID: <207248.merged.1680382505@nixpkgs.nixlore.dev>
+In-Reply-To: <207248@nixpkgs.nixlore.dev>
+References: <207248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1492877260
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207248
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, while trying out `micronaut` from nixpkgs, I discovered this thread as it also crashes with incorrectly set `JAVA_HOME`. I think it might be related, so any blocker for this? I see gradle 8 PR is approved and is just waiting to get merged.
+Merged into master as 7c66437cbad70c7d80dc1dca2f0a7b9b93d49075.
