@@ -1,51 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-static-sites-client: 1.0.022651 -> 1.0.022431
-Date: Sat, 01 Apr 2023 06:30:22 +0000
-Message-ID: <224174.patch.2388f3fedeed@nixpkgs.nixlore.dev>
-In-Reply-To: <224174@nixpkgs.nixlore.dev>
-References: <224174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] platformio: make multi-output
+Date: Sat, 01 Apr 2023 06:35:34 +0000
+Message-ID: <224175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224174/commits/2388f3fedeedd59c792a0758ec260e0f4fff39e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224175
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-static-sites-client/versions.json      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/azure-static-sites-client/versions.json b/pkgs/development/tools/azure-static-sites-client/versions.json
-index af7423939eb1..df4efaf31a4b 100644
---- a/pkgs/development/tools/azure-static-sites-client/versions.json
-+++ b/pkgs/development/tools/azure-static-sites-client/versions.json
-@@ -20,20 +20,20 @@
-   },
-   {
-     "version": "stable",
--    "buildId": "1.0.022651",
--    "publishDate": "2023-03-15T19:45:57.9352112Z",
-+    "buildId": "1.0.022431",
-+    "publishDate": "2023-02-21T18:46:09.9616432Z",
-     "files": {
-       "linux-x64": {
--        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022651/linux/StaticSitesClient",
--        "sha": "89816326d56d4653cf8431b73d742d69222e87d2df9e7f87dca4c3819faed289"
-+        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022431/linux/StaticSitesClient",
-+        "sha": "a0424f02b72b0e292e23fa1774a579f3a83cc2280af46a19682c11423e55a134"
-       },
-       "win-x64": {
--        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022651/windows/StaticSitesClient.exe",
--        "sha": "d6f66a390e20634e320f7abfae5463705ba56d1f81e43015b78d6613a27881a3"
-+        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022431/windows/StaticSitesClient.exe",
-+        "sha": "78476f93e8357ebd5b6676c66747c6f0432084615a5cecaa43e4afbda2533176"
-       },
-       "osx-x64": {
--        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022651/macOS/StaticSitesClient",
--        "sha": "2a8a9d9d47d9c4f1bc4d8a87508f9f2d95bfb4568803d8fe2ce1feb6a032ef1f"
-+        "url": "https://swalocaldeploy.azureedge.net/downloads/1.0.022431/macOS/StaticSitesClient",
-+        "sha": "0f2dc106903167d5900d9875321fd99a11349d21177b4794495b45e3df175755"
-       }
-     }
-   },
+Currently udev rules symlinks against platformio sources, pulling in the platformio source tree into the runtime closure.
+Previous to platformio-core being exposed separately from platformio (#166366) this also meant that you had no ergonomic way to avoid platformio in the system closure, even though you only wanted the udev rules.
+
+We can avoid this by making platformio-core multi output, making it trivial to depend only on the udev rules.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224175
+base-commit: cb80417aadc630a96d05c1ca159c87c4e00481ad
