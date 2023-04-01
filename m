@@ -1,17 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oculante: 0.6.41 -> 0.6.58
-Date: Sat, 01 Apr 2023 12:01:03 +0000
-Message-ID: <222020.c1492950322@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 12:09:32 +0000
+Message-ID: <222020.c1492953235@nixpkgs.nixlore.dev>
 In-Reply-To: <222020@nixpkgs.nixlore.dev>
 References: <222020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222020#issuecomment-1492950322
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222020#issuecomment-1492953235
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.6.58 just released: https://github.com/woelper/oculante/releases/tag/0.6.58
-
-Maybe we should let the bot handle that. I want to see If my fix here is helping the bot to get unstuck.
+Build is failing on ofborg:
+```
+       > Caused by:
+       >   failed to verify the checksum of `jpegxl-sys v0.8.1+libjxl-0.8.1`
+```
