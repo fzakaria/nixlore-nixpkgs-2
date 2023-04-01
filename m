@@ -1,50 +1,83 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foomatic-db: unstable-2022-10-03 -> unstable-2023-03-30
-Date: Sat, 01 Apr 2023 07:01:47 +0000
-Message-ID: <224181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foomatic-db{,-nonfree,-engine}: add meta.changelog
+Date: Sat, 01 Apr 2023 07:01:48 +0000
+Message-ID: <224181.patch.47bcfe516277@nixpkgs.nixlore.dev>
+In-Reply-To: <224181@nixpkgs.nixlore.dev>
+References: <224181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224181/commits/47bcfe51627771f93580c419aa9a6d492c00cb5b
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Routine update, introduces a couple of ppd files for Ricoh printers.
-
-Also adds `meta.changelog` for `foomatic-db{,-nonfree,-engine}`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224181
-base-commit: cb80417aadc630a96d05c1ca159c87c4e00481ad
+ pkgs/misc/cups/drivers/foomatic-db-engine/default.nix  | 3 ++-
+ pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix | 3 ++-
+ pkgs/misc/cups/drivers/foomatic-db/default.nix         | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
+index b5e107ebf37f..7c1bc55d3330 100644
+--- a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
++++ b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
+@@ -15,7 +15,7 @@
+ , makeWrapper
+ }:
+ 
+-perlPackages.buildPerlPackage {
++perlPackages.buildPerlPackage rec {
+   pname = "foomatic-db-engine";
+   version = "unstable-2022-05-03";
+ 
+@@ -79,6 +79,7 @@ perlPackages.buildPerlPackage {
+   doCheck = false;  # no tests, would fail
+ 
+   meta = {
++    changelog = "https://github.com/OpenPrinting/foomatic-db-engine/blob/${src.rev}/ChangeLog";
+     description = "OpenPrinting printer support database engine";
+     downloadPage = "https://www.openprinting.org/download/foomatic/";
+     homepage = "https://openprinting.github.io/projects/02-foomatic/";
+diff --git a/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix b/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
+index 1c38ae38b98a..a9ce7228f45f 100644
+--- a/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
++++ b/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
+@@ -6,7 +6,7 @@
+ , perl
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "foomatic-db-nonfree";
+   version = "unstable-2015-06-05";
+ 
+@@ -60,6 +60,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/OpenPrinting/foomatic-db-nonfree/blob/${src.rev}/ChangeLog";
+     description = "OpenPrinting printer support database (unfree content)";
+     downloadPage = "https://www.openprinting.org/download/foomatic/";
+     homepage = "https://openprinting.github.io/projects/02-foomatic/";
+diff --git a/pkgs/misc/cups/drivers/foomatic-db/default.nix b/pkgs/misc/cups/drivers/foomatic-db/default.nix
+index dd76fb1ee05b..3b9d18d04d46 100644
+--- a/pkgs/misc/cups/drivers/foomatic-db/default.nix
++++ b/pkgs/misc/cups/drivers/foomatic-db/default.nix
+@@ -11,7 +11,7 @@
+ , patchPpdFilesHook
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "foomatic-db";
+   version = "unstable-2022-10-03";
+ 
+@@ -79,6 +79,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/OpenPrinting/foomatic-db/blob/${src.rev}/ChangeLog";
+     description = "OpenPrinting printer support database (free content)";
+     downloadPage = "https://www.openprinting.org/download/foomatic/";
+     homepage = "https://openprinting.github.io/projects/02-foomatic/";
