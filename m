@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.99 -> 1.26.104
-Date: Sat, 01 Apr 2023 22:26:06 +0000
-Message-ID: <224283.c1493143106@nixpkgs.nixlore.dev>
-In-Reply-To: <224283@nixpkgs.nixlore.dev>
-References: <224283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 2.16.0 -> 2.16.1
+Date: Sat, 01 Apr 2023 22:28:28 +0000
+Message-ID: <224160.merged.1680388108@nixpkgs.nixlore.dev>
+In-Reply-To: <224160@nixpkgs.nixlore.dev>
+References: <224160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224283#issuecomment-1493143106
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224160
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- python310Packages.dependency-injector
-- python310Packages.dependency-injector.dist
-- python310Packages.mypy-boto3-s3
-- python310Packages.mypy-boto3-s3.dist
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- toil
-- toil.dist
+Merged into master as 059ae7eb2d31e074d6e6abbe69b647ee77eb1845.
