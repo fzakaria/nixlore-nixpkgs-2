@@ -1,42 +1,72 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gut: init at 0.2.7
-Date: Sat, 01 Apr 2023 19:25:04 +0000
-Message-ID: <224267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gut: init at 0.2.7
+Date: Sat, 01 Apr 2023 19:25:05 +0000
+Message-ID: <224267.patch.2c29a384ee25@nixpkgs.nixlore.dev>
+In-Reply-To: <224267@nixpkgs.nixlore.dev>
+References: <224267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224267/commits/2c29a384ee2521abf5a122b8c4991e4a30db4a28
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gut-cli.dev
-
-Closes #224096.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224267
-base-commit: 4db61062ac9bea3def29b7804781d4f8877197bc
+ .../version-management/gut/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/version-management/gut/default.nix
+
+diff --git a/pkgs/applications/version-management/gut/default.nix b/pkgs/applications/version-management/gut/default.nix
+new file mode 100644
+index 000000000000..934184658dca
+--- /dev/null
++++ b/pkgs/applications/version-management/gut/default.nix
+@@ -0,0 +1,33 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "gut";
++  version = "0.2.7";
++
++  src = fetchFromGitHub {
++    owner = "julien040";
++    repo = "gut";
++    rev = version;
++    sha256 = "sha256-qmp6QWmyharyTzUVXlX/oJZWbeyegX/u8/vzi/pTSaA=";
++  };
++
++  vendorSha256 = "sha256-E4jr+dskBdVXj/B5RW1AKyxxr+f/+ZW42OTO9XbCLuw=";
++
++  ldflags = [ "-s" "-w" "-X github.com/julien040/gut/src/telemetry.gutVersion=${version}" ];
++
++  # Checks if `/home` exists
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "An easy-to-use git client for Windows, macOS, and Linux";
++    homepage = "https://github.com/slackhq/go-audit";
++    maintainers = [ lib.maintainers.paveloom ];
++    license = [ lib.licenses.mit ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a0e20576e73..3922e04e8527 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2045,6 +2045,8 @@ with pkgs;
+ 
+   gst = callPackage ../applications/version-management/gst { };
+ 
++  gut = callPackage ../applications/version-management/gut { };
++
+   hred = callPackage ../development/tools/hred { };
+ 
+   hub = callPackage ../applications/version-management/hub { };
