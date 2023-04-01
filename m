@@ -1,27 +1,22 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
-Date: Sat, 01 Apr 2023 21:08:58 +0000
-Message-ID: <222633.rc1155175945@nixpkgs.nixlore.dev>
-In-Reply-To: <222633.rc1148462389@nixpkgs.nixlore.dev>
-References: <222633@nixpkgs.nixlore.dev> <222633.rc1148462389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-simple-hooks: init at 0.1.5
+Date: Sat, 01 Apr 2023 21:18:09 +0000
+Message-ID: <222899.c1493126479@nixpkgs.nixlore.dev>
+In-Reply-To: <222899@nixpkgs.nixlore.dev>
+References: <222899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#discussion_r1155175945
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222899#issuecomment-1493126479
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      homepage = "https://etlegacy.com";
-> +      platforms = [ "i686-linux" "x86_64-linux" ];
-> +      license = licenses.gpl3;
-> +      maintainers = with maintainers; [ ashleyghooper ];
-> +    };
-> +  };
-> +in runCommand pkgname { buildInputs = [ makeWrapper ]; } ''
-> +  BIN=$out/bin
+Result of `nixpkgs-review pr 222899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi @teto, did my reply above make sense? Is there another approach I could be taking instead given the project layout?
+  4 packages built:
+
+- python310Packages.mkdocs-simple-hooks
+- python310Packages.mkdocs-simple-hooks.dist
+- python311Packages.mkdocs-simple-hooks
+- python311Packages.mkdocs-simple-hooks.dist
