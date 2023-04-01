@@ -1,28 +1,33 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
-Date: Sat, 01 Apr 2023 14:12:26 +0000
-Message-ID: <217243.rc1155116188@nixpkgs.nixlore.dev>
-In-Reply-To: <217243.rc1155024505@nixpkgs.nixlore.dev>
-References: <217243@nixpkgs.nixlore.dev> <217243.rc1155024505@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 14:32:11 +0000
+Message-ID: <217243.c1492987538@nixpkgs.nixlore.dev>
+In-Reply-To: <217243@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1155116188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#issuecomment-1492987538
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -165,6 +165,10 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - Pantheon now defaults to Mutter 42 and GNOME settings daemon 42, all Pantheon packages are now tracking elementary OS 7 updates.
->  
-> +- `mkDerivation` does not have to leak implementation details anymore.
-> +
-> +  Passing [`__cleanAttrs = true`](https://nixos.org/manual/nixpkgs/unstable/#var-__cleanAttrs) to `mkDerivation` returns a minimal set of package attributes that can be extended via [`passthru`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-passthru). This reduces confusion for package users and allows for confident use of non-standard attributes provided by a package. It also gives package authors more confidence in modifying the builder environment without breaking consumers of their package, and it is slightly more efficient.
+> For me this translates into more work and discussions. Sometimes I know that the solution I am drafting is hacky and I decided for myself that it is better than the available alternatives. I don't want to contact another person to expose some variable(s) for that though.
 
-How about this?
+You'll still be able to do this, by using attributes such as `.internals.src`. If you don't think your use case should be explicitly supported by the package, you don't need to do anything.
 
-```suggestion
-  Passing [`__cleanAttrs = true`](https://nixos.org/manual/nixpkgs/unstable/#var-__cleanAttrs) to `mkDerivation` returns a minimal set of package attributes that can be extended via [`passthru`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-passthru). For new packages, this reduces confusion for package users and allows for confident use of non-standard attributes provided by a package. It also gives package authors more confidence in modifying the builder environment without breaking consumers of their package, and it is slightly more efficient. It may be applied to existing packages with great care, as other users may unknowingly rely on internals. To uncover such usages without breaking their code, you may first pass `__cleanAttrs = "warn"` instead.
-```
+Also if you're very confident about your use case, you could just open a PR. It doesn't have to some sort of drawn out discussion.
+
+> I personally would want a setting to just disable cleanAttrs everywhere and give me access to everything, as I don't really care if something is marked as an interface or not. Or do we now need to start doing reflections?
+
+What do you mean with reflections?
+
+I'm not in favor of such a global flag, because it is not necessary and it will make some expressions that do or do not use the flag incompatible. (Configuration should always be a last resort)
+
+> For example this would majorly break nix-update and complicate it.
+> 
+> https://github.com/Mic92/nix-update/blob/f7eba589cc99a0cb6f0bab298e194c7c5705be13/nix_update/eval.py#L106-L118
+
+It'd be fine for `nix-update` to peek inside the `internals` and then carry on as it did.
+
+It would be nicer if the language integrations and `nix-update` agreed on some small but general interface, such as a package attribute, so that `nix-update` isn't coupled to each of the language integrations. More concretely, if the language integrations provided a default `updateScript` attribute, `nix-update` would be trivial. That's a separate project though that I don't really want to delve into here, but I think it shows that `internals` highlights the places where the design could be improved.
