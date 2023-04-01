@@ -1,16 +1,29 @@
-From: "LiGoldragon" <LiGoldragon@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
-Date: Sat, 01 Apr 2023 02:43:17 +0000
-Message-ID: <222155.c1492803749@nixpkgs.nixlore.dev>
-In-Reply-To: <222155@nixpkgs.nixlore.dev>
-References: <222155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiv: add imagemagick to path
+Date: Sat, 01 Apr 2023 06:16:41 +0000
+Message-ID: <222365.r1367817409@nixpkgs.nixlore.dev>
+In-Reply-To: <222365@nixpkgs.nixlore.dev>
+References: <222365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#issuecomment-1492803749
-X-GitHub-Login: LiGoldragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222365#pullrequestreview-1367817409
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can see how flake-parts uses this [here](https://github.com/hercules-ci/flake-parts/blob/8137d0666eab4287b551213e697073879ba8249b/modules/nixpkgs.nix#L18
-).
+Approved.
+
+Yup, it fixes the exception. LGTM
+
+Thanks!
+
+--------------------------------
+
+Result of `nixpkgs-review pr 222365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tiv
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
