@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 8.1.2 -> 8.2.1
-Date: Sat, 01 Apr 2023 11:49:51 +0000
-Message-ID: <224199.patch.2d999989eb90@nixpkgs.nixlore.dev>
-In-Reply-To: <224199@nixpkgs.nixlore.dev>
-References: <224199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: fix testsuite failure caused by unsupported weak hashes
+Date: Sat, 01 Apr 2023 11:49:55 +0000
+Message-ID: <224196.rc1155100140@nixpkgs.nixlore.dev>
+In-Reply-To: <224196.patch.f08a02991b6e@nixpkgs.nixlore.dev>
+References: <224196@nixpkgs.nixlore.dev> <224196.patch.f08a02991b6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224199/commits/2d999989eb90433da7bea9c9c8a5a505fe38d664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224196#discussion_r1155100140
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/mailutils/don-t-use-descrypt-password-in-the-test-suite.patch b/pkgs/tools/networking/mailutils/don-t-use-descrypt-password-in-the-test-suite.patch
+> @@ -0,0 +1,59 @@
+> [...]
+> +To start using different hash methods, it is not sufficient to replace
+> +the password hash in testsuite/etc/passwd.in, because differently
+> +hashed passwords contain '$' characters (e.g.
+> +$y$j9T$lP8UWS9GZ4zfeTVDpmtbr1$dVozXOvWQXLQyhWGX7YyW8TIQTg8EfQLUzYPp3WCWo9)
+> +and the test suite replaces '$'-starting strings with values of the
+> +corresponding variables. Since I've not found a way to escape dollars
+> +for TCL's subst function, we do not hardcode the passwd hash directly
+> +to the file, bug generate it dynamically as replace it in the file via
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 38b7ee476d21..9a94849082c1 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "8.1.2";
-+  version = "8.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-M/2ShE1lmT7DLUSANt+JVGUPhXoXkIyachtfXpbu5MU=";
-+    hash = "sha256-QJNXmSM8xIw8gN3rB1mGT7GRf1nx0Y0Z+8yf0gjddBo=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-XND6sSjbZCTraKOapAvsVOZGf27YcyFnkC1vl8wO0ug=";
-+  vendorHash = "sha256-lNb/RPL+MM2NeAVzGWfkrYJz+z8Lb9jPRmQP9Ht5Meo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Nitpick: bug -> but
