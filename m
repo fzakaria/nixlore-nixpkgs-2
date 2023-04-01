@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2sfd: 1.1.7 -> 1.1.8
-Date: Sat, 01 Apr 2023 02:25:54 +0000
-Message-ID: <224100.merged.1680315954@nixpkgs.nixlore.dev>
-In-Reply-To: <224100@nixpkgs.nixlore.dev>
-References: <224100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgogdownloader: 3.10 -> 3.11
+Date: Sat, 01 Apr 2023 02:26:39 +0000
+Message-ID: <224095.r1367796473@nixpkgs.nixlore.dev>
+In-Reply-To: <224095@nixpkgs.nixlore.dev>
+References: <224095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224095#pullrequestreview-1367796473
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ea7701e7ba3e7f9596d77592306bd3d77e67e7e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
