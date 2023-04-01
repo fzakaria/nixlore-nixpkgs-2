@@ -1,21 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: add ldflags for version
-Date: Sat, 01 Apr 2023 09:20:27 +0000
-Message-ID: <224127.r1367835122@nixpkgs.nixlore.dev>
-In-Reply-To: <224127@nixpkgs.nixlore.dev>
-References: <224127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heisenbridge: 1.13.1 -> 1.14.2
+Date: Sat, 01 Apr 2023 10:08:23 +0000
+Message-ID: <224084.merged.1680343703@nixpkgs.nixlore.dev>
+In-Reply-To: <224084@nixpkgs.nixlore.dev>
+References: <224084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224127#pullrequestreview-1367835122
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224084
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you! TIL. Looks great to me.
-
-BTW, this is one of the packages I added but turned out not using, so if you feel like taking over as maintainer, by all means :)
-
-Reviewed-by: mredaelli <mredaelli@users.noreply.github.com>
+Merged into master as 9448487d9f7056253ecadfdab7d7bdc638191de2.
