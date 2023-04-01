@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 2.1.1 -> 2.1.2
-Date: Sat, 01 Apr 2023 12:29:29 +0000
-Message-ID: <224203.patch.49c6c7c8e60d@nixpkgs.nixlore.dev>
-In-Reply-To: <224203@nixpkgs.nixlore.dev>
-References: <224203@nixpkgs.nixlore.dev>
+Subject: Re: `dontCheck` for haskell packages doesn't remove dependencies
+Date: Sat, 01 Apr 2023 12:31:01 +0000
+Message-ID: <224197.c1492957847@nixpkgs.nixlore.dev>
+In-Reply-To: <224197@nixpkgs.nixlore.dev>
+References: <224197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224203/commits/49c6c7c8e60da681abfb0bd6efa92aaef8563bb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224197#issuecomment-1492957847
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is more or less an implementation detail of how we use `callPackage`. The function expects a `fused-effects` argument, and if that is not in scope it fails. I would appreciate a fix for that but I don‘t know of one (at least not without butchering debugging).
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 3f613041ff93..48852268549a 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = "dasel";
-     rev = "v${version}";
--    sha256 = "sha256-27tQEWnirDhqYt5smRFwADa9wKXSk6yXR8+mXvJVtYI=";
-+    sha256 = "sha256-3zYBgDtptEmuAhLFnPt0eDvgTYltHDdQGX1JCem/UxE=";
-   };
- 
-   vendorHash = "sha256-GO5Vg8zsXfjMBzRDC1/s/SYpviKUf59JB14vauKVFcE=";
+Nevertheless `fused-effects` is only expected as a function argument. It will never be used in the function if you use `dontCheck` and `fused-effects` is only used in the test. That means you can fix your build by passing `fused-effects = null`.
