@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eartag: 0.3.2 -> 0.3.3
-Date: Sat, 01 Apr 2023 03:57:06 +0000
-Message-ID: <223335.merged.1680321426@nixpkgs.nixlore.dev>
-In-Reply-To: <223335@nixpkgs.nixlore.dev>
-References: <223335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fluffychat updates & jsoncpp bump
+Date: Sat, 01 Apr 2023 04:17:30 +0000
+Message-ID: <223117.rc1155053794@nixpkgs.nixlore.dev>
+In-Reply-To: <223117.rc1154953925@nixpkgs.nixlore.dev>
+References: <223117@nixpkgs.nixlore.dev> <223117.rc1154953925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223335
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223117#discussion_r1155053794
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9720841ee5f8f9cd4bd9a0f045bc4f9cd7c71c74.
+> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+> @@ -28,45 +37,27 @@ flutter2.mkFlutterApp rec {
+> [...]
+> -  postInstall = ''
+> -    FAV=$out/app/data/flutter_assets/assets/favicon.png
+> +    FAV=$out/share/data/flutter_assets/assets/favicon.png
+>      ICO=$out/share/icons
+>  
+>      install -D $FAV $ICO/fluffychat.png
+>      mkdir $out/share/applications
+>      cp $desktopItem/share/applications/*.desktop $out/share/applications
+
+this doesn't just copy the desktop items, it also generates app icons from the logo, since Fluffy doesn't shop them.
