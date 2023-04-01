@@ -1,19 +1,23 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authenticator: fix aarch64 build
-Date: Sat, 01 Apr 2023 21:20:05 +0000
-Message-ID: <222432.c1493127100@nixpkgs.nixlore.dev>
-In-Reply-To: <222432@nixpkgs.nixlore.dev>
-References: <222432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: init at 0.8.0
+Date: Sat, 01 Apr 2023 22:38:59 +0000
+Message-ID: <222232.rc1155190439@nixpkgs.nixlore.dev>
+In-Reply-To: <222232.patch.4b2d66b7be52@nixpkgs.nixlore.dev>
+References: <222232@nixpkgs.nixlore.dev> <222232.patch.4b2d66b7be52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222432#issuecomment-1493127100
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232#discussion_r1155190439
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39663,4 +39663,6 @@ with pkgs;
+>    duden = callPackage ../applications/misc/duden { };
+>  
+>    zf = callPackage ../tools/misc/zf { };
+> +
+> +  aichat = callPackage ../tools/misc/aichat { };
 
-  1 package built:
-
-- authenticator
+Please sort this
