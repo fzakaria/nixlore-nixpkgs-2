@@ -1,15 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.7.4 -> 1.7.5
-Date: Sat, 01 Apr 2023 01:05:39 +0000
-Message-ID: <224150.c1492770403@nixpkgs.nixlore.dev>
-In-Reply-To: <224150@nixpkgs.nixlore.dev>
-References: <224150@nixpkgs.nixlore.dev>
+Subject: Package request: postgresqlPackages.zombodb
+Date: Sat, 01 Apr 2023 01:32:22 +0000
+Message-ID: <224154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1492770403
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224154
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The R CUDA issue might be related to https://github.com/NixOS/nixpkgs/issues/220341
+**Project description**
+
+> ZomboDB brings powerful text-search and analytics features to Postgres by using Elasticsearch as an index type. 
+
+> ZomboDB is a 100% native Postgres extension written in Rust with [PGX](https://github.com/tcdi/pgx)
+
+**Metadata**
+
+* homepage URL: https://github.com/zombodb/zombodb
+* source URL: https://github.com/zombodb/zombodb
+* license: asl2
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224154
