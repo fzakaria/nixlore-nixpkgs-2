@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotas: 0.1.9 -> 0.1.11
-Date: Sat, 01 Apr 2023 23:05:36 +0000
-Message-ID: <223463.merged.1680390336@nixpkgs.nixlore.dev>
-In-Reply-To: <223463@nixpkgs.nixlore.dev>
-References: <223463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
+Date: Sat, 01 Apr 2023 23:28:41 +0000
+Message-ID: <223164.rc1155208553@nixpkgs.nixlore.dev>
+In-Reply-To: <223164.rc1148619429@nixpkgs.nixlore.dev>
+References: <223164@nixpkgs.nixlore.dev> <223164.rc1148619429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#discussion_r1155208553
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b513604f0c35e19c77623db23f46438683af6af.
+> diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+> @@ -344,12 +344,43 @@ def __init__(
+> [...]
+> +        # TODO moved to add
+> +        for plugin_line in args.add_plugins:
+> +            print("using plugin_line", plugin_line)
+> +            pdesc = PluginDesc.load_from_string(fetch_config, plugin_line)
+> +            print(pdesc)
+> +            append = [ pdesc ]
+> +            editor.rewrite_input(fetch_config, args.input_file, editor.deprecated, append=append)
+> +            # update()
+
+done
