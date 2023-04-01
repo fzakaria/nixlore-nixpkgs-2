@@ -1,46 +1,46 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bees: 0.8 -> 0.9.3
-Date: Sat, 01 Apr 2023 14:09:22 +0000
-Message-ID: <224222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bees: 0.8 -> 0.9.3
+Date: Sat, 01 Apr 2023 14:09:23 +0000
+Message-ID: <224222.patch.8dbd0051aed8@nixpkgs.nixlore.dev>
+In-Reply-To: <224222@nixpkgs.nixlore.dev>
+References: <224222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224222/commits/8dbd0051aed8227b5e9efd8b0fa90a34f427edfa
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Zygo/bees/releases/tag/v0.9
-https://github.com/Zygo/bees/releases/tag/v0.9.1
-https://github.com/Zygo/bees/releases/tag/v0.9.2
-https://github.com/Zygo/bees/releases/tag/v0.9.3
-
-###### Things done
-
-Bumped version.
-Removed leftover of workaround from https://github.com/NixOS/nixpkgs/pull/200655 missed in https://github.com/NixOS/nixpkgs/pull/200794.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224222
-base-commit: 3227f0b14b702d2a2c5f3db3d14dc6c3e23d04f1
+ pkgs/tools/filesystems/bees/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/bees/default.nix b/pkgs/tools/filesystems/bees/default.nix
+index 5e9e1ca17aef..5710d80c2cc7 100644
+--- a/pkgs/tools/filesystems/bees/default.nix
++++ b/pkgs/tools/filesystems/bees/default.nix
+@@ -5,7 +5,6 @@
+ , bash
+ , btrfs-progs
+ , coreutils
+-, linuxHeaders_5_19
+ , python3Packages
+ , util-linux
+ , nixosTests
+@@ -15,13 +14,13 @@ let
+ 
+   bees = stdenv.mkDerivation rec {
+     pname = "bees";
+-    version = "0.8";
++    version = "0.9.3";
+ 
+     src = fetchFromGitHub {
+       owner = "Zygo";
+       repo = "bees";
+       rev = "v${version}";
+-      sha256 = "sha256-xBejyi/W8DLQmcicTqEQb5c4uZKu7jsLGjmWmW74t88=";
++      sha256 = "sha256-krG8TzfOz3m7h3GfkBU+NJz7EdlXiWOOXY8bQRq9z4Q=";
+     };
+ 
+     buildInputs = [
