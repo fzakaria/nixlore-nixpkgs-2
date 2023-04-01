@@ -1,83 +1,51 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] foomatic-db{,-nonfree,-engine}: add meta.changelog
-Date: Sat, 01 Apr 2023 07:01:48 +0000
-Message-ID: <224181.patch.47bcfe516277@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] foomatic-db: unstable-2022-10-03 -> unstable-2023-03-30
+Date: Sat, 01 Apr 2023 07:01:49 +0000
+Message-ID: <224181.patch.f81afb13d4a8@nixpkgs.nixlore.dev>
 In-Reply-To: <224181@nixpkgs.nixlore.dev>
 References: <224181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224181/commits/47bcfe51627771f93580c419aa9a6d492c00cb5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224181/commits/f81afb13d4a8b87a7db6db3929643342a6ee17c0
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+introduces a couple of ppd files for Ricoh printers
 ---
- pkgs/misc/cups/drivers/foomatic-db-engine/default.nix  | 3 ++-
- pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix | 3 ++-
- pkgs/misc/cups/drivers/foomatic-db/default.nix         | 3 ++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/misc/cups/drivers/foomatic-db/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
-index b5e107ebf37f..7c1bc55d3330 100644
---- a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
-+++ b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
-@@ -15,7 +15,7 @@
- , makeWrapper
- }:
- 
--perlPackages.buildPerlPackage {
-+perlPackages.buildPerlPackage rec {
-   pname = "foomatic-db-engine";
-   version = "unstable-2022-05-03";
- 
-@@ -79,6 +79,7 @@ perlPackages.buildPerlPackage {
-   doCheck = false;  # no tests, would fail
- 
-   meta = {
-+    changelog = "https://github.com/OpenPrinting/foomatic-db-engine/blob/${src.rev}/ChangeLog";
-     description = "OpenPrinting printer support database engine";
-     downloadPage = "https://www.openprinting.org/download/foomatic/";
-     homepage = "https://openprinting.github.io/projects/02-foomatic/";
-diff --git a/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix b/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
-index 1c38ae38b98a..a9ce7228f45f 100644
---- a/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
-+++ b/pkgs/misc/cups/drivers/foomatic-db-nonfree/default.nix
-@@ -6,7 +6,7 @@
- , perl
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "foomatic-db-nonfree";
-   version = "unstable-2015-06-05";
- 
-@@ -60,6 +60,7 @@ stdenv.mkDerivation {
-   '';
- 
-   meta = {
-+    changelog = "https://github.com/OpenPrinting/foomatic-db-nonfree/blob/${src.rev}/ChangeLog";
-     description = "OpenPrinting printer support database (unfree content)";
-     downloadPage = "https://www.openprinting.org/download/foomatic/";
-     homepage = "https://openprinting.github.io/projects/02-foomatic/";
 diff --git a/pkgs/misc/cups/drivers/foomatic-db/default.nix b/pkgs/misc/cups/drivers/foomatic-db/default.nix
-index dd76fb1ee05b..3b9d18d04d46 100644
+index 3b9d18d04d46..ede978f7313e 100644
 --- a/pkgs/misc/cups/drivers/foomatic-db/default.nix
 +++ b/pkgs/misc/cups/drivers/foomatic-db/default.nix
-@@ -11,7 +11,7 @@
- , patchPpdFilesHook
- }:
+@@ -13,15 +13,15 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    pname = "foomatic-db";
-   version = "unstable-2022-10-03";
+-  version = "unstable-2022-10-03";
++  version = "unstable-2023-03-30";
  
-@@ -79,6 +79,7 @@ stdenv.mkDerivation {
-   '';
+   src = fetchFromGitHub {
+     # there is also a daily snapshot at the `downloadPage`,
+     # but it gets deleted quickly and would provoke 404 errors
+     owner = "OpenPrinting";
+     repo = "foomatic-db";
+-    rev = "2a3c4d1bf7eadc42f936ce8989c1dd2973ea9669";
+-    hash = "sha256-in0/j1nAQvM0NowBIBx3jj5WVMPIfZAeAk1SkuA3tjA=";
++    rev = "d883a215dc062e478c64d4e2eee9b0e39e6c629d";
++    hash = "sha256-eFgHTbj4pNfLG2ftU29FQ8rgRMbX+44UytfoZ4vdgZ4=";
+   };
  
-   meta = {
-+    changelog = "https://github.com/OpenPrinting/foomatic-db/blob/${src.rev}/ChangeLog";
-     description = "OpenPrinting printer support database (free content)";
-     downloadPage = "https://www.openprinting.org/download/foomatic/";
-     homepage = "https://openprinting.github.io/projects/02-foomatic/";
+   buildInputs = [ cups cups-filters ghostscript gnused perl ];
+@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
+       PPD files generated from the XML files in this package
+       are contained in the package 'foomatic-db-ppds'.
+       Besides the XML files, this package contains
+-      about 6,600 PPD files, for printers from
++      about 6,700 PPD files, for printers from
+       Brother, Canon, Epson, Gestetner, HP, InfoPrint,
+       Infotec, KONICA_MINOLTA, Kyocera, Lanier, Lexmark, NRG,
+       Oce, Oki, Ricoh, Samsung, Savin, Sharp, Toshiba and Utax.
