@@ -1,150 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.cassandra-driver: 3.25.0 -> 3.26.0
-Date: Sat, 01 Apr 2023 15:53:54 +0000
-Message-ID: <224231.patch.fe16229c5ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <224231@nixpkgs.nixlore.dev>
-References: <224231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.adb-enhanced: 2.5.16 -> 2.5.18
+Date: Sat, 01 Apr 2023 15:54:03 +0000
+Message-ID: <224232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224231/commits/fe16229c5ac9318c4147b332ae7ca51f6596d133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224232
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/datastax/python-driver/compare/refs/tags/3.25.0...3.26.0
+Diff: https://github.com/ashishb/adb-enhanced/compare/refs/tags/2.5.16...2.5.18
 
-Changelog: https://github.com/datastax/python-driver/blob/3.26.0/CHANGELOG.rst
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../cassandra-driver/default.nix              | 79 +++++++++++--------
- 1 file changed, 48 insertions(+), 31 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
-index 5c81846fe427..9b8d0fcd5ff8 100644
---- a/pkgs/development/python-modules/cassandra-driver/default.nix
-+++ b/pkgs/development/python-modules/cassandra-driver/default.nix
-@@ -1,62 +1,58 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
- , cython
- , eventlet
--, futures ? null
--, iana-etc
-+, fetchFromGitHub
- , geomet
-+, gevent
-+, gremlinpython
-+, iana-etc
- , libev
-+, libredirect
- , mock
- , nose
- , pytestCheckHook
-+, pythonOlder
- , pytz
- , pyyaml
- , scales
- , six
- , sure
--, gremlinpython
--, gevent
- , twisted
--, libredirect
- }:
- 
- buildPythonPackage rec {
-   pname = "cassandra-driver";
--  version = "3.25.0";
-+  version = "3.26.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
--  # pypi tarball doesn't include tests
-   src = fetchFromGitHub {
-     owner = "datastax";
-     repo = "python-driver";
--    rev = version;
--    sha256 = "1dn7iiavsrhh6i9hcyw0mk8j95r5ym0gbrvdca998hx2rnz5ark6";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-mLQEG41WyFtXY2PJzoM4uaI4Cm+0xSIAPGhijHHbTBk=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py --replace 'geomet>=0.1,<0.3' 'geomet'
-+    substituteInPlace setup.py \
-+      --replace 'geomet>=0.1,<0.3' 'geomet'
-   '';
- 
--  nativeBuildInputs = [ cython ];
--  buildInputs = [ libev ];
--  propagatedBuildInputs = [ six geomet ]
--    ++ lib.optionals (pythonOlder "3.4") [ futures ];
-+  nativeBuildInputs = [
-+    cython
-+  ];
- 
--  # Make /etc/protocols accessible to allow socket.getprotobyname('tcp') in sandbox,
--  # also /etc/resolv.conf is referenced by some tests
--  preCheck = (lib.optionalString stdenv.isLinux ''
--    echo "nameserver 127.0.0.1" > resolv.conf
--    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
--    export LD_PRELOAD=${libredirect}/lib/libredirect.so
--  '') + ''
--    # increase tolerance for time-based test
--    substituteInPlace tests/unit/io/utils.py --replace 'delta=.15' 'delta=.3'
--  '';
--  postCheck = ''
--    unset NIX_REDIRECTS LD_PRELOAD
--  '';
-+  buildInputs = [
-+    libev
-+  ];
-+
-+  propagatedBuildInputs = [
-+    six
-+    geomet
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -72,13 +68,34 @@ buildPythonPackage rec {
-     twisted
-   ];
- 
-+  # Make /etc/protocols accessible to allow socket.getprotobyname('tcp') in sandbox,
-+  # also /etc/resolv.conf is referenced by some tests
-+  preCheck = (lib.optionalString stdenv.isLinux ''
-+    echo "nameserver 127.0.0.1" > resolv.conf
-+    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
-+    export LD_PRELOAD=${libredirect}/lib/libredirect.so
-+  '') + ''
-+    # increase tolerance for time-based test
-+    substituteInPlace tests/unit/io/utils.py --replace 'delta=.15' 'delta=.3'
-+  '';
-+
-+  pythonImportsCheck = [
-+    "cassandra"
-+  ];
-+
-+  postCheck = ''
-+    unset NIX_REDIRECTS LD_PRELOAD
-+  '';
-+
-   pytestFlagsArray = [
-     "tests/unit"
-   ];
-+
-   disabledTestPaths = [
-     # requires puresasl
-     "tests/unit/advanced/test_auth.py"
-   ];
-+
-   disabledTests = [
-     # doesn't seem to be intended to be run directly
-     "_PoolTests"
+GitHub: https://github.com/NixOS/nixpkgs/pull/224232
+base-commit: a676c07bb7e9cec3f1f059434d1aa49dc24e3b6d
