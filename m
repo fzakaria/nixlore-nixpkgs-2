@@ -1,28 +1,19 @@
-From: "mbledkowski" <mbledkowski@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: neovim-nightly
-Date: Sat, 01 Apr 2023 19:02:49 +0000
-Message-ID: <224261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: use correct attribute
+Date: Sat, 01 Apr 2023 19:06:51 +0000
+Message-ID: <224255.r1367912206@nixpkgs.nixlore.dev>
+In-Reply-To: <224255@nixpkgs.nixlore.dev>
+References: <224255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224261
-X-GitHub-Login: mbledkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224255#pullrequestreview-1367912206
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
- Vim-fork focused on extensibility and usability. Nightly (dev) release.
+TY <3
 
-**Metadata**
-
-* homepage URL: https://neovim.io/
-* source URL: https://github.com/neovim/neovim
-* license: Apache 2.0
-* platforms: unix, linux, darwin
-
-@manveru 
-@rvolosatovs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224261
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
