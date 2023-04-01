@@ -1,32 +1,48 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm-lock-export: init at 0.4.0
-Date: Sat, 01 Apr 2023 13:40:41 +0000
-Message-ID: <224216.patch.ffcfd3faa5a9@nixpkgs.nixlore.dev>
-In-Reply-To: <224216@nixpkgs.nixlore.dev>
-References: <224216@nixpkgs.nixlore.dev>
+Subject: runc: missing reverse device mapping in /dev
+Date: Sat, 01 Apr 2023 13:41:59 +0000
+Message-ID: <224217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224216/commits/ffcfd3faa5a932c17cc33081f17d8241c544d85d
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224217
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+
+As described in the changelog of #223939, runc uses the `/dev/{char/block}` reverse `major:minor` symlinks to discover what to mount in the container.
+While this appears to be handled properly for devices that rely on the kernel to create device nodes, any driver that uses manual node creation (like nvidia through udev) does not create these reverse mappings and runs into this issue.
+
+### Steps To Reproduce
+
+1. build configuration with the nvidia driver enabled
+2. look in `/dev/char` and see that none of the `/dev/nvidia*` nodes are symlinked there.
+
+### Expected behavior
+
+Creation of appropriate symlinks in `/dev/{char/block}`. Currently I am only aware of the nvidia driver but I'm sure there are other packages that rely on manual `mknod` that have this issue.
+
+### Additional context
+
+runc issue: https://github.com/opencontainers/runc/issues/3708
+nvidia-modprobe commit: https://github.com/NVIDIA/nvidia-modprobe/commit/ec487af278c3603f785e6829023dc1675c66a236
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.7-zen1, NixOS, 23.05 (Stoat), 23.05.20230330.e3652e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../web/pnpm-lock-export/default.nix          |   31 +
- .../web/pnpm-lock-export/package-lock.json    | 9847 +++++++++++++++++
- .../web/pnpm-lock-export/update.sh            |   47 +
- pkgs/top-level/all-packages.nix               |    2 +
- 4 files changed, 9927 insertions(+)
- create mode 100644 pkgs/development/web/pnpm-lock-export/default.nix
- create mode 100644 pkgs/development/web/pnpm-lock-export/package-lock.json
- create mode 100755 pkgs/development/web/pnpm-lock-export/update.sh
-
-[nixlore: this patch is 380914 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/web/pnpm-lock-export/default.nix b/pkgs/development/web/pnpm-lock-export/default.nix
-diff --git a/pkgs/development/web/pnpm-lock-export/package-lock.json b/pkgs/development/web/pnpm-lock-export/package-lock.json
-diff --git a/pkgs/development/web/pnpm-lock-export/update.sh b/pkgs/development/web/pnpm-lock-export/update.sh
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ffcfd3faa5a932c17cc33081f17d8241c544d85d.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/224217
