@@ -1,39 +1,78 @@
-From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impl: 1.1.0 -> 1.2.0
-Date: Sat, 01 Apr 2023 16:54:25 +0000
-Message-ID: <224245.patch.2de2a909df06@nixpkgs.nixlore.dev>
-In-Reply-To: <224245@nixpkgs.nixlore.dev>
-References: <224245@nixpkgs.nixlore.dev>
+Subject: Re: Nextflow 22.10.6 : cannot connect to internet
+Date: Sat, 01 Apr 2023 17:10:15 +0000
+Message-ID: <224242.c1493048933@nixpkgs.nixlore.dev>
+In-Reply-To: <224242@nixpkgs.nixlore.dev>
+References: <224242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224245/commits/2de2a909df06e9fe990e73a5c35ac8a8fcf4b2d9
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224242#issuecomment-1493048933
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
----
- pkgs/development/tools/impl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can't reproduce the problem on my machine:
 
-diff --git a/pkgs/development/tools/impl/default.nix b/pkgs/development/tools/impl/default.nix
-index e5792d3137dd..afe076e2473b 100644
---- a/pkgs/development/tools/impl/default.nix
-+++ b/pkgs/development/tools/impl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "impl";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "josharian";
-     repo = "impl";
-     rev = "v${version}";
--    sha256 = "sha256-OztQR1NusP7/FTm5kmuSSi1AC47DJFki7vVlPQIl6+8=";
-+    sha256 = "sha256-BqRoLh0MpNQgY9OHHRBbegWGsq3Y4wOqg94rWvex76I=";
-   };
- 
-   vendorSha256 = "sha256-+5+CM5iGV54zRa7rJoQDBWrO98icNxlAv8JwATynanY=";
+```
+$ result/bin/nextflow                      
+Usage: nextflow [options] COMMAND [arg...]
+
+Options:
+  -C
+     Use the specified configuration file(s) overriding any defaults
+  -D
+     Set JVM properties
+  -bg
+     Execute nextflow in background
+  -c, -config
+     Add the specified file to configuration set
+  -config-ignore-includes
+     Disable the parsing of config includes
+  -d, -dockerize
+     Launch nextflow via Docker (experimental)
+  -h
+     Print this help
+  -log
+     Set nextflow log file path
+  -q, -quiet
+     Do not print information messages
+  -syslog
+     Send logs to syslog server (eg. localhost:514)
+  -v, -version
+     Print the program version
+
+Commands:
+  clean         Clean up project cache and work directories
+  clone         Clone a project into a folder
+  config        Print a project configuration
+  console       Launch Nextflow interactive console
+  drop          Delete the local copy of a project
+  help          Print the usage help for a command
+  info          Print project and system runtime information
+  kuberun       Execute a workflow in a Kubernetes cluster (experimental)
+  list          List all downloaded projects
+  log           Print executions log and runtime info
+  pull          Download or update a project
+  run           Execute a pipeline project
+  secrets       Manage pipeline secrets (preview)
+  self-update   Update nextflow runtime to the latest available version
+  view          View project script file(s)
+
+$ result/bin/nextflow run nextflow-io/hello
+N E X T F L O W  ~  version 22.10.6
+Pulling nextflow-io/hello ...
+ downloaded from https://github.com/nextflow-io/hello.git
+Launching `https://github.com/nextflow-io/hello` [thirsty_albattani] DSL2 - revision: 1d71f857bb [master]
+executor >  local (4)
+[0a/355e36] process > sayHello (4) [100%] 4 of 4 ✔
+Bonjour world!
+
+Ciao world!
+
+Hello world!
+
+Hola world!
+```
+
+But would be happy to review the PR if you have the fix on hand.
