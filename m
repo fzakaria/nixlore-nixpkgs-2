@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: update 2023-04-01
-Date: Sat, 01 Apr 2023 04:00:42 +0000
-Message-ID: <224164.merged.1680321642@nixpkgs.nixlore.dev>
-In-Reply-To: <224164@nixpkgs.nixlore.dev>
-References: <224164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppzmq: make zeromq propagatedBuildInput
+Date: Sat, 01 Apr 2023 04:05:35 +0000
+Message-ID: <224099.r1367805970@nixpkgs.nixlore.dev>
+In-Reply-To: <224099@nixpkgs.nixlore.dev>
+References: <224099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224164
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224099#pullrequestreview-1367805970
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3dfc468f34bba5df3232e2ef081e4c4ac15461.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
