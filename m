@@ -1,56 +1,28 @@
-From: "Nicholas Sielicki" <git@opensource.nslick.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ena: 2.8.5
-Date: Sat, 01 Apr 2023 22:24:44 +0000
-Message-ID: <224287.patch.56d6aead9127@nixpkgs.nixlore.dev>
-In-Reply-To: <224287@nixpkgs.nixlore.dev>
-References: <224287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.99 -> 1.26.104
+Date: Sat, 01 Apr 2023 22:26:06 +0000
+Message-ID: <224283.c1493143106@nixpkgs.nixlore.dev>
+In-Reply-To: <224283@nixpkgs.nixlore.dev>
+References: <224283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224287/commits/56d6aead9127ad8aebea2f72629e2c058ee2197d
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224283#issuecomment-1493143106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ena/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 224283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
-index 72cd824ff989..6475fd15a143 100644
---- a/pkgs/os-specific/linux/ena/default.nix
-+++ b/pkgs/os-specific/linux/ena/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, kernel }:
- 
- stdenv.mkDerivation rec {
--  version = "2.8.2";
-+  version = "2.8.5";
-   name = "ena-${version}-${kernel.version}";
- 
-   src = fetchFromGitHub {
-     owner = "amzn";
-     repo = "amzn-drivers";
-     rev = "ena_linux_${version}";
--    sha256 = "sha256-KlRNI2lnUbNeQGY1G+Qm683yXRTNCJwWIri51+PAi9o=";
-+    sha256 = "sha256-VevJ/7AoERc1L3hMHaJexmAEXWemEa/hGn/eR4OvQek=";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-   configurePhase = ''
-     runHook preConfigure
-     cd kernel/linux/ena
-+    export ENA_PHC_INCLUDE=1
-     substituteInPlace Makefile --replace '/lib/modules/$(BUILD_KERNEL)' ${kernel.dev}/lib/modules/${kernel.modDirVersion}
-     runHook postConfigure
-   '';
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-     description = "Amazon Elastic Network Adapter (ENA) driver for Linux";
-     homepage = "https://github.com/amzn/amzn-drivers";
-     license = licenses.gpl2Only;
--    maintainers = [ maintainers.eelco ];
-+    maintainers = [ maintainers.eelco maintainers.sielicki ];
-     platforms = platforms.linux;
-   };
- }
+  10 packages built:
+
+- python310Packages.dependency-injector
+- python310Packages.dependency-injector.dist
+- python310Packages.mypy-boto3-s3
+- python310Packages.mypy-boto3-s3.dist
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- toil
+- toil.dist
