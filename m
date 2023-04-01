@@ -1,15 +1,15 @@
-From: "48cf" <48cf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limine: init at 4.20230120.0
-Date: Tue, 28 Mar 2023 03:30:09 +0000
-Message-ID: <194841.closed.1679974209@nixpkgs.nixlore.dev>
-In-Reply-To: <194841@nixpkgs.nixlore.dev>
-References: <194841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linja-sike: init at 5.0
+Date: Sat, 01 Apr 2023 21:52:15 +0000
+Message-ID: <194819.c1493134877@nixpkgs.nixlore.dev>
+In-Reply-To: <194819@nixpkgs.nixlore.dev>
+References: <194819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841
-X-GitHub-Login: 48cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194819#issuecomment-1493134877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems like you did a lot of changes to all-packages by accident. Please remove them.
