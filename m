@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammaray: pname should be lower case
-Date: Sat, 01 Apr 2023 19:47:02 +0000
-Message-ID: <224265.merged.1680378422@nixpkgs.nixlore.dev>
-In-Reply-To: <224265@nixpkgs.nixlore.dev>
-References: <224265@nixpkgs.nixlore.dev>
+Subject: Re: mongodb 4.2 does not start correctly (with unifi-controller)
+Date: Sat, 01 Apr 2023 20:15:35 +0000
+Message-ID: <224201.c1493105700@nixpkgs.nixlore.dev>
+In-Reply-To: <224201@nixpkgs.nixlore.dev>
+References: <224201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224265
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224201#issuecomment-1493105700
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6529d912fae122a025bdb605d2b628349c1b7bae.
+the nixos test for unifi7 runs fine on x86_64-linux. could this be a problem with mongidb 4.4 on aarch64?
