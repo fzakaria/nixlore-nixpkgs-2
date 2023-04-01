@@ -1,50 +1,42 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `zig` cross-compilation fails: zig0: command not found
-Date: Sat, 01 Apr 2023 19:22:04 +0000
-Message-ID: <224266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gut: init at 0.2.7
+Date: Sat, 01 Apr 2023 19:25:04 +0000
+Message-ID: <224267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224266
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224267
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-On an `x86_64-linux` host:
+https://gut-cli.dev
 
-```
-nix build .#pkgsCross.aarch64-multiplatform.zig
-nix build .#pkgsCross.armv7l-hf-multiplatform.zig
-```
+Closes #224096.
 
-### Build log
+###### Things done
 
-[Full build log](https://gist.githubusercontent.com/Majiir/ff79f8518b9d912f6b3181763959ee20/raw/ee5466f119bd98409eae76ff86bc2871a8da12ad/gistfile1.txt)
-
-```
-[ 95%] Building CXX object CMakeFiles/zigstage1.dir/src/stage1/tokenizer.cpp.o
-[ 96%] Building CXX object CMakeFiles/zigstage1.dir/src/stage1/util.cpp.o
-[ 97%] Linking CXX static library zigcpp/libzigstage1.a
-[ 97%] Built target zigstage1
-[ 98%] Building CXX object CMakeFiles/zig1.dir/src/stage1/zig0.cpp.o
-[ 98%] Linking CXX executable zig1
-[ 98%] Built target zig1
-[ 99%] Building stage2 object /build/source/build/zig2.o
-/nix/store/0hx32wk55ml88jrb1qxwg5c5yazfm6gf-bash-5.2-p15/bin/bash: line 1: zig1: command not found
-make[2]: *** [CMakeFiles/zig2.dir/build.make:491: zig2.o] Error 127
-make[1]: *** [CMakeFiles/Makefile2:233: CMakeFiles/zig2.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2
-```
-
-### Notify maintainers
-
-@aiotter @andrewrk @AndersonTorres @figsoda @RossComputerGuy
-
-### Metadata
-
-Built from `master` @ 6b66352ef7358aea4858fc4c4178ba21d14b4396.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224266
+GitHub: https://github.com/NixOS/nixpkgs/pull/224267
+base-commit: 4db61062ac9bea3def29b7804781d4f8877197bc
