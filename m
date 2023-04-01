@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 3.29.1 -> 3.30.0
-Date: Sat, 01 Apr 2023 06:53:21 +0000
-Message-ID: <224177.patch.05bca7790447@nixpkgs.nixlore.dev>
-In-Reply-To: <224177@nixpkgs.nixlore.dev>
-References: <224177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] element: 1.11.26 -> 1.11.28
+Date: Sat, 01 Apr 2023 06:55:40 +0000
+Message-ID: <224172.merged.1680332140@nixpkgs.nixlore.dev>
+In-Reply-To: <224172@nixpkgs.nixlore.dev>
+References: <224172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224177/commits/05bca77904475cbd0d651964a5e80b756f60451a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224172
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index 23d07bf8cfed..e3775db084ea 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "3.29.1";
-+  version = "3.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sfmdOwwB3X3GFTg7NNAh7mi+fu4YZy9+c5Co3qaVo1o=";
-+    sha256 = "sha256-/ULO0ev1ybENaSrzAgblUdnyGp6QfFxO8XSHpH2wGpU=";
-   };
- 
--  vendorHash = "sha256-nOgb8UNDhumMyYu1v55qflYrU9HE8cWSGdfLqIAm/w4=";
-+  vendorHash = "sha256-BtwSn3MLeMkjKBRXhln7hCB3wBVkKASe0zzfqbALQMQ=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Merged into release-22.11 as 10914cde2740e6a1aed04d99073d15e355265296.
