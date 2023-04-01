@@ -1,15 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mbledkowski" <mbledkowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: 1.0.0-beta.8 -> 1.0.0-beta.9
-Date: Sat, 01 Apr 2023 18:58:41 +0000
-Message-ID: <224224.merged.1680375521@nixpkgs.nixlore.dev>
-In-Reply-To: <224224@nixpkgs.nixlore.dev>
-References: <224224@nixpkgs.nixlore.dev>
+Subject: Package request: neovim-nightly
+Date: Sat, 01 Apr 2023 19:02:49 +0000
+Message-ID: <224261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224224
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224261
+X-GitHub-Login: mbledkowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f7debd792bd63ea4104094b62cd0f76975498b.
+**Project description**
+
+ Vim-fork focused on extensibility and usability. Nightly (dev) release.
+
+**Metadata**
+
+* homepage URL: https://neovim.io/
+* source URL: https://github.com/neovim/neovim
+* license: Apache 2.0
+* platforms: unix, linux, darwin
+
+@manveru 
+@rvolosatovs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224261
