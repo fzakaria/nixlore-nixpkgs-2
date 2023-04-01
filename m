@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: fix testsuite failure caused by unsupported weak hashes
-Date: Sat, 01 Apr 2023 13:19:23 +0000
-Message-ID: <224196.c1492969014@nixpkgs.nixlore.dev>
-In-Reply-To: <224196@nixpkgs.nixlore.dev>
-References: <224196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 8.1.2 -> 8.2.1
+Date: Sat, 01 Apr 2023 13:19:58 +0000
+Message-ID: <224199.merged.1680355198@nixpkgs.nixlore.dev>
+In-Reply-To: <224199@nixpkgs.nixlore.dev>
+References: <224199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224196#issuecomment-1492969014
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224199
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the typos in the patch. My email still does not appear at https://lists.gnu.org/archive/html/bug-mailutils/, so I'm not updating the commit with the URL to it.
+Merged into master as 7a80989211e69608185b297aa422ab42a285a29a.
