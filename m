@@ -1,35 +1,40 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installation-device.nix: improve comment about ssh login
-Date: Sat, 01 Apr 2023 10:46:47 +0000
-Message-ID: <224193.patch.3aa891e48fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <224193@nixpkgs.nixlore.dev>
-References: <224193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: fix test suite while avoiding libxcrypt-legacy
+Date: Sat, 01 Apr 2023 10:54:12 +0000
+Message-ID: <224194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224193/commits/3aa891e48fd62e594cf06ba1c2253a87d80ffb67
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224194
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-root is not the only user that can login (user "nixos" can too), so
-generalize the wording.
----
- nixos/modules/profiles/installation-device.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index 980720691a43..514ec06645ed 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -65,8 +65,8 @@ with lib;
-       start the graphical user interface.
-     '';
- 
--    # We run sshd by default. Login via root is only possible after adding a
--    # password via "passwd" or by adding a ssh key to /home/nixos/.ssh/authorized_keys.
-+    # We run sshd by default. Login is only possible after adding a
-+    # password via "passwd" or by adding a ssh key to ~/.ssh/authorized_keys.
-     # The latter one is particular useful if keys are manually added to
-     # installation device for head-less systems i.e. arm boards by manually
-     # mounting the storage in a different system.
+Fixes https://github.com/NixOS/nixpkgs/issues/223967 .
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224194
+base-commit: 9448487d9f7056253ecadfdab7d7bdc638191de2
