@@ -1,16 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qtile: fix manual build
+Subject: [PATCH 1/1] nixos/qtile: fix manual build
 Date: Sat, 01 Apr 2023 07:31:25 +0000
-Message-ID: <224143.c1492863498@nixpkgs.nixlore.dev>
-In-Reply-To: <224143@nixpkgs.nixlore.dev>
-References: <224143@nixpkgs.nixlore.dev>
+Message-ID: <224185.patch.7c3e04ed3eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <224185@nixpkgs.nixlore.dev>
+References: <224185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224143#issuecomment-1492863498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224185/commits/7c3e04ed3eaa8f21cc9ebc86f9c9b44c44a7fdb8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #224185
+(cherry picked from commit 858acb7bfce270d5e9d1046819d4f07fda843603)
+---
+ nixos/modules/services/x11/window-managers/qtile.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+index cc24522970f3..b07fd8a90428 100644
+--- a/nixos/modules/services/x11/window-managers/qtile.nix
++++ b/nixos/modules/services/x11/window-managers/qtile.nix
+@@ -27,8 +27,7 @@ in
+       type = types.enum [ "x11" "wayland" ];
+       default = "x11";
+       description = lib.mdDoc ''
+-          Backend to use in qtile:
+-          <option>x11</option> or <option>wayland</option>.
++          Backend to use in qtile: `x11` or `wayland`.
+       '';
+     };
+ 
