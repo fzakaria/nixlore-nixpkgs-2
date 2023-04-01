@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] erlang: cross compile support
-Date: Sat, 01 Apr 2023 21:17:06 +0000
-Message-ID: <222407.c1493126099@nixpkgs.nixlore.dev>
-In-Reply-To: <222407@nixpkgs.nixlore.dev>
-References: <222407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authenticator: fix aarch64 build
+Date: Sat, 01 Apr 2023 21:20:05 +0000
+Message-ID: <222432.c1493127100@nixpkgs.nixlore.dev>
+In-Reply-To: <222432@nixpkgs.nixlore.dev>
+References: <222432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222407#issuecomment-1493126099
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222432#issuecomment-1493127100
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+Result of `nixpkgs-review pr 222432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For this PR, this likely means to just squash everything into one commit.
+  1 package built:
 
-Are you done with the testing?
+- authenticator
