@@ -1,15 +1,33 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] faiss: use the redistributable cuda
-Date: Sat, 01 Apr 2023 22:43:01 +0000
-Message-ID: <168380.c1493147912@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 23:35:12 +0000
+Message-ID: <168380.c1493171718@nixpkgs.nixlore.dev>
 In-Reply-To: <168380@nixpkgs.nixlore.dev>
 References: <168380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#issuecomment-1493147912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168380#issuecomment-1493171718
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been hanging around for too long. Re-based, polished a little on the thrust/cccl ambiguity. Re-running nixpkgs-review again, I hope it won't starve. Let's get this sucker merged
+Result of `nixpkgs-review pr 168380 --extra-nixpkgs-config '{ cudaSupport = true; cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages failed to build:
+
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python310Packages.pytorch-metric-learning
+- python310Packages.pytorch-metric-learning.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+
+  6 packages built:
+
+- faiss (faissWithCuda ,python310Packages.faiss)
+- faiss.demos (faissWithCuda.demos ,python310Packages.faiss.demos)
+- nvidia-thrust (nvidia-thrust-cuda)
+- nvidia-thrust-intel
+- python311Packages.faiss
+- python311Packages.faiss.demos
