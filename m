@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzim: 8.1.0 -> 8.1.1
-Date: Sat, 01 Apr 2023 15:09:55 +0000
-Message-ID: <224229.c1493000431@nixpkgs.nixlore.dev>
-In-Reply-To: <224229@nixpkgs.nixlore.dev>
-References: <224229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-03-31 -> 2023-04-01
+Date: Sat, 01 Apr 2023 15:13:01 +0000
+Message-ID: <224226.c1493001500@nixpkgs.nixlore.dev>
+In-Reply-To: <224226@nixpkgs.nixlore.dev>
+References: <224226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224229#issuecomment-1493000431
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224226#issuecomment-1493001500
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 224226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- kiwix
-- kiwix-tools
-- libkiwix
-- libzim
+- exploitdb
