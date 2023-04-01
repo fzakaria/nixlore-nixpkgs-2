@@ -1,32 +1,17 @@
-From: "Matt Melling" <mattmelling@fastmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: remove import-from-derivation in config
-Date: Sat, 01 Apr 2023 20:55:19 +0000
-Message-ID: <224272.patch.177b6a4bc3f9@nixpkgs.nixlore.dev>
-In-Reply-To: <224272@nixpkgs.nixlore.dev>
-References: <224272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irssi: 1.4.3 -> 1.4.4
+Date: Sat, 01 Apr 2023 20:55:20 +0000
+Message-ID: <224227.r1367933366@nixpkgs.nixlore.dev>
+In-Reply-To: <224227@nixpkgs.nixlore.dev>
+References: <224227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224272/commits/177b6a4bc3f9bb2685566bac7c5e199070bc62a2
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224227#pullrequestreview-1367933366
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/cloudlog.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
-index 9c6284fd1b57..da2cf93d7f1c 100644
---- a/nixos/modules/services/web-apps/cloudlog.nix
-+++ b/nixos/modules/services/web-apps/cloudlog.nix
-@@ -36,7 +36,8 @@ let
-     );
-   '';
-   configFile = pkgs.writeText "config.php" ''
--    ${strings.fileContents "${pkgs.cloudlog}/install/config/config.php"}
-+    <?php
-+    include('${pkgs.cloudlog}/install/config/config.php');
-     $config['datadir'] = "${cfg.dataDir}/";
-     $config['base_url'] = "${cfg.baseUrl}";
-     ${cfg.extraConfig}
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
