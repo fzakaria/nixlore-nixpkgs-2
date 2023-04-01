@@ -1,19 +1,21 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qtile: fix manual build
-Date: Fri, 31 Mar 2023 23:59:51 +0000
-Message-ID: <224143.r1367759515@nixpkgs.nixlore.dev>
-In-Reply-To: <224143@nixpkgs.nixlore.dev>
-References: <224143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: check NixOS/Nixpkgs manual builds for PRs to stable
+Date: Sat, 01 Apr 2023 00:00:54 +0000
+Message-ID: <224148.r1367760384@nixpkgs.nixlore.dev>
+In-Reply-To: <224148@nixpkgs.nixlore.dev>
+References: <224148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224143#pullrequestreview-1367759515
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224148#pullrequestreview-1367760384
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-I confirmed that this fixed the build of the manual on the release-22.11 branch.
+It's intentionally disabled for release branches. 
 
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+As a github action can't start another github action the automated backport PR won't start a build of the nixos manual. 
+
+I realise it would have helped in your case as it was a manual backport but it doesn't help for the majority of PRs.
