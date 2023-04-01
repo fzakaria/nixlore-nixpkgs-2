@@ -1,38 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.google-cloud-monitoring: 2.14.1 -> 2.14.2 , python310Packages.google-cloud-secret-manager: 2.16.0 -> 2.16.1
-Date: Sat, 01 Apr 2023 17:26:13 +0000
-Message-ID: <224247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.google-cloud-monitoring: 2.14.1 -> 2.14.2
+Date: Sat, 01 Apr 2023 17:26:14 +0000
+Message-ID: <224247.patch.cf9de9754b59@nixpkgs.nixlore.dev>
+In-Reply-To: <224247@nixpkgs.nixlore.dev>
+References: <224247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224247/commits/cf9de9754b594907d7302423536e64c9aa7dac71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/googleapis/python-monitoring/blob/v2.14.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224247
-base-commit: 6b66352ef7358aea4858fc4c4178ba21d14b4396
+ .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+index 2dabd36a2e93..ca2b8959d58f 100644
+--- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
++++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-monitoring";
+-  version = "2.14.1";
++  version = "2.14.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-FKg2nEmc5mYKSWJwV0wG09kK4ZQl+Tan+9BqbwJ/8eA=";
++    hash = "sha256-5v2hMJeeLo11mrcNZCe1lISBlIyW9f1KQjcLqWoRlZs=";
+   };
+ 
+   propagatedBuildInputs = [
