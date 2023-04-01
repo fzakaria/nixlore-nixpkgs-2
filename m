@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: Refactor RIME data support
-Date: Sat, 01 Apr 2023 18:41:42 +0000
-Message-ID: <224042.rc1155154572@nixpkgs.nixlore.dev>
-In-Reply-To: <224042.patch.e4246ae1e7f7@nixpkgs.nixlore.dev>
-References: <224042@nixpkgs.nixlore.dev> <224042.patch.e4246ae1e7f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
+Date: Sat, 01 Apr 2023 19:07:52 +0000
+Message-ID: <223939.c1493078772@nixpkgs.nixlore.dev>
+In-Reply-To: <223939@nixpkgs.nixlore.dev>
+References: <223939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224042#discussion_r1155154572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#issuecomment-1493078772
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-> @@ -35,7 +38,14 @@ stdenv.mkDerivation rec {
-> [...]
-> -  patches = [ ./fcitx5-rime-with-nix-env-variable.patch ];
-> +  rimeDataDrv = symlinkJoin {
-> +    name = "fcitx5-rime-data";
-> +    paths = rimeDataPkgs;
-> +  };
-> +
-> +  postInstall = ''
-> +    cp -r "$rimeDataDrv/share/rime-data/." $out/share/rime-data/
-
-```suggestion
-    cp -r "${rimeDataDrv}/share/rime-data/." $out/share/rime-data/
-```
+Thanks for the quick fix and for this IBT toggling support development. :3
