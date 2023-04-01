@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devbox: 0.4.4 -> 0.4.5
-Date: Sat, 01 Apr 2023 07:31:55 +0000
-Message-ID: <224182.r1367824406@nixpkgs.nixlore.dev>
-In-Reply-To: <224182@nixpkgs.nixlore.dev>
-References: <224182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] nixos/qtile: fix manual build
+Date: Sat, 01 Apr 2023 07:34:18 +0000
+Message-ID: <224185.merged.1680334458@nixpkgs.nixlore.dev>
+In-Reply-To: <224185@nixpkgs.nixlore.dev>
+References: <224185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224182#pullrequestreview-1367824406
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224185
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Merged into release-22.11 as 884e3b68be02ff9d61a042bc9bd9dd2a358f95da.
