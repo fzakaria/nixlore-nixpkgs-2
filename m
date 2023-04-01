@@ -1,27 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/grub: Fixes to allow flicker-free boot, themes and bug fixes
-Date: Fri, 31 Mar 2023 21:58:35 +0000
-Message-ID: <220263.rc1154940688@nixpkgs.nixlore.dev>
-In-Reply-To: <220263.rc1150505450@nixpkgs.nixlore.dev>
-References: <220263@nixpkgs.nixlore.dev> <220263.rc1150505450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fishPlugins: init multiple plugins
+Date: Sat, 01 Apr 2023 00:04:33 +0000
+Message-ID: <220384.merged.1680307473@nixpkgs.nixlore.dev>
+In-Reply-To: <220384@nixpkgs.nixlore.dev>
+References: <220384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220263#discussion_r1154940688
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -450,6 +451,26 @@ in
-> [...]
->  
-> +      timeoutStyle = mkOption {
-> +        default = "menu";
-> +        type = types.enum [ "menu" "countdown" "hidden" ];
-> +        description = lib.mdDoc ''
-> +           - `menu` shows the menu.
-> +           - `countdown` uses a text-mode countdown.
-> +           - `hidden` hides GRUB entirely.
-
-(Note to self) Link to the upstream docs about the hidden mode, in addition to stating which keys can be used to show the menu.
+Merged into master as 8fc1e68962375407a7f6c4c33bca2f975696e67c.
