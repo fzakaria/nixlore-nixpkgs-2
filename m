@@ -1,17 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: use version info from tlpdb instead of hardcoding
-Date: Sat, 01 Apr 2023 13:07:36 +0000
-Message-ID: <206763.c1492966518@nixpkgs.nixlore.dev>
-In-Reply-To: <206763@nixpkgs.nixlore.dev>
-References: <206763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] netbox: 3.3.9 -> 3.4.7, netbox_3_3: init at 3.3.10, RFC42-style options, more tests
+Date: Sat, 01 Apr 2023 20:25:33 +0000
+Message-ID: <206983.c1493108602@nixpkgs.nixlore.dev>
+In-Reply-To: <206983@nixpkgs.nixlore.dev>
+References: <206983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206763#issuecomment-1492966518
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206983#issuecomment-1493108602
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against staging, and apologies to all the people I have just pinged by accident. Note that the tests used to pass on master.
-
-This includes the fix for texlive's `extraVersion` which we forgot to change during the last update.
+@minijackson friendly ping so that I can take over if you're too busy right now :)
