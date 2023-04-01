@@ -1,54 +1,42 @@
-From: "Alexis Praga" <alexis.praga@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextflow: correcting #224242
-Date: Sat, 01 Apr 2023 21:55:45 +0000
-Message-ID: <224279.patch.5f34a3008dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <224279@nixpkgs.nixlore.dev>
-References: <224279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.14.4 -> 7.14.5
+Date: Sat, 01 Apr 2023 21:56:36 +0000
+Message-ID: <224280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224279/commits/5f34a3008dc820c0fd0543c59a3638007d2a5c48
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224280
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update introduces a sandbox environment. Nextflow requires an internet connection to download dependencies. Thus, it can fails in some closed environment
----
- pkgs/development/interpreters/nextflow/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Diff: https://github.com/youtype/mypy_boto3_builder/compare/refs/tags/7.14.4...7.14.5
 
-diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
-index 1d3d1070fc71..a1231bd1749d 100644
---- a/pkgs/development/interpreters/nextflow/default.nix
-+++ b/pkgs/development/interpreters/nextflow/default.nix
-@@ -11,14 +11,13 @@
- , buildFHSUserEnv
- }:
- 
--let
--  nextflow =
- stdenv.mkDerivation rec {
-   pname = "nextflow";
-   version = "22.10.6";
- 
-   src = fetchurl {
-     url = "https://github.com/nextflow-io/nextflow/releases/download/v${version}/nextflow-${version}-all";
-+    # hash = "sha256-xxzeYsKxWRnzr0W6CD+yjoAXwCN/AbN5P4HhH1oftnrjY=";
-     hash = "sha256-zeYsKxWRnzr0W6CD+yjoAXwCN/AbN5P4HhH1oftnrjY=";
-   };
- 
-@@ -65,13 +64,4 @@ stdenv.mkDerivation rec {
-     mainProgram = "nextflow";
-     platforms = platforms.unix;
-   };
--};
--in
--if stdenv.isLinux then
--  buildFHSUserEnv
--  {
--    name = "nextflow";
--    targetPkgs = pkgs: [ nextflow ];
--    runScript = "nextflow";
--  }
--else nextflow
-+}
+Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/7.14.5
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224280
+base-commit: cb6e97237b62222c3ffa64cec351335d3532002f
