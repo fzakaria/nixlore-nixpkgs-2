@@ -1,40 +1,40 @@
 From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cargo-embed: 0.16.0 -> 0.18.0
-Date: Sat, 01 Apr 2023 21:14:42 +0000
-Message-ID: <224276.patch.0c56be4e9f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cargo-flash: 0.16.0 -> 0.18.0
+Date: Sat, 01 Apr 2023 21:14:43 +0000
+Message-ID: <224276.patch.f5b1af57d91f@nixpkgs.nixlore.dev>
 In-Reply-To: <224276@nixpkgs.nixlore.dev>
 References: <224276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224276/commits/0c56be4e9f76ed4ced2ce295f449f3693b442368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224276/commits/f5b1af57d91f303629cb38e425a029a9ecbc3764
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-embed/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-flash/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
-index 94ee2371ce9f..0811e2c778c3 100644
---- a/pkgs/development/tools/rust/cargo-embed/default.nix
-+++ b/pkgs/development/tools/rust/cargo-embed/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-flash/default.nix b/pkgs/development/tools/rust/cargo-flash/default.nix
+index 3fd76ed2bc86..c890a1cf4ce4 100644
+--- a/pkgs/development/tools/rust/cargo-flash/default.nix
++++ b/pkgs/development/tools/rust/cargo-flash/default.nix
+@@ -10,14 +10,14 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-embed";
+   pname = "cargo-flash";
 -  version = "0.16.0";
 +  version = "0.18.0";
  
    src = fetchCrate {
      inherit pname version;
--    sha256 = "sha256-YAeE3pDw5xqSn4rAv3lxJtKQHki1bf97CJHBEK8JoiA=";
-+    hash = "sha256-Z8PoM1zlbTYH1oF9nHzu3QykHQ+IXewrXAOieLguFuQ=";
+-    sha256 = "sha256-Zwb9jUZwkvuBzvACMwKwpAHEMkjLVDkXfDLo4ntG3+k=";
++    hash = "sha256-RCcl0cZhGOKdwlNY7wuCBP0AgoNSU3c/LfCM2pPjsoo=";
    };
  
--  cargoSha256 = "sha256-p6d8vdiAVkufTQv3FliKCBgF5ZXM24UnG96EzlpyfZE=";
-+  cargoHash = "sha256-xL1QbeOLnAJVcBdp2NIMlT5LMxkNwA99VzCHV9NjwUo=";
+-  cargoSha256 = "sha256-giGSTMtGTIw4ZZglHqbW2sGKO/D/3TVQR5olTgitBjE=";
++  cargoHash = "sha256-NGwWmqP4D5LdXTwo+B+cj+i66Ec9fB723h2kggugLgg=";
  
    nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
- 
+   buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
