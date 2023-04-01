@@ -1,43 +1,40 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] probe-rs: 0.16.0 -> 0.18.0
-Date: Sat, 01 Apr 2023 21:14:40 +0000
-Message-ID: <224276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] probe-rs-cli: 0.16.0 -> 0.18.0
+Date: Sat, 01 Apr 2023 21:14:41 +0000
+Message-ID: <224276.patch.d96a5cad62df@nixpkgs.nixlore.dev>
+In-Reply-To: <224276@nixpkgs.nixlore.dev>
+References: <224276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224276/commits/d96a5cad62df3f2453c15b6f4b1b9cb7488a5b31
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates 3 tools (3 separate commits) from the probe-rs repository.
-
-diff: https://github.com/probe-rs/probe-rs/compare/0.16.0...v0.18.0
-release notes: https://github.com/probe-rs/probe-rs/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224276
-base-commit: 2093405c068bfc6f069b93d188d9a73e1d15da07
+ pkgs/development/tools/rust/probe-rs-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/probe-rs-cli/default.nix b/pkgs/development/tools/rust/probe-rs-cli/default.nix
+index d4140bc0b523..665ac0969103 100644
+--- a/pkgs/development/tools/rust/probe-rs-cli/default.nix
++++ b/pkgs/development/tools/rust/probe-rs-cli/default.nix
+@@ -11,14 +11,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "probe-rs-cli";
+-  version = "0.16.0";
++  version = "0.18.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-YNOD0hDDQ6M496m9lps28UX41pMO1r/CE30rcS53h48=";
++    hash = "sha256-5p3SxroztyJnBN/lzFagbpmAAIQmR9iwWHDMxuighDA=";
+   };
+ 
+-  cargoSha256 = "sha256-/1bnDtfNxnOI4Inmnd+r2epT236ghQsiNuoAuROEfPM=";
++  cargoHash = "sha256-0osWLXrpz6/CnCK1mfwnwqk+OsZLxO2JxbgRnqMhLeE=";
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
+ 
