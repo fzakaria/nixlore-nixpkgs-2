@@ -1,39 +1,39 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "Yury Bulka" <setthemfree@privacyrequired.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chicken.chinkenEggs.test: init at 1.2
-Date: Sat, 01 Apr 2023 19:08:51 +0000
-Message-ID: <224263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chicken.chinkenEggs.test: init at 1.2
+Date: Sat, 01 Apr 2023 19:08:52 +0000
+Message-ID: <224263.patch.f95631853137@nixpkgs.nixlore.dev>
+In-Reply-To: <224263@nixpkgs.nixlore.dev>
+References: <224263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224263/commits/f9563185313726370a723783afd8ebba5433fa99
 X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the [test](https://wiki.call-cc.org/eggref/5/test) egg commonly used to unit test chicken code.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)]
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224263
-base-commit: 6529d912fae122a025bdb605d2b628349c1b7bae
+ pkgs/development/compilers/chicken/5/eggs.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
+index 83bfc1cbb718..aa5a88e15b0d 100644
+--- a/pkgs/development/compilers/chicken/5/eggs.nix
++++ b/pkgs/development/compilers/chicken/5/eggs.nix
+@@ -497,6 +497,16 @@ rec {
+     ];
+   };
+ 
++  test = eggDerivation {
++    name = "test-1.2";
++
++    src = fetchegg {
++      name = "test";
++      version = "1.2";
++      sha256 = "005bcb0ae0dbab2144fe72effb8f3f9ada593bfdf29aa1c44fae7f6b1b51b5ec";
++    };
++  };
++
+   uri-common = eggDerivation {
+     name = "uri-common-2.0";
+ 
