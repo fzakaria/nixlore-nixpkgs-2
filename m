@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyvesync: 2.1.1 -> 2.1.6
-Date: Sat, 01 Apr 2023 15:33:17 +0000
-Message-ID: <224210.merged.1680363197@nixpkgs.nixlore.dev>
-In-Reply-To: <224210@nixpkgs.nixlore.dev>
-References: <224210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: don't assume virtio0 is using local-lvm storage
+Date: Sat, 01 Apr 2023 15:34:41 +0000
+Message-ID: <224171.r1367877067@nixpkgs.nixlore.dev>
+In-Reply-To: <224171@nixpkgs.nixlore.dev>
+References: <224171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224210
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224171#pullrequestreview-1367877067
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a676c07bb7e9cec3f1f059434d1aa49dc24e3b6d.
+Approved.
+
+Reviewed-by: Guekka <Guekka@users.noreply.github.com>
