@@ -1,28 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ydata-profiling: init at 4.8.3
-Date: Sat, 01 Apr 2023 12:49:43 +0000
-Message-ID: <224144.rc1155107209@nixpkgs.nixlore.dev>
-In-Reply-To: <224144.patch.64f44ea88038@nixpkgs.nixlore.dev>
-References: <224144@nixpkgs.nixlore.dev> <224144.patch.64f44ea88038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.types-colorama: 0.4.15.9 -> 0.4.15.11
+Date: Sat, 01 Apr 2023 12:53:17 +0000
+Message-ID: <224204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144#discussion_r1155107209
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224204
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ydata-profiling/default.nix b/pkgs/development/python-modules/ydata-profiling/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt  \
-> +       --replace "numpy>=1.16.0,<1.24" "numpy"  \
-> +       --replace "matplotlib>=3.2, <3.7" "matplotlib"  \
-> +       --replace "scipy>=1.4.1, <1.10" "scipy"
-> +  '';
+###### Description of changes
 
-Could you use pythonRelaxDepsHook?
-See, [Using pythonRelaxDepsHook {#using-pythonrelaxdepshook}](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonrelaxdepshook-using-pythonrelaxdepshook)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224204
+base-commit: 7cf3bfe11cd0707f90807531aea911d68c0ec1f7
