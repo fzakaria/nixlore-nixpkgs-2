@@ -1,12 +1,12 @@
 From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/users-groups: move home dir creation to systemd tmpfiles
-Date: Sat, 01 Apr 2023 20:16:45 +0000
-Message-ID: <223932.rc1155166291@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 20:19:03 +0000
+Message-ID: <223932.rc1155166472@nixpkgs.nixlore.dev>
 In-Reply-To: <223932.rc1155165881@nixpkgs.nixlore.dev>
 References: <223932@nixpkgs.nixlore.dev> <223932.rc1155165881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1155166291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223932#discussion_r1155166472
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.optionals user.createHome [
 > +          "d ${lib.escapeShellArg user.home} ${user.homeMode} ${user.name} ${user.group}"
 
-Ok good call, thank you!
+Is there a library function to c-escape a string that you know of, on that topic?
