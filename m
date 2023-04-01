@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.securetar: add changelog to meta
-Date: Sat, 01 Apr 2023 12:58:54 +0000
-Message-ID: <224205.patch.acb03ec4db2d@nixpkgs.nixlore.dev>
-In-Reply-To: <224205@nixpkgs.nixlore.dev>
-References: <224205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.reolink-aio: 0.5.8 -> 0.5.9
+Date: Sat, 01 Apr 2023 12:59:08 +0000
+Message-ID: <224206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224205/commits/acb03ec4db2d947e7bdebbbae52880571ef0bd3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224206
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/securetar/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.5.8...0.5.9
 
-diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
-index a7f90371f2b5..8b28d3ef815f 100644
---- a/pkgs/development/python-modules/securetar/default.nix
-+++ b/pkgs/development/python-modules/securetar/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pvizeli";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-3bDboggvKbpWyjpUOrUmtJx3Nj/6Uvut2nEQLYJubDA=";
-   };
- 
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to handle tarfile backups";
-     homepage = "https://github.com/pvizeli/securetar";
-+    changelog = "https://github.com/pvizeli/securetar/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.5.9
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224206
+base-commit: 7cf3bfe11cd0707f90807531aea911d68c0ec1f7
