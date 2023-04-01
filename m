@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 3.1 is EOL
-Date: Wed, 29 Mar 2023 21:09:22 +0000
-Message-ID: <202572.c1489325742@nixpkgs.nixlore.dev>
-In-Reply-To: <202572@nixpkgs.nixlore.dev>
-References: <202572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.musl64.go: fix build
+Date: Sat, 01 Apr 2023 16:53:42 +0000
+Message-ID: <202856.c1493043713@nixpkgs.nixlore.dev>
+In-Reply-To: <202856@nixpkgs.nixlore.dev>
+References: <202856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1489325742
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202856#issuecomment-1493043713
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! See you all for .NET 7 EOL :joy:
+Rebased, still 1000+ rebuilds on darwin
