@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim.tests.nvim_with_opt_plugin: fixed
-Date: Sat, 01 Apr 2023 22:21:13 +0000
-Message-ID: <224268.merged.1680387673@nixpkgs.nixlore.dev>
-In-Reply-To: <224268@nixpkgs.nixlore.dev>
-References: <224268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ena: 2.8.2 -> 2.8.5
+Date: Sat, 01 Apr 2023 22:24:43 +0000
+Message-ID: <224287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224268
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224287
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1832bd5a37509cc89f2e75918e4d38bfb895cae1.
+###### Description of changes
+
+https://github.com/amzn/amzn-drivers/compare/ena_linux_2.8.2...ena_linux_2.8.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224287
+base-commit: e28ffb8f487503362962f05718bec6b95f27a672
