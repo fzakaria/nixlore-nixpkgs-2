@@ -1,41 +1,38 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdm: fix build failure introduced by #222304
-Date: Sat, 01 Apr 2023 13:43:51 +0000
-Message-ID: <224218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdm: fix build failure introduced by #222304
+Date: Sat, 01 Apr 2023 13:43:52 +0000
+Message-ID: <224218.patch.b7a281f02868@nixpkgs.nixlore.dev>
+In-Reply-To: <224218@nixpkgs.nixlore.dev>
+References: <224218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224218/commits/b7a281f028688aababe526b64921c99c52f93466
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes the build-error introduced by #222304
-Resolves #223698
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224218
-base-commit: 4bf3682f0ff314ff6759e68b0cccf84ed59178fd
+ pkgs/tools/package-management/pdm/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+index 53975a024b7a..08bb7fe2d2f3 100644
+--- a/pkgs/tools/package-management/pdm/default.nix
++++ b/pkgs/tools/package-management/pdm/default.nix
+@@ -7,6 +7,15 @@ let
+     # 3. Ansible being unable to upgrade to a later version of resolvelib
+     # see here for more details: https://github.com/NixOS/nixpkgs/pull/155380/files#r786255738
+     packageOverrides = self: super: {
++      installer = super.installer.overridePythonAttrs (attrs: rec {
++        version = "0.6.0";
++        src = fetchFromGitHub {
++          owner = "pradyunsg";
++          repo = "installer";
++          rev = version;
++          hash = "sha256-IXznSrc/4LopgZDGFSC6cAOCbts+siKpdl5SvN1FFvA=";
++        };
++      });
+       resolvelib = super.resolvelib.overridePythonAttrs (attrs: rec {
+         version = "0.9.0";
+         src = fetchFromGitHub {
