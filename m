@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.google-cloud-monitoring: 2.14.1 -> 2.14.2
-Date: Sat, 01 Apr 2023 17:26:14 +0000
-Message-ID: <224247.patch.cf9de9754b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.google-cloud-secret-manager: 2.16.0 -> 2.16.1
+Date: Sat, 01 Apr 2023 17:26:15 +0000
+Message-ID: <224247.patch.1ccffb8d5dba@nixpkgs.nixlore.dev>
 In-Reply-To: <224247@nixpkgs.nixlore.dev>
 References: <224247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224247/commits/cf9de9754b594907d7302423536e64c9aa7dac71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224247/commits/1ccffb8d5dbabecd221e8d38ffbe2f83b9c3c1c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-monitoring/blob/v2.14.2/CHANGELOG.md
+Changelog: https://github.com/googleapis/python-secret-manager/blob/v2.16.1/CHANGELOG.md
 ---
- .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
+ .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-index 2dabd36a2e93..ca2b8959d58f 100644
---- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+index 71d99448085d..772ca69dda65 100644
+--- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
++++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-monitoring";
--  version = "2.14.1";
-+  version = "2.14.2";
+   pname = "google-cloud-secret-manager";
+-  version = "2.16.0";
++  version = "2.16.1";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-FKg2nEmc5mYKSWJwV0wG09kK4ZQl+Tan+9BqbwJ/8eA=";
-+    hash = "sha256-5v2hMJeeLo11mrcNZCe1lISBlIyW9f1KQjcLqWoRlZs=";
+-    hash = "sha256-O1K5qd82o+PnzWZ40GC+0PSgWzZvp5hl7ImFxRgx5Ww=";
++    hash = "sha256-FJ0Rzpvn6oHUrDVE0/zUxxap7bLLd12cB1IxVwsHn7s=";
    };
  
    propagatedBuildInputs = [
