@@ -1,27 +1,27 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-simple-hooks: init at 0.1.5
-Date: Sat, 01 Apr 2023 18:49:03 +0000
-Message-ID: <222899.rc1155155453@nixpkgs.nixlore.dev>
-In-Reply-To: <222899.rc1155033819@nixpkgs.nixlore.dev>
-References: <222899@nixpkgs.nixlore.dev> <222899.rc1155033819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
+Date: Sat, 01 Apr 2023 21:08:58 +0000
+Message-ID: <222633.rc1155175945@nixpkgs.nixlore.dev>
+In-Reply-To: <222633.rc1148462389@nixpkgs.nixlore.dev>
+References: <222633@nixpkgs.nixlore.dev> <222633.rc1148462389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222899#discussion_r1155155453
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#discussion_r1155175945
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-simple-hooks/default.nix b/pkgs/development/python-modules/mkdocs-simple-hooks/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+> @@ -0,0 +1,127 @@
 > [...]
-> +  pytestFlagsArray = [ "tests.py" ];
-> +
-> +  # disable failing tests
-> +  disabledTests = [
-> +    "test_no_hooks_defined"
-> +    "test_no_attribute"
-> +  ];
-> +
+> +      homepage = "https://etlegacy.com";
+> +      platforms = [ "i686-linux" "x86_64-linux" ];
+> +      license = licenses.gpl3;
+> +      maintainers = with maintainers; [ ashleyghooper ];
+> +    };
+> +  };
+> +in runCommand pkgname { buildInputs = [ makeWrapper ]; } ''
+> +  BIN=$out/bin
 
-Sorry, I can't add this because it doesn't work. This hook is not meant to be imported. On other distros it doesn't work  either.
+Hi @teto, did my reply above make sense? Is there another approach I could be taking instead given the project layout?
