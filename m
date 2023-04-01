@@ -1,36 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-loki,promtail: 2.7.4 -> 2.8.0, remove buildGoModule pin, add myself as maintainer
-Date: Sat, 01 Apr 2023 12:25:51 +0000
-Message-ID: <223757.rc1155104669@nixpkgs.nixlore.dev>
-In-Reply-To: <223757.rc1154957960@nixpkgs.nixlore.dev>
-References: <223757@nixpkgs.nixlore.dev> <223757.rc1154957960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
+Date: Sat, 01 Apr 2023 12:28:36 +0000
+Message-ID: <223939.rc1155104917@nixpkgs.nixlore.dev>
+In-Reply-To: <223939.rc1155101897@nixpkgs.nixlore.dev>
+References: <223939@nixpkgs.nixlore.dev> <223939.rc1155101897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223757#discussion_r1155104669
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#discussion_r1155104917
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -54,7 +54,7 @@ buildGoModule rec {
->      description = "Like Prometheus, but for logs";
->      license = with licenses; [ agpl3Only asl20 ];
->      homepage = "https://grafana.com/oss/loki/";
-> -    maintainers = with maintainers; [ willibutz globin mmahut ];
-> +    maintainers = with maintainers; [ willibutz globin mmahut indeednotjames ];
->      platforms = platforms.unix;
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -26,6 +26,8 @@ let
+>    nvidiaPersistencedEnabled =  cfg.nvidiaPersistenced;
+>    nvidiaSettings = cfg.nvidiaSettings;
+>    busIDType = types.strMatching "([[:print:]]+[\:\@][0-9]{1,3}\:[0-9]{1,2}\:[0-9])?";
+> +
+> +  ibtSupport = cfg.open || (nvidia.overrideIbtSupport or (lib.versionAtLeast nvidia_x11.version "530"));
 
-From what I can tell, `lib.platforms.darwin ++ lib.platforms.linux` != `lib.platforms.unix`.
-Can you elaborate?
-
-```bash
-# platforms.unix
-❯ nix eval --json .#grafana-loki.meta.platforms | jq 'length'
-41
-# unset
-❯ nix eval --json .#grafana-loki.meta.platforms | jq 'length'
-22
-```
-https://github.com/NixOS/nixpkgs/blob/b1581c36189e5063163acb24822ed8a343bf6a8f/pkgs/build-support/go/module.nix#L320
-https://github.com/NixOS/nixpkgs/blob/b1581c36189e5063163acb24822ed8a343bf6a8f/pkgs/development/compilers/go/1.20.nix#L180
+New revision should behave like this:
+* if driver has `ibtSupport` set use that, otherwise derive from driver version.
+* If the driver doesn't have an `ibtSupport` attribute, default to off for safety.
