@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.16.0 -> 4.17.0
-Date: Fri, 31 Mar 2023 23:08:59 +0000
-Message-ID: <222014.merged.1680304139@nixpkgs.nixlore.dev>
-In-Reply-To: <222014@nixpkgs.nixlore.dev>
-References: <222014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oculante: 0.6.41 -> 0.6.58
+Date: Sat, 01 Apr 2023 11:59:19 +0000
+Message-ID: <222020.c1492949669@nixpkgs.nixlore.dev>
+In-Reply-To: <222020@nixpkgs.nixlore.dev>
+References: <222020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222014
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222020#issuecomment-1492949669
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f48201a0dc61fd2d45e3387ee361002547bba8c.
+0.6.58 just released: https://github.com/woelper/oculante/releases/tag/0.6.58
