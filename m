@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix dangling virtiofsd symlink warning
-Date: Sat, 01 Apr 2023 23:04:03 +0000
-Message-ID: <200898.merged.1680390243@nixpkgs.nixlore.dev>
-In-Reply-To: <200898@nixpkgs.nixlore.dev>
-References: <200898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playerctl: add daemon service
+Date: Sat, 01 Apr 2023 23:59:52 +0000
+Message-ID: <200654.r1367996036@nixpkgs.nixlore.dev>
+In-Reply-To: <200654@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200898
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#pullrequestreview-1367996036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd5647076864e8d9b07df289a7f2b4e1674e147b.
+Please rebase, otherwise LGTM
