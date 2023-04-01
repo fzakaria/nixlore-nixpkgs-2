@@ -1,75 +1,124 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.pkgs.sphinx-issues: init at 3.0.1
-Date: Sat, 01 Apr 2023 17:49:35 +0000
-Message-ID: <224253.patch.9245122e11af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3.pkgs.jinja2: build offline documentation
+Date: Sat, 01 Apr 2023 17:49:36 +0000
+Message-ID: <224253.patch.a974e3ce4456@nixpkgs.nixlore.dev>
 In-Reply-To: <224253@nixpkgs.nixlore.dev>
 References: <224253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224253/commits/9245122e11af6f367095bb3d9989c761e79507d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224253/commits/a974e3ce44565ccf7f8aa0d8b4637f53f545cf13
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-issues/default.nix  | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-issues/default.nix
+ .../applications/misc/privacyidea/default.nix |  2 +-
+ .../python-modules/jinja2/default.nix         | 15 +++++++++++
+ .../jinja2/patches/import-order.patch         | 27 +++++++++++++++++++
+ .../python-modules/sphinx/default.nix         |  2 +-
+ 4 files changed, 44 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jinja2/patches/import-order.patch
 
-diff --git a/pkgs/development/python-modules/sphinx-issues/default.nix b/pkgs/development/python-modules/sphinx-issues/default.nix
+diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
+index f7f94d9940ab..148b93fb16b1 100644
+--- a/pkgs/applications/misc/privacyidea/default.nix
++++ b/pkgs/applications/misc/privacyidea/default.nix
+@@ -51,7 +51,7 @@ let
+         doCheck = false;
+       });
+       # Required by flask-1.1
+-      jinja2 = super.jinja2.overridePythonAttrs (old: rec {
++      jinja2 = (super.jinja2.override { enableDocumentation = false; }).overridePythonAttrs (old: rec {
+         version = "2.11.3";
+         src = old.src.override {
+           inherit version;
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+index cb30b871ca86..6802811f7b88 100644
+--- a/pkgs/development/python-modules/jinja2/default.nix
++++ b/pkgs/development/python-modules/jinja2/default.nix
+@@ -6,11 +6,17 @@
+ , babel
+ , markupsafe
+ , pytestCheckHook
++, sphinxHook
++, pallets-sphinx-themes
++, sphinxcontrib-log-cabinet
++, sphinx-issues
++, enableDocumentation ? true
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "Jinja2";
+   version = "3.1.2";
++  outputs = [ "out" ] ++ lib.optional enableDocumentation "doc";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,11 +25,20 @@ buildPythonPackage rec {
+     hash = "sha256-MTUacCpAip51laj8YVD8P0O7a/fjGXcMvA2535Q36FI=";
+   };
+ 
++  patches = lib.optionals enableDocumentation [ ./patches/import-order.patch ];
++
+   propagatedBuildInputs = [
+     babel
+     markupsafe
+   ];
+ 
++  nativeBuildInputs = lib.optionals enableDocumentation [
++    sphinxHook
++    sphinxcontrib-log-cabinet
++    pallets-sphinx-themes
++    sphinx-issues
++  ];
++
+   # Multiple tests run out of stack space on 32bit systems with python2.
+   # See https://github.com/pallets/jinja/issues/1158
+   doCheck = !stdenv.is32bit;
+diff --git a/pkgs/development/python-modules/jinja2/patches/import-order.patch b/pkgs/development/python-modules/jinja2/patches/import-order.patch
 new file mode 100644
-index 000000000000..4ea94b761890
+index 000000000000..38514dff24e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-issues/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, buildPythonPackage, sphinx, fetchFromGitHub, pandoc }:
++++ b/pkgs/development/python-modules/jinja2/patches/import-order.patch
+@@ -0,0 +1,27 @@
++Sphinx changed something between sphinx=4.5.0 and sphinx=5.3 that broke
++"sphinxcontrib.log_cabinet" plugin.
 +
-+buildPythonPackage rec {
-+  pname = "sphinx-issues";
-+  version = "3.0.1";
-+  outputs = [ "out" "doc" ];
++When Sphinx tries to importlib.import_module("sphinxcontrib.log_cabinet"), it
++has couple other sphinxcontrib.* libraries in sys.path, and they seem to cause
++conflict. So here I purge sys.path from sphixcontrib-related things, import
++log_cabinet and put everything back, so when Sphinx will do "import_module",
++"sphinxcontrib.log_cabinet" will be already imported and cached.
 +
-+  src = fetchFromGitHub {
-+    owner = "sloria";
-+    repo = "sphinx-issues";
-+    rev = version;
-+    sha256 = "1lns6isq9kwcw8z4jwgy927f7idx9srvri5adaa5zmypw5x47hha";
-+  };
++All this is quite hacky, but we are talking about merely building documentation
++here. If resulting html looks good, what happened in Nix sandbox stays in Nix
++sandbox.
 +
-+  pythonImportsCheck = [ "sphinx_issues" ];
-+
-+  propagatedBuildInputs = [ sphinx ];
-+
-+  nativeBuildInputs = [ pandoc ];
-+
-+  postBuild = ''
-+    pandoc -f rst -t html --standalone < README.rst > README.html
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $doc/share/doc/$name/html
-+    cp README.html $doc/share/doc/$name/html
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/sloria/sphinx-issues";
-+    description = "Sphinx extension for linking to your project's issue tracker.";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kaction ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0746bef3f1b3..44bcf620481f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11168,6 +11168,8 @@ self: super: with self; {
- 
-   sphinx-inline-tabs = callPackage ../development/python-modules/sphinx-inline-tabs { };
- 
-+  sphinx-issues = callPackage ../development/python-modules/sphinx-issues { };
-+
-   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
- 
-   sphinx-markdown-parser = callPackage ../development/python-modules/sphinx-markdown-parser { };
++--- a/docs/conf.py	1970-01-01 00:00:00.000000000 -0000
+++++ b/docs/conf.py	1970-01-01 00:00:00.000000000 -0000
++@@ -1,5 +1,12 @@
++ from pallets_sphinx_themes import get_version
++ from pallets_sphinx_themes import ProjectLink
+++import importlib
+++import sys
+++
+++saved_path = sys.path
+++sys.path = [x for x in sys.path if "sphinxcontrib" not in x or "cabinet" in x]
+++import sphinxcontrib.log_cabinet
+++sys.path = saved_path
++ 
++ # Project --------------------------------------------------------------
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index 1e14bc7a6133..a69d328c7fda 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+     alabaster
+     docutils
+     imagesize
+-    jinja2
++    (jinja2.override { enableDocumentation = false; })
+     packaging
+     pygments
+     requests
