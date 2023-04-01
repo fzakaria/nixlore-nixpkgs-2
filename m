@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lgogdownloader_3.10_=E2=86=92_3.11?=
-Date: Sat, 01 Apr 2023 14:11:42 +0000
-Message-ID: <224057.closed.1680358302@nixpkgs.nixlore.dev>
-In-Reply-To: <224057@nixpkgs.nixlore.dev>
-References: <224057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.55.2 -> 0.56.0
+Date: Sat, 01 Apr 2023 14:13:08 +0000
+Message-ID: <224220.c1492982689@nixpkgs.nixlore.dev>
+In-Reply-To: <224220@nixpkgs.nixlore.dev>
+References: <224220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224057
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224220#issuecomment-1492982689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 224220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qovery-cli
