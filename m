@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmenu: init at 0.1.2
-Date: Sat, 01 Apr 2023 00:10:31 +0000
-Message-ID: <218300.merged.1680307831@nixpkgs.nixlore.dev>
-In-Reply-To: <218300@nixpkgs.nixlore.dev>
-References: <218300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spot: 0.3.3 -> 0.4.0
+Date: Sat, 01 Apr 2023 02:11:42 +0000
+Message-ID: <218129.merged.1680315102@nixpkgs.nixlore.dev>
+In-Reply-To: <218129@nixpkgs.nixlore.dev>
+References: <218129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218129
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef33b1411413f7ae3cc3b93239d5ee096cfba60.
+Merged into master as aacc21c4e7750eed68d264bd16fbcaec45e834c6.
