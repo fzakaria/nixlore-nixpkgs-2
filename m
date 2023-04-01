@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irssi: 1.4.3 -> 1.4.4
-Date: Sat, 01 Apr 2023 20:55:34 +0000
-Message-ID: <224227.merged.1680382534@nixpkgs.nixlore.dev>
-In-Reply-To: <224227@nixpkgs.nixlore.dev>
-References: <224227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.0.1 -> 1.1.0
+Date: Sat, 01 Apr 2023 20:56:45 +0000
+Message-ID: <224189.r1367933729@nixpkgs.nixlore.dev>
+In-Reply-To: <224189@nixpkgs.nixlore.dev>
+References: <224189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224227
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224189#pullrequestreview-1367933729
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7890733933ae71b9df0000698bb4a62060730ac7.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
