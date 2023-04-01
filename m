@@ -1,27 +1,45 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
-Date: Thu, 23 Mar 2023 13:53:07 +0000
-Message-ID: <203621.rc1146234643@nixpkgs.nixlore.dev>
-In-Reply-To: <203621.rc1143348523@nixpkgs.nixlore.dev>
-References: <203621@nixpkgs.nixlore.dev> <203621.rc1143348523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qxmledit: 0.9.15 -> 0.9.17
+Date: Sat, 01 Apr 2023 00:35:51 +0000
+Message-ID: <203936.rc1155026487@nixpkgs.nixlore.dev>
+In-Reply-To: <203936.patch.3e81474faf6e@nixpkgs.nixlore.dev>
+References: <203936@nixpkgs.nixlore.dev> <203936.patch.3e81474faf6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#discussion_r1146234643
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203936#discussion_r1155026487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
-> @@ -91,18 +91,30 @@ in
+> diff --git a/pkgs/applications/editors/qxmledit/default.nix b/pkgs/applications/editors/qxmledit/default.nix
+> @@ -1,14 +1,19 @@
 > [...]
-> +    };
->    };
->  
->    config = mkIf cfg.enable {
->  
-> -    users.users.gollum = {
-> -      group = config.users.users.gollum.name;
-> +    users.users.gollum = mkIf (cfg.user == "gollum") {
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-UzN5U+aC/uKokSdeUG2zv8+mkaH4ndYZ0sfzkpQ3l1M=";
+> +  };
+> +  nativeBuildInputs = [ qmake ];
+> +  buildInputs = [ qtbase qtxmlpatterns qtsvg qtscxml qtquick1 libGLU ];
+> +  qmakeFlags = [ "CONFIG+=release" ];
+> +  outputs = [ "out" "doc" ];
 
-My apologies, I wasn't aware this is a common pattern as @RaitoBezarius pointed out and also I didn't read the past discussion carefully enough. All good then!
+```suggestion
+  pname = "qxmledit";
+  version = "0.9.17";
+
+  outputs = [ "out" "doc" ];
+
+  src = fetchFromGitHub {
+    owner = "lbellonda";
+    repo = pname;
+    rev = version;
+    hash = "sha256-UzN5U+aC/uKokSdeUG2zv8+mkaH4ndYZ0sfzkpQ3l1M=";
+  };
+
+  nativeBuildInputs = [ qmake ];
+
+  buildInputs = [ qtbase qtxmlpatterns qtsvg qtscxml qtquick1 libGLU ];
+
+  qmakeFlags = [ "CONFIG+=release" ];
+```
