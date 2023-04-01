@@ -1,58 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu: black screen after resume from suspend
-Date: Sat, 01 Apr 2023 06:39:23 +0000
-Message-ID: <223690.c1492852476@nixpkgs.nixlore.dev>
-In-Reply-To: <223690@nixpkgs.nixlore.dev>
-References: <223690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {ibus,fcitx5}-rime: Refactor RIME data support
+Date: Sat, 01 Apr 2023 07:08:30 +0000
+Message-ID: <224042.rc1155069706@nixpkgs.nixlore.dev>
+In-Reply-To: <224042.rc1155065754@nixpkgs.nixlore.dev>
+References: <224042@nixpkgs.nixlore.dev> <224042.rc1155065754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223690#issuecomment-1492852476
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224042#discussion_r1155069706
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an ancient desktop with an AMD dGPU (8GB VRAM) and a laptop with a ryzen 2 CPU (512M VRAM). I have experienced the black screen problem a lot on the laptop but only once or twice on the desktop.
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+> @@ -35,7 +38,14 @@ stdenv.mkDerivation rec {
+>      librime
+>    ];
+>  
+> -  patches = [ ./fcitx5-rime-with-nix-env-variable.patch ];
+> +  rimeDataDrv = symlinkJoin {
+> +    name = "ibus-rime-data";
 
-I tried your memreserver with this package def - very hopeful that it does the trick because it’s annoying AF with the laptop.
-
-{ lib
-, stdenv
-, fetchFromGitLab
-, gigaBytes ? 9
-}:
-
-stdenv.mkDerivation rec {
-  pname = "memreserver";
-  version = "0.0.0.20200414";
-
-  src = fetchFromGitLab {
-    domain = "git.dolansoft.org";
-    owner = "lorenz";
-    repo = pname;
-    rev = "094963f0a90a6b059240ecc6fff9aeb8213e64cc";
-    hash = "sha256-wLHnOR+lgWFy0IdbQBKKA6HcMLejZHpfScNT9KDfSlw=";
-  };
-
-  postPatch = ''
-    substituteInPlace Makefile \
-      --replace /usr/local $out \
-      --replace /etc $out/lib
-
-    substituteInPlace main.c \
-      --replace 'amount = 5' 'amount = ${toString gigaBytes}' \
-      --replace ' 5G' ' ${toString gigaBytes}G'
-
-    substituteInPlace memreserver.service \
-      --replace /usr/local $out \
-      --replace ' 5G' ' ${toString gigaBytes}G'
-  '';
-
-  preInstall = ''
-    mkdir -p $out/{bin,lib/systemd/system}
-  '';
-
-  meta = with lib; {
-    description = "Reserve memory for AMDGPU VRAM";
-  };
-}
+I'm sorry, it is a typo, fixed.
