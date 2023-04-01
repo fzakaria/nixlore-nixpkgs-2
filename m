@@ -1,42 +1,52 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundix: fixup ruby_3_0 support
-Date: Sat, 01 Apr 2023 08:06:21 +0000
-Message-ID: <224187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundix: fixup ruby_3_0 support
+Date: Sat, 01 Apr 2023 08:06:22 +0000
+Message-ID: <224187.patch.f8744b3f80ff@nixpkgs.nixlore.dev>
+In-Reply-To: <224187@nixpkgs.nixlore.dev>
+References: <224187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224187/commits/f8744b3f80ffe69f300cc675e09595185cec46ed
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this fixes bundix under ruby 3.x as per this PR https://github.com/nix-community/bundix/pull/80
-
-this also works with ruby 2_7
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224187
-base-commit: 45c671173b3392e946dee7f9aa6c40c6f348bec3
+ .../ruby-modules/bundix/default.nix           | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index d4cfe217b83f..94c47f4e566d 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -1,5 +1,12 @@
+-{ buildRubyGem, fetchFromGitHub, makeWrapper, lib, bundler, nix,
+-  nix-prefetch-git }:
++{ buildRubyGem
++, fetchFromGitHub
++, fetchpatch
++, makeWrapper
++, lib
++, bundler
++, nix
++, nix-prefetch-git
++}:
+ 
+ buildRubyGem rec {
+   inherit (bundler) ruby;
+@@ -15,6 +22,14 @@ buildRubyGem rec {
+     sha256 = "sha256-iMp6Yj7TSWDqge3Lw855/igOWdTIuFH1LGeIN/cpq7U=";
+   };
+ 
++  patches = [
++    # https://github.com/nix-community/bundix/pull/80
++    (fetchpatch {
++      url = "https://github.com/nix-community/bundix/commit/3d7820efdd77281234182a9b813c2895ef49ae1f.patch";
++      hash = "sha256-ShluCWfRQxR+vkXqa7Fh7+WHKf6vAsa9/DVeXjpAXLk=";
++    })
++  ];
++
+   buildInputs = [ ruby bundler ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
