@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vsharathchandra" <vsharathchandra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed TimescaleDB License Information
-Date: Sat, 01 Apr 2023 14:19:04 +0000
-Message-ID: <219826.merged.1680358744@nixpkgs.nixlore.dev>
-In-Reply-To: <219826@nixpkgs.nixlore.dev>
-References: <219826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/druid: init module and package
+Date: Sat, 01 Apr 2023 17:38:55 +0000
+Message-ID: <219942.rc1155147632@nixpkgs.nixlore.dev>
+In-Reply-To: <219942.rc1139818015@nixpkgs.nixlore.dev>
+References: <219942@nixpkgs.nixlore.dev> <219942.rc1139818015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219826
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1155147632
+X-GitHub-Login: vsharathchandra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c937feb1a1c148a1c598dba8550931fde1e2ba88.
+> diff --git a/nixos/tests/druid/with_hdfs.nix b/nixos/tests/druid/with_hdfs.nix
+> @@ -0,0 +1,277 @@
+> [...]
+> +overlord.wait_for_open_port(8090)
+> +historical.wait_for_open_port(8083)
+> +mm.wait_for_open_port(8091)
+> +
+> +
+> +
+> +coordinator.succeed("curl -X 'POST' -H 'Content-Type:application/json' -d @${pkgs.druid}/quickstart/tutorial/wikipedia-index.json http://localhost:9091/druid/indexer/v1/task")
+> +coordinator.wait_until_succeeds("curl http://coordinator:9091/druid/coordinator/v1/metadata/datasources | grep  'wikipedia'")
+
+used broker node instead of coordinator
