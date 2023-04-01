@@ -1,40 +1,106 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "Aroun Olorin" <zahrun@murena.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] anylogic-ple: init at 8.8.6
-Date: Sat, 01 Apr 2023 05:00:34 +0000
-Message-ID: <224169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] anylogic-ple: init at 8.8.2
+Date: Sat, 01 Apr 2023 05:00:35 +0000
+Message-ID: <224169.patch.bdd29a9e9cb6@nixpkgs.nixlore.dev>
+In-Reply-To: <224169@nixpkgs.nixlore.dev>
+References: <224169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169/commits/bdd29a9e9cb6de2ae1ceb2f722f251d4a95844ef
 X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/212060
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224169
-base-commit: 2a3616e0e0789107f478a6f9b556886ad65898fd
+ .../science/logic/anylogic/default.nix        | 67 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/anylogic/default.nix
+
+diff --git a/pkgs/applications/science/logic/anylogic/default.nix b/pkgs/applications/science/logic/anylogic/default.nix
+new file mode 100644
+index 000000000000..55261eb4557c
+--- /dev/null
++++ b/pkgs/applications/science/logic/anylogic/default.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gnutar,
++  steam-run,
++  makeDesktopItem,
++  copyDesktopItems,
++}: let
++  desktopItem = makeDesktopItem {
++    desktopName = "AnyLogic Personal Learning Edition";
++    genericName = "AnyLogic Personal Learning Edition - for beginners and students";
++    categories = ["Science"];
++    exec = "anylogic";
++    name = "anylogic-ple";
++    icon = "anylogic-ple";
++  };
++in
++  stdenv.mkDerivation rec {
++    pname = "anylogic-ple";
++    version = "8.8.2";
++
++    src = fetchurl {
++      url = "https://files.anylogic.com/${pname}-${version}.linux.x86_64.tgz.bin";
++      sha256 = "0n372fq6q1pr0y3qxwdf5xxx9phmlyrjjgji861qilrqdg4cmzcp";
++    };
++
++    nativeBuildInputs = [copyDesktopItems gnutar];
++    buildInputs = [steam-run];
++
++    unpackPhase = ":";
++    installPhase = ''
++      runHook preInstall
++      tail -n +374 $src > anylogic_extracted.tgz
++      tar zxf anylogic_extracted.tgz
++      rm anylogic_extracted.tgz
++      cd ./anylogic
++      pwd
++      printf "directory and ready to run.\n\n"
++      chmod -R a+wr plugins/com.anylogic.examples_*
++      cd ..
++      mkdir -p $out/opt
++      mv anylogic $out/opt
++      mkdir -p $out/share/icons
++      ln -s $out/opt/anylogic/icon.xpm $out/share/icons/anylogic-ple.xpm
++
++      mkdir -p $out/bin
++      cat > $out/bin/anylogic <<EOF
++      #! $SHELL -e
++      exec ${steam-run}/bin/steam-run $out/opt/anylogic/anylogic
++      EOF
++      chmod +x $out/bin/anylogic
++
++      runHook postInstall
++    '';
++
++    desktopItems = [desktopItem];
++
++    meta = with lib; {
++      homepage = "https://www.anylogic.com/";
++      description = "AnyLogic is a cross-platform multimethod simulation modeling tool developed by The AnyLogic Company (former XJ Technologies). It supports agent-based, discrete event, and system dynamics simulation methodologies";
++      sourceProvenance = with sourceTypes; [binaryBytecode];
++      license = licenses.unfreeRedistributable;
++      platforms = ["x86_64-linux" "x86_64-darwin"];
++      maintainers = with maintainers; [zahrun];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5543f7f5560b..c189127aa756 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38769,6 +38769,8 @@ with pkgs;
+ 
+   acgtk = callPackage ../applications/science/logic/acgtk { };
+ 
++  anylogic-ple = callPackage ../applications/science/logic/anylogic { };
++
+   alt-ergo = callPackage ../applications/science/logic/alt-ergo { };
+ 
+   aspino = callPackage ../applications/science/logic/aspino { };
