@@ -1,27 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: postgresqlPackages.zombodb
-Date: Sat, 01 Apr 2023 01:32:22 +0000
-Message-ID: <224154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: include wrapGAppsHook for pgtk build
+Date: Sat, 01 Apr 2023 01:36:19 +0000
+Message-ID: <224125.merged.1680312979@nixpkgs.nixlore.dev>
+In-Reply-To: <224125@nixpkgs.nixlore.dev>
+References: <224125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224154
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224125
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-> ZomboDB brings powerful text-search and analytics features to Postgres by using Elasticsearch as an index type. 
-
-> ZomboDB is a 100% native Postgres extension written in Rust with [PGX](https://github.com/tcdi/pgx)
-
-**Metadata**
-
-* homepage URL: https://github.com/zombodb/zombodb
-* source URL: https://github.com/zombodb/zombodb
-* license: asl2
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224154
+Merged into master as f5c5751d0709287f76d310f957652150d2d5fe5f.
