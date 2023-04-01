@@ -1,39 +1,28 @@
-From: "Yury Bulka" <setthemfree@privacyrequired.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chicken.chinkenEggs.test: init at 1.2
-Date: Sat, 01 Apr 2023 19:08:52 +0000
-Message-ID: <224263.patch.f95631853137@nixpkgs.nixlore.dev>
-In-Reply-To: <224263@nixpkgs.nixlore.dev>
-References: <224263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: use ninja
+Date: Sat, 01 Apr 2023 19:16:27 +0000
+Message-ID: <224260.r1367913105@nixpkgs.nixlore.dev>
+In-Reply-To: <224260@nixpkgs.nixlore.dev>
+References: <224260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224263/commits/f9563185313726370a723783afd8ebba5433fa99
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224260#pullrequestreview-1367913105
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/chicken/5/eggs.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index 83bfc1cbb718..aa5a88e15b0d 100644
---- a/pkgs/development/compilers/chicken/5/eggs.nix
-+++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -497,6 +497,16 @@ rec {
-     ];
-   };
- 
-+  test = eggDerivation {
-+    name = "test-1.2";
-+
-+    src = fetchegg {
-+      name = "test";
-+      version = "1.2";
-+      sha256 = "005bcb0ae0dbab2144fe72effb8f3f9ada593bfdf29aa1c44fae7f6b1b51b5ec";
-+    };
-+  };
-+
-   uri-common = eggDerivation {
-     name = "uri-common-2.0";
- 
+LGTM. Logs show that Ninja is being used to build.
+
+---
+
+Result of `nixpkgs-review pr 224260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- prismlauncher
+- prismlauncher-qt5
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
