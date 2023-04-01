@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qtile: build ffi modules (fixes #165079)
-Date: Tue, 28 Mar 2023 18:40:42 +0000
-Message-ID: <189551.closed.1680028842@nixpkgs.nixlore.dev>
-In-Reply-To: <189551@nixpkgs.nixlore.dev>
-References: <189551@nixpkgs.nixlore.dev>
+Subject: Re: hedgedoc manage_users looks for a git repository, fails to start
+Date: Sat, 01 Apr 2023 18:54:02 +0000
+Message-ID: <189213.c1493074924@nixpkgs.nixlore.dev>
+In-Reply-To: <189213@nixpkgs.nixlore.dev>
+References: <189213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189551
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189213#issuecomment-1493074924
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still broken, unfortunately..
