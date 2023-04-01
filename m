@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: update default version to `ruby_3_1`
-Date: Sat, 01 Apr 2023 08:10:44 +0000
-Message-ID: <224018.c1492873858@nixpkgs.nixlore.dev>
-In-Reply-To: <224018@nixpkgs.nixlore.dev>
-References: <224018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.12.11 -> 0.13.2
+Date: Sat, 01 Apr 2023 10:20:27 +0000
+Message-ID: <223963.c1492915807@nixpkgs.nixlore.dev>
+In-Reply-To: <223963@nixpkgs.nixlore.dev>
+References: <223963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224018#issuecomment-1492873858
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223963#issuecomment-1492915807
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bundix needs a patch to work with ruby 3_1 https://github.com/NixOS/nixpkgs/pull/224187
+Contains the fix for CVE-2023-28114.
