@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05 `nixos-install` process does not work with `environment.systemPackages`
-Date: Mon, 20 Mar 2023 20:43:55 +0000
-Message-ID: <125860.closed.1679345035@nixpkgs.nixlore.dev>
-In-Reply-To: <125860@nixpkgs.nixlore.dev>
-References: <125860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: add support for dynamic zone updates
+Date: Sat, 01 Apr 2023 23:50:20 +0000
+Message-ID: <125733.c1493173759@nixpkgs.nixlore.dev>
+In-Reply-To: <125733@nixpkgs.nixlore.dev>
+References: <125733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125860
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125733#issuecomment-1493173759
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing due to being stale.
