@@ -1,48 +1,41 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: runc: missing reverse device mapping in /dev
-Date: Sat, 01 Apr 2023 13:41:59 +0000
-Message-ID: <224217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdm: fix build failure introduced by #222304
+Date: Sat, 01 Apr 2023 13:43:51 +0000
+Message-ID: <224218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224217
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224218
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-As described in the changelog of #223939, runc uses the `/dev/{char/block}` reverse `major:minor` symlinks to discover what to mount in the container.
-While this appears to be handled properly for devices that rely on the kernel to create device nodes, any driver that uses manual node creation (like nvidia through udev) does not create these reverse mappings and runs into this issue.
+Fixes the build-error introduced by #222304
+Resolves #223698
 
-### Steps To Reproduce
+###### Things done
 
-1. build configuration with the nvidia driver enabled
-2. look in `/dev/char` and see that none of the `/dev/nvidia*` nodes are symlinked there.
-
-### Expected behavior
-
-Creation of appropriate symlinks in `/dev/{char/block}`. Currently I am only aware of the nvidia driver but I'm sure there are other packages that rely on manual `mknod` that have this issue.
-
-### Additional context
-
-runc issue: https://github.com/opencontainers/runc/issues/3708
-nvidia-modprobe commit: https://github.com/NVIDIA/nvidia-modprobe/commit/ec487af278c3603f785e6829023dc1675c66a236
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.7-zen1, NixOS, 23.05 (Stoat), 23.05.20230330.e3652e0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224217
+GitHub: https://github.com/NixOS/nixpkgs/pull/224218
+base-commit: 4bf3682f0ff314ff6759e68b0cccf84ed59178fd
