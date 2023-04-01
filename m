@@ -1,51 +1,45 @@
 From: "Aroun Olorin" <zahrun@murena.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] makeWrapper
-Date: Sat, 01 Apr 2023 05:00:42 +0000
-Message-ID: <224169.patch.12ba04a632fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] 8.8.6
+Date: Sat, 01 Apr 2023 05:00:43 +0000
+Message-ID: <224169.patch.8d67ec131eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <224169@nixpkgs.nixlore.dev>
 References: <224169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169/commits/12ba04a632fd29dfee755cc72a26a7fc6847ddd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169/commits/8d67ec131eaf96588e74ac8a7828225a7f08c949
 X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/anylogic/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/science/logic/anylogic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/logic/anylogic/default.nix b/pkgs/applications/science/logic/anylogic/default.nix
-index 8b8694643494..f01449c26e96 100644
+index f01449c26e96..ad0ae8b86b0c 100644
 --- a/pkgs/applications/science/logic/anylogic/default.nix
 +++ b/pkgs/applications/science/logic/anylogic/default.nix
-@@ -5,6 +5,7 @@
- , steam-run
- , makeDesktopItem
- , copyDesktopItems
-+, makeWrapper
- ,
+@@ -10,11 +10,11 @@
  }:
  stdenv.mkDerivation rec {
-@@ -16,7 +17,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0n372fq6q1pr0y3qxwdf5xxx9phmlyrjjgji861qilrqdg4cmzcp";
+   pname = "anylogic-ple";
+-  version = "8.8.2";
++  version = "8.8.6";
+ 
+   src = fetchurl {
+     url = "https://files.anylogic.com/${pname}-${version}.linux.x86_64.tgz.bin";
+-    sha256 = "0n372fq6q1pr0y3qxwdf5xxx9phmlyrjjgji861qilrqdg4cmzcp";
++    hash = "sha256-4bmhD52/69lsfN5htpykKEYv+pxC49/fHVzJfsetIzw=";
    };
  
--  nativeBuildInputs = [ copyDesktopItems ];
-+  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-   buildInputs = [ steam-run ];
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
-   dontUnpack = true;
-@@ -36,10 +37,7 @@ stdenv.mkDerivation rec {
-     ln -s $out/opt/anylogic/icon.xpm $out/share/icons/anylogic-ple.xpm
- 
-     mkdir -p $out/bin
--    cat > $out/bin/anylogic <<EOF
--    #! $SHELL -e
--    exec ${steam-run}/bin/steam-run $out/opt/anylogic/anylogic
--    EOF
-+    makeWrapper "${steam-run}/bin/steam-run" "$out/bin/anylogic" --add-flags "$out/opt/anylogic/anylogic"
-     chmod +x $out/bin/anylogic
- 
-     runHook postInstall
+   installPhase = ''
+     runHook preInstall
+-    tail -n +374 $src > anylogic_extracted.tgz
++    tail -n +386 $src > anylogic_extracted.tgz
+     tar zxf anylogic_extracted.tgz
+     rm anylogic_extracted.tgz
+     cd ./anylogic
