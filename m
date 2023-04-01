@@ -1,30 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
-Date: Sat, 01 Apr 2023 14:42:50 +0000
-Message-ID: <217243.rc1155120054@nixpkgs.nixlore.dev>
-In-Reply-To: <217243.rc1155024652@nixpkgs.nixlore.dev>
-References: <217243@nixpkgs.nixlore.dev> <217243.rc1155024652@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 21:02:35 +0000
+Message-ID: <217243.rc1155175365@nixpkgs.nixlore.dev>
+In-Reply-To: <217243.rc1155024505@nixpkgs.nixlore.dev>
+References: <217243@nixpkgs.nixlore.dev> <217243.rc1155024505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1155120054
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1155175365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hello/salve-mundi.nix b/pkgs/applications/misc/hello/salve-mundi.nix
-> @@ -0,0 +1,98 @@
-> [...]
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -165,6 +165,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - Pantheon now defaults to Mutter 42 and GNOME settings daemon 42, all Pantheon packages are now tracking elementary OS 7 updates.
+>  
+> +- `mkDerivation` does not have to leak implementation details anymore.
 > +
-> +
-> +  /* Tidy up the package attributes and make them useful */
-> +
-> +  __cleanAttrs = true;
-> +  passthru.exe = lib.getExe finalAttrs.finalPackage;
-> +  # We allow `hello.src` to be used in tests and examples, despite __cleanAttrs
-> +  passthru.src = finalAttrs.src;
+> +  Passing [`__cleanAttrs = true`](https://nixos.org/manual/nixpkgs/unstable/#var-__cleanAttrs) to `mkDerivation` returns a minimal set of package attributes that can be extended via [`passthru`](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-passthru). This reduces confusion for package users and allows for confident use of non-standard attributes provided by a package. It also gives package authors more confidence in modifying the builder environment without breaking consumers of their package, and it is slightly more efficient.
 
-`src` -> `internals.src` should be fine for individual "override" packages you write.
-
-There is no general way to get all sources in using just the expression language, so we don't lose the capability to generically retrieve all sources, because we never had that in the language. Simply put, not all packages have a `src`, and not all sources appear in `src`, and you can hide "anything" in a dependency of a derivation a string context.
-This task is better achieved by analyzing the `.drv` graph, you can find _all_ the derivation input sources (file references and builtin fetcher results) and fixed output derivations. You may even do this from within a derivation.
+That sounds better. 👍🏼
