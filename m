@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] redis: 7.0.9 -> 7.0.10
-Date: Sat, 01 Apr 2023 00:13:47 +0000
-Message-ID: <222400.merged.1680308027@nixpkgs.nixlore.dev>
-In-Reply-To: <222400@nixpkgs.nixlore.dev>
-References: <222400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrablue-server: init at unstable-2023-01-25
+Date: Sat, 01 Apr 2023 00:16:47 +0000
+Message-ID: <222062.merged.1680308207@nixpkgs.nixlore.dev>
+In-Reply-To: <222062@nixpkgs.nixlore.dev>
+References: <222062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222400
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 731f34c8f0da00bb5bb54aa1e6feb71ab9f24317.
+Merged into master as decd52f6505e0e7453479f2bb7f3b368a6d3a65d.
