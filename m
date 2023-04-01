@@ -1,13 +1,13 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.89.02 -> 525.105.17
-Date: Sat, 01 Apr 2023 12:38:59 +0000
-Message-ID: <223939.rc1155106022@nixpkgs.nixlore.dev>
+Date: Sat, 01 Apr 2023 12:39:39 +0000
+Message-ID: <223939.rc1155106108@nixpkgs.nixlore.dev>
 In-Reply-To: <223939.rc1155105144@nixpkgs.nixlore.dev>
 References: <223939@nixpkgs.nixlore.dev> <223939.rc1155105144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#discussion_r1155106022
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223939#discussion_r1155106108
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  ibtSupport = cfg.open || (nvidia.ibtSupport or false);
 
-This would break if someone tried to use a driver package that didnt have the `ibtSupport` attribute. Like if someone has an older pinned version of nixpkgs.
+That's a valid point.
