@@ -1,38 +1,78 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/lua.section.md: update lua documentation
-Date: Sat, 01 Apr 2023 20:59:58 +0000
-Message-ID: <224273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/lua.section.md: update lua documentation
+Date: Sat, 01 Apr 2023 20:59:59 +0000
+Message-ID: <224273.patch.44552ca8cae7@nixpkgs.nixlore.dev>
+In-Reply-To: <224273@nixpkgs.nixlore.dev>
+References: <224273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224273/commits/44552ca8cae704ecce4849b42175d51621b9027f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224273
-base-commit: f7e8132daca31b1e3859ac0fb49741754375ac3d
+ doc/languages-frameworks/lua.section.md | 26 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+index 310ea88a86d5..86cd97764159 100644
+--- a/doc/languages-frameworks/lua.section.md
++++ b/doc/languages-frameworks/lua.section.md
+@@ -1,8 +1,8 @@
+-# User’s Guide to Lua Infrastructure {#users-guide-to-lua-infrastructure}
++# Lua {#lua}
+ 
+-## Using Lua {#using-lua}
++## Using Lua {#lua-userguide}
+ 
+-### Overview of Lua {#overview-of-lua}
++### Overview of Lua {#lua-overview}
+ 
+ Several versions of the Lua interpreter are available: luajit, lua 5.1, 5.2, 5.3.
+ The attribute `lua` refers to the default interpreter, it is also possible to refer to specific versions, e.g. `lua5_2` refers to Lua 5.2.
+@@ -118,7 +118,7 @@ Again, it is possible to launch the interpreter from the shell.
+ The Lua interpreter has the attribute `pkgs` which contains all Lua libraries for that specific interpreter.
+ 
+ 
+-## Developing with Lua {#developing-with-lua}
++## Developing with lua {#lua-developing}
+ 
+ Now that you know how to get a working Lua environment with Nix, it is time
+ to go forward and start actually developing with Lua. There are two ways to
+@@ -229,30 +229,20 @@ The `lua.withPackages` takes a function as an argument that is passed the set of
+ Using the `withPackages` function, the previous example for the luafilesystem environment can be written like this:
+ 
+ ```nix
+-with import <nixpkgs> {};
+-
+ lua.withPackages (ps: [ps.luafilesystem])
+ ```
+ 
+ `withPackages` passes the correct package set for the specific interpreter version as an argument to the function. In the above example, `ps` equals `luaPackages`.
+-But you can also easily switch to using `lua5_2`:
++But you can also easily switch to using `lua5_1`:
+ 
+ ```nix
+-with import <nixpkgs> {};
+-
+-lua5_2.withPackages (ps: [ps.lua])
++lua5_1.withPackages (ps: [ps.lua])
+ ```
+ 
+-Now, `ps` is set to `lua52Packages`, matching the version of the interpreter.
+-
+-### Possible Todos {#possible-todos}
+-
+-* export/use version specific variables such as `LUA_PATH_5_2`/`LUAROCKS_CONFIG_5_2`
+-* let luarocks check for dependencies via exporting the different rocktrees in temporary config
++Now, `ps` is set to `lua5_1.pkgs`, matching the version of the interpreter.
+ 
+-### Lua Contributing guidelines {#lua-contributing-guidelines}
++### Lua Contributing guidelines {#lua-contributing}
+ 
+ Following rules should be respected:
+ 
+-* Make sure libraries build for all Lua interpreters.
+ * Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
