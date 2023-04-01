@@ -1,28 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.cuda_cccl: replace with source builds (long term goal)
-Date: Sat, 01 Apr 2023 22:51:49 +0000
-Message-ID: <224292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codon: init at 0.15.5
+Date: Sat, 01 Apr 2023 22:52:00 +0000
+Message-ID: <224257.rc1155193156@nixpkgs.nixlore.dev>
+In-Reply-To: <224257.patch.4c49c7077253@nixpkgs.nixlore.dev>
+References: <224257@nixpkgs.nixlore.dev> <224257.patch.4c49c7077253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224292
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224257#discussion_r1155193156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of `cudaPackages.cuda_cccl` can potentially be reproduced from sources:
+> diff --git a/pkgs/development/compilers/codon/default.nix b/pkgs/development/compilers/codon/default.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +    sha256 = "sha256-/IUGX5iSRvZzwyRdkGe0IVHp44D+GXZtbkdtswekwSU=";
+> +  };
+> +
+> +  depsDir = "deps";
+> +
+> +  codon-llvm = stdenv.mkDerivation
+> +    {
+> +      pname = "codon-llvm";
 
-- [ ] https://github.com/NixOS/nixpkgs/pull/168380 introduces https://github.com/NVIDIA/thrust
-- [ ] CUB is available at https://github.com/NVIDIA/cub, and is built together with thrust in https://github.com/NixOS/nixpkgs/pull/168380
-- [ ] NVIDIA might eventually publish libcu++ at https://github.com/NVIDIA/cccl
-- [ ] The one remaining missing piece would be nvc++: https://developer.nvidia.com/blog/accelerating-standard-c-with-gpus-using-stdpar/
-
-Thanks @kmittman for the navigation!
-
-EDIT 2023-04-09:
-
-Also cf
-- [ ] https://github.com/NVIDIA/NVTX
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224292
+```suggestion
+  codon-llvm = stdenv.mkDerivation {
+    pname = "codon-llvm";
+```
