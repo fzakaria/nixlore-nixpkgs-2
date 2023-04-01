@@ -1,43 +1,100 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] platformio: make multi-output
-Date: Sat, 01 Apr 2023 06:35:34 +0000
-Message-ID: <224175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] platformio: make multi-output
+Date: Sat, 01 Apr 2023 06:35:35 +0000
+Message-ID: <224175.patch.8d8dd6fdbf64@nixpkgs.nixlore.dev>
+In-Reply-To: <224175@nixpkgs.nixlore.dev>
+References: <224175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224175/commits/8d8dd6fdbf6406c82faee1b3293a0b491b3b3751
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Currently udev rules symlinks against platformio sources, pulling in the platformio source tree into the runtime closure.
-Previous to platformio-core being exposed separately from platformio (#166366) this also meant that you had no ergonomic way to avoid platformio in the system closure, even though you only wanted the udev rules.
+Previous to platformio-core being exposed separately from platformio this also meant that you had no ergonomic way to avoid platformio in the system closure, even though you only wanted the udev rules.
 
 We can avoid this by making platformio-core multi output, making it trivial to depend only on the udev rules.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224175
-base-commit: cb80417aadc630a96d05c1ca159c87c4e00481ad
+ pkgs/development/embedded/platformio/chrootenv.nix       | 6 ++----
+ pkgs/development/embedded/platformio/core.nix            | 9 +++++++++
+ pkgs/development/embedded/platformio/default.nix         | 2 +-
+ .../embedded/platformio/missing-udev-rules-nixos.patch   | 4 +---
+ 4 files changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/embedded/platformio/chrootenv.nix b/pkgs/development/embedded/platformio/chrootenv.nix
+index 9e84a8d6ba45..3f4a7e7385dc 100644
+--- a/pkgs/development/embedded/platformio/chrootenv.nix
++++ b/pkgs/development/embedded/platformio/chrootenv.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildFHSUserEnv, version, src }:
++{ lib, buildFHSUserEnv, platformio-core }:
+ 
+ let
+   pio-pkgs = pkgs:
+@@ -34,10 +34,8 @@ buildFHSUserEnv {
+   };
+ 
+   extraInstallCommands = ''
+-    mkdir -p $out/lib/udev/rules.d
+-
+     ln -s $out/bin/platformio $out/bin/pio
+-    ln -s ${src}/platformio/assets/system/99-platformio-udev.rules $out/lib/udev/rules.d/99-platformio-udev.rules
++    ln -s ${platformio-core.udev}/lib $out/lib
+   '';
+ 
+   runScript = "platformio";
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index 00ee07a5fc5b..c0127fae5acb 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -10,6 +10,8 @@ with python3.pkgs; buildPythonApplication rec {
+   pname = "platformio";
+   inherit version src;
+ 
++  outputs = [ "out" "udev" ];
++
+   patches = [
+     ./fix-searchpath.patch
+     ./use-local-spdx-license-list.patch
+@@ -60,6 +62,13 @@ with python3.pkgs; buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
++  # Install udev rules into a separate output so all of platformio-core is not a dependency if
++  # you want to use the udev rules on NixOS but not install platformio in your system packages.
++  postInstall = ''
++    mkdir -p $udev/lib/udev/rules.d/99-platformio-udev.rules
++    cp platformio/assets/system/99-platformio-udev.rules $udev/lib/udev/rules.d/99-platformio-udev.rules
++  '';
++
+   disabledTestPaths = [
+     "tests/commands/pkg/test_install.py"
+     "tests/commands/pkg/test_list.py"
+diff --git a/pkgs/development/embedded/platformio/default.nix b/pkgs/development/embedded/platformio/default.nix
+index fbcce7eae60e..70a11f5736f3 100644
+--- a/pkgs/development/embedded/platformio/default.nix
++++ b/pkgs/development/embedded/platformio/default.nix
+@@ -16,7 +16,7 @@ let
+   self = {
+     platformio-core = python3Packages.callPackage ./core.nix { inherit version src; };
+ 
+-    platformio-chrootenv = callPackage ./chrootenv.nix { inherit version src; };
++    platformio-chrootenv = callPackage ./chrootenv.nix { };
+   };
+ 
+ in
+diff --git a/pkgs/development/embedded/platformio/missing-udev-rules-nixos.patch b/pkgs/development/embedded/platformio/missing-udev-rules-nixos.patch
+index 2a978496a19b..4be06ceac8b1 100644
+--- a/pkgs/development/embedded/platformio/missing-udev-rules-nixos.patch
++++ b/pkgs/development/embedded/platformio/missing-udev-rules-nixos.patch
+@@ -6,7 +6,5 @@ index ef1d3bab..445174fc 100644
+      MESSAGE = (
+          "Warning! Please install `99-platformio-udev.rules`. \nMore details: "
+          "https://docs.platformio.org/en/latest/core/installation/udev-rules.html"
+-+        "On NixOS add the platformio package to services.udev.packages"
+++        "On NixOS add the platformio-core.udev package to services.udev.packages"
+      )
+- 
+- 
