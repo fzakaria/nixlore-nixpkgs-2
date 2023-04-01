@@ -1,37 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GrabbenD" <GrabbenD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.holidays: 0.21 -> 0.21.13
-Date: Sat, 01 Apr 2023 21:58:33 +0000
-Message-ID: <224281.patch.c819f0adc75e@nixpkgs.nixlore.dev>
-In-Reply-To: <224281@nixpkgs.nixlore.dev>
-References: <224281@nixpkgs.nixlore.dev>
+Subject: Re: Allow '-p' option to be customized in fetchpatch
+Date: Sat, 01 Apr 2023 22:01:15 +0000
+Message-ID: <224259.c1493137129@nixpkgs.nixlore.dev>
+In-Reply-To: <224259@nixpkgs.nixlore.dev>
+References: <224259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224281/commits/c819f0adc75eccb71d95df4bd7c23c06471ccf43
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224259#issuecomment-1493137129
+X-GitHub-Login: GrabbenD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dr-prodigy/python-holidays/blob/v.0.21.13/CHANGES
----
- pkgs/development/python-modules/holidays/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> stripLen acts as the -p parameter when applying a patch.
+> https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchpatch/default.nix#L5
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 0110d038e64b..714a91e177cc 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.21";
-+  version = "0.21.13";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -46,3 +46,4 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ jluttine ];
-   };
- }
-+
+It sounds like that's the intended approach but `stripLen = 2;` doesn't work with this patch @pennae. Perhaps I'm doing something wrong?
+
+---
+
+My current workaround is to to keep a local version of the original patch with updated paths for now:
+> `orig/virglrenderer-0.10.4/` -> `virglrenderer-0.10.4-orig/`
+> `src/virglrenderer-0.10.4/` -> `virglrenderer-0.10.4/`
