@@ -1,15 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leftwm: fix to also patchelf lefthk-worker
-Date: Tue, 21 Mar 2023 11:32:00 +0000
-Message-ID: <197018.c1477677921@nixpkgs.nixlore.dev>
-In-Reply-To: <197018@nixpkgs.nixlore.dev>
-References: <197018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: acme-related improvements migrated from sources linked in PR description.
+Date: Sat, 01 Apr 2023 21:54:27 +0000
+Message-ID: <196939.c1493135212@nixpkgs.nixlore.dev>
+In-Reply-To: <196939@nixpkgs.nixlore.dev>
+References: <196939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197018#issuecomment-1477677921
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196939#issuecomment-1493135212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for merging this!
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
