@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_terraform-providers.huaweicloud:_1.46.0_=E2=86=92_1?= =?utf-8?q?.47.0?=
-Date: Sat, 01 Apr 2023 03:20:06 +0000
-Message-ID: <224164.patch.a4fcb4992cfa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_terraform-providers.alicloud:_1.201.2_=E2=86=92_1.2?= =?utf-8?q?02.0?=
+Date: Sat, 01 Apr 2023 03:20:07 +0000
+Message-ID: <224164.patch.814c8ac4e970@nixpkgs.nixlore.dev>
 In-Reply-To: <224164@nixpkgs.nixlore.dev>
 References: <224164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224164/commits/a4fcb4992cfafe2946950a27ec5027cd3d094f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224164/commits/814c8ac4e97030153d139f541782f1089c4e139b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5166ee319af4..c0e494e0005b 100644
+index c0e494e0005b..27270fed1abc 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -540,11 +540,11 @@
-     "vendorHash": "sha256-rxh8Me+eOKPCbfHFT3tRsbM7JU67dBqv2JOiWArI/2Y="
+@@ -46,11 +46,11 @@
+     "vendorHash": "sha256-nwl8GvS/hc07xSzM+wEwOAkT9oQcAuguHaEcM1nWjwg="
    },
-   "huaweicloud": {
--    "hash": "sha256-DYgqq4Joq7R9pljbtKi/Oi150qTxYK4hOLXu3h3ZcMI=",
-+    "hash": "sha256-oPwvZClbKk4fbYc+cVHINcxNBU55w8LK53oyTUsCrTw=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.46.0",
-+    "rev": "v1.47.0",
+   "alicloud": {
+-    "hash": "sha256-L+KTE97aSrZI8Wn5SDKoNvsFO/con4IsNmrgWQymXno=",
++    "hash": "sha256-ZFnVCrC2fK2i5idK2rWCOZQ3W4K3nDSG5ZkEZk2Zg9c=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.201.2",
++    "rev": "v1.202.0",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },
