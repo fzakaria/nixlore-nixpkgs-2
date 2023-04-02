@@ -1,44 +1,62 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prismlauncher: 5.2 -> 6.3
-Date: Sun, 02 Apr 2023 22:40:46 +0000
-Message-ID: <224412.patch.06e3c20b3efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] prismlauncher: use qtWrapperArgs
+Date: Sun, 02 Apr 2023 22:40:47 +0000
+Message-ID: <224412.patch.2dae6fd990f0@nixpkgs.nixlore.dev>
 In-Reply-To: <224412@nixpkgs.nixlore.dev>
 References: <224412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412/commits/06e3c20b3efc5686e7065bcfa06154dad09c7cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412/commits/2dae6fd990f03ee56c4a0690d656e0e0519a3c9f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit a11a5070d2e2d0e469c91ce36f8f7b275e09b2e3)
+(cherry picked from commit 2f9b913c50b0966192b96a857ad2edd534197c31)
 
-this release fixes multiple high severity vulnerabilities. see
-https://github.com/PrismLauncher/PrismLauncher/security/advisories/GHSA-wxgx-8v36-mj2m
-and https://github.com/PrismLauncher/PrismLauncher/security/advisories/GHSA-gq28-qx55-mh2r
+this fixes issues with path detection
 ---
- pkgs/games/prismlauncher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/prismlauncher/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-index 76785c47b29f..4abd40e24ab0 100644
+index 4abd40e24ab0..b3875245f872 100644
 --- a/pkgs/games/prismlauncher/default.nix
 +++ b/pkgs/games/prismlauncher/default.nix
-@@ -34,13 +34,13 @@ in
+@@ -55,7 +55,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "prismlauncher";
--  version = "5.2";
-+  version = "6.3";
+   cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
+     ++ lib.optionals (lib.versionAtLeast qtbase.version "6") [ "-DLauncher_QT_VERSION_MAJOR=6" ];
+-  dontWrapQtApps = true;
  
-   src = fetchFromGitHub {
-     owner = "PrismLauncher";
-     repo = "PrismLauncher";
-     rev = version;
--    sha256 = "sha256-sKAhcbDoRbWf/DuwcBmDjb+VSMM0K2C33gu1K9AlPoQ=";
-+    sha256 = "sha256-7tptHKWkbdxTn6VIPxXE1K3opKRiUW2zv9r6J05dcS8=";
-   };
+   postUnpack = ''
+     rm -rf source/libraries/libnbtplusplus
+@@ -65,7 +64,7 @@ stdenv.mkDerivation rec {
+     chown -R $USER: source/libraries/libnbtplusplus
+   '';
  
-   nativeBuildInputs = [ extra-cmake-modules cmake file jdk17 wrapQtAppsHook ];
+-  postInstall =
++  qtWrapperArgs =
+     let
+       libpath = with xorg;
+         lib.makeLibraryPath [
+@@ -81,13 +80,12 @@ stdenv.mkDerivation rec {
+           stdenv.cc.cc.lib
+         ];
+     in
+-    ''
++    [
++      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath}"
++      "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
+       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+-      wrapQtApp $out/bin/prismlauncher \
+-        --set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
+-        --prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks} \
+-        --prefix PATH : ${lib.makeBinPath [xorg.xrandr]}
+-    '';
++      "--prefix PATH : ${lib.makeBinPath [xorg.xrandr]}"
++    ];
+ 
+   meta = with lib; {
+     homepage = "https://prismlauncher.org/";
