@@ -1,40 +1,24 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volta: init at 1.1.1
-Date: Sun, 02 Apr 2023 07:38:49 +0000
-Message-ID: <217233.c1493255859@nixpkgs.nixlore.dev>
-In-Reply-To: <217233@nixpkgs.nixlore.dev>
-References: <217233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Systemd optional deps
+Date: Sun, 02 Apr 2023 16:46:39 +0000
+Message-ID: <217249.rc1155342649@nixpkgs.nixlore.dev>
+In-Reply-To: <217249.rc1112701246@nixpkgs.nixlore.dev>
+References: <217249@nixpkgs.nixlore.dev> <217249.rc1112701246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217233#issuecomment-1493255859
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217249#discussion_r1155342649
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I committed your change, thank you so much!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26702,14 +26704,17 @@ with pkgs;
+>      withHomed = false;
+>      withHwdb = false;
+>      withImportd = false;
+> +    withKmod = false;
 
-~~Now I'm investigating an error about `homeless-shelter` in the `cargoInstallHook`.~~ Solved it with `HOME = "$TMPDIR";`. I am not sure what this affects but since it failed after the test stage I'd say it's fine.
+mobile-nixos at least uses the udevd from systemdMinimal, so this change breaks mobile-nixos.
 
-I couldn't find you among the maintainers file @examosa otherwise I would have added you as well.
-
-Here's the output:
-```
-~/private/nixpkgs on add-volta
-❯ tree result
-result
-├── bin
-│   ├── volta
-│   ├── volta-migrate
-│   └── volta-shim
-└── share
-    ├── bash-completion
-    │   └── completions
-    │       └── volta.bash
-    ├── fish
-    │   └── vendor_completions.d
-    │       └── volta.fish
-    └── zsh
-        └── site-functions
-            └── _volta
-```
+I think it's fair enough to say that systemdStage1 or a full systemd should be used instead, but in that case we should probably also prevent udevd and rules from being installed at all in the minimal (libudev-only) variant of the package -- because I imagine cases where a kmod-free `udevd` is indeed desired should be extremely rare and if someone needs that they'll probably know it.
