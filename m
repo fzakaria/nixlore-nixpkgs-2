@@ -1,34 +1,15 @@
-From: "Tobias Markus" <tobias@miglix.eu>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] [wip] experiment: add cmakeMinimalGcc
-Date: Sun, 02 Apr 2023 13:48:47 +0000
-Message-ID: <224368.patch.01f0ccc4d83d@nixpkgs.nixlore.dev>
-In-Reply-To: <224368@nixpkgs.nixlore.dev>
-References: <224368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.json-data-encoding:_0.11_?= =?utf-8?q?=E2=86=92_0.12.1?=
+Date: Sun, 02 Apr 2023 13:48:49 +0000
+Message-ID: <224168.merged.1680443329@nixpkgs.nixlore.dev>
+In-Reply-To: <224168@nixpkgs.nixlore.dev>
+References: <224168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224368/commits/01f0ccc4d83d95620aec56e28f4bf61339c90e15
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224168
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df369ff475be..6645babf06c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17739,6 +17739,11 @@ with pkgs;
-     isBootstrap = true;
-   };
- 
-+  cmakeMinimalGcc = callPackage ../development/tools/build-managers/cmake {
-+    isBootstrap = true;
-+    stdenv = gccStdenv;
-+  };
-+
-   cmakeCurses = cmake.override {
-     uiToolkits = [ "ncurses" ];
-   };
+Merged into master as 572dcae7cc96450e72a244065ee3e1f18a2d52a7.
