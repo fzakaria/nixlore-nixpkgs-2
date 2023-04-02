@@ -1,33 +1,25 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Xuanwo" <Xuanwo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] faiss: 1.7.2 -> 1.7.4
-Date: Sun, 02 Apr 2023 03:20:03 +0000
-Message-ID: <224083.c1493211314@nixpkgs.nixlore.dev>
-In-Reply-To: <224083@nixpkgs.nixlore.dev>
-References: <224083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: Update meta to latest
+Date: Sun, 02 Apr 2023 03:23:46 +0000
+Message-ID: <224300.rc1155232779@nixpkgs.nixlore.dev>
+In-Reply-To: <224300.rc1155229229@nixpkgs.nixlore.dev>
+References: <224300@nixpkgs.nixlore.dev> <224300.rc1155229229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224083#issuecomment-1493211314
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224300#discussion_r1155232779
+X-GitHub-Login: Xuanwo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+> @@ -118,9 +118,9 @@ rustPlatform.buildRustPackage {
+>    };
+>  
+>    meta = with lib; {
+> -    description = "A high-performance logs, metrics, and events router";
+> -    homepage = "https://github.com/timberio/vector";
+> -    license = with licenses; [ asl20 ];
+> +    description = "A high-performance observability data pipeline.";
 
-  4 packages failed to build:
-
-- python310Packages.autofaiss
-- python310Packages.autofaiss.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-
-  8 packages built:
-
-- faiss (python310Packages.faiss)
-- faiss.demos (python310Packages.faiss.demos)
-- faissWithCuda
-- faissWithCuda.demos
-- python310Packages.pytorch-metric-learning
-- python310Packages.pytorch-metric-learning.dist
-- python311Packages.faiss
-- python311Packages.faiss.demos
+Thanks a lot!
