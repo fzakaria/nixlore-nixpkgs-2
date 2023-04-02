@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] btrfs-progs: 6.2.1 -> 6.2.2
-Date: Sat, 01 Apr 2023 23:49:17 +0000
-Message-ID: <223524.r1367994893@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 00:16:10 +0000
+Message-ID: <223524.merged.1680394570@nixpkgs.nixlore.dev>
 In-Reply-To: <223524@nixpkgs.nixlore.dev>
 References: <223524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223524#pullrequestreview-1367994893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223524
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 92daaff180c191298a1cb44b63297115f566bc28.
