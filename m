@@ -1,42 +1,62 @@
-From: "seth" <getchoo@tuta.io>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] prismlauncher: use ninja
-Date: Sun, 02 Apr 2023 22:40:48 +0000
-Message-ID: <224412.patch.11a823d60a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] prismlauncher: add support for GameMode
+Date: Sun, 02 Apr 2023 22:40:49 +0000
+Message-ID: <224412.patch.640f1d008141@nixpkgs.nixlore.dev>
 In-Reply-To: <224412@nixpkgs.nixlore.dev>
 References: <224412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412/commits/11a823d60a7f9945b610b7217e148a7081647d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412/commits/640f1d008141426071b98f8f802de42993951af5
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e93cb0ad0f5f044cd43cdbe61371ff450b908cc7)
-
-this allows for faster builds and follows changes from upstream
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 86361b5767e678f72c5356acaa6ab0c1ffa53209)
 ---
- pkgs/games/prismlauncher/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/games/prismlauncher/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-index b3875245f872..fe3c7c9268f5 100644
+index fe3c7c9268f5..617dcc547473 100644
 --- a/pkgs/games/prismlauncher/default.nix
 +++ b/pkgs/games/prismlauncher/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, ninja
- , jdk8
- , jdk17
- , zlib
-@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-7tptHKWkbdxTn6VIPxXE1K3opKRiUW2zv9r6J05dcS8=";
-   };
+@@ -22,6 +22,8 @@
+ , ghc_filesystem
+ , msaClientID ? ""
+ , jdks ? [ jdk17 jdk8 ]
++, gamemodeSupport ? true
++, gamemode
+ }:
  
--  nativeBuildInputs = [ extra-cmake-modules cmake file jdk17 wrapQtAppsHook ];
-+  nativeBuildInputs = [ extra-cmake-modules cmake file jdk17 ninja wrapQtAppsHook ];
-   buildInputs = [
-     qtbase
-     qtsvg
+ let
+@@ -52,7 +54,9 @@ stdenv.mkDerivation rec {
+     quazip
+     ghc_filesystem
+     tomlplusplus
+-  ] ++ lib.optional (lib.versionAtLeast qtbase.version "6") qtwayland;
++  ]
++  ++ lib.optional (lib.versionAtLeast qtbase.version "6") qtwayland
++  ++ lib.optional gamemodeSupport gamemode.dev;
+ 
+   cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
+     ++ lib.optionals (lib.versionAtLeast qtbase.version "6") [ "-DLauncher_QT_VERSION_MAJOR=6" ];
+@@ -68,7 +72,7 @@ stdenv.mkDerivation rec {
+   qtWrapperArgs =
+     let
+       libpath = with xorg;
+-        lib.makeLibraryPath [
++        lib.makeLibraryPath ([
+           libX11
+           libXext
+           libXcursor
+@@ -79,7 +83,7 @@ stdenv.mkDerivation rec {
+           glfw
+           openal
+           stdenv.cc.cc.lib
+-        ];
++        ] ++ lib.optional gamemodeSupport gamemode.lib);
+     in
+     [
+       "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath}"
