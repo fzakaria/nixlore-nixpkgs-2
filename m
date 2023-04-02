@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastai: 2.7.11 -> 2.7.12
-Date: Sun, 02 Apr 2023 08:25:25 +0000
-Message-ID: <224244.merged.1680423925@nixpkgs.nixlore.dev>
-In-Reply-To: <224244@nixpkgs.nixlore.dev>
-References: <224244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.discordpy: 2.1.0 -> 2.2.2
+Date: Sun, 02 Apr 2023 08:25:38 +0000
+Message-ID: <224237.merged.1680423938@nixpkgs.nixlore.dev>
+In-Reply-To: <224237@nixpkgs.nixlore.dev>
+References: <224237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224237
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98686886913f5898ceab486b21ef5028504dcb89.
+Merged into master as 8fa251f6d5cd4c3b73910701a8f9d2d02a5e57b3.
