@@ -1,13 +1,13 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Sun, 02 Apr 2023 17:42:59 +0000
-Message-ID: <199705.rc1155349898@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 17:54:56 +0000
+Message-ID: <199705.rc1155351304@nixpkgs.nixlore.dev>
 In-Reply-To: <199705.rc1015660414@nixpkgs.nixlore.dev>
 References: <199705@nixpkgs.nixlore.dev> <199705.rc1015660414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1155349898
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1155351304
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        nogroup.gid = ids.gids.nogroup;
 > +        users.gid = ids.gids.users;
 
-If we intend to eventually remove it, a comment for future readers may be in order.
+Do we want to remove it though? I was thinking it could be useful to keep around, maybe put all (human) users in there? (UID >= 1000)?
