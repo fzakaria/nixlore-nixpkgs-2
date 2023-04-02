@@ -1,17 +1,19 @@
 From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.posix:_2.0.0_=E2=86=92_2.0.2?=
-Date: Sun, 02 Apr 2023 13:58:58 +0000
-Message-ID: <224023.r1368089084@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 13:59:51 +0000
+Message-ID: <224023.c1493343193@nixpkgs.nixlore.dev>
 In-Reply-To: <224023@nixpkgs.nixlore.dev>
 References: <224023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224023#pullrequestreview-1368089084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224023#issuecomment-1493343193
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 224023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Alizter <Alizter@users.noreply.github.com>
+  1 package built:
+
+- liquidsoap
