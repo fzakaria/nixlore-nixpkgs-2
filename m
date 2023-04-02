@@ -1,23 +1,27 @@
-From: "hashelq" <hashelq@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nodePackages.tsfmt
-Date: Sun, 02 Apr 2023 05:30:11 +0000
-Message-ID: <224320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monica: init at 4.0.0 & nixos-module
+Date: Sun, 02 Apr 2023 06:07:41 +0000
+Message-ID: <224212.rc1155245750@nixpkgs.nixlore.dev>
+In-Reply-To: <224212.rc1155218365@nixpkgs.nixlore.dev>
+References: <224212@nixpkgs.nixlore.dev> <224212.rc1155218365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224320
-X-GitHub-Login: hashelq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224212#discussion_r1155245750
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Formatter for Typescript.
+> diff --git a/nixos/modules/services/web-apps/monica.nix b/nixos/modules/services/web-apps/monica.nix
+> @@ -0,0 +1,470 @@
+> [...]
+> +        // cfg.poolConfig;
+> +    };
+> +
+> +    services.nginx = {
+> +      enable = mkDefault true;
+> +      recommendedTlsSettings = true;
+> +      recommendedOptimisation = true;
+> +      recommendedGzipSettings = true;
 
-**Metadata**
-* homepage URL: https://www.npmjs.com/package/typescript-formatter
-* source URL: https://github.com/vvakame/typescript-formatter
-* license: MIT
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224320
+I didn't know about that setting. Should I add zstd too?
