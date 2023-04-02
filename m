@@ -1,30 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] goxel: add fgaz to maintainers
-Date: Sun, 02 Apr 2023 12:27:40 +0000
-Message-ID: <224360.patch.ad70cebdfd6c@nixpkgs.nixlore.dev>
-In-Reply-To: <224360@nixpkgs.nixlore.dev>
-References: <224360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.8.46 -> 1.8.47
+Date: Sun, 02 Apr 2023 12:35:09 +0000
+Message-ID: <224310.merged.1680438909@nixpkgs.nixlore.dev>
+In-Reply-To: <224310@nixpkgs.nixlore.dev>
+References: <224310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224360/commits/ad70cebdfd6c97f293a769c9f6af27a78e2e290c
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224310
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/goxel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
-index 0c7d349d1d5c..16b3a8c5037b 100644
---- a/pkgs/applications/graphics/goxel/default.nix
-+++ b/pkgs/applications/graphics/goxel/default.nix
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://guillaumechereau.github.io/goxel/";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ tilpner ];
-+    maintainers = with maintainers; [ tilpner fgaz ];
-   };
- }
+Merged into master as beaa070a9afb54859efaba8fc3a0cae51636443f.
