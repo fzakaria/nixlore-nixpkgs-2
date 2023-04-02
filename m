@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotter: 0.12.14 -> 0.12.15
-Date: Sun, 02 Apr 2023 12:37:03 +0000
-Message-ID: <224361.patch.49f12662411b@nixpkgs.nixlore.dev>
-In-Reply-To: <224361@nixpkgs.nixlore.dev>
-References: <224361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-appconfiguration: 2.2.0 -> 3.0.0
+Date: Sun, 02 Apr 2023 12:39:39 +0000
+Message-ID: <224076.c1493321277@nixpkgs.nixlore.dev>
+In-Reply-To: <224076@nixpkgs.nixlore.dev>
+References: <224076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224361/commits/49f12662411b891806c5a35202f5e203da6ea969
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224076#issuecomment-1493321277
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dotter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 224076` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
-index 24611490c699..ce92e18da224 100644
---- a/pkgs/tools/misc/dotter/default.nix
-+++ b/pkgs/tools/misc/dotter/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotter";
--  version = "0.12.14";
-+  version = "0.12.15";
- 
-   src = fetchFromGitHub {
-     owner = "SuperCuber";
-     repo = "dotter";
-     rev = "v${version}";
--    hash = "sha256-GGbUpjAcihJLNNo0OtkRGQ2RcT/75vDABlHs7Atzo1s=";
-+    hash = "sha256-quMEwg/B4ey6zoxDZO2ce3/s1FX5xxmJfyAlt4YvFqE=";
-   };
- 
--  cargoHash = "sha256-uC0OwN73krM7QaQ4rtWV6IseKdZmiqrB8a6QGTs6fHE=";
-+  cargoHash = "sha256-D8H95dE+th1mMzlLmd+fqU5VdlxdOSBHKSjvh21JhnE=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-appconfiguration
+- python310Packages.azure-mgmt-appconfiguration.dist
+- python311Packages.azure-mgmt-appconfiguration
+- python311Packages.azure-mgmt-appconfiguration.dist
