@@ -1,54 +1,17 @@
-From: "keithy" <keithy@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: add option to set GUI credentials
-Date: Fri, 31 Mar 2023 22:36:17 +0000
-Message-ID: <121811.c1492684936@nixpkgs.nixlore.dev>
-In-Reply-To: <121811@nixpkgs.nixlore.dev>
-References: <121811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-bin, zulu8, zulu, graalvm8-ce, graalvm11-ce: remove demo, sample, and broken man pages
+Date: Sun, 02 Apr 2023 02:48:46 +0000
+Message-ID: <121657.c1493206447@nixpkgs.nixlore.dev>
+In-Reply-To: <121657@nixpkgs.nixlore.dev>
+References: <121657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121811#issuecomment-1492684936
-X-GitHub-Login: keithy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121657#issuecomment-1493206447
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-{ config, options, pkgs, lib, ... }:
+The packages still have `demo` and `sample` folders.
 
-with lib;
-let  
-  cfg = config.services.syncthing;
-
-  setCredScript = pkgs.writers.writeBash "syncthing-set-gui-creds" ''
-    ${config.services.syncthing.package}/bin/syncthing generate \
-      --gui-user=${cfg.guiUser} --gui-password=- < ${cfg.guiPasswordFile}
-    '';
-in
-{
-  options.services.syncthing = {
-    guiUser = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      example = "admin";
-      description = ''
-          The gui users
-      '';
-    };
-    guiPasswordFile = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      example = "/run/secrets/syncthing.password";
-      description = ''
-          The gui password file
-      '';
-    };
-  };
-
-  config.systemd.services.syncthing = mkIf cfg.enable {
-    serviceConfig = {
-      ExecStartPre = mkIf (cfg.guiUser != null || cfg.guiPasswordFile != null) 
-        "${setCredScript}";
-    };
-  };
-}
-```
+The directory structure of `nixpkgs` changed since this PR is made.  Maybe we should rewrite this from scratch.
