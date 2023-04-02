@@ -1,40 +1,91 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "olaf" <olaf@klingt.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faust: make faust2sc script available
-Date: Sun, 02 Apr 2023 20:38:27 +0000
-Message-ID: <224395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faust: make faust2sc available
+Date: Sun, 02 Apr 2023 20:38:28 +0000
+Message-ID: <224395.patch.655b1cabfcb3@nixpkgs.nixlore.dev>
+In-Reply-To: <224395@nixpkgs.nixlore.dev>
+References: <224395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395/commits/655b1cabfcb3511ff6f1152725d6e0e637d0588a
 X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-faust2sc is a script that is part of faust to generate SuperCollider UGens this pr makes it availble via nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224395
-base-commit: f9391cf53863fe026c0461ed13cee3df52a7a93d
+ pkgs/applications/audio/faust/faust2.nix   |  2 +-
+ pkgs/applications/audio/faust/faust2sc.nix | 38 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/audio/faust/faust2sc.nix
+
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index d1dd74a35dde..8ac13f1c7e43 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -50,7 +50,7 @@ let
+ 
+ 
+     passthru = {
+-      inherit wrap wrapWithBuildEnv;
++      inherit wrap wrapWithBuildEnv faust2ApplBase;
+     };
+ 
+ 
+diff --git a/pkgs/applications/audio/faust/faust2sc.nix b/pkgs/applications/audio/faust/faust2sc.nix
+new file mode 100644
+index 000000000000..02844773d422
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2sc.nix
+@@ -0,0 +1,38 @@
++{ faust
++, baseName ? "faust2sc"
++, supercollider
++, makeWrapper
++, python3
++, stdenv
++}@args:
++let
++  faustDefaults = faust.faust2ApplBase
++    (args // {
++      baseName = "${baseName}.py";
++    });
++in
++stdenv.mkDerivation (faustDefaults // {
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  propagatedBuildInputs = [ python3 faust supercollider ];
++
++  postInstall = ''
++    mv "$out/bin/${baseName}.py" "$out"/bin/${baseName}
++  '';
++
++  postFixup = ''
++    # export parts of the build environment
++    mkdir "$out"/include
++    # until pr #887 is merged and released in faust we need to link the header folders
++    ln -s "${supercollider}"/include/SuperCollider/plugin_interface "$out"/include/plugin_interface
++    ln -s "${supercollider}"/include/SuperCollider/common "$out"/include/common
++    ln -s "${supercollider}"/include/SuperCollider/server "$out"/include/server
++    wrapProgram "$out"/bin/${baseName} \
++      --append-flags "--import-dir ${faust}/share/faust" \
++      --append-flags "--architecture-dir ${faust}/share/faust" \
++      --append-flags "--architecture-dir ${faust}/include" \
++      --append-flags "-p $out" \
++      --prefix PATH : "$PATH"
++  '';
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61947c4afdf0..031812104207 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38161,6 +38161,8 @@ with pkgs;
+ 
+   faust2csound = callPackage ../applications/audio/faust/faust2csound.nix { };
+ 
++  faust2sc = callPackage ../applications/audio/faust/faust2sc.nix { };
++
+   faust2firefox = callPackage ../applications/audio/faust/faust2firefox.nix { };
+ 
+   faust2jack = callPackage ../applications/audio/faust/faust2jack.nix { };
