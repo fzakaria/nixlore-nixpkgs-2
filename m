@@ -1,65 +1,68 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.algaeff: init at 0.2.1
-Date: Sun, 02 Apr 2023 13:53:30 +0000
-Message-ID: <224370.patch.0d7be800f78e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.yuujinchou:_2.0.0_=E2=86=92_4.0.0?=
+Date: Sun, 02 Apr 2023 13:53:31 +0000
+Message-ID: <224370.patch.da8413266703@nixpkgs.nixlore.dev>
 In-Reply-To: <224370@nixpkgs.nixlore.dev>
 References: <224370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224370/commits/0d7be800f78e91a19c7218257885260bb558c097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224370/commits/da8413266703b3b3df1a9ba3014b4d9b907f3836
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/algaeff/default.nix         | 26 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/algaeff/default.nix
+ .../ocaml-modules/yuujinchou/default.nix      | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/algaeff/default.nix b/pkgs/development/ocaml-modules/algaeff/default.nix
-new file mode 100644
-index 000000000000..7877d255a0af
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/algaeff/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildDunePackage
-+, fetchFromGitHub
+diff --git a/pkgs/development/ocaml-modules/yuujinchou/default.nix b/pkgs/development/ocaml-modules/yuujinchou/default.nix
+index 5a78809d9099..5f0c0965b27b 100644
+--- a/pkgs/development/ocaml-modules/yuujinchou/default.nix
++++ b/pkgs/development/ocaml-modules/yuujinchou/default.nix
+@@ -1,24 +1,41 @@
+-{ lib, fetchFromGitHub, buildDunePackage, qcheck-alcotest }:
++{ lib, ocaml, fetchFromGitHub, buildDunePackage
++, algaeff, bwd
++, qcheck-alcotest
 +}:
 +
-+buildDunePackage rec {
-+  pname = "algaeff";
-+  version = "0.2.1";
-+
-+  minimalOCamlVersion = "5.0";
++let params = if lib.versionAtLeast ocaml.version "5.0" then {
++    version = "4.0.0";
++    hash = "sha256-yNLN5bBe4aft9Rl5VHmlOYTlnCdR2NgDWsc3uJHaZy4=";
++    propagatedBuildInputs = [ algaeff bwd ];
++  } else {
++    version = "2.0.0";
++    hash = "sha256:1nhz44cyipy922anzml856532m73nn0g7iwkg79yzhq6yb87109w";
++  }
++; in
+ 
+ buildDunePackage rec {
+   pname = "yuujinchou";
+-  version = "2.0.0";
++  inherit (params) version;
+ 
+   minimalOCamlVersion = "4.12";
 +  duneVersion = "3";
-+
-+  src = fetchFromGitHub {
-+    owner = "RedPRL";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-jpnJhF+LN2ef6QPLcCHxcMg3Fr3GSLOnJkZ9ZUIOrlY=";
-+  };
-+
-+  meta = {
-+    description = "Reusable Effects-Based Components";
-+    homepage = "https://github.com/RedPRL/algaeff";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3f8667af9ae7..bbe5c59e1f48 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -18,6 +18,8 @@ let
  
-     alcotest-mirage = callPackage ../development/ocaml-modules/alcotest/mirage.nix {};
+   src = fetchFromGitHub {
+     owner = "RedPRL";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256:1nhz44cyipy922anzml856532m73nn0g7iwkg79yzhq6yb87109w";
++    inherit (params) hash;
+   };
  
-+    algaeff = callPackage ../development/ocaml-modules/algaeff { };
++  propagatedBuildInputs = params.propagatedBuildInputs or [];
 +
-     alsa = callPackage ../development/ocaml-modules/alsa { };
++
+   doCheck = true;
+   checkInputs = [ qcheck-alcotest ];
  
-     angstrom = callPackage ../development/ocaml-modules/angstrom { };
+   meta = {
+     description = "Name pattern combinators";
+-    inherit (src.meta) homepage;
++    homepage = "https://github.com/RedPRL/yuujinchou";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.vbgl ];
+   };
