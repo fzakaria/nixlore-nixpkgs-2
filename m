@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.ydata-profiling: init at 4.8.3
-Date: Sun, 02 Apr 2023 03:11:01 +0000
-Message-ID: <224144.rc1155231939@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 03:11:26 +0000
+Message-ID: <224144.rc1155231974@nixpkgs.nixlore.dev>
 In-Reply-To: <224144.rc1155107209@nixpkgs.nixlore.dev>
 References: <224144@nixpkgs.nixlore.dev> <224144.rc1155107209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144#discussion_r1155231939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144#discussion_r1155231974
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       --replace "scipy>=1.4.1, <1.10" "scipy"
 > +  '';
 
-Nice, thanks.
+Added this `preBuild`.
