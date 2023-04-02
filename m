@@ -1,49 +1,19 @@
-From: "paulhersch" <paulhersch@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (22.11) openrazer module doesn't make user service available
-Date: Sun, 02 Apr 2023 14:13:11 +0000
-Message-ID: <224371@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ocamlPackages.camomile:_1.0.2_=E2=86=92_2.0.0?=
+Date: Sun, 02 Apr 2023 14:16:45 +0000
+Message-ID: <224318.c1493348237@nixpkgs.nixlore.dev>
+In-Reply-To: <224318@nixpkgs.nixlore.dev>
+References: <224318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224371
-X-GitHub-Login: paulhersch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224318#issuecomment-1493348237
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The service file for the openrazer-daemon.service is created (checked via `ls /nix/store`), but not executed. It can also not be found by `systemctl`.
+So I attempted this last week and the issue is that Camomile 2.0 is quite different from previous versions. The only reason therefore we would add camomile 2 is if anybody is actually using it. I am not currently aware of any packages that require it.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `hardware.openrazer.enable = true` in config
+The discussions do also mention that other users have been frustrated by this. Therefore I think it is best if we think of Camomile 2 as a new library, therefore we currently have no reason to add it.
 
-I really don't know what else could lead to this behaviour
-
-### Expected behavior
-- daemon is started on graphical-session.target
-- i can start, stop, ... the daemon via `systemctl --user ...`
-
-### Additional context
-```
-$ systemctl --user status openrazer-daemon.service
-Unit openrazer-daemon.service could not be found.
-```
-When i manually copy the exec line from the service file that is being created, i can start the daemon (which also indicates that the daemon is not started by sysd, as you would get "unable to lock on the pidfile" otherwise.
-
-~~Please tell me if something like this was fixed some time ago, as i have last updated my systems flake.lock one month ago (updates always take ages due to my network connection).~~
-EDIT: updated to latest 22.11 revision, problem persists
-
-whats weird, is that all other user services that i am aware of seem to be functioning properly, openrazer is the only bad fruit here
-
-### Metadata
-(Flake system, no channels)
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.0, NixOS, 22.11 (Raccoon), 22.11.20230307.a7cc819`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224371
+What we really need are compatability patches for Camomile 1.0 so that we can use it with OCaml 5.
