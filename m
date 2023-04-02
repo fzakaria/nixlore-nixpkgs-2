@@ -1,40 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] execline: 2.9.1.0 -> 2.9.3.0
-Date: Sun, 02 Apr 2023 21:01:00 +0000
-Message-ID: <224398.patch.ede191e75caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] s6: 2.11.2.0 -> 2.11.3.2
+Date: Sun, 02 Apr 2023 21:01:01 +0000
+Message-ID: <224398.patch.5ab7439f74f8@nixpkgs.nixlore.dev>
 In-Reply-To: <224398@nixpkgs.nixlore.dev>
 References: <224398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224398/commits/ede191e75caa7aaeca954daaec00bd2e5157f2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224398/commits/5ab7439f74f80bd65eace37a24d624916a7b8cc8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/execline/default.nix | 4 ++--
+ pkgs/development/skaware-packages/s6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-index 204e305041af..c57db9240155 100644
---- a/pkgs/development/skaware-packages/execline/default.nix
-+++ b/pkgs/development/skaware-packages/execline/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/skaware-packages/s6/default.nix b/pkgs/development/skaware-packages/s6/default.nix
+index 9116ec67b77d..35d90086ad16 100644
+--- a/pkgs/development/skaware-packages/s6/default.nix
++++ b/pkgs/development/skaware-packages/s6/default.nix
+@@ -4,8 +4,8 @@ with skawarePackages;
  
- with skawarePackages;
- let
--  version = "2.9.1.0";
-+  version = "2.9.3.0";
+ buildPackage {
+   pname = "s6";
+-  version = "2.11.2.0";
+-  sha256 = "n7Q2kOYBjZRzO03BjMaSbwJFRQik3YYGDJtLnSDcgDc=";
++  version = "2.11.3.2";
++  sha256 = "fBYTitLw/74O0q6N0M7K2p98eH7dM6aQhNIZEQaT33Q=";
  
-   # Maintainer of manpages uses following versioning scheme: for every
-   # upstream $version he tags manpages release as ${version}.1, and,
-@@ -19,7 +19,7 @@ in buildPackage {
-   inherit version;
- 
-   pname = "execline";
--  sha256 = "tdaOAh+gxGeQidJlEQpsgfTswUEGe/aG3MtL/QYcBAQ=";
-+  sha256 = "yAJ/pwki0RfN7ozCDSd+ONA/2WDm0TbYzsMmA9TsI40=";
- 
-   description = "A small scripting language, to be used in place of a shell in non-interactive scripts";
+   description = "skarnet.org's small & secure supervision software suite";
  
