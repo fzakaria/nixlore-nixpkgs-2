@@ -1,27 +1,15 @@
-From: "vsharathchandra" <vsharathchandra@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/druid: init module and package
-Date: Sat, 01 Apr 2023 17:38:55 +0000
-Message-ID: <219942.rc1155147632@nixpkgs.nixlore.dev>
-In-Reply-To: <219942.rc1139818015@nixpkgs.nixlore.dev>
-References: <219942@nixpkgs.nixlore.dev> <219942.rc1139818015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: init at 1.0.1
+Date: Sun, 02 Apr 2023 06:33:07 +0000
+Message-ID: <219987.merged.1680417187@nixpkgs.nixlore.dev>
+In-Reply-To: <219987@nixpkgs.nixlore.dev>
+References: <219987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219942#discussion_r1155147632
-X-GitHub-Login: vsharathchandra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219987
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/druid/with_hdfs.nix b/nixos/tests/druid/with_hdfs.nix
-> @@ -0,0 +1,277 @@
-> [...]
-> +overlord.wait_for_open_port(8090)
-> +historical.wait_for_open_port(8083)
-> +mm.wait_for_open_port(8091)
-> +
-> +
-> +
-> +coordinator.succeed("curl -X 'POST' -H 'Content-Type:application/json' -d @${pkgs.druid}/quickstart/tutorial/wikipedia-index.json http://localhost:9091/druid/indexer/v1/task")
-> +coordinator.wait_until_succeeds("curl http://coordinator:9091/druid/coordinator/v1/metadata/datasources | grep  'wikipedia'")
-
-used broker node instead of coordinator
+Merged into master as 78d19be60e0f05b7b6660b0cd809eb1259c7dfb9.
