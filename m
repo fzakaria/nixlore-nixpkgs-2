@@ -1,16 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "ngotchac" <ngotchac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Sun, 02 Apr 2023 13:33:35 +0000
-Message-ID: <221229.c1493334852@nixpkgs.nixlore.dev>
-In-Reply-To: <221229@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev>
+Subject: Re: vaapi failure for amdgpu
+Date: Sun, 02 Apr 2023 14:56:33 +0000
+Message-ID: <221535.c1493364421@nixpkgs.nixlore.dev>
+In-Reply-To: <221535@nixpkgs.nixlore.dev>
+References: <221535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#issuecomment-1493334852
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221535#issuecomment-1493364421
+X-GitHub-Login: ngotchac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened https://github.com/NixOS/nixpkgs/pull/224366 for ankisyncd rust package update (addition) and service update
-(I wouldn't hold this back for the server side; won't be using the client on nixos so no real opinion but this LGTM at this point)
+Actually, never mind, I had a somewhat corrupted video file. I just tried out with a couple of different encodings (h264, hevc, av1) via mpv and Firefox, and it all works fine!
