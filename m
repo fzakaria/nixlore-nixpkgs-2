@@ -1,27 +1,31 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Sun, 02 Apr 2023 18:21:56 +0000
-Message-ID: <221775.rc1155354664@nixpkgs.nixlore.dev>
-In-Reply-To: <221775.rc1142805620@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev> <221775.rc1142805620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: init at unstable-2023-03-16
+Date: Sun, 02 Apr 2023 18:24:40 +0000
+Message-ID: <221649.rc1155355156@nixpkgs.nixlore.dev>
+In-Reply-To: <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
+References: <221649@nixpkgs.nixlore.dev> <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1155354664
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221649#discussion_r1155355156
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -8,8 +8,14 @@
-> [...]
-> +, python
-> +, ocl-icd
-> +, opencl-headers
-> +, boost
-> +, gpuSupport ? true
->  }:
->  
-> +with lib;
+> diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Should I update this PR, or is it fine?
+```suggestion
+{ lib
+, stdenvNoCC
+, fetchFromGitHub
+}:
+
+stdenvNoCC.mkDerivation rec {
+```
