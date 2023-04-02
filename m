@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cbergqvist" <cbergqvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] celluloid: 0.24 -> 0.25
-Date: Sun, 02 Apr 2023 07:23:14 +0000
-Message-ID: <224328.patch.36b1a097ad78@nixpkgs.nixlore.dev>
-In-Reply-To: <224328@nixpkgs.nixlore.dev>
-References: <224328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Avoid deprecated GNOME Bugzilla server
+Date: Sun, 02 Apr 2023 07:33:48 +0000
+Message-ID: <224329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224328/commits/36b1a097ad788d30dad30806422c27caea4e3bbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224329
+X-GitHub-Login: cbergqvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/celluloid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
-index 90993a91e45f..1248fec027d2 100644
---- a/pkgs/applications/video/celluloid/default.nix
-+++ b/pkgs/applications/video/celluloid/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "celluloid";
--  version = "0.24";
-+  version = "0.25";
- 
-   src = fetchFromGitHub {
-     owner = "celluloid-player";
-     repo = "celluloid";
-     rev = "v${version}";
--    hash = "sha256-8Y/dCeoS29R1UHwmLOp0d+JNNC4JH5pLpiqfBZU+kLI=";
-+    hash = "sha256-GCRpcC/olMUbMG2fadNcXTKF/Zl0+GY2+eSRLQhnWxI=";
-   };
- 
-   nativeBuildInputs = [
+Follow up to #222218. Instead of just adopting to the changed behavior of the GNOME Bugzilla turning on compression for patches, store patches locally in the nixpkgs repo in anticipation of the Bugzilla server some time going offline. (Also removes one patch which should no longer be needed, 416bb5e, **not sure why applying the patch was not failing** as the target code had changed).
+
+Did **not test** GTK2/Darwin. FreeCiv uses GTK3 nowadays.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224329
+base-commit: 1cd2bb9162901c658259ba5ab67c9098e2333d24
