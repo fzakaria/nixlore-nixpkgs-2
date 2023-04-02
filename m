@@ -1,42 +1,55 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.{bwd,_yuujinchou}:_2.0.0_=E2=86=92_4.?= =?utf-8?q?0.0?=
-Date: Sun, 02 Apr 2023 13:53:28 +0000
-Message-ID: <224370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.bwd:_2.0.0_=E2=86=92_4.0.0?=
+Date: Sun, 02 Apr 2023 13:53:29 +0000
+Message-ID: <224370.patch.c7117a1e1928@nixpkgs.nixlore.dev>
+In-Reply-To: <224370@nixpkgs.nixlore.dev>
+References: <224370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224370/commits/c7117a1e192836afed90f424f38ed00591d26c4f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for OCaml 5.0
-
-Note that tests currently fail to execute with OCaml 5.0. Waiting for a proper fix to `qcheck` (PR in preparation), a workaround is to add `findlib` to the `checkInputs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224370
-base-commit: 76e68b8a3b14c947b85bc2a42d3acd0c38f4f796
+ pkgs/development/ocaml-modules/bwd/default.nix    | 5 +++--
+ pkgs/development/ocaml-modules/cooltt/default.nix | 2 ++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/bwd/default.nix b/pkgs/development/ocaml-modules/bwd/default.nix
+index aa762502a598..bff1de9bc865 100644
+--- a/pkgs/development/ocaml-modules/bwd/default.nix
++++ b/pkgs/development/ocaml-modules/bwd/default.nix
+@@ -2,15 +2,16 @@
+ 
+ buildDunePackage rec {
+   pname = "bwd";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   minimalOCamlVersion = "4.12";
++  duneVersion = "3";
+ 
+   src = fetchFromGitHub {
+     owner = "RedPRL";
+     repo = "ocaml-bwd";
+     rev = version;
+-    sha256 = "sha256:0zgi8an53z6wr6nzz0zlmhx19zhqy1w2vfy1sq3sikjwh74jjq60";
++    hash = "sha256-ucXOBjD1behL2h8CZv64xtRjCPkajZic7G1oxxDmEXY=";
+   };
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
+index 837a06a2fdee..b19e01ceb345 100644
+--- a/pkgs/development/ocaml-modules/cooltt/default.nix
++++ b/pkgs/development/ocaml-modules/cooltt/default.nix
+@@ -49,6 +49,8 @@ let
+       sha256 = "sha256:1xb754fha4s0bgjfqjxzqljvalmkfdwdn5y4ycsp51wiah235bsy";
+     };
+ 
++    duneVersion = "3";
++
+     propagatedBuildInputs = [ bwd ];
+ 
+     doCheck = true;
