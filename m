@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: init at unstable-2023-03-16
-Date: Sun, 02 Apr 2023 21:19:20 +0000
-Message-ID: <221649.r1368142612@nixpkgs.nixlore.dev>
-In-Reply-To: <221649@nixpkgs.nixlore.dev>
-References: <221649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add maxHistoryLength
+Date: Sun, 02 Apr 2023 22:31:36 +0000
+Message-ID: <221849.merged.1680474696@nixpkgs.nixlore.dev>
+In-Reply-To: <221849@nixpkgs.nixlore.dev>
+References: <221849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221649#pullrequestreview-1368142612
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221849
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 6f62b499cf23593bf0b6eb6957926f6202b4002e.
