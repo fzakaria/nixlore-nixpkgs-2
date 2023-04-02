@@ -1,35 +1,28 @@
-From: "MordragT" <MordragT@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: c++ not working in mkShell with spaces in paths
-Date: Sat, 01 Apr 2023 11:10:37 +0000
-Message-ID: <177952.c1492940477@nixpkgs.nixlore.dev>
-In-Reply-To: <177952@nixpkgs.nixlore.dev>
-References: <177952@nixpkgs.nixlore.dev>
+Subject: Re: Beat singularity-tools up to shape
+Date: Sun, 02 Apr 2023 11:01:49 +0000
+Message-ID: <177908.c1493299615@nixpkgs.nixlore.dev>
+In-Reply-To: <177908@nixpkgs.nixlore.dev>
+References: <177908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-1492940477
-X-GitHub-Login: MordragT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1493299615
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing, thank you.
-So here is the repo https://github.com/MordragT/nix-ld-flags 
-When I try to build the project with `nix build` an error message shows,
-which pretty much explains why it isn't working:
+_I'm sorry for the long absence, my priorities had shifted somewhat_
 
-```
-error: store path 'pbb8kcjyaw50p10pdpi0y550wfwj45xg-Mathematische Algorithmen' contains illegal character ' '
-```
+@dmadisetti On the high-level I've exactly one pain-point, and that is an unsolved (underinvested) use-case:
 
-I don't know why in my other repository this is working, I will have to investigate that.
-But `nix develop` is working flawlessly.
-When trying to build the project with `cargo build` the linking fails, as the ' ' is used for separation:
+- [ ] I want to use singularity to bind-mount `/nix/store` on a cluster that doesn't support user namespaces nor overlayfs, but has a setuid singularity binary
+- [ ] I want to ship a pre-built Nix in a singularity image
+- [ ] I want to be able to build that image using Nix, e.g. via `singularity-tools.buildImage`
 
-```
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Systems: No such file or directory
-          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Engineering/Mathematische: No such file or directory
-          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Algorithmen/outputs/out/lib64: No such file or directory
-          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Systems: No such file or directory
-          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Engineering/Mathematische: No such file or directory
-          /nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: cannot find Algorithmen/outputs/out/lib: No such file or directory
-```
+I think I might give this a shot again. The issues I had were:
+- [ ] As I said, cluster's singularity installation doesn't come with `--overlay` enabled, so I have to use `--bind`
+- [ ] Using `--bind /tmp/blah:/nix/store` hides the container's `/nix/store` -> `singularity run` fails unable to locate the sym-linked `sh` and such.
+- [ ] Because `singularity-tools.buildImage` doesn't give user full control over `contents`,  I cannot easily replace the whole thing with static coreutils and a static Nix
+
+Shouldn't be hard to alleviate
