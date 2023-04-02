@@ -1,17 +1,19 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mu: 1.8.14 -> 1.10.3
-Date: Sun, 02 Apr 2023 09:24:14 +0000
-Message-ID: <223229.c1493277184@nixpkgs.nixlore.dev>
-In-Reply-To: <223229@nixpkgs.nixlore.dev>
-References: <223229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update jetbrains IDEs
+Date: Sun, 02 Apr 2023 09:38:15 +0000
+Message-ID: <223149.c1493280090@nixpkgs.nixlore.dev>
+In-Reply-To: <223149@nixpkgs.nixlore.dev>
+References: <223149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223229#issuecomment-1493277184
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223149#issuecomment-1493280090
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I noticed that the VERSION of info manual is not correct.
+@SuperSandro2000 I fixed the commit message.
 
-Fixed this in my latest commit. In https://github.com/NixOS/nixpkgs/commit/0e1a1748f4ad the texinfo version was set to texinfo 4 to (apparently) fix the build, but this was never removed as time went on.
+@fabianhjr Yes, this package has not the best commit messages. I guess this is because it is not a single product, but multiple ones. Hence, it is not always easy to find a good commit message. In this case most of the products switched from 2022.3 to 2023.1 (as Jetbrains - the company - follows a quarterly release cycle), but goland went from 2022.3.3 to 2022.3.4.. It would be easier if we create one PR per product, but that would lead to a lot of new PRs.
+
+@SuperSandro2000 @fabianhjr Would a commit message `jetbrains: update` (without version number) be ok?
