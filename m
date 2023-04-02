@@ -1,32 +1,30 @@
-From: "Dmitry Bogatov" <kaction@disroot.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/interpreters/lua-5/interpreter.nix
-Date: Sun, 02 Apr 2023 00:33:38 +0000
-Message-ID: <224295.patch.496a143d8470@nixpkgs.nixlore.dev>
-In-Reply-To: <224295@nixpkgs.nixlore.dev>
-References: <224295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monica: init at 4.0.0 & nixos-module
+Date: Sun, 02 Apr 2023 00:39:58 +0000
+Message-ID: <224212.rc1155218017@nixpkgs.nixlore.dev>
+In-Reply-To: <224212.patch.33a7f368b40c@nixpkgs.nixlore.dev>
+References: <224212@nixpkgs.nixlore.dev> <224212.patch.33a7f368b40c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224295/commits/496a143d847070dbda8d4233759401f841c5e4ce
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224212#discussion_r1155218017
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/interpreters/lua-5/interpreter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/monica.nix b/nixos/modules/services/web-apps/monica.nix
+> @@ -0,0 +1,470 @@
+> [...]
+> +        The hostname to serve monica on.
+> +      '';
+> +    };
+> +
+> +    appURL = mkOption {
+> +      description = lib.mdDoc ''
+> +        The root URL that you want to host monica on. All URLs in monica will be generated using this value.
+> +        If you change this in the future you may need to run a command to update stored URLs in the database. Command example: `php artisan monica:update-url https://old.example.com https://new.example.com`
 
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index 0746554fdbf5..0dfb5808eac3 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -135,7 +135,7 @@ stdenv.mkDerivation rec {
-     ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua${lib.replaceStrings [ "." ] [ "" ] luaversion}.pc"
- 
-     # Make documentation outputs of different versions co-installable.
--    mv $out/share/doc/lua $out/share/doc/lua-$version
-+    mv $out/share/doc/lua $out/share/doc/lua-${version}
-   '';
- 
-   # copied from python
+```suggestion
+        If you change this in the future you may need to run a command to update stored URLs in the database.
+        Command example: <code>php artisan monica:update-url https://old.example.com https://new.example.com</code>
+```
