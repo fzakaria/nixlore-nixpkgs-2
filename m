@@ -1,32 +1,15 @@
-From: "Xuanwo" <github@xuanwo.io>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/vector/default.nix
-Date: Sun, 02 Apr 2023 01:24:47 +0000
-Message-ID: <224300.patch.da9900671734@nixpkgs.nixlore.dev>
-In-Reply-To: <224300@nixpkgs.nixlore.dev>
-References: <224300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar-archive-plugin: 0.5.0 -> 0.5.1
+Date: Sun, 02 Apr 2023 02:02:03 +0000
+Message-ID: <224165.merged.1680400923@nixpkgs.nixlore.dev>
+In-Reply-To: <224165@nixpkgs.nixlore.dev>
+References: <224165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224300/commits/da9900671734c2af886d86820c891f9b3b3f339d
-X-GitHub-Login: Xuanwo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224165
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
----
- pkgs/tools/misc/vector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 102a44d803da..94758156e392 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -118,7 +118,7 @@ rustPlatform.buildRustPackage {
-   };
- 
-   meta = with lib; {
--    description = "A high-performance observability data pipeline.";
-+    description = "A high-performance observability data pipeline";
-     homepage = "https://github.com/vectordotdev/vector";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ thoughtpolice happysalada ];
+Merged into master as 6d6ae6ee5bcc9443a8b9cedd578039e1a3115968.
