@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dex-oidc: 2.35.3 -> 2.36.0
-Date: Sun, 02 Apr 2023 09:03:09 +0000
-Message-ID: <224344.patch.1b3f8f6b9c98@nixpkgs.nixlore.dev>
-In-Reply-To: <224344@nixpkgs.nixlore.dev>
-References: <224344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slic3r: fix slic3r for non-gnome users
+Date: Sun, 02 Apr 2023 09:08:49 +0000
+Message-ID: <224331.c1493273626@nixpkgs.nixlore.dev>
+In-Reply-To: <224331@nixpkgs.nixlore.dev>
+References: <224331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224344/commits/1b3f8f6b9c98065d8ef47f52302db6a3902fa541
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224331#issuecomment-1493273626
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+![works badge](https://cdn.jsdelivr.net/gh/nikku/works-on-my-machine@v0.2.0/badge.svg)
 
-diff --git a/pkgs/servers/dex/default.nix b/pkgs/servers/dex/default.nix
-index 3c82f71c09a2..01d71f73a6c9 100644
---- a/pkgs/servers/dex/default.nix
-+++ b/pkgs/servers/dex/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dex";
--  version = "2.35.3";
-+  version = "2.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "dexidp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sYEdlEEpO0JDPHuGC457IPUcpp5PO2BLX/Gvd/vJvWQ=";
-+    sha256 = "sha256-EIkK+X08FJKTFU4V19cGSH1yGesUfS7AibQ3zGUFyWI=";
-   };
- 
--  vendorSha256 = "sha256-2rg99+Zv+Lj6udhld0BwFrpVsyGC0IfX5Xqc7dRN13o=";
-+  vendorHash = "sha256-Rsz7UnBlZdPRTrq3nfFaSVwok8wLDtd6aT1sEK+++vg=";
- 
-   subPackages = [
-     "cmd/dex"
+
+Before this PR: There are a lot of `Pango-CRITICAL **: 17:06:30.828: pango_font_description_set_size: assertion 'size >= 0' failed` logs. Trying to open a file crashes it immediately `Lib-GIO-ERROR **: 17:07:13.509: No GSettings schemas are installed on the system`.
+
+After this PR: No any error logs, and open a file does not crash it.
