@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt-retrieval-plugin: init module
-Date: Sun, 02 Apr 2023 13:24:36 +0000
-Message-ID: <224288.c1493331595@nixpkgs.nixlore.dev>
-In-Reply-To: <224288@nixpkgs.nixlore.dev>
-References: <224288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: check NixOS/Nixpkgs manual builds for PRs to stable
+Date: Sun, 02 Apr 2023 13:24:49 +0000
+Message-ID: <224148.c1493331639@nixpkgs.nixlore.dev>
+In-Reply-To: <224148@nixpkgs.nixlore.dev>
+References: <224148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224288#issuecomment-1493331595
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224148#issuecomment-1493331639
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to merge this for now as I don't expect there will be much interest on this. I hope at some point we find some solutions to the problems I've outlined in this PR. I'm available any time for any improvements.
+> People see it on their manual backport PRs and expect the same thing on the automated PRs.
+
+(As another side note, but I expected it for all non-automated PRs so it is surprising behavior regardless of whether or not it happens for automated PRs)
