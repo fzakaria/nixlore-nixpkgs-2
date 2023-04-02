@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_terraform-providers.ct:_0.11.0_=E2=86=92_0.12.0?=
-Date: Sun, 02 Apr 2023 03:09:33 +0000
-Message-ID: <224308.patch.9503ec24bc53@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_terraform-providers.fastly:_4.1.2_=E2=86=92_4.2.0?=
+Date: Sun, 02 Apr 2023 03:09:34 +0000
+Message-ID: <224308.patch.db8ba5352044@nixpkgs.nixlore.dev>
 In-Reply-To: <224308@nixpkgs.nixlore.dev>
 References: <224308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224308/commits/9503ec24bc53e4fb735c8913e3250879dbc33d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224308/commits/db8ba53520444a6b3cd451b99f1f9309f397c208
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f2b946792afc..87acbe38b730 100644
+index 87acbe38b730..66ec78fb4eb9 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -274,13 +274,13 @@
-     "vendorHash": "sha256-v1RHxXYTvpyWzyph6qg3GW75OPYc5qYQ/yyDI8WkbNc="
+@@ -382,11 +382,11 @@
+     "vendorHash": "sha256-E1gzdES/YVxQq2J47E2zosvud2C/ViBeQ8+RfNHMBAg="
    },
-   "ct": {
--    "hash": "sha256-poEyXP6VfKYKuTCxQxkiWBuc7/1S2J7RolrrPb6nvUI=",
-+    "hash": "sha256-NuspY7hvnEo7IAUa1ixv8CzdWo39vEDh3HOvy+A0XjY=",
-     "homepage": "https://registry.terraform.io/providers/poseidon/ct",
-     "owner": "poseidon",
-     "repo": "terraform-provider-ct",
--    "rev": "v0.11.0",
-+    "rev": "v0.12.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-QlmVrcC1ctjAHOd7qsqc9gpqttKplEy4hlT++cFUZfM="
-+    "vendorHash": "sha256-cDt7eC1GjGnvFLelAi3sF6XjP0QQi9eWW6iHroYZ4pA="
+   "fastly": {
+-    "hash": "sha256-hJHErQ8vDY9c1uaqiLYdxBns3U3XvAGKsobH8fit4HI=",
++    "hash": "sha256-YKF4aW+K5JffPd5b3Kh540ml0uc9q5WSvcNgj9g6/Bk=",
+     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
+     "owner": "fastly",
+     "repo": "terraform-provider-fastly",
+-    "rev": "v4.1.2",
++    "rev": "v4.2.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },
-   "datadog": {
-     "hash": "sha256-rbBLyCxGB1W7VCPs1f/7PQnyvdWo+uhze6p4cucdEG0=",
