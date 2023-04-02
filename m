@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Sun, 02 Apr 2023 00:03:03 +0000
-Message-ID: <221775.rc1155215298@nixpkgs.nixlore.dev>
-In-Reply-To: <221775.rc1142805620@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev> <221775.rc1142805620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Sun, 02 Apr 2023 00:03:48 +0000
+Message-ID: <221862.rc1155215370@nixpkgs.nixlore.dev>
+In-Reply-To: <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev> <221862.patch.aa4cf231c4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1155215298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1155215370
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -8,8 +8,14 @@
+> diff --git a/pkgs/applications/editors/pulsar/update.mjs b/pkgs/applications/editors/pulsar/update.mjs
+> @@ -0,0 +1,84 @@
 > [...]
-> +, python
-> +, ocl-icd
-> +, opencl-headers
-> +, boost
-> +, gpuSupport ? true
->  }:
->  
-> +with lib;
+> +    return exec(`nix-prefetch-url --unpack ${url}`). // --unpack is needed to get the hash of the decompressed tarball
+> +        then(({ stdout, _ }) => stdout.trim()). // stdout is the hash of the decompressed tarball
+> +        then((stdout) => exec(`nix --experimental-features nix-command hash to-sri --type sha256 "${stdout}"`)). // Convert the hash to SRI format
+> +        then(({ stdout, _ }) => stdout.trim()) // stdout is the SRI hash
+> +}
+> +
+> +async function getSha256Sums(newVersion) {
+> +    // Upstream provides a file with the hashes of the files, but it's not in the SRI format, and it refers to the compressed tarball
 
-Please do not add new with's over the entire file as we are actively removing them from ``pkgs/``.
+note that fetchurl can be used as a source aswell and it will be unpacked as needed
