@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/regreet: init
-Date: Sun, 02 Apr 2023 20:23:44 +0000
-Message-ID: <221075.c1493432158@nixpkgs.nixlore.dev>
-In-Reply-To: <221075@nixpkgs.nixlore.dev>
-References: <221075@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: segmentation fault (core dumped)
+Date: Sun, 02 Apr 2023 23:23:20 +0000
+Message-ID: <221346.c1493465713@nixpkgs.nixlore.dev>
+In-Reply-To: <221346@nixpkgs.nixlore.dev>
+References: <221346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221075#issuecomment-1493432158
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221346#issuecomment-1493465713
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> Adding `ibt=off` to the kernel parameters as suggested here https://wiki.archlinux.org/title/VirtualBox#Freeze_during_virtual_machine_startup_with_11th_generation_Intel_CPU seems to work around it for me.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-221075-to-release-22.11 origin/release-22.11
-cd .worktree/backport-221075-to-release-22.11
-git checkout -b backport-221075-to-release-22.11
-ancref=$(git merge-base 31254120db53fe07d9f1f05fa8ff41af8feaac03 692c28ec10f0ddbf043d6c70720a62e7293d4833)
-git cherry-pick -x $ancref..692c28ec10f0ddbf043d6c70720a62e7293d4833
-```
+Interesting. This does not change anything for me. Can you start a VM with Audio Driver set to ALSA Audio ?
+
+AFAIK the version 530 of Nvidia driver is supposed to solve the ibt  issue
