@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Corristo" <Corristo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
-Date: Sun, 02 Apr 2023 08:06:15 +0000
-Message-ID: <221974.c1493260765@nixpkgs.nixlore.dev>
-In-Reply-To: <221974@nixpkgs.nixlore.dev>
-References: <221974@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop is broken on Wayland
+Date: Sun, 02 Apr 2023 22:39:55 +0000
+Message-ID: <222043.c1493457041@nixpkgs.nixlore.dev>
+In-Reply-To: <222043@nixpkgs.nixlore.dev>
+References: <222043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1493260765
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222043#issuecomment-1493457041
+X-GitHub-Login: Corristo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've fixed this locally by using the following overlay:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2019
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      signal-desktop = super.signal-desktop.overrideAttrs (old: {
+        preFixup = old.preFixup + ''
+          gappsWrapperArgs+=(
+            --add-flags "--enable-features=UseOzonePlatform"
+            --add-flags "--ozone-platform=wayland"
+          )
+        '';
+      });
+    })
+  ];
+```
