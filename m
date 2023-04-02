@@ -1,19 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 13.0.1 -> 14.0.0
-Date: Sun, 02 Apr 2023 19:47:23 +0000
-Message-ID: <224264.c1493424700@nixpkgs.nixlore.dev>
-In-Reply-To: <224264@nixpkgs.nixlore.dev>
-References: <224264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferium: 4.3.4 -> 4.4.0
+Date: Sun, 02 Apr 2023 19:48:56 +0000
+Message-ID: <224386.c1493424994@nixpkgs.nixlore.dev>
+In-Reply-To: <224386@nixpkgs.nixlore.dev>
+References: <224386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224264#issuecomment-1493424700
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224386#issuecomment-1493424994
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ci is failing the darwin build on some hash mismatch https://github.com/NixOS/nixpkgs/pull/224264/checks?check_run_id=12451154469 . The different hash is the cargoHash, could it be that the dependencies are different on darwin and on linux ?
+Result of `nixpkgs-review pr 224386` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@figsoda I'm not sure what he is talking about, I'm running atuin on darwin and don't have a problem. I'm on x86_64.
+  1 package built:
 
-this release adds support for nushell, should we add it to the `gen-completions` script ?
+- ferium
