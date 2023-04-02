@@ -1,27 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codon: init at 0.15.5
-Date: Sun, 02 Apr 2023 08:12:32 +0000
-Message-ID: <224257.rc1155263671@nixpkgs.nixlore.dev>
-In-Reply-To: <224257.rc1155193323@nixpkgs.nixlore.dev>
-References: <224257@nixpkgs.nixlore.dev> <224257.rc1155193323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.23 -> 0.7.2
+Date: Sun, 02 Apr 2023 08:13:27 +0000
+Message-ID: <224335.c1493262038@nixpkgs.nixlore.dev>
+In-Reply-To: <224335@nixpkgs.nixlore.dev>
+References: <224335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224257#discussion_r1155263671
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224335#issuecomment-1493262038
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/codon/default.nix b/pkgs/development/compilers/codon/default.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +
-> +  patches = [
-> +    # Without the hash, CMake will try to replace the `.zip` file
-> +    ./Add-a-hash-to-the-googletest-binary.patch
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    clang_15
-
-Changed it to inherit `stdenv` and `lld` from `llvmPackages_latest`.
+Please follow the commit message guidelines in CONTRIBUTING.md.
