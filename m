@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clash-meta: 1.14.2 -> 1.14.3
-Date: Sun, 02 Apr 2023 02:24:45 +0000
-Message-ID: <224302.patch.6f6e74d25553@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clash-meta: fix clash
+Date: Sun, 02 Apr 2023 02:24:46 +0000
+Message-ID: <224302.patch.502b08d315e6@nixpkgs.nixlore.dev>
 In-Reply-To: <224302@nixpkgs.nixlore.dev>
 References: <224302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224302/commits/6f6e74d2555372a6d2f722503c1a8bd8add152c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224302/commits/502b08d315e671001244b7f440428868eedb76b6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/clash-meta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/clash-meta/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
-index e4f2e8399ff5..191f86b1eeed 100644
+index 191f86b1eeed..803c9203a318 100644
 --- a/pkgs/tools/networking/clash-meta/default.nix
 +++ b/pkgs/tools/networking/clash-meta/default.nix
-@@ -4,16 +4,16 @@
- }:
- buildGoModule rec {
-   pname = "clash-meta";
--  version = "1.14.2";
-+  version = "1.14.3";
- 
-   src = fetchFromGitHub {
+@@ -10,7 +10,11 @@ buildGoModule rec {
      owner = "MetaCubeX";
      repo = "Clash.Meta";
      rev = "v${version}";
--    sha256 = "sha256-sn+0TNXCK4af4zfkf09hLsFkuvkcyjhwh35kKo993FQ=";
-+    sha256 = "sha256-FGmUzv9Ae2dn6vqlAXcpM5xs1K8P4tGn5tchl7N2rqg=";
+-    sha256 = "sha256-FGmUzv9Ae2dn6vqlAXcpM5xs1K8P4tGn5tchl7N2rqg=";
++    # macOS has a case-insensitive filesystem, so these two can be the same file
++    postFetch = ''
++      rm -f $out/.github/workflows/{Delete,delete}.yml
++    '';
++    hash = "sha256-HITuxnzzyHBJ3PlXHYR0M1r3x70AtwzAp1hQ6pX16Bo=";
    };
  
--  vendorHash = "sha256-3j+5fF57eu7JJd3rnrWYwuWDivycUkUTTzptYaK3G/Q=";
-+  vendorHash = "sha256-D6b0U04wwDUzeIu3//E10YehohTzvyHWtK5Yzf3xrAI=";
- 
-   # Do not build testing suit
-   excludedPackages = [ "./test" ];
+   vendorHash = "sha256-D6b0U04wwDUzeIu3//E10YehohTzvyHWtK5Yzf3xrAI=";
