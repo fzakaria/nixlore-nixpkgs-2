@@ -1,28 +1,19 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Beat singularity-tools up to shape
-Date: Sun, 02 Apr 2023 11:01:49 +0000
-Message-ID: <177908.c1493299615@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 11:09:27 +0000
+Message-ID: <177908.c1493301351@nixpkgs.nixlore.dev>
 In-Reply-To: <177908@nixpkgs.nixlore.dev>
 References: <177908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1493299615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1493301351
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I'm sorry for the long absence, my priorities had shifted somewhat_
+This now suggests another point, that we maybe want a `buildImage` that is extendable and overridable, including the possibility to override the default `contents`. One direction could be `makeOverride`, and I think there's a similar effort being undertaken for `dockerTools`:  https://github.com/NixOS/nixpkgs/pull/208944
 
-@dmadisetti On the high-level I've exactly one pain-point, and that is an unsolved (underinvested) use-case:
+Another possibility is the module system with support for `mkMerge`/`mkForce` etc, similar to NixOS. This could also be a viable approach to re-implement the upstream's "definition" files in pure Nix, so as to achieve a declarative interface to `buildImage`.
 
-- [ ] I want to use singularity to bind-mount `/nix/store` on a cluster that doesn't support user namespaces nor overlayfs, but has a setuid singularity binary
-- [ ] I want to ship a pre-built Nix in a singularity image
-- [ ] I want to be able to build that image using Nix, e.g. via `singularity-tools.buildImage`
-
-I think I might give this a shot again. The issues I had were:
-- [ ] As I said, cluster's singularity installation doesn't come with `--overlay` enabled, so I have to use `--bind`
-- [ ] Using `--bind /tmp/blah:/nix/store` hides the container's `/nix/store` -> `singularity run` fails unable to locate the sym-linked `sh` and such.
-- [ ] Because `singularity-tools.buildImage` doesn't give user full control over `contents`,  I cannot easily replace the whole thing with static coreutils and a static Nix
-
-Shouldn't be hard to alleviate
+@ShamrockLee, `settings` approach sounds great, I think this should feel very native in Nixpkgs. Has your work gone into any PRs yet?
