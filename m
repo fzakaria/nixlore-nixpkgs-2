@@ -1,23 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordo: init at unstable-2023-04-07
-Date: Tue, 28 Mar 2023 13:37:11 +0000
-Message-ID: <210667.c1486905115@nixpkgs.nixlore.dev>
-In-Reply-To: <210667@nixpkgs.nixlore.dev>
-References: <210667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocollage: init at 1.4.5
+Date: Sun, 02 Apr 2023 08:24:51 +0000
+Message-ID: <210567.c1493264276@nixpkgs.nixlore.dev>
+In-Reply-To: <210567@nixpkgs.nixlore.dev>
+References: <210567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210667#issuecomment-1486905115
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210567#issuecomment-1493264276
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * I bumped it up to a more recent version and added the unstable updater. Thank you lilyinstarlight for the guidance and advice
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-So I think I didn't notice it was a Go module when I said that, you actually need to use nix-update (instead of `unstableGitUpdater`) so that the vendorHash gets updated too:
-
-```
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version=branch" ];
-  };
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2020
