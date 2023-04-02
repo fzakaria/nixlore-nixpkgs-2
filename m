@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "the-argus" <the-argus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.11.0 -> 2.12.0
-Date: Sun, 02 Apr 2023 02:33:38 +0000
-Message-ID: <220245.merged.1680402818@nixpkgs.nixlore.dev>
-In-Reply-To: <220245@nixpkgs.nixlore.dev>
-References: <220245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
+Date: Sun, 02 Apr 2023 16:42:13 +0000
+Message-ID: <220515.r1368112291@nixpkgs.nixlore.dev>
+In-Reply-To: <220515@nixpkgs.nixlore.dev>
+References: <220515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220245
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#pullrequestreview-1368112291
+X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72c492abb0fc0f70951b4086d1b447f1bac5300b.
+Approved.
+
+Looks good- maybe rebase the last two commits together?
+
+Reviewed-by: the-argus <the-argus@users.noreply.github.com>
