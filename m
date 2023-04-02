@@ -1,12 +1,12 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Budgie Desktop
-Date: Sun, 02 Apr 2023 13:30:49 +0000
-Message-ID: <216737.rc1155312754@nixpkgs.nixlore.dev>
-In-Reply-To: <216737.patch.ce6f0af95432@nixpkgs.nixlore.dev>
-References: <216737@nixpkgs.nixlore.dev> <216737.patch.ce6f0af95432@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2023 13:37:32 +0000
+Message-ID: <216737.rc1155313802@nixpkgs.nixlore.dev>
+In-Reply-To: <216737.rc1155312754@nixpkgs.nixlore.dev>
+References: <216737@nixpkgs.nixlore.dev> <216737.rc1155312754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1155312754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1155313802
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          machine.wait_until_succeeds("pgrep budgie-wm")
 > +          machine.wait_for_window("budgie-wm")
 
-Hmmm, this step (actually grepping for `budgie-wm` in `xwininfo -root -tree`) fails when rebased to the GNOME 44 branch but the VM starts and seems to work. By using mutter 43 the test runs fine.
-
-Is this expected? 
-
-![](https://user-images.githubusercontent.com/20080233/229355645-57f5f710-a6b0-4f79-838a-35a66ddd3f55.png)
+(Commits used for testing: https://github.com/bobby285271/nixpkgs/commits/budgie-mutter-44, there is an unrelated fprintd test [failure](https://gitlab.freedesktop.org/libfprint/fprintd/-/issues/151) you want to ignore when testing).
