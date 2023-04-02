@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-cli: 1.26.0 -> 1.27.0
-Date: Sun, 02 Apr 2023 06:27:54 +0000
-Message-ID: <224303.merged.1680416874@nixpkgs.nixlore.dev>
-In-Reply-To: <224303@nixpkgs.nixlore.dev>
-References: <224303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: update 2023-04-02
+Date: Sun, 02 Apr 2023 06:28:28 +0000
+Message-ID: <224308.merged.1680416908@nixpkgs.nixlore.dev>
+In-Reply-To: <224308@nixpkgs.nixlore.dev>
+References: <224308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224303
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224308
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af09228f0263365cd5e9af08b7f1dbc9ca537ddb.
+Merged into master as 2e0d161973a155ba58450d400aa3f7e3ffdfb8f4.
