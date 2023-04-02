@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snekim: init at 1.2.0
-Date: Sat, 01 Apr 2023 22:16:24 +0000
-Message-ID: <199681.merged.1680387384@nixpkgs.nixlore.dev>
-In-Reply-To: <199681@nixpkgs.nixlore.dev>
-References: <199681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
+Date: Sun, 02 Apr 2023 12:56:21 +0000
+Message-ID: <199705.c1493324879@nixpkgs.nixlore.dev>
+In-Reply-To: <199705@nixpkgs.nixlore.dev>
+References: <199705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-1493324879
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abbb809c69dd681ce4972b4cf21f6753d777615b.
+Rebased to resolve conflicts. Please consider for NixOS 23.05.
