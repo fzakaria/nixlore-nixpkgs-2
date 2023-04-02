@@ -1,27 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
-Date: Sat, 01 Apr 2023 23:59:44 +0000
-Message-ID: <221862.rc1155214948@nixpkgs.nixlore.dev>
-In-Reply-To: <221862.rc1149881205@nixpkgs.nixlore.dev>
-References: <221862@nixpkgs.nixlore.dev> <221862.rc1149881205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
+Date: Sun, 02 Apr 2023 00:01:16 +0000
+Message-ID: <221775.rc1155215118@nixpkgs.nixlore.dev>
+In-Reply-To: <221775.rc1142805801@nixpkgs.nixlore.dev>
+References: <221775@nixpkgs.nixlore.dev> <221775.rc1142805801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#discussion_r1155214948
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1155215118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/pulsar/001-patch-wrapper.patch b/pkgs/applications/editors/pulsar/001-patch-wrapper.patch
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
+> @@ -28,16 +34,25 @@ buildPythonPackage rec {
 > [...]
-> + 
-> +-  #Will allow user to get context menu on cinnamon desktop enviroment
-> +-  #Add a check to make sure that DESKTOP_SESSION is set before attempting to grep it
-> +-  #expr substr is expecting 3 arguments string, index, length
-> +-  #If grep doesnt find anything is provides an empty string which causes the expr: syntax error: missing argument after '8' error - see pulsar-edit/pulsar#174
-> +-  #Im also not quite sure why they used grep instead of simply [ "${DESKTOP_SESSION}" == "cinnamon" ]
-> +-  if [ -n "${DESKTOP_SESSION}" ] && [ "$(expr substr $(printenv | grep 'DESKTOP_SESSION=') 17 8)" == "cinnamon" ]; then
-> +-    #This local path is almost assuredly wrong as it shouldnt exist in a standard install
+>      scipy
+>      scikit-learn
+>    ];
+>  
+> +  buildPhase = concatStringsSep " " ([
+> +    python.pythonForBuild.interpreter
+> +    "setup.py bdist_wheel"
+> +  ] ++ optionals gpuSupport ["--gpu"]);
 
-tested, works great
+If we don't need it, we probably will not add it.
