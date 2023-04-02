@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] regreet: init at unstable-2023-02-27
-Date: Sun, 02 Apr 2023 21:07:28 +0000
-Message-ID: <224394.r1368141471@nixpkgs.nixlore.dev>
-In-Reply-To: <224394@nixpkgs.nixlore.dev>
-References: <224394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 13.0.1 -> 14.0.0
+Date: Sun, 02 Apr 2023 21:08:59 +0000
+Message-ID: <224264.merged.1680469739@nixpkgs.nixlore.dev>
+In-Reply-To: <224264@nixpkgs.nixlore.dev>
+References: <224264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224394#pullrequestreview-1368141471
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224264
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Merged into master as 4fea6d5223562230df89c8fd4154c128463dbb66.
