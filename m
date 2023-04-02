@@ -1,46 +1,35 @@
-From: "mxkrsv" <mxkrsv@users.noreply.github.com>
+From: "Maxim Karasev" <mxkrsv@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] paratype-pt-astra-{serif,sans}: init at 1.00[32]
-Date: Sun, 02 Apr 2023 14:39:58 +0000
-Message-ID: <224373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add mxkrsv
+Date: Sun, 02 Apr 2023 14:39:59 +0000
+Message-ID: <224373.patch.1c388fb64c40@nixpkgs.nixlore.dev>
+In-Reply-To: <224373@nixpkgs.nixlore.dev>
+References: <224373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224373/commits/1c388fb64c407f289923e924c59ad09de5cf690f
 X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- maintainers: add mxkrsv
-- paratype-pt-astra-serif: init at 1.003
-- paratype-pt-astra-sans: init at 1.002
-
-###### Description of changes
-
-PT Astra Serif is a completely free (OFL) metric alternative to Times New Roman.
-
-PT Astra Sans is a sans font metrically coordinated with PT Astra Serif.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224373
-base-commit: 6af815e798c48e11008f003adf4f65b93a7cc81f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3215b639d174..de0c4e58c122 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10562,6 +10562,12 @@
+     githubId = 38578268;
+     name = "Morgan Wolfe";
+   };
++  mxkrsv = {
++    email = "mxkrsv@disroot.org";
++    github = "mxkrsv";
++    githubId = 59313755;
++    name = "Maxim Karasev";
++  };
+   myaats = {
+     email = "mats@mats.sh";
+     github = "Myaats";
