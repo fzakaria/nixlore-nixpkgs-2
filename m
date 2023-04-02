@@ -1,29 +1,17 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss-bridge: 2022-06-14 -> 2023-03-22
-Date: Sun, 02 Apr 2023 04:54:09 +0000
-Message-ID: <223066.r1368019388@nixpkgs.nixlore.dev>
-In-Reply-To: <223066@nixpkgs.nixlore.dev>
-References: <223066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mu: 1.8.14 -> 1.10.3
+Date: Sun, 02 Apr 2023 09:24:14 +0000
+Message-ID: <223229.c1493277184@nixpkgs.nixlore.dev>
+In-Reply-To: <223229@nixpkgs.nixlore.dev>
+References: <223229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223066#pullrequestreview-1368019388
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223229#issuecomment-1493277184
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I noticed that the VERSION of info manual is not correct.
 
-In fact because the location of  var declarations has changed the substitutes no longer work.
-I had to adjust it this way to properly load the whitelist and config: 
-
-``` 
-substituteInPlace lib/RssBridge.php \
-   --replace "__DIR__ . '/../config.ini.php'" "getenv('RSSBRIDGE_DATA') . '/config.ini.php'" \
-substituteInPlace lib/bootstrap.php \
-   --replace "const PATH_CACHE = __DIR__ . '/../cache/';" "define('PATH_CACHE', getenv('RSSBRIDGE_DATA') . '/cache/');" \
-   --replace "const WHITELIST = __DIR__ . '/../whitelist.txt';" "define('WHITELIST', getenv('RSSBRIDGE_DATA') . '/whitelist.txt');"
-
-```
-
-Its probably better to use a patch since that fails when it can no longer be applied.
+Fixed this in my latest commit. In https://github.com/NixOS/nixpkgs/commit/0e1a1748f4ad the texinfo version was set to texinfo 4 to (apparently) fix the build, but this was never removed as time went on.
