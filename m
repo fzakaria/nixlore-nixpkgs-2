@@ -1,27 +1,28 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pytest-instafail: 0.4.2 -> 0.5.0
-Date: Sun, 02 Apr 2023 12:06:31 +0000
-Message-ID: <224347.r1368072595@nixpkgs.nixlore.dev>
-In-Reply-To: <224347@nixpkgs.nixlore.dev>
-References: <224347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] team-list: add cuda team
+Date: Sun, 02 Apr 2023 12:07:48 +0000
+Message-ID: <224358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224347#pullrequestreview-1368072595
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224358
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Trivial version bump on the nixpkgs level.
+CC @NixOS/cuda-maintainers 
 
-Upstream :
 
-+ fixes a deprecation warning
-+ removes support for ancient Python version
-+ adds support for Python 3.11
+We can also consider adding
 
-LGTM
+```nix
+maintainers = [ ... ] ++ optionals cudaSupport teams.cuda.members;
+```
 
-Reviewed-by: jacg <jacg@users.noreply.github.com>
+to packages like tensorflow, so that we get notifications for `tensorflowWithCuda` &c. I'm not sure if conditional meta is a particularly bad practice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224358
+base-commit: e835abc046f5b6404523bf12021f0903d8edd2c1
