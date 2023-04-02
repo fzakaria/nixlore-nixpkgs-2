@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kindrowboat" <kindrowboat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exportarr: 1.1.0 -> 1.2.6
-Date: Sun, 02 Apr 2023 04:04:44 +0000
-Message-ID: <224315.patch.33ea46a5f729@nixpkgs.nixlore.dev>
-In-Reply-To: <224315@nixpkgs.nixlore.dev>
-References: <224315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opera: 96.0.4693.31 -> 97.0.4719.43
+Date: Sun, 02 Apr 2023 04:05:13 +0000
+Message-ID: <224316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224315/commits/33ea46a5f72967fb848ee148b2286400c699bd13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224316
+X-GitHub-Login: kindrowboat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/exportarr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-index f0ca48ac5bd5..e7fed1b10e79 100644
---- a/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "exportarr";
--  version = "1.1.0";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "onedr0p";
-     repo = "exportarr";
-     rev = "v${version}";
--    sha256 = "sha256-KTuOhyBFS6fgA9N70vq+5fJIGVsgEZ7Uxls8efqLuII=";
-+    sha256 = "sha256-iiMfPqXUdmSAkzeRHZ3ZQHeQGtWxpiYCF0K7gZYly94=";
-   };
- 
--  vendorSha256 = "sha256-Yox3LAVbTZqsDmk45uSuKgITRz3zE+HTAKxVf9wdtjE=";
-+  vendorHash = "sha256-c09aWDxD11XEoR3sLlhteZXAK/Bd6DnJXmGEBofUl7s=";
- 
-   subPackages = [ "cmd/exportarr" ];
- 
+https://blogs.opera.com/desktop/changelog-for-97/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@wegank @ryantm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224316
+base-commit: cd9eead62d1cb6dd692cd87c209e0bc48f733669
