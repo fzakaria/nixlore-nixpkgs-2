@@ -1,27 +1,15 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
-Date: Sun, 02 Apr 2023 00:25:31 +0000
-Message-ID: <224248.rc1155216821@nixpkgs.nixlore.dev>
-In-Reply-To: <224248.rc1155147229@nixpkgs.nixlore.dev>
-References: <224248@nixpkgs.nixlore.dev> <224248.rc1155147229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: use correct attribute
+Date: Sun, 02 Apr 2023 00:31:52 +0000
+Message-ID: <224255.merged.1680395512@nixpkgs.nixlore.dev>
+In-Reply-To: <224255@nixpkgs.nixlore.dev>
+References: <224255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1155216821
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224255
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +     comment = meta.description;
-> +     type = "Application";
-> +     categories = [ "Game" "LogicGame" ];
-> +     startupNotify = false;
-> +   };
-> +
-> +   postFixup = ''
-> +     install -Dm644 ${./hex-a-hop.png} $out/share/icons/${pname}.png
-
-I also noticed that debian packages the icon in every size, what's the recommended way to do this in Nix?
+Merged into master as 39a96c95183ac09470d508c806824756c2cd12ae.
