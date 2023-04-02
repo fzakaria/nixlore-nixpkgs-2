@@ -1,42 +1,36 @@
-From: "kindrowboat" <kindrowboat@users.noreply.github.com>
+From: "Stef Dunlap" <stef@kindrobot.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opera: 96.0.4693.31 -> 97.0.4719.43
-Date: Sun, 02 Apr 2023 04:05:13 +0000
-Message-ID: <224316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opera: 96.0.4693.31 -> 97.0.4719.43
+Date: Sun, 02 Apr 2023 04:05:14 +0000
+Message-ID: <224316.patch.ab6f21ad53ea@nixpkgs.nixlore.dev>
+In-Reply-To: <224316@nixpkgs.nixlore.dev>
+References: <224316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224316/commits/ab6f21ad53eaecb6bbd89a638962f82ddd87f4f4
 X-GitHub-Login: kindrowboat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://blogs.opera.com/desktop/changelog-for-97/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@wegank @ryantm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224316
-base-commit: cd9eead62d1cb6dd692cd87c209e0bc48f733669
+ pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index c6d5d6f6cda4..99ec447b6db7 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -51,11 +51,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "96.0.4693.31";
++  version = "97.0.4719.43";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    hash = "sha256-ygJmwwwYg5lc7rDMkc8YH7oThET+4reFqPTrojtFowQ=";
++    hash = "sha256-VZVR7oE2GJwVo1M2oHFWuzzyTphJARpeJX/tbAPvwEg=";
+   };
+ 
+   unpackPhase = "dpkg-deb -x $src .";
