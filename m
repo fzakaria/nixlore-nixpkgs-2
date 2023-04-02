@@ -1,38 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manrope: 3 -> 4.505
-Date: Sun, 02 Apr 2023 03:50:47 +0000
-Message-ID: <224314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manrope: 3 -> 4.505
+Date: Sun, 02 Apr 2023 03:50:48 +0000
+Message-ID: <224314.patch.ca228108559b@nixpkgs.nixlore.dev>
+In-Reply-To: <224314@nixpkgs.nixlore.dev>
+References: <224314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224314/commits/ca228108559b05a6f3a7a3d0422cc7c7a573b1f8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224314
-base-commit: 72c492abb0fc0f70951b4086d1b447f1bac5300b
+ pkgs/data/fonts/manrope/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/fonts/manrope/default.nix b/pkgs/data/fonts/manrope/default.nix
+index 7c9ab17a79d1..3f8978b08140 100644
+--- a/pkgs/data/fonts/manrope/default.nix
++++ b/pkgs/data/fonts/manrope/default.nix
+@@ -2,19 +2,26 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "manrope";
+-  version = "3";
++  version = "4.505";
+ 
+   src = fetchFromGitHub {
+     owner = "sharanda";
+     repo = pname;
+-    rev = "3bd68c0c325861e32704470a90dfc1868a5c37e9";
+-    hash = "sha256-Gm7mUD/Ud2Rf8mA3jwUL7RE8clCmb6SETOskuj6r1sw=";
++    rev = "d79b66b10608610692d59f4107791d249d244416"; # no tags in repo
++    hash = "sha256-dxnCOkPUEG0knSekolx2+SGJR81vRK0wUrbzGH4KGD0=";
+   };
+ 
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  doCheck = false;
++  dontFixup = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm644 -t $out/share/fonts/opentype "desktop font"/*
++    install -Dm644 fonts/otf/*.otf -t $out/share/fonts/opentype
++    install -Dm644 fonts/ttf/*.ttf fonts/variable/*.ttf -t $out/share/fonts/truetype
+ 
+     runHook postInstall
+   '';
