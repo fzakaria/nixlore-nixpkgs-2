@@ -1,27 +1,27 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefoxpwa: init at 2.7.3
-Date: Sun, 02 Apr 2023 10:10:18 +0000
-Message-ID: <215905.rc1155280816@nixpkgs.nixlore.dev>
-In-Reply-To: <215905.rc1131161967@nixpkgs.nixlore.dev>
-References: <215905@nixpkgs.nixlore.dev> <215905.rc1131161967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/apache-httpd: formating the config file
+Date: Sun, 02 Apr 2023 10:16:07 +0000
+Message-ID: <215558.rc1155281614@nixpkgs.nixlore.dev>
+In-Reply-To: <215558.rc1155280119@nixpkgs.nixlore.dev>
+References: <215558@nixpkgs.nixlore.dev> <215558.rc1155280119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215905#discussion_r1155280816
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215558#discussion_r1155281614
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/firefoxpwa/default.nix b/pkgs/tools/networking/firefoxpwa/default.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -219,6 +219,21 @@ let
 > [...]
-> +    cargoSha256 = "sha256-BHEFBrDrSZv9Bwl4q+MQA1BAoaJOxsNc/IK6ygrjwVY=";
+> +    {id="";for(i=idx;i<ctx;i++)id=sprintf("%s%s", id, "\t");printf "%s%s\n", id, $0}
+> +  '';
 > +
-> +    doCheck = false;
-> +
-> +    nativeBuildInputs = [ pkg-config installShellFiles ];
-> +    buildInputs = [ openssl.dev openssl ];
-> +
-> +    preConfigure = ''
+> +  writeHttpdConfig = name: text: pkgs.runCommand name {
+> +    inherit text;
+> +    passAsFile = [ "text" ];
+> +  } /* sh */ ''
+> +    ${pkgs.gawk}/bin/awk -f ${awkFormatHttpd} "$textPath" | ${pkgs.gnused}/bin/sed '/^\s*$/d' > $out
 
-Aren't we already doing this?
+In case I haven't forgotten, sed removes empty lines.
