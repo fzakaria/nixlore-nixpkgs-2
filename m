@@ -1,15 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] k3s_1_23: remove; k3s_1_24: remove; k3s_1_25: remove
-Date: Sun, 02 Apr 2023 04:26:06 +0000
-Message-ID: <222604.closed.1680409566@nixpkgs.nixlore.dev>
-In-Reply-To: <222604@nixpkgs.nixlore.dev>
-References: <222604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: document avoiding them within nixpkgs better
+Date: Sun, 02 Apr 2023 06:29:27 +0000
+Message-ID: <222867.merged.1680416967@nixpkgs.nixlore.dev>
+In-Reply-To: <222867@nixpkgs.nixlore.dev>
+References: <222867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222604
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222867
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e77e6a9e4090e2167056fee98123075d96273d8e.
