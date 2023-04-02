@@ -1,40 +1,68 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <git@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdecrypt: init at 4.8
-Date: Sun, 02 Apr 2023 17:44:55 +0000
-Message-ID: <224383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdecrypt: init at 4.8
+Date: Sun, 02 Apr 2023 17:44:56 +0000
+Message-ID: <224383.patch.205fa27e47f8@nixpkgs.nixlore.dev>
+In-Reply-To: <224383@nixpkgs.nixlore.dev>
+References: <224383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224383/commits/205fa27e47f81d19cda764b19544fd4ce5a887f7
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [cdecrypt](https://github.com/VitaSmith/cdecrypt) - a tool to work with Nintendo Wii-U Game content files
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224383
-base-commit: aaea1aaea95f2fce950448d8f296e9ad08f02969
+ pkgs/development/tools/cdecrypt/default.nix | 29 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/cdecrypt/default.nix
+
+diff --git a/pkgs/development/tools/cdecrypt/default.nix b/pkgs/development/tools/cdecrypt/default.nix
+new file mode 100644
+index 000000000000..ef14ac5b4090
+--- /dev/null
++++ b/pkgs/development/tools/cdecrypt/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cdecrypt";
++  version = "4.8";
++
++  src = fetchFromGitHub {
++    owner = "VitaSmith";
++    repo = "cdecrypt";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-PyT60RDyp1/Co/7WHC0+KrsnrDeTJ605x1pt4OmlGYg=";
++  };
++
++  installPhase = ''
++    install -Dm755 cdecrypt $out/bin/cdecrypt
++  '';
++
++  meta = with lib; {
++    description = "A utility that decrypts Wii U NUS content files";
++    homepage = "https://github.com/VitaSmith/cdecrypt";
++    changelog = "https://github.com/VitaSmith/cdecrypt/releases/tag/v${version}";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ hughobrien ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61947c4afdf0..c63338987041 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -402,6 +402,8 @@ with pkgs;
+ 
+   cereal = callPackage ../development/libraries/cereal { };
+ 
++  cdecrypt = callPackage ../development/tools/cdecrypt { };
++
+   certgraph = callPackage ../tools/security/certgraph { };
+ 
+   cewl = callPackage ../tools/security/cewl { };
