@@ -1,27 +1,21 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Sun, 02 Apr 2023 10:10:03 +0000
-Message-ID: <221775.rc1155280751@nixpkgs.nixlore.dev>
-In-Reply-To: <221775.rc1142805620@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev> <221775.rc1142805620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.10.26 -> 1.11.5
+Date: Sun, 02 Apr 2023 11:33:11 +0000
+Message-ID: <221670.c1493306633@nixpkgs.nixlore.dev>
+In-Reply-To: <221670@nixpkgs.nixlore.dev>
+References: <221670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775#discussion_r1155280751
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221670#issuecomment-1493306633
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-> @@ -8,8 +8,14 @@
-> [...]
-> +, python
-> +, ocl-icd
-> +, opencl-headers
-> +, boost
-> +, gpuSupport ? true
->  }:
->  
-> +with lib;
+Actuallly, `1.11.5` is already out with support for Shanghai upgrade:
 
-Is there any RFC, or mention of this decision for a treewide style change anywhere?
+>Geth v1.11.5 enables the Shanghai upgrade on Wednesday, April 12, 2023 10:27:35 PM UTC
+
+https://github.com/ethereum/go-ethereum/releases/tag/v1.11.5
+
+Can we maybe get `1.11.5` into `master` before the 10th?
