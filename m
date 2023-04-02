@@ -1,26 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dimo414" <dimo414@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
-Date: Sun, 02 Apr 2023 19:45:17 +0000
-Message-ID: <218870.rc1155365336@nixpkgs.nixlore.dev>
-In-Reply-To: <218870.patch.2b180f796a98@nixpkgs.nixlore.dev>
-References: <218870@nixpkgs.nixlore.dev> <218870.patch.2b180f796a98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
+Date: Sun, 02 Apr 2023 21:40:07 +0000
+Message-ID: <218803.rc1155379071@nixpkgs.nixlore.dev>
+In-Reply-To: <218803.rc1120056335@nixpkgs.nixlore.dev>
+References: <218803@nixpkgs.nixlore.dev> <218803.rc1120056335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870#discussion_r1155365336
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#discussion_r1155379071
+X-GitHub-Login: dimo414
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -352,6 +352,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - `boot.initrd.luks.device.<name>` has a new `tryEmptyPassphrase` option, this is useful for OEM's who need to install an encrypted disk with a future settable passphrase
-> 
-> +- Lisp gained a [manual section](https://nixos.org/manual/nixpkgs/stable/#lisp), documenting a new and backwards incompatible interface. The previous interface will not be removed until a future release.
+> diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  pname = "bkt";
+> +  version = "0.5.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dimo414";
+> +    repo = pname;
+> +    rev = "4b2e3b47e9ca4fdcdc82a01e5ec733a389f81e13";
 
-I would word assertively…
-
-```suggestion
-- Lisp gained a [manual section](https://nixos.org/manual/nixpkgs/stable/#lisp), documenting a new and backwards incompatible interface. The previous interface will be removed in a future release.
-```
+0.6.0 is now out which should not have this issue.
