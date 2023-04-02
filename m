@@ -1,19 +1,23 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.posix:_2.0.0_=E2=86=92_2.0.2?=
-Date: Sun, 02 Apr 2023 13:59:51 +0000
-Message-ID: <224023.c1493343193@nixpkgs.nixlore.dev>
-In-Reply-To: <224023@nixpkgs.nixlore.dev>
-References: <224023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
+Date: Sun, 02 Apr 2023 14:20:17 +0000
+Message-ID: <223745.rc1155320562@nixpkgs.nixlore.dev>
+In-Reply-To: <223745.rc1155316575@nixpkgs.nixlore.dev>
+References: <223745@nixpkgs.nixlore.dev> <223745.rc1155316575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224023#issuecomment-1493343193
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#discussion_r1155320562
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+> @@ -66,7 +66,7 @@ buildDunePackage rec {
+>    pname = "ppxlib";
+>    inherit version;
+>  
+> -  duneVersion = if param.useDune2 or true then "2" else "1";
+> +  duneVersion = if param.useDune2 or true then "3" else "1";
 
-  1 package built:
-
-- liquidsoap
+I think (hope) this says "if useDune2 is set, use that value OR true"
