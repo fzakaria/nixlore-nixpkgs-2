@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gtfs-realtime-bindings: 0.0.7 -> 1.0.0
-Date: Sun, 02 Apr 2023 21:13:16 +0000
-Message-ID: <224400.c1493441600@nixpkgs.nixlore.dev>
-In-Reply-To: <224400@nixpkgs.nixlore.dev>
-References: <224400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mmh3: 3.0.0 -> 3.1.0
+Date: Sun, 02 Apr 2023 21:21:10 +0000
+Message-ID: <224387.r1368142828@nixpkgs.nixlore.dev>
+In-Reply-To: <224387@nixpkgs.nixlore.dev>
+References: <224387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224400#issuecomment-1493441600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224387#pullrequestreview-1368142828
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64 & aarch64
 
-- python310Packages.gtfs-realtime-bindings
-- python310Packages.pytransportnswv2
-- python311Packages.gtfs-realtime-bindings
-- python311Packages.pytransportnswv2
+Reviewed-by: risicle <risicle@users.noreply.github.com>
