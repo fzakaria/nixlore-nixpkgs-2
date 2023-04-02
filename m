@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btrfs-progs: 6.2.1 -> 6.2.2
-Date: Sun, 02 Apr 2023 00:16:10 +0000
-Message-ID: <223524.merged.1680394570@nixpkgs.nixlore.dev>
-In-Reply-To: <223524@nixpkgs.nixlore.dev>
-References: <223524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] cross fixes
+Date: Sun, 02 Apr 2023 03:34:08 +0000
+Message-ID: <223142.rc1155233558@nixpkgs.nixlore.dev>
+In-Reply-To: <223142@nixpkgs.nixlore.dev>
+References: <223142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223524
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223142#discussion_r1155233558
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92daaff180c191298a1cb44b63297115f566bc28.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11742,7 +11742,7 @@ with pkgs;
+>    rmtrash = callPackage ../tools/misc/rmtrash { };
+>  
+>    roc-toolkit = callPackage ../development/libraries/audio/roc-toolkit {
+> -    scons = sconsPackages.scons_4_1_0;
+> +    scons = __splicedPackages.sconsPackages.scons_4_1_0;
+
+The override has been removed in staging.
