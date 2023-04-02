@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 2.7 -> 3.1
-Date: Sat, 01 Apr 2023 18:35:14 +0000
-Message-ID: <216816.merged.1680374114@nixpkgs.nixlore.dev>
-In-Reply-To: <216816@nixpkgs.nixlore.dev>
-References: <216816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {bintools,cc}-wrapper: don't fallback to version = null
+Date: Sun, 02 Apr 2023 06:33:04 +0000
+Message-ID: <216992.rc1155250585@nixpkgs.nixlore.dev>
+In-Reply-To: <216992.patch.b0ee79f9fddd@nixpkgs.nixlore.dev>
+References: <216992@nixpkgs.nixlore.dev> <216992.patch.b0ee79f9fddd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216992#discussion_r1155250585
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6abbb7c264565afc3f29d38130e6e88c565763f.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -310,7 +311,10 @@ else let
+>          lib.strings.sanitizeDerivationName (
+>            if attrs ? name
+>            then attrs.name + hostSuffix
+> -          else "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
+> +          else
+> +            # we cannot coherce null to a string below
+
+```suggestion
+            # we cannot coerce null to a string below
+```
