@@ -1,72 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.17.0 -> 1.18.0
-Date: Sun, 02 Apr 2023 08:22:39 +0000
-Message-ID: <224289.c1493263787@nixpkgs.nixlore.dev>
-In-Reply-To: <224289@nixpkgs.nixlore.dev>
-References: <224289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.neo4j: 5.6.0 -> 5.7.0
+Date: Sun, 02 Apr 2023 08:24:49 +0000
+Message-ID: <224285.merged.1680423889@nixpkgs.nixlore.dev>
+In-Reply-To: <224285@nixpkgs.nixlore.dev>
+References: <224285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224289#issuecomment-1493263787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224285
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages failed to build:
-
-- openai-full
-- openai-full.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- skytemple
-- skytemple.dist
-
-  43 packages built:
-
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox
-- octoprint
-- octoprint.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- tribler
+Merged into master as 2f7d6c1e9fecc55c0299d22db04740d33d204155.
