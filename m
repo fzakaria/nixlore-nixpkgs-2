@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-telegram-bot: 20.1 -> 20.2
-Date: Sun, 02 Apr 2023 12:13:23 +0000
-Message-ID: <223376.merged.1680437603@nixpkgs.nixlore.dev>
-In-Reply-To: <223376@nixpkgs.nixlore.dev>
-References: <223376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lmms: Add support for Carla
+Date: Sun, 02 Apr 2023 12:20:52 +0000
+Message-ID: <223103.merged.1680438052@nixpkgs.nixlore.dev>
+In-Reply-To: <223103@nixpkgs.nixlore.dev>
+References: <223103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223376
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223103
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49908b4ea26981384d99bbee70f892deac2c6261.
+Merged into master as a24fa7af1395d75d4e00af34c142d67a60f6ff41.
