@@ -1,33 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] mdevd: 0.1.6.1 -> 0.1.6.2
-Date: Sun, 02 Apr 2023 21:01:04 +0000
-Message-ID: <224398.patch.35f053880b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] s6-networking: 2.5.1.2 -> 2.5.1.3
+Date: Sun, 02 Apr 2023 21:01:05 +0000
+Message-ID: <224398.patch.34a25bf19eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <224398@nixpkgs.nixlore.dev>
 References: <224398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224398/commits/35f053880b4b0e9700b929067c69c54451bcf9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224398/commits/34a25bf19eeb5ec15a33eeccdcde0016cdc0322b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/mdevd/default.nix | 4 ++--
+ pkgs/development/skaware-packages/s6-networking/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/mdevd/default.nix b/pkgs/development/skaware-packages/mdevd/default.nix
-index 0c471087750d..3762e4a16d94 100644
---- a/pkgs/development/skaware-packages/mdevd/default.nix
-+++ b/pkgs/development/skaware-packages/mdevd/default.nix
-@@ -4,8 +4,8 @@ with skawarePackages;
+diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
+index 687a8f180c77..e8367dd19cda 100644
+--- a/pkgs/development/skaware-packages/s6-networking/default.nix
++++ b/pkgs/development/skaware-packages/s6-networking/default.nix
+@@ -19,8 +19,8 @@ assert sslSupportEnabled -> sslLibs ? ${sslSupport};
  
  buildPackage {
-   pname = "mdevd";
--  version = "0.1.6.1";
--  sha256 = "XAHk55QW22zZk++KkBRii48fC2xkMnWYhIhRL6pUBLE=";
-+  version = "0.1.6.2";
-+  sha256 = "rC/PkATweQRZLFiU4sQB4VuwJ+zze8uOpmHip5k0R74=";
+   pname = "s6-networking";
+-  version = "2.5.1.2";
+-  sha256 = "0HLetnpMpNfFEmQMXzOnZse4VDZJSXJ9NgBzjGdp8UY=";
++  version = "2.5.1.3";
++  sha256 = "oJ5DyVn/ngyqj/QAJgjnPA9X+H8EqNnCTmya/v5F6Xc=";
  
-   description = "mdev-compatible Linux hotplug manager daemon";
-   platforms = lib.platforms.linux;
+   description = "A suite of small networking utilities for Unix systems";
+ 
