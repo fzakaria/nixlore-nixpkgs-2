@@ -1,55 +1,58 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] qt6.qtquickeffectmaker: init at 6.5.0
-Date: Mon, 03 Apr 2023 11:42:34 +0000
-Message-ID: <224469.patch.5e316e49ddd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] qt6.qtgrpc: init at 6.5.0
+Date: Mon, 03 Apr 2023 11:42:35 +0000
+Message-ID: <224469.patch.4171299ee95b@nixpkgs.nixlore.dev>
 In-Reply-To: <224469@nixpkgs.nixlore.dev>
 References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/5e316e49ddd41b040ec3068151a06da797823533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/4171299ee95b628b5672b39d4b072347092a11cc
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/default.nix              | 2 ++
- .../libraries/qt-6/modules/qtquickeffectmaker.nix        | 9 +++++++++
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
+ pkgs/development/libraries/qt-6/default.nix        |  2 ++
+ pkgs/development/libraries/qt-6/modules/qtgrpc.nix | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtgrpc.nix
 
 diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index e8dfdbb7df02..d59ff4fcc3b9 100644
+index d59ff4fcc3b9..1e7219d1723a 100644
 --- a/pkgs/development/libraries/qt-6/default.nix
 +++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -68,6 +68,7 @@ let
-         qtserialport
-         qtshadertools
-         qtquick3d
-+        qtquickeffectmaker
-         qtsvg
-         qtscxml
-         qttools
-@@ -108,6 +109,7 @@ let
-       };
-       qtquick3d = callPackage ./modules/qtquick3d.nix { };
-       qtquick3dphysics = callPackage ./modules/qtquick3dphysics.nix { };
-+      qtquickeffectmaker = callPackage ./modules/qtquickeffectmaker.nix { };
-       qtquicktimeline = callPackage ./modules/qtquicktimeline.nix { };
-       qtremoteobjects = callPackage ./modules/qtremoteobjects.nix { };
-       qtsvg = callPackage ./modules/qtsvg.nix { };
-diff --git a/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
+@@ -57,6 +57,7 @@ let
+         qtconnectivity
+         qtdeclarative
+         qtdoc
++        qtgrpc
+         qtimageformats
+         qtlocation
+         qtlottie
+@@ -89,6 +90,7 @@ let
+       qtdatavis3d = callPackage ./modules/qtdatavis3d.nix { };
+       qtdeclarative = callPackage ./modules/qtdeclarative.nix { };
+       qtdoc = callPackage ./modules/qtdoc.nix { };
++      qtgrpc = callPackage ./modules/qtgrpc.nix { };
+       qthttpserver = callPackage ./modules/qthttpserver.nix { };
+       qtimageformats = callPackage ./modules/qtimageformats.nix { };
+       qtlanguageserver = callPackage ./modules/qtlanguageserver.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
 new file mode 100644
-index 000000000000..c86fc92218f3
+index 000000000000..f2623dd3d566
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
-@@ -0,0 +1,9 @@
++++ b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+@@ -0,0 +1,12 @@
 +{ qtModule
 +, qtbase
-+, qtquick3d
++, qtdeclarative
++, protobuf
++, grpc
 +}:
 +
 +qtModule {
-+  pname = "qtquickeffectmaker";
-+  qtInputs = [ qtbase qtquick3d ];
++  pname = "qtgrpc";
++  qtInputs = [ qtbase qtdeclarative ];
++  buildInputs = [ protobuf grpc ];
 +}
