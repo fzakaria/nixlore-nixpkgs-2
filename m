@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
-Date: Mon, 03 Apr 2023 03:04:16 +0000
-Message-ID: <221333.c1493574383@nixpkgs.nixlore.dev>
-In-Reply-To: <221333@nixpkgs.nixlore.dev>
-References: <221333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
+Date: Mon, 03 Apr 2023 05:55:14 +0000
+Message-ID: <221390.c1493701977@nixpkgs.nixlore.dev>
+In-Reply-To: <221390@nixpkgs.nixlore.dev>
+References: <221390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333#issuecomment-1493574383
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#issuecomment-1493701977
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found this PR accidentally. I haven't really read what is done here, probably you want this to go 22.11 instead of 21.11?
+Found it: it uses go_sdk transitively, which we have to remove like we've already done in envoy and bazel watcher. This one's a bit more tricky because it's not a direct dependency but a transitive one.
