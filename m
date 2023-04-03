@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ctypes:_0.20.1_=E2=86=92_0.20.2?=
-Date: Mon, 03 Apr 2023 19:12:43 +0000
-Message-ID: <224438.merged.1680549163@nixpkgs.nixlore.dev>
-In-Reply-To: <224438@nixpkgs.nixlore.dev>
-References: <224438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 16.8 -> 16.9
+Date: Mon, 03 Apr 2023 19:13:08 +0000
+Message-ID: <224497.c1494841775@nixpkgs.nixlore.dev>
+In-Reply-To: <224497@nixpkgs.nixlore.dev>
+References: <224497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224438
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224497#issuecomment-1494841775
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb593c163994a5e446950cf63ee04d44f3202f0b.
+You can edit the commit message with `git commit --amend` and then force-push your branch with `git push --force`.
