@@ -1,78 +1,38 @@
-From: "Aroun Olorin" <zahrun@murena.io>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pacup: init at 1.1.0
-Date: Mon, 03 Apr 2023 00:34:21 +0000
-Message-ID: <224420.patch.9ea4232765c7@nixpkgs.nixlore.dev>
-In-Reply-To: <224420@nixpkgs.nixlore.dev>
-References: <224420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemdMinimal: re-enable kmod integration
+Date: Mon, 03 Apr 2023 00:36:00 +0000
+Message-ID: <224421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224420/commits/9ea4232765c73c47bcc6966fabf3ce7bd1b64a70
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224421
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: Robert Schütz <github@dotlambda.de>
----
- .../package-management/pacup/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/package-management/pacup/default.nix
+###### Description of changes
+My previous attempt to slim things down for systemdMinimal in #217249 ended up breaking the Mobile NixOS use case, as it uses udevd from the systemdMinimal package. Re-enabling the `withKmod` attribute to address this problem. Thanks @lheckemann for point this out 🙇🏻‍♂️
 
-diff --git a/pkgs/tools/package-management/pacup/default.nix b/pkgs/tools/package-management/pacup/default.nix
-new file mode 100644
-index 000000000000..288f3affe72c
---- /dev/null
-+++ b/pkgs/tools/package-management/pacup/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, buildPythonApplication
-+, poetry-core
-+, httpx
-+, rich
-+, typer
-+, packaging
-+}:
-+buildPythonApplication rec {
-+  name = "pacup";
-+  version = "1.1.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "pacstall";
-+    repo = name;
-+    rev = version;
-+    hash = "sha256-Hl/Gq/cZz4RGYKTuyDlrhATAUYEzKEuYIm0JdToN/ZY=";
-+  };
-+
-+  nativeBuildInputs = with python3; [ poetry-core ];
-+
-+  propagatedBuildInputs = with python3; [ httpx rich typer packaging ];
-+
-+  meta = with lib; {
-+    description = "Help maintainers update pacscripts";
-+    longDescription = ''
-+      Pacup (Pacscript Updater) is a maintainer helper tool to help maintainers update their pacscripts.
-+      It semi-automates the tedious task of updating pacscripts, and aims to make it a fun process for the maintainer!
-+    '';
-+    homepage = "https://github.com/pacstall/pacup";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ zahrun ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 420550e60c8b..d03c6487b161 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -899,6 +899,8 @@ with pkgs;
- 
-   pacproxy = callPackage ../tools/networking/pacproxy { };
- 
-+  pacup = python3Packages.callPackage ../tools/package-management/pacup { };
-+
-   perseus-cli = callPackage ../development/tools/perseus-cli {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] ~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~ using NixOS
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224421
+base-commit: ed9eb3ac00e8442504f8baa5d234d0f9fed93657
