@@ -1,18 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jiwer: init at 3.0.1
-Date: Mon, 03 Apr 2023 11:47:17 +0000
-Message-ID: <224464.c1494174060@nixpkgs.nixlore.dev>
-In-Reply-To: <224464@nixpkgs.nixlore.dev>
-References: <224464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Mon, 03 Apr 2023 11:47:45 +0000
+Message-ID: <224090.c1494174614@nixpkgs.nixlore.dev>
+In-Reply-To: <224090@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224464#issuecomment-1494174060
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1494174614
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There seems to be a bug when trying `nixpkgs-review rev HEAD`.
-> It is not due to this PR though as it also fails on master.
+> @FlafyDev `firmware-updater` depends on it.
 
-cc #218870 (`pkgs.mysql-client` is an alias).
+Latest version of `firmware-updater` is flutter 3.
+Same thing with `fluffychat`
