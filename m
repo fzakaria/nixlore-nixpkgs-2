@@ -1,15 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mastodon
-Date: Sun, 02 Apr 2023 23:21:48 +0000
-Message-ID: <223534.closed.1680477708@nixpkgs.nixlore.dev>
-In-Reply-To: <223534@nixpkgs.nixlore.dev>
-References: <223534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] osu-lazer: 2023.305.0 -> 2023.403.1
+Date: Mon, 03 Apr 2023 00:49:15 +0000
+Message-ID: <223324.c1493491899@nixpkgs.nixlore.dev>
+In-Reply-To: <223324@nixpkgs.nixlore.dev>
+References: <223324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223534
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223324#issuecomment-1493491899
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 223324` run on x86_64-linux (Debian):
+
+2 packages updated:
+* osu-lazer (2023.305.0 → 2023.403.0)
+* osu-lazer-bin (2023.305.0 → 2023.403.0)
+
+2 packages built:
+* osu-lazer
+* osu-lazer-bin
