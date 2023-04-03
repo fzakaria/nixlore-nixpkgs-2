@@ -1,18 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Posit modifies packages and hence hash does not match upstream CRAN repository
-Date: Mon, 03 Apr 2023 22:45:32 +0000
-Message-ID: <224548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: remove wine dependency
+Date: Mon, 03 Apr 2023 23:01:22 +0000
+Message-ID: <224545.c1495097628@nixpkgs.nixlore.dev>
+In-Reply-To: <224545@nixpkgs.nixlore.dev>
+References: <224545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224548
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224545#issuecomment-1495097628
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Posit modify packages they mirror by changing the DESCRIPTION file. Consequently, the hash of the tarball does not match the tarballs released by CRAN. Currently the rPackages tree has a mix of PRAN hashes and CRAN hashes, meaning some source packages will fail to be fetched.
-
-#224451 resolves the issue by fetching packages directly from CRAN.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224548
+I was actually planning on doing that too.
