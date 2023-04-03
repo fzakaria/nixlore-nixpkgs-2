@@ -1,20 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake.nix: provide nixpkgs used to build nixos to modules
-Date: Mon, 03 Apr 2023 12:27:31 +0000
-Message-ID: <224471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake.nix: provide nixpkgs used to build nixos to modules
+Date: Mon, 03 Apr 2023 12:27:32 +0000
+Message-ID: <224471.patch.1434a626f2a7@nixpkgs.nixlore.dev>
+In-Reply-To: <224471@nixpkgs.nixlore.dev>
+References: <224471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224471/commits/1434a626f2a7c844c0eb198177b7a48f0446d9ae
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This allows NixOS modules to take `inputs` as an extra argument. This
+may be useful for feeding version information into other config.
 
-This allows NixOS modules to take `inputs` as an extra argument. This may be useful for feeding version information into other config.
+For example, I use this to inform a module which exposes a prometheus
+metric on the date of the nixpkgs version used to build the
+system (slightly abridged):
 
-For example, I use this to inform a module which exposes a prometheus metric on the date of the nixpkgs version used to build the system (slightly abridged):
 ```
 { pkgs, config, inputs, ... }: {
   services.nginx.enable = true;
@@ -25,29 +29,35 @@ For example, I use this to inform a module which exposes a prometheus metric on 
   '';
 }
 ```
-This is mostly a convenience feature. Downstream flakes were already able to set specialArgs.inputs themselves, but this makes obtaining correct nixpkgs version information even in a flake which uses multiple different nixpkgs versions a little more elegant.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is mostly a convenience feature. Downstream flakes were already
+able to set specialArgs.inputs themselves, but this makes
+obtaining correct nixpkgs version information even in a flake which
+uses multiple different nixpkgs versions a little more elegant.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224471
-base-commit: 85a56caaa09c3a0bc2911f0360b4b2bca2fd343b
+ flake.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/flake.nix b/flake.nix
+index f9442d8ea2d2..8debf8346a05 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -26,6 +26,18 @@
+                   ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
+                 system.nixos.revision = final.mkIf (self ? rev) self.rev;
+               }];
++
++              # Provide an `inputs` argument to all modules, containing the nixpkgs flake itself.
++              #
++              # Merge specialArgs with those provided by the caller,
++              # in order to allow the caller to provide its own
++              # specialArgs, including replacing inputs if desired.
++              specialArgs = {
++                inputs = {
++                  nixpkgs = self;
++                } // args.specialArgs.inputs or {};
++              } // args.specialArgs or {};
++
+             } // lib.optionalAttrs (! args?system) {
+               # Allow system to be set modularly in nixpkgs.system.
+               # We set it to null, to remove the "legacy" entrypoint's
