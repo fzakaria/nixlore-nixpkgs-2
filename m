@@ -1,47 +1,65 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fishPlugins.fzf-fish: 9.3 -> 9.7
-Date: Mon, 03 Apr 2023 05:57:16 +0000
-Message-ID: <224441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fishPlugins.fzf-fish: 9.3 -> 9.7
+Date: Mon, 03 Apr 2023 05:57:17 +0000
+Message-ID: <224441.patch.e00db8e1fe3b@nixpkgs.nixlore.dev>
+In-Reply-To: <224441@nixpkgs.nixlore.dev>
+References: <224441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224441/commits/e00db8e1fe3b0553e433133af4ba4bfd358cab16
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PatrickF1/fzf.fish/releases/tag/v9.4
-https://github.com/PatrickF1/fzf.fish/releases/tag/v9.5
-https://github.com/PatrickF1/fzf.fish/releases/tag/v9.6
-https://github.com/PatrickF1/fzf.fish/releases/tag/v9.7
-
-###### Description of changes
-
-fixes #194226
-
-Because buildFishPlugin calls fishPlugins.fzf which was introduced by #220384, I added pkgs to inputs and inherit pkgs.fzf explicitly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224441
-base-commit: 62918a94d463edf7e0017d1375824dd4d096c7da
+ pkgs/shells/fish/plugins/fzf-fish.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
+index 2480b9ea93cb..a97c8f4ff075 100644
+--- a/pkgs/shells/fish/plugins/fzf-fish.nix
++++ b/pkgs/shells/fish/plugins/fzf-fish.nix
+@@ -1,31 +1,35 @@
+-{ lib, stdenv, buildFishPlugin, fetchFromGitHub, fd, fzf, util-linux, clownfish, fishtape_3 }:
+-
++{ lib, stdenv, pkgs, buildFishPlugin, fetchFromGitHub, fd, util-linux, procps, clownfish, fishtape_3, }:
++let
++  # we want `pkgs.fzf`, not `fishPlugins.fzf`
++  inherit (pkgs) fzf;
++in
+ buildFishPlugin rec {
+   pname = "fzf.fish";
+-  version = "9.2";
++  version = "9.7";
+ 
+   src = fetchFromGitHub {
+     owner = "PatrickF1";
+     repo = "fzf.fish";
+     rev = "v${version}";
+-    sha256 = "sha256-XmRGe39O3xXmTvfawwT2mCwLIyXOlQm7f40mH5tzz+s=";
++    sha256 = "sha256-haNSqXJzLL3JGvD4JrASVmhLJz6i9lna6/EdojXdFOo=";
+   };
+ 
+-  nativeCheckInputs = [ fzf fd util-linux ];
++  nativeCheckInputs = [ fzf fd util-linux procps ];
+   checkPlugins = [ clownfish fishtape_3 ];
+   checkFunctionDirs = [ "./functions" ];
+   checkPhase = ''
+     # Disable git tests which inspect the project's git repo, which isn't
+     # possible since we strip the impure .git from our build input
+     rm -r tests/*git*
++    rm -r tests/preview_changed_file/modified_path_with_spaces.fish
++    rm -r tests/preview_changed_file/renamed_path_modifications.fish
+ 
+     # Disable tests that are failing, probably because of our wrappers
+     rm -r tests/configure_bindings
+-    rm -r tests/search_shell_variables
++    rm -r tests/search_variables
+ 
+     # Disable tests that are failing, because there is not 'rev' command
+     rm tests/preview_file/custom_file_preview.fish
+-
+   '' + (
+     if stdenv.isDarwin then ''script /dev/null fish -c "fishtape tests/*/*.fish"''
+     else ''script -c 'fish -c "fishtape tests/*/*.fish"' ''
