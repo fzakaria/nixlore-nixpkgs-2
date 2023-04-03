@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 16.8 -> 16.9
-Date: Mon, 03 Apr 2023 19:13:08 +0000
-Message-ID: <224497.c1494841775@nixpkgs.nixlore.dev>
-In-Reply-To: <224497@nixpkgs.nixlore.dev>
-References: <224497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.jinx: build .so file
+Date: Mon, 03 Apr 2023 19:14:02 +0000
+Message-ID: <224238.rc1156360942@nixpkgs.nixlore.dev>
+In-Reply-To: <224238.rc1156345709@nixpkgs.nixlore.dev>
+References: <224238@nixpkgs.nixlore.dev> <224238.rc1156345709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224497#issuecomment-1494841775
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224238#discussion_r1156360942
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can edit the commit message with `git commit --amend` and then force-push your branch with `git push --force`.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -314,6 +314,33 @@ let
+> [...]
+> +            NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
+> +            $CC -shared -o jinx-mod.so jinx-mod.c -lenchant-2
+> +            popd
+> +          '';
+> +
+> +          postInstall = (old.postInstall or "") + "\n" + ''
+> +            pushd source
+> +            outd=$(echo $out/share/emacs/site-lisp/elpa/jinx-**)
+
+sorry, fixed
