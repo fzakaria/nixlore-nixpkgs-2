@@ -1,29 +1,25 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.tensorflow: mark insecure
-Date: Mon, 03 Apr 2023 20:43:16 +0000
-Message-ID: <224436.r1369775327@nixpkgs.nixlore.dev>
-In-Reply-To: <224436@nixpkgs.nixlore.dev>
-References: <224436@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Set up XDG Base Directory environment variables
+Date: Mon, 03 Apr 2023 20:44:36 +0000
+Message-ID: <224525.c1494956517@nixpkgs.nixlore.dev>
+In-Reply-To: <224525@nixpkgs.nixlore.dev>
+References: <224525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224436#pullrequestreview-1369775327
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224525#issuecomment-1494956517
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You could use \${HOME}instead, however it may not be initialized when pam_env sets up these environment variables. It happens for example when logging in via TTY to a Fish shell.
 
-```bash
-❯ nix eval github:dotlambda/nixpkgs/tensorflow-insecure#python3Packages.tensorflow-bin.outPath
-error: Package ‘python3.10-tensorflow-2.11.0’ in /nix/store/0yapaxkfdvcbk90z962y6jxn8qz9j59s-source/pkgs/development/python-modules/tensorflow/bin.nix:198 is marked as insecure, refusing to evaluate.
-
-
-       Known issues:
-        - CVE-2023-27579
-        ...
+I have been using this
 ```
-
-Looks good as far as I'm concerned
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+  environment.sessionVariables = {
+    XDG_CONFIG_HOME = "$HOME/etc";
+    XDG_DATA_HOME   = "$HOME/var/lib";
+    XDG_CACHE_HOME  = "$HOME/var/cache";
+  };
+```
+for a number of years now and never noticed any issue.
