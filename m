@@ -1,65 +1,38 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mgba: cleanup
-Date: Mon, 03 Apr 2023 21:08:11 +0000
-Message-ID: <224531.patch.d27f821c6b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <224531@nixpkgs.nixlore.dev>
-References: <224531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] skopeo: 1.11.1 --> 1.11.2
+Date: Mon, 03 Apr 2023 21:08:39 +0000
+Message-ID: <224532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224531/commits/d27f821c6b3c29d45e9c6d265b8aeddcb5c3814d
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224532
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove unused imagemagick dependency
-- Use default ffmpeg
----
- pkgs/applications/emulators/mgba/default.nix | 5 +----
- pkgs/top-level/all-packages.nix              | 3 +--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>###### Description of changes
 
-diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
-index fc568275d330..6d6f4dc527b9 100644
---- a/pkgs/applications/emulators/mgba/default.nix
-+++ b/pkgs/applications/emulators/mgba/default.nix
-@@ -3,8 +3,7 @@
- , fetchFromGitHub
- , SDL2
- , cmake
--, ffmpeg_4
--, imagemagick
-+, ffmpeg
- , libedit
- , libelf
- , libepoxy
-@@ -16,7 +15,6 @@
- }:
- 
- let
--    ffmpeg = ffmpeg_4;
-     lua = lua5_4;
-     inherit (libsForQt5)
-       qtbase
-@@ -44,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     SDL2
-     ffmpeg
--    imagemagick
-     libedit
-     libelf
-     libepoxy
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a20a18d9f9d2..a92d93959722 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2237,8 +2237,7 @@ with pkgs;
- 
-   melonDS = libsForQt5.callPackage ../applications/emulators/melonDS { };
- 
--  mgba = callPackage ../applications/emulators/mgba {
--  };
-+  mgba = libsForQt5.callPackage ../applications/emulators/mgba { };
- 
-   mupen64plus = callPackage ../applications/emulators/mupen64plus { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224532
+base-commit: e335068979193bb0557ac4c1c052d117f8215c3f
