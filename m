@@ -1,56 +1,55 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] qt6.qtlocation: init at 6.5.0
-Date: Mon, 03 Apr 2023 11:42:33 +0000
-Message-ID: <224469.patch.4769460fb3cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] qt6.qtquickeffectmaker: init at 6.5.0
+Date: Mon, 03 Apr 2023 11:42:34 +0000
+Message-ID: <224469.patch.5e316e49ddd4@nixpkgs.nixlore.dev>
 In-Reply-To: <224469@nixpkgs.nixlore.dev>
 References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/4769460fb3cddb5c02ab78cb611658e845c89d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/5e316e49ddd41b040ec3068151a06da797823533
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/default.nix            |  2 ++
- pkgs/development/libraries/qt-6/modules/qtlocation.nix | 10 ++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/modules/qtlocation.nix
+ pkgs/development/libraries/qt-6/default.nix              | 2 ++
+ .../libraries/qt-6/modules/qtquickeffectmaker.nix        | 9 +++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
 
 diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index d9dff4d8f33c..e8dfdbb7df02 100644
+index e8dfdbb7df02..d59ff4fcc3b9 100644
 --- a/pkgs/development/libraries/qt-6/default.nix
 +++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -58,6 +58,7 @@ let
-         qtdeclarative
-         qtdoc
-         qtimageformats
-+        qtlocation
-         qtlottie
-         qtmultimedia
-         qtnetworkauth
-@@ -90,6 +91,7 @@ let
-       qthttpserver = callPackage ./modules/qthttpserver.nix { };
-       qtimageformats = callPackage ./modules/qtimageformats.nix { };
-       qtlanguageserver = callPackage ./modules/qtlanguageserver.nix { };
-+      qtlocation = callPackage ./modules/qtlocation.nix { };
-       qtlottie = callPackage ./modules/qtlottie.nix { };
-       qtmultimedia = callPackage ./modules/qtmultimedia.nix {
-         inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi;
-diff --git a/pkgs/development/libraries/qt-6/modules/qtlocation.nix b/pkgs/development/libraries/qt-6/modules/qtlocation.nix
+@@ -68,6 +68,7 @@ let
+         qtserialport
+         qtshadertools
+         qtquick3d
++        qtquickeffectmaker
+         qtsvg
+         qtscxml
+         qttools
+@@ -108,6 +109,7 @@ let
+       };
+       qtquick3d = callPackage ./modules/qtquick3d.nix { };
+       qtquick3dphysics = callPackage ./modules/qtquick3dphysics.nix { };
++      qtquickeffectmaker = callPackage ./modules/qtquickeffectmaker.nix { };
+       qtquicktimeline = callPackage ./modules/qtquicktimeline.nix { };
+       qtremoteobjects = callPackage ./modules/qtremoteobjects.nix { };
+       qtsvg = callPackage ./modules/qtsvg.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
 new file mode 100644
-index 000000000000..751a2e0915a3
+index 000000000000..c86fc92218f3
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-6/modules/qtlocation.nix
-@@ -0,0 +1,10 @@
++++ b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
+@@ -0,0 +1,9 @@
 +{ qtModule
 +, qtbase
-+, qtdeclarative
-+, qtpositioning
++, qtquick3d
 +}:
 +
 +qtModule {
-+  pname = "qtlocation";
-+  qtInputs = [ qtbase qtdeclarative qtpositioning ];
++  pname = "qtquickeffectmaker";
++  qtInputs = [ qtbase qtquick3d ];
 +}
