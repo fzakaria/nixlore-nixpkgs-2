@@ -1,42 +1,48 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jacoco: 0.8.8 -> 0.8.9
-Date: Mon, 03 Apr 2023 13:03:51 +0000
-Message-ID: <224477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jacoco: 0.8.8 -> 0.8.9
+Date: Mon, 03 Apr 2023 13:03:52 +0000
+Message-ID: <224477.patch.6ce53a279b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <224477@nixpkgs.nixlore.dev>
+References: <224477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224477/commits/6ce53a279b0e3076aa4b50d0b53ad1d7c95b32e2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jacoco/jacoco/compare/v0.8.8...v0.8.9
-
 Changelog: https://www.jacoco.org/jacoco/trunk/doc/changes.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224477
-base-commit: 5bcc271f8137d52cb89a1cb6a801ddccb3836953
+ pkgs/development/tools/analysis/jacoco/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/jacoco/default.nix b/pkgs/development/tools/analysis/jacoco/default.nix
+index 7382933fa3c6..4fbef4a25950 100644
+--- a/pkgs/development/tools/analysis/jacoco/default.nix
++++ b/pkgs/development/tools/analysis/jacoco/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jacoco";
+-  version = "0.8.8";
++  version = "0.8.9";
+ 
+   src = fetchzip {
+     url = "https://search.maven.org/remotecontent?filepath=org/jacoco/jacoco/${version}/jacoco-${version}.zip";
+     stripRoot = false;
+-    sha256 = "sha256-NfXkMAFG1yMj1o06Hlhg9+B4RzL0I36fAGjZx3IC+NQ=";
++    sha256 = "sha256-gxe3HoOAj4u6k7hBDe6r9uPj4xSt1wFNPVzhM9YAEMI=";
+   };
+ 
+   outputs = [ "out" "doc" ];
+@@ -35,7 +35,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A free code coverage library for Java";
+-    homepage = "https://jacoco.org/jacoco";
++    homepage = "https://www.jacoco.org/jacoco";
++    changelog = "https://www.jacoco.org/jacoco/trunk/doc/changes.html";
+     license = licenses.epl20;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ figsoda ];
