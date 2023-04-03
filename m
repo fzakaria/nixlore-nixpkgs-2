@@ -1,19 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: segmentation fault (core dumped)
-Date: Sun, 02 Apr 2023 23:23:20 +0000
-Message-ID: <221346.c1493465713@nixpkgs.nixlore.dev>
-In-Reply-To: <221346@nixpkgs.nixlore.dev>
-References: <221346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: use OpenSSL 1.1.x instead of 3.x
+Date: Mon, 03 Apr 2023 03:04:16 +0000
+Message-ID: <221333.c1493574383@nixpkgs.nixlore.dev>
+In-Reply-To: <221333@nixpkgs.nixlore.dev>
+References: <221333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221346#issuecomment-1493465713
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221333#issuecomment-1493574383
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adding `ibt=off` to the kernel parameters as suggested here https://wiki.archlinux.org/title/VirtualBox#Freeze_during_virtual_machine_startup_with_11th_generation_Intel_CPU seems to work around it for me.
-
-Interesting. This does not change anything for me. Can you start a VM with Audio Driver set to ALSA Audio ?
-
-AFAIK the version 530 of Nvidia driver is supposed to solve the ibt  issue
+Found this PR accidentally. I haven't really read what is done here, probably you want this to go 22.11 instead of 21.11?
