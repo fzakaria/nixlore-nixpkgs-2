@@ -1,27 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.jinx: build .so file
-Date: Mon, 03 Apr 2023 19:14:02 +0000
-Message-ID: <224238.rc1156360942@nixpkgs.nixlore.dev>
-In-Reply-To: <224238.rc1156345709@nixpkgs.nixlore.dev>
-References: <224238@nixpkgs.nixlore.dev> <224238.rc1156345709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Mon, 03 Apr 2023 19:15:25 +0000
+Message-ID: <224457.c1494844718@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224238#discussion_r1156360942
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1494844718
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-> @@ -314,6 +314,33 @@ let
-> [...]
-> +            NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
-> +            $CC -shared -o jinx-mod.so jinx-mod.c -lenchant-2
-> +            popd
-> +          '';
-> +
-> +          postInstall = (old.postInstall or "") + "\n" + ''
-> +            pushd source
-> +            outd=$(echo $out/share/emacs/site-lisp/elpa/jinx-**)
-
-sorry, fixed
+No blockers for Dhall
