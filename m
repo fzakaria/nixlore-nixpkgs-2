@@ -1,40 +1,23 @@
-From: "hansfbaier" <hansfbaier@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] WIP add maintainer hansfbaier and fasm python package
-Date: Mon, 03 Apr 2023 08:36:05 +0000
-Message-ID: <224448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq: add support for -native-compiler yes
+Date: Mon, 03 Apr 2023 08:46:11 +0000
+Message-ID: <224110.c1493920859@nixpkgs.nixlore.dev>
+In-Reply-To: <224110@nixpkgs.nixlore.dev>
+References: <224110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224448
-X-GitHub-Login: hansfbaier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224110#issuecomment-1493920859
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+I'm surprised. Did you test that the packages actually build with native correctly? I would have expected OCaml to become a propagated dependency when Coq is in native-compiler=yes mode.
 
-###### Things done
+I have also some concerns regarding the naming choice for the derivation argument / attributes. People that are not well-informed might think that "native" is something much more basic (e.g., building Coq with `ocamlopt` rather than `ocamlc`) and might miss that it is "just" about enabling / building Coq libraries with the native compiler.
 
-TODO
+One way to test this PR would be to open a test PR on the coq-nix-toolbox where you add another `genAttrs` to this code to enable native:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+https://github.com/coq-community/coq-nix-toolbox/blob/6cde214677d077ee89ca84e56d88226a05f3af57/.nix/fallback-config.nix#L21-L29
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/224448
-base-commit: 212e90ce913e183707362867873516225fd62d23
+(and then you regenerate the nix actions with `genNixActions`, of course after updating the nixpkgs pin as documented in https://github.com/coq-community/coq-nix-toolbox#testing-coqpackages-updates-in-nixpkgs).
