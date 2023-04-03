@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Mon, 03 Apr 2023 19:50:27 +0000
-Message-ID: <224457.c1494886855@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 22.11 -> 23.03
+Date: Mon, 03 Apr 2023 19:52:15 +0000
+Message-ID: <224397.merged.1680551535@nixpkgs.nixlore.dev>
+In-Reply-To: <224397@nixpkgs.nixlore.dev>
+References: <224397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1494886855
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224397
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not a blocker for OCaml, but I would be very happy if we could move over to Dune 3 more and remove `useDune2`.
-
-Don't hesitate to open an "epic issue" and attach it to this board: https://github.com/NixOS/nixpkgs/projects/18 to track the progress of this cleanup.
+Merged into master as f8f13b5059c9bdcc0b318941034c4a602d63a072.
