@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_colloid-gtk-theme_2022-07-18_=E2=86=92_2022?= =?utf-8?q?-11-11?=
-Date: Mon, 03 Apr 2023 10:51:26 +0000
-Message-ID: <222101.closed.1680519086@nixpkgs.nixlore.dev>
-In-Reply-To: <222101@nixpkgs.nixlore.dev>
-References: <222101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0-25.1 -> 0.25.2
+Date: Mon, 03 Apr 2023 12:07:38 +0000
+Message-ID: <222086.c1494203385@nixpkgs.nixlore.dev>
+In-Reply-To: <222086@nixpkgs.nixlore.dev>
+References: <222086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222101
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222086#issuecomment-1494203385
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as obsolete: https://gitlab.gnome.org/World/Phosh/phosh/-/tags/v0.26.0
