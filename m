@@ -1,18 +1,18 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 8.3 -> 8.5
-Date: Mon, 03 Apr 2023 11:46:05 +0000
-Message-ID: <224239.c1494172653@nixpkgs.nixlore.dev>
-In-Reply-To: <224239@nixpkgs.nixlore.dev>
-References: <224239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiwer: init at 3.0.1
+Date: Mon, 03 Apr 2023 11:47:17 +0000
+Message-ID: <224464.c1494174060@nixpkgs.nixlore.dev>
+In-Reply-To: <224464@nixpkgs.nixlore.dev>
+References: <224464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224239#issuecomment-1494172653
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224464#issuecomment-1494174060
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to get everything to build in my VM, but it kernel panicked right after `nixpkgs-review` finished and was preparing the `nix-shell`. Everything did build at least, but it’s not formatted per `report.md`.
+> There seems to be a bug when trying `nixpkgs-review rev HEAD`.
+> It is not due to this PR though as it also fails on master.
 
-    22 packages built:
-    grapejuice grapejuice.dist lutris lutris-free lutris-unwrapped lutris-unwrapped.dist pipelight winbox wine-staging wine64Packages.staging wine64Packages.stagingFull wine64Packages.unstable wine64Packages.unstableFull winePackages.staging winePackages.unstable winePackages.unstableFull wineWowPackages.staging wineWowPackages.stagingFull wineWowPackages.unstable wineWowPackages.unstableFull yabridge yabridgectl
+cc #218870 (`pkgs.mysql-client` is an alias).
