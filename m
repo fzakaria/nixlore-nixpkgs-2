@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 16.8 -> 16.9
-Date: Mon, 03 Apr 2023 18:55:39 +0000
-Message-ID: <224497.c1494816794@nixpkgs.nixlore.dev>
-In-Reply-To: <224497@nixpkgs.nixlore.dev>
-References: <224497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] UTM: fix meta.mainProgram field
+Date: Mon, 03 Apr 2023 18:55:52 +0000
+Message-ID: <224435.c1494817027@nixpkgs.nixlore.dev>
+In-Reply-To: <224435@nixpkgs.nixlore.dev>
+References: <224435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224497#issuecomment-1494816794
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224435#issuecomment-1494817027
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Please link to the changelog (https://ddnet.org/downloads/#16.9) in the commit description.
+Result of `nixpkgs-review pr 224435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
