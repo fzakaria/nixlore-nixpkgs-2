@@ -1,131 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rich-cli: update override
-Date: Mon, 03 Apr 2023 21:47:55 +0000
-Message-ID: <224541.patch.b6df389ebb9f@nixpkgs.nixlore.dev>
-In-Reply-To: <224541@nixpkgs.nixlore.dev>
-References: <224541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghcWithPackages: fix dylib path issues of the boot libraries for GHC 9.6.
+Date: Mon, 03 Apr 2023 21:56:27 +0000
+Message-ID: <224542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224541/commits/b6df389ebb9feb53f3cb76b553be298272f4589a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rich/default.nix           |  4 +-
- pkgs/misc/rich-cli/default.nix                | 42 +++++++++++--------
- 2 files changed, 28 insertions(+), 18 deletions(-)
+Dynamic libraries for GHC boot libraries (such as ghc-prim) are found missing in ghcWithPackages env since those libraries were not symlinked due to the change in the directory scheme.
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 120f23fe97fd..d334ce183951 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -42,7 +42,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "rich" ];
-+  pythonImportsCheck = [
-+    "rich"
-+  ];
- 
-   passthru.tests = {
-     inherit enrich httpie rich-rst textual;
-diff --git a/pkgs/misc/rich-cli/default.nix b/pkgs/misc/rich-cli/default.nix
-index 0b9c1f4984cb..a7fb03e11ad4 100644
---- a/pkgs/misc/rich-cli/default.nix
-+++ b/pkgs/misc/rich-cli/default.nix
-@@ -4,31 +4,38 @@
- }:
- 
- let
--  python = python3.override {
--    packageOverrides = self: super: {
--      rich = super.rich.overrideAttrs (old: rec {
-+  py = python3.override {
-+    packageOverrides = final: prev: {
-+      rich = prev.rich.overridePythonAttrs (old: rec {
-         version = "12.4.0";
-         src = fetchFromGitHub {
-           owner = "Textualize";
-           repo = "rich";
--          rev = "refs/tags/v${version}";
-+          rev = "refs/tags/v12.4.0";
-           hash = "sha256-ryJTusUNpvNF2031ICJWK8ScxHIh+LrXYg7nd0ph4aQ=";
-         };
-+        propagatedBuildInputs = with py.pkgs; [
-+          commonmark
-+          pygments
-+        ];
-+        doCheck = false;
-       });
--      textual = super.textual.overrideAttrs (old: rec {
-+
-+      textual = prev.textual.overridePythonAttrs (old: rec {
-         version = "0.1.18";
-         src = fetchFromGitHub {
-           owner = "Textualize";
-           repo = "textual";
--          rev = "refs/tags/v${version}";
-+          rev = "refs/tags/v0.1.18";
-           hash = "sha256-XVmbt8r5HL8r64ISdJozmM+9HuyvqbpdejWICzFnfiw=";
-         };
-+        doCheck = false;
-       });
-     };
-   };
- in
- 
--python.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "rich-cli";
-   version = "1.8.0";
-   format = "pyproject";
-@@ -36,15 +43,21 @@ python.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-mV5b/J9wX9niiYtlmAUouaAm9mY2zTtDmex7FNWcezQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-mV5b/J9wX9niiYtlmAUouaAm9mY2zTtDmex7FNWcezQ=";
-   };
- 
--  nativeBuildInputs = with python.pkgs; [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'rich = "^12.4.0"' 'rich = "*"' \
-+      --replace 'textual = "^0.1.18"' 'textual = "*"'
-+  '';
-+
-+  nativeBuildInputs = with py.pkgs; [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  propagatedBuildInputs = with py.pkgs; [
-     rich
-     click
-     requests
-@@ -52,12 +65,6 @@ python.pkgs.buildPythonApplication rec {
-     rich-rst
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'rich = "^12.4.0"' 'rich = "*"' \
--      --replace 'textual = "^0.1.18"' 'textual = "*"'
--  '';
--
-   pythonImportsCheck = [
-     "rich_cli"
-   ];
-@@ -65,6 +72,7 @@ python.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Command Line Interface to Rich";
-     homepage = "https://github.com/Textualize/rich-cli";
-+    changelog = "https://github.com/Textualize/rich-cli/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ joelkoen ];
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224542
+base-commit: 0138c0f6edc6cc5cdc2f3894a1adc3e0ace4ce1a
