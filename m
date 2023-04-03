@@ -1,20 +1,18 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can Systemd 247 "credentials" logic solve secret management for us?
-Date: Mon, 03 Apr 2023 20:45:00 +0000
-Message-ID: <102397.c1494956957@nixpkgs.nixlore.dev>
+Date: Mon, 03 Apr 2023 21:47:55 +0000
+Message-ID: <102397.c1495028595@nixpkgs.nixlore.dev>
 In-Reply-To: <102397@nixpkgs.nixlore.dev>
 References: <102397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-1494956957
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-1495028595
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So just out of interest because I'm window-shopping for a secrets solution: now that the issue is closed, can we get a summary?
+If you search for loadcrediential in nixpkgs youll see where it s used.
+The secrets management is a whole other rabbit hole, personally i just go with agenix (it has decent documentation ).
 
-- Is this used somewhere?
-- How is it used, what do I need to do to make the secrets available to my user/server?
-- How do I get the secrets to the machine that needs them?
-- Where is the documentation? (I found a [draft](https://github.com/NixOS/nixpkgs/pull/142282) but that hasn't been merged for 1.5 years)
+The one problem you might run into though is that if upstream us just putting secets in env vars. Then there isnt any point in using loadcredential, whatever you do it will end up in the nix store. The best is if upstream enables loading a secret through a path, then loadcredential is the perfect solution for it. If you are packaging your own software, then using env vars that read a path is the way to go.
