@@ -1,21 +1,32 @@
-From: "doubledup" <doubledup@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.10.26 -> 1.11.5
-Date: Mon, 03 Apr 2023 09:42:42 +0000
-Message-ID: <221670.c1494006515@nixpkgs.nixlore.dev>
-In-Reply-To: <221670@nixpkgs.nixlore.dev>
-References: <221670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: init at unstable-2023-03-16
+Date: Mon, 03 Apr 2023 10:57:36 +0000
+Message-ID: <221649.rc1155806304@nixpkgs.nixlore.dev>
+In-Reply-To: <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
+References: <221649@nixpkgs.nixlore.dev> <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221670#issuecomment-1494006515
-X-GitHub-Login: doubledup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221649#discussion_r1155806304
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jakubgs Apologies, I've been away for the last 2 weeks. Happy to switch to `1.11.5`, I'll sort that out today.
+> diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +  
+> +    mkdir -p $out/share/nu_scripts
+> +    mv ./* $out/share/nu_scripts
+> +
 
-> Why not 1.11.4?
-
-I went for `1.11.0` on the assumption that we should have derivations for all versions of a package, but looking at previous PRs it seems this isn't the case. Having all versions of a package available can help limit complexity & risk when upgrading. Though now I see this would significantly increase the workload for updating every package and only benefit very risk-averse users.
-
-If smaller version bumps are needed, is the right way to set up an override similar to the one you've given for `1.11.5`?
+```suggestion
+ 
+    mkdir -p $out/share/nu_scripts
+    mv ./* $out/share/nu_scripts
+ 
+```
