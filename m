@@ -1,20 +1,27 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add KiKit and dependencies
-Date: Mon, 03 Apr 2023 12:09:35 +0000
-Message-ID: <211829.c1494206847@nixpkgs.nixlore.dev>
-In-Reply-To: <211829@nixpkgs.nixlore.dev>
-References: <211829@nixpkgs.nixlore.dev>
+Date: Mon, 03 Apr 2023 12:10:56 +0000
+Message-ID: <211829.rc1155876100@nixpkgs.nixlore.dev>
+In-Reply-To: <211829.rc1132900470@nixpkgs.nixlore.dev>
+References: <211829@nixpkgs.nixlore.dev> <211829.rc1132900470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211829#issuecomment-1494206847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211829#discussion_r1155876100
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of recent master along with the following changes:
-* Update KiKit to 1.3.0 (previously 1.2.0)
-* Update pcbnew-transition to 0.3.4 (previously 0.2.0)
-* Add solidpython tests
-* Add KiKit to `top-level/all-packages.nix` via `toPythonApplication` as it is a hybrid library/application
-* Addressed whitespace/style issues from review comments
+> diff --git a/pkgs/development/python-modules/euclid3/default.nix b/pkgs/development/python-modules/euclid3/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    hash = "sha256-JbgnpXrb/Zo/qGJeQ6vD6Qf2HeYiND5+U4SC75tG/Qs=";
+> +  };
+> +
+> +  pythonImportsCheck = [ pname ];
+> +
+> +  meta = with lib; {
+> +    description = "2D and 3D vector, matrix, quaternion and geometry module";
+> +    homepage = "https://pypi.org/project/euclid3/";
+
+Do you mean I should add a comment about this? (the PyPI link works fine)
