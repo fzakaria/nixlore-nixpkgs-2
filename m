@@ -1,27 +1,15 @@
-From: "dimo414" <dimo414@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkt: init at version 0.6.1
-Date: Sun, 02 Apr 2023 21:40:07 +0000
-Message-ID: <218803.rc1155379071@nixpkgs.nixlore.dev>
-In-Reply-To: <218803.rc1120056335@nixpkgs.nixlore.dev>
-References: <218803@nixpkgs.nixlore.dev> <218803.rc1120056335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] lisp-modules: replace with an implementation based on github:uthar/nix-cl
+Date: Mon, 03 Apr 2023 06:00:48 +0000
+Message-ID: <218870.merged.1680501648@nixpkgs.nixlore.dev>
+In-Reply-To: <218870@nixpkgs.nixlore.dev>
+References: <218870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218803#discussion_r1155379071
-X-GitHub-Login: dimo414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218870
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  pname = "bkt";
-> +  version = "0.5.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "dimo414";
-> +    repo = pname;
-> +    rev = "4b2e3b47e9ca4fdcdc82a01e5ec733a389f81e13";
-
-0.6.0 is now out which should not have this issue.
+Merged into master as 8ce248a7345212d0f96a8c6dea536a9c05f0685a.
