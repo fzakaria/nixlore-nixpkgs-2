@@ -1,17 +1,19 @@
-From: "crawford" <crawford@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsclient cannot open display
-Date: Mon, 03 Apr 2023 21:27:59 +0000
-Message-ID: <224512.c1495005587@nixpkgs.nixlore.dev>
-In-Reply-To: <224512@nixpkgs.nixlore.dev>
-References: <224512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotestwaf: 0.3.1 -> 0.4.0, fix version self-reporting
+Date: Mon, 03 Apr 2023 21:33:14 +0000
+Message-ID: <224518.r1369831013@nixpkgs.nixlore.dev>
+In-Reply-To: <224518@nixpkgs.nixlore.dev>
+References: <224518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224512#issuecomment-1495005587
-X-GitHub-Login: crawford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224518#pullrequestreview-1369831013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies. I saw that you were the original author, so I figured you were my best bet.
+Approved.
 
-It looks like home-manager might be avoiding this by (optionally) using socket activation. Something similar might work here, but I'm sure there's a more robust solution. I'll have to dig into it a bit when I have time.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
