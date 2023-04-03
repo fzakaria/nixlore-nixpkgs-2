@@ -1,17 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: support macOS (work in progress)
-Date: Mon, 03 Apr 2023 21:41:37 +0000
-Message-ID: <224440.c1495021776@nixpkgs.nixlore.dev>
-In-Reply-To: <224440@nixpkgs.nixlore.dev>
-References: <224440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: add support for postgresql
+Date: Mon, 03 Apr 2023 21:44:12 +0000
+Message-ID: <224495.r1369841185@nixpkgs.nixlore.dev>
+In-Reply-To: <224495@nixpkgs.nixlore.dev>
+References: <224495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224440#issuecomment-1495021776
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224495#pullrequestreview-1369841185
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May take something like this
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/dwarf-fortress/game.nix#L77
+Changes look good to me. Thanks!
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
