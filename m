@@ -1,41 +1,91 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdeltachat: 1.112.4 -> 1.112.5
-Date: Mon, 03 Apr 2023 05:05:17 +0000
-Message-ID: <224439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdeltachat: 1.112.4 -> 1.112.5
+Date: Mon, 03 Apr 2023 05:05:18 +0000
+Message-ID: <224439.patch.4e3744605037@nixpkgs.nixlore.dev>
+In-Reply-To: <224439@nixpkgs.nixlore.dev>
+References: <224439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224439/commits/4e3744605037042302a6010435bdc14b466fb2a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/deltachat/deltachat-core-rust/compare/v1.112.4...v1.112.5
 
 Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.112.5/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224439
-base-commit: 471eeab9ddfb6177d40b3852ae79a059d0cd36a2
+ pkgs/development/libraries/libdeltachat/Cargo.lock  | 10 +++++-----
+ pkgs/development/libraries/libdeltachat/default.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdeltachat/Cargo.lock b/pkgs/development/libraries/libdeltachat/Cargo.lock
+index 8e1805f1994d..2aeaff1704ee 100644
+--- a/pkgs/development/libraries/libdeltachat/Cargo.lock
++++ b/pkgs/development/libraries/libdeltachat/Cargo.lock
+@@ -1061,7 +1061,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat"
+-version = "1.112.4"
++version = "1.112.5"
+ dependencies = [
+  "ansi_term",
+  "anyhow",
+@@ -1135,7 +1135,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-jsonrpc"
+-version = "1.112.4"
++version = "1.112.5"
+ dependencies = [
+  "anyhow",
+  "async-channel",
+@@ -1158,7 +1158,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-repl"
+-version = "1.112.4"
++version = "1.112.5"
+ dependencies = [
+  "ansi_term",
+  "anyhow",
+@@ -1173,7 +1173,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat-rpc-server"
+-version = "1.112.4"
++version = "1.112.5"
+ dependencies = [
+  "anyhow",
+  "deltachat",
+@@ -1197,7 +1197,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "deltachat_ffi"
+-version = "1.112.4"
++version = "1.112.5"
+ dependencies = [
+  "anyhow",
+  "deltachat",
+diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+index 6c19c3c6f6a5..d262df6050cf 100644
+--- a/pkgs/development/libraries/libdeltachat/default.nix
++++ b/pkgs/development/libraries/libdeltachat/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdeltachat";
+-  version = "1.112.4";
++  version = "1.112.5";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-core-rust";
+     rev = "v${version}";
+-    hash = "sha256-Z6Hs8NYqMyXyTyUsR9N0Eghgh8Ltrt1uMGKuz0aCRdQ=";
++    hash = "sha256-me09xhsaiJr2i6kdB62suS5LBf3gr4vL3dHgdPMbD1g=";
+   };
+ 
+   patches = [
