@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 22.4.4 -> 22.4.5
-Date: Mon, 03 Apr 2023 06:30:34 +0000
-Message-ID: <224428.merged.1680503434@nixpkgs.nixlore.dev>
-In-Reply-To: <224428@nixpkgs.nixlore.dev>
-References: <224428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blast-bin: init at 2.13.0
+Date: Mon, 03 Apr 2023 06:34:12 +0000
+Message-ID: <224345.rc1155532729@nixpkgs.nixlore.dev>
+In-Reply-To: <224345.patch.cddb4a24bab4@nixpkgs.nixlore.dev>
+References: <224345@nixpkgs.nixlore.dev> <224345.patch.cddb4a24bab4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224428
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224345#discussion_r1155532729
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50cb052181b3babc4aa103557533a4c66259b49e.
+> diff --git a/pkgs/applications/science/biology/blast/bin.nix b/pkgs/applications/science/biology/blast/bin.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  src = srcs.${stdenv.hostPlatform.system};
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version src;
+> +
+> +  nativeBuildInputs = lib.optional stdenv.isLinux [ autoPatchelfHook ];
+> +
+> +  buildInputs = [ python3 perl ] ++ lib.optionals stdenv.isLinux [ zlib bzip2 glib libxml2 ];
+
+Should `python3` and `perl` go to `nativeBuildInputs`?
