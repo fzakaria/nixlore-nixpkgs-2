@@ -1,53 +1,45 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: Set up XDG Base Directory environment variables
-Date: Mon, 03 Apr 2023 20:03:51 +0000
-Message-ID: <224525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trurl: init at 0.3
+Date: Mon, 03 Apr 2023 20:07:32 +0000
+Message-ID: <224526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224525
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224526
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+###### Description of changes
 
-[XDG Base Directories](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) are environment variables that allow to organize the location of configuration, data, etc. in the home directory.
-Even with the default values, they make the user's `$HOME` much cleaner: for example, Git by default stores its configuration in `~/.gitconfig`, but with `XDG_CONFIG_HOME` set then it will be stored in `XDG_CONFIG_HOME/git/config`.
+This is a new tool for "translating and transposing URLs", made by curl's Daniel Sternberg.
+Intented as a companion tool to curl.
 
-The problem is: in NixOS, how does one set up these environment variables declaratively?
+Introduction blog post: https://daniel.haxx.se/blog/2023/04/03/introducing-trurl/
 
-A solution could be Home Manager, which has the option [`programs.xdg.enable`](https://github.com/nix-community/home-manager/blob/master/modules/misc/xdg.nix#blob-path) (which needs to be combined with `programs.<shell>.enable` in order to work). However, using Home Manager for such a simple thing is a bit overkill.
+06-04-2023: Updated 0.2 -> 0.3, which was released in the meantime ([changelog](https://github.com/curl/trurl/releases/tag/trurl-0.3)).
 
-Another solution, according to the [Arch Wiki](https://wiki.archlinux.org/title/Environment_variables#Using_pam_env), would appear to be:
-```nix
-environment.sessionVariables = {
-  XDG_CACHE_HOME  = "@{HOME}/.cache";
-  XDG_CONFIG_HOME = "@{HOME}/.config";
-  XDG_DATA_HOME   = "@{HOME}/.local/share";
-  XDG_STATE_HOME  = "@{HOME}/.local/state";
-}
-```
-However, `environment.sessionVariables` doesn't support `@{HOME}`. You could use `\${HOME}` instead, however it may not be initialized when pam_env sets up these environment variables. It happens for example when logging in via TTY to a Fish shell.
+###### Things done
 
-Basically, every way I found to set up these variables has a flaw.
-
-## Proposal
-
-Maybe creating some NixOS options specifically for setting up the XDG Base Directories?
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224525
+GitHub: https://github.com/NixOS/nixpkgs/pull/224526
+base-commit: 3a78cc5374e2f88956d3453bb6503a304ac97be3
