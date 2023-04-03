@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 112: edk2-202108: 1 advisory [9.8]
-Date: Sat, 25 Feb 2023 00:07:21 +0000
-Message-ID: <166633.closed.1677283641@nixpkgs.nixlore.dev>
-In-Reply-To: <166633@nixpkgs.nixlore.dev>
-References: <166633@nixpkgs.nixlore.dev>
+Subject: Re: gitit module: repair or drop
+Date: Mon, 03 Apr 2023 10:39:08 +0000
+Message-ID: <167034.c1494084836@nixpkgs.nixlore.dev>
+In-Reply-To: <167034@nixpkgs.nixlore.dev>
+References: <167034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166633
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167034#issuecomment-1494084836
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+At this time, I don't see `gitit` anymore, neither in 22.11, neither in unstable. I am closing.
