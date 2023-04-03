@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.1-5 -> 7.1.1-6
-Date: Mon, 03 Apr 2023 11:05:27 +0000
-Message-ID: <224454.merged.1680519927@nixpkgs.nixlore.dev>
-In-Reply-To: <224454@nixpkgs.nixlore.dev>
-References: <224454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Mon, 03 Apr 2023 11:07:29 +0000
+Message-ID: <224457.c1494124360@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224454
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1494124360
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6e46a75930af12a7c18db76b48be60b72dd6d031.
+@RaitoBezarius no blockers on the NixOS tests front.
