@@ -1,30 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.fzf-fish: 9.3 -> 9.7
-Date: Mon, 03 Apr 2023 12:39:17 +0000
-Message-ID: <224441.rc1155906978@nixpkgs.nixlore.dev>
-In-Reply-To: <224441.patch.f95d6c4cc2db@nixpkgs.nixlore.dev>
-References: <224441@nixpkgs.nixlore.dev> <224441.patch.f95d6c4cc2db@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Mon, 03 Apr 2023 12:40:04 +0000
+Message-ID: <224457.c1494252012@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224441#discussion_r1155906978
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1494252012
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
-> @@ -1,31 +1,35 @@
-> -{ lib, stdenv, buildFishPlugin, fetchFromGitHub, fd, fzf, util-linux, clownfish, fishtape_3 }:
-> -
-> +{ lib, stdenv, pkgs, buildFishPlugin, fetchFromGitHub, fd, util-linux, procps, clownfish, fishtape_3, }:
-> +let
-> +  # buildFishPlugin calls fishPlugins.fzf without inherit
-> +  inherit (pkgs) fzf;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I had some trouble understanding this comment.
-This might be clearer:
-
-```suggestion
-  # we want `pkgs.zfs`, not `fishPlugins.fzf`
-  inherit (pkgs) fzf;
-```
+https://discourse.nixos.org/t/lets-have-a-great-23-05-release-cycle/26795/1
