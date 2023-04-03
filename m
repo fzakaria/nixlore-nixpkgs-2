@@ -1,69 +1,39 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] UTM: use makeWrapper to link UTM into bin/
-Date: Mon, 03 Apr 2023 04:20:16 +0000
-Message-ID: <224435.patch.2c65676e876e@nixpkgs.nixlore.dev>
-In-Reply-To: <224435@nixpkgs.nixlore.dev>
-References: <224435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.tensorflow: mark insecure
+Date: Mon, 03 Apr 2023 04:21:10 +0000
+Message-ID: <224436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224435/commits/2c65676e876ef3cd1f3faab225b6f6916f73323b
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224436
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested by github user rrbutani in
-https://github.com/NixOS/nixpkgs/pull/224435#pullrequestreview-1368309746
----
- pkgs/os-specific/darwin/utm/default.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+###### Description of changes
+See https://github.com/tensorflow/tensorflow/blob/v2.12.0/RELEASE.md#security.
 
-diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
-index 6428b60033f1..c88005f09f29 100644
---- a/pkgs/os-specific/darwin/utm/default.nix
-+++ b/pkgs/os-specific/darwin/utm/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , undmg
-+, makeWrapper
- , fetchurl
- , stdenvNoCC
- }:
-@@ -13,15 +14,23 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-YOmTf50UUvvh4noWnmV6WsoWSua0tpWTgLTg+Cdr3bQ=";
-   };
- 
--  nativeBuildInputs = [ undmg ];
-+  nativeBuildInputs = [ undmg makeWrapper ];
- 
-   sourceRoot = ".";
--  # Create bin/ directory just so we can escape it from the mainProgram. nix run
--  # xxx hard-codes /bin/ as a prefix to the binary path, so going to a parent
--  # using .. requires the /bin/ directory to exist, even if empty.
-   installPhase = ''
--    mkdir -p $out/Applications $out/bin
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-     cp -r *.app $out/Applications
-+
-+    mkdir -p $out/bin
-+    for bin in $out/Applications/UTM.app/Contents/MacOS/*; do
-+      # Symlinking `UTM` doesn't work; seems to look for files in the wrong
-+      # place
-+      makeWrapper $bin "$out/bin/$(basename $bin)"
-+    done
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -49,7 +58,7 @@ stdenvNoCC.mkDerivation rec {
-     '';
-     homepage = "https://mac.getutm.app/";
-     changelog = "https://github.com/utmapp/${pname}/releases/tag/v${version}";
--    mainProgram = "../Applications/UTM.app/Contents/MacOS/UTM";
-+    mainProgram = "UTM";
-     license = licenses.apsl20;
-     platforms = platforms.darwin; # 11.3 is the minimum supported version as of UTM 4.
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224436
+base-commit: 6cf5d549fe1141250cf4df7ab3f3697ea984b4dc
