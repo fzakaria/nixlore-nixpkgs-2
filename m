@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Mon, 03 Apr 2023 11:10:23 +0000
-Message-ID: <215561.rc1155817966@nixpkgs.nixlore.dev>
-In-Reply-To: <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev> <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
+Date: Mon, 03 Apr 2023 11:17:23 +0000
+Message-ID: <215561.rc1155824370@nixpkgs.nixlore.dev>
+In-Reply-To: <215561.rc1155817966@nixpkgs.nixlore.dev>
+References: <215561@nixpkgs.nixlore.dev> <215561.rc1155817966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1155817966
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#discussion_r1155824370
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  '';
 
-Isn't this just `wrapQtAppsHook`?
+I think we had some trouble getting that to work in #180387, but it probably is, yes.
