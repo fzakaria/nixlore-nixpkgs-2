@@ -1,15 +1,49 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ksalman" <ksalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.0-1234 -> 2.0-1244
-Date: Mon, 03 Apr 2023 23:15:10 +0000
-Message-ID: <224496.merged.1680563710@nixpkgs.nixlore.dev>
-In-Reply-To: <224496@nixpkgs.nixlore.dev>
-References: <224496@nixpkgs.nixlore.dev>
+Subject: Build failure: python310Packages.pyarrow
+Date: Mon, 03 Apr 2023 23:37:29 +0000
+Message-ID: <224550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224496
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224550
+X-GitHub-Login: ksalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c56307f5af977171353afcc52ece4be9873ece8.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. nix-shell -p python310Packages.pyarrow
+
+### Build log
+https://gist.github.com/ksalman/aeebeab1c8c5980f1f97e520da6570fd
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@alyssais 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ubuntu% nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/54sf9jdagbqrxzwbj59s8nfr2p7srs6v-nix-info
+copying path '/nix/store/54sf9jdagbqrxzwbj59s8nfr2p7srs6v-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-156-generic, Ubuntu, 18.04.6 LTS (Bionic Beaver), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(ksalman): `"home-manager, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/ksalman/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224550
