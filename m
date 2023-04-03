@@ -1,47 +1,58 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] network_cmds: unconditionally exclude Unbound
-Date: Mon, 03 Apr 2023 01:06:26 +0000
-Message-ID: <224423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] network_cmds: unconditionally exclude Unbound
+Date: Mon, 03 Apr 2023 01:06:27 +0000
+Message-ID: <224423.patch.3753dfe6a9d6@nixpkgs.nixlore.dev>
+In-Reply-To: <224423@nixpkgs.nixlore.dev>
+References: <224423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224423/commits/3753dfe6a9d6c325e53622baf26202f5bc48a08e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This fixes build failures caused by LibreSSL 3.4 being marked insecure
+and allows it to be dropped from nixpkgs. Unbound is already not built
+on aarch64-darwin, and it is not bundled with newer source releases.
 
-Unbound doesn’t build with newer versions of OpenSSL or LibreSSL, so it is pinned to LibreSSL 3.4. This is causing problems now that LibreSSL 3.4 is marked as insecure and is slated to be dropped.
-
-The easy fix is to disable Unbound unconditionally:
-* aarch64-darwin already doesn’t build it;
-* Apple dropped it from newer versions of the source releases; and
-* Unbound is already packaged in nixpkgs and builds on both Darwin architectures.
-
-Fixes #223977 and removes `darwin.network_cmds` as a blocker for #216207.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Packages that require Unbound should depend on `unbound` from nixpkgs
+instead of getting it indirectly from `darwin.network_cmds`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224423
-base-commit: ed9eb3ac00e8442504f8baa5d234d0f9fed93657
+ .../apple-source-releases/network_cmds/default.nix     | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+index 367c0f50d038..600571f22256 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+@@ -1,9 +1,9 @@
+ { lib, appleDerivation, xcbuildHook, stdenv
+-, libressl_3_4, Librpcsvc, xnu, libpcap, developer_cmds }:
++, Librpcsvc, xnu, libpcap, developer_cmds }:
+ 
+ appleDerivation {
+   nativeBuildInputs = [ xcbuildHook ];
+-  buildInputs = [ libressl_3_4 xnu Librpcsvc libpcap developer_cmds ];
++  buildInputs = [ xnu Librpcsvc libpcap developer_cmds ];
+ 
+   # Work around error from <stdio.h> on aarch64-darwin:
+   #     error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
+@@ -12,15 +12,13 @@ appleDerivation {
+   # "spray" requires some files that aren't compiling correctly in xcbuild.
+   # "rtadvd" seems to fail with some missing constants.
+   # "traceroute6" and "ping6" require ipsec which doesn't build correctly
++  # "unbound" doesn’t build against supported versions of OpenSSL or LibreSSL
+   patchPhase = ''
+     substituteInPlace network_cmds.xcodeproj/project.pbxproj \
+       --replace "7294F0EA0EE8BAC80052EC88 /* PBXTargetDependency */," "" \
+       --replace "7216D34D0EE89FEC00AE70E4 /* PBXTargetDependency */," "" \
+       --replace "72CD1D9C0EE8C47C005F825D /* PBXTargetDependency */," "" \
+-      --replace "7216D2C20EE89ADF00AE70E4 /* PBXTargetDependency */," ""
+-  '' + lib.optionalString stdenv.isAarch64 ''
+-    # "unbound" does not build on aarch64
+-    substituteInPlace network_cmds.xcodeproj/project.pbxproj \
++      --replace "7216D2C20EE89ADF00AE70E4 /* PBXTargetDependency */," "" \
+       --replace "71D958C51A9455A000C9B286 /* PBXTargetDependency */," ""
+   '';
+ 
