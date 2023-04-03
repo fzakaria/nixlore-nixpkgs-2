@@ -1,25 +1,16 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "isti115" <isti115@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdecrypt: init at 4.8
-Date: Mon, 03 Apr 2023 17:15:30 +0000
-Message-ID: <224383.c1494694123@nixpkgs.nixlore.dev>
-In-Reply-To: <224383@nixpkgs.nixlore.dev>
-References: <224383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix: 22.12 -> 23.03
+Date: Mon, 03 Apr 2023 17:16:23 +0000
+Message-ID: <224062.c1494695239@nixpkgs.nixlore.dev>
+In-Reply-To: <224062@nixpkgs.nixlore.dev>
+References: <224062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224383#issuecomment-1494694123
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224062#issuecomment-1494695239
+X-GitHub-Login: isti115
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There should be one commit to add a new package and the commit should be:
-> 
-> ```shell
-> cdecrypt: init at 4.8
-> ```
-> 
-> see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
-
-Changes integrated and rebased into a single commit.
-
-@fabaff very sincere thanks for your thorough review, it obviously took some time. I will bring my other PR up to spec in the same way.
+@charles-dyfis-net Thanks for the ping, I have somehow missed the latest comment.
+@james-atkins I've adapted your commit for this branch, thanks for the correction!
