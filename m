@@ -1,15 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-5 -> 7.1.1-6
-Date: Mon, 03 Apr 2023 10:00:55 +0000
-Message-ID: <224437.merged.1680516055@nixpkgs.nixlore.dev>
-In-Reply-To: <224437@nixpkgs.nixlore.dev>
-References: <224437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.1-5 -> 7.1.1-6
+Date: Mon, 03 Apr 2023 10:01:40 +0000
+Message-ID: <224454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224437
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224454
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf9467de0f39540b6e5dc320212b885b6acdd1d.
+Bot-based backport to `release-22.11`, triggered by a label in #224437.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224454
+base-commit: 799d153e4f316143a9db0eb869ecf44d8d4c0356
