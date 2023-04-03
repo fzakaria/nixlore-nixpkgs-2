@@ -1,23 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Beat singularity-tools up to shape
-Date: Mon, 03 Apr 2023 18:03:51 +0000
-Message-ID: <177908.c1494752704@nixpkgs.nixlore.dev>
+Date: Mon, 03 Apr 2023 18:57:12 +0000
+Message-ID: <177908.c1494818603@nixpkgs.nixlore.dev>
 In-Reply-To: <177908@nixpkgs.nixlore.dev>
 References: <177908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1494752704
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1494818603
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, I was meaning to ask, why do we have to `runInLinuxVM`? I remember seeing @jbedo mention this allowed setting setuid flags, but I'm not sure where do we need them. I presume QEMU takes its performance toll
+> By the way, I was meaning to ask, why do we have to `runInLinuxVM`?
 
-> It's time to also re-think about the buildImage interface IMO @ShamrockLee 
+It was not until last year that the unprivileged image-building workflow started to be implemented in the Apptainer project. The program used to assert `UID == 0` when building the image.
 
-Oh, I'll just throw some bait in. Have you noticed https://discourse.nixos.org/t/working-group-member-search-module-system-for-packages/26574/8 and https://github.com/DavHau/drv-parts in particular?
+We are closed to the unprivileged image generation with Apptainer. The remaining obstacle is its use of `/var/apptainer/mnt/session` as the container mount point.
 
-> My current workflow is making a docker tar with nix @dmadisetti
+See https://github.com/apptainer/apptainer/issues/215
 
-I guess your post further proves there's a use-case:)
+Sylabs's Singularity fork seems to have caught up some progress in unprivileged image build, but it still expects a bunch of top-level directories `/var/singularity/mnt/{container,final,overlay,session,source}`, IIRC.
