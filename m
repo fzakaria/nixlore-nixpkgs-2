@@ -1,30 +1,17 @@
-From: "Corristo" <Corristo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop is broken on Wayland
-Date: Sun, 02 Apr 2023 22:39:55 +0000
-Message-ID: <222043.c1493457041@nixpkgs.nixlore.dev>
-In-Reply-To: <222043@nixpkgs.nixlore.dev>
-References: <222043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.schemdraw: init at 0.16, add dependencies
+Date: Mon, 03 Apr 2023 22:12:14 +0000
+Message-ID: <222012.c1495054026@nixpkgs.nixlore.dev>
+In-Reply-To: <222012@nixpkgs.nixlore.dev>
+References: <222012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222043#issuecomment-1493457041
-X-GitHub-Login: Corristo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222012#issuecomment-1495054026
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed this locally by using the following overlay:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-  nixpkgs.overlays = [
-    (self: super: {
-      signal-desktop = super.signal-desktop.overrideAttrs (old: {
-        preFixup = old.preFixup + ''
-          gappsWrapperArgs+=(
-            --add-flags "--enable-features=UseOzonePlatform"
-            --add-flags "--ozone-platform=wayland"
-          )
-        '';
-      });
-    })
-  ];
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2027
