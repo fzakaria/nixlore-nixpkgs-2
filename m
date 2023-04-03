@@ -1,78 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python310Packages.aiofile: 3.8.0 -> 3.8.5
-Date: Mon, 03 Apr 2023 19:44:14 +0000
-Message-ID: <224520.patch.61913091143c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python310Packages.aiormq: 6.7.2 -> 6.7.4
+Date: Mon, 03 Apr 2023 19:44:15 +0000
+Message-ID: <224520.patch.4b458656f974@nixpkgs.nixlore.dev>
 In-Reply-To: <224520@nixpkgs.nixlore.dev>
 References: <224520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224520/commits/61913091143cb304b3ea2e6cd67ec60488e7d4d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224520/commits/4b458656f974cdafcde10083319a0cc4083214b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mosquito/aiofile/compare/refs/tags/3.8.0...3.8.5
-
-Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
+Changelog: https://github.com/mosquito/aiormq/releases/tag/6.7.4
 ---
- .../python-modules/aiofile/default.nix           | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/aiormq/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiofile/default.nix b/pkgs/development/python-modules/aiofile/default.nix
-index 5d79aaa1bc32..27e7cc812607 100644
---- a/pkgs/development/python-modules/aiofile/default.nix
-+++ b/pkgs/development/python-modules/aiofile/default.nix
-@@ -1,16 +1,16 @@
+diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
+index b8ec9619b139..d50261c82dea 100644
+--- a/pkgs/development/python-modules/aiormq/default.nix
++++ b/pkgs/development/python-modules/aiormq/default.nix
+@@ -1,4 +1,5 @@
  { lib
- , aiomisc
 +, aiomisc-pytest
- , caio
  , buildPythonPackage
  , fetchFromGitHub
--, fetchpatch
- , pytestCheckHook
  , pythonOlder
- }:
+@@ -12,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "aiofile";
--  version = "3.8.0";
-+  version = "3.8.5";
-   format = "setuptools";
+   pname = "aiormq";
+-  version = "6.7.2";
++  version = "6.7.4";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -19,23 +19,16 @@ buildPythonPackage rec {
+@@ -21,7 +22,7 @@ buildPythonPackage rec {
      owner = "mosquito";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-PIImQZ1ymazsOg8qmlO91tNYHwXqK/d8AuKPsWYvh0w=";
-+    hash = "sha256-jQ97jtYhkqQgQjtHhtlk5JlvkzbFQw3kY6uXuV81ZkQ=";
+-    hash = "sha256-ujRw+trXOZaCRsZdkE3WoomOSdYoQkHmtlyFg1mp3Sg=";
++    hash = "sha256-vORo5Kqy+Rg8WCyFU5lyQHS4EALYkycY4XxYhABV/4A=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "remove-asynctest.patch";
--      url = "https://github.com/mosquito/aiofile/commit/9253ca42022f17f630ccfb6811f67876910f8b13.patch";
--      hash = "sha256-yMRfqEbdxApFypEj27v1zTgF/4kuLf5aS/+clo3mfZo=";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     caio
+   nativeBuildInputs = [
+@@ -39,7 +40,7 @@ buildPythonPackage rec {
    ];
  
-   nativeCheckInputs = [
-     aiomisc
+   checkInputs = [
+-    aiomisc
 +    aiomisc-pytest
-     pytestCheckHook
    ];
  
-@@ -63,6 +56,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "File operations with asyncio support";
-     homepage = "https://github.com/mosquito/aiofile";
-+    changelog = "https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+   # Tests attempt to connect to a RabbitMQ server
