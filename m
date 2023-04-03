@@ -1,33 +1,42 @@
 From: "twesterhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] halide: disable performance_memcpy test
-Date: Mon, 03 Apr 2023 12:55:24 +0000
-Message-ID: <224473.patch.7560f5a510e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] halide: disable all performance tests because they are unreliable
+Date: Mon, 03 Apr 2023 12:55:25 +0000
+Message-ID: <224473.patch.b3983fc1594e@nixpkgs.nixlore.dev>
 In-Reply-To: <224473@nixpkgs.nixlore.dev>
 References: <224473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224473/commits/7560f5a510e5efd955f5b1a983ab3d76d2ec90ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224473/commits/b3983fc1594e7b68e46009dc75e2e041eb047f46
 X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/halide/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/compilers/halide/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index a3e66c4b4c8f..6a329c55656f 100644
+index 6a329c55656f..4b91443d2363 100644
 --- a/pkgs/development/compilers/halide/default.nix
 +++ b/pkgs/development/compilers/halide/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+@@ -25,12 +25,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-te9Yn/rmA0YSulnxXL/y5d8PFphjQPgZUDWHNn7oqMg=";
+   };
  
-   cmakeFlags = [ "-DWARNINGS_AS_ERRORS=OFF" "-DWITH_PYTHON_BINDINGS=OFF" "-DTARGET_WEBASSEMBLY=OFF" ];
+-  cmakeFlags = [ "-DWARNINGS_AS_ERRORS=OFF" "-DWITH_PYTHON_BINDINGS=OFF" "-DTARGET_WEBASSEMBLY=OFF" ];
++  cmakeFlags = [
++    "-DWARNINGS_AS_ERRORS=OFF"
++    "-DWITH_PYTHON_BINDINGS=OFF"
++    "-DTARGET_WEBASSEMBLY=OFF"
++    # Disable performance tests since they may fail on busy machines
++    "-DWITH_TEST_PERFORMANCE=OFF"
++  ];
  
-+  postPatch = ''
-+    substituteInPlace test/performance/CMakeLists.txt \
-+      --replace 'memcpy.cpp' '# memcpy.cpp'
-+  '';
+-  postPatch = ''
+-    substituteInPlace test/performance/CMakeLists.txt \
+-      --replace 'memcpy.cpp' '# memcpy.cpp'
+-  '';
    doCheck = true;
  
    # Note: only openblas and not atlas part of this Nix expression
