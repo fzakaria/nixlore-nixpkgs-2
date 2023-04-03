@@ -1,39 +1,32 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] copyq: 7.0.0 -> unstable-2023-04-14
-Date: Mon, 03 Apr 2023 11:42:37 +0000
-Message-ID: <224469.patch.e15575e3ad38@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] zeal-qt6: fix build with qt 6.5
+Date: Mon, 03 Apr 2023 11:42:38 +0000
+Message-ID: <224469.patch.6e8561539eea@nixpkgs.nixlore.dev>
 In-Reply-To: <224469@nixpkgs.nixlore.dev>
 References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/e15575e3ad381b098bf74239fb096a0246337f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/6e8561539eea62d2f9c2327be1d6eda6c7672ebe
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/copyq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/documentation/zeal/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index d7919d2a71d1..79317e721121 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+index 27988d5ee565..36f0dda5165e 100644
+--- a/pkgs/data/documentation/zeal/default.nix
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     sed -i CMakeLists.txt \
+       -e 's@^project.*@project(Zeal VERSION ${version})@'
++  '' + lib.optionalString (!isQt5) ''
++    substituteInPlace src/app/CMakeLists.txt \
++      --replace "COMPONENTS Widgets" "COMPONENTS Widgets QmlIntegration"
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "CopyQ";
--  version = "7.0.0";
-+  version = "unstable-2023-04-14";
- 
-   src = fetchFromGitHub {
-     owner = "hluk";
-     repo = "CopyQ";
--    rev = "v${version}";
--    hash = "sha256-Wk1kTbL6LYgs1edazU39LlNZMAAm6wDbEPjuXvb5EkE=";
-+    rev = "c4e481315be5a1fa35503c9717b396319b43aa9b";
-+    hash = "sha256-XLuawTKzDi+ixEUcsllyW5tCVTPlzIozu1UzYOjTqDU=";
-   };
- 
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake extra-cmake-modules pkg-config wrapQtAppsHook ];
