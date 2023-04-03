@@ -1,40 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-5 -> 7.1.1-6
-Date: Mon, 03 Apr 2023 10:01:41 +0000
-Message-ID: <224454.patch.79dc810f035e@nixpkgs.nixlore.dev>
-In-Reply-To: <224454@nixpkgs.nixlore.dev>
-References: <224454@nixpkgs.nixlore.dev>
+Subject: Re: [NVIDIA] Missing hardware acceleration libraries (Wayland)?
+Date: Mon, 03 Apr 2023 10:05:38 +0000
+Message-ID: <224332.c1494040059@nixpkgs.nixlore.dev>
+In-Reply-To: <224332@nixpkgs.nixlore.dev>
+References: <224332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224454/commits/79dc810f035eed217d44d67fe5b7cea2cca5a07e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1494040059
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-5...7.1.1-6
-(cherry picked from commit c88b4de5358dff3edaf0f8bedc377090bfd5a3aa)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> MESA-LOADER: failed to open nvidia-drm: /run/opengl-driver/lib/dri/nvidia-drm_dri.so: cannot open shared object file: Permission denied (search paths /run/opengl-driver/lib/dri, suffix _dri)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 64c201a791bc..bd886d4b8e31 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-5";
-+  version = "7.1.1-6";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-UR5BHCWaecbSF49IMKP/fE+oVVjMlTK41bKcGMtD+O4=";
-+    hash = "sha256-D1ZKTL3c+engyvBwCdjYqeoHx2v/6gwmK8UfaAxjnWI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+This is a a part of `nvidia-vaapi-driver`, the nvidia driver does not have an official libva driver.
+
+Specifically it appears to find the library but fail due to a `Permission denied` error. Whether that deals with loading the library or something during initialization of that library I cannot tell from these logs.
