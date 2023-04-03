@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.24 -> 1.24.3
-Date: Mon, 03 Apr 2023 07:06:29 +0000
-Message-ID: <223274.merged.1680505589@nixpkgs.nixlore.dev>
-In-Reply-To: <223274@nixpkgs.nixlore.dev>
-References: <223274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
+Date: Mon, 03 Apr 2023 07:22:16 +0000
+Message-ID: <223271.rc1155571300@nixpkgs.nixlore.dev>
+In-Reply-To: <223271.rc1155529581@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev> <223271.rc1155529581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223274
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1155571300
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6264caf76f49aa024c003675dbec2b4ea8548847.
+> diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+> @@ -49,6 +49,20 @@ else # Only set up Qt once.
+> [...]
+> +        # MUST use 'if' because 'qttoolsPathSeen[$]' may be unset.
+> +        if [ -n "${qttoolsPathSeen[$1]-}" ]; then return; fi
+> +        qttoolsPathSeen[$1]=1
+> +        if [ -d "$1/libexec" ]; then
+> +            QTTOOLSPATH="${QTTOOLSPATH}${QTTOOLSPATH:+:}$1/libexec"
+> +        fi
+> +    }
+> +    envBuildHostHooks+=(qtToolsHook)
+
+`addEnvHooks "$hostOffset" qtToolsHook` seems work,  also check with `strictDeps = true` in qtdoc
