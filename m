@@ -1,29 +1,25 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.torchaudio: init at 2.0.1
-Date: Mon, 03 Apr 2023 09:13:43 +0000
-Message-ID: <224323.rc1155694840@nixpkgs.nixlore.dev>
-In-Reply-To: <224323.patch.1a8b3250b323@nixpkgs.nixlore.dev>
-References: <224323@nixpkgs.nixlore.dev> <224323.patch.1a8b3250b323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
+Date: Mon, 03 Apr 2023 09:15:10 +0000
+Message-ID: <224366.c1493966467@nixpkgs.nixlore.dev>
+In-Reply-To: <224366@nixpkgs.nixlore.dev>
+References: <224366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224323#discussion_r1155694840
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#issuecomment-1493966467
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  BUILD_SOX=0;
-> +  BUILD_KALDI=0;
-> +  BUILD_RNNT=0;
-> +  BUILD_CTC_DECODER=0;
-> +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  doCheck = false; # requires sox backend
+> This should probably have a release note.
 
-I think it is better to set these options as arguments of this file.
-torchaudio can support CUDA. 
-Could you add the option of CUDA?
+Yes, see TODO. probably should have marked this as draft, sorry doing it now.
+
+> @martinetd I haven't been following anki development very much. Is there a discussion you can link to where this is discussed by the maintainers of anki or ankisyncd?
+
+Haven't discussed anything, the python and rust ankisyncd are reasonably compatible if up to date so it doesn't matter which we update -- but now we're updating anki itself, we definitely should update ankisyncd, and it looked like less effort to use the rust version.
+
+(I've been using it for a few days without problems as a datapoint, the users and data was conserved coming from an up to date python ankisyncd, so not the one in nixos. I haven't tested coming from the old python version as it doesn't work with any of my anki clients... And that is a known issue afaik)
+
+If you'd prefer updating the python version instead I'll be happy to close this :)
