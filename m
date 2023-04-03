@@ -1,40 +1,43 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "Louis Blin" <45168934+lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awscli2: allow composible python packageOverrides
-Date: Mon, 03 Apr 2023 21:02:04 +0000
-Message-ID: <224530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli2: allow composible python packageOverrides
+Date: Mon, 03 Apr 2023 21:02:05 +0000
+Message-ID: <224530.patch.e8828da0421d@nixpkgs.nixlore.dev>
+In-Reply-To: <224530@nixpkgs.nixlore.dev>
+References: <224530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224530/commits/e8828da0421d7ba1e0c5f9b6a293aa05101efb0d
 X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Same problem and solution as #223268.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224530
-base-commit: fc46a9d1e2b30321a2497e413eb1562c9cfda5b6
+ pkgs/tools/admin/awscli2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+index 9068b9160179..86a885ad104f 100644
+--- a/pkgs/tools/admin/awscli2/default.nix
++++ b/pkgs/tools/admin/awscli2/default.nix
+@@ -9,8 +9,8 @@
+ }:
+ 
+ let
+-  py = python3.override {
+-    packageOverrides = self: super: {
++  py = python3 // {
++    pkgs = python3.pkgs.overrideScope (self: super: {
+       ipython = super.ipython.overridePythonAttrs (oldAttrs: rec {
+         pname = "ipython";
+         version = "8.5.0";
+@@ -31,7 +31,7 @@ let
+           hash = "sha256-nxzRax6GwpaPJRnX+zHdnWaZFvUVYSwmnRTp7VK1FlA=";
+         };
+       });
+-    };
++    });
+   };
+ 
+ in
