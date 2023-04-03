@@ -1,23 +1,29 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages: regenerate CRAN hashes
-Date: Mon, 03 Apr 2023 08:57:36 +0000
-Message-ID: <224451.patch.bb87f2439280@nixpkgs.nixlore.dev>
-In-Reply-To: <224451@nixpkgs.nixlore.dev>
-References: <224451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.torchaudio: init at 2.0.1
+Date: Mon, 03 Apr 2023 09:13:43 +0000
+Message-ID: <224323.rc1155694840@nixpkgs.nixlore.dev>
+In-Reply-To: <224323.patch.1a8b3250b323@nixpkgs.nixlore.dev>
+References: <224323@nixpkgs.nixlore.dev> <224323.patch.1a8b3250b323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224451/commits/bb87f24392803cff42f4a2151ddc47a16ac9f854
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224323#discussion_r1155694840
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.nix | 7060 +++++++++---------
- 1 file changed, 3587 insertions(+), 3473 deletions(-)
+> diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  BUILD_SOX=0;
+> +  BUILD_KALDI=0;
+> +  BUILD_RNNT=0;
+> +  BUILD_CTC_DECODER=0;
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+> +  doCheck = false; # requires sox backend
 
-[nixlore: this patch is 3238479 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/bb87f24392803cff42f4a2151ddc47a16ac9f854.patch
+I think it is better to set these options as arguments of this file.
+torchaudio can support CUDA. 
+Could you add the option of CUDA?
