@@ -1,27 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Not-a-true-statement" <Not-a-true-statement@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jiwer: init at 3.0.1
-Date: Mon, 03 Apr 2023 11:27:12 +0000
-Message-ID: <224464.rc1155833577@nixpkgs.nixlore.dev>
-In-Reply-To: <224464.rc1155830785@nixpkgs.nixlore.dev>
-References: <224464@nixpkgs.nixlore.dev> <224464.rc1155830785@nixpkgs.nixlore.dev>
+Subject: Scream does not compile with Jack support when enabled
+Date: Mon, 03 Apr 2023 11:31:05 +0000
+Message-ID: <224467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224464#discussion_r1155833577
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224467
+X-GitHub-Login: Not-a-true-statement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jiwer/default.nix b/pkgs/development/python-modules/jiwer/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jitsi";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-bH5TE6mcSG+WqvjW8Sd/o5bCBJmv9zurFEG2cVY/vYQ=";
-> +  };
-> +
-> +  format = "pyproject";
+## Issue description
 
-Yes.
+Scream does not compile with jack support when it is explicitly enabled through an overlay.
+
+
+@arcnmx @r-ryantm @AndersonTorres 
+
+### Steps to reproduce
+
+`
+  nixpkgs.overlays = [
+    (final: prev: {
+      scream = prev.scream.override { jackSupport = true; };
+    })
+]
+`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224467
