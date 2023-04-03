@@ -1,32 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: init at unstable-2023-03-16
-Date: Mon, 03 Apr 2023 10:57:36 +0000
-Message-ID: <221649.rc1155806304@nixpkgs.nixlore.dev>
-In-Reply-To: <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
-References: <221649@nixpkgs.nixlore.dev> <221649.patch.2707d0e3c827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.10.26 -> 1.11.5
+Date: Mon, 03 Apr 2023 11:40:06 +0000
+Message-ID: <221670.c1494165773@nixpkgs.nixlore.dev>
+In-Reply-To: <221670@nixpkgs.nixlore.dev>
+References: <221670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221649#discussion_r1155806304
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221670#issuecomment-1494165773
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +  
-> +    mkdir -p $out/share/nu_scripts
-> +    mv ./* $out/share/nu_scripts
-> +
+>we should have derivations for all versions of a package
 
-```suggestion
- 
-    mkdir -p $out/share/nu_scripts
-    mv ./* $out/share/nu_scripts
- 
-```
+No, that's not how it should work. If Nixpkgs held all versions of all packages it would be ridiculously big. It's already big enough while holding only the most recent versions. If people need a specific version they should indeed just override, or ping `nixpkgs` they use to a specific commit or a fork they've created.
