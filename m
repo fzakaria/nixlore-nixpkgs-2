@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mwdomino" <mwdomino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: get rid of drvAttrs
-Date: Mon, 03 Apr 2023 00:14:36 +0000
-Message-ID: <222426.merged.1680480876@nixpkgs.nixlore.dev>
-In-Reply-To: <222426@nixpkgs.nixlore.dev>
-References: <222426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: init at 0.8.0
+Date: Mon, 03 Apr 2023 02:31:48 +0000
+Message-ID: <222232.c1493551212@nixpkgs.nixlore.dev>
+In-Reply-To: <222232@nixpkgs.nixlore.dev>
+References: <222232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222426
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222232#issuecomment-1493551212
+X-GitHub-Login: mwdomino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f521f4613355f8628fe378dad4c41d3fd8886966.
+@SuperSandro2000 - rebased and sorted the package list, thanks for the review
