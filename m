@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] team-list: add cuda team
-Date: Mon, 03 Apr 2023 15:11:31 +0000
-Message-ID: <224358.rc1156100657@nixpkgs.nixlore.dev>
-In-Reply-To: <224358.patch.80b00d8db6f5@nixpkgs.nixlore.dev>
-References: <224358@nixpkgs.nixlore.dev> <224358.patch.80b00d8db6f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: provide NixOS module options for macos-builder.nix
+Date: Mon, 03 Apr 2023 15:12:18 +0000
+Message-ID: <224479.c1494510898@nixpkgs.nixlore.dev>
+In-Reply-To: <224479@nixpkgs.nixlore.dev>
+References: <224479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224358#discussion_r1156100657
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224479#issuecomment-1494510898
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -149,6 +149,19 @@ with lib.maintainers; {
-> [...]
-> +      connorbaker
-> +      knedlsepp
-> +      samuela
-> +      SomeoneSerge
-> +    ];
-> +    scope = "Maintain CUDA-enabled packages";
-> +    shortName = "Cuda";
-> +    githubTeams= [ "cuda-maintainers" ];
-
-formatting issue
+@Gabriella439 Ah yes, that makes perfect sense. To be honest, I now run the builder in the background on my macOS machine thanks to nix-darwin and have thus completely forgotten about the bootstrapping problem 🤣. I'll go ahead and make the docs update.
