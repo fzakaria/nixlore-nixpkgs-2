@@ -1,34 +1,19 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pjsip: fix pjsua executable compatiblity with darwin
-Date: Mon, 03 Apr 2023 14:23:11 +0000
-Message-ID: <224482.patch.072cd2ab7a15@nixpkgs.nixlore.dev>
-In-Reply-To: <224482@nixpkgs.nixlore.dev>
-References: <224482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: provide NixOS module options for macos-builder.nix
+Date: Mon, 03 Apr 2023 14:28:01 +0000
+Message-ID: <224479.c1494431622@nixpkgs.nixlore.dev>
+In-Reply-To: <224479@nixpkgs.nixlore.dev>
+References: <224479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482/commits/072cd2ab7a15b7fd475deaf5bb63405d351b82c2
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224479#issuecomment-1494431622
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pjsip/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I think the main thing I would suggest is to add the following two things to the documentation:
 
-diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-index 338d4cb2f08a..11462dab9a1b 100644
---- a/pkgs/applications/networking/pjsip/default.nix
-+++ b/pkgs/applications/networking/pjsip/default.nix
-@@ -98,6 +98,11 @@ stdenv.mkDerivation (finalAttrs: {
-         install_name_tool -id $lib "''${change_args[@]}" $lib
-       fi
-     done
-+
-+    # Rewrite library references for all executables.
-+    find "$out" -executable -type f | while read executable; do
-+      install_name_tool "''${change_args[@]}" "$executable"
-+    done
-   '';
- 
-   # We need the libgcc_s.so.1 loadable (for pthread_cancel to work)
+- if one deviates from the default settings the builder will not be cached
+
+- one can bootstrap an (uncached) non-default builder using the (cached) default builder
