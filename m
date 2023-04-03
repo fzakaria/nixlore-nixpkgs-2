@@ -1,56 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.aiormq: 6.7.2 -> 6.7.4
-Date: Mon, 03 Apr 2023 19:44:15 +0000
-Message-ID: <224520.patch.4b458656f974@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.aio-pika: adjust inputs
+Date: Mon, 03 Apr 2023 19:44:16 +0000
+Message-ID: <224520.patch.eda3223b4317@nixpkgs.nixlore.dev>
 In-Reply-To: <224520@nixpkgs.nixlore.dev>
 References: <224520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224520/commits/4b458656f974cdafcde10083319a0cc4083214b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224520/commits/eda3223b431794755566dbe160f4afeef25fc1b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mosquito/aiormq/releases/tag/6.7.4
 ---
- pkgs/development/python-modules/aiormq/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aio-pika/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
-index b8ec9619b139..d50261c82dea 100644
---- a/pkgs/development/python-modules/aiormq/default.nix
-+++ b/pkgs/development/python-modules/aiormq/default.nix
-@@ -1,4 +1,5 @@
+diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
+index 5e89c35a8c56..90b8c171fe1c 100644
+--- a/pkgs/development/python-modules/aio-pika/default.nix
++++ b/pkgs/development/python-modules/aio-pika/default.nix
+@@ -1,8 +1,9 @@
  { lib
+-, aiomisc
 +, aiomisc-pytest
+ , aiormq
  , buildPythonPackage
  , fetchFromGitHub
++, pamqp
+ , poetry-core
+ , pytestCheckHook
  , pythonOlder
-@@ -12,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiormq";
--  version = "6.7.2";
-+  version = "6.7.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mosquito";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ujRw+trXOZaCRsZdkE3WoomOSdYoQkHmtlyFg1mp3Sg=";
-+    hash = "sha256-vORo5Kqy+Rg8WCyFU5lyQHS4EALYkycY4XxYhABV/4A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +40,7 @@ buildPythonPackage rec {
+@@ -39,11 +40,9 @@ buildPythonPackage rec {
    ];
  
-   checkInputs = [
--    aiomisc
+   nativeCheckInputs = [
 +    aiomisc-pytest
++    pamqp
+     pytestCheckHook
+-  ];
+-
+-  checkInputs = [
+-    aiomisc
+     shortuuid
    ];
  
-   # Tests attempt to connect to a RabbitMQ server
