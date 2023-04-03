@@ -1,22 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remove retrry
-Date: Mon, 03 Apr 2023 00:16:34 +0000
-Message-ID: <224416.rc1155400114@nixpkgs.nixlore.dev>
-In-Reply-To: <224416.patch.f59ca237efa0@nixpkgs.nixlore.dev>
-References: <224416@nixpkgs.nixlore.dev> <224416.patch.f59ca237efa0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 22.11 -> 23.03
+Date: Mon, 03 Apr 2023 00:24:52 +0000
+Message-ID: <224397.rc1155401703@nixpkgs.nixlore.dev>
+In-Reply-To: <224397.rc1155387112@nixpkgs.nixlore.dev>
+References: <224397@nixpkgs.nixlore.dev> <224397.rc1155387112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224416#discussion_r1155400114
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224397#discussion_r1155401703
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-> @@ -66,11 +66,11 @@ rustPlatform.buildRustPackage {
->      runHook postInstallCheck
->    '';
->  
-> -  meta = with lib; {
+> diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+> @@ -2,17 +2,25 @@
+> [...]
+> +  cargoLock = {
+> +    lockFile = "${src}/Cargo.lock";
+> +    outputHashes = {
+> +      "tree-sitter-0.20.9" = "sha256-/PaFaASOT0Z8FpipX5uiRCjnv1kyZtg4B9+TnHA0yTY=";
+> +    };
+> +  };
+> +
+> +  cargoSha256 = "sha256-+KnBQA7gYLu2O/5vbY5cdEj9hni0Cn3cWPYswBi4934=";
 
-Undo these changes as well.
+we already have `cargoLock`
+```suggestion
+```
