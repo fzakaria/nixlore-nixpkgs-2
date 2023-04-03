@@ -1,16 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Mon, 03 Apr 2023 12:40:32 +0000
-Message-ID: <224457.c1494252622@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.timezone fails on master: static timezone can be interactively changed when it shouldn't
+Date: Mon, 03 Apr 2023 12:41:43 +0000
+Message-ID: <224080.c1494254209@nixpkgs.nixlore.dev>
+In-Reply-To: <224080@nixpkgs.nixlore.dev>
+References: <224080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1494252622
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224080#issuecomment-1494254209
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Emacs:** No blockers. There might be a new Emacs release in between now and feature freeze.
-Depending on what the state is closer to the freeze we might release 23.05 with either Emacs 28.3 or 29.1.
+> cc @gdamjan #216826 broke this by removing our patch (systemd may support read-only /etc, but that doesn't mean it detects ours as read-only)
+
+that was actually taken from @flokli 's PR https://github.com/NixOS/nixpkgs/pull/212624
