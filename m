@@ -1,49 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.tensorflow-bin: mark insecure
-Date: Mon, 03 Apr 2023 04:21:12 +0000
-Message-ID: <224436.patch.c9deaf22c435@nixpkgs.nixlore.dev>
-In-Reply-To: <224436@nixpkgs.nixlore.dev>
-References: <224436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-5 -> 7.1.1-6
+Date: Mon, 03 Apr 2023 04:21:17 +0000
+Message-ID: <224437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224436/commits/c9deaf22c435861510396314f4b30f446c4e1f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224437
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensorflow/bin.nix         | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+###### Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-5...7.1.1-6
 
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index c9ed92712166..4b3d3d0ec6c4 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -201,5 +201,26 @@ in buildPythonPackage {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jyp abbradar cdepillabout ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    knownVulnerabilities = optionals (versionOlder packages.version "2.12.0") [
-+      "CVE-2023-27579"
-+      "CVE-2023-25801"
-+      "CVE-2023-25676"
-+      "CVE-2023-25675"
-+      "CVE-2023-25674"
-+      "CVE-2023-25673"
-+      "CVE-2023-25671"
-+      "CVE-2023-25670"
-+      "CVE-2023-25669"
-+      "CVE-2023-25668"
-+      "CVE-2023-25667"
-+      "CVE-2023-25665"
-+      "CVE-2023-25666"
-+      "CVE-2023-25664"
-+      "CVE-2023-25663"
-+      "CVE-2023-25662"
-+      "CVE-2023-25660"
-+      "CVE-2023-25659"
-+      "CVE-2023-25658"
-+    ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224437
+base-commit: 471eeab9ddfb6177d40b3852ae79a059d0cd36a2
