@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pipdeptree: 2.5.0 -> 2.7.0
-Date: Mon, 03 Apr 2023 13:35:15 +0000
-Message-ID: <224444.c1494337009@nixpkgs.nixlore.dev>
-In-Reply-To: <224444@nixpkgs.nixlore.dev>
-References: <224444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jiwer: init at 3.0.1
+Date: Mon, 03 Apr 2023 13:36:25 +0000
+Message-ID: <224464.c1494338721@nixpkgs.nixlore.dev>
+In-Reply-To: <224464@nixpkgs.nixlore.dev>
+References: <224464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224444#issuecomment-1494337009
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224464#issuecomment-1494338721
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224444` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> cc #218870 (`pkgs.mysql-client` is an alias).
 
-  8 packages built:
-
-- python310Packages.cairo-lang
-- python310Packages.cairo-lang.dist
-- python310Packages.pipdeptree
-- python310Packages.pipdeptree.dist
-- python311Packages.cairo-lang
-- python311Packages.cairo-lang.dist
-- python311Packages.pipdeptree
-- python311Packages.pipdeptree.dist
+Oh Ok... Can we merge then ? We cannot do anything here right ?
