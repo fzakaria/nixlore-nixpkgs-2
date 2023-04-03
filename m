@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm-lock-export: init at 0.4.0
-Date: Mon, 03 Apr 2023 16:05:19 +0000
-Message-ID: <224216.c1494596602@nixpkgs.nixlore.dev>
-In-Reply-To: <224216@nixpkgs.nixlore.dev>
-References: <224216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
+Date: Mon, 03 Apr 2023 16:05:54 +0000
+Message-ID: <224489.rc1156166292@nixpkgs.nixlore.dev>
+In-Reply-To: <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
+References: <224489@nixpkgs.nixlore.dev> <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224216#issuecomment-1494596602
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1156166292
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -79,9 +75,18 @@ let
+>  in
+>  {
+>    options.boot.bootspec = {
+> -    enable = lib.mkEnableOption (lib.mdDoc "Enable generation of RFC-0125 bootspec in $system/bootspec, e.g. /run/current-system/bootspec");
+> +    enable = lib.mkEnableOption (lib.mdDoc "the generation of RFC-0125 bootspec in $system/boot.json, e.g. /run/current-system/boot.json")
+> +    // { default = true; };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2025
+nit:
+
+```suggestion
+      // { default = true; };
+```
