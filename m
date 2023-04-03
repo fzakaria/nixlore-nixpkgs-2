@@ -1,42 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Robin Bate Boerop" <robin@engineml.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-prefetch-docker: handle overrides correctly
-Date: Mon, 03 Apr 2023 18:14:47 +0000
-Message-ID: <224503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-prefetch-docker: handle overrides correctly
+Date: Mon, 03 Apr 2023 18:14:48 +0000
+Message-ID: <224503.patch.824c9ac5c977@nixpkgs.nixlore.dev>
+In-Reply-To: <224503@nixpkgs.nixlore.dev>
+References: <224503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224503/commits/824c9ac5c977ed67c20b9fae7e16c50d124dd55c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, the `--os` and `--arch` switches are disregarded for operations involving `skopeo inspect` invocations. This means that, for example, one cannot fetch Linux images while on macOS.
-
-rebased https://github.com/NixOS/nixpkgs/pull/73120
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Without this change, the `--os` and `--arch` switches are disregarded
+for operations involving `skopeo inspect` invocations. This means that,
+for example, one cannot fetch Linux images while on macOS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224503
-base-commit: aaea1aaea95f2fce950448d8f296e9ad08f02969
+ pkgs/build-support/docker/nix-prefetch-docker | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
+index 5798ab5984f1..f551d37cda96 100755
+--- a/pkgs/build-support/docker/nix-prefetch-docker
++++ b/pkgs/build-support/docker/nix-prefetch-docker
+@@ -38,7 +38,7 @@ get_image_digest(){
+         imageTag="latest"
+     fi
+ 
+-    skopeo --insecure-policy --tmpdir=$TMPDIR inspect "docker://$imageName:$imageTag" | jq '.Digest' -r
++    skopeo --override-os "${os}" --override-arch "${arch}" --insecure-policy --tmpdir=$TMPDIR inspect "docker://$imageName:$imageTag" | jq '.Digest' -r
+ }
+ 
+ get_name() {
