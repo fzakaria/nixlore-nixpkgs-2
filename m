@@ -1,10 +1,12 @@
-From: "SiriusStarr" <SiriusStarr@users.noreply.github.com>
+From: "SiriusStarr" <2049163+SiriusStarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages.lamdera: 1.0.1 -> 1.1.0
-Date: Mon, 03 Apr 2023 20:49:58 +0000
-Message-ID: <224529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elmPackages.lamdera: 1.0.1 -> 1.1.0
+Date: Mon, 03 Apr 2023 20:49:59 +0000
+Message-ID: <224529.patch.81798fe4f486@nixpkgs.nixlore.dev>
+In-Reply-To: <224529@nixpkgs.nixlore.dev>
+References: <224529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224529/commits/81798fe4f48633eb5e8d11bde1cb3c15fe80840d
 X-GitHub-Login: SiriusStarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,67 @@ Release notes: https://dashboard.lamdera.app/releases/v1-1-0
 
 This follows the official gist at:
 https://gist.github.com/supermario/e34de4ee5b37c54041320be7dd252e6b
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224529
-base-commit: fc46a9d1e2b30321a2497e413eb1562c9cfda5b6
+ .../compilers/elm/packages/lamdera.nix        | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
+index 6e93bd431ced..835c565013ee 100644
+--- a/pkgs/development/compilers/elm/packages/lamdera.nix
++++ b/pkgs/development/compilers/elm/packages/lamdera.nix
+@@ -1,31 +1,30 @@
+ { stdenv, lib
+ , fetchurl
+-, autoPatchelfHook
+-, gmp5, ncurses5, zlib
+ }:
+ 
++let
++  os = if stdenv.isDarwin then "macos" else "linux";
++  arch = if stdenv.isAarch64 then "arm64" else "x86_64";
++  hashes =
++    {
++      "x86_64-linux" = "443a763487366fa960120bfe193441e6bbe86fdb31baeed7dbb17d410dee0522";
++      "aarch64-linux" = "f11bec3b094df0c0958a8f1e07af5570199e671a882ad5fe979f1e7e482e986d";
++      "x86_64-darwin" = "d05a88d13e240fdbc1bf64bd1a4a9ec4d3d53c95961bb9e338449b856df91853";
++      "aarch64-darwin" = "bb105e7aebae3c637b761017c6fb49d9696eba1022f27ec594aac9c2dbffd907";
++    };
++in
++
+ stdenv.mkDerivation rec {
+   pname = "lamdera";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchurl {
+-    url = "https://static.lamdera.com/bin/linux/lamdera-v${version}";
+-    sha256 = "15dee9df5d4e71b07a65fbd89d0f7dcd8c3e7ba05fe2b0e7a30d29bbd1239d9f";
++    url = "https://static.lamdera.com/bin/lamdera-${version}-${os}-${arch}";
++    sha256 = hashes.${stdenv.system};
+   };
+ 
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-  ];
+-
+-  buildInputs = [
+-    gmp5
+-    ncurses5
+-    zlib
+-  ];
+-
+-
+   installPhase = ''
+     install -m755 -D $src $out/bin/lamdera
+   '';
+@@ -34,7 +33,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://lamdera.com";
+     license = licenses.unfree;
+     description = "A delightful platform for full-stack web apps";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+     maintainers = with maintainers; [ Zimmi48 ];
+   };
+ }
