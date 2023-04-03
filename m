@@ -1,67 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "crawford" <crawford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.griffe: 0.25.5 -> 0.26.0
-Date: Mon, 03 Apr 2023 18:43:05 +0000
-Message-ID: <224511.patch.a320db8d294e@nixpkgs.nixlore.dev>
-In-Reply-To: <224511@nixpkgs.nixlore.dev>
-References: <224511@nixpkgs.nixlore.dev>
+Subject: emacsclient cannot open display
+Date: Mon, 03 Apr 2023 18:48:14 +0000
+Message-ID: <224512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224511/commits/a320db8d294eca7e14087e83677d4bf6808386f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224512
+X-GitHub-Login: crawford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mkdocstrings/griffe/blob/0.26.0/CHANGELOG.md
----
- pkgs/development/python-modules/griffe/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index 8dfabb097296..c6f968029115 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -5,14 +5,15 @@
- , colorama
- , fetchFromGitHub
- , git
--, pdm-pep517
-+, jsonschema
-+, pdm-backend
- , pytestCheckHook
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "griffe";
--  version = "0.25.5";
-+  version = "0.26.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-0+n5v93ERcQDKNtXxSZYfCUMTRzcbtQEXl023KSxfrE=";
-+    hash = "sha256-p5JYBVvKvqKdYIYFh8ZiEgepJips9jg/6ao5yZ/fbcs=";
-   };
- 
-   postPatch = ''
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [
--    pdm-pep517
-+    pdm-backend
-   ];
- 
-   propagatedBuildInputs = [
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     git
-+    jsonschema
-     pytestCheckHook
-   ];
- 
+I have the Emacs daemon enabled on my system (`services.emacs.enable = true;`). When I log in, I can see that the daemon is running but I am unable to start `emacsclient`:
+
+```console
+$ emacsclient -c
+Waiting for Emacs...
+*ERROR*: Display :0 can’t be opened
+```
+
+Restarting the daemon fixes the issue. Is the daemon starting too early and missing some variables from Wayland?
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. Enable emacs daemon (`services.emacs.enable = true;`)
+2. Log in and try to run `emacsclient`
+
+### Expected behavior
+
+`emacsclient` starts:
+
+```console
+$ emacsclient -c
+Waiting for Emacs...
+```
+
+### Notify maintainers
+
+@DamienCassou
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.103, NixOS, 22.11 (Raccoon), 22.11.3265.e2c97799da5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"machines, nixos-22.11, nixos-hardware"`
+ - channels(alex): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224512
