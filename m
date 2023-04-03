@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blast-bin: init at 2.13.0
-Date: Mon, 03 Apr 2023 06:59:08 +0000
-Message-ID: <224345.merged.1680505148@nixpkgs.nixlore.dev>
-In-Reply-To: <224345@nixpkgs.nixlore.dev>
-References: <224345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdecrypt: init at 4.8
+Date: Mon, 03 Apr 2023 07:03:22 +0000
+Message-ID: <224383.rc1155555289@nixpkgs.nixlore.dev>
+In-Reply-To: <224383.patch.205fa27e47f8@nixpkgs.nixlore.dev>
+References: <224383@nixpkgs.nixlore.dev> <224383.patch.205fa27e47f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224345
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224383#discussion_r1155555289
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 150dcd7ce77d04cb62b37da4eb3716b2727b8e53.
+> diff --git a/pkgs/development/tools/cdecrypt/default.nix b/pkgs/development/tools/cdecrypt/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +stdenv.mkDerivation rec {
+
+Better readability and cleaner diffs in the future if one entry per line.
+
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+}:
+
+stdenv.mkDerivation rec {
+```
