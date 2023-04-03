@@ -1,84 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5: regularly scheduled patchset update
-Date: Mon, 03 Apr 2023 17:56:53 +0000
-Message-ID: <224500.patch.76973ae3b30a@nixpkgs.nixlore.dev>
-In-Reply-To: <224500@nixpkgs.nixlore.dev>
-References: <224500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.shtab: 1.5.8 -> 1.6.0
+Date: Mon, 03 Apr 2023 17:58:38 +0000
+Message-ID: <224501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224500/commits/76973ae3b30a88ea415f27ff53809ab8f452e2ec
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/qt-5/5.15/srcs-generated.json   | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Diff: https://github.com/iterative/shtab/compare/refs/tags/v1.5.8...v1.6.0
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/srcs-generated.json b/pkgs/development/libraries/qt-5/5.15/srcs-generated.json
-index 3f6c616c3948..377854f16f70 100644
---- a/pkgs/development/libraries/qt-5/5.15/srcs-generated.json
-+++ b/pkgs/development/libraries/qt-5/5.15/srcs-generated.json
-@@ -16,8 +16,8 @@
-   },
-   "qtbase": {
-     "url": "https://invent.kde.org/qt/qt/qtbase.git",
--    "rev": "fa8dee92201448cc4eaa92f222b93d0b044d8ea5",
--    "sha256": "16b0q0anlgmfzbdm0jyakb8cxikrr295pj7avzny26x9609lzqga"
-+    "rev": "6c09620dc84900c31a2d307a8640dbc15b1fcfdd",
-+    "sha256": "0nr8xlfdrgjr6rrd5f99p8vzlxx6n8xch5l2z95pb2lx4w4pz26q"
-   },
-   "qtcharts": {
-     "url": "https://invent.kde.org/qt/qt/qtcharts.git",
-@@ -26,8 +26,8 @@
-   },
-   "qtconnectivity": {
-     "url": "https://invent.kde.org/qt/qt/qtconnectivity.git",
--    "rev": "056294c0493f814c3951ef57e5d0656efe643fb5",
--    "sha256": "0byzmd7azrx06xmd8dsapjljpc9wwnsr39jjccbapjl5rfxywipw"
-+    "rev": "2d241e0b79971917845a6ed448e838ef273d73d7",
-+    "sha256": "15zk9q1n9yfg4nkr0rs7agsvzim8nlrqzm1h4h9r0iwr91g9vqp5"
-   },
-   "qtdatavis3d": {
-     "url": "https://invent.kde.org/qt/qt/qtdatavis3d.git",
-@@ -56,13 +56,13 @@
-   },
-   "qtimageformats": {
-     "url": "https://invent.kde.org/qt/qt/qtimageformats.git",
--    "rev": "abe44c0f526e499668b1131c5990d9b571f99c46",
--    "sha256": "0llw5lsw368vzsc7dnjy3ahxny8qzb7yz3aakgsbd5glk3dgr4i4"
-+    "rev": "dbc9c396199ef78e820b40ddb8a4e76c0a86d48c",
-+    "sha256": "18dhnvkv9hialjfcm80g9y38fsxfcfk4fgrrsm3hy2yda6a6g1c6"
-   },
-   "qtlocation": {
-     "url": "https://invent.kde.org/qt/qt/qtlocation.git",
--    "rev": "f991e28cb0a670597f1955585c76ce8a26ce9e4b",
--    "sha256": "0bvxjciisq2hixhbxxs68zdwfdyvljy8iq48rnwpynqsdrhh5rma"
-+    "rev": "435f931a7e42172e12ceba8f0d9da06ba4ec0bee",
-+    "sha256": "1p7hz09jv8whlv0m39cnjz3yc6pjzyxkc8zinl6f0qmrska6m4gp"
-   },
-   "qtlottie": {
-     "url": "https://invent.kde.org/qt/qt/qtlottie.git",
-@@ -76,8 +76,8 @@
-   },
-   "qtmultimedia": {
-     "url": "https://invent.kde.org/qt/qt/qtmultimedia.git",
--    "rev": "0d7cc33ac1404758886acef4f804b788c6774e98",
--    "sha256": "1ra9iv4pjcgz98927lkbpw494qf1jxsg4vbzxsxi247q2d1dkwzi"
-+    "rev": "32557dbe01ba66005b8e28b38033eeee9819a4c6",
-+    "sha256": "09mds5v3b3jq34r40hqg2a39q16p4q648wda7cqgm2yp249j06g8"
-   },
-   "qtnetworkauth": {
-     "url": "https://invent.kde.org/qt/qt/qtnetworkauth.git",
-@@ -166,8 +166,8 @@
-   },
-   "qtwayland": {
-     "url": "https://invent.kde.org/qt/qt/qtwayland.git",
--    "rev": "f6a1e838e371dc90272c62daeea597fe487dec3e",
--    "sha256": "0v8vcs4jl24h754ilg9dm4qq1q24fk9mmnanpqk1q102ymmz2rac"
-+    "rev": "df41e7e3e1f0e5495c5c8c52f1c9bb5a32b0da27",
-+    "sha256": "0f292axj0ivgwgx97zc8x744243i7lgqcxbkjxham6md81m1xbwj"
-   },
-   "qtwebchannel": {
-     "url": "https://invent.kde.org/qt/qt/qtwebchannel.git",
+Changelog: https://github.com/iterative/shtab/releases/tag/v1.6.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224501
+base-commit: aaea1aaea95f2fce950448d8f296e9ad08f02969
