@@ -1,42 +1,60 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pjsip: add tests and darwin compatiblity
-Date: Mon, 03 Apr 2023 14:23:08 +0000
-Message-ID: <224482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pjsip: use finalAttrs in mkDerivation
+Date: Mon, 03 Apr 2023 14:23:09 +0000
+Message-ID: <224482.patch.532911e9aeec@nixpkgs.nixlore.dev>
+In-Reply-To: <224482@nixpkgs.nixlore.dev>
+References: <224482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482/commits/532911e9aeec2ca4c64496361bc1cfe9bc3acab0
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently pjsip only has tests for checking the whether Python can load the pjsua2 libraries. However, there are no tests that check the executables themselves. Colleagues ran into the `pjsua` executable not working on MacOS.
-
-This PRs goal is to fix Darwin support for pjsip executables and to avoid this in the future.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224482
-base-commit: 03529d2272ad71431ddc55232904328b465d455c
+ pkgs/applications/networking/pjsip/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index db76d3f58611..eeeb68df87b4 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -11,17 +11,16 @@
+ , Security
+ , python3
+ , pythonSupport ? true
+-, pjsip
+ , runCommand
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pjsip";
+   version = "2.13";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
++    owner = finalAttrs.pname;
+     repo = "pjproject";
+-    rev = version;
++    rev = finalAttrs.version;
+     sha256 = "sha256-yzszmm3uIyXtYFgZtUP3iswLx4u/8UbFt80Ln25ToFE=";
+   };
+ 
+@@ -64,8 +63,8 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     mkdir -p $out/bin
+     cp pjsip-apps/bin/pjsua-* $out/bin/pjsua
+-    mkdir -p $out/share/${pname}-${version}/samples
+-    cp pjsip-apps/bin/samples/*/* $out/share/${pname}-${version}/samples
++    mkdir -p $out/share/${finalAttrs.pname}-${finalAttrs.version}/samples
++    cp pjsip-apps/bin/samples/*/* $out/share/${finalAttrs.pname}-${finalAttrs.version}/samples
+   '' + lib.optionalString pythonSupport ''
+     (cd pjsip-apps/src/swig/python && \
+       python setup.py install --prefix=$py
+@@ -115,4 +114,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "pjsua";
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+-}
++})
