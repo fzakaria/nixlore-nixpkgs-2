@@ -1,40 +1,58 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghcWithPackages: fix dylib path issues of the boot libraries for GHC 9.6.
-Date: Mon, 03 Apr 2023 21:56:27 +0000
-Message-ID: <224542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghcWithPackages: handle the boot dylib links separately for GHC 9.6
+Date: Mon, 03 Apr 2023 21:56:28 +0000
+Message-ID: <224542.patch.b1600b567214@nixpkgs.nixlore.dev>
+In-Reply-To: <224542@nixpkgs.nixlore.dev>
+References: <224542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542/commits/b1600b56721473fb1f779ff49311afa7a8d498e2
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dynamic libraries for GHC boot libraries (such as ghc-prim) are found missing in ghcWithPackages env since those libraries were not symlinked due to the change in the directory scheme.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+From GHC 9.6 on, the boot libraries (dependencies of the ghc library) are
+present in a separate directory after the installation, and thus the
+wrapper environment provided by ghcWithPackages needs to handle the links
+to the boot dynamic libraries separately than other ordinary ones.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224542
-base-commit: 0138c0f6edc6cc5cdc2f3894a1adc3e0ace4ce1a
+ .../haskell-modules/with-packages-wrapper.nix      | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index 34eb2b71d759..78e0bb91232e 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -55,6 +55,12 @@ let
+   libDir        = if isHaLVM then "$out/lib/HaLVM-${ghc.version}"
+                   else "$out/lib/${ghc.targetPrefix}${ghc.haskellCompilerName}"
+                     + lib.optionalString (ghc ? hadrian) "/lib";
++  # Boot libraries for GHC are present in a separate directory.
++  bootLibDir    = let arch = if stdenv.targetPlatform.isAarch64
++                             then "aarch64"
++                             else "x86_64";
++                      platform = if stdenv.targetPlatform.isDarwin then "osx" else "linux";
++                  in "${ghc}/lib/${ghc.haskellCompilerName}/lib/${arch}-${platform}-${ghc.haskellCompilerName}";
+   docDir        = "$out/share/doc/ghc/html";
+   packageCfgDir = "${libDir}/package.conf.d";
+   paths         = lib.concatLists (
+@@ -131,11 +137,17 @@ symlinkJoin {
+   '' + (lib.optionalString (stdenv.targetPlatform.isDarwin && !isGhcjs && !stdenv.targetPlatform.isiOS) ''
+     # Work around a linker limit in macOS Sierra (see generic-builder.nix):
+     local packageConfDir="${packageCfgDir}";
+-    local dynamicLinksDir="$out/lib/links"
++    local dynamicLinksDir="$out/lib/links";
+     mkdir -p $dynamicLinksDir
+     # Clean up the old links that may have been (transitively) included by
+     # symlinkJoin:
+     rm -f $dynamicLinksDir/*
++
++    # Boot libraries are located differently than other libraries since GHC 9.6, so handle them separately.
++    if [[ -x "${bootLibDir}" ]]; then
++      ln -s "${bootLibDir}"/*.dylib $dynamicLinksDir
++    fi
++
+     for d in $(grep -Poz "dynamic-library-dirs:\s*\K .+\n" $packageConfDir/*|awk '{print $2}'|sort -u); do
+       ln -s $d/*.dylib $dynamicLinksDir
+     done
