@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: init at 3.12.2022110200
-Date: Thu, 23 Mar 2023 21:26:20 +0000
-Message-ID: <199157.merged.1679606780@nixpkgs.nixlore.dev>
-In-Reply-To: <199157@nixpkgs.nixlore.dev>
-References: <199157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: fix missing libcrypt.so.1 error
+Date: Mon, 03 Apr 2023 21:11:04 +0000
+Message-ID: <199065.closed.1680556264@nixpkgs.nixlore.dev>
+In-Reply-To: <199065@nixpkgs.nixlore.dev>
+References: <199065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199157
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199065
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70a5ffcb63f0b557d28c320a354336ccf964bf0e.
+Closed without merging.
