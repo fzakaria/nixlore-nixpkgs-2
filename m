@@ -1,40 +1,51 @@
-From: "romatthe" <romatthe@users.noreply.github.com>
+From: "Robin Mattheussen" <me@romatthe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fheroes2: include desktop entry
-Date: Mon, 03 Apr 2023 11:18:57 +0000
-Message-ID: <224465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fheroes2: include desktop entry
+Date: Mon, 03 Apr 2023 11:18:58 +0000
+Message-ID: <224465.patch.68d9348fb348@nixpkgs.nixlore.dev>
+In-Reply-To: <224465@nixpkgs.nixlore.dev>
+References: <224465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224465/commits/68d9348fb34802cf7b6fb3fc306b1d338fd9edf3
 X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently fheroes2 in nixpkgs doesn't set up a desktop entry, even though an icon and desktop entry is included in the upstream repository. This fixes that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224465
-base-commit: d59c85209d3d43b9867694b5c747db32ce977c7e
+ pkgs/games/fheroes2/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
+index 18a2353616b9..958ca8bb64a3 100644
+--- a/pkgs/games/fheroes2/default.nix
++++ b/pkgs/games/fheroes2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub
++{ stdenv, lib, fetchFromGitHub, imagemagick
+ , gettext, glibcLocalesUtf8, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, zlib
+ 
+ , gitUpdater
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Y1D9oLqO4al+1OXV9QhlzlZxSZtcQJtBQAzXqyhBFKI=";
+   };
+ 
++  nativeBuildInputs = [ imagemagick ];
++
+   buildInputs = [ gettext glibcLocalesUtf8 libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
+ 
+   makeFlags = [
+@@ -38,6 +40,13 @@ stdenv.mkDerivation rec {
+     install -Dm644 -t $out/share/fheroes2/files/lang $PWD/files/lang/*.mo
+     install -Dm644 -t $out/share/fheroes2/files/data $PWD/files/data/resurrection.h2d
+ 
++    install -Dm644 -t $out/share/applications $PWD/script/packaging/common/fheroes2.desktop
++
++    for size in 16 24 32 48 64 128; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      convert -resize "$size"x"$size" $PWD/src/resources/fheroes2.png $out/share/icons/hicolor/"$size"x"$size"/apps/fheroes2.png
++    done;
++
+     runHook postInstall
+   '';
+ 
