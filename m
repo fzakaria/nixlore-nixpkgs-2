@@ -1,39 +1,38 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] spirv-tools: 1.3.239.0 -> 1.3.243.0
-Date: Mon, 03 Apr 2023 14:56:15 +0000
-Message-ID: <224485.patch.4805fe6c0a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] spirv-cross: 1.3.239.0 -> 1.3.243.0
+Date: Mon, 03 Apr 2023 14:56:16 +0000
+Message-ID: <224485.patch.0bd070e1bccc@nixpkgs.nixlore.dev>
 In-Reply-To: <224485@nixpkgs.nixlore.dev>
 References: <224485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224485/commits/4805fe6c0a5bcf6085a92be1cb82e973d644496a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224485/commits/0bd070e1bcccf6460aef911e6f6cdefb4d4c6452
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/spirv-tools/default.nix | 4 ++--
+ pkgs/tools/graphics/spirv-cross/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-index cc8b30ab18ca..8aa753e3e82f 100644
---- a/pkgs/development/tools/spirv-tools/default.nix
-+++ b/pkgs/development/tools/spirv-tools/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/tools/graphics/spirv-cross/default.nix b/pkgs/tools/graphics/spirv-cross/default.nix
+index b66c2d0a7590..c4dcd2684912 100644
+--- a/pkgs/tools/graphics/spirv-cross/default.nix
++++ b/pkgs/tools/graphics/spirv-cross/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "spirv-tools";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spirv-cross";
 -  version = "1.3.239.0";
 +  version = "1.3.243.0";
  
-   src = (assert version == spirv-headers.version;
-     fetchFromGitHub {
-       owner = "KhronosGroup";
-       repo = "SPIRV-Tools";
-       rev = "sdk-${version}";
--      hash = "sha256-xLYykbCHb6OH5wUSgheAfReXhxZtI3RqBJ+PxDZx58s=";
-+      hash = "sha256-l44Ru0WjROQEDNU/2YQJGti1uDZP9osRdfsXus5EGX0=";
-     }
-   );
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Cross";
+     rev = "sdk-${finalAttrs.version}";
+-    hash = "sha256-Awtsz4iMuS3JuvaYHRxjo56EnnZPjo9YGfeYAi7lmJY=";
++    hash = "sha256-snxbTI4q0YQq8T5NQD3kcsN59iJnhlLiu1Fvr+fCDeQ=";
+   };
  
+   nativeBuildInputs = [ cmake python3 ];
