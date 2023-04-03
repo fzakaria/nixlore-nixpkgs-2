@@ -1,38 +1,40 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roon-server: 2.0-1234 -> 2.0-1244
-Date: Mon, 03 Apr 2023 16:45:52 +0000
-Message-ID: <224496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roon-server: 2.0-1234 -> 2.0-1244
+Date: Mon, 03 Apr 2023 16:45:53 +0000
+Message-ID: <224496.patch.402800cf0519@nixpkgs.nixlore.dev>
+In-Reply-To: <224496@nixpkgs.nixlore.dev>
+References: <224496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224496/commits/402800cf05195cc449704f28c0276aca50edd04a
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224496
-base-commit: 5af1d31e42c8e0bdf6c6d9c2879fab832dea4a61
+ pkgs/servers/roon-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+index 66c878d00e1b..3f8c5169ff1e 100644
+--- a/pkgs/servers/roon-server/default.nix
++++ b/pkgs/servers/roon-server/default.nix
+@@ -15,7 +15,7 @@
+ , stdenv
+ }:
+ let
+-  version = "2.0-1234";
++  version = "2.0-1244";
+   urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "0" ] version;
+ in
+ stdenv.mkDerivation {
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
+-    hash = "sha256-644tLtNr3rl3sB3BF0QoiwuIF4tWS8PjehmPKwdpg2k=";
++    hash = "sha256-godyvkeClBc6AW3WWNYRX+2gqhGWf/Y7xJdX6RfYDn0=";
+   };
+ 
+   dontConfigure = true;
