@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 16.8 -> 16.9
-Date: Mon, 03 Apr 2023 19:18:48 +0000
-Message-ID: <224497.merged.1680549528@nixpkgs.nixlore.dev>
-In-Reply-To: <224497@nixpkgs.nixlore.dev>
-References: <224497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.jinx: build .so file
+Date: Mon, 03 Apr 2023 19:21:37 +0000
+Message-ID: <224238.c1494851783@nixpkgs.nixlore.dev>
+In-Reply-To: <224238@nixpkgs.nixlore.dev>
+References: <224238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224497
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224238#issuecomment-1494851783
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e077b75a15b3cef3412909a985848580e0ae6232.
+Is it ok now?
