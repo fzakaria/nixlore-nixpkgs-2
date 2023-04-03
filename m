@@ -1,49 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] qt6.full: add missing modules
-Date: Mon, 03 Apr 2023 11:42:36 +0000
-Message-ID: <224469.patch.6d7ec3e49860@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] copyq: 7.0.0 -> unstable-2023-04-14
+Date: Mon, 03 Apr 2023 11:42:37 +0000
+Message-ID: <224469.patch.e15575e3ad38@nixpkgs.nixlore.dev>
 In-Reply-To: <224469@nixpkgs.nixlore.dev>
 References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/6d7ec3e49860a024ecc75bfb2e6b9912cf37be94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469/commits/e15575e3ad381b098bf74239fb096a0246337f0b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/misc/copyq/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 1e7219d1723a..45b1e536830e 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -55,10 +55,13 @@ let
-         qt5compat
-         qtcharts
-         qtconnectivity
-+        qtdatavis3d
-         qtdeclarative
-         qtdoc
-         qtgrpc
-+        qthttpserver
-         qtimageformats
-+        qtlanguageserver
-         qtlocation
-         qtlottie
-         qtmultimedia
-@@ -68,8 +71,12 @@ let
-         qtserialbus
-         qtserialport
-         qtshadertools
-+        qtspeech
-         qtquick3d
-+        qtquick3dphysics
-         qtquickeffectmaker
-+        qtquicktimeline
-+        qtremoteobjects
-         qtsvg
-         qtscxml
-         qttools
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+index d7919d2a71d1..79317e721121 100644
+--- a/pkgs/applications/misc/copyq/default.nix
++++ b/pkgs/applications/misc/copyq/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "CopyQ";
+-  version = "7.0.0";
++  version = "unstable-2023-04-14";
+ 
+   src = fetchFromGitHub {
+     owner = "hluk";
+     repo = "CopyQ";
+-    rev = "v${version}";
+-    hash = "sha256-Wk1kTbL6LYgs1edazU39LlNZMAAm6wDbEPjuXvb5EkE=";
++    rev = "c4e481315be5a1fa35503c9717b396319b43aa9b";
++    hash = "sha256-XLuawTKzDi+ixEUcsllyW5tCVTPlzIozu1UzYOjTqDU=";
+   };
+ 
+   nativeBuildInputs = [
