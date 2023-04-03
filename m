@@ -1,39 +1,98 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: add packaging README regarding release versioning
-Date: Mon, 03 Apr 2023 14:28:02 +0000
-Message-ID: <224483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: add packaging README regarding release versioning
+Date: Mon, 03 Apr 2023 14:28:03 +0000
+Message-ID: <224483.patch.d3c39539a36d@nixpkgs.nixlore.dev>
+In-Reply-To: <224483@nixpkgs.nixlore.dev>
+References: <224483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224483/commits/d3c39539a36d49022477ce8d09892c04b9c676a9
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds a k3s packaging README, and starts it off with a section on how I think we can reason about k3s versions.
-
-This strategy is pretty much entirely copied from what @mweinelt described over here: https://github.com/NixOS/nixpkgs/pull/222604#issuecomment-1492008851
-
-It's copied because I think it's a good idea, I should add.
-
-Fortunately, k8s upstream switched to [supporting releases for a year](https://github.com/kubernetes/enhancements/blob/b077d00e2c418f3191e571482c891fa289563e8f/keps/sig-release/1498-kubernetes-yearly-support-period/README.md) (as of a while ago), which should let us keep NixOS release users on supported k8s/k3s versions.
-
------
-
-However, there's one thing I'm very much not sure about:
-
-This document implicitly calls for removing versions of k3s from release branches when we cut a release.
-
-However, I do not see a good place in the release checklist to make sure that bit actually happens.
-
-I think the closest we have is the checklist in "branch off" here: https://github.com/NixOS/release-wiki/blob/d6d9e732904c8e002c65e333b5e4e5c956064596/src/Branch-Off.md
-
-However, I'd feel kinda weird putting k3s in that checklist. Is there a better place to do this? Is there some way to make sure the k3s maintainers get pinged during the release process to verify there's only 1 version, it's the newest, and it will definitely have an appropriate duration of support?
-
-I think even without that, this document is useful to have, but this issue seems like it's also a totally reasonable place to discuss the mechanics of that bit. I'd appreciate any insight!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224483
-base-commit: e863220fb989fc63c140df98a060d4ec1e3a72aa
+ .../networking/cluster/k3s/README.md          | 73 +++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/k3s/README.md
+
+diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+new file mode 100644
+index 000000000000..2e16de7bfa6d
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/k3s/README.md
+@@ -0,0 +1,73 @@
++# k3s versions
++
++K3s, Kubernetes, and other clustered software has the property of not being able to update atomically. Most software in nixpkgs, like for example bash, can be updated as part of a "nixos-rebuild switch" without having to worry about the old and the new bash interacting in some way.
++
++K3s/Kubernetes, on the other hand, is typically run across several NixOS machines, and each NixOS machine is updated independently. As such, different versions of the package and NixOS module must maintain compatibility with each other through temporary version skew during updates.
++
++The upstream Kubernetes project [documents this in their version-skew policy](https://kubernetes.io/releases/version-skew-policy/#supported-component-upgrade-order).
++
++Within nixpkgs, we strive to maintain a valid "upgrade path" that does not run
++afoul of the upstream version skew policy.
++
++## Upstream release cadence and support
++
++K3s is built on top of K8s, and typically provides a similar release cadence and support window (simply by cherry-picking over k8s patches). As such, we assume k3s's support lifecycle is identical to upstream K8s.
++
++This is documented upstream [here](https://kubernetes.io/releases/patch-releases/#support-period).
++
++In short, a new Kubernetes version is released roughly every 4 months, and each release is supported for a little over 1 year.
++
++Any version that is not supported by upstream should be dropped from nixpkgs.
++
++## Versions in NixOS releases
++
++NixOS releases should avoid having deprecated software, or making major version upgrades, wherever possible.
++
++As such, we would like to have only the newest K3s version in each NixOS
++release at the time the release branch is branched off, which will ensure the
++K3s version in that release will receieve updates for the longest duration
++possible.
++
++However, this conflicts with another desire: we would like people to be able to upgrade between NixOS stable releases without needing to make a large enough k3s version jump that they violate the Kubernetes version skew policy.
++
++To give an example, we may have the following timeline for k8s releases:
++
++(Note, the exact versions and dates may be wrong, this is an illustrative example, reality may differ).
++
++```mermaid
++gitGraph
++    branch k8s
++    commit
++    branch "k8s-1.24"
++    checkout "k8s-1.24"
++    commit id: "1.24.0" tag: "2022-05-03"
++    branch "k8s-1.25"
++    checkout "k8s-1.25"
++    commit id: "1.25.0" tag: "2022-08-23"
++    branch "k8s-1.26"
++    checkout "k8s-1.26"
++    commit id: "1.26.0" tag: "2022-12-08"
++    checkout k8s-1.24
++    commit id: "1.24-EOL" tag: "2023-07-28"
++    checkout k8s-1.25
++    commit id: "1.25-EOL" tag: "2023-10-27"
++    checkout k8s-1.26
++    commit id: "1.26-EOL" tag: "2024-02-28"
++```
++
++(Note: the above graph will render if you view this markdown on GitHub, or when using [mermaid](https://mermaid.js.org/))
++
++In this scenario even though k3s 1.24 is still technically supported when the NixOS 23.05
++release is cut, since it goes EOL before the NixOS 23.11 release is made, we would
++not want to include it. Similarly, k3s 1.25 would go EOL before NixOS 23.11.
++
++As such, we should only include k3s 1.26 in the 23.05 release.
++
++We can then make a similar argument when NixOS 23.11 comes around to not
++include k3s 1.26 or 1.27. However, that means someone upgrading from the NixOS
++22.05 release to the NixOS 23.11 would not have a supported upgrade path.
++
++In order to resolve this issue, we propose backporting not just new patch releases to older NixOS releases, but also new k3s versions, up to one version before the first version that is included in the next NixOS release.
++
++In the above example, where NixOS 23.05 included k3s 1.26, and 23.11 included k3s 1.28, that means we would backport 1.27 to the NixOS 23.05 release, and backport all patches for 1.26 and 1.27.
++This would allow someone to upgrade between those NixOS releases in a supported configuration.
