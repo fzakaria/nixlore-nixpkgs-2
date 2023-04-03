@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedds: 0.10.2 -> 0.10.3
-Date: Mon, 03 Apr 2023 01:50:18 +0000
-Message-ID: <224364.merged.1680486618@nixpkgs.nixlore.dev>
-In-Reply-To: <224364@nixpkgs.nixlore.dev>
-References: <224364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove retrry
+Date: Mon, 03 Apr 2023 01:51:44 +0000
+Message-ID: <224416.r1368198300@nixpkgs.nixlore.dev>
+In-Reply-To: <224416@nixpkgs.nixlore.dev>
+References: <224416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224364
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224416#pullrequestreview-1368198300
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd9ff01ba18d2d13b2e1281cac3236fe9caa5f02.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
