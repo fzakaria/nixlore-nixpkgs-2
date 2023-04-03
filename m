@@ -1,22 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Buildbot
-Date: Mon, 03 Apr 2023 10:56:43 +0000
-Message-ID: <224459@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: consider splitting libnvcuvid out from nvidia_driver
+Date: Mon, 03 Apr 2023 10:57:02 +0000
+Message-ID: <224294.c1494105562@nixpkgs.nixlore.dev>
+In-Reply-To: <224294@nixpkgs.nixlore.dev>
+References: <224294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224459
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224294#issuecomment-1494105562
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Buildbot fails to build on unstable because it need sqlalchemy 1.x.
-
-Change introduced here: https://github.com/NixOS/nixpkgs/pull/218614
-
-See hydra logs: https://hydra.nixos.org/build/214636212/nixlog/1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224459
+Ah, so that's how this works! I guess that settles it
