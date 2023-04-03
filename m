@@ -1,21 +1,24 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Scream does not compile with Jack support when enabled
-Date: Mon, 03 Apr 2023 16:27:25 +0000
-Message-ID: <224467.c1494629419@nixpkgs.nixlore.dev>
-In-Reply-To: <224467@nixpkgs.nixlore.dev>
-References: <224467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
+Date: Mon, 03 Apr 2023 16:28:32 +0000
+Message-ID: <224489.rc1156191393@nixpkgs.nixlore.dev>
+In-Reply-To: <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
+References: <224489@nixpkgs.nixlore.dev> <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224467#issuecomment-1494629419
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1156191393
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #224493. In the meantime, you can try:
-```
-nixpkgs.overlays = [ (final: prev: {
-  scream = (prev.scream.override { jackSupport = true; }).overrideAttrs (old: {
-    buildInputs = old.buildInputs ++ [ final.soxr ];
-  });
-}) ]
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -79,9 +75,18 @@ let
+>  in
+>  {
+>    options.boot.bootspec = {
+> -    enable = lib.mkEnableOption (lib.mdDoc "Enable generation of RFC-0125 bootspec in $system/bootspec, e.g. /run/current-system/bootspec");
+> +    enable = lib.mkEnableOption (lib.mdDoc "the generation of RFC-0125 bootspec in $system/boot.json, e.g. /run/current-system/boot.json")
+> +    // { default = true; };
+
+Shouldn't this be enabled by each boot loader that needs this file?
