@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcint: 5.4.0 -> 6.0.0
-Date: Wed, 29 Mar 2023 08:26:29 +0000
-Message-ID: <149981.c1488153967@nixpkgs.nixlore.dev>
+Date: Mon, 03 Apr 2023 04:01:00 +0000
+Message-ID: <149981.c1493607173@nixpkgs.nixlore.dev>
 In-Reply-To: <149981@nixpkgs.nixlore.dev>
 References: <149981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149981#issuecomment-1488153967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149981#issuecomment-1493607173
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for libcint is: https://github.com/sunqm/libcint/blob/master/Chan
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/sunqm/libcint/releases/tag/v5.2.2)
+- [Release on GitHub](https://github.com/sunqm/libcint/releases/tag/v5.3.0)
 
-- [Compare changes on GitHub](https://github.com/sunqm/libcint/compare/v5.2.1...v5.2.2)
+- [Compare changes on GitHub](https://github.com/sunqm/libcint/compare/v5.2.1...v5.3.0)
 
 ###### Impact
 
@@ -36,8 +36,8 @@ meta.changelog for libcint is: https://github.com/sunqm/libcint/blob/master/Chan
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 5.2.2 with grep in /nix/store/fx07jrw12qffb55jb48sh4k0iw7aj5kb-libcint-5.2.2
-- found 5.2.2 in filename of file in /nix/store/fx07jrw12qffb55jb48sh4k0iw7aj5kb-libcint-5.2.2
+- found 5.3.0 with grep in /nix/store/1zpwga6ii80vxvxwqwxpbmn0f3d9a2j6-libcint-5.3.0
+- found 5.3.0 in filename of file in /nix/store/1zpwga6ii80vxvxwqwxpbmn0f3d9a2j6-libcint-5.3.0
 
 ---
 
@@ -56,7 +56,7 @@ python310Packages.pyscf
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/fx07jrw12qffb55jb48sh4k0iw7aj5kb-libcint-5.2.2 \
+nix-store -r /nix/store/1zpwga6ii80vxvxwqwxpbmn0f3d9a2j6-libcint-5.3.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -68,12 +68,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libcint https://github.com/r-ryantm/nixpkgs/archive/7ef7986da1c92aa799967c8c2fdad8b5fda263d6.tar.gz
+nix-build -A libcint https://github.com/r-ryantm/nixpkgs/archive/d36b64d4182278f6910797857b8b637e4ddc3932.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/fx07jrw12qffb55jb48sh4k0iw7aj5kb-libcint-5.2.2
-ls -la /nix/store/fx07jrw12qffb55jb48sh4k0iw7aj5kb-libcint-5.2.2/bin
+ls -la /nix/store/1zpwga6ii80vxvxwqwxpbmn0f3d9a2j6-libcint-5.3.0
+ls -la /nix/store/1zpwga6ii80vxvxwqwxpbmn0f3d9a2j6-libcint-5.3.0/bin
 ```
 ---
 
