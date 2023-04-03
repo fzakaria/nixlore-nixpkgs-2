@@ -1,31 +1,18 @@
-From: "Niko Strijbol" <strijbol.niko@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetbrains-jcef: use pname instead of name
-Date: Mon, 03 Apr 2023 09:40:13 +0000
-Message-ID: <224453.patch.e2a11e4e29f5@nixpkgs.nixlore.dev>
-In-Reply-To: <224453@nixpkgs.nixlore.dev>
-References: <224453@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: consider splitting libnvcuvid out from nvidia_driver
+Date: Mon, 03 Apr 2023 09:49:51 +0000
+Message-ID: <224294.c1494016185@nixpkgs.nixlore.dev>
+In-Reply-To: <224294@nixpkgs.nixlore.dev>
+References: <224294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224453/commits/e2a11e4e29f51408da551e2a196728dae8566598
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224294#issuecomment-1494016185
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/jcef.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> ❯ readelf -p .rodata /run/opengl-driver/lib/libnvcuvid.so | grep version
+>  [5c97e0]  Library version doesn't match driver version [NV_ERR_LIB_RM_VERSION_MISMATCH]
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index 5ce9a414ba8e..d3785703da33 100644
---- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -75,7 +75,7 @@ let rpath = lib.makeLibraryPath [
- buildType = if debugBuild then "Debug" else "Release";
- 
- in stdenv.mkDerivation rec {
--  name = "jcef-jetbrains";
-+  pname = "jcef-jetbrains";
-   rev = "3dfde2a70f1f914c6a84ba967123a0e38f51053f";
-   # This is the commit number
-   # Currently from the 231 branch: https://github.com/JetBrains/jcef/tree/231
+Pretty much all the nvidia userspace libraries are version-locked to the associated driver version, so this won't work.
