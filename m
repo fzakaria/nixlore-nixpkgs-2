@@ -1,35 +1,40 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] singularity-tools: refactor and add definition-based image buider
-Date: Tue, 04 Apr 2023 22:45:37 +0000
-Message-ID: <224636.c1496692097@nixpkgs.nixlore.dev>
-In-Reply-To: <224636@nixpkgs.nixlore.dev>
-References: <224636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pychromecast: 13.0.6 -> 13.0.7
+Date: Tue, 04 Apr 2023 22:45:57 +0000
+Message-ID: <224728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636#issuecomment-1496692097
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224728
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Questions:
-> 
-> * What does runScript do?
+Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/13.0.7
 
-It's the contents of the `runscript` script singularity uses when invoked by a `singularity run`.
+###### Description of changes
 
-> * What does runAsRoot do? Is it an analogy to the `setup` section in the Apptainer/Singularity definition file?
+###### Things done
 
-Not quite, it's executed inside the container via a chroot, but has the host store available. So it allows arbitrary setup of things outside of the nix store prior to instantiating the container specific store. This is analagous to dockerTools.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> * If we would like to make the `buildImage` interface consistent with that of `dockTools`, which builder are we going to align with? Key difference between Apptainer and Docker, IIUC:
->   
->   * Apptainer/Singularity images does not have layers
->   * Apptainer/Singularity images are usually run immutably, without daemon or process isolation.
-
-Not sure how much isolation affects the process of building an image, more of a runtime thing. 
-
-> * Should we replace `buildImage` with the definition-based implementation? Should we keep the sandbox-based implementation?
-> * I'm personally optimistic about Apptainer's progress in unprivileged image building. We could hopefully build the image without additional virtualization eventually. Considering the current situation, is there a lighter `chroot`-like mounter to provide `/var/singularity/mnt/{container,final,overlay,session,source}`? Should we maintain the manually-image-composition script by @posch ([Beat singularity-tools up to shape #177908 (comment)](https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1495625986))?
-
-One thing to consider is that many places have namespaces disabled so lighter alternatives are not possible. The squashfs approach of @posch is great and wasn't possible when I wrote the initial implementation, but runAsRoot isn't possible with this. This probably doesn't matter for a majority of use cases.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224728
+base-commit: 4c40162cb5a4317df6250308c93761cc29d09c40
