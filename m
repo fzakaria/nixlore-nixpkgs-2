@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb: 1.17.0 -> 1.19.0
-Date: Tue, 04 Apr 2023 05:59:47 +0000
-Message-ID: <224596.patch.d442ebf9f820@nixpkgs.nixlore.dev>
-In-Reply-To: <224596@nixpkgs.nixlore.dev>
-References: <224596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 3.1.5 -> 4.0.0
+Date: Tue, 04 Apr 2023 06:01:42 +0000
+Message-ID: <224583.r1370254455@nixpkgs.nixlore.dev>
+In-Reply-To: <224583@nixpkgs.nixlore.dev>
+References: <224583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224596/commits/d442ebf9f820a9d29033bc21d24f80b2fc927db5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224583#pullrequestreview-1370254455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/spicedb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/spicedb/default.nix b/pkgs/servers/spicedb/default.nix
-index 50c6b2a5ed03..8da312f5c707 100644
---- a/pkgs/servers/spicedb/default.nix
-+++ b/pkgs/servers/spicedb/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "spicedb";
--  version = "1.17.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "spicedb";
-     rev = "v${version}";
--    hash = "sha256-oTmEMFoSIW1JQIzhGxAuHW/VSZZk5FnzdLZvjhg90ZQ=";
-+    hash = "sha256-2s5FR3qICB3nw0RAgwiuHLFh/aTzu7jXuIGi0xLIXNY=";
-   };
- 
--  vendorHash = "sha256-tIjHgEfq7kKwyQ9iCzI51ne88WrxUATYvJYcHbVX4jQ=";
-+  vendorHash = "sha256-w6Ch0oyiF32ChJopdgXFh+QTadLIMFiNBBDyfVgtCik=";
- 
-   subPackages = [ "cmd/spicedb" ];
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
