@@ -1,39 +1,84 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pip-audit: 2.4.12 -> 2.5.4
-Date: Tue, 04 Apr 2023 05:29:10 +0000
-Message-ID: <224590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pip-audit: 2.4.12 -> 2.5.4
+Date: Tue, 04 Apr 2023 05:29:11 +0000
+Message-ID: <224590.patch.912d501a7118@nixpkgs.nixlore.dev>
+In-Reply-To: <224590@nixpkgs.nixlore.dev>
+References: <224590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224590/commits/912d501a71187b0796c143f7fce39863a77382fd
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/pypa/pip-audit/compare/v2.4.12...v2.5.4
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224590
-base-commit: 84e98c991c7984b9f366acbc86f67e3e1bae1c39
+ pkgs/development/tools/pip-audit/default.nix | 22 +++++++-------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/tools/pip-audit/default.nix b/pkgs/development/tools/pip-audit/default.nix
+index 7d6e986ff138..766626cb12ce 100644
+--- a/pkgs/development/tools/pip-audit/default.nix
++++ b/pkgs/development/tools/pip-audit/default.nix
+@@ -1,21 +1,18 @@
+ { lib
+ , fetchFromGitHub
+-, fetchpatch
+ , python3
+ }:
+-
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
+ 
+-      # ansible doesn't support resolvelib > 0.6.0 and can't have an override
+-      resolvelib = super.resolvelib.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.8.1";
++      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
++        version = "2.7.1";
+         src = fetchFromGitHub {
+-          owner = "sarugaku";
+-          repo = "resolvelib";
+-          rev = version;
+-          sha256 = "1qpd0gg9yl0kbamlgjs9pkxd39kx511kbc92civ77v0ka5sw8ca0";
++          owner = "CycloneDX";
++          repo = "cyclonedx-python-lib";
++          rev = "v${version}";
++          hash = "sha256-c/KhoJOa121/h0n0GUazjUFChnUo05ThD+fuZXc5/Pk=";
+         };
+       });
+     };
+@@ -25,14 +22,14 @@ with py.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "pip-audit";
+-  version = "2.4.12";
++  version = "2.5.4";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bpAs7xXWvBVGzbX6Fij71BnEMpqYjSSCtWjuA/EFms8=";
++    hash = "sha256-aByzVPQADTNz5rVzmkNH/zk4u+RkWPcfk0sQhR3K2cQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,8 +44,6 @@ buildPythonApplication rec {
+     packaging
+     pip-api
+     pip-requirements-parser
+-    progress
+-    resolvelib
+     rich
+   ];
+ 
+@@ -68,7 +63,6 @@ buildPythonApplication rec {
+   disabledTestPaths = [
+     # Tests require network access
+     "test/dependency_source/test_requirement.py"
+-    "test/dependency_source/resolvelib/test_resolvelib.py"
+     "test/service/test_pypi.py"
+     "test/service/test_osv.py"
+   ];
