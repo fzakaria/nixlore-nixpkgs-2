@@ -1,38 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lisp-modules: don't use mysql-client alias
-Date: Tue, 04 Apr 2023 00:43:47 +0000
-Message-ID: <224555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lisp-modules: don't use mysql-client alias
+Date: Tue, 04 Apr 2023 00:43:48 +0000
+Message-ID: <224555.patch.df3557794668@nixpkgs.nixlore.dev>
+In-Reply-To: <224555@nixpkgs.nixlore.dev>
+References: <224555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224555/commits/df3557794668eb16d3c763a653fc6d987cc94347
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224555
-base-commit: 3c56307f5af977171353afcc52ece4be9873ece8
+ pkgs/development/lisp-modules/ql.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+index 40b0956d38df..4cc028e9f206 100644
+--- a/pkgs/development/lisp-modules/ql.nix
++++ b/pkgs/development/lisp-modules/ql.nix
+@@ -56,7 +56,7 @@ let
+       nativeLibs = [ pkgs.glib pkgs.gobject-introspection ];
+     });
+     cl-mysql = super.cl-mysql.overrideLispAttrs (o: {
+-      nativeLibs = [ pkgs.mysql-client ];
++      nativeLibs = [ pkgs.mysql.client ];
+     });
+     clsql-postgresql = super.clsql-postgresql.overrideLispAttrs (o: {
+       nativeLibs = [ pkgs.postgresql.lib ];
+@@ -68,7 +68,7 @@ let
+       nativeLibs = [ pkgs.webkitgtk ];
+     });
+     dbd-mysql = super.dbd-mysql.overrideLispAttrs (o: {
+-      nativeLibs = [ pkgs.mysql-client ];
++      nativeLibs = [ pkgs.mysql.client ];
+     });
+     lla = super.lla.overrideLispAttrs (o: {
+       nativeLibs = [ pkgs.openblas ];
