@@ -1,17 +1,19 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: switch to official CRAN repository
-Date: Tue, 04 Apr 2023 23:31:44 +0000
-Message-ID: <224451.rc1157861699@nixpkgs.nixlore.dev>
-In-Reply-To: <224451.patch.3e6b47a0073e@nixpkgs.nixlore.dev>
-References: <224451@nixpkgs.nixlore.dev> <224451.patch.3e6b47a0073e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] NixOS Module: Emptty Display Manager
+Date: Tue, 04 Apr 2023 23:33:05 +0000
+Message-ID: <224378.r1371924565@nixpkgs.nixlore.dev>
+In-Reply-To: <224378@nixpkgs.nixlore.dev>
+References: <224378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224451#discussion_r1157861699
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224378#pullrequestreview-1371924565
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+Approved.
 
-You can remove "snapshot" here since CRAN doesn't have them
+packaging looks sane, have not tested module
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
