@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Tue, 04 Apr 2023 14:55:31 +0000
-Message-ID: <222273.rc1157382890@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.rc1156506569@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.rc1156506569@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 14:55:44 +0000
+Message-ID: <222273.rc1157383202@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1156504863@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1156504863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1157382890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1157383202
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,242 @@
 > [...]
 > +
-> +  # CMake is run by setup.py instead
-> +  dontUseCmakeConfigure = true;
-> +  cmakeFlags = [
-> +    "-DMLIR_DIR=${llvmPackages.mlir}/lib/cmake/mlir"
-> +
-> +    # TODO: Probably redundant
-> +    "-DLLVM_BUILD_LLVM_DYLIB=ON"
+> +    # Remove the "torch" circular dependency.
+> +    # Needed for `pythonImportsCheck`.
+> +    # Fails to apply
+> +    # (fetchpatch {
+> +    #   url = "https://github.com/openai/triton/commit/fc7c0b0e437a191e421faa61494b2ff4870850f1.patch";
+> +    #   hash = "sha256-f0shIqHJkVvuil2Yku7vuqWFn7VCRKFSFjYRlwx25ig=";
+> +    # })
 
-I deleted this line, it still works w/o it
+Added the comment
