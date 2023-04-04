@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.lupa: 1.14.1 -> 2.0
-Date: Tue, 04 Apr 2023 13:54:32 +0000
-Message-ID: <224657.c1496018020@nixpkgs.nixlore.dev>
-In-Reply-To: <224657@nixpkgs.nixlore.dev>
-References: <224657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 2022-07-29 -> 0.3.4
+Date: Tue, 04 Apr 2023 13:57:17 +0000
+Message-ID: <224617.c1496022293@nixpkgs.nixlore.dev>
+In-Reply-To: <224617@nixpkgs.nixlore.dev>
+References: <224617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224657#issuecomment-1496018020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224617#issuecomment-1496022293
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I tested it on Darwin and seems to work, it doesn't throw the `[ command not found`
 
-  4 packages built:
-
-- python310Packages.lupa
-- python310Packages.lupa.dist
-- python311Packages.lupa
-- python311Packages.lupa.dist
+Then it should be okay. This happened on last version.
