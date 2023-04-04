@@ -1,24 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.10.2 -> 2.10.3
-Date: Tue, 04 Apr 2023 11:10:06 +0000
-Message-ID: <224633.c1495780306@nixpkgs.nixlore.dev>
-In-Reply-To: <224633@nixpkgs.nixlore.dev>
-References: <224633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
+Date: Tue, 04 Apr 2023 11:12:13 +0000
+Message-ID: <224626.rc1157092347@nixpkgs.nixlore.dev>
+In-Reply-To: <224626.patch.954953d2f447@nixpkgs.nixlore.dev>
+References: <224626@nixpkgs.nixlore.dev> <224626.patch.954953d2f447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224633#issuecomment-1495780306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626#discussion_r1157092347
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/oca-port/default.nix b/pkgs/development/python-modules/oca-port/default.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  buildPythonPackage,
+> +  click,
+> +  fetchPypi,
+> +  GitPython,
 
-  6 packages built:
-
-- baserow
-- python310Packages.celery-redbeat
-- python310Packages.fakeredis
-- python310Packages.fastapi-mail
-- python311Packages.fakeredis
-- python311Packages.fastapi-mail
+gitpython?
