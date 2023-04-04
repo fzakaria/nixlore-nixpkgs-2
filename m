@@ -1,40 +1,73 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] init coc-sources vimPlugins
-Date: Tue, 04 Apr 2023 16:56:58 +0000
-Message-ID: <224676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] vimPlugins.coc-dictionary: init at 1.2.2
+Date: Tue, 04 Apr 2023 16:56:59 +0000
+Message-ID: <224676.patch.dfea76145d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <224676@nixpkgs.nixlore.dev>
+References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/dfea76145d9c8606c673114d5d7b369996f431d3
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Include coc.nvim plugins from https://github.com/neoclide/coc-sources
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224676
-base-commit: bce7f53b8faacc809a30f1e7d7231f156b913954
+ .../editors/vim/plugins/overrides.nix          |  1 +
+ .../node-packages/node-packages.json           |  1 +
+ .../node-packages/node-packages.nix            | 18 ++++++++++++++++++
+ 3 files changed, 20 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 579d01558dda..9e19b191063f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1478,6 +1478,7 @@ self: super: {
+       "coc-cmake"
+       "coc-css"
+       "coc-diagnostic"
++      "coc-dictionary"
+       "coc-docker"
+       "coc-emmet"
+       "coc-eslint"
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 511774ab54f1..9d08c931ed6d 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -57,6 +57,7 @@
+ , "coc-cmake"
+ , "coc-css"
+ , "coc-diagnostic"
++, "coc-dictionary"
+ , "coc-docker"
+ , "coc-emmet"
+ , "coc-eslint"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index ebbf0ae2d25c..66bb397e68b6 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -95618,6 +95618,24 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
++  coc-dictionary = nodeEnv.buildNodePackage {
++    name = "coc-dictionary";
++    packageName = "coc-dictionary";
++    version = "1.2.2";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/coc-dictionary/-/coc-dictionary-1.2.2.tgz";
++      sha512 = "FbcxcfBy+9ZJeNGJsS0c6RJf0Dyl3l5w+Nl4czcnVwXOYaNa350sqClZ7T3KP2oaLHeLVLHbbms8CDjZ3GNg0w==";
++    };
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "dictionary source for coc.nvim";
++      homepage = "https://github.com/neoclide/coc-sources#readme";
++      license = "MIT";
++    };
++    production = true;
++    bypassCache = true;
++    reconstructLock = true;
++  };
+   coc-docker = nodeEnv.buildNodePackage {
+     name = "coc-docker";
+     packageName = "coc-docker";
