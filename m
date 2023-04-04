@@ -1,26 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: add support for postgresql
-Date: Tue, 04 Apr 2023 05:50:30 +0000
-Message-ID: <224495.rc1156757640@nixpkgs.nixlore.dev>
-In-Reply-To: <224495.rc1156385429@nixpkgs.nixlore.dev>
-References: <224495@nixpkgs.nixlore.dev> <224495.rc1156385429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Tue, 04 Apr 2023 05:57:01 +0000
+Message-ID: <224457.c1495393406@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224495#discussion_r1156757640
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1495393406
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -431,8 +455,10 @@ in
->      systemd.services.mediawiki-init = {
->        wantedBy = [ "multi-user.target" ];
->        before = [ "phpfpm-mediawiki.service" ];
-> -      after = optional cfg.database.createLocally "mysql.service";
-> +      after = optional (cfg.database.type == "mysql" && cfg.database.createLocally) "mysql.service"
-> +              ++ optional (cfg.database.type == "postgres" && cfg.database.createLocally) "postgresql.service";
->        script = ''
-> +        set -x
+As for PHP, the only thing we *may* consider a blocker is this (removal of PHP 8.0): https://github.com/NixOS/nixpkgs/issues/224505
 
-yes.
+However, it's not super critical. Removing PHP 8.0 would be *nice* because the support for it from upstream will give it's last patches at end of November and then after that's it's EOL. So the supported versions will also get that same patches at the end of that month. And by that time, we should be about ready with a new release anyways and when the next set of PHP patches comes out (end of December), NixOS 23.05 is EOL anyways.
