@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "aveltras" <aveltras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vulkan-sdk: 1.3.239 -> 1.3.243
-Date: Tue, 04 Apr 2023 19:19:43 +0000
-Message-ID: <224485.merged.1680635983@nixpkgs.nixlore.dev>
-In-Reply-To: <224485@nixpkgs.nixlore.dev>
-References: <224485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: 2.2.4 -> 2.2.6
+Date: Tue, 04 Apr 2023 19:26:49 +0000
+Message-ID: <224401.c1496485603@nixpkgs.nixlore.dev>
+In-Reply-To: <224401@nixpkgs.nixlore.dev>
+References: <224401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224485
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224401#issuecomment-1496485603
+X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 244eeefe0576d62cbfde78539678ed957ef36c6c.
+@NickCao I've opened a new PR to include the license modification #224693
