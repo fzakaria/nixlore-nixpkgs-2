@@ -1,18 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Tue, 04 Apr 2023 11:51:52 +0000
-Message-ID: <224457.c1495840531@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
+Date: Tue, 04 Apr 2023 11:53:46 +0000
+Message-ID: <224366.c1495842686@nixpkgs.nixlore.dev>
+In-Reply-To: <224366@nixpkgs.nixlore.dev>
+References: <224366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1495840531
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#issuecomment-1495842686
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**cuda**: it doesn't seem like we have any blockers. We have been experiencing certain issues with libstdc++ after the gcc11->gcc12 update, and they certainly must be solved before the release, but I think we're almost done with them. I'll edit the task list in this post when we have updates
+- fixed the rust build, for some reason on my local branch I could use cargoDeps but got yelled at by the build system after rebasing and I hadn't noticed. Should properly build now.
+- added a changelog note. I checked the users db was compatible back with the ankisyncd version that was packaged in nixos, so while the config format changes the user-level disruption shouldn't be big even if the data itself is considered incompatible (didn't check that, I'd assume it is compatible if the client protocol is still supported, but no longer have an old client around to check...)
+- removed the old python ankisyncd and renamed ankisyncd-rs to ankisyncd so it's (almost) a drop in replacement
 
-- [x] https://github.com/NixOS/nixpkgs/issues/220341 (should be resolved by https://github.com/NixOS/nixpkgs/pull/223664)
-- [x] https://github.com/NixOS/nixpkgs/issues/224646
+Sorry for double push notification I fumbled a bit with a rebase on the cargolock change.
