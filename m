@@ -1,12 +1,12 @@
 From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Tue, 04 Apr 2023 23:31:19 +0000
-Message-ID: <222254.rc1157861532@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 23:32:58 +0000
+Message-ID: <222254.rc1157862199@nixpkgs.nixlore.dev>
 In-Reply-To: <222254.rc1157856416@nixpkgs.nixlore.dev>
 References: <222254@nixpkgs.nixlore.dev> <222254.rc1157856416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1157861532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1157862199
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +python3.pkgs.buildPythonApplication rec {
 
-Let me go ahead and move those to arguments and drop with python3.pkgs.
+I just pushed. Is this what you were thinking?
