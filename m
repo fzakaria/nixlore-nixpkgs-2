@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
-Date: Tue, 04 Apr 2023 14:09:14 +0000
-Message-ID: <224489.rc1157316655@nixpkgs.nixlore.dev>
-In-Reply-To: <224489.rc1157314855@nixpkgs.nixlore.dev>
-References: <224489@nixpkgs.nixlore.dev> <224489.rc1157314855@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 14:09:18 +0000
+Message-ID: <224489.rc1157316824@nixpkgs.nixlore.dev>
+In-Reply-To: <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
+References: <224489@nixpkgs.nixlore.dev> <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1157316655
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1157316824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    enableValidation = lib.mkEnableOption (
 > +      lib.mdDoc ''the validation of bootspec documents for each build.
 
-I can double check and get rid of it if it's the case.
+What are the consequences if this is turned of? Maybe we should enable it, if go is enable.
