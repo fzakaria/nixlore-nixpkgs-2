@@ -1,27 +1,26 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dec-decode: init at unstable-2022-12-24
-Date: Tue, 04 Apr 2023 13:57:04 +0000
-Message-ID: <224426.rc1157299333@nixpkgs.nixlore.dev>
-In-Reply-To: <224426.rc1156989083@nixpkgs.nixlore.dev>
-References: <224426@nixpkgs.nixlore.dev> <224426.rc1156989083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
+Date: Tue, 04 Apr 2023 14:08:08 +0000
+Message-ID: <224489.rc1157314855@nixpkgs.nixlore.dev>
+In-Reply-To: <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
+References: <224489@nixpkgs.nixlore.dev> <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224426#discussion_r1157299333
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1157314855
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dec-decode/default.nix b/pkgs/development/tools/dec-decode/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "6ee103c";
-> +    hash = "sha256-vOYKVl00oaXwp77pRLqUPnXQT5QuJfqnGGkQVBMq5W0=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-zGWRzw1KUmifIsTudlgoKCR3+K0FLehHRSB3lNX+OWY=";
-> +
-> +  meta = with lib; {
-> +    description = "nintendo wii iso.dec decoder";
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -79,9 +75,18 @@ let
+>  in
+>  {
+>    options.boot.bootspec = {
+> -    enable = lib.mkEnableOption (lib.mdDoc "Enable generation of RFC-0125 bootspec in $system/bootspec, e.g. /run/current-system/bootspec");
+> +    enable = lib.mkEnableOption (lib.mdDoc "the generation of RFC-0125 bootspec in $system/boot.json, e.g. /run/current-system/boot.json")
+> +      // { default = true; };
+> +    enableValidation = lib.mkEnableOption (
+> +      lib.mdDoc ''the validation of bootspec documents for each build.
 
-accepted
+Isn't this already mdDoc? I see no such workarounds for other mkEnableOption calls.
