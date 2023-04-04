@@ -1,49 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gmic: 3.2.2 -> 3.2.3
-Date: Tue, 04 Apr 2023 19:54:24 +0000
-Message-ID: <224695.patch.0e2649551adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cimg: 3.2.2 -> 3.2.3
+Date: Tue, 04 Apr 2023 19:54:25 +0000
+Message-ID: <224695.patch.1b7f8957982d@nixpkgs.nixlore.dev>
 In-Reply-To: <224695@nixpkgs.nixlore.dev>
 References: <224695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224695/commits/0e2649551adf3d89e8c7d21ed1316b1ba9ae8ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224695/commits/1b7f8957982dd0add3fc5e8f3e7930955969be13
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gmic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/cimg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index af3e31e37489..19b04054eedd 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
+index b0173d3fa8ae..f47bf7a36a24 100644
+--- a/pkgs/development/libraries/cimg/default.nix
++++ b/pkgs/development/libraries/cimg/default.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gmic";
+   pname = "cimg";
 -  version = "3.2.2";
 +  version = "3.2.3";
  
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "GreycLab";
-     repo = "gmic";
+     repo = "CImg";
      rev = "v.${version}";
--    hash = "sha256-XLDnIs7IRIhQtz+qgdNypJODk6WJRPQ2M6LU6DJ+T7I=";
-+    hash = "sha256-slEyZoYSNFrZ0d8a+mnJeqWQLqcJTPrkfpDpdag/vLA=";
+-    hash = "sha256-koXew0Lwb7wW8MQctTjxpo7TNVtrS5MzxQFfUS1gwZs=";
++    hash = "sha256-DFTqx4v3Hf2HyT02yBLo4n1yKPuPVz1oa2C5LsIeyCY=";
    };
  
-   # TODO: build this from source
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-   gmic_stdlib = fetchurl {
-     name = "gmic_stdlib.h";
-     url = "http://gmic.eu/gmic_stdlib${lib.replaceStrings ["."] [""] version}.h";
--    hash = "sha256-lABUPhwlzoRODX7z8arOEU0JJszcXREhZ20WRToKNY4=";
-+    hash = "sha256-ExMCxFkkctqrdSy5M/TXD5GBRmRA9YEdsYW8nWiTEYY=";
-   };
- 
-   nativeBuildInputs = [
+   outputs = [ "out" "doc" ];
