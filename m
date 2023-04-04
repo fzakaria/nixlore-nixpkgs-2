@@ -1,12 +1,12 @@
 From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] vimPlugins.coc-neosnippet: init at 1.2.2
-Date: Tue, 04 Apr 2023 16:57:02 +0000
-Message-ID: <224676.patch.ed058115a721@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] vimPlugins.coc-omni: init at 1.2.4
+Date: Tue, 04 Apr 2023 16:57:03 +0000
+Message-ID: <224676.patch.1581397afa9a@nixpkgs.nixlore.dev>
 In-Reply-To: <224676@nixpkgs.nixlore.dev>
 References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/ed058115a7218cb31c43cf3b73a8fe9ced6f1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/1581397afa9a3eaac809ede2482fcd50305c3857
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,48 +19,48 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8919c58d53ca..d3abf0fc7389 100644
+index d3abf0fc7389..cad9eb671336 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1499,6 +1499,7 @@ self: super: {
-       "coc-ltex"
+@@ -1500,6 +1500,7 @@ self: super: {
        "coc-markdownlint"
        "coc-metals"
-+      "coc-neosnippet"
+       "coc-neosnippet"
++      "coc-omni"
        "coc-pairs"
        "coc-prettier"
        "coc-pyright"
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 133de13bdc58..69fae5cde45a 100644
+index 69fae5cde45a..d40c142aea9f 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -78,6 +78,7 @@
- , "coc-ltex"
+@@ -79,6 +79,7 @@
  , "coc-markdownlint"
  , "coc-metals"
-+, "coc-neosnippet"
+ , "coc-neosnippet"
++, "coc-omni"
  , "coc-pairs"
  , "coc-prettier"
  , "coc-pyright"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 173d0c2da2b3..a5ff7f4daa95 100644
+index a5ff7f4daa95..a7762d58cba6 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -96318,6 +96318,24 @@ in
+@@ -96336,6 +96336,24 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
-+  coc-neosnippet = nodeEnv.buildNodePackage {
-+    name = "coc-neosnippet";
-+    packageName = "coc-neosnippet";
-+    version = "1.2.2";
++  coc-omni = nodeEnv.buildNodePackage {
++    name = "coc-omni";
++    packageName = "coc-omni";
++    version = "1.2.4";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/coc-neosnippet/-/coc-neosnippet-1.2.2.tgz";
-+      sha512 = "zsK3F4xewxGupHHtn25HsYN1Zu00a4nSfXr3mjoKinbFJAFrL4nVcQWZQueRiuq5GO4mwDC+aAwFrbw8wW0F5g==";
++      url = "https://registry.npmjs.org/coc-omni/-/coc-omni-1.2.4.tgz";
++      sha512 = "MZXSCv9Z3BoWJfy7Wjv8f2x33ryOEIqCB7zg2E+etRWKRrSRRDSNaRP5Y3oWIChISO/yItmnBfHSKeyaRrA28g==";
 +    };
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "neosnippet source for coc.nvim";
++      description = "omni source for coc.nvim";
 +      homepage = "https://github.com/neoclide/coc-sources#readme";
 +      license = "MIT";
 +    };
