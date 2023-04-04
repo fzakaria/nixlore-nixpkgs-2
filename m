@@ -1,40 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysdig: also update driver
-Date: Tue, 04 Apr 2023 19:14:47 +0000
-Message-ID: <224692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysdig: also update driver
+Date: Tue, 04 Apr 2023 19:14:48 +0000
+Message-ID: <224692.patch.e507ac4bdb0d@nixpkgs.nixlore.dev>
+In-Reply-To: <224692@nixpkgs.nixlore.dev>
+References: <224692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224692/commits/e507ac4bdb0d81711900f6c9eefa78ebc28327f4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currenty sysdig is broken because userspace and kernelspace version are not in sync.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224692
-base-commit: f877b4fa16722c50272545c59f23b6c44fa9797b
+ pkgs/os-specific/linux/sysdig/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index 70179065acc9..2157806e18dd 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -19,13 +19,8 @@ let
+   driver = fetchFromGitHub {
+     owner = "falcosecurity";
+     repo = "libs";
+-    rev = "3.0.1+driver";
+-    sha256 = "sha256-bK9wv17bVl93rOqw7JICnMOM0fDtPIErfMmUmNKOD5c=";
+-  };
+-  # Workaround for scap-driver compilation error on kernel 6.2: https://github.com/falcosecurity/libs/issues/918
+-  driverPatch = fetchpatch {
+-    url = "https://github.com/falcosecurity/libs/commit/b8ec3e8637c850066d01543616fe413e8deb9e1f.patch";
+-    hash = "sha256-s7iHbOjVqHSWRY4gktZldgrU5OClqRmbqmDtUgFIeh0=";
++    rev = libsRev;
++    sha256 = libsSha256;
+   };
+ 
+ in
+@@ -73,7 +68,6 @@ stdenv.mkDerivation rec {
+     chmod -R +w libs
+     cp -r ${driver} driver-src
+     chmod -R +w driver-src
+-    patch -p1 -d driver-src < ${driverPatch}
+     cmakeFlagsArray+=(
+       "-DFALCOSECURITY_LIBS_SOURCE_DIR=$(pwd)/libs"
+       "-DVALIJSON_INCLUDE=${valijson}/include"
