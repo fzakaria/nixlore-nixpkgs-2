@@ -1,34 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.44 -> 9.2.45
-Date: Tue, 04 Apr 2023 22:18:41 +0000
-Message-ID: <224716.c1496672851@nixpkgs.nixlore.dev>
-In-Reply-To: <224716@nixpkgs.nixlore.dev>
-References: <224716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] singularity-tools: refactor and add definition-based image buider
+Date: Tue, 04 Apr 2023 22:20:59 +0000
+Message-ID: <224636.rc1157824758@nixpkgs.nixlore.dev>
+In-Reply-To: <224636.rc1157132616@nixpkgs.nixlore.dev>
+References: <224636@nixpkgs.nixlore.dev> <224636.rc1157132616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224716#issuecomment-1496672851
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636#discussion_r1157824758
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -109,14 +82,280 @@ rec {
+> [...]
+> +  #   let
+> +  #     projectName = singularity.projectName or "singularity";
+> +  #     runAsRootFile = shellScript "run-as-root.sh" runAsRoot;
+> +  #     runScriptFile = shellScript "run-script.sh" runScript;
+> +  #     result = vmTools.runInLinuxVM (
+> +  #       runCommand "${projectName}-image-${name}.sif"
+> +  #         {
+> +  #           buildInputs = [ singularity e2fsprogs util-linux gawk ];
 
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python311Packages.ailment
-- python311Packages.angr
-- python311Packages.angrcli
-- python311Packages.angrop
-- python311Packages.archinfo
-- python311Packages.claripy
-- python311Packages.cle
-- python311Packages.pyvex
+It was used during disk image size calculations, but that was removed in a refactor and the dependency was overlooked.
