@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pritunl-client: 1.3.3477.58 -> 1.3.3484.2
-Date: Tue, 04 Apr 2023 05:52:54 +0000
-Message-ID: <224594.patch.6789f0bb62dd@nixpkgs.nixlore.dev>
-In-Reply-To: <224594@nixpkgs.nixlore.dev>
-References: <224594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 3.1.5 -> 4.0.0
+Date: Tue, 04 Apr 2023 05:54:49 +0000
+Message-ID: <224583.c1495391906@nixpkgs.nixlore.dev>
+In-Reply-To: <224583@nixpkgs.nixlore.dev>
+References: <224583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224594/commits/6789f0bb62dd744d456dbb47f2878b7d5e75a630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224583#issuecomment-1495391906
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pritunl-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 224583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/pritunl-client/default.nix b/pkgs/tools/networking/pritunl-client/default.nix
-index 5cf8ea3fe6fc..7e0399a89721 100644
---- a/pkgs/tools/networking/pritunl-client/default.nix
-+++ b/pkgs/tools/networking/pritunl-client/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pritunl-client";
--  version = "1.3.3477.58";
-+  version = "1.3.3484.2";
- 
-   src = fetchFromGitHub {
-     owner = "pritunl";
-     repo = "pritunl-client-electron";
-     rev = version;
--    sha256 = "sha256-XsYdmJINzeZgvofsKTG/4dXNv4r46FLkEmNGQki1tmU=";
-+    sha256 = "sha256-thIbw/Iek2vNNmkOBHrzEhTbaOm05CsbjqORQKC2jIs=";
-   };
- 
-   modRoot = "cli";
+  4 packages failed to build:
+
+- checkov
+- checkov.dist
+- pip-audit
+- pip-audit.dist
+
+  4 packages built:
+
+- python310Packages.cyclonedx-python-lib
+- python310Packages.cyclonedx-python-lib.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
