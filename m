@@ -1,27 +1,21 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
-Date: Tue, 04 Apr 2023 18:23:19 +0000
-Message-ID: <206949.rc1157615556@nixpkgs.nixlore.dev>
-In-Reply-To: <206949.rc1157297858@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev> <206949.rc1157297858@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 23:54:18 +0000
+Message-ID: <206949.r1371937045@nixpkgs.nixlore.dev>
+In-Reply-To: <206949@nixpkgs.nixlore.dev>
+References: <206949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#discussion_r1157615556
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#pullrequestreview-1371937045
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chicken/5/default.nix b/pkgs/development/compilers/chicken/5/default.nix
-> @@ -1,19 +1,39 @@
-> [...]
->  
-> -  self = {
-> +  self = with lib; {
->      pkgs = self;
->  
-> -    fetchegg = callPackage ./fetchegg { };
-> +    fetchegg = { name, version, sha256, ... }:
-> +      fetchzip {
+Approved.
 
-That worked well. It not uses `fetchurl`.
+LGTM. Thank you!
+
+I think we can merge it directly to `master` since it _just_ rebuild small packages.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
