@@ -1,36 +1,27 @@
-From: "ocfox" <i@ocfox.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-wakatime: fix build as vim plugin
-Date: Tue, 04 Apr 2023 08:33:45 +0000
-Message-ID: <224616.patch.1f874da97bae@nixpkgs.nixlore.dev>
-In-Reply-To: <224616@nixpkgs.nixlore.dev>
-References: <224616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.wakatime-fish: init at 0.0.3
+Date: Tue, 04 Apr 2023 08:34:16 +0000
+Message-ID: <224606.rc1156915454@nixpkgs.nixlore.dev>
+In-Reply-To: <224606.patch.32f10b45f845@nixpkgs.nixlore.dev>
+References: <224606@nixpkgs.nixlore.dev> <224606.patch.32f10b45f845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224616/commits/1f874da97bae36f8594f1a839cd265113d097de1
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224606#discussion_r1156915454
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/shells/fish/plugins/wakatime-fish.nix b/pkgs/shells/fish/plugins/wakatime-fish.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    owner = "ik11235";
+> +    repo = "wakatime.fish";
+> +    rev = "v${version}";
+> +    hash = "sha256-t0b8jvkNU7agF0A8YkwQ57qGGqcYJF7l9eNr12j2ZQ0=";
+> +  };
+> +
+> +  buildInputs = [
+> +    wakatime
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 579d01558dda..e6646d8c20c1 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1354,6 +1354,13 @@ self: super: {
- 
-   vim-wakatime = super.vim-wakatime.overrideAttrs (old: {
-     buildInputs = [ python3 ];
-+    patchPhase = ''
-+      substituteInPlace plugin/wakatime.vim \
-+        --replace 'autocmd BufEnter,VimEnter' \
-+                  'autocmd VimEnter' \
-+        --replace 'autocmd CursorMoved,CursorMovedI' \
-+                  'autocmd CursorMoved,CursorMovedI,BufEnter'
-+    '';
-   });
- 
-   vim-xdebug = super.vim-xdebug.overrideAttrs (old: {
+Looking at other plugins (including zsh), it seems that we should not add the external command to `buildInputs`.
