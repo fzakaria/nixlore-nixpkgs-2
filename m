@@ -1,39 +1,69 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.wakatime-fish: init at 0.0.3
-Date: Tue, 04 Apr 2023 07:23:43 +0000
-Message-ID: <224606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.wakatime-fish: init at 0.0.3
+Date: Tue, 04 Apr 2023 07:23:44 +0000
+Message-ID: <224606.patch.32f10b45f845@nixpkgs.nixlore.dev>
+In-Reply-To: <224606@nixpkgs.nixlore.dev>
+References: <224606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224606/commits/32f10b45f8458a495a5d96a7c3f06fc3a02d1fa7
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/ik11235/wakatime.fish
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224606
-base-commit: 0d5c1ac149a5c16e0b6eb415638c5f54adef7753
+ pkgs/shells/fish/plugins/default.nix       |  2 ++
+ pkgs/shells/fish/plugins/wakatime-fish.nix | 30 ++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/wakatime-fish.nix
+
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index dbac3e30e34a..e6b7db5966a8 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -50,6 +50,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   tide = callPackage ./tide.nix { };
+ 
++  wakatime-fish = callPackage ./wakatime-fish.nix { };
++
+   z = callPackage ./z.nix { };
+ } // lib.optionalAttrs config.allowAliases {
+   autopair-fish = self.autopair; # Added 2023-03-10
+diff --git a/pkgs/shells/fish/plugins/wakatime-fish.nix b/pkgs/shells/fish/plugins/wakatime-fish.nix
+new file mode 100644
+index 000000000000..3bd6585d19ca
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/wakatime-fish.nix
+@@ -0,0 +1,30 @@
++{ lib
++, wakatime
++, buildFishPlugin
++, fetchFromGitHub
++}:
++
++buildFishPlugin rec {
++  pname = "wakatime-fish";
++  version = "0.0.3";
++
++  src = fetchFromGitHub {
++    owner = "ik11235";
++    repo = "wakatime.fish";
++    rev = "v${version}";
++    hash = "sha256-t0b8jvkNU7agF0A8YkwQ57qGGqcYJF7l9eNr12j2ZQ0=";
++  };
++
++  preFixup = ''
++    substituteInPlace $out/share/fish/vendor_conf.d/wakatime.fish \
++      --replace "if type -p wakatime" "if type -p ${lib.getExe wakatime}" \
++      --replace "(type -p wakatime)" "${lib.getExe wakatime}"
++  '';
++
++  meta = with lib; {
++    description = "A fish plugin for wakatime";
++    homepage = "https://github.com/ik11235/wakatime.fish";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ocfox ];
++  };
++}
