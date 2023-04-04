@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wpsoffice: mark meta.sourceProvenance
-Date: Tue, 04 Apr 2023 01:40:33 +0000
-Message-ID: <224450.r1370042326@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 01:40:41 +0000
+Message-ID: <224450.merged.1680572441@nixpkgs.nixlore.dev>
 In-Reply-To: <224450@nixpkgs.nixlore.dev>
 References: <224450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224450#pullrequestreview-1370042326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224450
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 8bdead55075dbfe3403d5aa71113e11885c98dff.
