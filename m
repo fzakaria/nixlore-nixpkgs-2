@@ -1,17 +1,20 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
-Date: Tue, 04 Apr 2023 05:13:23 +0000
-Message-ID: <220515.c1495355451@nixpkgs.nixlore.dev>
-In-Reply-To: <220515@nixpkgs.nixlore.dev>
-References: <220515@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: microsoft-edge-dev
+Date: Tue, 04 Apr 2023 09:45:42 +0000
+Message-ID: <220274.c1495667515@nixpkgs.nixlore.dev>
+In-Reply-To: <220274@nixpkgs.nixlore.dev>
+References: <220274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515#issuecomment-1495355451
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220274#issuecomment-1495667515
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good- maybe rebase the last two commits together?
+works on latest master 730ac7ea629adb499c37a472ce404d7d96193345
 
-Adding some package or module and adding someone as a maintainer to the huge list should always be individual commits, to allow for individual revert.
+```
+nix-build -A microsoft-edge-dev
+/nix/store/7yyqy0mk40m9g2ffck3dz05kr3mx9s75-microsoft-edge-dev-113.0.1741.1
+```
