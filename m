@@ -1,54 +1,39 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fishPlugins.forgit: unstable-2022-10-14 -> 23.04.0
-Date: Tue, 04 Apr 2023 13:19:46 +0000
-Message-ID: <224652.patch.4ba49ea2b8ab@nixpkgs.nixlore.dev>
-In-Reply-To: <224652@nixpkgs.nixlore.dev>
-References: <224652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.8.6 -> 0.8.7
+Date: Tue, 04 Apr 2023 13:21:49 +0000
+Message-ID: <224653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224652/commits/4ba49ea2b8abb80fd4ee28f169a0d829f9036fa7
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224653
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wfxr/forgit/compare/2872548075e63bc83a0b960e2813b16571998563...23.04.0
----
- pkgs/shells/fish/plugins/forgit.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
-index 3c746c6fd612..80a40aff0e99 100644
---- a/pkgs/shells/fish/plugins/forgit.nix
-+++ b/pkgs/shells/fish/plugins/forgit.nix
-@@ -1,22 +1,20 @@
--{ lib, buildFishPlugin, fetchFromGitHub, git, fzf }:
-+{ lib, buildFishPlugin, fetchFromGitHub }:
- 
- buildFishPlugin rec {
-   pname = "forgit";
--  version = "unstable-2022-10-14";
--
--  preFixup = ''
--    substituteInPlace $out/share/fish/vendor_conf.d/forgit.plugin.fish \
--      --replace "fzf " "${fzf}/bin/fzf " \
--      --replace "git " "${git}/bin/git "
--  '';
-+  version = "23.04.0";
- 
-   src = fetchFromGitHub {
-     owner = "wfxr";
-     repo = "forgit";
--    rev = "2872548075e63bc83a0b960e2813b16571998563";
--    sha256 = "sha256-NKL4c4k9Nath8NQ3sWUTGUzp517jRX4v0qVaKMJSMrw=";
-+    rev = version;
-+    sha256 = "sha256-3lvYIuzuJw0CQlaAQG6hAyfUgSXM+3BOmKRVDNFUN/U=";
-   };
- 
-+  postInstall = ''
-+    cp -r bin $out/share/fish/vendor_conf.d/
-+  '';
-+
-   meta = with lib; {
-     description = "A utility tool powered by fzf for using git interactively.";
-     homepage = "https://github.com/wfxr/forgit";
+https://github.com/azdavis/millet/raw/v0.8.7/docs/CHANGELOG.md
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224653
+base-commit: 328636cafa83bcdf08b2a4f4e6b7fbcbe4ec56b3
