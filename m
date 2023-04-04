@@ -1,40 +1,77 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.picobox: 2.2.0 -> 3.0.0
-Date: Tue, 04 Apr 2023 14:46:25 +0000
-Message-ID: <224665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.picobox: 2.2.0 -> 3.0.0
+Date: Tue, 04 Apr 2023 14:46:26 +0000
+Message-ID: <224665.patch.d273fa8bb6e9@nixpkgs.nixlore.dev>
+In-Reply-To: <224665@nixpkgs.nixlore.dev>
+References: <224665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224665/commits/d273fa8bb6e90fe98deb10323a909b7fcb9e5d78
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This brings python 3.11 support. Upstream also switched to pyproject and hatch, which still needs SETUPTOOLS_SCM_PRETEND_VERSION to be set.
+This brings python 3.11 support. Upstream also switched to pyproject and
+hatch, which still needs SETUPTOOLS_SCM_PRETEND_VERSION to be set.
 
 New release was reported in https://github.com/ikalnytskyi/picobox/issues/55
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224665
-base-commit: ee44e9084e914c917e04d112f863b119f68e347c
+ .../python-modules/picobox/default.nix        | 26 ++++++-------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/picobox/default.nix b/pkgs/development/python-modules/picobox/default.nix
+index de0bdb14725b..176c86e84f07 100644
+--- a/pkgs/development/python-modules/picobox/default.nix
++++ b/pkgs/development/python-modules/picobox/default.nix
+@@ -3,15 +3,17 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , flask
++, hatchling
++, hatch-vcs
+ , isPy27
+ , pytestCheckHook
+-, pythonAtLeast
+-, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "picobox";
+-  version = "2.2.0";
++  version = "3.0.0";
++
++  format = "pyproject";
+ 
+   disabled = isPy27;
+ 
+@@ -19,26 +21,14 @@ buildPythonPackage rec {
+     owner = "ikalnytskyi";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-B2A8GMhBFU/mb/JiiqtP+HvpPj5FYwaYO3gQN2QI6z0=";
++    hash = "sha256-LQiSurL+eFRJ9iQheoo66o44BlfBtAatk8deuMFROcc=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # already in master, but no new release yet.
+-      # https://github.com/ikalnytskyi/picobox/issues/55
+-      url = "https://github.com/ikalnytskyi/picobox/commit/1fcc4a0c26a7cd50ee3ef6694139177b5dfb2be0.patch";
+-      hash = "sha256-/NIEzTFlZ5wG7jHT/YdySYoxT/UhSk29Up9/VqjG/jg=";
+-      includes = [
+-        "tests/test_box.py"
+-        "tests/test_stack.py"
+-      ];
+-    })
+-  ];
+-
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+-    setuptools-scm
++    hatchling
++    hatch-vcs
+   ];
+ 
+   nativeCheckInputs = [
