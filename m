@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-gvm: 23.2.0 -> 23.4.0
-Date: Tue, 04 Apr 2023 06:56:53 +0000
-Message-ID: <224509.c1495445208@nixpkgs.nixlore.dev>
-In-Reply-To: <224509@nixpkgs.nixlore.dev>
-References: <224509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Tue, 04 Apr 2023 06:57:17 +0000
+Message-ID: <224090.c1495445653@nixpkgs.nixlore.dev>
+In-Reply-To: <224090@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224509#issuecomment-1495445208
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1495445653
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python310Packages.gvm-tools)
-- gvm-tools.dist (python310Packages.gvm-tools.dist)
-- python310Packages.python-gvm
-- python310Packages.python-gvm.dist
-- python311Packages.gvm-tools
-- python311Packages.gvm-tools.dist
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
+Please try `flutter build linux`. AndroidSDK and gradle stuff is not included in this derivation by intent, as it would make the size huge (like 4GB)
