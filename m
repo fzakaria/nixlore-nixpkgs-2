@@ -1,23 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Tue, 04 Apr 2023 14:53:58 +0000
-Message-ID: <222273.rc1157379744@nixpkgs.nixlore.dev>
-In-Reply-To: <222273@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 14:55:31 +0000
+Message-ID: <222273.rc1157382890@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1156506569@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1156506569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1157379744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1157382890
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -204,6 +204,7 @@ backendStdenv.mkDerivation rec {
->  
->        mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
->        mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
-> +      rm $out/host-linux-x64/libstdc++.so*
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,242 @@
+> [...]
+> +
+> +  # CMake is run by setup.py instead
+> +  dontUseCmakeConfigure = true;
+> +  cmakeFlags = [
+> +    "-DMLIR_DIR=${llvmPackages.mlir}/lib/cmake/mlir"
+> +
+> +    # TODO: Probably redundant
+> +    "-DLLVM_BUILD_LLVM_DYLIB=ON"
 
-Hotfix for the regression. Otherwise we can't check if torch 2.0.0 works.
-This is very ad hoc and it's OK, we'll keep an [open issue](https://github.com/NixOS/nixpkgs/issues/224646) to track a proper solution that we can ship later
+I deleted this line, it still works w/o it
