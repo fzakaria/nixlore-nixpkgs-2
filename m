@@ -1,15 +1,15 @@
-From: "developer-guy" <developer-guy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syft: 0.75.0 -> 0.76.1
-Date: Tue, 04 Apr 2023 11:47:52 +0000
-Message-ID: <224615.c1495833848@nixpkgs.nixlore.dev>
-In-Reply-To: <224615@nixpkgs.nixlore.dev>
-References: <224615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 7.0.1 -> 7.1.0
+Date: Tue, 04 Apr 2023 11:48:10 +0000
+Message-ID: <224614.merged.1680608890@nixpkgs.nixlore.dev>
+In-Reply-To: <224614@nixpkgs.nixlore.dev>
+References: <224614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224615#issuecomment-1495833848
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224614
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-an alternative approach is using `lib.fakeSha256`
+Merged into staging as 2468f4a4285b7c13c8efaf287917bcfcb51d9a34.
