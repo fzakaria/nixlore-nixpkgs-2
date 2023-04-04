@@ -1,15 +1,15 @@
-From: "shanemikel" <shanemikel@users.noreply.github.com>
+From: "adrosa" <adrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove self from maintainer-list.nix
-Date: Tue, 04 Apr 2023 00:23:30 +0000
-Message-ID: <223527.c1495166394@nixpkgs.nixlore.dev>
-In-Reply-To: <223527@nixpkgs.nixlore.dev>
-References: <223527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-{docker,podman}: update
+Date: Tue, 04 Apr 2023 03:02:46 +0000
+Message-ID: <223213.c1495276393@nixpkgs.nixlore.dev>
+In-Reply-To: <223213@nixpkgs.nixlore.dev>
+References: <223213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223527#issuecomment-1495166394
-X-GitHub-Login: shanemikel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223213#issuecomment-1495276393
+X-GitHub-Login: adrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be OK now @bjornfor
+:+1: does this fix the `/usr/bin/nvidia-container-runtime-hook` issue?
