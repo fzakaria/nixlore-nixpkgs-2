@@ -1,22 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.16 -> 3.28.5
-Date: Tue, 04 Apr 2023 18:02:22 +0000
-Message-ID: <224648.rc1157594710@nixpkgs.nixlore.dev>
-In-Reply-To: <224648.patch.2f27b9cb0ced@nixpkgs.nixlore.dev>
-References: <224648@nixpkgs.nixlore.dev> <224648.patch.2f27b9cb0ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] WIP: python3Packages.load_libstdcxx: init at 0.0.1
+Date: Tue, 04 Apr 2023 18:04:37 +0000
+Message-ID: <224686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224648#discussion_r1157594710
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224686
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
-> @@ -18,6 +18,7 @@ in symlinkJoin rec {
->    pythonInputs = qgis-ltr-unwrapped.pythonBuildInputs ++ (extraPythonPackages qgis-ltr-unwrapped.py.pkgs);
->  
->    postBuild = ''
-> +    # unpackPhase
+###### Description of changes
 
-What it is for?
+A helper for verifying that python packages built with a non-standard stdenv (e.g. cuda-enabled packages overriding the stdenv to satisfy nvcc) do not cause libstdc++ mismatch errors at runtime. Just append this module to `pythonImportsCheck`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224686
+base-commit: a3cff1f0527ba7a5be7ac7a802002c3dab267a94
