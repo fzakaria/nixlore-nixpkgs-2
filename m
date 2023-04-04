@@ -1,142 +1,36 @@
 From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/kafka: test KRaft mode
-Date: Tue, 04 Apr 2023 07:48:58 +0000
-Message-ID: <224611.patch.56973b2dd196@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/apache-kafka: release notes
+Date: Tue, 04 Apr 2023 07:48:59 +0000
+Message-ID: <224611.patch.72d85cd36c95@nixpkgs.nixlore.dev>
 In-Reply-To: <224611@nixpkgs.nixlore.dev>
 References: <224611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611/commits/56973b2dd19614f868666252aa3c7acd186cb82f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611/commits/72d85cd36c95005bbb4b9b08eb557f9f30d049b1
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kafka.nix | 87 ++++++++++++++++++++++++++++++-------------
- 1 file changed, 61 insertions(+), 26 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
-index 8635cbd3ff63..f4f9827ab7b5 100644
---- a/nixos/tests/kafka.nix
-+++ b/nixos/tests/kafka.nix
-@@ -6,13 +6,62 @@
- with pkgs.lib;
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index e2853569423d..d3e49e10075b 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -310,6 +310,13 @@
  
- let
--  makeKafkaTest = name: kafkaPackage: (import ./make-test-python.nix ({
-+  makeKafkaTest = name: { kafkaPackage, mode ? "zookeeper" }: (import ./make-test-python.nix ({
-     inherit name;
-     meta = with pkgs.lib.maintainers; {
-       maintainers = [ nequissimus ];
-     };
+ - The binary of the package `cloud-sql-proxy` has changed from `cloud_sql_proxy` to `cloud-sql-proxy`.
  
-     nodes = {
-+      kafka = { ... }: {
-+        services.apache-kafka = mkMerge [
-+          ({
-+            enable = true;
-+            package = kafkaPackage;
-+            settings = {
-+              "offsets.topic.replication.factor" = 1;
-+              "log.dirs" = [
-+                "/var/lib/kafka/logdir1"
-+                "/var/lib/kafka/logdir2"
-+              ];
-+            };
-+          })
-+          (mkIf (mode == "zookeeper") {
-+            settings = {
-+              "zookeeper.session.timeout.ms" = 600000;
-+              "zookeeper.connect" = [ "zookeeper1:2181" ];
-+            };
-+          })
-+          (mkIf (mode == "kraft") {
-+            clusterId = "ak2fIHr4S8WWarOF_ODD0g";
-+            formatLogDirs = true;
-+            settings = {
-+              "node.id" = 1;
-+              "process.roles" = [
-+                "broker"
-+                "controller"
-+              ];
-+              "listeners" = [
-+                "PLAINTEXT://:9092"
-+                "CONTROLLER://:9093"
-+              ];
-+              "listener.security.protocol.map" = [
-+                "PLAINTEXT:PLAINTEXT"
-+                "CONTROLLER:PLAINTEXT"
-+              ];
-+              "controller.quorum.voters" = [
-+                "1@kafka:9093"
-+              ];
-+              "controller.listener.names" = [ "CONTROLLER" ];
-+            };
-+          })
-+        ];
++- The module `services.apache-kafka` was largely rewritten and has certain breaking changes. To be precise, this means that the following things have changed:
 +
-+        networking.firewall.allowedTCPPorts = [ 9092 9093 ];
-+        # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
-+        virtualisation.memorySize = 2047;
-+      };
-+    } // optionalAttrs (mode == "zookeeper") {
-       zookeeper1 = { ... }: {
-         services.zookeeper = {
-           enable = true;
-@@ -20,31 +69,16 @@ let
++  - Most settings have been migrated to [services.apache-kafka.settings](#opt-services.apache-kafka.settings).
++    - Care must be taken when adapting an existing cluster to these changes, see [](#module-services-apache-kafka-migrating-to-settings).
++  - By virtue of being less opinionated, it is now possible to use the module to run Apache Kafka in KRaft mode instead of Zookeeper mode.
++    - [A few options](#module-services-apache-kafka-kraft) have been added to assist in this mode.
++
+ - Garage has been upgraded to 0.9.x. `services.garage.package` now needs to be explicitly set, so version upgrades can be done in a controlled fashion. For this, we expose `garage_x_y` attributes which can be set here.
  
-         networking.firewall.allowedTCPPorts = [ 2181 ];
-       };
--      kafka = { ... }: {
--        services.apache-kafka = {
--          enable = true;
--          settings = {
--            "offsets.topic.replication.factor" = 1;
--            "zookeeper.session.timeout.ms" = 600000;
--            "zookeeper.connect" = [ "zookeeper1:2181" ];
--            "log.dirs" = [ "/tmp/apache-kafka" ];
--          };
--
--          package = kafkaPackage;
--        };
--
--        networking.firewall.allowedTCPPorts = [ 9092 ];
--        # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
--        virtualisation.memorySize = 2047;
--      };
-     };
- 
-     testScript = ''
-       start_all()
- 
-+      ${optionalString (mode == "zookeeper") ''
-       zookeeper1.wait_for_unit("default.target")
-       zookeeper1.wait_for_unit("zookeeper.service")
-       zookeeper1.wait_for_open_port(2181)
-+      ''}
- 
-       kafka.wait_for_unit("default.target")
-       kafka.wait_for_unit("apache-kafka.service")
-@@ -69,12 +103,13 @@ let
-   }) { inherit system; });
- 
- in with pkgs; {
--  kafka_2_8  = makeKafkaTest "kafka_2_8"  apacheKafka_2_8;
--  kafka_3_0  = makeKafkaTest "kafka_3_0"  apacheKafka_3_0;
--  kafka_3_1  = makeKafkaTest "kafka_3_1"  apacheKafka_3_1;
--  kafka_3_2  = makeKafkaTest "kafka_3_2"  apacheKafka_3_2;
--  kafka_3_3  = makeKafkaTest "kafka_3_3"  apacheKafka_3_3;
--  kafka_3_4  = makeKafkaTest "kafka_3_4"  apacheKafka_3_4;
--  kafka_3_5  = makeKafkaTest "kafka_3_5"  apacheKafka_3_5;
--  kafka  = makeKafkaTest "kafka"  apacheKafka;
-+  kafka_2_8 = makeKafkaTest "kafka_2_8" { kafkaPackage = apacheKafka_2_8; };
-+  kafka_3_0 = makeKafkaTest "kafka_3_0" { kafkaPackage = apacheKafka_3_0; };
-+  kafka_3_1 = makeKafkaTest "kafka_3_1" { kafkaPackage = apacheKafka_3_1; };
-+  kafka_3_2 = makeKafkaTest "kafka_3_2" { kafkaPackage = apacheKafka_3_2; };
-+  kafka_3_3 = makeKafkaTest "kafka_3_3" { kafkaPackage = apacheKafka_3_3; };
-+  kafka_3_4 = makeKafkaTest "kafka_3_4" { kafkaPackage = apacheKafka_3_4; };
-+  kafka_3_5 = makeKafkaTest "kafka_3_5" { kafkaPackage = apacheKafka_3_5; };
-+  kafka = makeKafkaTest "kafka" { kafkaPackage = apacheKafka; };
-+  kafka_kraft = makeKafkaTest "kafka_kraft" { kafkaPackage = apacheKafka; mode = "kraft"; };
- }
+ - `voms` and `xrootd` now moves the `$out/etc` content to the `$etc` output instead of `$out/etc.orig`, when input argument `externalEtc` is not `null`.
