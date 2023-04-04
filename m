@@ -1,27 +1,27 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Tue, 04 Apr 2023 23:07:33 +0000
-Message-ID: <222254.rc1157850612@nixpkgs.nixlore.dev>
-In-Reply-To: <222254.rc1152340147@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev> <222254.rc1152340147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meraki: init at 1.30.0
+Date: Tue, 04 Apr 2023 23:18:14 +0000
+Message-ID: <222268.rc1157855744@nixpkgs.nixlore.dev>
+In-Reply-To: <222268.patch.c15de9948fa6@nixpkgs.nixlore.dev>
+References: <222268@nixpkgs.nixlore.dev> <222268.patch.c15de9948fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1157850612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268#discussion_r1157855744
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    pname = "gnome_extensions_cli";
-> +    inherit version;
-> +    hash = "sha256-4eRVmG5lqK8ql9WpvXsf18znOt7kDSnpQnLfy73doy4=";
+> +    hash = "sha256-s26xGwWSWB+qpOTUe8IYo53ywYOaaUWjDznFqpmRlak=";
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    poetry-core
-> +  ];
+> +  propagatedBuildInputs = [
+> +    aiohttp
+> +    requests
+> +    setuptools
+> +  ] ++ typer.optional-dependencies.all;
 
-Oh it's probably because you are fetching from PyPI instead of from GitHub. PyPI tarballs are often missing tests if they are separate from the package folders. If this doesn't get tests, it's not that big of a deal though (just always nice to have of course)
+The only dependencies I see actually referenced as required at runtime by `setup.py` are `aiohttp` and `requests`. Does this really need `setuptools` in `propagatedBuildInputs` and does it need the `typer` deps at all? (I don't see them referenced even in the development `requirements.txt` file in their repo)
