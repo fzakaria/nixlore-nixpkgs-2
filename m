@@ -1,92 +1,27 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: allow arbitrary parameters in upstream servers
-Date: Tue, 04 Apr 2023 18:17:37 +0000
-Message-ID: <224688.patch.2809915f19bd@nixpkgs.nixlore.dev>
-In-Reply-To: <224688@nixpkgs.nixlore.dev>
-References: <224688@nixpkgs.nixlore.dev>
+Subject: python3Packages.torchWithRocm: 2.0.0 unnecessarily requires unfree dependencies
+Date: Tue, 04 Apr 2023 18:17:53 +0000
+Message-ID: <224689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688/commits/2809915f19bd120f840bea27fbf915a546c08878
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224689
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `freeformType` to `services.nginx.upstreams.<name>.servers` to
-allow setting arbitrary parameters.
----
- .../services/web-servers/nginx/default.nix    | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index f36fe2a4f4f4..f5fa2ef5f866 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -113,10 +113,15 @@ let
-     ]};
-   '') (filterAttrs (name: conf: conf.enable) cfg.proxyCachePath));
- 
-+  toUpstreamParameter = key: value:
-+    if builtins.isBool value
-+    then lib.optionalString value key
-+    else "${key}=${toString value}";
-+
-   upstreamConfig = toString (flip mapAttrsToList cfg.upstreams (name: upstream: ''
-     upstream ${name} {
-       ${toString (flip mapAttrsToList upstream.servers (name: server: ''
--        server ${name} ${optionalString server.backup "backup"};
-+        server ${name} ${concatStringsSep " " (mapAttrsToList toUpstreamParameter server)};
-       ''))}
-       ${upstream.extraConfig}
-     }
-@@ -922,6 +927,7 @@ in
-           options = {
-             servers = mkOption {
-               type = types.attrsOf (types.submodule {
-+                freeformType = types.attrsOf (types.oneOf [ types.bool types.int types.str ]);
-                 options = {
-                   backup = mkOption {
-                     type = types.bool;
-@@ -935,9 +941,11 @@ in
-               });
-               description = lib.mdDoc ''
-                 Defines the address and other parameters of the upstream servers.
-+                See [the documentation](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#server)
-+                for the available parameters.
-               '';
-               default = {};
--              example = { "127.0.0.1:8000" = {}; };
-+              example = lib.literalMD "see [](#opt-services.nginx.upstreams)";
-             };
-             extraConfig = mkOption {
-               type = types.lines;
-@@ -952,14 +960,23 @@ in
-           Defines a group of servers to use as proxy target.
-         '';
-         default = {};
--        example = literalExpression ''
--          "backend_server" = {
--            servers = { "127.0.0.1:8000" = {}; };
--            extraConfig = ''''
-+        example = {
-+          "backend" = {
-+            servers = {
-+              "backend1.example.com:8080" = { weight = 5; };
-+              "backend2.example.com" = { max_fails = 3; fail_timeout = "30s"; };
-+              "backend3.example.com" = {};
-+              "backup1.example.com" = { backup = true; };
-+              "backup2.example.com" = { backup = true; };
-+            };
-+            extraConfig = ''
-               keepalive 16;
--            '''';
-+            '';
-           };
--        '';
-+          "memcached" = {
-+            servers."unix:/run//memcached/memcached.sock" = {};
-+          };
-+        };
-       };
- 
-       virtualHosts = mkOption {
+Once we [update `python3Packages.torch` to `2.X.X`](https://github.com/NixOS/nixpkgs/pull/222273), its `torchWithRocm` variation will depend on `cudaPacakges.cuda_nvcc` (through `python3Packages.openai-triton`), which is unfree. This means hydra won't be building and caching `torchWithRocm`.
+
+Upstream enforces that there be a copy of `bin/ptxas` (from `cuda_nvcc`):
+- https://github.com/pytorch/pytorch/blob/558e5a240e0c2a5e9a0d5350fe6c25b029efca6a/setup.py#L931
+- https://github.com/openai/triton/blob/01a93185a1105cf4b3ab504ec385ff3585160932/python/setup.py#L211
+
+However, they do not actually use it except for cuda support (obviosuly).
+We should patch around this to re-enable caching, and we should work with upstream to make the dependency optional in the first place
+
+CC @NixOS/rocm-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224689
