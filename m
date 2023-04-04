@@ -1,17 +1,30 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: 8.65.0 -> 8.67.1
-Date: Tue, 04 Apr 2023 17:05:55 +0000
-Message-ID: <224618.r1371421763@nixpkgs.nixlore.dev>
-In-Reply-To: <224618@nixpkgs.nixlore.dev>
-References: <224618@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_organicmaps_2023.03.05-5_=E2=86=92_2023.04.02-7?=
+Date: Tue, 04 Apr 2023 17:07:11 +0000
+Message-ID: <224678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224618#pullrequestreview-1371421763
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224678
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: organicmaps
+- Latest released version: 2023.04.02-7
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+- Current version on the unstable channel: 2023.03.05-5
+- Current version on the stable/release channel: 2023.01.25-3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+ @fgaz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224678
