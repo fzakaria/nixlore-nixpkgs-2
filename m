@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bom: 0.4.1 --> 0.5.1
-Date: Tue, 04 Apr 2023 06:24:50 +0000
-Message-ID: <224534.rc1156784447@nixpkgs.nixlore.dev>
-In-Reply-To: <224534.patch.9a7b9af393a2@nixpkgs.nixlore.dev>
-References: <224534@nixpkgs.nixlore.dev> <224534.patch.9a7b9af393a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anki-bin: add commandLineArgs to package arguments
+Date: Tue, 04 Apr 2023 06:26:59 +0000
+Message-ID: <224124.merged.1680589619@nixpkgs.nixlore.dev>
+In-Reply-To: <224124@nixpkgs.nixlore.dev>
+References: <224124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224534#discussion_r1156784447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224124
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
-> @@ -6,7 +6,7 @@
->  
->  buildGoModule rec {
->    pname = "bom";
-> -  version = "0.4.1";
-> +  version = "0.5.1";
-
-No hash change for an update? That's strange.
+Merged into master as 28bd70b571a1fbb1bcb5b6e8cf1c7a793dc1213e.
