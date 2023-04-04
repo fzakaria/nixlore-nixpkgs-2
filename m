@@ -1,43 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.docformatter: 1.5.1 -> 1.6.0
-Date: Tue, 04 Apr 2023 02:58:39 +0000
-Message-ID: <224573.patch.2bc77b3add6f@nixpkgs.nixlore.dev>
-In-Reply-To: <224573@nixpkgs.nixlore.dev>
-References: <224573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-04-04
+Date: Tue, 04 Apr 2023 03:12:55 +0000
+Message-ID: <224574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224573/commits/2bc77b3add6f99692003b57e439bf2149d1e3518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224574
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/docformatter/compare/refs/tags/v1.5.1...v1.6.0
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Changelog: https://github.com/PyCQA/docformatter/blob/refs/tags/v1.6.0/CHANGELOG.md
+https://github.com/NixOS/nixpkgs/actions/runs/4603520824
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
 ---
- pkgs/development/python-modules/docformatter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-index 0eb7506a2ce1..2415a0a528f6 100644
---- a/pkgs/development/python-modules/docformatter/default.nix
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "docformatter";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-r+8FOl9Rrfi3V8f8wD41bRsaqDb+UrOBWuR3goK43xY=";
-+    hash = "sha256-CzfJk8EkUKPGIJwaDC/IT4CDCJpQI7XEZFnH+RahURI=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/224574
+base-commit: b01f185e4866de7c5b5a82f833ca9ea3c3f72fc4
