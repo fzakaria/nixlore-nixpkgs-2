@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dec-decode: init at unstable-2022-12-24
-Date: Tue, 04 Apr 2023 09:35:54 +0000
-Message-ID: <224426.rc1156989083@nixpkgs.nixlore.dev>
-In-Reply-To: <224426.patch.3b279c6c1871@nixpkgs.nixlore.dev>
-References: <224426@nixpkgs.nixlore.dev> <224426.patch.3b279c6c1871@nixpkgs.nixlore.dev>
+Subject: Re: Support building `osrm-backend` on macOS
+Date: Tue, 04 Apr 2023 09:37:33 +0000
+Message-ID: <224535.c1495656556@nixpkgs.nixlore.dev>
+In-Reply-To: <224535@nixpkgs.nixlore.dev>
+References: <224535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224426#discussion_r1156989083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224535#issuecomment-1495656556
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dec-decode/default.nix b/pkgs/development/tools/dec-decode/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "6ee103c";
-> +    hash = "sha256-vOYKVl00oaXwp77pRLqUPnXQT5QuJfqnGGkQVBMq5W0=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-zGWRzw1KUmifIsTudlgoKCR3+K0FLehHRSB3lNX+OWY=";
-> +
-> +  meta = with lib; {
-> +    description = "nintendo wii iso.dec decoder";
-
-```suggestion
-    description = "Nintendo Wii iso.dec decoder";
-```
+Looks like you are on a good path. Unfortunately I have no access to Apple hardware at all, but would be happy to merge a PR.
