@@ -1,23 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bom: 0.4.1 --> 0.5.1
-Date: Tue, 04 Apr 2023 07:32:07 +0000
-Message-ID: <224534.rc1156844508@nixpkgs.nixlore.dev>
-In-Reply-To: <224534.rc1156784447@nixpkgs.nixlore.dev>
-References: <224534@nixpkgs.nixlore.dev> <224534.rc1156784447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.peaqevcore: 13.4.14 -> 13.4.15
+Date: Tue, 04 Apr 2023 07:38:44 +0000
+Message-ID: <224502.c1495494222@nixpkgs.nixlore.dev>
+In-Reply-To: <224502@nixpkgs.nixlore.dev>
+References: <224502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224534#discussion_r1156844508
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224502#issuecomment-1495494222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
-> @@ -6,7 +6,7 @@
->  
->  buildGoModule rec {
->    pname = "bom";
-> -  version = "0.4.1";
-> +  version = "0.5.1";
+Result of `nixpkgs-review pr 224502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I simply remove the old hash and `nix-build`.
+  4 packages built:
+
+- python310Packages.peaqevcore
+- python310Packages.peaqevcore.dist
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist
