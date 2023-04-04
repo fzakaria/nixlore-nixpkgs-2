@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bind: remove hard-coded `allow-query` config setting
-Date: Mon, 03 Apr 2023 21:52:53 +0000
-Message-ID: <221108.c1495034499@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 05:31:54 +0000
+Message-ID: <221108.c1495369790@nixpkgs.nixlore.dev>
 In-Reply-To: <221108@nixpkgs.nixlore.dev>
 References: <221108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1495034499
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1495369790
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically this is a breaking change (I relied on this in a testing environment without knowing of this detail) and only found out because I looked through the git history, so I think this should have an entry in the release notes.
+> Technically this is a breaking change.
 
-cc @NixOS/nixos-release-managers
+Why do you think it is? The PR doesn't actually change anything. It just opens the door for users to make a change by specifying allow-query themselves.
