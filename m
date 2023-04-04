@@ -1,25 +1,27 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Tue, 04 Apr 2023 13:33:03 +0000
-Message-ID: <224366.rc1157264983@nixpkgs.nixlore.dev>
-In-Reply-To: <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev> <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: 2023-03-11 -> 2023-04-03
+Date: Tue, 04 Apr 2023 13:33:24 +0000
+Message-ID: <224522.rc1157265410@nixpkgs.nixlore.dev>
+In-Reply-To: <224522.rc1156806069@nixpkgs.nixlore.dev>
+References: <224522@nixpkgs.nixlore.dev> <224522.rc1156806069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1157264983
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224522#discussion_r1157265410
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -1,67 +1,59 @@
-> -{ lib
-> -, fetchFromGitHub
-> -, python3
-> -, anki
-> -}:
-> +{ lib, stdenvNoCC, fetchFromGitHub, rustPlatform
-> +, protobuf }:
+> diff --git a/pkgs/development/tools/language-servers/nil/default.nix b/pkgs/development/tools/language-servers/nil/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>    pname = "nil";
+> -  version = "2023-03-11";
+> +  version = "2023-04-03";
+>  
+>    src = fetchFromGitHub {
+>      owner = "oxalica";
+>      repo = pname;
+>      rev = version;
 
-I feel like this is short enough it reads better all on one line
+this shouldn't be needed unless you deliberately create a branch named `2023-04-03`
