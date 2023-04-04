@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] qt6: 6.4.3 -> 6.5.0
-Date: Tue, 04 Apr 2023 16:53:15 +0000
-Message-ID: <224469.c1496299746@nixpkgs.nixlore.dev>
-In-Reply-To: <224469@nixpkgs.nixlore.dev>
-References: <224469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230329 -> 20230404
+Date: Tue, 04 Apr 2023 17:03:25 +0000
+Message-ID: <224521.c1496312874@nixpkgs.nixlore.dev>
+In-Reply-To: <224521@nixpkgs.nixlore.dev>
+References: <224521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1496299746
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224521#issuecomment-1496312874
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Same failure as in Homebrew/homebrew-core#127440 on darwin.~ Fixed.
+Result of `nixpkgs-review pr 224521` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
