@@ -1,17 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_23: drop deprecated k3s version
-Date: Tue, 04 Apr 2023 13:31:30 +0000
-Message-ID: <224478.r1371001597@nixpkgs.nixlore.dev>
-In-Reply-To: <224478@nixpkgs.nixlore.dev>
-References: <224478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
+Date: Tue, 04 Apr 2023 13:33:03 +0000
+Message-ID: <224366.rc1157264983@nixpkgs.nixlore.dev>
+In-Reply-To: <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
+References: <224366@nixpkgs.nixlore.dev> <224366.patch.7fa321470335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224478#pullrequestreview-1371001597
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1157264983
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
+> @@ -1,67 +1,59 @@
+> -{ lib
+> -, fetchFromGitHub
+> -, python3
+> -, anki
+> -}:
+> +{ lib, stdenvNoCC, fetchFromGitHub, rustPlatform
+> +, protobuf }:
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+I feel like this is short enough it reads better all on one line
