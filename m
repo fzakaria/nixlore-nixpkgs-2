@@ -1,22 +1,19 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Tue, 04 Apr 2023 16:19:59 +0000
-Message-ID: <222273.rc1157489174@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.rc1157379744@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.rc1157379744@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 16:23:15 +0000
+Message-ID: <222273.c1496263161@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1157489174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1496263161
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -204,6 +204,7 @@ backendStdenv.mkDerivation rec {
->  
->        mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
->        mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
-> +      rm $out/host-linux-x64/libstdc++.so*
+> Everything (that matters) works, and all of the suggestions so far are accounted for
 
-why does cudatoolkit ship with their own copy of libstdc++.so? that seems... weird
+Thanks for fixing all these things @SomeoneSerge! I have a bunch of questions surrounding https://github.com/NixOS/nixpkgs/issues/224646, but that's out of scope for this PR.
+
+I think this all LGTM, would be happy to merge unless anyone objects?
