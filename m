@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_23: drop deprecated k3s version
-Date: Tue, 04 Apr 2023 13:41:01 +0000
-Message-ID: <224478.merged.1680615661@nixpkgs.nixlore.dev>
-In-Reply-To: <224478@nixpkgs.nixlore.dev>
-References: <224478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dec-decode: init at unstable-2022-12-24
+Date: Tue, 04 Apr 2023 13:56:55 +0000
+Message-ID: <224426.rc1157299126@nixpkgs.nixlore.dev>
+In-Reply-To: <224426.rc1156988753@nixpkgs.nixlore.dev>
+References: <224426@nixpkgs.nixlore.dev> <224426.rc1156988753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224478
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224426#discussion_r1157299126
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75da53cc4bda4ca8c7fabd2c36fcc53f7fcca4ca.
+> diff --git a/pkgs/development/tools/dec-decode/default.nix b/pkgs/development/tools/dec-decode/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "dec-decode";
+> +  version = "2023-04-03-git";
+
+accepted
