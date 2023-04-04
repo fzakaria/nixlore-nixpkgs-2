@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/6]_terraform-providers.cloudamqp:_1.24.2_=E2=86=92_1.2?= =?utf-8?q?5.0?=
-Date: Tue, 04 Apr 2023 03:12:57 +0000
-Message-ID: <224574.patch.9450ef0201f4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/6]_terraform-providers.github:_5.18.3_=E2=86=92_5.19.0?=
+Date: Tue, 04 Apr 2023 03:12:58 +0000
+Message-ID: <224574.patch.e621b96d9173@nixpkgs.nixlore.dev>
 In-Reply-To: <224574@nixpkgs.nixlore.dev>
 References: <224574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224574/commits/9450ef0201f43775360a90cbe9a24bba131162e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224574/commits/e621b96d9173e3fb9e6dc7ddc793a5c8ad522c93
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 54d186e6eb44..f2d32c83c302 100644
+index f2d32c83c302..d7c1ce9bc70d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -210,13 +210,13 @@
+@@ -420,11 +420,11 @@
+     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
+   },
+   "github": {
+-    "hash": "sha256-5HOGOISVozkwJU1/CRpzBOqChWEG3TTNrE5tssgWtH8=",
++    "hash": "sha256-QsytXQ1bf9/OI4+XyZ+lBIuwTwAbdSOdquH1oyp6rOE=",
+     "homepage": "https://registry.terraform.io/providers/integrations/github",
+     "owner": "integrations",
+     "repo": "terraform-provider-github",
+-    "rev": "v5.18.3",
++    "rev": "v5.19.0",
+     "spdx": "MIT",
      "vendorHash": null
    },
-   "cloudamqp": {
--    "hash": "sha256-/KttKu5KDmjFhJ7Z8vVlLJjtgNQOa93Wjv2r65DZjjk=",
-+    "hash": "sha256-sXt0q6eKWk1BRm0GDsXKl/Rr3mro7FZkQcSIDan1df4=",
-     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
-     "owner": "cloudamqp",
-     "repo": "terraform-provider-cloudamqp",
--    "rev": "v1.24.2",
-+    "rev": "v1.25.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-V5nI7B45VJb7j7AoPrKQknJbVW5C9oyDs9q2u8LXD+M="
-+    "vendorHash": "sha256-w7Rsr3UgijW/3RMKzhMyWCvn5b1R1oqRs87/ZPO7jHs="
-   },
-   "cloudflare": {
-     "hash": "sha256-jf2NAhiavSWsKTRIJF8Ypm7tobzvTlESKEkDRre4ZVo=",
