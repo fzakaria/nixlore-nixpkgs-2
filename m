@@ -1,23 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bom: 0.4.1 --> 0.5.1
-Date: Tue, 04 Apr 2023 06:27:16 +0000
-Message-ID: <224534.rc1156786301@nixpkgs.nixlore.dev>
-In-Reply-To: <224534.rc1156784447@nixpkgs.nixlore.dev>
-References: <224534@nixpkgs.nixlore.dev> <224534.rc1156784447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Tue, 04 Apr 2023 06:30:16 +0000
+Message-ID: <224090.c1495421190@nixpkgs.nixlore.dev>
+In-Reply-To: <224090@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224534#discussion_r1156786301
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1495421190
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
-> @@ -6,7 +6,7 @@
->  
->  buildGoModule rec {
->    pname = "bom";
-> -  version = "0.4.1";
-> +  version = "0.5.1";
-
-I wondered too, but the bom did the update.
+ @MGlolenstine try now, if you have time.
