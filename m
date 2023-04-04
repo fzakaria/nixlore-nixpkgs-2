@@ -1,45 +1,55 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "Evan Goode" <mail@evangoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] processing: 4.1.1 -> 4.2
-Date: Tue, 04 Apr 2023 17:29:53 +0000
-Message-ID: <224682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] processing: 4.1.1 -> 4.2
+Date: Tue, 04 Apr 2023 17:29:54 +0000
+Message-ID: <224682.patch.bb60502dbc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <224682@nixpkgs.nixlore.dev>
+References: <224682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224682/commits/bb60502dbc2c5c8fad6197fd000167ad63f22e71
 X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelogs:
-- https://github.com/processing/processing4/releases/tag/processing-1292-4.2
-- https://github.com/processing/processing4/releases/tag/processing-1291-4.1.3
-- https://github.com/processing/processing4/releases/tag/processing-1290-4.1.2
-
-Seems to be mostly bug fixes, especially in the Contributions Manager feature.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224682
-base-commit: a3cff1f0527ba7a5be7ac7a802002c3dab267a94
+ pkgs/applications/graphics/processing/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+index 65c02102f03d..243fe0560069 100644
+--- a/pkgs/applications/graphics/processing/default.nix
++++ b/pkgs/applications/graphics/processing/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, javaPackages, rsync, ffmpeg, batik, gsettings-desktop-schemas, xorg, wrapGAppsHook }:
+ let
+-  buildNumber = "1289";
++  buildNumber = "1292";
+   vaqua = fetchurl {
+     name = "VAqua9.jar";
+     url = "https://violetlib.org/release/vaqua/9/VAqua9.jar";
+@@ -40,13 +40,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "processing";
+-  version = "4.1.1";
++  version = "4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "processing";
+     repo = "processing4";
+     rev = "processing-${buildNumber}-${version}";
+-    sha256 = "sha256-OjTqANxzcW/RrAdqmVYAegrlLPu6w2pjzSyZyvUYIt4=";
++    sha256 = "sha256-wdluhrtliLN4T2dcmwvUWZhOARC3Lst7+hWWwZjafmU=";
+   };
+ 
+   nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     echo "tarring jdk"
+-    tar --checkpoint=10000 -czf build/linux/jdk-17.0.5-amd64.tgz ${jdk}
++    tar --checkpoint=10000 -czf build/linux/jdk-17.0.6-amd64.tgz ${jdk}
+     cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
+     mkdir -p core/library
+     ln -s ${javaPackages.jogl_2_3_2}/share/java/* core/library/
