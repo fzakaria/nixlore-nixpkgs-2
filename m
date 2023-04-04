@@ -1,22 +1,66 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.16 -> 3.28.5
-Date: Tue, 04 Apr 2023 18:45:48 +0000
-Message-ID: <224648.rc1157636982@nixpkgs.nixlore.dev>
-In-Reply-To: <224648.rc1157594710@nixpkgs.nixlore.dev>
-References: <224648@nixpkgs.nixlore.dev> <224648.rc1157594710@nixpkgs.nixlore.dev>
+Subject: Re: Package request: supersonic
+Date: Tue, 04 Apr 2023 19:06:18 +0000
+Message-ID: <224658.c1496462771@nixpkgs.nixlore.dev>
+In-Reply-To: <224658@nixpkgs.nixlore.dev>
+References: <224658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224648#discussion_r1157636982
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224658#issuecomment-1496462771
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
-> @@ -18,6 +18,7 @@ in symlinkJoin rec {
->    pythonInputs = qgis-ltr-unwrapped.pythonBuildInputs ++ (extraPythonPackages qgis-ltr-unwrapped.py.pkgs);
->  
->    postBuild = ''
-> +    # unpackPhase
+Here's a working expression if you would like to PR it over:
 
-See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/gis/qgis/default.nix#L21
+```nix
+{ lib
+, buildGoModule
+, fetchFromGitHub
+, pkg-config
+, xorg
+, mpv
+, libGL
+}:
+
+buildGoModule rec {
+  pname = "supersonic";
+  version = "unstable-2023-04-02";
+
+  src = fetchFromGitHub {
+    owner = "dweymouth";
+    repo = pname;
+    rev = "7164fa15c66407592a4f4fc07ec699df4f4c52d2";
+    hash = "sha256-/1g1bvL7OSMwAD6vTShtOacRMOaVUZfgbqFyQpPoajc=";
+  };
+
+  vendorHash = "sha256-Fy1JvZ6fdkTyeQPNN8KrndJolpJMpZ0w5C3VYzQ40K8=";
+
+  ldflags = [ "-s" "-w" ];
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    mpv
+    libGL
+  ] ++ (with xorg; [
+    libX11
+    libXcursor
+    libXrandr
+    libXinerama
+    libXi
+    libXxf86vm
+  ]);
+
+  meta = with lib; {
+    description = "A lightweight cross-platform desktop client for Subsonic music servers";
+    homepage = "https://github.com/dweymouth/supersonic";
+    changelog = "https://github.com/dweymouth/supersonic/blob/${src.rev}/CHANGELOG.md";
+    license = licenses.gpl3Only;
+    maintainers = with maintainers; [ ];
+  };
+}
+```
+
+Remember to also add yourself as a maintainer as I did not want to maintain this since I don't use Subsonic.
