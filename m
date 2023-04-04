@@ -1,17 +1,17 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.distlib: remove unnecessary and unreproducible exe's
-Date: Tue, 04 Apr 2023 16:57:26 +0000
-Message-ID: <224670.r1371407723@nixpkgs.nixlore.dev>
-In-Reply-To: <224670@nixpkgs.nixlore.dev>
-References: <224670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip.sh: preserve file dates
+Date: Tue, 04 Apr 2023 16:59:43 +0000
+Message-ID: <224669.c1496307746@nixpkgs.nixlore.dev>
+In-Reply-To: <224669@nixpkgs.nixlore.dev>
+References: <224669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224670#pullrequestreview-1371407723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224669#issuecomment-1496307746
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think we should do this in addition to the other PR that fixes the same issue to be on the safe side.
 
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+I agree: even though for *that* package on non-Windows platforms removing the files is probably the better option, we don't want to leak build timestamps into the stripped files for any other packages either
