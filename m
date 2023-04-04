@@ -1,22 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] qt6: 6.4.3 -> 6.5.0
-Date: Tue, 04 Apr 2023 02:28:58 +0000
-Message-ID: <224469.c1495252406@nixpkgs.nixlore.dev>
-In-Reply-To: <224469@nixpkgs.nixlore.dev>
-References: <224469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: add support for postgresql
+Date: Tue, 04 Apr 2023 02:35:17 +0000
+Message-ID: <224495.rc1156657283@nixpkgs.nixlore.dev>
+In-Reply-To: <224495.rc1156385429@nixpkgs.nixlore.dev>
+References: <224495@nixpkgs.nixlore.dev> <224495.rc1156385429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1495252406
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224495#discussion_r1156657283
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly goes well but with a few incompatibilities, CC maintainers for helps:
+> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+> @@ -431,8 +455,10 @@ in
+>      systemd.services.mediawiki-init = {
+>        wantedBy = [ "multi-user.target" ];
+>        before = [ "phpfpm-mediawiki.service" ];
+> -      after = optional cfg.database.createLocally "mysql.service";
+> +      after = optional (cfg.database.type == "mysql" && cfg.database.createLocally) "mysql.service"
+> +              ++ optional (cfg.database.type == "postgres" && cfg.database.createLocally) "postgresql.service";
+>        script = ''
+> +        set -x
 
-- [x] copyq @Artturin bumped to unstable version
-- [x] khoj @dit7ya builds fine now
-- [x] mediaelch-qt6 @Stunkymonkey marked broken
-- [x] zeal-qt6 @svenkeidel @peterhoeg 
-- [x] jami @linsui 
-- [x] texworks @dotlambda
+Forgot to push?
