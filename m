@@ -1,190 +1,22 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] qt6: 6.4.3 -> 6.5.0
-Date: Tue, 04 Apr 2023 02:27:18 +0000
-Message-ID: <224469.c1495250736@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 02:28:58 +0000
+Message-ID: <224469.c1495252406@nixpkgs.nixlore.dev>
 In-Reply-To: <224469@nixpkgs.nixlore.dev>
 References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1495250736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1495252406
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Mostly goes well but with a few incompatibilities, CC maintainers for helps:
 
-  8 packages failed to build:
-
-- copyq
-- jami
-- khoj
-- khoj.dist
-- mediaelch-qt6
-- obs-studio-plugins.obs-ndi
-- texworks
-- zeal-qt6
-
-  161 packages built:
-
-- adwaita-qt6
-- adwaita-qt6.dev
-- alice-tools-qt6
-- bambootracker-qt6
-- beamerpresenter
-- beamerpresenter-poppler
-- calcmysky
-- calibre
-- cudaPackages.nsight_compute
-- cutemaze
-- dolphin-emu
-- duckstation
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-unikey
-- fcitx5-with-addons
-- gpxsee-qt6
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- hydrus
-- hydrus.doc
-- kime
-- ladybird
-- libsForQt5.fcitx5-qt
-- maestral-gui
-- maestral-gui.dist
-- mozillavpn
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- olive-editor
-- pgmodeler
-- pokefinder
-- prismlauncher
-- punes-qt6
-- python310Packages.pyqt6
-- python310Packages.pyqt6-charts
-- python310Packages.pyqt6-charts.dist
-- python310Packages.pyqt6-webengine
-- python310Packages.pyqt6-webengine.dev
-- python310Packages.pyqt6-webengine.dist
-- python310Packages.pyqt6.dev
-- python310Packages.pyqt6.dist
-- python311Packages.pyqt6
-- python311Packages.pyqt6-charts
-- python311Packages.pyqt6-charts.dist
-- python311Packages.pyqt6-webengine
-- python311Packages.pyqt6-webengine.dev
-- python311Packages.pyqt6-webengine.dist
-- python311Packages.pyqt6.dev
-- python311Packages.pyqt6.dist
-- qalculate-qt
-- qgnomeplatform-qt6
-- qmmp
-- qt6.full
-- qt6.qmake
-- qt6.qt3d
-- qt6.qt3d.dev
-- qt6.qt5compat
-- qt6.qt5compat.dev
-- qt6.qtbase
-- qt6.qtbase.dev
-- qt6.qtcharts
-- qt6.qtcharts.dev
-- qt6.qtconnectivity
-- qt6.qtconnectivity.dev
-- qt6.qtdatavis3d
-- qt6.qtdatavis3d.dev
-- qt6.qtdeclarative
-- qt6.qtdeclarative.dev
-- qt6.qtdoc
-- qt6.qtgrpc
-- qt6.qtgrpc.dev
-- qt6.qthttpserver
-- qt6.qthttpserver.dev
-- qt6.qtimageformats
-- qt6.qtimageformats.dev
-- qt6.qtlanguageserver
-- qt6.qtlanguageserver.dev
-- qt6.qtlocation
-- qt6.qtlocation.dev
-- qt6.qtlottie
-- qt6.qtlottie.dev
-- qt6.qtmultimedia
-- qt6.qtmultimedia.dev
-- qt6.qtnetworkauth
-- qt6.qtnetworkauth.dev
-- qt6.qtpositioning
-- qt6.qtpositioning.dev
-- qt6.qtquick3d
-- qt6.qtquick3d.dev
-- qt6.qtquick3dphysics
-- qt6.qtquick3dphysics.dev
-- qt6.qtquickeffectmaker
-- qt6.qtquickeffectmaker.dev
-- qt6.qtquicktimeline
-- qt6.qtquicktimeline.dev
-- qt6.qtremoteobjects
-- qt6.qtremoteobjects.dev
-- qt6.qtscxml
-- qt6.qtscxml.dev
-- qt6.qtsensors
-- qt6.qtsensors.dev
-- qt6.qtserialbus
-- qt6.qtserialbus.dev
-- qt6.qtserialport
-- qt6.qtserialport.dev
-- qt6.qtshadertools
-- qt6.qtshadertools.dev
-- qt6.qtspeech
-- qt6.qtspeech.dev
-- qt6.qtsvg
-- qt6.qtsvg.dev
-- qt6.qttools
-- qt6.qttools.dev
-- qt6.qttranslations
-- qt6.qttranslations.dev
-- qt6.qtvirtualkeyboard
-- qt6.qtvirtualkeyboard.dev
-- qt6.qtwayland
-- qt6.qtwayland.dev
-- qt6.qtwebchannel
-- qt6.qtwebchannel.dev
-- qt6.qtwebengine
-- qt6.qtwebengine.dev
-- qt6.qtwebsockets
-- qt6.qtwebsockets.dev
-- qt6.qtwebview
-- qt6.qtwebview.dev
-- qt6Packages.kcoreaddons
-- qt6Packages.kcoreaddons.bin
-- qt6Packages.kcoreaddons.dev
-- qt6Packages.poppler
-- qt6Packages.poppler.dev
-- qt6Packages.qtpbfimageplugin
-- qt6Packages.quazip
-- qt6Packages.quazip.dev
-- qt6Packages.qxlsx
-- qtwirediff
-- qutebrowser-qt6
-- qutebrowser-qt6.dist
-- retext
-- retext.dist
-- stellarium
-- tdesktop
-- zint
-- zint.dev
+- [x] copyq @Artturin bumped to unstable version
+- [x] khoj @dit7ya builds fine now
+- [x] mediaelch-qt6 @Stunkymonkey marked broken
+- [x] zeal-qt6 @svenkeidel @peterhoeg 
+- [x] jami @linsui 
+- [x] texworks @dotlambda
