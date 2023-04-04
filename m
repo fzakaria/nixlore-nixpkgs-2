@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 3.0.1 -> 3.2.0
-Date: Tue, 04 Apr 2023 11:16:12 +0000
-Message-ID: <223567.c1495788200@nixpkgs.nixlore.dev>
-In-Reply-To: <223567@nixpkgs.nixlore.dev>
-References: <223567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyproj: 3.4.1 -> 3.5.0
+Date: Tue, 04 Apr 2023 11:59:20 +0000
+Message-ID: <223627.c1495849156@nixpkgs.nixlore.dev>
+In-Reply-To: <223627@nixpkgs.nixlore.dev>
+References: <223627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223567#issuecomment-1495788200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223627#issuecomment-1495849156
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2029
+Thank you @lsix , looks good to me .
