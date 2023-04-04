@@ -1,12 +1,12 @@
 From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] vimPlugins.coc-dictionary: init at 1.2.2
-Date: Tue, 04 Apr 2023 16:56:59 +0000
-Message-ID: <224676.patch.dfea76145d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] vimPlugins.coc-emoji: init at 1.3.1
+Date: Tue, 04 Apr 2023 16:57:00 +0000
+Message-ID: <224676.patch.304e8592b26e@nixpkgs.nixlore.dev>
 In-Reply-To: <224676@nixpkgs.nixlore.dev>
 References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/dfea76145d9c8606c673114d5d7b369996f431d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/304e8592b26e053e843a7d7bf8e454cef5e826ae
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,48 +19,48 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 579d01558dda..9e19b191063f 100644
+index 9e19b191063f..336546622448 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1478,6 +1478,7 @@ self: super: {
-       "coc-cmake"
-       "coc-css"
-       "coc-diagnostic"
-+      "coc-dictionary"
+@@ -1481,6 +1481,7 @@ self: super: {
+       "coc-dictionary"
        "coc-docker"
        "coc-emmet"
++      "coc-emoji"
        "coc-eslint"
+       "coc-explorer"
+       "coc-flutter"
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 511774ab54f1..9d08c931ed6d 100644
+index 9d08c931ed6d..1ce586ce252f 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -57,6 +57,7 @@
- , "coc-cmake"
- , "coc-css"
- , "coc-diagnostic"
-+, "coc-dictionary"
+@@ -60,6 +60,7 @@
+ , "coc-dictionary"
  , "coc-docker"
  , "coc-emmet"
++, "coc-emoji"
  , "coc-eslint"
+ , "coc-explorer"
+ , "coc-flutter"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index ebbf0ae2d25c..66bb397e68b6 100644
+index 66bb397e68b6..4791f9db8a28 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -95618,6 +95618,24 @@ in
+@@ -95693,6 +95693,24 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
-+  coc-dictionary = nodeEnv.buildNodePackage {
-+    name = "coc-dictionary";
-+    packageName = "coc-dictionary";
-+    version = "1.2.2";
++  coc-emoji = nodeEnv.buildNodePackage {
++    name = "coc-emoji";
++    packageName = "coc-emoji";
++    version = "1.3.1";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/coc-dictionary/-/coc-dictionary-1.2.2.tgz";
-+      sha512 = "FbcxcfBy+9ZJeNGJsS0c6RJf0Dyl3l5w+Nl4czcnVwXOYaNa350sqClZ7T3KP2oaLHeLVLHbbms8CDjZ3GNg0w==";
++      url = "https://registry.npmjs.org/coc-emoji/-/coc-emoji-1.3.1.tgz";
++      sha512 = "icW6VKp22YywILmJOVmKLexWhxvT1wexBM4SIyR2wT0lrlwXzojJ5vQ9zxzS+rpmzdIK8Wx47LzXdpso1bVlyA==";
 +    };
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "dictionary source for coc.nvim";
++      description = "emoji source for coc.nvim";
 +      homepage = "https://github.com/neoclide/coc-sources#readme";
 +      license = "MIT";
 +    };
@@ -68,6 +68,6 @@ index ebbf0ae2d25c..66bb397e68b6 100644
 +    bypassCache = true;
 +    reconstructLock = true;
 +  };
-   coc-docker = nodeEnv.buildNodePackage {
-     name = "coc-docker";
-     packageName = "coc-docker";
+   coc-eslint = nodeEnv.buildNodePackage {
+     name = "coc-eslint";
+     packageName = "coc-eslint";
