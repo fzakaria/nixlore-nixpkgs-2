@@ -1,17 +1,24 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv/Dependencies: fix inference rule var name
-Date: Tue, 04 Apr 2023 15:18:45 +0000
-Message-ID: <224021.r1371234838@nixpkgs.nixlore.dev>
-In-Reply-To: <224021@nixpkgs.nixlore.dev>
-References: <224021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testpath: fix build reproducibility
+Date: Tue, 04 Apr 2023 15:47:06 +0000
+Message-ID: <223776.rc1157451066@nixpkgs.nixlore.dev>
+In-Reply-To: <223776.patch.0d601b53c776@nixpkgs.nixlore.dev>
+References: <223776@nixpkgs.nixlore.dev> <223776.patch.0d601b53c776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224021#pullrequestreview-1371234838
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223776#discussion_r1157451066
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
+> @@ -24,6 +24,12 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # exe are only required when testpath is used on windows
+> +  # https://github.com/jupyter/testpath/blob/de8ca59539eb23b9781e55848b7d2646c8c61df9/testpath/commands.py#L128
+> +  preBuild = lib.optional (!stdenv.targetPlatform.isWindows) ''
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+this should be lib.optionalString
