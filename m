@@ -1,47 +1,217 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghcWithPackages: fix dylib path issues of the boot libraries for GHC 9.6.
-Date: Tue, 04 Apr 2023 02:54:34 +0000
-Message-ID: <224542.c1495270213@nixpkgs.nixlore.dev>
-In-Reply-To: <224542@nixpkgs.nixlore.dev>
-References: <224542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyarrow: fix build
+Date: Tue, 04 Apr 2023 03:03:19 +0000
+Message-ID: <224466.c1495276999@nixpkgs.nixlore.dev>
+In-Reply-To: <224466@nixpkgs.nixlore.dev>
+References: <224466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224542#issuecomment-1495270213
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224466#issuecomment-1495276999
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. On my laptop (Apple M1 macos 13.2.1), with the current master, when entering into a shell with ghcWithPackages env and run ghci:
-```
-% nix-shell -E 'let pkgs = import ./. {}; hsenv = pkgs.haskell.packages.ghc961.ghcWithPackages (p: [ p.acme-missiles ]);  in pkgs.mkShell { buildInputs = [ hsenv ]; }'
+Result of `nixpkgs-review pr 224466` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-[nix-shell:~/repo/srcc/nixpkgs]$ ghc --interactive 
-GHCi, version 9.6.1: https://www.haskell.org/ghc/  :? for help
+  64 packages failed to build:
 
-<no location info>: warning: [-Wmissed-extra-shared-lib]
-    dlopen(libHSghc-prim-0.10.0.dylib, 0x0005): tried: 'libHSghc-prim-0.10.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSlibHSghc-prim-0.10.0.dylib' (no such file), '/nix/store/s48ax821qnav0mlp4k59b1i23pisyj3r-ghc-9.6.1/lib/ghc-9.6.1/lib/aarch64-osx-ghc-9.6.1/libHSghc-prim-0.10.0.dylib' (no such file), '/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSghc-prim-0.10.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSghc-prim-0.10.0.dylib' (no such file), '/nix/store/s48ax821qnav0mlp4k59b1i23pisyj3r-ghc-9.6.1/lib/ghc-9.6.1/bin/../lib/aarch64-osx-ghc-9.6.1/libHSghc-prim-0.10.0.dylib' (no such file), '$ORIGIN/../../../lib/aarch64-osx-ghc-9.6.1/libHSghc-prim-0.10.0.dylib' (no such file), '/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSghc-prim-0.10.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSghc-prim-0.10.0.dylib' (no such file), '/usr/lib/libHSghc-prim-0.10.0.dylib' (no such file, not in dyld cache), 'libHSghc-prim-0.10.0.dylib' (no such file), '/usr/local/lib/libHSghc-prim-0.10.0.dylib' (no such file), '/usr/lib/libHSghc-prim-0.10.0.dylib' (no such file, not in dyld cache)
-    It's OK if you don't want to use symbols from it directly.
-    (the package DLL is loaded by the system linker
-     which manages dependencies by itself).
+- databricks-sql-cli
+- databricks-sql-cli.dist
+- intensity-normalization (python310Packages.intensity-normalization)
+- intensity-normalization.dist (python310Packages.intensity-normalization.dist)
+- napari (python310Packages.napari)
+- napari.dist (python310Packages.napari.dist)
+- parquet-tools
+- parquet-tools.dist
+- python310Packages.apache-beam
+- python310Packages.apache-beam.dist
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.dask-image
+- python310Packages.dask-image.dist
+- python310Packages.databricks-sql-connector
+- python310Packages.databricks-sql-connector.dist
+- python310Packages.datafusion
+- python310Packages.datafusion.dist
+- python310Packages.datashader
+- python310Packages.datashader.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.glymur
+- python310Packages.glymur.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.intake
+- python310Packages.intake.dist
+- python310Packages.pims
+- python310Packages.pims.dist
+- python310Packages.pywick
+- python310Packages.pywick.dist
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-machine-learning.dist
+- python310Packages.qiskit.dist
+- python310Packages.rl-coach
+- python310Packages.rl-coach.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.runway-python
+- python310Packages.runway-python.dist
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python310Packages.streamz
+- python310Packages.streamz.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.vqgan-jax
+- python310Packages.vqgan-jax.dist
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.databricks-sql-connector
+- python311Packages.databricks-sql-connector.dist
+- python311Packages.datafusion
+- python311Packages.datafusion.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
 
-<no location info>: warning: [-Wmissed-extra-shared-lib]
-    dlopen(libHSbase-4.18.0.0.dylib, 0x0005): tried: 'libHSbase-4.18.0.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSlibHSbase-4.18.0.0.dylib' (no such file), '/nix/store/s48ax821qnav0mlp4k59b1i23pisyj3r-ghc-9.6.1/lib/ghc-9.6.1/lib/aarch64-osx-ghc-9.6.1/libHSbase-4.18.0.0.dylib' (no such file), '/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSbase-4.18.0.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSbase-4.18.0.0.dylib' (no such file), '/nix/store/s48ax821qnav0mlp4k59b1i23pisyj3r-ghc-9.6.1/lib/ghc-9.6.1/bin/../lib/aarch64-osx-ghc-9.6.1/libHSbase-4.18.0.0.dylib' (no such file), '$ORIGIN/../../../lib/aarch64-osx-ghc-9.6.1/libHSbase-4.18.0.0.dylib' (no such file), '/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSbase-4.18.0.0.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/21fn46279sjpqqqqsy2cnkxr3rqzbwq6-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/libHSbase-4.18.0.0.dylib' (no such file), '/usr/lib/libHSbase-4.18.0.0.dylib' (no such file, not in dyld cache), 'libHSbase-4.18.0.0.dylib' (no such file), '/usr/local/lib/libHSbase-4.18.0.0.dylib' (no such file), '/usr/lib/libHSbase-4.18.0.0.dylib' (no such file, not in dyld cache)
-    It's OK if you don't want to use symbols from it directly.
-    (the package DLL is loaded by the system linker
-     which manages dependencies by itself).
-ghci> :q
-Leaving GHCi.
-```
-So you see errors on missing dynamic libraries.
+  132 packages built:
 
-With this branch,
-```
-% nix-shell -E 'let pkgs = import ./. {}; hsenv = pkgs.haskell.packages.ghc961.ghcWithPackages (p: [ p.acme-missiles ]);  in pkgs.mkShell { buildInputs = [ hsenv ]; }'
-
-[nix-shell:~/repo/srcc/nixpkgs]$ ghc --interactive 
-GHCi, version 9.6.1: https://www.haskell.org/ghc/  :? for help
-ghci> :q
-Leaving GHCi.
-```
-no such errors.
+- easyocr (python310Packages.easyocr)
+- easyocr.dist (python310Packages.easyocr.dist)
+- khoj
+- khoj.dist
+- ome_zarr (python310Packages.ome-zarr)
+- ome_zarr.dist (python310Packages.ome-zarr.dist)
+- openai-full
+- openai-full.dist
+- openai-whisper (python310Packages.openai-whisper)
+- openai-whisper.dist (python310Packages.openai-whisper.dist)
+- python310Packages.aplpy
+- python310Packages.aplpy.dist
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python310Packages.batchgenerators
+- python310Packages.batchgenerators.dist
+- python310Packages.casa-formats-io
+- python310Packages.casa-formats-io.dist
+- python310Packages.clifford
+- python310Packages.clifford.dist
+- python310Packages.dask
+- python310Packages.dask-gateway
+- python310Packages.dask-gateway.dist
+- python310Packages.dask-glm
+- python310Packages.dask-glm.dist
+- python310Packages.dask-jobqueue
+- python310Packages.dask-jobqueue.dist
+- python310Packages.dask-ml
+- python310Packages.dask-ml.dist
+- python310Packages.dask-mpi
+- python310Packages.dask-mpi.dist
+- python310Packages.dask-yarn
+- python310Packages.dask-yarn.dist
+- python310Packages.dask.dist
+- python310Packages.datasets
+- python310Packages.datasets.dist
+- python310Packages.db-dtypes
+- python310Packages.db-dtypes.dist
+- python310Packages.devito
+- python310Packages.devito.dist
+- python310Packages.distributed
+- python310Packages.distributed.dist
+- python310Packages.dremel3dpy
+- python310Packages.dremel3dpy.dist
+- python310Packages.embedding-reader
+- python310Packages.embedding-reader.dist
+- python310Packages.env-canada
+- python310Packages.env-canada.dist
+- python310Packages.evaluate
+- python310Packages.evaluate.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery.dist
+- python310Packages.handout
+- python310Packages.handout.dist
+- python310Packages.image-match
+- python310Packages.image-match.dist
+- python310Packages.imagecorruptions
+- python310Packages.imagecorruptions.dist
+- python310Packages.imageio
+- python310Packages.imageio.dist
+- python310Packages.intake-parquet
+- python310Packages.intake-parquet.dist
+- python310Packages.moviepy
+- python310Packages.moviepy.dist
+- python310Packages.napari-console
+- python310Packages.napari-console.dist
+- python310Packages.napari-svg
+- python310Packages.napari-svg.dist
+- python310Packages.pandas-stubs
+- python310Packages.pandas-stubs.dist
+- python310Packages.psd-tools
+- python310Packages.psd-tools.dist
+- python310Packages.pyarrow
+- python310Packages.pyarrow.dist
+- python310Packages.pyfftw
+- python310Packages.pyfftw.dist
+- python310Packages.pyvista
+- python310Packages.pyvista.dist
+- python310Packages.recordlinkage
+- python310Packages.recordlinkage.dist
+- python310Packages.scikitimage
+- python310Packages.scikitimage.dist
+- python310Packages.sentence-transformers
+- python310Packages.sentence-transformers.dist
+- python310Packages.sfepy
+- python310Packages.sfepy.dist
+- python310Packages.slicedimage
+- python310Packages.slicedimage.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.sparse
+- python310Packages.sparse.dist
+- python310Packages.stanza
+- python310Packages.stanza.dist
+- python310Packages.stumpy
+- python310Packages.stumpy.dist
+- python310Packages.test-tube
+- python310Packages.test-tube.dist
+- python310Packages.tifffile
+- python310Packages.tifffile.dist
+- python310Packages.tokenizers
+- python310Packages.tokenizers.dist
+- python310Packages.transformers
+- python310Packages.transformers.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.datasets
+- python311Packages.datasets.dist
+- python311Packages.db-dtypes
+- python311Packages.db-dtypes.dist
+- python311Packages.embedding-reader
+- python311Packages.embedding-reader.dist
+- python311Packages.evaluate
+- python311Packages.evaluate.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.pyarrow
+- python311Packages.pyarrow.dist
+- python311Packages.recordlinkage
+- python311Packages.recordlinkage.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- streamlit
+- streamlit.dist
+- visidata
+- visidata.dist
