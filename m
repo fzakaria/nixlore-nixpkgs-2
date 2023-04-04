@@ -1,70 +1,66 @@
 From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] vimPlugins.coc-gocode: init at 1.2.4
-Date: Tue, 04 Apr 2023 16:57:01 +0000
-Message-ID: <224676.patch.51051e04eb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] vimPlugins.coc-neosnippet: init at 1.2.2
+Date: Tue, 04 Apr 2023 16:57:02 +0000
+Message-ID: <224676.patch.ed058115a721@nixpkgs.nixlore.dev>
 In-Reply-To: <224676@nixpkgs.nixlore.dev>
 References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/51051e04eb1a43ab2b80557b1e8786a82d79eef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/ed058115a7218cb31c43cf3b73a8fe9ced6f1231
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/overrides.nix         |  1 +
- .../node-packages/node-packages.json          |  1 +
- .../node-packages/node-packages.nix           | 22 +++++++++++++++++++
- 3 files changed, 24 insertions(+)
+ .../editors/vim/plugins/overrides.nix          |  1 +
+ .../node-packages/node-packages.json           |  1 +
+ .../node-packages/node-packages.nix            | 18 ++++++++++++++++++
+ 3 files changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 336546622448..8919c58d53ca 100644
+index 8919c58d53ca..d3abf0fc7389 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1487,6 +1487,7 @@ self: super: {
-       "coc-flutter"
-       "coc-git"
-       "coc-go"
-+      "coc-gocode"
-       "coc-haxe"
-       "coc-highlight"
-       "coc-html"
+@@ -1499,6 +1499,7 @@ self: super: {
+       "coc-ltex"
+       "coc-markdownlint"
+       "coc-metals"
++      "coc-neosnippet"
+       "coc-pairs"
+       "coc-prettier"
+       "coc-pyright"
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 1ce586ce252f..133de13bdc58 100644
+index 133de13bdc58..69fae5cde45a 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -66,6 +66,7 @@
- , "coc-flutter"
- , "coc-git"
- , "coc-go"
-+, "coc-gocode"
- , "coc-haxe"
- , "coc-highlight"
- , "coc-html"
+@@ -78,6 +78,7 @@
+ , "coc-ltex"
+ , "coc-markdownlint"
+ , "coc-metals"
++, "coc-neosnippet"
+ , "coc-pairs"
+ , "coc-prettier"
+ , "coc-pyright"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 4791f9db8a28..173d0c2da2b3 100644
+index 173d0c2da2b3..a5ff7f4daa95 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -95871,6 +95871,28 @@ in
+@@ -96318,6 +96318,24 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
-+  coc-gocode = nodeEnv.buildNodePackage {
-+    name = "coc-gocode";
-+    packageName = "coc-gocode";
-+    version = "1.2.4";
++  coc-neosnippet = nodeEnv.buildNodePackage {
++    name = "coc-neosnippet";
++    packageName = "coc-neosnippet";
++    version = "1.2.2";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/coc-gocode/-/coc-gocode-1.2.4.tgz";
-+      sha512 = "aj5CGtUiDERlESkD4Q/nSfpusdHCdhkAeS+jVnmd82YsQaVALLj9eS6PQk+YOnhOMRXs4tFb8vRR6JLloPVopg==";
++      url = "https://registry.npmjs.org/coc-neosnippet/-/coc-neosnippet-1.2.2.tgz";
++      sha512 = "zsK3F4xewxGupHHtn25HsYN1Zu00a4nSfXr3mjoKinbFJAFrL4nVcQWZQueRiuq5GO4mwDC+aAwFrbw8wW0F5g==";
 +    };
-+    dependencies = [
-+      sources."isexe-2.0.0"
-+      sources."which-1.3.1"
-+    ];
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "gocode source for coc.nvim";
++      description = "neosnippet source for coc.nvim";
 +      homepage = "https://github.com/neoclide/coc-sources#readme";
 +      license = "MIT";
 +    };
@@ -72,6 +68,6 @@ index 4791f9db8a28..173d0c2da2b3 100644
 +    bypassCache = true;
 +    reconstructLock = true;
 +  };
-   coc-haxe = nodeEnv.buildNodePackage {
-     name = "coc-haxe";
-     packageName = "coc-haxe";
+   coc-pairs = nodeEnv.buildNodePackage {
+     name = "coc-pairs";
+     packageName = "coc-pairs";
