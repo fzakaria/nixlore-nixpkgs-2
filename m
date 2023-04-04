@@ -1,83 +1,42 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weston: 11.0.0 -> 11.0.1
-Date: Tue, 04 Apr 2023 17:53:21 +0000
-Message-ID: <224684.patch.bcf48fab52fa@nixpkgs.nixlore.dev>
-In-Reply-To: <224684@nixpkgs.nixlore.dev>
-References: <224684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] butane: 0.17.0 -> 0.18.0
+Date: Tue, 04 Apr 2023 17:54:53 +0000
+Message-ID: <224685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224684/commits/bcf48fab52fa545acc9709c9c4c5a3160926d942
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224685
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/weston/default.nix           | 16 +++++++++-------
- pkgs/top-level/all-packages.nix                  |  2 ++
- 2 files changed, 11 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
-index 49a18187d76c..21eeb3949a1b 100644
---- a/pkgs/applications/window-managers/weston/default.nix
-+++ b/pkgs/applications/window-managers/weston/default.nix
-@@ -6,16 +6,17 @@
- , pipewire ? null, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null
- , libva ? null, libwebp ? null, xwayland ? null
- # beware of null defaults, as the parameters *are* supplied by callPackage by default
--, buildDemo ? false
-+, buildDemo ? true
-+, buildRemoting ? true, gst_all_1
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "weston";
--  version = "11.0.0";
-+  version = "11.0.1";
- 
-   src = fetchurl {
--    url = "https://gitlab.freedesktop.org/wayland/weston/-/releases/${version}/downloads/weston-${version}.tar.xz";
--    sha256 = "078y14ff9wmmbzq314f7bq1bxx0rc12xy4j362n60iamr56qs4x6";
-+    url = "https://gitlab.freedesktop.org/wayland/weston/uploads/f5648c818fba5432edc3ea63c4db4813/weston-${version}.tar.xz";
-+    sha256 = "sha256-pBP2jCUpV/wxkcNlCCPsNWrowSTMwMtEDaXNxOLLnlc=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
-@@ -24,20 +25,21 @@ stdenv.mkDerivation rec {
-     cairo colord dbus freerdp lcms2 libGL libXcursor libdrm libevdev libinput
-     libjpeg seatd libunwind libva libwebp libxcb libxkbcommon mesa mtdev pam
-     pango pipewire udev vaapi wayland wayland-protocols
-+  ] ++ lib.optionals buildRemoting [
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-   ];
- 
-   mesonFlags= [
-     "-Dbackend-drm-screencast-vaapi=${lib.boolToString (vaapi != null)}"
-     "-Dbackend-rdp=${lib.boolToString (freerdp != null)}"
-     "-Dxwayland=${lib.boolToString (xwayland != null)}" # Default is true!
--    "-Dremoting=false" # TODO
-+    (lib.mesonBool "remoting" buildRemoting)
-     "-Dpipewire=${lib.boolToString (pipewire != null)}"
-     "-Dimage-webp=${lib.boolToString (libwebp != null)}"
-     (lib.mesonBool "demo-clients" buildDemo)
-     "-Dsimple-clients="
-     "-Dtest-junit-xml=false"
--    # TODO:
--    #"--enable-clients"
-   ] ++ lib.optionals (xwayland != null) [
-     "-Dxwayland-path=${xwayland.out}/bin/Xwayland"
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f86365b45c6..c4fa5d42c3be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34629,6 +34629,8 @@ with pkgs;
-     libwebp = null;
-     xwayland = null;
-     pipewire = null;
-+    buildDemo = false;
-+    buildRemoting = false;
-   };
- 
-   chatterino2 = libsForQt5.callPackage ../applications/networking/instant-messengers/chatterino2 {
+Update Butane. [Upstream tag and changelog.](https://github.com/coreos/butane/releases/tag/v0.18.0)
+
+The release contains one breaking change to a deprecated format. I don’t think this warrants an entry in the NixOS changelog as this is a routine version bump, not a change in the way the program is packaged or used in Nixpkgs, but let me know if I am misunderstanding this.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224685
+base-commit: a3cff1f0527ba7a5be7ac7a802002c3dab267a94
