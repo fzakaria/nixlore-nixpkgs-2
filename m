@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vulkan-sdk: 1.3.239 -> 1.3.243
-Date: Tue, 04 Apr 2023 12:25:27 +0000
-Message-ID: <224485.c1495883390@nixpkgs.nixlore.dev>
-In-Reply-To: <224485@nixpkgs.nixlore.dev>
-References: <224485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
+Date: Tue, 04 Apr 2023 12:35:44 +0000
+Message-ID: <224366.c1495897687@nixpkgs.nixlore.dev>
+In-Reply-To: <224366@nixpkgs.nixlore.dev>
+References: <224366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224485#issuecomment-1495883390
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#issuecomment-1495897687
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some testing of MoltenVK this morning on Darwin. The changes LGTM.
+gah, forgot to git add the file, added it now. Sorry/thanks!
+
+Also fixed the wording while I was at it, that helped. Bedtime here, will address any further issue tomorrow if there's more.
