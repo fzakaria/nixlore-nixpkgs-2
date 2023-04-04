@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: init at 0.3.4
-Date: Tue, 04 Apr 2023 15:01:14 +0000
-Message-ID: <221863.c1496130172@nixpkgs.nixlore.dev>
-In-Reply-To: <221863@nixpkgs.nixlore.dev>
-References: <221863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] diffoscope: move unfree dependencies behind a enableUnfree flag
+Date: Tue, 04 Apr 2023 17:58:12 +0000
+Message-ID: <221861.r1371506679@nixpkgs.nixlore.dev>
+In-Reply-To: <221861@nixpkgs.nixlore.dev>
+References: <221861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221863#issuecomment-1496130172
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221861#pullrequestreview-1371506679
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2033
+LGTM, with the difference that `enableBloat` should just default to `true` (and perhaps explicitly mark the bloat+darwin combination as broken/unsupported, assuming that's still the case)
