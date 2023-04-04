@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gmic: 3.2.2 -> 3.2.3
-Date: Tue, 04 Apr 2023 23:06:32 +0000
-Message-ID: <224695.merged.1680649592@nixpkgs.nixlore.dev>
-In-Reply-To: <224695@nixpkgs.nixlore.dev>
-References: <224695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] singularity-tools: refactor and add definition-based image buider
+Date: Tue, 04 Apr 2023 23:06:48 +0000
+Message-ID: <224636.rc1157850049@nixpkgs.nixlore.dev>
+In-Reply-To: <224636.rc1157132616@nixpkgs.nixlore.dev>
+References: <224636@nixpkgs.nixlore.dev> <224636.rc1157132616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224695
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636#discussion_r1157850049
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb829166035c9559851a96c813a21aa4be54c42.
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -109,14 +82,280 @@ rec {
+> [...]
+> +  #   let
+> +  #     projectName = singularity.projectName or "singularity";
+> +  #     runAsRootFile = shellScript "run-as-root.sh" runAsRoot;
+> +  #     runScriptFile = shellScript "run-script.sh" runScript;
+> +  #     result = vmTools.runInLinuxVM (
+> +  #       runCommand "${projectName}-image-${name}.sif"
+> +  #         {
+> +  #           buildInputs = [ singularity e2fsprogs util-linux gawk ];
+
+I see. I'll remove it from `buildImageInLinuxVM`.
