@@ -1,26 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: add support for postgresql
-Date: Tue, 04 Apr 2023 02:35:17 +0000
-Message-ID: <224495.rc1156657283@nixpkgs.nixlore.dev>
-In-Reply-To: <224495.rc1156385429@nixpkgs.nixlore.dev>
-References: <224495@nixpkgs.nixlore.dev> <224495.rc1156385429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: switch to official CRAN repository
+Date: Tue, 04 Apr 2023 02:53:27 +0000
+Message-ID: <224451.c1495268309@nixpkgs.nixlore.dev>
+In-Reply-To: <224451@nixpkgs.nixlore.dev>
+References: <224451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224495#discussion_r1156657283
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224451#issuecomment-1495268309
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -431,8 +455,10 @@ in
->      systemd.services.mediawiki-init = {
->        wantedBy = [ "multi-user.target" ];
->        before = [ "phpfpm-mediawiki.service" ];
-> -      after = optional cfg.database.createLocally "mysql.service";
-> +      after = optional (cfg.database.type == "mysql" && cfg.database.createLocally) "mysql.service"
-> +              ++ optional (cfg.database.type == "postgres" && cfg.database.createLocally) "postgresql.service";
->        script = ''
-> +        set -x
-
-Forgot to push?
+OK well it's still achievable with this CRAN based script with a minor
+edit. You can fetch the package index from POSIT on a given date, but
+fetch the packages from official CRAN. It should be a matter of just
+pointing the available.packages function at the POSIT url, and the rest
+of the script should work unmodified.
