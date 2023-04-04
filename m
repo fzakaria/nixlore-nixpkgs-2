@@ -1,19 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Tue, 04 Apr 2023 11:01:12 +0000
-Message-ID: <224366.c1495769560@nixpkgs.nixlore.dev>
-In-Reply-To: <224366@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.serapi: 8.16.0+0.16.3 -> 8.17.0+0.17.0
+Date: Tue, 04 Apr 2023 11:23:51 +0000
+Message-ID: <224523.merged.1680607431@nixpkgs.nixlore.dev>
+In-Reply-To: <224523@nixpkgs.nixlore.dev>
+References: <224523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#issuecomment-1495769560
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224523
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You using this module and finding this rust server better than `anki --syncserver` is a plenty good argument for me.
-
-I, personally, would be happy to approve and see this PR merged once we have the release note indicating this change is happening, for whatever my opinion is worth.
-
-And yeah, I think the community python version should probably be dropped since I don't really expect anyone to take the time to update it, especially since you could use this version instead of spending hours of time fighting with build-systems.
+Merged into master as 6462ef85d8caefd4a27a09164c53017241547214.
