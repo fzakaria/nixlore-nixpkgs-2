@@ -1,61 +1,41 @@
-From: "dacioromero" <dacioromero@users.noreply.github.com>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sane-backends: fails to find any scanners
-Date: Tue, 04 Apr 2023 02:24:13 +0000
-Message-ID: <224569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] functiontrace: add functiontrace-server dependency
+Date: Tue, 04 Apr 2023 02:30:40 +0000
+Message-ID: <224570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224569
-X-GitHub-Login: dacioromero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224570
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Simple Scan, Skanlite, and `scanimage -L` fail to find any scanners immediately on nixos-unstable.
+This is needed for `functiontrace foo.py` to work, as `functiontrace-server` must be in your path.
 
-### Steps To Reproduce
+###### Things done
 
-Steps to reproduce the behavior:
-1. Have a WiFi enabled printer/scanner.
-2. Enable avahi w/ nssmdns and sane
-	```nix
-    {
-	  services.avahi.enable = true;
-	  services.avahi.nssmdns = true;
-      hardware.sane.enable = true;
-	}
-	```
-4. Run `scanimage -L` and observe
 
-### Expected behavior
-
-SANE should be able to find printers and webcams (v4l).
-
-### Screenshots
-
-N/A
-
-### Additional context
-Reverting to sane-backends 1.1.1 allows `scanimage -L` to search for scanners again. 1.2.1 might be bugged or require more configuration.
-
-https://github.com/NixOS/nixpkgs/pull/216017
-
-### Notify maintainers
-
-@symphorien 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05.20230330.e3652e0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - channels(xxxxx): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/224569
+GitHub: https://github.com/NixOS/nixpkgs/pull/224570
+base-commit: dae4a2833cc354e57061241e6db175103847a5ab
