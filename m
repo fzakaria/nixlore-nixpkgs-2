@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.shtab: 1.5.8 -> 1.6.0
-Date: Tue, 04 Apr 2023 07:01:48 +0000
-Message-ID: <224501.merged.1680591708@nixpkgs.nixlore.dev>
-In-Reply-To: <224501@nixpkgs.nixlore.dev>
-References: <224501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.{bwd,_yuujinchou}:_2.0.0_?= =?utf-8?q?=E2=86=92_4.0.0?=
+Date: Tue, 04 Apr 2023 07:02:23 +0000
+Message-ID: <224370.r1370324193@nixpkgs.nixlore.dev>
+In-Reply-To: <224370@nixpkgs.nixlore.dev>
+References: <224370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224370#pullrequestreview-1370324193
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89bde76f85e2d2f30bddf5d2beadac979a6cbbaa.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
