@@ -1,15 +1,29 @@
-From: "gunar" <gunar@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
-Date: Tue, 04 Apr 2023 20:19:41 +0000
-Message-ID: <221090.c1496552951@nixpkgs.nixlore.dev>
-In-Reply-To: <221090@nixpkgs.nixlore.dev>
-References: <221090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: remove hard-coded `allow-query` config setting
+Date: Tue, 04 Apr 2023 20:42:14 +0000
+Message-ID: <221108.c1496580126@nixpkgs.nixlore.dev>
+In-Reply-To: <221108@nixpkgs.nixlore.dev>
+References: <221108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1496552951
-X-GitHub-Login: gunar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1496580126
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pardon my ignorance but when do we expect this PR to reach 22.11 so I can use it on my machine? Should I have opened a PR against `unstable` instead maybe so that I could use it sooner by importing it from https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz?
+Argh, sorry everyone, I didn't see that the global `allow-query` is being set in the module too 🤦 This makes total sense.
+
+And then, from the help text of the `cachenetworks` option:
+
+```
+What networks are allowed to use us as a resolver.  Note
+that this is for recursive queries -- all networks are
+allowed to query zones configured with the `zones` option.
+It is recommended that you limit cacheNetworks to avoid your
+server being used for DNS amplification attacks.
+```
+
+it sounds like there is some BIND subtlety here (I am not a BIND expert whatsoever). Are recursive queries allowed according to the global definition of `allow-query`, but per-zone queries limited separately, to the zone scope's definition?
+
+In that case, I expect this text needs to be reworked, also, right?
