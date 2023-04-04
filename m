@@ -1,12 +1,12 @@
 From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] vimPlugins.coc-tag: init at 1.2.5
-Date: Tue, 04 Apr 2023 16:57:05 +0000
-Message-ID: <224676.patch.08f0ad75bd67@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] vimPlugins.coc-word: init at 1.2.2
+Date: Tue, 04 Apr 2023 16:57:06 +0000
+Message-ID: <224676.patch.d3a77e839552@nixpkgs.nixlore.dev>
 In-Reply-To: <224676@nixpkgs.nixlore.dev>
 References: <224676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/08f0ad75bd679a6f7b568cd9fd64e5fcf743408a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224676/commits/d3a77e83955210e75dedcea65c2fb83a67d38ac0
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,48 +19,48 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 20 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index ba94b064b138..99b11f09d727 100644
+index 99b11f09d727..79d7ec7cb081 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1518,6 +1518,7 @@ self: super: {
-       "coc-sumneko-lua"
-       "coc-syntax"
-       "coc-tabnine"
-+      "coc-tag"
-       "coc-texlab"
-       "coc-toml"
-       "coc-tslint"
+@@ -1528,6 +1528,7 @@ self: super: {
+       "coc-vetur"
+       "coc-vimlsp"
+       "coc-vimtex"
++      "coc-word"
+       "coc-wxml"
+       "coc-yaml"
+       "coc-yank"
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 9141c08a7afc..becc85a68435 100644
+index becc85a68435..fe4002f0a298 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -97,6 +97,7 @@
- , "coc-sqlfluff"
- , "coc-syntax"
- , "coc-tabnine"
-+, "coc-tag"
- , "coc-texlab"
- , "coc-toml"
- , "coc-tslint"
+@@ -107,6 +107,7 @@
+ , "coc-vetur"
+ , "coc-vimlsp"
+ , "coc-vimtex"
++, "coc-word"
+ , "coc-wxml"
+ , "coc-yaml"
+ , "coc-yank"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index bb7302ed3b2d..26d800447ae2 100644
+index 26d800447ae2..2c94919fed4e 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -97160,6 +97160,24 @@ in
+@@ -97600,6 +97600,24 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
-+  coc-tag = nodeEnv.buildNodePackage {
-+    name = "coc-tag";
-+    packageName = "coc-tag";
-+    version = "1.2.5";
++  coc-word = nodeEnv.buildNodePackage {
++    name = "coc-word";
++    packageName = "coc-word";
++    version = "1.2.2";
 +    src = fetchurl {
-+      url = "https://registry.npmjs.org/coc-tag/-/coc-tag-1.2.5.tgz";
-+      sha512 = "1YNb1C1h3iI5trkBn3L6fzm0yDmlt9BTOySHl651wgEyyCueZqZysIa+DHLUklZ2xgDy5szpWwUc598zKT/zlw==";
++      url = "https://registry.npmjs.org/coc-word/-/coc-word-1.2.2.tgz";
++      sha512 = "+qSB6KVXTRPeC6UDZHt8CyEO2OPVEjVda2eXqNuR8VJ7gdSCsUOkL1dorbIvQUuOVWBlN4Pdlad7UZoHSqRJvw==";
 +    };
 +    buildInputs = globalBuildInputs;
 +    meta = {
-+      description = "tag source for coc.nvim";
++      description = "word source for coc.nvim";
 +      homepage = "https://github.com/neoclide/coc-sources#readme";
 +      license = "MIT";
 +    };
@@ -68,6 +68,6 @@ index bb7302ed3b2d..26d800447ae2 100644
 +    bypassCache = true;
 +    reconstructLock = true;
 +  };
-   coc-texlab = nodeEnv.buildNodePackage {
-     name = "coc-texlab";
-     packageName = "coc-texlab";
+   coc-wxml = nodeEnv.buildNodePackage {
+     name = "coc-wxml";
+     packageName = "coc-wxml";
