@@ -1,15 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "aplund" <aplund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/esphome: init module
-Date: Tue, 04 Apr 2023 21:47:45 +0000
-Message-ID: <222617.c1496645916@nixpkgs.nixlore.dev>
-In-Reply-To: <222617@nixpkgs.nixlore.dev>
-References: <222617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-drivers: Brother HL-L3230CDW driver version 1.0.2-0
+Date: Tue, 04 Apr 2023 21:50:13 +0000
+Message-ID: <222837.rc1157802833@nixpkgs.nixlore.dev>
+In-Reply-To: <222837.rc1149868608@nixpkgs.nixlore.dev>
+References: <222837@nixpkgs.nixlore.dev> <222837.rc1149868608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222617#issuecomment-1496645916
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222837#discussion_r1157802833
+X-GitHub-Login: aplund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt @globin as the current esphome package maintainers I'd greatly appreciate your feedback
+> diff --git a/pkgs/misc/cups/drivers/hll3230cdw/default.nix b/pkgs/misc/cups/drivers/hll3230cdw/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Brother HL-L3230CDW printer driver";
+> +    license = licenses.unfree;
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    platforms = platforms.linux;
+> +    homepage = "http://www.brother.com/";
+> +    downloadPage = "https://support.brother.com/g/b/downloadend.aspx?c=us&lang=en&prod=hll3230cdw_us_eu_as&os=128&dlid=dlf103925_000&flang=4&type3=10283";
+
+This has been added in the updated branch.
