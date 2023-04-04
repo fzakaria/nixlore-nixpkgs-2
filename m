@@ -1,40 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisp-modules: don't use mysql-client alias
-Date: Tue, 04 Apr 2023 00:43:48 +0000
-Message-ID: <224555.patch.df3557794668@nixpkgs.nixlore.dev>
-In-Reply-To: <224555@nixpkgs.nixlore.dev>
-References: <224555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add support for multiple devices in the gpsd daemon
+Date: Tue, 04 Apr 2023 00:47:05 +0000
+Message-ID: <224554.rc1156594995@nixpkgs.nixlore.dev>
+In-Reply-To: <224554.patch.0490524e15ac@nixpkgs.nixlore.dev>
+References: <224554@nixpkgs.nixlore.dev> <224554.patch.0490524e15ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224555/commits/df3557794668eb16d3c763a653fc6d987cc94347
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224554#discussion_r1156594995
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/ql.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/gpsd.nix b/nixos/modules/services/misc/gpsd.nix
+> @@ -33,6 +31,17 @@ in
+> [...]
+> +      devices = mkOption {
+> +        type = types.listOf types.str;
+> +        default = [ ];
+> +        description = lib.mdDoc ''
+> +          List of devices that `gpsd` should subscribe to.  Same format `device`.
+> +          Overrides `device` option.
+>          '';
+>        };
 
-diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
-index 40b0956d38df..4cc028e9f206 100644
---- a/pkgs/development/lisp-modules/ql.nix
-+++ b/pkgs/development/lisp-modules/ql.nix
-@@ -56,7 +56,7 @@ let
-       nativeLibs = [ pkgs.glib pkgs.gobject-introspection ];
-     });
-     cl-mysql = super.cl-mysql.overrideLispAttrs (o: {
--      nativeLibs = [ pkgs.mysql-client ];
-+      nativeLibs = [ pkgs.mysql.client ];
-     });
-     clsql-postgresql = super.clsql-postgresql.overrideLispAttrs (o: {
-       nativeLibs = [ pkgs.postgresql.lib ];
-@@ -68,7 +68,7 @@ let
-       nativeLibs = [ pkgs.webkitgtk ];
-     });
-     dbd-mysql = super.dbd-mysql.overrideLispAttrs (o: {
--      nativeLibs = [ pkgs.mysql-client ];
-+      nativeLibs = [ pkgs.mysql.client ];
-     });
-     lla = super.lla.overrideLispAttrs (o: {
-       nativeLibs = [ pkgs.openblas ];
+instead of adding an option that overrides another we should drop the old one. having two of these has no benefit, unlike eg `password`/`passwordFile` sets that have actual semantic difference.
+
+a release notes entry and a `mkRemoveOptionModule` notice about the change should be enough to do that.
