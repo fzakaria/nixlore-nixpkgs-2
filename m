@@ -1,27 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Tue, 04 Apr 2023 22:10:40 +0000
-Message-ID: <224366.rc1157817701@nixpkgs.nixlore.dev>
-In-Reply-To: <224366.rc1157265902@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev> <224366.rc1157265902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.iocextract: init at 1.15.1
+Date: Tue, 04 Apr 2023 22:11:57 +0000
+Message-ID: <224538.merged.1680646317@nixpkgs.nixlore.dev>
+In-Reply-To: <224538@nixpkgs.nixlore.dev>
+References: <224538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#discussion_r1157817701
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -1,67 +1,59 @@
-> [...]
-> +      cp -r "$src/." "$out"
-> +      chmod +w "$out"
-> +      cp -r "${ankiSrc}" "$out/anki"
-> +      chmod -R +w "$out/anki"
-> +      patch -d "$out/anki" -Np1 < "$src/anki_patch/d9d36078f17a2b4b8b44fcb802eb274911ebabe7_anki_rslib.patch"
-> +    '';
-> +  };
-> +in rustPlatform.buildRustPackage rec {
-
-Thanks! I need to setup some LSP.
+Merged into master as f3afe4d43c1137591f3a4d6c0cdd92a4e54c1990.
