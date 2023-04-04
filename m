@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: init at 1.0.1
-Date: Sun, 02 Apr 2023 06:33:07 +0000
-Message-ID: <219987.merged.1680417187@nixpkgs.nixlore.dev>
-In-Reply-To: <219987@nixpkgs.nixlore.dev>
-References: <219987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gbforth: init at unstable-2023-03-02
+Date: Tue, 04 Apr 2023 14:36:44 +0000
+Message-ID: <219858.c1496087411@nixpkgs.nixlore.dev>
+In-Reply-To: <219858@nixpkgs.nixlore.dev>
+References: <219858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219987
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219858#issuecomment-1496087411
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78d19be60e0f05b7b6660b0cd809eb1259c7dfb9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2032
