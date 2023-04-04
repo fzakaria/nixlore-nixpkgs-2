@@ -1,56 +1,289 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Kafka: Settings and KRaft support
-Date: Tue, 04 Apr 2023 07:48:56 +0000
-Message-ID: <224611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/apache-kafka: structured settings
+Date: Tue, 04 Apr 2023 07:48:57 +0000
+Message-ID: <224611.patch.45f84cdfd53c@nixpkgs.nixlore.dev>
+In-Reply-To: <224611@nixpkgs.nixlore.dev>
+References: <224611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611/commits/45f84cdfd53c954a78b3c73717d213c291636c67
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Motivation: Support more possible configurations, specifically KRaft (and various migration modes) without having to bail out and write server.properties out by hand.
-
-- [x] Introduce and migrate options to renderable `settings`
-- [x] Drop default for apache-kafka user homedir which will become hard to keep sensible once log dirs are split into metadata and data log dirs.
-- [x] Try to ensure users migrate safely with assertions and dropped default for log.dirs
-- [x] Write release note
-- [x] Rewrite NixOS test to support KRaft
-
-Discussion points:
-
-I wrote this module by converting our existing in-house clusters (we have both KRaft and zookeeper clusters) and trying to find a sensible set of options that works for both. While doing this, I needed config references across our deployments, which is why I chose `lazyAttrsOf`. I could have written out more options by hand, but frankly it seems completely arbitrary which options users might rely on references. Let me know if this is a poor choice.
-
-I chose to "shoehorn" in a dropped default for logDirs. I found the existing default scary, and since users are presented with warnings/errors and hopefully a read of the release notes, now seems like a good time to make them actively deliberate their values.
-
-I dropped the homedir for the apache-kafka users since, to my knowledge, it is never used, and the value choice of "first logdir" seems pretty arbitrary to me. /var/empty should be the new default, and it's readonly.
-
-KRaft has some rather annoying requirements of "formatting" log dirs (provisioning certain metadata files) out-of-band of the server process so I've introduced regular NixOS options to support doing this automatically in `preStart`. I'm hoping to engage upstream to get rid of this requirement, which seems like a step in the wrong direction for Kafka, but here we are. See [KIP-785](https://cwiki.apache.org/confluence/display/KAFKA/KIP-785%3A+Automatic+storage+formatting) and related discussion.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Use lazyAttrs (for config references) settings for main server.properties.
+- Drop dangerous default for "log.dirs"
+- Drop apache-kafka homedir; unused and confusing
+- Support formatting kraft logdirs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224611
-base-commit: eb746540a970e1fd1c45c92c75dbc87ffb77f3a1
+ nixos/modules/services/misc/apache-kafka.nix | 184 +++++++++++++------
+ nixos/tests/kafka.nix                        |  12 +-
+ 2 files changed, 133 insertions(+), 63 deletions(-)
+
+diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
+index 598907aaf1c6..10ec3682f942 100644
+--- a/nixos/modules/services/misc/apache-kafka.nix
++++ b/nixos/modules/services/misc/apache-kafka.nix
+@@ -5,75 +5,117 @@ with lib;
+ let
+   cfg = config.services.apache-kafka;
+ 
+-  serverProperties =
+-    if cfg.serverProperties != null then
+-      cfg.serverProperties
+-    else
+-      ''
+-        # Generated by nixos
+-        broker.id=${toString cfg.brokerId}
+-        port=${toString cfg.port}
+-        host.name=${cfg.hostname}
+-        log.dirs=${concatStringsSep "," cfg.logDirs}
+-        zookeeper.connect=${cfg.zookeeper}
+-        ${toString cfg.extraProperties}
+-      '';
++  # The `javaProperties` generator takes care of various escaping rules and
++  # generation of the properties file, but we'll handle stringly conversion
++  # ourselves in mkPropertySettings and stringlySettings, since we know more
++  # about the specifically allowed format eg. for lists of this type, and we
++  # don't want to coerce-downsample values to str too early by having the
++  # coercedTypes from javaProperties directly in our NixOS option types.
++  #
++  # Make sure every `freeformType` and any specific option type in `settings` is
++  # supported here.
++
++  mkPropertyString = let
++    render = {
++      bool = boolToString;
++      int = toString;
++      list = concatMapStringsSep "," mkPropertyString;
++      string = id;
++    };
++  in
++    v: render.${builtins.typeOf v} v;
+ 
+-  serverConfig = pkgs.writeText "server.properties" serverProperties;
+-  logConfig = pkgs.writeText "log4j.properties" cfg.log4jProperties;
++  stringlySettings = mapAttrs (_: mkPropertyString)
++    (filterAttrs (_: v:  v != null) cfg.settings);
+ 
++  generator = (pkgs.formats.javaProperties {}).generate;
+ in {
+ 
+   options.services.apache-kafka = {
+-    enable = mkOption {
+-      description = lib.mdDoc "Whether to enable Apache Kafka.";
+-      default = false;
+-      type = types.bool;
+-    };
+-
+-    brokerId = mkOption {
+-      description = lib.mdDoc "Broker ID.";
+-      default = -1;
+-      type = types.int;
+-    };
++    enable = mkEnableOption (lib.mdDoc "Apache Kafka event streaming broker");
+ 
+-    port = mkOption {
+-      description = lib.mdDoc "Port number the broker should listen on.";
+-      default = 9092;
+-      type = types.port;
++    settings = mkOption {
++      description = lib.mdDoc ''
++        [Kafka broker configuration](https://kafka.apache.org/documentation.html#brokerconfigs)
++        {file}`server.properties`.
++
++        Note that .properties files contain mappings from string to string.
++        Keys with dots are NOT represented by nested attrs in these settings,
++        but instead as quoted strings (ie. `settings."broker.id"`, NOT
++        `settings.broker.id`).
++     '';
++      type = types.submodule {
++        freeformType = with types; let
++          primitive = oneOf [bool int str];
++        in lazyAttrsOf (nullOr (either primitive (listOf primitive)));
++
++        options = {
++          "broker.id" = mkOption {
++            description = lib.mdDoc "Broker ID. -1 or null to auto-allocate in zookeeper mode.";
++            default = null;
++            type = with types; nullOr int;
++          };
++
++          "log.dirs" = mkOption {
++            description = lib.mdDoc "Log file directories.";
++            # Deliberaly leave out old default and use the rewrite opportunity
++            # to have users choose a safer value -- /tmp might be volatile and is a
++            # slightly scary default choice.
++            # default = [ "/tmp/apache-kafka" ];
++            type = with types; listOf path;
++          };
++
++          "listeners" = mkOption {
++            description = lib.mdDoc ''
++              Kafka Listener List.
++              See [listeners](https://kafka.apache.org/documentation/#brokerconfigs_listeners).
++            '';
++            type = types.listOf types.str;
++            default = [ "PLAINTEXT://localhost:9092" ];
++          };
++        };
++      };
+     };
+ 
+-    hostname = mkOption {
+-      description = lib.mdDoc "Hostname the broker should bind to.";
+-      default = "localhost";
+-      type = types.str;
++    clusterId = mkOption {
++      description = lib.mdDoc ''
++        KRaft mode ClusterId used for formatting log directories. Can be generated with `kafka-storage.sh random-uuid`
++      '';
++      type = with types; nullOr str;
++      default = null;
+     };
+ 
+-    logDirs = mkOption {
+-      description = lib.mdDoc "Log file directories";
+-      default = [ "/tmp/kafka-logs" ];
+-      type = types.listOf types.path;
++    configFiles.serverProperties = mkOption {
++      description = lib.mdDoc ''
++        Kafka server.properties configuration file path.
++        Defaults to the rendered `settings`.
++      '';
++      type = types.path;
+     };
+ 
+-    zookeeper = mkOption {
+-      description = lib.mdDoc "Zookeeper connection string";
+-      default = "localhost:2181";
+-      type = types.str;
++    configFiles.log4jProperties = mkOption {
++      description = lib.mdDoc "Kafka log4j property configuration file path";
++      type = types.path;
++      default = pkgs.writeText "log4j.properties" cfg.log4jProperties;
++      defaultText = ''pkgs.writeText "log4j.properties" cfg.log4jProperties'';
+     };
+ 
+-    extraProperties = mkOption {
+-      description = lib.mdDoc "Extra properties for server.properties.";
+-      type = types.nullOr types.lines;
+-      default = null;
++    formatLogDirs = mkOption {
++      description = lib.mdDoc ''
++        Whether to format log dirs in KRaft mode if all log dirs are
++        unformatted, ie. they contain no meta.properties.
++      '';
++      type = types.bool;
++      default = false;
+     };
+ 
+-    serverProperties = mkOption {
++    formatLogDirsIgnoreFormatted = mkOption {
+       description = lib.mdDoc ''
+-        Complete server.properties content. Other server.properties config
+-        options will be ignored if this option is used.
++        Whether to ignore already formatted log dirs when formatting log dirs,
++        instead of failing. Useful when replacing or adding disks.
+       '';
+-      type = types.nullOr types.lines;
+-      default = null;
++      type = types.bool;
++      default = false;
+     };
+ 
+     log4jProperties = mkOption {
+@@ -112,35 +154,61 @@ in {
+       defaultText = literalExpression "pkgs.apacheKafka.passthru.jre";
+       type = types.package;
+     };
+-
+   };
+ 
+-  config = mkIf cfg.enable {
++  imports = [
++    (mkRenamedOptionModule
++      [ "services" "apache-kafka" "brokerId" ]
++      [ "services" "apache-kafka" "settings" ''broker.id'' ])
++    (mkRenamedOptionModule
++      [ "services" "apache-kafka" "logDirs" ]
++      [ "services" "apache-kafka" "settings" ''log.dirs'' ])
++    (mkRenamedOptionModule
++      [ "services" "apache-kafka" "zookeeper" ]
++      [ "services" "apache-kafka" "settings" ''zookeeper.connect'' ])
++
++    (mkRemovedOptionModule [ "services" "apache-kafka" "port" ]
++      "Please see services.apache-kafka.settings.listeners and its documentation instead")
++    (mkRemovedOptionModule [ "services" "apache-kafka" "hostname" ]
++      "Please see services.apache-kafka.settings.listeners and its documentation instead")
++    (mkRemovedOptionModule [ "services" "apache-kafka" "extraProperties" ]
++      "Please see services.apache-kafka.settings and its documentation instead")
++    (mkRemovedOptionModule [ "services" "apache-kafka" "serverProperties" ]
++      "Please see services.apache-kafka.settings and its documentation instead")
++  ];
+ 
+-    environment.systemPackages = [cfg.package];
++  config = mkIf cfg.enable {
++    services.apache-kafka.configFiles.serverProperties = generator "server.properties" stringlySettings;
+ 
+     users.users.apache-kafka = {
+       isSystemUser = true;
+       group = "apache-kafka";
+       description = "Apache Kafka daemon user";
+-      home = head cfg.logDirs;
+     };
+     users.groups.apache-kafka = {};
+ 
+-    systemd.tmpfiles.rules = map (logDir: "d '${logDir}' 0700 apache-kafka - - -") cfg.logDirs;
++    systemd.tmpfiles.rules = map (logDir: "d '${logDir}' 0700 apache-kafka - - -") cfg.settings."log.dirs";
+ 
+     systemd.services.apache-kafka = {
+       description = "Apache Kafka Daemon";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
++      preStart = mkIf cfg.formatLogDirs
++        (if cfg.formatLogDirsIgnoreFormatted then ''
++          ${cfg.package}/bin/kafka-storage.sh format -t "${cfg.clusterId}" -c ${cfg.configFiles.serverProperties} --ignore-formatted
++        '' else ''
++          if ${concatMapStringsSep " && " (l: ''[ ! -f "${l}/meta.properties" ]'') cfg.settings."log.dirs"}; then
++            ${cfg.package}/bin/kafka-storage.sh format -t "${cfg.clusterId}" -c ${cfg.configFiles.serverProperties}
++          fi
++        '');
+       serviceConfig = {
+         ExecStart = ''
+           ${cfg.jre}/bin/java \
+             -cp "${cfg.package}/libs/*" \
+-            -Dlog4j.configuration=file:${logConfig} \
++            -Dlog4j.configuration=file:${cfg.configFiles.log4jProperties} \
+             ${toString cfg.jvmOptions} \
+             kafka.Kafka \
+-            ${serverConfig}
++            ${cfg.configFiles.serverProperties}
+         '';
+         User = "apache-kafka";
+         SuccessExitStatus = "0 143";
+diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
+index 864253fd8c73..8635cbd3ff63 100644
+--- a/nixos/tests/kafka.nix
++++ b/nixos/tests/kafka.nix
+@@ -23,12 +23,14 @@ let
+       kafka = { ... }: {
+         services.apache-kafka = {
+           enable = true;
+-          extraProperties = ''
+-            offsets.topic.replication.factor = 1
+-            zookeeper.session.timeout.ms = 600000
+-          '';
++          settings = {
++            "offsets.topic.replication.factor" = 1;
++            "zookeeper.session.timeout.ms" = 600000;
++            "zookeeper.connect" = [ "zookeeper1:2181" ];
++            "log.dirs" = [ "/tmp/apache-kafka" ];
++          };
++
+           package = kafkaPackage;
+-          zookeeper = "zookeeper1:2181";
+         };
+ 
+         networking.firewall.allowedTCPPorts = [ 9092 ];
