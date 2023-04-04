@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenet: fix build by pinning gradle_7
-Date: Tue, 04 Apr 2023 11:55:23 +0000
-Message-ID: <224519.merged.1680609323@nixpkgs.nixlore.dev>
-In-Reply-To: <224519@nixpkgs.nixlore.dev>
-References: <224519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add support for Rustls backend
+Date: Tue, 04 Apr 2023 11:56:05 +0000
+Message-ID: <224243.rc1157136241@nixpkgs.nixlore.dev>
+In-Reply-To: <224243.patch.74207b79f05f@nixpkgs.nixlore.dev>
+References: <224243@nixpkgs.nixlore.dev> <224243.patch.74207b79f05f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224243#discussion_r1157136241
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45dc78cb0a93fc84eaa1fea85bda28865eab1a44.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -42,9 +43,7 @@
+>  # cgit) that are needed here should be included directly in Nixpkgs as
+>  # files.
+>  
+> -assert !(gnutlsSupport && opensslSupport);
+> -assert !(gnutlsSupport && wolfsslSupport);
+> -assert !(opensslSupport && wolfsslSupport);
+> +assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsSupport ]) > 1);
+
+👍🏼
