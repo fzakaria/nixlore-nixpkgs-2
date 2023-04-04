@@ -1,17 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bascht" <bascht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blesh: 2022-07-29 -> 0.3.4
-Date: Tue, 04 Apr 2023 13:57:17 +0000
-Message-ID: <224617.c1496022293@nixpkgs.nixlore.dev>
-In-Reply-To: <224617@nixpkgs.nixlore.dev>
-References: <224617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 8.65.0 -> 8.67.1
+Date: Tue, 04 Apr 2023 14:03:23 +0000
+Message-ID: <224618.c1496032488@nixpkgs.nixlore.dev>
+In-Reply-To: <224618@nixpkgs.nixlore.dev>
+References: <224618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224617#issuecomment-1496022293
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224618#issuecomment-1496032488
+X-GitHub-Login: bascht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tested it on Darwin and seems to work, it doesn't throw the `[ command not found`
-
-Then it should be okay. This happened on last version.
+@WolfangAukang Aaah, thanks for the hint. I wasn't sure how I could get both the update & the change into one line. :grin: 
+Commit is re-pushed.
