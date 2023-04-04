@@ -1,15 +1,20 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.jsonm:_1.0.1_=E2=86=92_1.0.2?=
-Date: Tue, 04 Apr 2023 06:49:45 +0000
-Message-ID: <224591.merged.1680590985@nixpkgs.nixlore.dev>
-In-Reply-To: <224591@nixpkgs.nixlore.dev>
-References: <224591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.96 -> 2.3.150
+Date: Tue, 04 Apr 2023 06:57:55 +0000
+Message-ID: <224586.c1495446518@nixpkgs.nixlore.dev>
+In-Reply-To: <224586@nixpkgs.nixlore.dev>
+References: <224586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224591
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224586#issuecomment-1495446518
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d46d96989d3c7b4f83e726cbb63f5c12908bd8.
+Result of `nixpkgs-review pr 224586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- checkov
+- checkov.dist
