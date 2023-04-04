@@ -1,23 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: fix darwin build
-Date: Tue, 04 Apr 2023 12:12:54 +0000
-Message-ID: <224411.rc1157154321@nixpkgs.nixlore.dev>
-In-Reply-To: <224411.rc1157149269@nixpkgs.nixlore.dev>
-References: <224411@nixpkgs.nixlore.dev> <224411.rc1157149269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Tue, 04 Apr 2023 12:15:48 +0000
+Message-ID: <224457.c1495870398@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224411#discussion_r1157154321
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1495870398
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-> @@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-P8PTEbTWI+vwWiPvjr4yTwO/JfPzfpUPO0ATi1ILhfk=";
->    };
->  
-> -  cargoHash = "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=";
-> +  cargoHash = if stdenv.isLinux then "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=" else "sha256-a81gKajbifhDqlKlpnA4FzVX+NktqOCRqlajuuYopCg=";
+**Geospatial**: 
 
-I briefly looked into the cargo lock and found a deoendency called linux raw , i guessed it was probably that one, but didnt verify
+* QGIS needs update from 3.28.3 to 3.30.1 and QGIS LTS needs update from 3.22.16 to 3.28.5 (cc @lsix @sikmir @willcohen) . PR for QGIS-LTR - https://github.com/NixOS/nixpkgs/pull/224648 , PR for QGIS - https://github.com/NixOS/nixpkgs/pull/224805
+* PDAL needs to be updated from 2.4.3 to 2.5.2 (cc @nh2 ) . There are open PRs for that - https://github.com/NixOS/nixpkgs/pull/210588 and https://github.com/NixOS/nixpkgs/pull/215960
