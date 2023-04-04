@@ -1,27 +1,22 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: 11.0.0 -> 11.0.1
-Date: Tue, 04 Apr 2023 17:57:21 +0000
-Message-ID: <224684.rc1157590114@nixpkgs.nixlore.dev>
-In-Reply-To: <224684.patch.bcf48fab52fa@nixpkgs.nixlore.dev>
-References: <224684@nixpkgs.nixlore.dev> <224684.patch.bcf48fab52fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.16 -> 3.28.5
+Date: Tue, 04 Apr 2023 18:02:22 +0000
+Message-ID: <224648.rc1157594710@nixpkgs.nixlore.dev>
+In-Reply-To: <224648.patch.2f27b9cb0ced@nixpkgs.nixlore.dev>
+References: <224648@nixpkgs.nixlore.dev> <224648.patch.2f27b9cb0ced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224684#discussion_r1157590114
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224648#discussion_r1157594710
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
-> @@ -1,21 +1,25 @@
-> [...]
->  , libjpeg, seatd, libxcb, libxkbcommon, mesa, mtdev, pam, udev, wayland
->  , wayland-protocols
->  , pipewire ? null, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null
->  , libva ? null, libwebp ? null, xwayland ? null
->  # beware of null defaults, as the parameters *are* supplied by callPackage by default
-> -, buildDemo ? false
-> +, buildDemo ? true
-> +, buildRemoting ? true, gst_all_1
+> diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
+> @@ -18,6 +18,7 @@ in symlinkJoin rec {
+>    pythonInputs = qgis-ltr-unwrapped.pythonBuildInputs ++ (extraPythonPackages qgis-ltr-unwrapped.py.pkgs);
+>  
+>    postBuild = ''
+> +    # unpackPhase
 
-Upstream  enabled build demo and remoting by default
+What it is for?
