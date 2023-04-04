@@ -1,36 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.lupa: 1.14.1 -> 2.0
-Date: Tue, 04 Apr 2023 13:39:23 +0000
-Message-ID: <224657.patch.5ac23f930cc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.lupa: add changelog to meta
+Date: Tue, 04 Apr 2023 13:39:24 +0000
+Message-ID: <224657.patch.9ca9baab512c@nixpkgs.nixlore.dev>
 In-Reply-To: <224657@nixpkgs.nixlore.dev>
 References: <224657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224657/commits/5ac23f930cc5aeadc48e4d5827b645cf14ecdcfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224657/commits/9ca9baab512ca0bddd64029d55beafa93c85c988
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lupa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/lupa/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/lupa/default.nix b/pkgs/development/python-modules/lupa/default.nix
-index b5f40446bde7..6e3467290082 100644
+index 6e3467290082..8851028d10a3 100644
 --- a/pkgs/development/python-modules/lupa/default.nix
 +++ b/pkgs/development/python-modules/lupa/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "lupa";
--  version = "1.14.1";
-+  version = "2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0P1OYK0Un+JckFMOKg4DKkKm8EVfKcoO24Fw1ux1HG4=";
-+    hash = "sha256-rT/vSGvnrd3TSf6anDk3iQYTEs+Y68UztIm+NPSEy3k=";
+@@ -20,6 +20,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Lua in Python";
+     homepage = "https://github.com/scoder/lupa";
++    changelog = "https://github.com/scoder/lupa/blob/lupa-${version}/CHANGES.rst";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-   nativeBuildInputs = [ cython ];
