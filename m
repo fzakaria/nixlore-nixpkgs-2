@@ -1,37 +1,24 @@
-From: "Ali Caglayan" <alizter@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune_3: 3.7.0 -> 3.7.1
-Date: Tue, 04 Apr 2023 12:17:19 +0000
-Message-ID: <224644.patch.aa72adb36402@nixpkgs.nixlore.dev>
-In-Reply-To: <224644@nixpkgs.nixlore.dev>
-References: <224644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
+Date: Tue, 04 Apr 2023 12:21:13 +0000
+Message-ID: <224626.rc1157163348@nixpkgs.nixlore.dev>
+In-Reply-To: <224626.rc1157092347@nixpkgs.nixlore.dev>
+References: <224626@nixpkgs.nixlore.dev> <224626.rc1157092347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224644/commits/aa72adb36402dd8f52b1dbffe899842f45232326
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626#discussion_r1157163348
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ali Caglayan <alizter@gmail.com>
----
- pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/oca-port/default.nix b/pkgs/development/python-modules/oca-port/default.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  buildPythonPackage,
+> +  click,
+> +  fetchPypi,
+> +  GitPython,
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index 06d2323af7cd..74e3ce56ec93 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -6,11 +6,11 @@ else
- 
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "sha256-4tY3ydCAMY/t9ecdKin7NnYk+CrEom6D3ys6A1UFKLg=";
-+    sha256 = "sha256-rfw48UwBiKKtgNYUUdAR0nq4g5txdJLXrUL3y5EcVMM=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ];
+Yes, GitPython is `gitpython` in nixpkgs.
+This causes the build to fail.
