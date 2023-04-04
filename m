@@ -1,16 +1,23 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
-Date: Tue, 04 Apr 2023 07:30:53 +0000
-Message-ID: <224090.c1495484005@nixpkgs.nixlore.dev>
-In-Reply-To: <224090@nixpkgs.nixlore.dev>
-References: <224090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bom: 0.4.1 --> 0.5.1
+Date: Tue, 04 Apr 2023 07:32:07 +0000
+Message-ID: <224534.rc1156844508@nixpkgs.nixlore.dev>
+In-Reply-To: <224534.rc1156784447@nixpkgs.nixlore.dev>
+References: <224534@nixpkgs.nixlore.dev> <224534.rc1156784447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1495484005
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224534#discussion_r1156844508
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilice I currently have it working, so maybe for the future, but thanks for the link!
-My current flake doesn't have many more lines than the configuration needed for the `dart-flutter-nix`, but it's mostly the lower-end compatibility that I have to patch. (tons of native deps).
+> diff --git a/pkgs/tools/admin/bom/default.nix b/pkgs/tools/admin/bom/default.nix
+> @@ -6,7 +6,7 @@
+>  
+>  buildGoModule rec {
+>    pname = "bom";
+> -  version = "0.4.1";
+> +  version = "0.5.1";
+
+I simply remove the old hash and `nix-build`.
