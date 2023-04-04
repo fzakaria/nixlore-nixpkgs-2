@@ -1,40 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipe-rename: 1.6.1 -> 1.6.2
-Date: Tue, 04 Apr 2023 22:26:49 +0000
-Message-ID: <224722.patch.8586e6c26aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <224722@nixpkgs.nixlore.dev>
-References: <224722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bind: remove hard-coded `allow-query` config setting"
+Date: Tue, 04 Apr 2023 22:27:18 +0000
+Message-ID: <224712.c1496679478@nixpkgs.nixlore.dev>
+In-Reply-To: <224712@nixpkgs.nixlore.dev>
+References: <224712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224722/commits/8586e6c26aa542d4a797520719c9e222ce2d4a8a
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224712#issuecomment-1496679478
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pipe-rename/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Must we revert? (I think) we do want the ability given by the original change, and I believe we can satisfy everyone with the right change. Perhaps it is operationally better to revert and submit a new change...
 
-diff --git a/pkgs/tools/misc/pipe-rename/default.nix b/pkgs/tools/misc/pipe-rename/default.nix
-index 529a7db25b50..5d7d37bb585c 100644
---- a/pkgs/tools/misc/pipe-rename/default.nix
-+++ b/pkgs/tools/misc/pipe-rename/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pipe-rename";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-95Gj5iy8VYBzpV0kmGhronIR5LSjelfOueBQD/8gbfw=";
-+    sha256 = "sha256-eMTqKKcFeEICref35/RHWNzpnjLDrG7rjcXjOSAnwIo=";
-   };
- 
--  cargoSha256 = "sha256-HiElAPgNeICEVbMBfK6syCoQb5smHhBH1MOuo2swci4=";
-+  cargoSha256 = "sha256-X4wmhyWpjq4EyAVsfdeP76NSC9tcZjZ6woCsRvw0Gzo=";
- 
-   nativeCheckInputs = [ python3 ];
- 
+In terms of raw complexity, a temporary workaround should be straightforward (just by adding `allow-query { all; }` to each zone's `extraConfig`), and in many ways, I think this behavior more closely resembles what an experienced BIND user would expect.
+
+I do see we have obviously changed behavior, which should absolutely be documented and called out, but I think there's a case to be made that this behavior is more "right" going forward.
