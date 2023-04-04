@@ -1,17 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: allow composible python packageOverrides
-Date: Tue, 04 Apr 2023 14:37:47 +0000
-Message-ID: <224530.r1371146605@nixpkgs.nixlore.dev>
-In-Reply-To: <224530@nixpkgs.nixlore.dev>
-References: <224530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: fix darwin build
+Date: Tue, 04 Apr 2023 14:40:40 +0000
+Message-ID: <224411.rc1157361258@nixpkgs.nixlore.dev>
+In-Reply-To: <224411.rc1157149269@nixpkgs.nixlore.dev>
+References: <224411@nixpkgs.nixlore.dev> <224411.rc1157149269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224530#pullrequestreview-1371146605
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224411#discussion_r1157361258
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
+> @@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-P8PTEbTWI+vwWiPvjr4yTwO/JfPzfpUPO0ATi1ILhfk=";
+>    };
+>  
+> -  cargoHash = "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=";
+> +  cargoHash = if stdenv.isLinux then "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=" else "sha256-a81gKajbifhDqlKlpnA4FzVX+NktqOCRqlajuuYopCg=";
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I use this on my darwin machine, happy to make a fix PR if that breaks
