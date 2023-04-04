@@ -1,27 +1,23 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Tue, 04 Apr 2023 16:55:17 +0000
-Message-ID: <223664.rc1157526091@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.r1371357307@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.r1371357307@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 16:58:19 +0000
+Message-ID: <223664.r1371357307@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1157526091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#pullrequestreview-1371357307
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-imports-check-libstdcxx/test_forward_compatibility_fails.py b/pkgs/development/python-modules/python-imports-check-libstdcxx/test_forward_compatibility_fails.py
-> @@ -0,0 +1,39 @@
-> [...]
-> +)
-> +
-> +print(
-> +    "The python interpreter has correctly loaded the old version of"
-> +    f" libstdc++ as expected: {loaded_libraries}",
-> +    file=sys.stderr,
-> +)
-> +sys.exit(1)
+Thanks for putting this together, @SomeoneSerge !
 
-it feels a bit odd to print "currectly loaded ... as expected" and then fail with exit code 1... isn't this a test failure?
+My main concern with this PR atm is that I don't feel that it's clear how it works. Some questions:
+
+What is the purpose of `load_libstdcxx` and how does it work? AFAICT it has at least two modes of operation: via the tests in `default.nix` which are intended to run on Hydra, and as a sort of "mixin" for CUDA-enabled packages like TF and PyTorch. Is this correct? 
+
+Is the intended usecase that every CUDA-enabled package would include `load_libstdcxx` in their `pythonImportsCheck`? If so, we should provide some documentation around this and how to use it.
+
+Overall, I see the value in shipping this as it squashes a lot of important bugs. So I am bullish to get it merged, but I feel that some more explanatory comments/docs may be necessary for this to be a maintainable part of our infrastructure.
