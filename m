@@ -1,19 +1,19 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-backgroundremoval: reinit at 0.5.16
-Date: Tue, 04 Apr 2023 18:46:44 +0000
-Message-ID: <224180.r1371578493@nixpkgs.nixlore.dev>
-In-Reply-To: <224180@nixpkgs.nixlore.dev>
-References: <224180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230329 -> 20230404
+Date: Tue, 04 Apr 2023 19:00:20 +0000
+Message-ID: <224521.c1496455474@nixpkgs.nixlore.dev>
+In-Reply-To: <224521@nixpkgs.nixlore.dev>
+References: <224521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224180#pullrequestreview-1371578493
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224521#issuecomment-1496455474
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 224521` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Works just fine
+  1 package built:
 
-![demo](https://user-images.githubusercontent.com/121178/229889481-316beb48-0bff-4367-9288-f1ae2b4910c4.png)
+- signalbackup-tools
