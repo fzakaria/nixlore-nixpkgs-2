@@ -1,50 +1,28 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gptcommit: 0.1.15 -> 0.5.6
-Date: Tue, 04 Apr 2023 11:44:23 +0000
-Message-ID: <224641.patch.76228cbd8112@nixpkgs.nixlore.dev>
-In-Reply-To: <224641@nixpkgs.nixlore.dev>
-References: <224641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] singularity-tools: refactor and add definition-based image buider
+Date: Tue, 04 Apr 2023 11:44:31 +0000
+Message-ID: <224636.c1495826982@nixpkgs.nixlore.dev>
+In-Reply-To: <224636@nixpkgs.nixlore.dev>
+References: <224636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224641/commits/76228cbd8112fc62e13cb3b4cc60e0ff1ce848fa
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636#issuecomment-1495826982
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gptcommit/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Questions:
+*   What does runScript do?
 
-diff --git a/pkgs/development/tools/gptcommit/default.nix b/pkgs/development/tools/gptcommit/default.nix
-index 1485b8165649..f6d079074f5b 100644
---- a/pkgs/development/tools/gptcommit/default.nix
-+++ b/pkgs/development/tools/gptcommit/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "gptcommit";
--  version = "0.1.15";
-+  version = "0.5.6";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -19,13 +19,16 @@ rustPlatform.buildRustPackage {
-     owner = "zurawiki";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ykcKvJJg+K2mDiz7hDYzoL1CYI1zOidlqz4xLUY1NW0=";
-+    sha256 = "sha256-ZrJRXmtwHLUqaYhoAD9lo9k9t06TMGMLf33kgvbC0m8=";
-   };
- 
--  cargoSha256 = "sha256-/BASGNwfdAHLKdceRQe4GNfLy6uanHwH0yohGO7V60Q=";
-+  cargoSha256 = "sha256-625OFsFNNwILAFUC5eWcNETt7F1KpYE1N/Gf8pv9Gbw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-+  # 0.5.6 release has failing tests
-+  doCheck = false;
-+
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ] ++ lib.optionals stdenv.isLinux [ openssl ];
- 
-   passthru = {
+*   What does runAsRoot do? Is it an analogy to the `setup` section in the Apptainer/Singularity definition file?
+
+*   If we would like to make the `buildImage` interface consistent with that of `dockTools`, which builder are we going to align with? Key difference between Apptainer and Docker, IIUC:
+    *   Apptainer/Singularity images does not have layers
+    *   Apptainer/Singularity images are usually run immutably, without daemon or process isolation.
+
+*   Should we replace `buildImage` with the definition-based implementation? Should we keep the sandbox-based implementation?
+
+*   I'm personally optimistic about Apptainer's progress in unprivileged image building. We could hopefully build the image without additional virtualization eventually. Considering the current situation, is there a lighter `chroot`-like mounter to provide `/var/singularity/mnt/{container,final,overlay,session,source}`? Should we maintain the manually-image-composition script by @posch (https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1495625986)?
+
+Cc: @jbedo @SomeoneSerge @dmadisetti
