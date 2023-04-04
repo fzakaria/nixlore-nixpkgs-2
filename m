@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.rapidfuzz: 2.13.7 -> 2.14.0
-Date: Tue, 04 Apr 2023 01:49:01 +0000
-Message-ID: <224109.c1495223695@nixpkgs.nixlore.dev>
-In-Reply-To: <224109@nixpkgs.nixlore.dev>
-References: <224109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyarrow: fix build
+Date: Tue, 04 Apr 2023 01:52:29 +0000
+Message-ID: <224466.rc1156631026@nixpkgs.nixlore.dev>
+In-Reply-To: <224466.rc1155832408@nixpkgs.nixlore.dev>
+References: <224466@nixpkgs.nixlore.dev> <224466.rc1155832408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224109#issuecomment-1495223695
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224466#discussion_r1156631026
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+> @@ -84,6 +84,9 @@ buildPythonPackage rec {
+>  
+>    __darwinAllowLocalNetworking = true;
+>  
+> +  # fix on current master
+> +  patches = [ ./fix_test_generic_options.patch ];
 
-Hello?
+fixed.
