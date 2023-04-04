@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bind: remove hard-coded `allow-query` config setting
-Date: Tue, 04 Apr 2023 06:27:13 +0000
-Message-ID: <221108.c1495418793@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 06:33:06 +0000
+Message-ID: <221108.c1495423591@nixpkgs.nixlore.dev>
 In-Reply-To: <221108@nixpkgs.nixlore.dev>
 References: <221108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1495418793
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221108#issuecomment-1495423591
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if you're relying on the behavior on 22.11 - that you can query named from "anywhere" (perhaps without knowing that) - then this will break *silently* when upgrading to 23.05. The only ways to find out are to either go through the git history - like I did - or to diff the configs from before/after the upgrade.
+I am sorry, but I don't follow. This PR simply removed a configuration option that repeated BIND's default value. In my understanding, this PR does not change anything. The setting of allow-setting was completely redundant.
 
-None of that is very nice. If we have such a subtle - yet noticeable - change in behavior, I think it's good to have this documented in the release notes.
+What am I missing?
