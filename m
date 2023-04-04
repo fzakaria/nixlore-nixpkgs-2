@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libGL: complete meta, get version from correct package
-Date: Tue, 04 Apr 2023 07:03:33 +0000
-Message-ID: <215214.merged.1680591813@nixpkgs.nixlore.dev>
-In-Reply-To: <215214@nixpkgs.nixlore.dev>
-References: <215214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: bump default 5.15 -> 6.1
+Date: Tue, 04 Apr 2023 17:17:28 +0000
+Message-ID: <215313.c1496330105@nixpkgs.nixlore.dev>
+In-Reply-To: <215313@nixpkgs.nixlore.dev>
+References: <215313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215214
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215313#issuecomment-1496330105
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fcda0efbe26f888a3ebfaf8a521977d23e51f9c8.
+Would be funny if this broke our aarch64 builders, wouldn't it? :clown_face:
