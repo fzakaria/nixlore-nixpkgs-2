@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-doctor: 2.0.2 -> 2.0.3
-Date: Tue, 04 Apr 2023 06:59:27 +0000
-Message-ID: <224230.merged.1680591567@nixpkgs.nixlore.dev>
-In-Reply-To: <224230@nixpkgs.nixlore.dev>
-References: <224230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] tzdata: 2023a -> 2023c
+Date: Tue, 04 Apr 2023 06:59:54 +0000
+Message-ID: <224069.c1495448580@nixpkgs.nixlore.dev>
+In-Reply-To: <224069@nixpkgs.nixlore.dev>
+References: <224069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224069#issuecomment-1495448580
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c6fe16be476c1f0f4e0b230a7eeab48ce0421d9.
+Successfully created backport PR for `staging-22.11`:
+- #224603
