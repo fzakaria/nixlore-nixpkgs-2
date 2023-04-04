@@ -1,38 +1,32 @@
-From: "jpverde" <jpverde@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: doas does not cross-compile
-Date: Tue, 04 Apr 2023 20:02:34 +0000
-Message-ID: <224490.c1496523602@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 20:08:52 +0000
+Message-ID: <224490.c1496535606@nixpkgs.nixlore.dev>
 In-Reply-To: <224490@nixpkgs.nixlore.dev>
 References: <224490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224490#issuecomment-1496523602
-X-GitHub-Login: jpverde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224490#issuecomment-1496535606
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executing `nix-shell -p doas` on a Macbook Pro M1 i get the same error
+`doas` cross compiles for me just fine:
+
 ```
-clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o pam.o pam.c
-clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o timestamp.o timestamp.c
-timestamp.c:65:10: fatal error: 'sys/vfs.h' file not found
-#include <sys/vfs.h>
-         ^~~~~~~~~~~
-1 error generated.
-make: *** [<builtin>: timestamp.o] Error 1
-rm parse.c
-error: builder for '/nix/store/66fvlrxqaazlazxybp2cp4g1v336gac5-doas-6.8.2.drv' failed with exit code 2;
-       last 10 log lines:
-       > clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o libopenbsd/bsd-setres_id.o libopenbsd/bsd-setres_id.c
-       > clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o libopenbsd/closefrom.o libopenbsd/closefrom.c
-       > clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o pam.o pam.c
-       > clang -I. -Ilibopenbsd -O2 -Wall -Wextra -D__darwin__    -c -o timestamp.o timestamp.c
-       > timestamp.c:65:10: fatal error: 'sys/vfs.h' file not found
-       > #include <sys/vfs.h>
-       >          ^~~~~~~~~~~
-       > 1 error generated.
-       > make: *** [<builtin>: timestamp.o] Error 1
-       > rm parse.c
-       For full logs, run 'nix log /nix/store/66fvlrxqaazlazxybp2cp4g1v336gac5-doas-6.8.2.drv'.
-       ```
+$ nix-build -A pkgsCross.aarch64-multiplatform-musl.doas
+/nix/store/lz44law50ipjjindnlasrm8b605fp8yn-doas-aarch64-unknown-linux-musl-6.8.2
+$ nix-build -A pkgsCross.aarch64-multiplatform.doas
+/nix/store/nizpkqa1xiijnj8fqdzv6wcz5n1j2cnf-doas-aarch64-unknown-linux-gnu-6.8.2
+$ git rev-parse HEAD
+74c56f2e51d08f0196ed48d32e01d5d408e64451
+```
+
+@dsalaza4 Can you confirm if cross-compilation is still broken for you on the latest `master`?
+
+---
+
+@jpverde I wouldn't expect `nix-shell -p doas` to work on a Macbook considering the package only supports Linux: 
+
+https://github.com/NixOS/nixpkgs/blob/74c56f2e51d08f0196ed48d32e01d5d408e64451/pkgs/tools/security/doas/default.nix#L57
