@@ -1,23 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: fix darwin build
-Date: Tue, 04 Apr 2023 14:40:40 +0000
-Message-ID: <224411.rc1157361258@nixpkgs.nixlore.dev>
-In-Reply-To: <224411.rc1157149269@nixpkgs.nixlore.dev>
-References: <224411@nixpkgs.nixlore.dev> <224411.rc1157149269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/darwin-builder: add disk space options
+Date: Tue, 04 Apr 2023 15:05:31 +0000
+Message-ID: <224480.rc1157397410@nixpkgs.nixlore.dev>
+In-Reply-To: <224480.patch.6015c83f1ec4@nixpkgs.nixlore.dev>
+References: <224480@nixpkgs.nixlore.dev> <224480.patch.6015c83f1ec4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224411#discussion_r1157361258
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224480#discussion_r1157397410
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-> @@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-P8PTEbTWI+vwWiPvjr4yTwO/JfPzfpUPO0ATi1ILhfk=";
->    };
->  
-> -  cargoHash = "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=";
-> +  cargoHash = if stdenv.isLinux then "sha256-T3Y6WiU6UdLmZiXYekL5cIonqFisU94PpiVlB1sNr9U=" else "sha256-a81gKajbifhDqlKlpnA4FzVX+NktqOCRqlajuuYopCg=";
+> diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+> @@ -61,3 +61,74 @@ builders-use-substitutes = true
+> [...]
+> +
+> +## Example flake usage
+> +
+> +```
+> +{
+> +  inputs = {
+> +    nixpkgs.url = "path:/Users/geraint.ballinger/Documents/personal/nixpkgs";
+> +    nixpkgs-unstable.url = github:NixOS/nixpkgs/nixpkgs-unstable;
 
-I use this on my darwin machine, happy to make a fix PR if that breaks
+Would it be possible to consolidate the example to use only a single (remote) `nixpkgs`?
