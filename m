@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cudatoolkit: use nix-built dependencies to avoid spurious failures
-Date: Tue, 04 Apr 2023 16:14:13 +0000
-Message-ID: <224646.c1496251243@nixpkgs.nixlore.dev>
-In-Reply-To: <224646@nixpkgs.nixlore.dev>
-References: <224646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.27.3 -> 5.27.4
+Date: Tue, 04 Apr 2023 16:17:21 +0000
+Message-ID: <224659.c1496255556@nixpkgs.nixlore.dev>
+In-Reply-To: <224659@nixpkgs.nixlore.dev>
+References: <224659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1496251243
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224659#issuecomment-1496255556
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How exactly did https://github.com/NixOS/nixpkgs/pull/178440 cause this? Looking at [the diff](https://github.com/NixOS/nixpkgs/pull/178440/files#diff-a38e6c4e8421c03dc6c2a60c9a172ceb4059048b65798e5d4a400a7a4a5720ffR125) it appears like we still have `backendStdenv` in RPATH just as before. Perhaps i'm missing something?
+Tarball for plasma-workspace 5.27.4 is busted: https://invent.kde.org/plasma/plasma-workspace/-/commits/Plasma/5.27/
