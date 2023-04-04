@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alterx: init at 0.0.1
-Date: Tue, 04 Apr 2023 12:37:58 +0000
-Message-ID: <224645.c1495900763@nixpkgs.nixlore.dev>
-In-Reply-To: <224645@nixpkgs.nixlore.dev>
-References: <224645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rdkit: 2022.09.1 -> 2022.09.5
+Date: Tue, 04 Apr 2023 12:38:10 +0000
+Message-ID: <224600.r1370884220@nixpkgs.nixlore.dev>
+In-Reply-To: <224600@nixpkgs.nixlore.dev>
+References: <224600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224645#issuecomment-1495900763
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224600#pullrequestreview-1370884220
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+I looked through the upstream release notes. 👍
 
-- alterx
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
