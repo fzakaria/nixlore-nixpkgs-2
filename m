@@ -1,38 +1,31 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "devins2518" <drsingh2518@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: remove maintainer
-Date: Tue, 04 Apr 2023 03:21:56 +0000
-Message-ID: <224577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: remove maintainer
+Date: Tue, 04 Apr 2023 03:21:57 +0000
+Message-ID: <224577.patch.2bc08378615a@nixpkgs.nixlore.dev>
+In-Reply-To: <224577@nixpkgs.nixlore.dev>
+References: <224577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224577/commits/2bc08378615af029a6b2d1ea73915351a553a2ca
 X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224577
-base-commit: b01f185e4866de7c5b5a82f833ca9ea3c3f72fc4
+ .../networking/instant-messengers/discord/default.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index b7becb715bc8..dc03e8120ce7 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -49,7 +49,7 @@ let
+     downloadPage = "https://discordapp.com/download";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ MP2E devins2518 artturin infinidoge ];
++    maintainers = with maintainers; [ MP2E artturin infinidoge ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+   package =
