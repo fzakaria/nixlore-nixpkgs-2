@@ -1,69 +1,37 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alterx: init at 0.0.1
-Date: Tue, 04 Apr 2023 13:28:14 +0000
-Message-ID: <224645.r1370985035@nixpkgs.nixlore.dev>
-In-Reply-To: <224645@nixpkgs.nixlore.dev>
-References: <224645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-headers: add update script
+Date: Tue, 04 Apr 2023 13:28:43 +0000
+Message-ID: <224650.r1370987659@nixpkgs.nixlore.dev>
+In-Reply-To: <224650@nixpkgs.nixlore.dev>
+References: <224650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224645#pullrequestreview-1370985035
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224650#pullrequestreview-1370987659
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure the update flags are broken
+Approved.
+
+```console
+╰─λ nix-shell maintainers/scripts/update.nix --argstr package vulkan-headers
+this derivation will be built:
+  /nix/store/7gkmd8az8xspss18w95vylnpr09rfg3b-packages.json.drv
+building '/nix/store/7gkmd8az8xspss18w95vylnpr09rfg3b-packages.json.drv'...
+
+Going to be running update for following packages:
+ - vulkan-headers-1.3.239.0
+
+Press Enter key to continue...
+
+Running update for:
+ - vulkan-headers-1.3.239.0: UPDATING ...
+ - vulkan-headers-1.3.239.0: DONE.
+
+Packages updated!
 ```
-❯ result/bin/alterx -h
-[...]
 
-UPDATE:
-   -up, -update                 update alterx to latest version
-   -duc, -disable-update-check  disable automatic alterx update check
-```
-https://github.com/projectdiscovery/alterx/blob/29f4ad1576033f183f8e35757d09909a1a6ed57a/internal/runner/runner.go#L59-L62
+I can see it created all the required 10 commits. Properly bumping the version and the srcs' hashes.
 
-Played a bit around with the version patched to `v0.0.0`
-```diff
-diff --git a/internal/runner/banner.go b/internal/runner/banner.go
-index fa62427..0e42847 100644
---- a/internal/runner/banner.go
-+++ b/internal/runner/banner.go
-@@ -12,7 +12,7 @@ var banner = (`
- /_/ |_/_/\__/\__/_/ /_/|_|  				 
- `)
- 
--var version = "v0.0.1"
-+var version = "v0.0.0"
- 
- // showBanner is used to show the banner to the user
- func showBanner() {
-
-```
-```
-❯ echo "example.com" | result/bin/alterx
-
-   ___   ____          _  __
-  / _ | / / /____ ____| |/_/
- / __ |/ / __/ -_) __/>  <  
-/_/ |_/_/\__/\__/_/ /_/|_|  				
-
-		projectdiscovery.io
-
-[INF] Current alterx version v0.0.0 (outdated)
-```
-```
-❯ result/bin/alterx -update
-
-   ___   ____          _  __
-  / _ | / / /____ ____| |/_/
- / __ |/ / __/ -_) __/>  <  
-/_/ |_/_/\__/\__/_/ /_/|_|  				
-
-		projectdiscovery.io
-
-[updater] update of alterx 0.0.0 -> 0.0.1 failed , insufficient permission detected got: open /nix/store/y38yl02j8mqp8lp3qb5l95pwaynxbxkd-alterx-0.0.1/bin/.alterx.check-perm: read-only file system
-```
-But I guess the same applies to most packages from https://github.com/projectdiscovery/ packaged in nixpkgs /shrug
-
-Not blocking.
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
