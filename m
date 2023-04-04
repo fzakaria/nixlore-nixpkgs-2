@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mtoohey31" <mtoohey31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_oh-my-posh_14.22.0_=E2=86=92_14.27.0?=
-Date: Tue, 04 Apr 2023 23:14:47 +0000
-Message-ID: <224732@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule: binaries return an empty string for `runtime.GOROOT()`
+Date: Tue, 04 Apr 2023 23:15:41 +0000
+Message-ID: <224701.c1496712709@nixpkgs.nixlore.dev>
+In-Reply-To: <224701@nixpkgs.nixlore.dev>
+References: <224701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224732
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224701#issuecomment-1496712709
+X-GitHub-Login: mtoohey31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: oh-my-posh
-- Latest released version: 14.27.0
-
-- Current version on the unstable channel: 14.22.0
-- Current version on the stable/release channel: 12.16.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@lucperkins, @urandom2
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224732
+I believe this is a result of the program being compiled with the `-trimpath` argument. This can be disabled by passing `allowGoReference` to `buildGoModule`. Having `allowGoReference = false` is desirable so that Go programs' closures don't include the Go compiler by default.
