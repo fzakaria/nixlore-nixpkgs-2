@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
-Date: Tue, 04 Apr 2023 14:10:03 +0000
-Message-ID: <224489.rc1157317909@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 14:18:57 +0000
+Message-ID: <224489.rc1157330633@nixpkgs.nixlore.dev>
 In-Reply-To: <224489.rc1157316824@nixpkgs.nixlore.dev>
 References: <224489@nixpkgs.nixlore.dev> <224489.rc1157316824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1157317909
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1157330633
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    enableValidation = lib.mkEnableOption (
 > +      lib.mdDoc ''the validation of bootspec documents for each build.
 
-I don't know how to know if Go is already in the build-time closure and turn it on if it's available.
-If this is turned on, you have extra guarantees that your files are according to the current specification.
+I would prefer not to depend every nixos system on go (not even for build time) by default
