@@ -1,17 +1,29 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 0.6.0 -> 0.6.1
-Date: Tue, 04 Apr 2023 11:05:40 +0000
-Message-ID: <224622.r1370733079@nixpkgs.nixlore.dev>
-In-Reply-To: <224622@nixpkgs.nixlore.dev>
-References: <224622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
+Date: Tue, 04 Apr 2023 11:05:43 +0000
+Message-ID: <224626.rc1157086251@nixpkgs.nixlore.dev>
+In-Reply-To: <224626.patch.954953d2f447@nixpkgs.nixlore.dev>
+References: <224626@nixpkgs.nixlore.dev> <224626.patch.954953d2f447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224622#pullrequestreview-1370733079
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626#discussion_r1157086251
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/oca-port/default.nix b/pkgs/development/python-modules/oca-port/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      requests
+> +    ];
+> +    format = "pyproject";
+> +    SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +    passthru.updateScript = nix-update-script { };
+> +
+> +    pythonImportsCheck = [moduleName];
 
-Reviewed-by: picnoir <picnoir@users.noreply.github.com>
+```suggestion
+    pythonImportsCheck = [ moduleName ];
+```
