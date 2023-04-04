@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] glibc: 2.35-224 -> 2.37-8
-Date: Mon, 03 Apr 2023 19:16:58 +0000
-Message-ID: <188492.c1494846476@nixpkgs.nixlore.dev>
-In-Reply-To: <188492@nixpkgs.nixlore.dev>
-References: <188492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlpui: init at 1.5.0
+Date: Tue, 04 Apr 2023 05:31:15 +0000
+Message-ID: <188278.c1495369360@nixpkgs.nixlore.dev>
+In-Reply-To: <188278@nixpkgs.nixlore.dev>
+References: <188278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188492#issuecomment-1494846476
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188278#issuecomment-1495369360
+X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Yes, unfortunately this was merely a quick draft to test the build of tlpui. Also see https://github.com/d4nj1/TLPUI/issues/86 and https://github.com/d4nj1/TLPUI/pull/112.
