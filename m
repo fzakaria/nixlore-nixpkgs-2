@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Tue, 04 Apr 2023 17:26:16 +0000
-Message-ID: <223664.rc1157558858@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.rc1157516752@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.rc1157516752@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 17:32:24 +0000
+Message-ID: <223664.rc1157564954@nixpkgs.nixlore.dev>
+In-Reply-To: <223664.rc1157526091@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev> <223664.rc1157526091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1157558858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1157564954
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,21 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +)
 > +
-> +loaded_libraries = [x.path for x in psutil.Process(os.getpid()).memory_maps()]
-> +loaded_libraries = [x for x in loaded_libraries if "libstdc++" in x]
-> +
-> +assert loaded_libraries, "Didn't load either version of libstdc++"
-> +
-> +assert all(x.startswith(expected_libstdcxx_root) for x in loaded_libraries), (
+> +print(
+> +    "The python interpreter has correctly loaded the old version of"
+> +    f" libstdc++ as expected: {loaded_libraries}",
+> +    file=sys.stderr,
+> +)
+> +sys.exit(1)
 
-It checks if the test might have failed for an unforeseen reason. Might be handy when the test gets out of date. Or it might be entirely useless
+The state strikes back again. Yup, definitely refactoring this.
+
+Here's an explanation before I myself have forgot it.
+
+On line 18 we have already printed the error message that the test appears to be infallible (=useless).
+
+Then, the reason we expected to see an `ImportError` is because we have forced python to load the old libstdc++ in the beginning of the program, and then tried to import `load_libstdcxx_new` that couldn't look up the symbols it needed.
+
+Now what does it mean if we have reached this last print? It means that our tricks worked, and we have indeed loaded the old libstdc++ first, but our `load_libstdcxx_new` didn't require any new symbols.
+
+This is different from the errors the asserts above signal
