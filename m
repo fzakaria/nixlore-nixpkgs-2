@@ -1,19 +1,40 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bind: remove hard-coded `allow-query` config setting"
-Date: Tue, 04 Apr 2023 22:27:18 +0000
-Message-ID: <224712.c1496679478@nixpkgs.nixlore.dev>
-In-Reply-To: <224712@nixpkgs.nixlore.dev>
-References: <224712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fix x11docker dependencies
+Date: Tue, 04 Apr 2023 22:32:04 +0000
+Message-ID: <224723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224712#issuecomment-1496679478
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224723
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Must we revert? (I think) we do want the ability given by the original change, and I believe we can satisfy everyone with the right change. Perhaps it is operationally better to revert and submit a new change...
+###### Description of changes
 
-In terms of raw complexity, a temporary workaround should be straightforward (just by adding `allow-query { all; }` to each zone's `extraConfig`), and in many ways, I think this behavior more closely resembles what an experienced BIND user would expect.
+#211836
 
-I do see we have obviously changed behavior, which should absolutely be documented and called out, but I think there's a case to be made that this behavior is more "right" going forward.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224723
+base-commit: f3afe4d43c1137591f3a4d6c0cdd92a4e54c1990
