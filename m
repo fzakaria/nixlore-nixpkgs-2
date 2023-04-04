@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2023-04-01 -> 2023-04-02
-Date: Tue, 04 Apr 2023 09:46:20 +0000
-Message-ID: <224374.r1370601848@nixpkgs.nixlore.dev>
-In-Reply-To: <224374@nixpkgs.nixlore.dev>
-References: <224374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.1.2 -> 2.3.1
+Date: Tue, 04 Apr 2023 09:46:24 +0000
+Message-ID: <224461.merged.1680601584@nixpkgs.nixlore.dev>
+In-Reply-To: <224461@nixpkgs.nixlore.dev>
+References: <224461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224374#pullrequestreview-1370601848
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224461
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as ccf8781675a53e10349e53995ebb95800daacb4f.
