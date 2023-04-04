@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] license-scanner: init at 0.10.0
-Date: Tue, 04 Apr 2023 13:27:47 +0000
-Message-ID: <224651.c1495974203@nixpkgs.nixlore.dev>
-In-Reply-To: <224651@nixpkgs.nixlore.dev>
-References: <224651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 2022-07-29 -> 0.3.4
+Date: Tue, 04 Apr 2023 13:27:50 +0000
+Message-ID: <224617.c1495974319@nixpkgs.nixlore.dev>
+In-Reply-To: <224617@nixpkgs.nixlore.dev>
+References: <224617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224651#issuecomment-1495974203
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224617#issuecomment-1495974319
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>Please check if typing [ -z aaa ] make "[ command not found" output suddenly.
 
-  1 package built:
-
-- license-scanner
+I tested it on Darwin and seems to work, it doesn't throw the `[ command not found`
