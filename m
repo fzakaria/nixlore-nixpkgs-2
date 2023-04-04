@@ -1,12 +1,12 @@
 From: "Yueh-Shun Li" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] singularity-tools.buildImage: unify storeDir access
-Date: Tue, 04 Apr 2023 11:15:13 +0000
-Message-ID: <224636.patch.97eccd85b892@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] singularity-tools.buildImage: use .sif instead of .img as image name suffix
+Date: Tue, 04 Apr 2023 11:15:14 +0000
+Message-ID: <224636.patch.56f66ad65eea@nixpkgs.nixlore.dev>
 In-Reply-To: <224636@nixpkgs.nixlore.dev>
 References: <224636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636/commits/97eccd85b892660fb263cd17fb6f4a96765df9f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224636/commits/56f66ad65eea4675edeaefdb9fb17782b5a66cef
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-index 88cefa15c54c..945c973ac4b4 100644
+index 945c973ac4b4..b01124e47f01 100644
 --- a/pkgs/build-support/singularity-tools/default.nix
 +++ b/pkgs/build-support/singularity-tools/default.nix
-@@ -65,7 +65,7 @@ rec {
-             ''}
- 
-             # Build /bin and copy across closure
--            mkdir -p bin ./${builtins.storeDir}
-+            mkdir -p bin ./${storeDir}
-             for f in $(cat $layerClosure) ; do
-               cp -ar $f ./$f
-             done
+@@ -37,7 +37,7 @@ rec {
+       runAsRootFile = shellScript "run-as-root.sh" runAsRoot;
+       runScriptFile = shellScript "run-script.sh" runScript;
+       result = vmTools.runInLinuxVM (
+-        runCommand "${projectName}-image-${name}.img"
++        runCommand "${projectName}-image-${name}.sif"
+           {
+             buildInputs = [ singularity e2fsprogs util-linux gawk ];
+             layerClosure = writeMultipleReferencesToFile (contents ++ [ bash runScriptFile ]);
