@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] python310Packages.tensorflow: mark insecure
-Date: Tue, 04 Apr 2023 14:22:13 +0000
-Message-ID: <224660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.tensorflow: mark insecure
+Date: Tue, 04 Apr 2023 14:22:14 +0000
+Message-ID: <224660.patch.bc7e32a7f109@nixpkgs.nixlore.dev>
+In-Reply-To: <224660@nixpkgs.nixlore.dev>
+References: <224660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224660/commits/bc7e32a7f10949c55ba17f6c097d33950855f067
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #224436.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 05fc4507389b5431e5accd9bdb17ba03ef73b7ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224660
-base-commit: bf2543f6d4090ed8df8bdefcaecf09d00f7db9f0
+ .../python-modules/tensorflow/default.nix     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 39461fd7953d..f0e3ca249806 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -427,6 +427,27 @@ let
+       maintainers = with maintainers; [ jyp abbradar ];
+       platforms = with platforms; linux ++ darwin;
+       broken = !(xlaSupport -> cudaSupport);
++      knownVulnerabilities = [
++        "CVE-2023-27579"
++        "CVE-2023-25801"
++        "CVE-2023-25676"
++        "CVE-2023-25675"
++        "CVE-2023-25674"
++        "CVE-2023-25673"
++        "CVE-2023-25671"
++        "CVE-2023-25670"
++        "CVE-2023-25669"
++        "CVE-2023-25668"
++        "CVE-2023-25667"
++        "CVE-2023-25665"
++        "CVE-2023-25666"
++        "CVE-2023-25664"
++        "CVE-2023-25663"
++        "CVE-2023-25662"
++        "CVE-2023-25660"
++        "CVE-2023-25659"
++        "CVE-2023-25658"
++      ];
+     } // lib.optionalAttrs stdenv.isDarwin {
+       timeout = 86400; # 24 hours
+       maxSilent = 14400; # 4h, double the default of 7200s
