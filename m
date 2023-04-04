@@ -1,40 +1,35 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "grindhold" <grindhold@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check nixos-container names for underscores
-Date: Tue, 04 Apr 2023 14:48:43 +0000
-Message-ID: <224666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: check nixos-container names for underscores
+Date: Tue, 04 Apr 2023 14:48:44 +0000
+Message-ID: <224666.patch.108a6f181afc@nixpkgs.nixlore.dev>
+In-Reply-To: <224666@nixpkgs.nixlore.dev>
+References: <224666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224666/commits/108a6f181afc629d95c18543adc2a4c9d71a55f1
 X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-nixos-containers names must not contain underscores. if supplied a name with an underscore, the container's systemd-service won't come up. debugging reveals that machinectl will abort with "Invalid container name" if given such a name. I think that checking this at evaluation time will save a lot of people a lot of work and frustration. I have added an assertion that will trigger if underscores are being found in container names.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224666
-base-commit: 9cbf28e806f152d3d03ab592af030ad72aa45bd8
+ nixos/modules/virtualisation/nixos-containers.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 669981da5974..2dff65d47bbe 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -509,6 +509,12 @@ in
+                                 for details).
+                               '';
+                             }
++                            {
++                              assertion = !lib.strings.hasInfix "_" name;
++                              message = ''
++                                Names containing underscores are not allowed in nixos-containers. Please rename the container '${name}'
++                              '';
++                            }
+                           ];
+                         };
+                       };
