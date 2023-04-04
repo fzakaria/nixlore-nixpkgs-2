@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blamer-nvim: init at 2021-11-17
-Date: Tue, 04 Apr 2023 14:46:43 +0000
-Message-ID: <224602.merged.1680619603@nixpkgs.nixlore.dev>
-In-Reply-To: <224602@nixpkgs.nixlore.dev>
-References: <224602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptcommit: 0.1.15 -> 0.5.6
+Date: Tue, 04 Apr 2023 14:47:21 +0000
+Message-ID: <224641.c1496105122@nixpkgs.nixlore.dev>
+In-Reply-To: <224641@nixpkgs.nixlore.dev>
+References: <224641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224602
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224641#issuecomment-1496105122
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d6001a72ef2f7b8ef54a009b4da26c87b30ec96.
+I'm not sure why but it looks like darwin hydra jobsets are inactive. This is a simple update so looks fine to merge. I'll make a follow up MR on darwin in case anything broke.
