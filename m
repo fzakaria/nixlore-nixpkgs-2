@@ -1,41 +1,26 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "csjab" <csjab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.26.0 -> 2.26.1
-Date: Tue, 04 Apr 2023 23:26:37 +0000
-Message-ID: <224733.patch.b3998c33428d@nixpkgs.nixlore.dev>
-In-Reply-To: <224733@nixpkgs.nixlore.dev>
-References: <224733@nixpkgs.nixlore.dev>
+Subject: Improve search quality
+Date: Tue, 04 Apr 2023 23:39:13 +0000
+Message-ID: <224734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224733/commits/b3998c33428d46034197fbd471d02bc11fe792e8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224734
+X-GitHub-Login: csjab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cli/cli/compare/v2.26.0...v2.26.1
+## Issue description
 
-Changelog: https://github.com/cli/cli/releases/tag/v2.26.1
+An existing package named like "foo-bar" is not returned as a result of searching for "foo_bar", and vice versa.
+
+
+### Steps to reproduce
+
+Examples:
+* [Search for "zookeeper-mt"](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=zookeeper-mt) gives no results, even though [there is a "zookeeper_mt" package](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=zookeeper_mt)
+
+* [Search for "reorder_python_imports"](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=reorder_python_imports) gives no results, even though [there is a "reorder-python-imports" package](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=reorder-python-imports)
+
 ---
- pkgs/applications/version-management/gh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index 4c97160f0d1a..da32620cf586 100644
---- a/pkgs/applications/version-management/gh/default.nix
-+++ b/pkgs/applications/version-management/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.26.0";
-+  version = "2.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-PsZSlLI6ZcHsKWIwETJKPdNWin4YySGNpgH2Yc7rdF8=";
-+    hash = "sha256-ECYUpbzZXEJv0r9q66kLpUtp1gbgSeXdb3p4vHWIIk4=";
-   };
- 
-   vendorHash = "sha256-+8/cA0UxyVu7nyLhHYBWmn8Vs0O/EYepqTAOVU4gwt4=";
+GitHub: https://github.com/NixOS/nixpkgs/issues/224734
