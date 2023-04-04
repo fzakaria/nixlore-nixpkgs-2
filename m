@@ -1,15 +1,20 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add KiKit and dependencies
-Date: Tue, 04 Apr 2023 12:06:49 +0000
-Message-ID: <211829.c1495858905@nixpkgs.nixlore.dev>
-In-Reply-To: <211829@nixpkgs.nixlore.dev>
-References: <211829@nixpkgs.nixlore.dev>
+Subject: Re: x11docker missing deps
+Date: Tue, 04 Apr 2023 20:38:45 +0000
+Message-ID: <211836.c1496576224@nixpkgs.nixlore.dev>
+In-Reply-To: <211836@nixpkgs.nixlore.dev>
+References: <211836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211829#issuecomment-1495858905
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211836#issuecomment-1496576224
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.kikit python311Packages.kikit
+that is right, or it will get this error
+```
+/nix/store/zmf9sh0hk7sa787kp96wbid0h7qnp119-x11docker-7.6.0/bin/.x11docker-wrapped: line 1099: -: command not found
+x11docker WARNING: parse_inspect(): Error while parsing json for
+  DefaultRuntime     (Line 5691)
+```
