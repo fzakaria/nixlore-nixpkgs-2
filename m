@@ -1,19 +1,25 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "mfin" <mfin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.16 -> 3.28.5
-Date: Tue, 04 Apr 2023 14:06:22 +0000
-Message-ID: <224648.c1496037708@nixpkgs.nixlore.dev>
-In-Reply-To: <224648@nixpkgs.nixlore.dev>
-References: <224648@nixpkgs.nixlore.dev>
+Subject: Package request: supersonic
+Date: Tue, 04 Apr 2023 14:16:57 +0000
+Message-ID: <224658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224648#issuecomment-1496037708
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224658
+X-GitHub-Login: mfin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested manually:
+**Project description**
 
-* build `nix-build -A qgis-ltr`
-* running built binary with test project from QGIS source code `./result/bin/qgis ../../../osgeo/qgis/code/tests/testdata/quickapp_project.qgs`
-![screen-imincik-2023-04-04-15:57:56](https://user-images.githubusercontent.com/476346/229818905-5f048a91-a364-4084-8ca1-e94ee2057e35.png)
+A lightweight cross-platform desktop client for Subsonic music servers (Navidrome, Gonic, Airsonic, etc).
+
+**Metadata**
+
+* homepage URL: https://github.com/dweymouth/supersonic
+* source URL: https://github.com/dweymouth/supersonic
+* license: GPL3
+* platforms: Linux/Mac/Windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224658
