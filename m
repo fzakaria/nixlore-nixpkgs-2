@@ -1,39 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.38.5 -> 1.38.6
-Date: Tue, 04 Apr 2023 10:43:51 +0000
-Message-ID: <224630.patch.2a7d49afa368@nixpkgs.nixlore.dev>
-In-Reply-To: <224630@nixpkgs.nixlore.dev>
-References: <224630@nixpkgs.nixlore.dev>
+Subject: Package request: mullvad-browser
+Date: Tue, 04 Apr 2023 10:44:15 +0000
+Message-ID: <224631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224630/commits/2a7d49afa368c9f0719ee05d26f1ba9214e6539e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224631
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.wikimedia.org/hyperkitty/list/mediawiki-announce@lists.wikimedia.org/message/6UQBHI5FWLATD7QO7DI4YS54U7XSSLAN/
+**Project description**
 
-Fixes: CVE-2020-36649, CVE-2023-29141
+The Mullvad Browser is a privacy-focused web browser developed in a collaboration between [Mullvad VPN](https://mullvad.net/) and the [Tor Project](https://www.torproject.org/). It’s designed to minimize tracking and fingerprinting. You could say it’s a Tor Browser to use without the Tor Network. Instead, you can use it with a trustworthy VPN. The idea is to provide one more alternative – beside the Tor Network – to browse the internet with more privacy. To get as many people as possible to fight the big data gathering of today. To free the internet from mass surveillance.
+
+**Metadata**
+
+* homepage URL: https://mullvad.net/browser
+* source URL: https://github.com/mullvad/mullvad-browser
+* license: free
+* platforms: linux, darwin
+
 ---
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index 81f461cb1026..827d5d79106c 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.38.5";
-+  version = "1.38.6";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    sha256 = "sha256-YPxh/OzDP/Xaj7aokqtfCCr6yuI07LFj81RzMa+hGSM=";
-+    sha256 = "sha256-yNgQvnNn92gE639eETf2ZXKL844Q2fGsnWJ5quXU3Rw=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/224631
