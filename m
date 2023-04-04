@@ -1,13 +1,13 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "grindhold" <grindhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: init at 0.32.1
-Date: Mon, 20 Mar 2023 03:55:26 +0000
-Message-ID: <172380.closed.1679284526@nixpkgs.nixlore.dev>
-In-Reply-To: <172380@nixpkgs.nixlore.dev>
-References: <172380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livechart: init at 1.9.1
+Date: Tue, 04 Apr 2023 13:43:28 +0000
+Message-ID: <172332.closed.1680615808@nixpkgs.nixlore.dev>
+In-Reply-To: <172332@nixpkgs.nixlore.dev>
+References: <172332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172380
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172332
+X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
