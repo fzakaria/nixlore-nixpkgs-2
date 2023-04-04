@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nut-exporter: 2.5.3 -> 3.0.0
-Date: Tue, 04 Apr 2023 20:28:26 +0000
-Message-ID: <224700.patch.e8d059ebd0d1@nixpkgs.nixlore.dev>
-In-Reply-To: <224700@nixpkgs.nixlore.dev>
-References: <224700@nixpkgs.nixlore.dev>
+Subject: buildGoModule: binaries return an empty string for `runtime.GOROOT()`
+Date: Tue, 04 Apr 2023 20:29:51 +0000
+Message-ID: <224701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224700/commits/e8d059ebd0d194cb7193aa42d16abdbd9db49016
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224701
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nut-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/monitoring/prometheus/nut-exporter.nix b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-index ce859d669c6a..fee6bd1f4dbb 100644
---- a/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "nut-exporter";
--  version = "2.5.3";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "DRuggeri";
-     repo = "nut_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-I44unG7eKBGxjm2HnCcm1ThlrDpDglXBork7meOOGiw=";
-+    sha256 = "sha256-Y8G8nFhZ9Onxx40DJSTi0rnef8ulNTkj4bsPfqylOjQ=";
-   };
- 
--  vendorHash = "sha256-ji8JlEYChPBakt5y6+zcm1l04VzZ0/fjfGFJ9p+1KHE=";
-+  vendorHash = "sha256-DGCNYklINPPzC7kCdEUS7TqVvg2SnKFqe0qHs5RSmzY=";
- 
-   meta = with lib; {
-     description = "Prometheus exporter for Network UPS Tools";
+Binaries built using `buildGoModule` return an empty string for `runtime.GOROOT()`. This will change behavior and most likely break all apps relying on `GOROOT`.
+
+I noticed that `swag init` (see [`go-swag`](https://github.com/NixOS/nixpkgs/blob/fb3a9cec932aa6fe44119f944389c7c5a1b02070/pkgs/development/tools/go-swag/default.nix)) was producing inconsistent results based on whether it was installed through `nix-shell --pure -p go-swag`, installed using `go install github.com/swaggo/swag/cmd/swag@latest` or build manually from the GitHub repo.
+
+`go-swag` relies on `runtime.GOROOT()` to ignore files from the Go stdlib: https://github.com/swaggo/swag/blob/e67c96576bc94cbb0acc8026885ed53e0b08ad04/packages.go#L96
+
+This prefix-check always returns true due to `runtime.GOROOT() == ""`, effectively ignoring _all_ files.
+
+As it is unknown if this breaks other apps (due to them depending directly on `GOROOT`, or one of their dependencies), this should be fixed in `buildGoModule` and not only for the `go-swag` nixpkg.
+
+### Steps To Reproduce
+
+Minimal reproducible here: https://git.helsinki.tools/leon.klingele/nix-buildgomodule-bug
+Build it using `buildGoModule`. Running it will output something similar to
+
+```sh
+[..]
+runtime.GOROOT() == "" true
+```
+
+### Expected behavior
+
+I don't have a nix system at hand so I can't tell the exact output. But that one line which says `true` in the output above should say `false` instead.
+
+### Notify maintainers
+
+Sorry for the spam. I'm going to mentioning all users who have contributed to the Go compiler package this year.
+
+@dotlambda @zowoq @Stunkymonkey @zhaofengli @trofi @yu-re-ka
+
+### Metadata
+
+s.a., will update tomorrow if required.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224701
