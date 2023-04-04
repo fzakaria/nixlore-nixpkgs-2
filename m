@@ -1,13 +1,13 @@
-From: "javbit" <javbit@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add support for multiple devices in the gpsd daemon
-Date: Tue, 04 Apr 2023 02:16:34 +0000
-Message-ID: <224554.rc1156646658@nixpkgs.nixlore.dev>
+Date: Tue, 04 Apr 2023 02:26:03 +0000
+Message-ID: <224554.rc1156653318@nixpkgs.nixlore.dev>
 In-Reply-To: <224554.rc1156594995@nixpkgs.nixlore.dev>
 References: <224554@nixpkgs.nixlore.dev> <224554.rc1156594995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224554#discussion_r1156646658
-X-GitHub-Login: javbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224554#discussion_r1156653318
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 >          '';
 >        };
 
-> a release notes entry and a `mkRemoveOptionModule` notice about the change should be enough to do that.
+there's nothing in the manual and the keyboard ate a `d`, but noogle found it (by prefix) anyway: https://noogle.dev/?selected=%22lib.modules.mkRemovedOptionModule%22&term=%22mkremove%22
 
-@pennae Could you point me at some documentation for `mkRemoveOptionModule`?
-
-I'm unable to find it [here](https://github.com/NixOS/nixpkgs/blob/master/lib/options.nix) nor can I find it online or in the repo.
-
-Thanks again!
+can only recommend noogle for looking up docs :)
