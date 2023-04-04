@@ -1,47 +1,24 @@
-From: "Dominik Ritter" <dritter03@googlemail.com>
+From: "Zaedus" <Zaedus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josm: 18678 -> 18700
-Date: Tue, 04 Apr 2023 20:16:48 +0000
-Message-ID: <224697.patch.1c99e750c662@nixpkgs.nixlore.dev>
-In-Reply-To: <224697@nixpkgs.nixlore.dev>
-References: <224697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armcord: 3.1.6 -> 3.1.7
+Date: Tue, 04 Apr 2023 20:21:56 +0000
+Message-ID: <224587.c1496555347@nixpkgs.nixlore.dev>
+In-Reply-To: <224587@nixpkgs.nixlore.dev>
+References: <224587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224697/commits/1c99e750c662505da31ff3915a809be838145f10
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224587#issuecomment-1496555347
+X-GitHub-Login: Zaedus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index 91db91efa09d..ffcf26f7c003 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -3,20 +3,20 @@
- }:
- let
-   pname = "josm";
--  version = "18678";
-+  version = "18700";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      hash = "sha256-p0HjjF4SLPsD/KcAPNyHasuGrDPSQ/2KHjX1R2eywNo=";
-+      hash = "sha256-rJw38pOHi+OIjIKgglU0Y2Tlc/b8K9f04ru2IH0CUJ0=";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java17.zip";
--      hash = "sha256-YlSFHx37RkdTlQ3/ZAqj+ezv+cSVifsxR7s6S7pDd4o=";
-+      hash = "sha256-RTRe2GZz5B9QEYF04PiKtKJkWu0Em5WBqK4dVQVHK0g=";
-     };
-     pkg = fetchsvn {
-       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
-       rev = version;
--      sha256 = "sha256-Cga17ymUROJb5scpyOlo6JIgQ77yHavI0ciUpZN+jLk=";
-+      sha256 = "sha256-/zdOaiyuvSwdVZcnw0ghDj2I+YKpFLc12fjZUMtRtVg=";
-     };
-   };
- in
+I tried to build from your branch and there was a hash mismatch error.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/21klxx1dmvkklq5ppl7n8wvs03mjyair-ArmCord_3.1.7_amd64.deb.drv':
+         specified: sha256-WmPR+c36HKvpsV7T3VQ4scUX5SswqqwofXsJD1Aza+w=
+            got:    sha256-c0ejSivQbxpPUQ6P0YUya3q1EJ1yF4RFGur11BMwz3o=
+error: 1 dependencies of derivation '/nix/store/zy14bb518r310z5mqj6cfdrlja1y41cn-armcord-3.1.7.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/hqnh88ds413khl7q4r1qmkpisfj1zvl4-review-shell.drv' failed to build
+```
+Could you confirm by running `nix-build <insert nixpkgs dir here> -A armcord`?
+If armcord is already installed you can add the `--check` option to the above command to force rebuilding.
