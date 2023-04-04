@@ -1,20 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.serapi: 8.16.0+0.16.3 -> 8.17.0+0.17.0
-Date: Tue, 04 Apr 2023 01:19:02 +0000
-Message-ID: <224523.c1495206318@nixpkgs.nixlore.dev>
-In-Reply-To: <224523@nixpkgs.nixlore.dev>
-References: <224523@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python310Packages.pyarrow
+Date: Tue, 04 Apr 2023 01:20:04 +0000
+Message-ID: <224550.c1495207226@nixpkgs.nixlore.dev>
+In-Reply-To: <224550@nixpkgs.nixlore.dev>
+References: <224550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224523#issuecomment-1495206318
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224550#issuecomment-1495207226
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- coqPackages.coq-lsp
-- coqPackages.serapi
+https://github.com/NixOS/nixpkgs/pull/224466
