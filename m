@@ -1,22 +1,131 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.distlib: remove unnecessary and unreproducible exe's
-Date: Tue, 04 Apr 2023 15:58:31 +0000
-Message-ID: <224670.rc1157464984@nixpkgs.nixlore.dev>
-In-Reply-To: <224670.rc1157462889@nixpkgs.nixlore.dev>
-References: <224670@nixpkgs.nixlore.dev> <224670.rc1157462889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.27.3 -> 5.27.4
+Date: Tue, 04 Apr 2023 16:00:04 +0000
+Message-ID: <224659.c1496229482@nixpkgs.nixlore.dev>
+In-Reply-To: <224659@nixpkgs.nixlore.dev>
+References: <224659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224670#discussion_r1157464984
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224659#issuecomment-1496229482
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
-> @@ -39,4 +43,3 @@ buildPythonPackage rec {
->      maintainers = with maintainers; [ lnl7 ];
->    };
->  }
-> -
+Result of `nixpkgs-review pr 224659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-the extra, github would show a :red_circle:  if it was the only one
+  7 packages failed to build:
+
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+
+  103 packages built:
+
+- breath-theme
+- digikam
+- goverlay
+- goverlay.man
+- haruna
+- kde-rounded-corners
+- libsForQt5.applet-window-buttons
+- libsForQt5.aura-browser
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.breeze-grub
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.breeze-qt5.bin
+- libsForQt5.breeze-qt5.dev
+- libsForQt5.buho
+- libsForQt5.clip
+- libsForQt5.communicator
+- libsForQt5.discover
+- libsForQt5.flatpak-kcm
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kde2-decoration.dev
+- libsForQt5.kdecoration
+- libsForQt5.kdecoration.dev
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kgamma5
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.kpipewire
+- libsForQt5.krohnkite
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.kscreenlocker.dev
+- libsForQt5.ksshaskpass
+- libsForQt5.ksystemstats
+- libsForQt5.kwallet-pam
+- libsForQt5.kwayland-integration
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kwrited
+- libsForQt5.kzones
+- libsForQt5.layer-shell-qt
+- libsForQt5.libkscreen
+- libsForQt5.libkscreen.dev
+- libsForQt5.libksysguard
+- libsForQt5.libksysguard.bin
+- libsForQt5.libksysguard.dev
+- libsForQt5.lightly
+- libsForQt5.milou
+- libsForQt5.nota
+- libsForQt5.oxygen
+- libsForQt5.oxygen-sounds
+- libsForQt5.oxygen.bin
+- libsForQt5.oxygen.dev
+- libsForQt5.parachute
+- libsForQt5.pix
+- libsForQt5.plank-player
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-welcome
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.polkit-kde-agent
+- libsForQt5.polkit-kde-agent.dev
+- libsForQt5.powerdevil
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.sddm-kcm
+- libsForQt5.shelf
+- libsForQt5.spectacle
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.vvave
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-qt
+- lxqt.lxqt-config
+- material-kwin-decoration
+- maui-shell
+- plasma-applet-volumewin7mixer
+- sierra-breeze-enhanced
+- wacomtablet
