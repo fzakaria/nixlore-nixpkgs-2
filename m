@@ -1,24 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testpath: fix build reproducibility
-Date: Tue, 04 Apr 2023 15:47:06 +0000
-Message-ID: <223776.rc1157451066@nixpkgs.nixlore.dev>
-In-Reply-To: <223776.patch.0d601b53c776@nixpkgs.nixlore.dev>
-References: <223776@nixpkgs.nixlore.dev> <223776.patch.0d601b53c776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Tue, 04 Apr 2023 16:26:02 +0000
+Message-ID: <223664.rc1157495499@nixpkgs.nixlore.dev>
+In-Reply-To: <223664.patch.3af299f0148e@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev> <223664.patch.3af299f0148e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223776#discussion_r1157451066
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1157495499
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
-> @@ -24,6 +24,12 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  # exe are only required when testpath is used on windows
-> +  # https://github.com/jupyter/testpath/blob/de8ca59539eb23b9781e55848b7d2646c8c61df9/testpath/commands.py#L128
-> +  preBuild = lib.optional (!stdenv.targetPlatform.isWindows) ''
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -121,8 +122,8 @@ backendStdenv.mkDerivation rec {
+>      (placeholder "lib")
+>      (placeholder "out")
+>      "${placeholder "out"}/nvvm"
+> -    # Is it not handled by autoPatchelf automatically?
+> -    "${lib.getLib backendStdenv.cc.cc}/lib64"
+> +    # NOTE: use the same libstdc++ as the rest of nixpkgs, not from backendStdenv
+> +    "${lib.getLib stdenv.cc.cc}/lib64"
 
-this should be lib.optionalString
+I thought we just did a bunch of work refactoring so that we _could_ use `backendStdenv`'s `lib`? why are we reverting?
