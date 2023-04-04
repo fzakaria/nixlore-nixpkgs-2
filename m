@@ -1,40 +1,128 @@
-From: "javbit" <javbit@users.noreply.github.com>
+From: "Javed Mohamed" <jav@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add support for multiple devices in the gpsd daemon
-Date: Tue, 04 Apr 2023 00:31:19 +0000
-Message-ID: <224554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gpsd: add multiple-device support for gpsd
+Date: Tue, 04 Apr 2023 00:31:20 +0000
+Message-ID: <224554.patch.0490524e15ac@nixpkgs.nixlore.dev>
+In-Reply-To: <224554@nixpkgs.nixlore.dev>
+References: <224554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224554/commits/0490524e15acfbd30f6da3f2cf2b6c6828f95232
 X-GitHub-Login: javbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added support for multiple devices for `gpsd`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224554
-base-commit: 38263d02cf3a22e011e137b8f67cdf8419f28015
+ .../manual/release-notes/rl-2305.section.md   |  3 ++
+ nixos/modules/services/misc/gpsd.nix          | 46 +++++++++++--------
+ 2 files changed, 30 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index cbc58c6bdc5f..c4215470a8ad 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -365,6 +365,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The option `services.prometheus.exporters.pihole.interval` does not exist anymore and has been removed.
+ 
++- The option `services.gpsd.device` has been replaced with
++  `services.gpsd.devices`, which supports multiple devices.
++
+ - `k3s` can now be configured with an EnvironmentFile for its systemd service, allowing secrets to be provided without ending up in the Nix Store.
+ 
+ - `boot.initrd.luks.device.<name>` has a new `tryEmptyPassphrase` option, this is useful for OEM's who need to install an encrypted disk with a future settable passphrase
+diff --git a/nixos/modules/services/misc/gpsd.nix b/nixos/modules/services/misc/gpsd.nix
+index 9b03b6f9662e..ce0f9bb3ba28 100644
+--- a/nixos/modules/services/misc/gpsd.nix
++++ b/nixos/modules/services/misc/gpsd.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ with lib;
+ 
+@@ -8,12 +8,15 @@ let
+   gid = config.ids.gids.gpsd;
+   cfg = config.services.gpsd;
+ 
+-in
+-
+-{
++in {
+ 
+   ###### interface
+ 
++  imports = [
++    (lib.mkRemovedOptionModule [ "services" "gpsd" "device" ]
++      "Use `services.gpsd.devices` instead.")
++  ];
++
+   options = {
+ 
+     services.gpsd = {
+@@ -26,13 +29,17 @@ in
+         '';
+       };
+ 
+-      device = mkOption {
+-        type = types.str;
+-        default = "/dev/ttyUSB0";
++      devices = mkOption {
++        type = types.listOf types.str;
++        default = [ "/dev/ttyUSB0" ];
+         description = lib.mdDoc ''
+-          A device may be a local serial device for GPS input, or a URL of the form:
+-               `[{dgpsip|ntrip}://][user:passwd@]host[:port][/stream]`
+-          in which case it specifies an input source for DGPS or ntrip data.
++          List of devices that `gpsd` should subscribe to.
++
++          A device may be a local serial device for GPS input, or a
++          URL of the form:
++          `[{dgpsip|ntrip}://][user:passwd@]host[:port][/stream]` in
++          which case it specifies an input source for DGPS or ntrip
++          data.
+         '';
+       };
+ 
+@@ -89,17 +96,16 @@ in
+ 
+   };
+ 
+-
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+ 
+-    users.users.gpsd =
+-      { inherit uid;
+-        group = "gpsd";
+-        description = "gpsd daemon user";
+-        home = "/var/empty";
+-      };
++    users.users.gpsd = {
++      inherit uid;
++      group = "gpsd";
++      description = "gpsd daemon user";
++      home = "/var/empty";
++    };
+ 
+     users.groups.gpsd = { inherit gid; };
+ 
+@@ -109,13 +115,15 @@ in
+       after = [ "network.target" ];
+       serviceConfig = {
+         Type = "forking";
+-        ExecStart = ''
++        ExecStart = let
++          devices = utils.escapeSystemdExecArgs cfg.devices;
++        in ''
+           ${pkgs.gpsd}/sbin/gpsd -D "${toString cfg.debugLevel}"  \
+             -S "${toString cfg.port}"                             \
+             ${optionalString cfg.readonly "-b"}                   \
+             ${optionalString cfg.nowait "-n"}                     \
+             ${optionalString cfg.listenany "-G"}                  \
+-            "${cfg.device}"
++            ${devices}
+         '';
+       };
+     };
