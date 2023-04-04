@@ -1,40 +1,59 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] javaPackages.compiler.openjdk15: fix eval
-Date: Tue, 04 Apr 2023 16:28:23 +0000
-Message-ID: <224673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javaPackages.compiler.openjdk15: fix eval
+Date: Tue, 04 Apr 2023 16:28:24 +0000
+Message-ID: <224673.patch.21c659d543f7@nixpkgs.nixlore.dev>
+In-Reply-To: <224673@nixpkgs.nixlore.dev>
+References: <224673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224673/commits/21c659d543f764a3274a10cc5ffd4e0603df6a1e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-still doesn't build, but at least it evaluates
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224673
-base-commit: 5c54bec2de3a5cf005be903a5f3e33d0c9988c35
+ pkgs/development/compilers/openjdk/15.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+index b0401b03face..73d022c9fd91 100644
+--- a/pkgs/development/compilers/openjdk/15.nix
++++ b/pkgs/development/compilers/openjdk/15.nix
+@@ -9,16 +9,19 @@
+ }:
+ 
+ let
+-  major = "15";
+-  update = ".0.1";
+-  build = "-ga";
++  version = {
++    major = "15";
++    update = ".0.1";
++    build = "-ga";
++    __toString = self: "${self.major}${self.update}${self.build}";
++  };
+ 
+-  openjdk = stdenv.mkDerivation rec {
++  openjdk = stdenv.mkDerivation {
+     pname = "openjdk" + lib.optionalString headless "-headless";
+-    version = "${major}${update}${build}";
++    inherit version;
+ 
+     src = fetchurl {
+-      url = "https://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
++      url = "https://hg.openjdk.java.net/jdk-updates/jdk${version.major}u/archive/jdk-${version}.tar.gz";
+       sha256 = "1h8n5figc9q0k9p8b0qggyhvqagvxanfih1lj5j492c74cd1mx1l";
+     };
+ 
+@@ -149,8 +152,8 @@ let
+ 
+     disallowedReferences = [ openjdk15-bootstrap ];
+ 
+-    pos = builtins.unsafeGetAttrPos "feature" version;
+-    meta = import ./meta.nix lib version;
++    pos = builtins.unsafeGetAttrPos "major" version;
++    meta = import ./meta.nix lib version.major;
+ 
+     passthru = {
+       architecture = "";
