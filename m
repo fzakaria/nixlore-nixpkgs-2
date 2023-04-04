@@ -1,41 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimv-rs: 1.8.0 -> 2.0.0
-Date: Tue, 04 Apr 2023 21:29:58 +0000
-Message-ID: <224709.patch.3328e8906990@nixpkgs.nixlore.dev>
-In-Reply-To: <224709@nixpkgs.nixlore.dev>
-References: <224709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directfb: make reproducible
+Date: Tue, 04 Apr 2023 21:32:36 +0000
+Message-ID: <224687.rc1157790263@nixpkgs.nixlore.dev>
+In-Reply-To: <224687.patch.5241ee98da2b@nixpkgs.nixlore.dev>
+References: <224687@nixpkgs.nixlore.dev> <224687.patch.5241ee98da2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224709/commits/3328e89069901b8a7520b68fa7bbd4d5fca0b040
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224687#discussion_r1157790263
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vimv-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/directfb/default.nix b/pkgs/development/libraries/directfb/default.nix
+> @@ -25,6 +25,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> +  postPatch = ''
+> +    # https://github.com/deniskropp/DirectFB/blob/master/src/core/Makefile.am#L15
+> +    # BUILDTIME is embedded in the result
+> +    # if switching to cmake then a similar substitution has to be done
+> +    substituteInPlace src/core/Makefile.am \
+> +      --replace '`date -u "+%Y-%m-%d %H:%M"`' "`date -u \"+%Y-%m-%d %H:%M\" --date="@''${SOURCE_DATE_EPOCH}"`"
 
-diff --git a/pkgs/tools/misc/vimv-rs/default.nix b/pkgs/tools/misc/vimv-rs/default.nix
-index dd19b2e89c2f..a0da6f236e44 100644
---- a/pkgs/tools/misc/vimv-rs/default.nix
-+++ b/pkgs/tools/misc/vimv-rs/default.nix
-@@ -2,15 +2,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vimv-rs";
--  version = "1.8.0";
-+  version = "2.0.0";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "vimv";
--    hash = "sha256-HEWhWPLFIEo+sOz0pbvhoFRNhYh/x0ohqDs48sHgHHk=";
-+    hash = "sha256-dc1jN9phrTfLwa6Dx1liXNu49V2qjpiuHqn4KQnPYWQ=";
-   };
- 
--  cargoHash = "sha256-ghO8HrHk5rjUiNbutWnrQLAd8vtVKV6pK12XZuSudSs=";
-+  cargoHash = "sha256-1Oa4R85w5FyC6rjoZe53bJIykSSkUv2X3LQvK4w+qs0=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
- 
+Is it intentional to let the date expand at substitution time as opposed to "make" time (2nd parameter to --replace is in double quotes instead of single quotes)?
