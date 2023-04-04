@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyproj: 3.4.1 -> 3.5.0
-Date: Tue, 04 Apr 2023 11:59:20 +0000
-Message-ID: <223627.c1495849156@nixpkgs.nixlore.dev>
-In-Reply-To: <223627@nixpkgs.nixlore.dev>
-References: <223627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.dune-configurator: 2.9.3 -> 3.7.1
+Date: Tue, 04 Apr 2023 12:20:16 +0000
+Message-ID: <223745.c1495876384@nixpkgs.nixlore.dev>
+In-Reply-To: <223745@nixpkgs.nixlore.dev>
+References: <223745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223627#issuecomment-1495849156
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223745#issuecomment-1495876384
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @lsix , looks good to me .
+There has just been a patch release of Dune which I made a PR for; https://github.com/NixOS/nixpkgs/pull/224644
