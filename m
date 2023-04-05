@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "G3zz" <G3zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.20 -> 6.1.22, linux_xanmod_latest: 6.2.7 -> 6.2.9
-Date: Wed, 05 Apr 2023 11:17:05 +0000
-Message-ID: <224249.c1497319083@nixpkgs.nixlore.dev>
-In-Reply-To: <224249@nixpkgs.nixlore.dev>
-References: <224249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/darwin-builder: add disk space options
+Date: Wed, 05 Apr 2023 11:25:36 +0000
+Message-ID: <224480.rc1158381597@nixpkgs.nixlore.dev>
+In-Reply-To: <224480.rc1157404237@nixpkgs.nixlore.dev>
+References: <224480@nixpkgs.nixlore.dev> <224480.rc1157404237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224249#issuecomment-1497319083
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224480#discussion_r1158381597
+X-GitHub-Login: G3zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #224809
+> diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+> @@ -61,3 +61,74 @@ builders-use-substitutes = true
+> [...]
+> +      system = linuxSystem;
+> +      configuration = {
+> +        imports = [
+> +          "${nixpkgs}/nixos/modules/profiles/macos-builder.nix"
+> +        ];
+> +        virtualisation.host.pkgs = pkgs;
+> +      };
+> +    };
+
+I just tried this and it causes an error because the system.nixos.revision parameter gets set to self.rev by the `nixpkgs` flake. I think either we have to revert back to the original ,or if we want to use the flake inputs, adding a new `darwin-builder.system.nixos.revision` option, or  change to `system.nixos.revision = mkForce null`. What are your thoughts?
