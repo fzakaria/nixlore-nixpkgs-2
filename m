@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
-Date: Wed, 05 Apr 2023 13:43:16 +0000
-Message-ID: <224794.rc1158541010@nixpkgs.nixlore.dev>
-In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
-References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: Remove unicode from message
+Date: Wed, 05 Apr 2023 13:44:29 +0000
+Message-ID: <224746.c1497513199@nixpkgs.nixlore.dev>
+In-Reply-To: <224746@nixpkgs.nixlore.dev>
+References: <224746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158541010
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224746#issuecomment-1497513199
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
-> @@ -0,0 +1,48 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, electron
-> +, makeWrapper
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> That is why they are generally accepted and any tool that wants to attempt to parse historic commit messages will quickly discover that it needs to support them.
 
-`stdenvNoCC` *might* also work, though I'm not sure.
+It is generally accepted that some share of commit messages do not follow CONTRIBUTING.md precisely. Getting to zero is hard, but if a safe change in a script can reduce the amount of deviations, that's a nice thing.
