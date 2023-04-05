@@ -1,33 +1,20 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vultr-cli: enable tests
-Date: Wed, 05 Apr 2023 16:19:40 +0000
-Message-ID: <224840.patch.2e4311834db9@nixpkgs.nixlore.dev>
-In-Reply-To: <224840@nixpkgs.nixlore.dev>
-References: <224840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stc-cli: init at 1.4
+Date: Wed, 05 Apr 2023 16:23:16 +0000
+Message-ID: <224792.r1373279667@nixpkgs.nixlore.dev>
+In-Reply-To: <224792@nixpkgs.nixlore.dev>
+References: <224792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224840/commits/2e4311834db93d625c7f7ab82983ee09781aa975
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224792#pullrequestreview-1373279667
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They run just fine.
-Seems to be a leftover from #94632 (cea7cd902eb4cd87f0b8eac9ee08f6cd8b92635f), which changed the default of `doCheck` from `false` to `true`
----
- pkgs/development/tools/vultr-cli/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+I would strongly prefer this package be called syncthing-cli considering it's a decent name that fits the project still, and is in the tags.
 
-diff --git a/pkgs/development/tools/vultr-cli/default.nix b/pkgs/development/tools/vultr-cli/default.nix
-index 6de040eb5f41..dcccf6f00f61 100644
---- a/pkgs/development/tools/vultr-cli/default.nix
-+++ b/pkgs/development/tools/vultr-cli/default.nix
-@@ -13,8 +13,6 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-P4xr7zVTwBRVoPxtKn3FNV7Vp6lI4uWdTJyXwex8Fe4=";
- 
--  doCheck = false;
--
-   meta = with lib; {
-     description = "Official command line tool for Vultr services";
-     homepage = "https://github.com/vultr/vultr-cli";
+There's already https://github.com/dudykr/stc which has many more stars
+And the stc that is syncthing-cli is pretty dead having no changes in a year
+
+This stc: https://github.com/dudykr/stc will likely be packaged once it's off the rust nightly releases
