@@ -1,41 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] python310Packages.bellows: 0.34.10 -> 0.35.0
-Date: Wed, 05 Apr 2023 21:42:31 +0000
-Message-ID: <224882.patch.cb0092447583@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] python310Packages.bimmer-connected: 0.13.0 -> 0.13.1
+Date: Wed, 05 Apr 2023 21:42:32 +0000
+Message-ID: <224882.patch.cc4364540392@nixpkgs.nixlore.dev>
 In-Reply-To: <224882@nixpkgs.nixlore.dev>
 References: <224882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/cb0092447583d7f40ea3b7e7c51245692ee8f68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/cc436454039214c7de85f7a5d32d18665560e4b4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/bellows/releases/tag/0.35.0
+https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.13.1
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bimmer-connected/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 621f8ef5b2cc..a39cce656a21 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+index 1dfb731f9f0a..19be27891f4e 100644
+--- a/pkgs/development/python-modules/bimmer-connected/default.nix
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.34.10";
-+  version = "0.35.0";
+   pname = "bimmer-connected";
+-  version = "0.13.0";
++  version = "0.13.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "bellows";
+   disabled = pythonOlder "3.6";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "bimmerconnected";
+     repo = "bimmer_connected";
      rev = "refs/tags/${version}";
--    hash = "sha256-eD9E/NbM3t1kWhPwY2SmjuCk+XVwklm4rwzISlQHtq0=";
-+    hash = "sha256-LxIIaxrDWRdYV3K2Geuz0gdDEzqMzYN1tXvjIkQxQoA=";
+-    hash = "sha256-o6rCxSJtWqcHqcrhKaVSxEfFLDBikUU9jAszRjihM2o=";
++    hash = "sha256-bkJhVMcQifNWT/TkUDR2xHlKFHf0lydHdRMQotZWeCM=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
+@@ -50,6 +50,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/bimmerconnected/bimmer_connected/releases/tag/${version}";
+     description = "Library to read data from the BMW Connected Drive portal";
+     homepage = "https://github.com/bimmerconnected/bimmer_connected";
+     license = licenses.asl20;
