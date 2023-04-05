@@ -1,40 +1,89 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildBazelPackage: allow buildAttrs and fetchAttrs to override inherited attrs
-Date: Wed, 05 Apr 2023 03:48:12 +0000
-Message-ID: <224765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildBazelPackage: allow buildAttrs and fetchAttrs to override inherited attrs
+Date: Wed, 05 Apr 2023 03:48:13 +0000
+Message-ID: <224765.patch.1ee2c5c9ebf5@nixpkgs.nixlore.dev>
+In-Reply-To: <224765@nixpkgs.nixlore.dev>
+References: <224765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224765/commits/1ee2c5c9ebf564f88d6bbc26bd8d2dd376106b6a
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This allows fetch to use different flags or build different targets, useful to create fetch derivations that can be shared across multiple configurations / systems.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224765
-base-commit: 4116178905c9a81d900074fdf17e34b54a3b8e65
+ .../build-bazel-package/default.nix           | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index ab2014ea6a63..1901aa2235e7 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -44,7 +44,15 @@ args@{
+ }:
+ 
+ let
+-  fArgs = removeAttrs args [ "buildAttrs" "fetchAttrs" "removeRulesCC" ];
++  fArgs = removeAttrs args [ "buildAttrs" "fetchAttrs" "removeRulesCC" ] // {
++    name = name;
++    bazelFlags = bazelFlags;
++    bazelBuildFlags = bazelBuildFlags;
++    bazelTestFlags = bazelTestFlags;
++    bazelFetchFlags = bazelFetchFlags;
++    bazelTestTargets = bazelTestTargets;
++    dontAddBazelOpts = dontAddBazelOpts;
++  };
+   fBuildAttrs = fArgs // buildAttrs;
+   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
+   bazelCmd = { cmd, additionalFlags, targets }:
+@@ -69,11 +77,9 @@ let
+     '';
+ in
+ stdenv.mkDerivation (fBuildAttrs // {
+-  inherit name bazelFlags bazelBuildFlags bazelTestFlags bazelFetchFlags bazelTargets bazelTestTargets;
+ 
+   deps = stdenv.mkDerivation (fFetchAttrs // {
+     name = "${name}-deps.tar.gz";
+-    inherit bazelFlags bazelBuildFlags bazelTestFlags bazelFetchFlags bazelTargets bazelTestTargets;
+ 
+     impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ fFetchAttrs.impureEnvVars or [];
+ 
+@@ -103,7 +109,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+             "--loading_phase_threads=1"
+             "$bazelFetchFlags"
+           ];
+-          targets = bazelTargets ++ bazelTestTargets;
++          targets = fFetchAttrs.bazelTargets ++ fFetchAttrs.bazelTestTargets;
+         }
+       }
+ 
+@@ -187,8 +193,6 @@ stdenv.mkDerivation (fBuildAttrs // {
+     done
+   '' + fBuildAttrs.preConfigure or "";
+ 
+-  inherit dontAddBazelOpts;
+-
+   buildPhase = fBuildAttrs.buildPhase or ''
+     runHook preBuild
+ 
+@@ -221,15 +225,15 @@ stdenv.mkDerivation (fBuildAttrs // {
+       bazelCmd {
+         cmd = "test";
+         additionalFlags =
+-          ["--test_output=errors"] ++  bazelTestFlags;
+-        targets = bazelTestTargets;
++          ["--test_output=errors"] ++ fBuildAttrs.bazelTestFlags;
++        targets = fBuildAttrs.bazelTestTargets;
+       }
+     }
+     ${
+       bazelCmd {
+         cmd = "build";
+-        additionalFlags = bazelBuildFlags;
+-        targets = bazelTargets;
++        additionalFlags = fBuildAttrs.bazelBuildFlags;
++        targets = fBuildAttrs.bazelTargets;
+       }
+     }
+     runHook postBuild
