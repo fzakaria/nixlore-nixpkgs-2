@@ -1,31 +1,31 @@
-From: "Dmitriy Nikiforov" <tuningiposadka@gmail.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] xmrig-cuda: set platform from unix to linux
-Date: Wed, 05 Apr 2023 18:07:03 +0000
-Message-ID: <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <224848@nixpkgs.nixlore.dev>
-References: <224848@nixpkgs.nixlore.dev>
+Subject: Package request: abrowser
+Date: Wed, 05 Apr 2023 18:07:36 +0000
+Message-ID: <224849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848/commits/6b7ccec01cd01aaa1672a29b588371ae1176f7b4
-X-GitHub-Login: 0x241F31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224849
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xmrig/xmrig-cuda.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
-index f53c62710824..17c3120293dc 100644
---- a/pkgs/applications/misc/xmrig/xmrig-cuda.nix
-+++ b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
-@@ -56,7 +56,7 @@ backendStdenv.mkDerivation rec {
-     description = "CUDA library for XMRig";
-     homepage = "https://github.com/xmrig/xmrig-cuda";
-     license = licenses.gpl3Plus;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ mrfoxpro ];
-   };
- }
+Abrowser is Trisquel's version of Mozilla's popular web browser with the trademarked logos replaced. Replacing the trademarked logos gets rid of the trademark restriction that forbids selling the software, which would have effectively made it non-free software.
+By default, Abrowser resets browser geometry and zoom level, as privacy features. If you wish to disable these features, you can do so by going to about:config and changing privacy.resistFingerprinting to False. 
+By default Abrowser will not share nor ask to share your location, if you require this feature to be enabled, you can do so by going to about:config and changing geo.enabled to True.
+"Abrowser, other that saner default settings to improve privacy, is pretty much Firefox and should provide a quite "neutral" browsing experience. IceCat [or Librewolf] on the other hand includes more aggressive freedom and privacy features".
+
+**Metadata**
+
+* homepage URL: https://trisquel.info/en/wiki/abrowser-help
+* source URL: https://archive.trisquel.info/trisquel/pool/main/f/firefox/
+* license: mpl20
+* platforms: linux
+
+The latest version number can be obtained with `curl -s 'https://archive.trisquel.info/trisquel/pool/main/f/firefox/?C=M;O=D' | grep build | cut -d+ -f3 | cut -d'_' -f2 | sort -rn | head -1`
+The latest source archive can be downloaded with `wget https://archive.trisquel.info/trisquel/pool/main/f/firefox/$(curl -s 'https://archive.trisquel.info/trisquel/pool/main/f/firefox/?C=M;O=D' | grep firefox | grep trisquel | grep build | cut -d\" -f6 | head -1)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224849
