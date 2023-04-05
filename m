@@ -1,31 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
-Date: Wed, 05 Apr 2023 12:18:58 +0000
-Message-ID: <224794.rc1158439143@nixpkgs.nixlore.dev>
-In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
-References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 3.12.0 -> 3.13.0
+Date: Wed, 05 Apr 2023 12:19:07 +0000
+Message-ID: <224789.r1372788294@nixpkgs.nixlore.dev>
+In-Reply-To: <224789@nixpkgs.nixlore.dev>
+References: <224789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158439143
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224789#pullrequestreview-1372788294
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +    ar x $src
-> +    tar xf data.tar.xz
-> +
-> +    runHook postUnpack
-> +  '';
-> +  
-> +  nativeBuildInputs = [ makeWrapper ];
+Approved.
 
-```suggestion
-  '';
- 
-  nativeBuildInputs = [ makeWrapper ];
-```
+Reviewed-by: higebu <higebu@users.noreply.github.com>
