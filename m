@@ -1,15 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kafka: Settings and KRaft support
-Date: Wed, 05 Apr 2023 12:49:46 +0000
-Message-ID: <224611.c1497433070@nixpkgs.nixlore.dev>
-In-Reply-To: <224611@nixpkgs.nixlore.dev>
-References: <224611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
+Date: Wed, 05 Apr 2023 12:50:15 +0000
+Message-ID: <224794.rc1158475884@nixpkgs.nixlore.dev>
+In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224611#issuecomment-1497433070
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158475884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kafka.kafka kafka.kafka_kraft
+> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +    ar x $src
+> +    tar xf data.tar.xz
+> +
+> +    runHook postUnpack
+> +  '';
+> + 
+> +  nativeBuildInputs = [ makeWrapper ];
+
+```suggestion
+  '';
+
+  nativeBuildInputs = [ makeWrapper ];
+```
