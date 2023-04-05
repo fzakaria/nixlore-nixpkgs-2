@@ -1,24 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.14.0 -> 0.15.0
-Date: Wed, 05 Apr 2023 19:22:28 +0000
-Message-ID: <224819.c1498000280@nixpkgs.nixlore.dev>
-In-Reply-To: <224819@nixpkgs.nixlore.dev>
-References: <224819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
+Date: Wed, 05 Apr 2023 19:23:24 +0000
+Message-ID: <224848.rc1158924801@nixpkgs.nixlore.dev>
+In-Reply-To: <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
+References: <224848@nixpkgs.nixlore.dev> <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224819#issuecomment-1498000280
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#discussion_r1158924801
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, upstream uses `-extldflags '-static'`[^1]  and `withoutebpf`[^2] with `CGO_ENABLED=0`[^3].
-Guess this works as well.
-Nice catch.
+> diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
+> @@ -0,0 +1,46 @@
+> +{ stdenv
+> +, autoAddOpenGLRunpathHook
+> +, fetchFromGitHub
+> +, cmake
+> +, pkgs
+> +, tree
+> +, cudaArch ? 61
 
-But please don't forget to squash and reword your commit :) 
+It would seem that upstream accepts a semicolon-separated list of architectures: https://github.com/xmrig/xmrig-cuda/blob/f04d875daffc1725e60511fff609ab19555c7a84/cmake/CUDA.cmake#L52
 
+Also, can move this down to the `let ... in` and use the default list of architectures from `cudaPackages.cudaFlags`.
+Here's an example of generating a semicolon-separated list of architectures, represented as double digit numbers without any periods: https://github.com/NixOS/nixpkgs/blob/6ed024336b9f28e05dda6b2102effad0d717a30c/pkgs/development/libraries/science/math/faiss/default.nix#L101
 
-[^1]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L51
-[^2]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L119
-[^3]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L116
+Again, I know it's not ideal, but it's what we have right now
