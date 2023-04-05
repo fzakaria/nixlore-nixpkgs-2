@@ -1,134 +1,31 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Wed, 05 Apr 2023 00:48:53 +0000
-Message-ID: <223664.c1496777424@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 00:49:00 +0000
+Message-ID: <223664.c1496777495@nixpkgs.nixlore.dev>
 In-Reply-To: <223664@nixpkgs.nixlore.dev>
 References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1496777424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1496777495
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223664 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages failed to build:
+###### Failed derivations
 
-- cudaPackages.nvidia_driver
-- cudaPackages.tensorrt
-- cudaPackages.tensorrt.dev
-- mathematica-cuda
-- python310Packages.tensorrt
-- python310Packages.tensorrt.dist
-- python310Packages.theanoWithCuda
-- python310Packages.theanoWithCuda.dist
-- python310Packages.tiny-cuda-nn
-- python311Packages.tensorrt
-- python311Packages.tensorrt.dist
-- python311Packages.theanoWithCuda
-- python311Packages.theanoWithCuda.dist
-- truecrack-cuda
-
-  99 packages built:
-
-- caffeWithCuda
-- caffeWithCuda.bin
-- colmapWithCuda
-- cudaPackages.backendStdenv
-- cudaPackages.cuda_cccl
-- cudaPackages.cuda_cudart
-- cudaPackages.cuda_cuobjdump
-- cudaPackages.cuda_cupti
-- cudaPackages.cuda_cuxxfilt
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb
-- cudaPackages.cuda_memcheck
-- cudaPackages.cuda_nsight
-- cudaPackages.cuda_nvcc
-- cudaPackages.cuda_nvdisasm
-- cudaPackages.cuda_nvml_dev
-- cudaPackages.cuda_nvprof
-- cudaPackages.cuda_nvprune
-- cudaPackages.cuda_nvrtc
-- cudaPackages.cuda_nvtx
-- cudaPackages.cuda_nvvp
-- cudaPackages.cuda_sanitizer_api
-- cudaPackages.cudatoolkit
-- cudaPackages.cudatoolkit.doc
-- cudaPackages.cudatoolkit.lib
-- cudaPackages.cudnn
-- cudaPackages.cudnn_8_4_1
-- cudaPackages.cudnn_8_5_0
-- cudaPackages.cudnn_8_6_0
-- cudaPackages.cudnn_8_7_0
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.fabricmanager
-- cudaPackages.libcublas
-- cudaPackages.libcufft
-- cudaPackages.libcufile
-- cudaPackages.libcurand
-- cudaPackages.libcusolver
-- cudaPackages.libcusparse
-- cudaPackages.libnpp
-- cudaPackages.libnvidia_nscq
-- cudaPackages.libnvjpeg
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages.nvidia_fs
-- faissWithCuda
-- faissWithCuda.demos
-- forge
-- gcc11Stdenv
-- gpu-burn
-- gpu-screen-recorder
-- gpu-screen-recorder-gtk
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- hip-nvidia.doc
-- katagoWithCuda
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- magma (magma-cuda ,magma_2_7_1)
-- magma_2_6_2
-- nvidia-thrust-cuda
-- nvtop
-- nvtop-nvidia
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.jaxlibWithCuda
-- python310Packages.jaxlibWithCuda.dist
-- python310Packages.numbaWithCuda
-- python310Packages.numbaWithCuda.dist
-- python310Packages.pycuda
-- python310Packages.pycuda.dist
-- python310Packages.pynvml
-- python310Packages.pynvml.dist
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.pyrealsense2WithCuda.dev
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- tiny-cuda-nn
-- xgboostWithCuda
-- xpraWithNvenc
-- xpraWithNvenc.dist
+- [ ] Mathematica_13.2.1_BNDL_LINUX.sh.drv (derivation hash: qpvcybb4sh5w62c3g57fnvj20kjxqhg6)
+  - https://gist.github.com/SomeoneSerge/78c246903c36faa879b125411f47f59e
+- [ ] TensorRT-8.4.0.6.Linux.x86_64-gnu.cuda-11.6.cudnn8.3.tar.gz.drv (derivation hash: ddhsvk6j0027zlvip8125yx4m02xn289)
+  - https://gist.github.com/SomeoneSerge/a9c7e12de8e9cba1f13e20007fd2efe3
+- [ ] truecrack-3.6.drv (derivation hash: h9lfwrv4f27xqf92746cm1ajv7nb0p6v)
+  - https://gist.github.com/SomeoneSerge/11f1df96580eb894ecc08b5c5427455c
+- [ ] tiny-cuda-nn.drv (derivation hash: 8j7n0ki960mmjhk8mm4b7fvrgwdzdcmw)
+  - https://gist.github.com/SomeoneSerge/cf735331663c4a268639f77e02bb289c
+- [ ] python3.10-theano-1.0.5.drv (derivation hash: 7ncmf4zk4ni9ls58cmz5n5pkg4mg2id4)
+  - https://gist.github.com/SomeoneSerge/a0e0214e57448d25ad874c604678f24a
+- [ ] python3.11-theano-1.0.5.drv (derivation hash: 1hyrmklvlw3rk6ka5p55fwmpbc0ps6d4)
+  - https://gist.github.com/SomeoneSerge/ea6676366f971b720fcc590f0d42e477
+- [ ] nvidia_driver-515.43.04.drv (derivation hash: 1ibxrcfvlyj5dfa73wbkmfk2znfksn1y)
+  - https://gist.github.com/SomeoneSerge/b9f9063a0a01307cfb88f50af009bd23
