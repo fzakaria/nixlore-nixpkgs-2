@@ -1,12 +1,12 @@
 From: "maxammann" <maxammann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tracy: fix build on macos (fixes #223469)
-Date: Wed, 05 Apr 2023 22:54:30 +0000
-Message-ID: <223835.rc1159101131@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 22:54:46 +0000
+Message-ID: <223835.rc1159101268@nixpkgs.nixlore.dev>
 In-Reply-To: <223835.rc1159100295@nixpkgs.nixlore.dev>
 References: <223835@nixpkgs.nixlore.dev> <223835.rc1159100295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835#discussion_r1159101131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835#discussion_r1159101268
 X-GitHub-Login: maxammann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optionals (stdenv.isDarwin && lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") [ darwin.apple_sdk.frameworks.UniformTypeIdentifiers ]
 > +    ++ lib.optionals stdenv.isLinux [ tbb dbus pkgs.hicolor-icon-theme freetype ];
 
-Ah yeah, pkgs is not there :)
-
-Thanks! Let's see if it works and if not, that would be great!
+I upgraded directly to 0.9.1 so the patch is compatible.
