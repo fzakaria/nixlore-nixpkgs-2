@@ -1,25 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hayagriva
-Date: Wed, 05 Apr 2023 09:28:42 +0000
-Message-ID: <224798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip.sh: preserve file dates
+Date: Wed, 05 Apr 2023 09:31:38 +0000
+Message-ID: <224669.r1372522873@nixpkgs.nixlore.dev>
+In-Reply-To: <224669@nixpkgs.nixlore.dev>
+References: <224669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224798
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224669#pullrequestreview-1372522873
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Convert bibtex file to yaml which typst needed.
-
-**Metadata**
-
-* homepage URL: https://typst.app
-* source URL: https://github.com/typst/hayagriva
-* license: mit, apache
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/224798
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
