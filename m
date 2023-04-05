@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5/qtwayland: drop merged patch
-Date: Wed, 05 Apr 2023 10:19:34 +0000
-Message-ID: <224800.merged.1680689974@nixpkgs.nixlore.dev>
-In-Reply-To: <224800@nixpkgs.nixlore.dev>
-References: <224800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directfb: make reproducible
+Date: Wed, 05 Apr 2023 10:31:14 +0000
+Message-ID: <224687.rc1158331318@nixpkgs.nixlore.dev>
+In-Reply-To: <224687.rc1157790263@nixpkgs.nixlore.dev>
+References: <224687@nixpkgs.nixlore.dev> <224687.rc1157790263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224800
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224687#discussion_r1158331318
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f011a8c9059c9b65fcf9635e9edf0246ebb40256.
+> diff --git a/pkgs/development/libraries/directfb/default.nix b/pkgs/development/libraries/directfb/default.nix
+> @@ -25,6 +25,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> +  postPatch = ''
+> +    # https://github.com/deniskropp/DirectFB/blob/master/src/core/Makefile.am#L15
+> +    # BUILDTIME is embedded in the result
+> +    # if switching to cmake then a similar substitution has to be done
+> +    substituteInPlace src/core/Makefile.am \
+> +      --replace '`date -u "+%Y-%m-%d %H:%M"`' "`date -u \"+%Y-%m-%d %H:%M\" --date="@''${SOURCE_DATE_EPOCH}"`"
+
+Yes, but it also doesn't matter
