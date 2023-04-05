@@ -1,15 +1,16 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus.alertmanagerIrcRelay: init
-Date: Tue, 21 Mar 2023 08:15:41 +0000
-Message-ID: <171276.c1477425863@nixpkgs.nixlore.dev>
-In-Reply-To: <171276@nixpkgs.nixlore.dev>
-References: <171276@nixpkgs.nixlore.dev>
+Subject: Re: Building singularity container very slow
+Date: Wed, 05 Apr 2023 21:49:28 +0000
+Message-ID: <171551.c1498202588@nixpkgs.nixlore.dev>
+In-Reply-To: <171551@nixpkgs.nixlore.dev>
+References: <171551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171276#issuecomment-1477425863
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171551#issuecomment-1498202588
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your help and support with this PR!
+FYI, I'm refactoring the singularity-tools. #224636
+Suggestions and feedback will be appreciated.
