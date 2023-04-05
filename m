@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nitime: 0.9 -> 0.10.1
-Date: Wed, 05 Apr 2023 13:50:22 +0000
-Message-ID: <224779.r1372960026@nixpkgs.nixlore.dev>
-In-Reply-To: <224779@nixpkgs.nixlore.dev>
-References: <224779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] python310Packages.tensorflow: mark insecure
+Date: Wed, 05 Apr 2023 13:50:35 +0000
+Message-ID: <224660.c1497522218@nixpkgs.nixlore.dev>
+In-Reply-To: <224660@nixpkgs.nixlore.dev>
+References: <224660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224779#pullrequestreview-1372960026
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224660#issuecomment-1497522218
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tests seem to be timing out on OS X but this does unbreak on Linux.  I can't push to this PR but I can fix it in a separate one (also needs some minor maintenance).  LGTM otherwise.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+While 2.10.x no longer receives security releases, applying the patches ourselves is a blessed approach https://github.com/tensorflow/tensorflow#patching-guidelines
