@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "taylor1791" <taylor1791@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mitmproxy-wireguard: 0.1.21 -> 0.1.23
-Date: Wed, 05 Apr 2023 23:24:35 +0000
-Message-ID: <224904.c1498276559@nixpkgs.nixlore.dev>
-In-Reply-To: <224904@nixpkgs.nixlore.dev>
-References: <224904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: from 0.13.0 to 0.18.1
+Date: Wed, 05 Apr 2023 23:26:16 +0000
+Message-ID: <224814.rc1159120461@nixpkgs.nixlore.dev>
+In-Reply-To: <224814.rc1159074423@nixpkgs.nixlore.dev>
+References: <224814@nixpkgs.nixlore.dev> <224814.rc1159074423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224904#issuecomment-1498276559
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224814#discussion_r1159120461
+X-GitHub-Login: taylor1791
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
+> @@ -10,13 +10,13 @@
+> [...]
+>      owner = pname;
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-JwrTwCn4qXcjXjy4cPYM3WCblJS0J5Xxnc6WESMwCpU=";
+> +    sha256 = "sha256-un+GQflxhMHCMH5UEeUVsYx59ryn7MR4ApooeOuhccc=";
+>    };
+>  
+>    cargoSha256 = "sha256-p3q5S6IFQQgNp/MHGSUE1DVLFyMLWDTv/dxrUACKSWo=";
 
-  12 packages built:
-
-- mitmproxy (python310Packages.mitmproxy)
-- mitmproxy.dist (python310Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python310Packages.mitmproxy-wireguard
-- python310Packages.mitmproxy-wireguard.dist
-- python311Packages.mitmproxy
-- python311Packages.mitmproxy-wireguard
-- python311Packages.mitmproxy-wireguard.dist
-- python311Packages.mitmproxy.dist
-- wapiti
-- wapiti.dist
+Yes this needs to be regenerated. IIRC, I ran nix-build on this package and used the value in the error message.
