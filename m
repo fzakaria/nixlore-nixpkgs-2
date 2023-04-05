@@ -1,27 +1,28 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] vulkan-sdk: 1.3.239 -> 1.3.243
-Date: Wed, 05 Apr 2023 12:01:34 +0000
-Message-ID: <224485.c1497371549@nixpkgs.nixlore.dev>
-In-Reply-To: <224485@nixpkgs.nixlore.dev>
-References: <224485@nixpkgs.nixlore.dev>
+Subject: Re: doas does not cross-compile
+Date: Wed, 05 Apr 2023 12:39:17 +0000
+Message-ID: <224490.c1497420124@nixpkgs.nixlore.dev>
+In-Reply-To: <224490@nixpkgs.nixlore.dev>
+References: <224490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224485#issuecomment-1497371549
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224490#issuecomment-1497420124
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bisect says [6cc536e](https://github.com/NixOS/nixpkgs/commit/6cc536eb1d45960ba6ce4244945f35c843a1d1ec) `vulkan-headers: 1.3.239.0 -> 1.3.243.0` broke `libplacebo` (`mpv` depend) in `staging` as:
-> 
-> ```
-> $ nix build --no-link -f. libplacebo -L
-> ...
-> libplacebo> src/utils_gen.c: In function 'vk_res_str':
-> libplacebo> src/utils_gen.c:32:10: error: 'VK_ERROR_VALIDATION_FAILED' undeclared (first use in this function); did you mean 'VK_ERROR_VALIDATION_FAILED_EXT'?
-> libplacebo>    32 |     case VK_ERROR_VALIDATION_FAILED: return "VK_ERROR_VALIDATION_FAILED";
-> libplacebo>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-> libplacebo>       |          VK_ERROR_VALIDATION_FAILED_EXT
-> ```
+I'm also missing something, since even 53dad94e874c9586e71decf82d972dfb640ef044 builds successfully for me :sweat_smile: 
 
-Sorry, this is not the first time libplace broke with a vulkan-headers bump, I should have tested it.
+```
+$ nix-build -A pkgsCross.aarch64-multiplatform.doas
+/nix/store/nizpkqa1xiijnj8fqdzv6wcz5n1j2cnf-doas-aarch64-unknown-linux-gnu-6.8.2
+$ nix-build -A pkgsCross.aarch64-multiplatform-musl.doas
+/nix/store/lz44law50ipjjindnlasrm8b605fp8yn-doas-aarch64-unknown-linux-musl-6.8.2
+$ git rev-parse HEAD
+53dad94e874c9586e71decf82d972dfb640ef044
+```
+
+Maybe you have some overlays somewhere messing with this?
+
+Regardless, glad it's solved for you now :)
