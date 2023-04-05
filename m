@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libreoffice-fresh: 7.4.2.3 -> 7.5.2.2
-Date: Wed, 05 Apr 2023 19:47:16 +0000
-Message-ID: <221192.c1498028025@nixpkgs.nixlore.dev>
-In-Reply-To: <221192@nixpkgs.nixlore.dev>
-References: <221192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
+Date: Wed, 05 Apr 2023 22:54:08 +0000
+Message-ID: <221390.c1498254908@nixpkgs.nixlore.dev>
+In-Reply-To: <221390@nixpkgs.nixlore.dev>
+References: <221390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221192#issuecomment-1498028025
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#issuecomment-1498254908
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke the libreoffice-still build. Still investigating though.
-
-Edit: see https://hydra.nixos.org/log/pyc6gmsvgb998flailn189znkc63nlfz-libreoffice-7.4.6.2.drv for a log
+It's not? I can't find ofborg builds of the derivation on the different systems, it looks like it failed the eval?
