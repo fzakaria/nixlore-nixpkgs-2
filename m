@@ -1,19 +1,18 @@
-From: "Zaedus" <Zaedus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-pdfium: init at 1.0.1
-Date: Wed, 05 Apr 2023 00:58:21 +0000
-Message-ID: <224038.c1496782443@nixpkgs.nixlore.dev>
-In-Reply-To: <224038@nixpkgs.nixlore.dev>
-References: <224038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.redis: 4.5.1 -> 4.5.4
+Date: Wed, 05 Apr 2023 00:59:09 +0000
+Message-ID: <223831.c1496782986@nixpkgs.nixlore.dev>
+In-Reply-To: <223831@nixpkgs.nixlore.dev>
+References: <223831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224038#issuecomment-1496782443
-X-GitHub-Login: Zaedus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223831#issuecomment-1496782986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Aha looks like it's already tagged https://github.com/redis/redis-py/compare/4.3.7
 
-  1 package built:
-
-- deepin.deepin-pdfium
+That's just a branch, not a tag.
+See https://github.com/redis/redis-py/issues/2696.
