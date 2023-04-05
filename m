@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change default nixpkgs' cudaCapabilities
-Date: Wed, 05 Apr 2023 17:32:49 +0000
-Message-ID: <221564.c1497868394@nixpkgs.nixlore.dev>
-In-Reply-To: <221564@nixpkgs.nixlore.dev>
-References: <221564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.hass-nabucasa: 0.61.0 -> 0.61.1
+Date: Wed, 05 Apr 2023 19:25:09 +0000
+Message-ID: <221868.merged.1680722709@nixpkgs.nixlore.dev>
+In-Reply-To: <221868@nixpkgs.nixlore.dev>
+References: <221868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221564#issuecomment-1497868394
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221868
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah very cool, I was not aware of that initiative!
+Merged into home-assistant as 096b9f83b50388718f5dd0de7686184142080ecc.
