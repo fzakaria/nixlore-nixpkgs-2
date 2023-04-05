@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otpclient: 3.1.5 -> 3.1.6
-Date: Wed, 05 Apr 2023 02:52:04 +0000
-Message-ID: <224755.patch.6cfe7a889f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <224755@nixpkgs.nixlore.dev>
-References: <224755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/rust: prefer `ln -s` over `cp`
+Date: Wed, 05 Apr 2023 02:52:56 +0000
+Message-ID: <224743.merged.1680663176@nixpkgs.nixlore.dev>
+In-Reply-To: <224743@nixpkgs.nixlore.dev>
+References: <224743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224755/commits/6cfe7a889f9cd2d207c7ea4e468db89a5b241ca9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224743
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/otpclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
-index b415d465bb8b..6f7047de8c65 100644
---- a/pkgs/applications/misc/otpclient/default.nix
-+++ b/pkgs/applications/misc/otpclient/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "otpclient";
--  version = "3.1.5";
-+  version = "3.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/1nycFh/slcfztfaZA6p9rZTWS4/vkb/Sovc94zlfCI=";
-+    sha256 = "sha256-v7TvdS0IlfB4oKdaEh7Z3AFJDV1bOMiX5vVD7VhIMCE=";
-   };
- 
-   buildInputs = [ gtk3 jansson libgcrypt libzip libpng libcotp zbar protobuf protobufc libsecret qrencode libuuid ];
+Merged into master as bb5bacf70b355e5ee519af6fdae580c1195dd13c.
