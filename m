@@ -1,18 +1,123 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.17.0 -> 1.19.0
-Date: Wed, 05 Apr 2023 19:17:59 +0000
-Message-ID: <224596.c1497995741@nixpkgs.nixlore.dev>
-In-Reply-To: <224596@nixpkgs.nixlore.dev>
-References: <224596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libplacebo: 4.208.0 -> 5.264.1
+Date: Wed, 05 Apr 2023 19:19:53 +0000
+Message-ID: <224795.c1497997671@nixpkgs.nixlore.dev>
+In-Reply-To: <224795@nixpkgs.nixlore.dev>
+References: <224795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224596#issuecomment-1497995741
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224795#issuecomment-1497997671
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ /nix/store/pzywgil3l7igas45a4r634933ylfrsrs-spicedb-1.19.0/bin/spicedb version
-spicedb (devel)
-```
+Result of `nixpkgs-review pr 224795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  46 packages failed to build:
+
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.cat9-wrapped
+- arcanPackages.durden-wrapped
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- deepin.deepin-music
+- deepin.deepin-voice-note
+- eaglemode
+- kaffeine
+- kphotoalbum
+- libsForQt5.elisa
+- libsForQt5.elisa.dev
+- libsForQt5.phonon-backend-vlc
+- libvlc
+- megaglest
+- minitube
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-ndi
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
+- pympress
+- pympress.dist
+- python310Packages.python-vlc
+- python310Packages.python-vlc.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- reaper
+- strawberry
+- vlc
+- wtwitch
+
+  56 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.doc
+- anki.man
+- ankisyncd
+- celluloid
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- dmlive
+- ff2mpv
+- gonic
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- libdovi
+- libplacebo
+- libsForQt5.plasmatube
+- mnemosyne
+- mnemosyne.dist
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- python310Packages.glad2
+- python310Packages.glad2.dist
+- python310Packages.mpv
+- python310Packages.mpv.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- qimgv
+- radioboat
+- somafm-cli
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- ytfzf
