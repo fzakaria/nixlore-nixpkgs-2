@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.appthreat-vulnerability-db: 5.0.1 -> 5.0.3
-Date: Wed, 05 Apr 2023 08:23:37 +0000
-Message-ID: <224781.c1497108470@nixpkgs.nixlore.dev>
-In-Reply-To: <224781@nixpkgs.nixlore.dev>
-References: <224781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgcc: avoid libc.so mix between gcc and binutils-ld linker plugin
+Date: Wed, 05 Apr 2023 08:25:53 +0000
+Message-ID: <224780.r1372407643@nixpkgs.nixlore.dev>
+In-Reply-To: <224780@nixpkgs.nixlore.dev>
+References: <224780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224781#issuecomment-1497108470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224780#pullrequestreview-1372407643
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- appthreat-depscan
-- python310Packages.appthreat-vulnerability-db
-- python311Packages.appthreat-vulnerability-db
+Reviewed-by: ghost <ghost@users.noreply.github.com>
