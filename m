@@ -1,17 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Wed, 05 Apr 2023 20:10:44 +0000
-Message-ID: <222254.c1498069310@nixpkgs.nixlore.dev>
-In-Reply-To: <222254@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hostapd: rewrite to support multi-AP, WiFi 6, password from file, and more
+Date: Wed, 05 Apr 2023 21:08:50 +0000
+Message-ID: <222536.c1498163782@nixpkgs.nixlore.dev>
+In-Reply-To: <222536@nixpkgs.nixlore.dev>
+References: <222536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498069310
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222536#issuecomment-1498163782
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have not tested but the code looks alright to me (though not sure how useful it is when many extensions installed from the portal will not have the necessary patches).
-
-I personally use this in conjunction with home-manager to manage extensions, and it seems to work fine. I think this is good to be merged in now @lilyinstarlight
+I've changed the meaning of `macAcl` values to match user expectations (similar to OpenWRT), where "allow" means "use an allowlist" instead of "allow when not in denylist" which came from hostapd's description for the setting.
