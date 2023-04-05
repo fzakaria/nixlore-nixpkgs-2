@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: init at 0.3.4
-Date: Wed, 05 Apr 2023 23:35:53 +0000
-Message-ID: <221863.rc1159127387@nixpkgs.nixlore.dev>
-In-Reply-To: <221863@nixpkgs.nixlore.dev>
-References: <221863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: support more options
+Date: Wed, 05 Apr 2023 23:45:26 +0000
+Message-ID: <221750.rc1159139093@nixpkgs.nixlore.dev>
+In-Reply-To: <221750.patch.43e6f67f7536@nixpkgs.nixlore.dev>
+References: <221750@nixpkgs.nixlore.dev> <221750.patch.43e6f67f7536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221863#discussion_r1159127387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221750#discussion_r1159139093
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zrok-bin/default.nix b/pkgs/tools/networking/zrok-bin/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, lib, fetchzip, patchelf }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "zrok-bin";
-> +  version = "0.3.4";
-> +
-> +  meta = {
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -371,6 +371,30 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+> +  ```nix
+> +  services.snapper.configs.example = {
+> +    subvolume = "/example";
+> +    allowUsers = [ "alice" ];
+> +    timelineCreate = true;
+> +    timelineCleanup = true;
+> +  };
+> +  ```
 
-meta should be last according to the contributing guide.
+Can we condense this a bit?
