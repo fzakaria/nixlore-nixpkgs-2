@@ -1,33 +1,15 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] lib/filesystem.nix: Update top comment
-Date: Wed, 05 Apr 2023 15:33:13 +0000
-Message-ID: <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
-In-Reply-To: <224834@nixpkgs.nixlore.dev>
-References: <224834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clasp-common-lisp: set correct platforms
+Date: Wed, 05 Apr 2023 15:36:33 +0000
+Message-ID: <224823.c1497695842@nixpkgs.nixlore.dev>
+In-Reply-To: <224823@nixpkgs.nixlore.dev>
+References: <224823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834/commits/378bf1a6192a5d46ceb7e07af7be1d37b93b47c7
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224823#issuecomment-1497695842
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
----
- lib/filesystem.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 37b60e4fe11e..4860d4d02a77 100644
---- a/lib/filesystem.nix
-+++ b/lib/filesystem.nix
-@@ -1,6 +1,8 @@
--# Functions for copying sources to the Nix store.
-+# Functions for querying information about the filesystem
-+# without copying any files to the Nix store.
- { lib }:
- 
-+# Tested in lib/tests/filesystem.sh
- let
-   inherit (builtins)
-     readDir
+Is this the way to do it?  7fa2859
