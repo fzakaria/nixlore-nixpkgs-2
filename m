@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: build iso_minimal_new_kernel for stable
-Date: Sat, 01 Apr 2023 00:48:08 +0000
-Message-ID: <204773.closed.1680310088@nixpkgs.nixlore.dev>
-In-Reply-To: <204773@nixpkgs.nixlore.dev>
-References: <204773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nailgun: split into client and server
+Date: Wed, 05 Apr 2023 19:43:00 +0000
+Message-ID: <204732.c1498023282@nixpkgs.nixlore.dev>
+In-Reply-To: <204732@nixpkgs.nixlore.dev>
+References: <204732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732#issuecomment-1498023282
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000, would you please have another look at this?
