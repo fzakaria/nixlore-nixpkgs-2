@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: allow buildAttrs and fetchAttrs to override inherited attrs
-Date: Wed, 05 Apr 2023 11:26:53 +0000
-Message-ID: <224765.c1497329924@nixpkgs.nixlore.dev>
-In-Reply-To: <224765@nixpkgs.nixlore.dev>
-References: <224765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlcad: init at 7.34.0
+Date: Wed, 05 Apr 2023 11:28:10 +0000
+Message-ID: <224810.c1497331250@nixpkgs.nixlore.dev>
+In-Reply-To: <224810@nixpkgs.nixlore.dev>
+References: <224810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224765#issuecomment-1497329924
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224810#issuecomment-1497331250
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build envoy bazel-watcher verible
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- brlcad
