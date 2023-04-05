@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] media-downloader: 2.9.0 -> 3.0.0
-Date: Wed, 05 Apr 2023 01:26:46 +0000
-Message-ID: <224744.patch.db782a2ae591@nixpkgs.nixlore.dev>
-In-Reply-To: <224744@nixpkgs.nixlore.dev>
-References: <224744@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zstd:_1.5.4_=E2=86=92_1.5.5?=
+Date: Wed, 05 Apr 2023 01:30:30 +0000
+Message-ID: <224738.c1496801696@nixpkgs.nixlore.dev>
+In-Reply-To: <224738@nixpkgs.nixlore.dev>
+References: <224738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224744/commits/db782a2ae591bfef47b550440254edaff1005ce0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224738#issuecomment-1496801696
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/media-downloader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I use a Unicode → intentionally, and I’m not the only one.
 
-diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
-index ab7f9030faa8..a5125624a9c1 100644
---- a/pkgs/applications/video/media-downloader/default.nix
-+++ b/pkgs/applications/video/media-downloader/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "media-downloader";
--  version = "2.9.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mhogomchungu";
-     repo = pname;
-     rev = "${version}";
--    sha256 = "sha256-3tVOyIwdGcSVnEJWQWh6HIsjY6uEzWkTs45qf81r/+0=";
-+    sha256 = "sha256-2hc/p+rwlM1p+odM6vl5gDOc2wgvpRVqAgod13dNd0I=";
-   };
- 
-   nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ];
+```console
+❯ git log --oneline --grep=→ | wc -l
+5730
+```
+
+If it breaks your tooling, consider fixing your tooling?
