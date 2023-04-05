@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] python310Packages.insteon-frontend-home-assistant: 0.3.3 -> 0.3.4
-Date: Wed, 05 Apr 2023 21:42:42 +0000
-Message-ID: <224882.patch.be4e3cc897b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] python310Packages.onvif-zeep-async: 1.2.2 -> 1.2.3
+Date: Wed, 05 Apr 2023 21:42:43 +0000
+Message-ID: <224882.patch.bfa6b914c3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <224882@nixpkgs.nixlore.dev>
 References: <224882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/be4e3cc897b89fd04d9471bbd2acf22eb10de51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/bfa6b914c3cb8a0d1d40f728896ff1eec649772f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../insteon-frontend-home-assistant/default.nix               | 4 ++--
+ pkgs/development/python-modules/onvif-zeep-async/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index 2d71334eadcb..7c2ca75f3c4b 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+index f336379fc60c..f64a71f9029d 100644
+--- a/pkgs/development/python-modules/onvif-zeep-async/default.nix
++++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "insteon-frontend-home-assistant";
--  version = "0.3.3";
-+  version = "0.3.4";
-   format = "pyproject";
+   pname = "onvif-zeep-async";
+-  version = "1.2.2";
++  version = "1.2.3";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-aZ10z7xCVWq4V2+jPCybFa5LKGhvtchrwgTVFfxhM+o=";
-+    hash = "sha256-c4IvtTn1pLcPHKPyP0FRv3NOu1+Ie42B/Jkc7ej1Roo=";
+-    hash = "sha256-Mq+mARZQD48M6+9XwzX7V541Jqn/vJMSeiEm5k8/YII=";
++    hash = "sha256-ziFDSGKJB4wGvEF5x8eFMLVKHORXKkLbqBkAjy7FSX4=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
