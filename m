@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
-Date: Wed, 05 Apr 2023 12:40:21 +0000
-Message-ID: <206949.c1497421449@nixpkgs.nixlore.dev>
-In-Reply-To: <206949@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev>
+Subject: Re: clisp fails to build
+Date: Wed, 05 Apr 2023 13:08:26 +0000
+Message-ID: <206958.c1497459013@nixpkgs.nixlore.dev>
+In-Reply-To: <206958@nixpkgs.nixlore.dev>
+References: <206958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1497421449
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206958#issuecomment-1497459013
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood here down at the botton of this PR is now an ofborg evaluation report with the difference, which you can look at https://github.com/NixOS/nixpkgs/runs/12518581646
+By the way, should we care about the last release, or just accept that while maintenance continues, we probably won't see any new releases tagged?
