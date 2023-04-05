@@ -1,43 +1,58 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] squeezelite: 1.9.9.1419 -> 1.9.9.1428
-Date: Wed, 05 Apr 2023 22:07:47 +0000
-Message-ID: <224887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] squeezelite: add passthru.updateScript
+Date: Wed, 05 Apr 2023 22:07:48 +0000
+Message-ID: <224887.patch.84c63f9e2f01@nixpkgs.nixlore.dev>
+In-Reply-To: <224887@nixpkgs.nixlore.dev>
+References: <224887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224887/commits/84c63f9e2f012ef403552c0fa61830a98f53b0bc
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- squeezelite: add passthru.updateScript
-- squeezelite: 1.9.9.1419 -> 1.9.9.1428
-
-###### Description of changes
-
-https://github.com/ralph-irving/squeezelite/commit/74fe7934ec60cc31565f088796f56e911f51679c
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224887
-base-commit: ef5308c693e8bfd859d68148fc4a9ccaa95fd31b
+ .../audio/squeezelite/default.nix             |  2 ++
+ pkgs/applications/audio/squeezelite/update.sh | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100755 pkgs/applications/audio/squeezelite/update.sh
+
+diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
+index fa63fee80065..ff85f7e897da 100644
+--- a/pkgs/applications/audio/squeezelite/default.nix
++++ b/pkgs/applications/audio/squeezelite/default.nix
+@@ -78,6 +78,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     description = "Lightweight headless squeezebox client emulator";
+     homepage = "https://github.com/ralph-irving/squeezelite";
+diff --git a/pkgs/applications/audio/squeezelite/update.sh b/pkgs/applications/audio/squeezelite/update.sh
+new file mode 100755
+index 000000000000..d12213f83482
+--- /dev/null
++++ b/pkgs/applications/audio/squeezelite/update.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts coreutils curl gnused jq nix nix-prefetch-github ripgrep
++
++set -euo pipefail
++
++latestRev="$(curl -s "https://api.github.com/repos/ralph-irving/squeezelite/commits?per_page=1" | jq -r ".[0].sha")"
++latestVersion="$( curl -s https://raw.githubusercontent.com/ralph-irving/squeezelite/${latestRev}/squeezelite.h | rg 'define (MAJOR|MINOR|MICRO)_VERSION' | sed 's/#.*VERSION //' | tr '\n' '.' | sed  -e 's/"//g' -e 's/\.$//')"
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; squeezelite.version or (lib.getVersion squeezelite)" | tr -d '"')
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++  echo "squeezelite is up-to-date: $currentVersion"
++  exit 0
++fi
++
++srcHash=$(nix-prefetch-github ralph-irving squeezelite --rev "$latestRev" | jq -r .sha256)
++srcHash=$(nix hash to-sri --type sha256 "$srcHash")
++
++
++update-source-version squeezelite "$latestVersion" "$srcHash" --rev="${latestRev}"
