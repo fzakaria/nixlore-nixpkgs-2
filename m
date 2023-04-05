@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brlcad: init at 7.34.0
-Date: Wed, 05 Apr 2023 11:38:21 +0000
-Message-ID: <224810.rc1158393116@nixpkgs.nixlore.dev>
-In-Reply-To: <224810.rc1158389934@nixpkgs.nixlore.dev>
-References: <224810@nixpkgs.nixlore.dev> <224810.rc1158389934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip.sh: preserve file dates
+Date: Wed, 05 Apr 2023 11:41:43 +0000
+Message-ID: <224669.r1372727806@nixpkgs.nixlore.dev>
+In-Reply-To: <224669@nixpkgs.nixlore.dev>
+References: <224669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224810#discussion_r1158393116
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224669#pullrequestreview-1372727806
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/brlcad/default.nix b/pkgs/applications/graphics/brlcad/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    "-DBRLCAD_ENABLE_STRICT=OFF"
-> +    "-DCMAKE_BUILD_TYPE=Release"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://brlcad.org";
-> +    description = "BRL-CAD is a powerful cross-platform open source combinatorial solid modeling system";
-> +    license = licenses.free;
+Approved.
 
-done
+LGTM. Looks like `-p` is present both in `GNU` and `LLVM` `strip` tools.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
