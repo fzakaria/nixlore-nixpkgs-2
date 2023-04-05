@@ -1,40 +1,159 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: 3.28.3 -> 3.30.1
-Date: Wed, 05 Apr 2023 10:06:43 +0000
-Message-ID: <224805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: 3.28.3 -> 3.30.1
+Date: Wed, 05 Apr 2023 10:06:44 +0000
+Message-ID: <224805.patch.fa3179ff8c64@nixpkgs.nixlore.dev>
+In-Reply-To: <224805@nixpkgs.nixlore.dev>
+References: <224805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224805/commits/fa3179ff8c64a34df2a8cfc150342ebf419b14cd
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update QGIS to latest stable version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224805
-base-commit: 27e517373d27f7aadd8b858af61b1875e16ebea1
+ .../gis/qgis/set-pyqt-package-dirs-ltr.patch  | 59 +++++++++++++++++++
+ .../gis/qgis/set-pyqt-package-dirs.patch      |  4 +-
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix  |  2 +-
+ pkgs/applications/gis/qgis/unwrapped.nix      |  6 +-
+ 4 files changed, 66 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/applications/gis/qgis/set-pyqt-package-dirs-ltr.patch
+
+diff --git a/pkgs/applications/gis/qgis/set-pyqt-package-dirs-ltr.patch b/pkgs/applications/gis/qgis/set-pyqt-package-dirs-ltr.patch
+new file mode 100644
+index 000000000000..5553f80fbc5b
+--- /dev/null
++++ b/pkgs/applications/gis/qgis/set-pyqt-package-dirs-ltr.patch
+@@ -0,0 +1,59 @@
++diff --git a/cmake/FindPyQt5.cmake b/cmake/FindPyQt5.cmake
++index b51fd0075e..87ee317e05 100644
++--- a/cmake/FindPyQt5.cmake
+++++ b/cmake/FindPyQt5.cmake
++@@ -25,7 +25,7 @@ ELSE(EXISTS PYQT5_VERSION_STR)
++   IF(SIP_BUILD_EXECUTABLE)
++     # SIP >= 5.0 path
++ 
++-    FILE(GLOB _pyqt5_metadata "${Python_SITEARCH}/PyQt5-*.dist-info/METADATA")
+++    FILE(GLOB _pyqt5_metadata "@pyQt5PackageDir@/PyQt5-*.dist-info/METADATA")
++     IF(_pyqt5_metadata)
++       FILE(READ ${_pyqt5_metadata} _pyqt5_metadata_contents)
++       STRING(REGEX REPLACE ".*\nVersion: ([^\n]+).*$" "\\1" PYQT5_VERSION_STR ${_pyqt5_metadata_contents})
++@@ -34,8 +34,8 @@ ELSE(EXISTS PYQT5_VERSION_STR)
++     ENDIF(_pyqt5_metadata)
++ 
++     IF(PYQT5_VERSION_STR)
++-      SET(PYQT5_MOD_DIR "${Python_SITEARCH}/PyQt5")
++-      SET(PYQT5_SIP_DIR "${Python_SITEARCH}/PyQt5/bindings")
+++      SET(PYQT5_MOD_DIR "@pyQt5PackageDir@/PyQt5")
+++      SET(PYQT5_SIP_DIR "@pyQt5PackageDir@/PyQt5/bindings")
++       FIND_PROGRAM(__pyuic5 "pyuic5")
++       GET_FILENAME_COMPONENT(PYQT5_BIN_DIR ${__pyuic5} DIRECTORY)
++ 
++diff --git a/cmake/FindQsci.cmake b/cmake/FindQsci.cmake
++index 69e41c1fe9..5456c3d59b 100644
++--- a/cmake/FindQsci.cmake
+++++ b/cmake/FindQsci.cmake
++@@ -24,7 +24,7 @@ ELSE(QSCI_MOD_VERSION_STR)
++   IF(SIP_BUILD_EXECUTABLE)
++     # SIP >= 5.0 path
++ 
++-    FILE(GLOB _qsci_metadata "${Python_SITEARCH}/QScintilla*.dist-info/METADATA")
+++    FILE(GLOB _qsci_metadata "@qsciPackageDir@/QScintilla*.dist-info/METADATA")
++     IF(_qsci_metadata)
++       FILE(READ ${_qsci_metadata} _qsci_metadata_contents)
++       STRING(REGEX REPLACE ".*\nVersion: ([^\n]+).*$" "\\1" QSCI_MOD_VERSION_STR ${_qsci_metadata_contents})
++@@ -33,7 +33,7 @@ ELSE(QSCI_MOD_VERSION_STR)
++     ENDIF(_qsci_metadata)
++ 
++     IF(QSCI_MOD_VERSION_STR)
++-      SET(QSCI_SIP_DIR "${PYQT5_SIP_DIR}")
+++      SET(QSCI_SIP_DIR "@qsciPackageDir@/PyQt5/bindings")
++       SET(QSCI_FOUND TRUE)
++     ENDIF(QSCI_MOD_VERSION_STR)
++ 
++diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
++index 4cd19c3af4..668cc6a5e6 100644
++--- a/python/CMakeLists.txt
+++++ b/python/CMakeLists.txt
++@@ -206,7 +206,7 @@ if (WITH_GUI)
++     install(FILES ${QGIS_PYTHON_OUTPUT_DIRECTORY}/_gui.pyi DESTINATION ${QGIS_PYTHON_DIR})
++   endif()
++   if(QSCI_SIP_DIR)
++-    set(SIP_EXTRA_OPTIONS ${SIP_EXTRA_OPTIONS} -I ${QSCI_SIP_DIR})
+++    set(SIP_BUILD_EXTRA_OPTIONS ${SIP_BUILD_EXTRA_OPTIONS} --include-dir=${QSCI_SIP_DIR})
++   else()
++     message(STATUS "Qsci sip file not found - disabling bindings for derived classes")
++     set(SIP_DISABLE_FEATURES ${SIP_DISABLE_FEATURES} HAVE_QSCI_SIP)
+diff --git a/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch b/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
+index 5553f80fbc5b..725c0b350e82 100644
+--- a/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
++++ b/pkgs/applications/gis/qgis/set-pyqt-package-dirs.patch
+@@ -39,7 +39,7 @@ index 69e41c1fe9..5456c3d59b 100644
+      ENDIF(_qsci_metadata)
+  
+      IF(QSCI_MOD_VERSION_STR)
+--      SET(QSCI_SIP_DIR "${PYQT5_SIP_DIR}")
++-      SET(QSCI_SIP_DIR "${PYQT_SIP_DIR}")
+ +      SET(QSCI_SIP_DIR "@qsciPackageDir@/PyQt5/bindings")
+        SET(QSCI_FOUND TRUE)
+      ENDIF(QSCI_MOD_VERSION_STR)
+@@ -48,7 +48,7 @@ diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
+ index 4cd19c3af4..668cc6a5e6 100644
+ --- a/python/CMakeLists.txt
+ +++ b/python/CMakeLists.txt
+-@@ -206,7 +206,7 @@ if (WITH_GUI)
++@@ -212,7 +212,7 @@ if (WITH_GUI)
+      install(FILES ${QGIS_PYTHON_OUTPUT_DIRECTORY}/_gui.pyi DESTINATION ${QGIS_PYTHON_DIR})
+    endif()
+    if(QSCI_SIP_DIR)
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index ecce1cfdccea..5ea7ce087f1e 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -124,7 +124,7 @@ in mkDerivation rec {
+ 
+   patches = [
+     (substituteAll {
+-      src = ./set-pyqt-package-dirs.patch;
++      src = ./set-pyqt-package-dirs-ltr.patch;
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 8c6fe7b85dd5..fec318fb2cc0 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -29,6 +29,7 @@
+ , qt3d
+ , qscintilla
+ , qtlocation
++, qtmultimedia
+ , qtserialport
+ , qtxmlpatterns
+ , withGrass ? true
+@@ -73,14 +74,14 @@ let
+     six
+   ];
+ in mkDerivation rec {
+-  version = "3.28.3";
++  version = "3.30.1";
+   pname = "qgis-unwrapped";
+ 
+   src = fetchFromGitHub {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-nXauZSC78BX1fcx0SXniwQpRmdSLfoqZ5jlbXeHgRGI=";
++    hash = "sha256-MB0EQVJO5WLgqjdh8A7X45CpNvf7239wkZWciNfY3gY=";
+   };
+ 
+   passthru = {
+@@ -111,6 +112,7 @@ in mkDerivation rec {
+     qtkeychain
+     qscintilla
+     qtlocation
++    qtmultimedia
+     qtserialport
+     qtxmlpatterns
+     qt3d
