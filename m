@@ -1,37 +1,37 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.14.0 -> 0.15.0
-Date: Wed, 05 Apr 2023 15:07:33 +0000
-Message-ID: <224819.r1373134793@nixpkgs.nixlore.dev>
-In-Reply-To: <224819@nixpkgs.nixlore.dev>
-References: <224819@nixpkgs.nixlore.dev>
+Subject: nixos-enter cannot be used reliably
+Date: Wed, 05 Apr 2023 15:12:43 +0000
+Message-ID: <224830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224819#pullrequestreview-1373134793
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224830
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Describe the bug
 
-Please change your commit message to `kubectl-gadget: 0.14.0 -> 0.15.0` to be on par with the format outlined in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md :)
+`nixos-enter` is an important tool to repair / debug NixOS systems externally.
 
-Changelog: https://github.com/inspektor-gadget/inspektor-gadget/releases/tag/v0.15.0
+Alas, since Nix 2.11 (and probably before for other reasons on other things), it is not reliable and cannot be used without extensive Nix knowledge to workaround its quirks.
 
-Also, the package builds, but the result is empty:
-```bash
-❯ nix-build -A kubectl-gadget
-/nix/store/c9jyvl0wnlxgbq51s0djn64c735kiinx-kubectl-gadget-0.15.0
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-❯ tree /nix/store/c9jyvl0wnlxgbq51s0djn64c735kiinx-kubectl-gadget-0.15.0
-/nix/store/c9jyvl0wnlxgbq51s0djn64c735kiinx-kubectl-gadget-0.15.0
+1. `nixos-enter --root /mnt`
+2. Run any `nix`-related commands
+3. Experiment an "in-chroot" but "unpivoted from /mnt" situation
 
-0 directories, 0 files
-```
+### Expected behavior
+
+`nix` should work as expected **at least**, I am not talking about systemd-related stuff.
+
+### Notify maintainers
+
+`nixos-install-tools` has no maintainers.
+
+see https://github.com/NixOS/nix/issues/7602
+
 ---
-
-Result of `nixpkgs-review pr 224819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kubectl-gadget
+GitHub: https://github.com/NixOS/nixpkgs/issues/224830
