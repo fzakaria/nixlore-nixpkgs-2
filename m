@@ -1,17 +1,31 @@
-From: "higebu" <higebu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 3.12.0 -> 3.13.0
-Date: Wed, 05 Apr 2023 12:19:07 +0000
-Message-ID: <224789.r1372788294@nixpkgs.nixlore.dev>
-In-Reply-To: <224789@nixpkgs.nixlore.dev>
-References: <224789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
+Date: Wed, 05 Apr 2023 12:19:11 +0000
+Message-ID: <224794.rc1158439372@nixpkgs.nixlore.dev>
+In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224789#pullrequestreview-1372788294
-X-GitHub-Login: higebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158439372
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "bilibili client in linux, based on electron";
+> +    homepage = "https://github.com/msojocs/bilibili-linux";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ jedsek ];
+> +    platforms = platforms.unix;
+> +  };  
+> +}
 
-Reviewed-by: higebu <higebu@users.noreply.github.com>
+```suggestion
+    platforms = platforms.unix;
+  };
+}
+```
