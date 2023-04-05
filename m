@@ -1,79 +1,61 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] lib.filesystem.pathType: Fix for filesystem root argument
-Date: Wed, 05 Apr 2023 15:33:09 +0000
-Message-ID: <224834.patch.bb6eab0bdbe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] lib.filesystem.pathType: Improve error for non-existent paths
+Date: Wed, 05 Apr 2023 15:33:10 +0000
+Message-ID: <224834.patch.d064d972f07b@nixpkgs.nixlore.dev>
 In-Reply-To: <224834@nixpkgs.nixlore.dev>
 References: <224834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834/commits/bb6eab0bdbe060cb578fc9be5925a76a1635424f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834/commits/d064d972f07b908db3efb909d6663bee3adf8d40
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this function couldn't handle / being passed, it would throw
-an error:
+Previously it would fail with
 
-error: attribute '' missing
+  error: attribute 'nonexistent' missing
 
-       at nixpkgs/lib/filesystem.nix:24:20:
+         at nixpkgs/lib/filesystem.nix:29:10:
 
-           23|   */
-           24|   pathType = path: (readDir (dirOf path)).${baseNameOf path};
-             |                    ^
-           25|
-
-Consequently this also fixes the
-lib.filesystem.{pathIsDirectory,pathIsRegularFile} functions.
+             28|     if dirOf path == path then "directory"
+             29|     else (readDir (dirOf path)).${baseNameOf path};
+               |          ^
+             30|
 ---
- lib/filesystem.nix      | 7 ++++++-
- lib/tests/filesystem.sh | 3 +++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ lib/filesystem.nix      | 6 +++++-
+ lib/tests/filesystem.sh | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index f604eb90434b..13f4ebb26402 100644
+index 13f4ebb26402..db120a48c64b 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -22,7 +22,12 @@ in
+@@ -22,10 +22,14 @@ in
      Returns the type of a path: regular (for file), symlink, or directory.
    */
    pathType = path:
--    (readDir (dirOf path)).${baseNameOf path};
-+    # The filesystem root is the only path where `dirOf / == /` and
-+    # `baseNameOf /` is not valid. We can detect this and directly return
-+    # "directory", since we know the filesystem root can't be anything else.
-+    if dirOf path == path
-+    then "directory"
-+    else (readDir (dirOf path)).${baseNameOf path};
++    if ! pathExists path
++    # Fail irrecoverably to mimic the historic behavior of this function and
++    # the new builtins.readFileType
++    then abort "lib.filesystem.pathType: Path ${toString path} does not exist."
+     # The filesystem root is the only path where `dirOf / == /` and
+     # `baseNameOf /` is not valid. We can detect this and directly return
+     # "directory", since we know the filesystem root can't be anything else.
+-    if dirOf path == path
++    else if dirOf path == path
+     then "directory"
+     else (readDir (dirOf path)).${baseNameOf path};
  
-   /*
-     Returns true if the path exists and is a directory, false otherwise.
 diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
-index ab1504abb490..61710da92ba2 100755
+index 61710da92ba2..4a5ffeb12431 100755
 --- a/lib/tests/filesystem.sh
 +++ b/lib/tests/filesystem.sh
-@@ -46,6 +46,7 @@ checkPathType() {
-     fi
- }
- 
-+checkPathType "/" '"directory"'
- checkPathType "$PWD/directory" '"directory"'
+@@ -51,6 +51,7 @@ checkPathType "$PWD/directory" '"directory"'
  checkPathType "$PWD/regular" '"regular"'
  checkPathType "$PWD/symlink" '"symlink"'
-@@ -62,6 +63,7 @@ checkPathIsDirectory() {
-     fi
- }
+ checkPathType "$PWD/fifo" '"unknown"'
++checkPathType "$PWD/non-existent" "error: evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'"
  
-+checkPathIsDirectory "/" "true"
- checkPathIsDirectory "$PWD/directory" "true"
- checkPathIsDirectory "$PWD/regular" "false"
- checkPathIsDirectory "$PWD/symlink" "false"
-@@ -79,6 +81,7 @@ checkPathIsRegularFile() {
-     fi
- }
- 
-+checkPathIsRegularFile "/" "false"
- checkPathIsRegularFile "$PWD/directory" "false"
- checkPathIsRegularFile "$PWD/regular" "true"
- checkPathIsRegularFile "$PWD/symlink" "false"
+ checkPathIsDirectory() {
+     local path=$1
