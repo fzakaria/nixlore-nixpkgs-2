@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vifm: 0.12.1 -> 0.13
-Date: Wed, 05 Apr 2023 13:41:36 +0000
-Message-ID: <224777.merged.1680702096@nixpkgs.nixlore.dev>
-In-Reply-To: <224777@nixpkgs.nixlore.dev>
-References: <224777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
+Date: Wed, 05 Apr 2023 13:43:16 +0000
+Message-ID: <224794.rc1158541010@nixpkgs.nixlore.dev>
+In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224777
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158541010
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180241618ab99ef23ba9e8c3cb2d783632747543.
+> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, electron
+> +, makeWrapper
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+`stdenvNoCC` *might* also work, though I'm not sure.
