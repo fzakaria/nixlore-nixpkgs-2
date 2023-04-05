@@ -1,17 +1,15 @@
-From: "stuser81" <stuser81@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: With nix options changes, first substituter is always cache.nixos.org
-Date: Fri, 24 Mar 2023 20:55:41 +0000
-Message-ID: <158356.c1483396136@nixpkgs.nixlore.dev>
-In-Reply-To: <158356@nixpkgs.nixlore.dev>
-References: <158356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clasp-common-lisp: 0.8.99.20181128 -> 2.2.0
+Date: Wed, 05 Apr 2023 13:01:25 +0000
+Message-ID: <158314.c1497448539@nixpkgs.nixlore.dev>
+In-Reply-To: <158314@nixpkgs.nixlore.dev>
+References: <158314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158356#issuecomment-1483396136
-X-GitHub-Login: stuser81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158314#issuecomment-1497448539
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everyone, if you have time you're welcome to chime in at [#8101](https://github.com/NixOS/nix/issues/8101)
-
-I quote "It seems people want this automatic appending [of "cache.nixos.org"], which feels strange to me. What about people who also want to offload the cache downloading [and not just building] to the build machine?"
+Conflict is with a large Common Lisp refactoring which also bumps Clasp. Should this be rebased or closed?
