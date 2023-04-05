@@ -1,34 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.schemdraw: init at 0.16, add dependencies
-Date: Tue, 04 Apr 2023 09:45:53 +0000
-Message-ID: <222012.c1495667740@nixpkgs.nixlore.dev>
-In-Reply-To: <222012@nixpkgs.nixlore.dev>
-References: <222012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Wed, 05 Apr 2023 23:00:30 +0000
+Message-ID: <221974.rc1159106900@nixpkgs.nixlore.dev>
+In-Reply-To: <221974.patch.524715f17bc6@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev> <221974.patch.524715f17bc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222012#issuecomment-1495667740
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#discussion_r1159106900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/types-redis/default.nix b/pkgs/development/python-modules/types-redis/default.nix
+> @@ -13,6 +14,10 @@ buildPythonPackage rec {
+>      hash = "sha256-dmAXh1TWCkz6z1sz7gY6oGJTEXkcYgdc2TYTZiej978=";
+>    };
+>  
+> +  propagatedBuildInputs = [
+> +    types-pyopenssl
 
-  16 packages built:
-
-- latex2mathml (python310Packages.latex2mathml)
-- latex2mathml.dist (python310Packages.latex2mathml.dist)
-- python310Packages.schemdraw
-- python310Packages.schemdraw.dist
-- python310Packages.ziafont
-- python310Packages.ziafont.dist
-- python310Packages.ziamath
-- python310Packages.ziamath.dist
-- python311Packages.latex2mathml
-- python311Packages.latex2mathml.dist
-- python311Packages.schemdraw
-- python311Packages.schemdraw.dist
-- python311Packages.ziafont
-- python311Packages.ziafont.dist
-- python311Packages.ziamath
-- python311Packages.ziamath.dist
+```suggestion
+    cryptography
+    types-pyopenssl
+```
+https://github.com/python/typeshed/blob/main/stubs/redis/METADATA.toml
