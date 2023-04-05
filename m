@@ -1,52 +1,36 @@
 From: "Dmitriy Nikiforov" <tuningiposadka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] xmrig: remove cuda.architectures; alias addOpenGLRunpath.driverLink; set explicit path to NVRTC
-Date: Wed, 05 Apr 2023 18:06:59 +0000
-Message-ID: <224848.patch.13c41f4d4e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] xmrig-cuda: remove unused cmakeFlags
+Date: Wed, 05 Apr 2023 18:07:00 +0000
+Message-ID: <224848.patch.77244454907e@nixpkgs.nixlore.dev>
 In-Reply-To: <224848@nixpkgs.nixlore.dev>
 References: <224848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848/commits/13c41f4d4e41f99918a346ecd18c24157ec17387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848/commits/77244454907ec4ef2cfd0a9262af0b35235c1e8f
 X-GitHub-Login: 0x241F31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/xmrig.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/xmrig/xmrig-cuda.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-index d9984487594a..1bfbe613ee78 100644
---- a/nixos/modules/services/misc/xmrig.nix
-+++ b/nixos/modules/services/misc/xmrig.nix
-@@ -1,4 +1,4 @@
--{ config, pkgs, lib, ... }:
-+{ config, pkgs, lib, addOpenGLRunpath, ... }:
+diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
+index 72bc4527d8d6..66e9dd5b70a3 100644
+--- a/pkgs/applications/misc/xmrig/xmrig-cuda.nix
++++ b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
+@@ -42,10 +42,10 @@ backendStdenv.mkDerivation rec {
+   ];
  
+   cmakeFlags = [
+-    "-DWITH_CUDA=ON"
+-    "-DWITH_NVML=ON"
+-    "-DCUDA_LIB=${cuda_cudart}/lib/stubs/libcuda.so"
+     "-DCUDA_ARCH=${CUDA_ARCH}"
++    "-DCUDA_LIB=${cuda_cudart}/lib/stubs/libcuda.so"
++    "-DLIBNVRTC_LIBRARY_DIR=${cuda_nvrtc}/lib"
++    "-DCUDA_NVRTC_LIB=${cuda_nvrtc}/lib/libnvrtc.so"
+   ];
  
- let
-@@ -7,7 +7,7 @@ let
-     if cfg.cuda.enable then {
-       cuda.enabled = true;
-       cuda.loader = "${pkgs.xmrig-cuda}/lib/libxmrig-cuda.so";
--      cuda.nvml = "/run/opengl-driver/lib/libnvidia-ml.so";
-+      cuda.nvml = "${addOpenGLRunpath.driverLink}/lib/libnvidia-ml.so";
-     } // cfg.settings
-     else cfg.settings;
- 
-@@ -61,14 +61,6 @@ with lib;
-         default = false;
-         description = lib.mdDoc "Enable CUDA plugin.";
-       };
--      cuda.archectictures = mkOption {
--        type = types.listOf types.int;
--        default = [ 30 35 60 70 75 80 ];
--        description = lib.mdDoc ''
--          List of supported CUDA versions.
--          Select for your GPU: https://developer.nvidia.com/cuda-gpus#compute
--        '';
--      };
-     };
-   };
- 
+   installPhase = ''
