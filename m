@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: support more options
-Date: Wed, 05 Apr 2023 23:45:26 +0000
-Message-ID: <221750.rc1159139093@nixpkgs.nixlore.dev>
-In-Reply-To: <221750.patch.43e6f67f7536@nixpkgs.nixlore.dev>
-References: <221750@nixpkgs.nixlore.dev> <221750.patch.43e6f67f7536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: init at 0.3.4
+Date: Wed, 05 Apr 2023 23:46:34 +0000
+Message-ID: <221863.rc1159142854@nixpkgs.nixlore.dev>
+In-Reply-To: <221863@nixpkgs.nixlore.dev>
+References: <221863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221750#discussion_r1159139093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221863#discussion_r1159142854
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -371,6 +371,30 @@ In addition to numerous new and upgraded packages, this release has the followin
+> diff --git a/pkgs/tools/networking/zrok-bin/default.nix b/pkgs/tools/networking/zrok-bin/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +  ```nix
-> +  services.snapper.configs.example = {
-> +    subvolume = "/example";
-> +    allowUsers = [ "alice" ];
-> +    timelineCreate = true;
-> +    timelineCleanup = true;
+> +    sha256 = "sha256-lfsKOo53DarrczQfFhZED2vmzxIyq/TCPtVZECLMV3U=";
 > +  };
-> +  ```
+> +
+> +  nativeBuildInputs = [ patchelf ];
+> +
+> +  installPhase = let
+> +    interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
+> +    in ''
 
-Can we condense this a bit?
+```suggestion
+  in ''
+```
