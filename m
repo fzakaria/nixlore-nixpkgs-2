@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add kindrowboat
-Date: Wed, 05 Apr 2023 19:40:03 +0000
-Message-ID: <224843.r1373565310@nixpkgs.nixlore.dev>
-In-Reply-To: <224843@nixpkgs.nixlore.dev>
-References: <224843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spotdl: 4.0.7 -> 4.1.3
+Date: Wed, 05 Apr 2023 19:40:07 +0000
+Message-ID: <224821.c1498020112@nixpkgs.nixlore.dev>
+In-Reply-To: <224821@nixpkgs.nixlore.dev>
+References: <224821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224843#pullrequestreview-1373565310
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224821#issuecomment-1498020112
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> backport release-22.11
 
-Hi, please reword your commit to `maintainers: add kindrowboat` to match the format mentioned in https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers
+Why?
