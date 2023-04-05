@@ -1,60 +1,61 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] illwillwidgets: init at 0.1.11
-Date: Wed, 05 Apr 2023 18:31:24 +0000
-Message-ID: <224854.patch.0079822b382e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] promexplorer: init at 0.0.3
+Date: Wed, 05 Apr 2023 18:31:25 +0000
+Message-ID: <224854.patch.0a02190f4bc8@nixpkgs.nixlore.dev>
 In-Reply-To: <224854@nixpkgs.nixlore.dev>
 References: <224854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854/commits/0079822b382efe87b6d3e42bf686c0b05021a72b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854/commits/0a02190f4bc8f8bfa27d20971e9f51b627dc5678
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/illwillwidgets/default.nix   | 21 +++++++++++++++++++
- pkgs/top-level/nim-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/nim-packages/illwillwidgets/default.nix
+ pkgs/tools/misc/promexplorer/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/promexplorer/default.nix
 
-diff --git a/pkgs/development/nim-packages/illwillwidgets/default.nix b/pkgs/development/nim-packages/illwillwidgets/default.nix
+diff --git a/pkgs/tools/misc/promexplorer/default.nix b/pkgs/tools/misc/promexplorer/default.nix
 new file mode 100644
-index 000000000000..de0dbfa11645
+index 000000000000..b2c032be22ca
 --- /dev/null
-+++ b/pkgs/development/nim-packages/illwillwidgets/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildNimPackage, fetchFromGitHub }:
-+
-+buildNimPackage rec {
-+  pname = "illwillwidgets";
-+  version = "0.1.11";
-+
++++ b/pkgs/tools/misc/promexplorer/default.nix
+@@ -0,0 +1,22 @@
++{ lib, nimPackages, fetchFromGitHub }:
++nimPackages.buildNimPackage rec {
++  pname = "promexplorer";
++  version = "0.0.3";
++  nimBinOnly = true;
 +  src = fetchFromGitHub {
-+    owner = "enthus1ast";
-+    repo = "illwillWidgets";
-+    rev = "04f507cfd651df430b1421403b3a70cb061c4624";
-+    hash = "sha256-YVNdgs8jquJ58qbcyNMMJt+hJYcvahYpkSrDBbO4ILU=";
++    owner = "marcusramberg";
++    repo = "promexplorer";
++    rev = "v${version}";
++    hash = "sha256-q+m4+aWT3IiI/XGmAm7jrJAxRbzzHr+p58eiHqjEbV0=";
 +  };
 +
-+  meta = with lib;
-+    src.meta // {
-+      description = "Mouse enabled widgets for illwill";
++  buildInputs = with nimPackages; [ illwill illwillwidgets ];
 +
-+      license = [ licenses.mit ];
-+      maintainers = with maintainers; [ marcusramberg ];
-+    };
++  meta = with lib; {
++    description = "A simple tool to explore prometheus exporter metrics";
++    homepage = "https://github.com/marcusramberg/promexplorer";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ marcusramberg ];
++  };
 +}
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index 9d20a473dc6a..da443780e6f8 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -49,6 +49,8 @@ lib.makeScope newScope (self:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e85383132329..5ccdfa2dd184 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10375,6 +10375,8 @@ with pkgs;
  
-     illwill = callPackage ../development/nim-packages/illwill { };
+   pnmixer = callPackage ../tools/audio/pnmixer { };
  
-+    illwillwidgets = callPackage ../development/nim-packages/illwillwidgets { };
++  promexplorer = callPackage ../tools/misc/promexplorer { };
 +
-     jester = callPackage ../development/nim-packages/jester { };
+   pulsemixer = callPackage ../tools/audio/pulsemixer { };
  
-     jsonschema = callPackage ../development/nim-packages/jsonschema { };
+   pwsafe = callPackage ../applications/misc/pwsafe { };
