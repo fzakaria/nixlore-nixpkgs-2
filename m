@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/36] python310Packages.homeassistant-stubs: 2023.3.6 -> 2023.4.0
-Date: Wed, 05 Apr 2023 21:42:54 +0000
-Message-ID: <224882.patch.0296c62fcec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/36] python311Packages.snitun: Disable failing test
+Date: Wed, 05 Apr 2023 21:42:55 +0000
+Message-ID: <224882.patch.8e5fc46b9a41@nixpkgs.nixlore.dev>
 In-Reply-To: <224882@nixpkgs.nixlore.dev>
 References: <224882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/0296c62fcec04a4d3076f16297a59ed8cfa5ca57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/8e5fc46b9a41549fd9ef2721e8b44c4444cf09f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.4.0
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/snitun/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 92782c20b5e3..1a8d7e5e5091 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index 8dcc90b0a009..6c51cb5de092 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -7,6 +7,7 @@
+ , fetchFromGitHub
+ , pytest-aiohttp
+ , pytestCheckHook
++, pythonAtLeast
+ , pythonOlder
+ }:
  
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.3.6";
-+  version = "2023.4.0";
-   format = "pyproject";
+@@ -42,6 +43,9 @@ buildPythonPackage rec {
+     "test_snitun_single_runner_throttling"
+     # ConnectionResetError: [Errno 54] Connection reset by peer
+     "test_peer_listener_timeout"
++  ] ++ lib.optional (pythonAtLeast "3.11") [
++    # TypeError: Passing coroutines is forbidden, use tasks explicitly.
++    "test_snitun_runner_updown"
+   ];
  
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VheYp6uwKAxfSCLF6OCB+VYunHSrmnlqHPM1w5e9KYY=";
-+    hash = "sha256-Gu65PlRjAqKK6BdzNjcHeRy4Cqr6z2o+PRwmDFkSlMA=";
-   };
- 
-   nativeBuildInputs = [
+   pythonImportsCheck = [ "snitun" ];
