@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] linux_xanmod: 6.1.20 -> 6.1.22, linux_xanmod_latest: 6.2.7 -> 6.2.9
-Date: Wed, 05 Apr 2023 11:17:04 +0000
-Message-ID: <224809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.1.20 -> 6.1.22
+Date: Wed, 05 Apr 2023 11:17:05 +0000
+Message-ID: <224809.patch.54e9e94a8ae9@nixpkgs.nixlore.dev>
+In-Reply-To: <224809@nixpkgs.nixlore.dev>
+References: <224809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224809/commits/54e9e94a8ae924b74d717f39c1059f23b910791f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #224249.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 14fdd222c02ca8cd62c9cdbb14c61a313dc89c48)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224809
-base-commit: 5233fd2ba76a3accb5aaa999c00509a11fd0793c
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index bfb817b91967..e90c0cf3da8a 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.20";
+-    hash = "sha256-ni3AsoiDh/MZBhB0dQKFwcPnKSFvw8nhaX/09QCSQd8=";
++    version = "6.1.22";
++    hash = "sha256-eom3vlcbTTnVk+zcKja82mKmSmO8v0uqxccdA1VRj6s=";
+     variant = "lts";
+   };
+ 
