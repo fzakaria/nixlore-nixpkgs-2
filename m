@@ -1,16 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frigate: init at 0.12.0
-Date: Sun, 02 Apr 2023 23:32:00 +0000
-Message-ID: <214428.c1493467569@nixpkgs.nixlore.dev>
-In-Reply-To: <214428@nixpkgs.nixlore.dev>
-References: <214428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
+Date: Wed, 05 Apr 2023 20:11:40 +0000
+Message-ID: <214063.rc1158964427@nixpkgs.nixlore.dev>
+In-Reply-To: <214063.patch.7532dbaa32f6@nixpkgs.nixlore.dev>
+References: <214063@nixpkgs.nixlore.dev> <214063.patch.7532dbaa32f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214428#issuecomment-1493467569
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#discussion_r1158964427
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nginx config
-https://github.com/blakeblackshear/frigate/blob/v0.12.0-rc2/docker/rootfs/usr/local/nginx/conf/nginx.conf
+> diff --git a/nixos/modules/services/web-apps/anuko-time-tracker.nix b/nixos/modules/services/web-apps/anuko-time-tracker.nix
+> @@ -0,0 +1,356 @@
+> [...]
+> +      };
+> +      tmpfiles.rules =
+> +        let
+> +          group = config.services.nginx.group;
+> +        in
+> +        [
+> +          "d ${cfg.dataDir}                0750 ${cfg.user} ${group} - -"
+> +        ];
+
+```suggestion
+      tmpfiles.rules = [
+        "d ${cfg.dataDir} 0750 ${cfg.user} ${config.services.nginx.group} - -"
+      ];
+```
