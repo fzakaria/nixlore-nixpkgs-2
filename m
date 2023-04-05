@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.11.0 -> 0.12.0
-Date: Wed, 05 Apr 2023 07:36:44 +0000
-Message-ID: <221856.merged.1680680204@nixpkgs.nixlore.dev>
-In-Reply-To: <221856@nixpkgs.nixlore.dev>
-References: <221856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nbdev: unbreak
+Date: Wed, 05 Apr 2023 10:45:44 +0000
+Message-ID: <221711.c1497283559@nixpkgs.nixlore.dev>
+In-Reply-To: <221711@nixpkgs.nixlore.dev>
+References: <221711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221856
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221711#issuecomment-1497283559
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87083d40c0c50974e4369dbe71364b0edf85cae6.
+thanks @bcdarwin, didn't see it until now.
