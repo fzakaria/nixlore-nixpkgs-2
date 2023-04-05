@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ylecornec" <ylecornec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 15.0.2 -> 15.1.0
-Date: Wed, 05 Apr 2023 08:41:07 +0000
-Message-ID: <224791.c1497129542@nixpkgs.nixlore.dev>
-In-Reply-To: <224791@nixpkgs.nixlore.dev>
-References: <224791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: allow buildAttrs and fetchAttrs to override inherited attrs
+Date: Wed, 05 Apr 2023 08:46:54 +0000
+Message-ID: <224765.r1372444314@nixpkgs.nixlore.dev>
+In-Reply-To: <224765@nixpkgs.nixlore.dev>
+References: <224765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224791#issuecomment-1497129542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224765#pullrequestreview-1372444314
+X-GitHub-Login: ylecornec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+It looks good to me :+1:
 
-- python310Packages.peaqevcore
-- python311Packages.peaqevcore
+Reviewed-by: ylecornec <ylecornec@users.noreply.github.com>
