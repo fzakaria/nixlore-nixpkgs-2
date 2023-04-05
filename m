@@ -1,88 +1,39 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuba: 0.1.0 -> 0.2.0
+Subject: Documentation: Add anchor redirects
 Date: Wed, 05 Apr 2023 11:13:31 +0000
-Message-ID: <224807.patch.4d25991c98d3@nixpkgs.nixlore.dev>
-In-Reply-To: <224807@nixpkgs.nixlore.dev>
-References: <224807@nixpkgs.nixlore.dev>
+Message-ID: <224808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224807/commits/4d25991c98d3629053e65cd61d761e4b7a88eed2
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224808
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tuba/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
-index f884a3984d6c..f98a5d0c3e98 100644
---- a/pkgs/applications/misc/tuba/default.nix
-+++ b/pkgs/applications/misc/tuba/default.nix
-@@ -6,16 +6,17 @@
- , ninja
- , python3
- , pkg-config
--, wrapGAppsHook
-+, wrapGAppsHook4
- , desktop-file-utils
- , gtk4
- , libadwaita
- , json-glib
- , glib
- , glib-networking
-+, gtksourceview5
- , libxml2
- , libgee
--, libsoup
-+, libsoup_3
- , libsecret
- , gst_all_1
- , nix-update-script
-@@ -23,12 +24,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuba";
--  version = "0.1.0";
-+  version = "0.2.0";
-   src = fetchFromGitHub {
-     owner = "GeopJr";
-     repo = "Tuba";
-     rev = "v${version}";
--    hash = "sha256-dkURVzbDBrE4bBUvf2fPqvgLKE07tn7jl3OudZpEWUo=";
-+    hash = "sha256-LPhGGIHvN/hc71PL50TBw1Q0ysubdtJaEiUEI29HRrE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,17 +38,18 @@ stdenv.mkDerivation rec {
-     pkg-config
-     vala
-     python3
--    wrapGAppsHook
-+    wrapGAppsHook4
-     desktop-file-utils
-   ];
- 
-   buildInputs = [
-     glib
-     glib-networking
-+    gtksourceview5
-     json-glib
-     libxml2
-     libgee
--    libsoup
-+    libsoup_3
-     gtk4
-     libadwaita
-     libsecret
-@@ -68,7 +70,9 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Browse the Fediverse";
-     homepage = "https://tuba.geopjr.dev/";
-+    mainProgram = "dev.geopjr.Tuba";
-     license = licenses.gpl3Only;
-+    changelog = "https://github.com/GeopJr/Tuba/releases/tag/v${version}";
-     maintainers = with maintainers; [ chuangzhu ];
-   };
- }
+Currently changing anchor names will break URLs, especially given that we don't have permalinks for different manual versions.
+
+## Proposal
+
+Add a mechanism similar to [`redirect.js` in the Nixpkgs manual](https://github.com/NixOS/nix/blob/master/doc/manual/redirects.js) to cover the anchors. Path-level redirects still have to be managed in [`netlify.toml` on nixos.org](https://github.com/NixOS/nixos-homepage/blob/master/netlify.toml).
+
+## Context
+
+Required for https://github.com/NixOS/nix.dev/issues/509
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224808
