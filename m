@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default-crate-overrides.nix: prost-build needs protobuf
-Date: Wed, 05 Apr 2023 22:51:04 +0000
-Message-ID: <224892.r1373799910@nixpkgs.nixlore.dev>
-In-Reply-To: <224892@nixpkgs.nixlore.dev>
-References: <224892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openocd: enableParallelBuilding=true
+Date: Wed, 05 Apr 2023 22:52:45 +0000
+Message-ID: <224894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224892#pullrequestreview-1373799910
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224894
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224894
+base-commit: c2f2239d92f2e7c853ff5b48701d179fec2ea7d4
