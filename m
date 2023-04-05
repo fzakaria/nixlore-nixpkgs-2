@@ -1,17 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "baduhai" <baduhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-skk: init at 5.0.15
-Date: Wed, 05 Apr 2023 14:28:15 +0000
-Message-ID: <223819.r1373044820@nixpkgs.nixlore.dev>
-In-Reply-To: <223819@nixpkgs.nixlore.dev>
-References: <223819@nixpkgs.nixlore.dev>
+Subject: Re: mesa: using a newer mesa version for drivers crashes DEs under wayland
+Date: Wed, 05 Apr 2023 14:54:02 +0000
+Message-ID: <223729.c1497628212@nixpkgs.nixlore.dev>
+In-Reply-To: <223729@nixpkgs.nixlore.dev>
+References: <223729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223819#pullrequestreview-1373044820
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223729#issuecomment-1497628212
+X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+If I run anything other than `hardware.opengl.mesaPackage = pkgs.mesa_22` Plasma Wayland doesn't work, I just get a black screen. This is reproducible both on my Ryzen desktop with an RX 6700X GPU, and my Intel laptop using the i5-10210U iGPU.
