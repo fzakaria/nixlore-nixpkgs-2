@@ -1,71 +1,38 @@
-From: "Septem9er" <develop@septem9er.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] altgraph: init at 0.17.3
-Date: Wed, 05 Apr 2023 19:07:03 +0000
-Message-ID: <224856.patch.3bdb5541a6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <224856@nixpkgs.nixlore.dev>
-References: <224856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
+Date: Wed, 05 Apr 2023 19:09:44 +0000
+Message-ID: <224848.rc1158913352@nixpkgs.nixlore.dev>
+In-Reply-To: <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
+References: <224848@nixpkgs.nixlore.dev> <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856/commits/3bdb5541a6f396adddc6508e143de4669a966e4a
-X-GitHub-Login: septem9er
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#discussion_r1158913352
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/altgraph/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/altgraph/default.nix
+> diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, cudaArch ? 61
+> +}:
+> +
+> +let
+> +  libcudaDir = "/run/opengl-driver/lib";
+> +in
+> +stdenv.mkDerivation rec {
+> +  inherit (pkgs.cudaPackages) cudatoolkit cuda_cudart;
 
-diff --git a/pkgs/development/python-modules/altgraph/default.nix b/pkgs/development/python-modules/altgraph/default.nix
-new file mode 100644
-index 000000000000..0f2321c81e51
---- /dev/null
-+++ b/pkgs/development/python-modules/altgraph/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "altgraph";
-+  version = "0.17.3";
-+
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ad33358114df7c9416cdb8fa1eaa5852166c505118717021c6a8c7c7abbd03dd";
-+  };
-+
-+  pythonImportsCheck = [ "altgraph" ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/ronaldoussoren/altgraph/tags${version}";
-+    description = "A fork of graphlib: a graph (network) package for constructing graphs";
-+    longDescription = ''
-+      altgraph is a fork of graphlib: a graph (network) package for constructing graphs,
-+      BFS and DFS traversals, topological sort, shortest paths, etc. with graphviz output.
-+      altgraph includes some additional usage of Python 2.6+ features and enhancements related to modulegraph and macholib.
-+    '';
-+    homepage = "https://altgraph.readthedocs.io/";
-+    downloadPage = "https://pypi.org/project/altgraph/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ septem9er ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea6f4d83086f..5cb80e9310a7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -432,6 +432,8 @@ self: super: with self; {
- 
-   altair = callPackage ../development/python-modules/altair { };
- 
-+  altgraph = callPackage ../development/python-modules/altgraph { };
-+
-   amarna = callPackage ../development/python-modules/amarna { };
- 
-   amazon-ion = callPackage ../development/python-modules/amazon-ion { };
+We're trying not to use `cudaPackages.cudatoolkit` if we can avoid it. It's the old `.run`-file based distribution of cudatoolkit. What we try to use now is the redistributable packages that nvidia publishes at https://developer.download.nvidia.com/compute/cuda/redist/
+
+For example, `cuda_cudart` corresponds to https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/
+
+All of the attributes in `cudaPackages` that begin with `cuda_` or `lib` are redist packages, e.g.: `cuda_nvcc`, `cuda_nvrtc`, `libcublas`, etc.
+
+And there's another copy of `libcudart.so` in the old `cudatoolkit`, which we don't want to mix.
+
+Also we would normally move this `inherit` up into the `let ... in` expression, because otherwise these attributes get propagated into the derivation as environment variables, and we just don't need that
+
+
+TLDR: Let's try and remove `cudatoolkit`
