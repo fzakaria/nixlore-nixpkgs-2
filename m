@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Zaedus" <Zaedus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gbforth: init at unstable-2023-03-02
-Date: Tue, 04 Apr 2023 14:36:44 +0000
-Message-ID: <219858.c1496087411@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 00:26:00 +0000
+Message-ID: <219858.c1496764138@nixpkgs.nixlore.dev>
 In-Reply-To: <219858@nixpkgs.nixlore.dev>
 References: <219858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219858#issuecomment-1496087411
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219858#issuecomment-1496764138
+X-GitHub-Login: Zaedus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 219858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2032
+  1 package built:
+
+- gbforth
