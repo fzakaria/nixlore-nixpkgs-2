@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.1.0 -> 0.2.0
-Date: Wed, 05 Apr 2023 12:21:37 +0000
-Message-ID: <224807.r1372793782@nixpkgs.nixlore.dev>
-In-Reply-To: <224807@nixpkgs.nixlore.dev>
-References: <224807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlcad: init at 7.34.0
+Date: Wed, 05 Apr 2023 12:22:32 +0000
+Message-ID: <224810.c1497398900@nixpkgs.nixlore.dev>
+In-Reply-To: <224810@nixpkgs.nixlore.dev>
+References: <224810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224807#pullrequestreview-1372793782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224810#issuecomment-1497398900
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 224810` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- brlcad
