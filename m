@@ -1,73 +1,41 @@
-From: "Someone" <newkozlukov@gmail.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.openai-triton: inline bash comments
-Date: Wed, 05 Apr 2023 23:07:41 +0000
-Message-ID: <224898.patch.b5d94f4799ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.openai-triton: justify the use of pkgsTargetTarget
+Date: Wed, 05 Apr 2023 23:07:42 +0000
+Message-ID: <224898.patch.87c87cd8226c@nixpkgs.nixlore.dev>
 In-Reply-To: <224898@nixpkgs.nixlore.dev>
 References: <224898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224898/commits/b5d94f4799acdb5882ba95da841f500b386598c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224898/commits/87c87cd8226c128da5b3affeb61b35df723267d4
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The drawback of this is that the comments now affect outPath's. Hopefully, though, we'll remove this preFixup soon anyway
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../python-modules/openai-triton/default.nix  | 37 ++++++++-----------
- 1 file changed, 16 insertions(+), 21 deletions(-)
+ .../python-modules/openai-triton/default.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-index 4510165bf2ae..80def7898627 100644
+index 80def7898627..53c4f04491e5 100644
 --- a/pkgs/development/python-modules/openai-triton/default.nix
 +++ b/pkgs/development/python-modules/openai-triton/default.nix
-@@ -163,31 +163,26 @@ buildPythonPackage {
-   ];
+@@ -26,6 +26,18 @@ let
+   version = "2.0.0";
  
-   # Avoid GLIBCXX mismatch with other cuda-enabled python packages
--  preConfigure =
--    ''
--      export CC="${backendStdenv.cc}/bin/cc";
--      export CXX="${backendStdenv.cc}/bin/c++";
--    ''
-+  preConfigure = ''
-+    export CC="${backendStdenv.cc}/bin/cc";
-+    export CXX="${backendStdenv.cc}/bin/c++";
+   inherit (cudaPackages) cuda_cudart backendStdenv;
 +
-     # Upstream's setup.py tries to write cache somewhere in ~/
--    + ''
--      export HOME=$TMPDIR
--    ''
-+    export HOME=$TMPDIR
-+
-     # Upstream's github actions patch setup.cfg to write base-dir. May be redundant
--    + ''
--      echo "" >> python/setup.cfg
--      echo "[build_ext]" >> python/setup.cfg
--      echo "base-dir=$PWD" >> python/setup.cfg
--    ''
-+    echo "
-+    [build_ext]
-+    base-dir=$PWD" >> python/setup.cfg
-+
-     # The rest (including buildPhase) is relative to ./python/
--    + ''
--      cd python/
--    ''
-+    cd python/
-+
-     # Work around download_and_copy_ptxas()
--    + ''
--      dst_cuda="$PWD/triton/third_party/cuda/bin"
--      mkdir -p "$dst_cuda"
--      ln -s "${ptxas}" "$dst_cuda/"
--    '';
-+    dst_cuda="$PWD/triton/third_party/cuda/bin"
-+    mkdir -p "$dst_cuda"
-+    ln -s "${ptxas}" "$dst_cuda/"
-+  '';
++  # A time may come we'll want to be cross-friendly
++  #
++  # Short explanation: we need pkgsTargetTarget, because we use string
++  # interpolation instead of buildInputs.
++  #
++  # Long explanation: OpenAI/triton downloads and vendors a copy of NVidia's
++  # ptxas compiler. We're not running this ptxas on the build machine, but on
++  # the user's machine, i.e. our Target platform. The second "Target" in
++  # pkgsTargetTarget maybe doesn't matter, because ptxas compiles programs to
++  # be executed on the GPU.
++  # Cf. https://nixos.org/manual/nixpkgs/unstable/#sec-cross-infra
+   ptxas = "${pkgsTargetTarget.cudaPackages.cuda_nvcc}/bin/ptxas";
  
-   # CMake is run by setup.py instead
-   dontUseCmakeConfigure = true;
+   llvm = (llvmPackages.llvm.override {
