@@ -1,41 +1,63 @@
-From: "KenMacD" <KenMacD@users.noreply.github.com>
+From: "Kenny MacDermid" <kenny@macdermid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kind: 0.17.0 -> 0.18.0
-Date: Wed, 05 Apr 2023 01:14:03 +0000
-Message-ID: <224741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kind: 0.17.0 -> 0.18.0
+Date: Wed, 05 Apr 2023 01:14:04 +0000
+Message-ID: <224741.patch.86d052f7d44a@nixpkgs.nixlore.dev>
+In-Reply-To: <224741@nixpkgs.nixlore.dev>
+References: <224741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224741/commits/86d052f7d44af5a193d99ac84f1bc3828fcfbd43
 X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Release notes:
 https://github.com/kubernetes-sigs/kind/releases/tag/v0.18.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224741
-base-commit: 7884a01ebfed4b4ee8abc39113d1417665b9b05a
+ pkgs/development/tools/kind/default.nix              | 4 ++--
+ pkgs/development/tools/kind/kernel-module-path.patch | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
+index 8c40281cbde9..b32dd9add806 100644
+--- a/pkgs/development/tools/kind/default.nix
++++ b/pkgs/development/tools/kind/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kind";
+-  version = "0.17.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     rev    = "v${version}";
+     owner  = "kubernetes-sigs";
+     repo   = "kind";
+-    sha256 = "sha256-YAa5Dr8Pc6P3RZ3SCiyi7zwmVd5tPalM88R8bxgg6JU=";
++    sha256 = "sha256-ei0klTKLTyxhCkwhG/CSswFd1JPimCMR32pKwPYPvQU=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/tools/kind/kernel-module-path.patch b/pkgs/development/tools/kind/kernel-module-path.patch
+index bb4c7bd0eaa2..dd04c9ec3050 100644
+--- a/pkgs/development/tools/kind/kernel-module-path.patch
++++ b/pkgs/development/tools/kind/kernel-module-path.patch
+@@ -23,7 +23,7 @@ diff --git a/pkg/cluster/internal/providers/docker/provision.go b/pkg/cluster/in
+ index 97b05594..3aaa9830 100644
+ --- a/pkg/cluster/internal/providers/docker/provision.go
+ +++ b/pkg/cluster/internal/providers/docker/provision.go
+-@@ -225,7 +225,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
++@@ -230,7 +230,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
+  		// (please don't depend on doing this though!)
+  		"--volume", "/var",
+  		// some k8s things want to read /lib/modules
+@@ -36,7 +36,7 @@ diff --git a/pkg/cluster/internal/providers/podman/provision.go b/pkg/cluster/in
+ index 50aa7018..7e25a4de 100644
+ --- a/pkg/cluster/internal/providers/podman/provision.go
+ +++ b/pkg/cluster/internal/providers/podman/provision.go
+-@@ -189,7 +189,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
++@@ -203,7 +203,7 @@ func runArgsForNode(node *config.Node, clusterIPFamily config.ClusterIPFamily, n
+  		// dev: devices on the volume will be able to be used by processes within the container
+  		"--volume", fmt.Sprintf("%s:/var:suid,exec,dev", varVolume),
+  		// some k8s things want to read /lib/modules
