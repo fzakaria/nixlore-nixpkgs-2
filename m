@@ -1,39 +1,26 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] squeezelite: 1.9.9.1419 -> 1.9.9.1428
-Date: Wed, 05 Apr 2023 22:07:49 +0000
-Message-ID: <224887.patch.e23e82abcf74@nixpkgs.nixlore.dev>
-In-Reply-To: <224887@nixpkgs.nixlore.dev>
-References: <224887@nixpkgs.nixlore.dev>
+Subject: Package request: blazegraph
+Date: Wed, 05 Apr 2023 22:08:39 +0000
+Message-ID: <224888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224887/commits/e23e82abcf743d4000cd267ba7c0b239f6a67ff2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224888
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/squeezelite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index ff85f7e897da..f606f0760576 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -34,13 +34,13 @@ stdenv.mkDerivation {
-   pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "1.9.9.1419";
-+  version = "1.9.9.1428";
- 
-   src = fetchFromGitHub {
-     owner = "ralph-irving";
-     repo = "squeezelite";
--    rev = "226efa300c4cf037e8486bad635e9deb3104636f";
--    hash = "sha256-ZZWliw1prFbBZMFp0QmXg6MKuHPNuFh2lFxQ8bbuWAM=";
-+    rev = "74fe7934ec60cc31565f088796f56e911f51679c";
-+    hash = "sha256-85Pz6psyK3VXOIrINcoIeHZT5j9UfJqWIxTavwqHx04=";
-   };
- 
-   buildInputs = [ flac libmad libvorbis mpg123 ]
+blazegraph is a graph database used by, among other, [wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) to provide their [SPARQL query service](https://query.wikidata.org/)  - [[1]](https://www.wikidata.org/wiki/Q114905364).
+It can be used to import the N-Triple and Turtle exports of wikidata.
+
+**Metadata**
+
+* homepage URL: https://blazegraph.com/
+* source URL: https://github.com/blazegraph/database/releases/latest
+* license: GNU General Public License v2.0
+* platforms: all? (it's java)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224888
