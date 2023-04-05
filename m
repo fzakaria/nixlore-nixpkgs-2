@@ -1,38 +1,68 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phantomsocks: init at unstable-2023-04-05
-Date: Wed, 05 Apr 2023 08:50:15 +0000
-Message-ID: <224793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phantomsocks: init at unstable-2023-04-05
+Date: Wed, 05 Apr 2023 08:50:16 +0000
+Message-ID: <224793.patch.a5165e99c800@nixpkgs.nixlore.dev>
+In-Reply-To: <224793@nixpkgs.nixlore.dev>
+References: <224793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224793/commits/a5165e99c8000bb088be07971f3ac4723ab145c4
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224793
-base-commit: 513975ec4b1fc2293ffd48c984f0913817d78626
+ .../tools/networking/phantomsocks/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/networking/phantomsocks/default.nix
+
+diff --git a/pkgs/tools/networking/phantomsocks/default.nix b/pkgs/tools/networking/phantomsocks/default.nix
+new file mode 100644
+index 000000000000..fc8fef3a14b8
+--- /dev/null
++++ b/pkgs/tools/networking/phantomsocks/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "phantomsocks";
++  version = "unstable-2023-04-05";
++
++  src = fetchFromGitHub {
++    owner = "macronut";
++    repo = pname;
++    rev = "a54ae9f3611e8623f89e69273f2ded7f7c0a7abf";
++    hash = "sha256-ytTLwKlwbaiSWDRZBkOV7Hrl5ywWzLbv/fJ7nVlD++E=";
++  };
++
++  vendorHash = "sha256-c0NQfZuMMWz1ASwFBcpMNjxZwXLo++gMYBiNgvT8ZLQ=";
++
++  meta = with lib;{
++    homepage = "https://github.com/macronut/phantomsocks";
++    description = "A cross-platform proxy client/server for Linux/Windows/macOS";
++    longDescription = ''
++      A cross-platform proxy tool that could be used to modify TCP packets
++      to implement TCB desync to bypass detection and censoring.
++    '';
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ oluceps ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbc9d709ada4..d3dce4839d48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32838,6 +32838,8 @@ with pkgs;
+ 
+   pfsshell = callPackage ../tools/misc/pfsshell { };
+ 
++  phantomsocks = callPackage ../tools/networking/phantomsocks { };
++
+   photoqt = libsForQt5.callPackage ../applications/graphics/photoqt { };
+ 
+   photoflare = libsForQt5.callPackage ../applications/graphics/photoflare { };
