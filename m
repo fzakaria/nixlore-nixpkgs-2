@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_099/100]_gnome.gnome-chess:_43.1_=E2=86=92_43.2?=
-Date: Wed, 05 Apr 2023 11:14:23 +0000
-Message-ID: <224806.patch.63a3f11c794b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_gnome.gnome-clocks:_44.rc_=E2=86=92_44.0?=
+Date: Wed, 05 Apr 2023 11:14:24 +0000
+Message-ID: <224806.patch.8e42e0d6b8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/63a3f11c794b6d04e77fb4df11c8a1ae263e2ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/8e42e0d6b8a6b29b01cb95b5efc639b0087950a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-chess/-/compare/43.1...43.2
+https://gitlab.gnome.org/GNOME/gnome-clocks/-/compare/44.rc...44.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/games/gnome-chess/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-clocks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-chess/default.nix b/pkgs/desktops/gnome/games/gnome-chess/default.nix
-index e431d2de012f..43b4628d2bb6 100644
---- a/pkgs/desktops/gnome/games/gnome-chess/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-chess/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+index 3754a25687d6..4f9c2c158190 100644
+--- a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-chess";
--  version = "43.1";
-+  version = "43.2";
+   pname = "gnome-clocks";
+-  version = "44.rc";
++  version = "44.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-chess/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "c08JLZX8YECe6so0J7WkjLm1mdoRmVEZ2FuqmWU+ApI=";
-+    sha256 = "NIUI+PbnRRwHNE/6egmpkM8dKIO8z1M0CdvgKSaNSfI=";
+     url = "mirror://gnome/sources/gnome-clocks/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "FR7E9KyqyvdXj0UdqX4sRIA79quY7rfGNwSKkS9ccBA=";
++    sha256 = "F9epc2XLjxoCOh1491AfM1Mhf6dXfXOv59DKHjtPODg=";
    };
  
    nativeBuildInputs = [
