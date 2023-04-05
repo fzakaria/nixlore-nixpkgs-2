@@ -1,22 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Wed, 05 Apr 2023 10:49:26 +0000
-Message-ID: <223664.c1497287344@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.peft: init at 0.2.0
+Date: Wed, 05 Apr 2023 13:44:12 +0000
+Message-ID: <223920.rc1158542220@nixpkgs.nixlore.dev>
+In-Reply-To: <223920.rc1158103766@nixpkgs.nixlore.dev>
+References: <223920@nixpkgs.nixlore.dev> <223920.rc1158103766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1497287344
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223920#discussion_r1158542220
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess my only remaining question (https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1157942052) is why don't we remove backendStdenv entirely now? seems like it's a footgun that is no longer needed after this pr?
+> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    # try to download data:
+> +    "FeatureExamplesTests"
+> +    "test_infer_auto_device_map_on_t0pp"
+> +  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
+> +    # usual aarch64-linux RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
+> +    "CheckpointTest"
+> +  ];
+> +  # numerous instances of torch.multiprocessing.spawn.ProcessRaisedException:
 
-Oh, we still are using it, in downstream packages 🙃 E.g. in tensorflow we're currently swapping the stdenv for backendStdenv, so that tf does use gcc11.
+My guess is that you could probably fix this issue, if it's not just an artifact of the test setup, by configuring `torch.multiprocessing` at runtime but I don't have a Mac to test on myself.
 
-With this PR though, tensorflow will not only consume gcc11, it'll consume gcc11 with gcc12's libstdc++.
-Further, after this PR, cudaPackages themselves should stop propagating gcc11's libstdc++
-
-The footgun is at `backendStdenv.cc.cc` (the unwrapped compiler), but `backendStdenv.cc` and `backendStdenv.mkDerivation` are all fine
+May be worth keeping on Mac for inference although that'd likely also be incredibly slow?
