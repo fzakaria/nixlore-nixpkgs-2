@@ -1,42 +1,98 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] media-downloader: 2.9.0 -> 3.1.0
-Date: Wed, 05 Apr 2023 03:17:59 +0000
-Message-ID: <224759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] media-downloader: 2.9.0 -> 3.1.0
+Date: Wed, 05 Apr 2023 03:18:00 +0000
+Message-ID: <224759.patch.17af0c2ea3e7@nixpkgs.nixlore.dev>
+In-Reply-To: <224759@nixpkgs.nixlore.dev>
+References: <224759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224759/commits/17af0c2ea3e70c04d4cbfd601b25afa51e96733a
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Close #224744
-
-https://github.com/mhogomchungu/media-downloader/compare/2.9.0...3.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224759
-base-commit: 15d92d05129c2505d4fa7a40be17dea0287bcc3a
+ .../video/media-downloader/default.nix        | 36 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 24 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
+index ab7f9030faa8..6eb8aad6d8ff 100644
+--- a/pkgs/applications/video/media-downloader/default.nix
++++ b/pkgs/applications/video/media-downloader/default.nix
+@@ -2,38 +2,48 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, qt5
+-, ffmpeg-full
++, wrapQtAppsHook
++, qtbase
+ , aria2
+-, yt-dlp
++, ffmpeg
+ , python3
++, yt-dlp
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "media-downloader";
+-  version = "2.9.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mhogomchungu";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "sha256-3tVOyIwdGcSVnEJWQWh6HIsjY6uEzWkTs45qf81r/+0=";
++    hash = "sha256-/oKvjmLFchR2B/mcLIUVIHBK78u2OQGf2aiwVR/ZoQc=";
+   };
+ 
+-  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qtbase
++  ];
+ 
+-  preFixup = ''
+-    qtWrapperArgs+=(
+-      --prefix PATH : "${lib.makeBinPath [ ffmpeg-full aria2 yt-dlp python3 ]}"
+-    )
+-  '';
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [
++        aria2
++        ffmpeg
++        python3
++        yt-dlp
++      ]}"
++  ];
+ 
+   meta = with lib; {
+     description = "A Qt/C++ GUI front end to youtube-dl";
+     homepage = "https://github.com/mhogomchungu/media-downloader";
+     license = licenses.gpl2Plus;
+-    broken = stdenv.isDarwin;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ zendo ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6fd775006e6..c24ee6fc52da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31820,7 +31820,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
+-  media-downloader = callPackage ../applications/video/media-downloader { };
++  media-downloader = libsForQt5.callPackage ../applications/video/media-downloader { };
+ 
+   mediaelch = mediaelch-qt5;
+   mediaelch-qt5 = libsForQt5.callPackage ../applications/misc/mediaelch { };
