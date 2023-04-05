@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.db-dtypes: 1.0.5 -> 1.1.1
-Date: Wed, 05 Apr 2023 05:28:08 +0000
-Message-ID: <224774.patch.533016a5faf7@nixpkgs.nixlore.dev>
-In-Reply-To: <224774@nixpkgs.nixlore.dev>
-References: <224774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundix: 2.5.1 -> 2.5.2
+Date: Wed, 05 Apr 2023 05:33:33 +0000
+Message-ID: <224752.c1496940792@nixpkgs.nixlore.dev>
+In-Reply-To: <224752@nixpkgs.nixlore.dev>
+References: <224752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224774/commits/533016a5faf71ed0a388b7c53d9c92c95e01defa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224752#issuecomment-1496940792
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/db-dtypes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@zowoq thanks a lot!
 
-diff --git a/pkgs/development/python-modules/db-dtypes/default.nix b/pkgs/development/python-modules/db-dtypes/default.nix
-index 01d4cbe8f746..b683db0901ff 100644
---- a/pkgs/development/python-modules/db-dtypes/default.nix
-+++ b/pkgs/development/python-modules/db-dtypes/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "db-dtypes";
--  version = "1.0.5";
-+  version = "1.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "googleapis";
-     repo = "python-db-dtypes-pandas";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RlSze0e2NNHJ6kAbj9TX58MaEPutyjcLXIOYjpugO6o=";
-+    hash = "sha256-OAVHx/a4uupVGXSWN2/3uem9/4i+TUkzTX4kp0uLY44=";
-   };
- 
-   propagatedBuildInputs = [
+@kirillrdy I cut a release including both patches. Would you mind bumping bundix to [2.5.2](https://github.com/nix-community/bundix/releases/tag/2.5.2)?
