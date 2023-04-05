@@ -1,70 +1,197 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "williamvds" <william@williamvds.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pihole: init at various
-Date: Wed, 05 Apr 2023 21:41:44 +0000
-Message-ID: <224881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pihole-ftl: init at 5.25.1
+Date: Wed, 05 Apr 2023 21:41:45 +0000
+Message-ID: <224881.patch.19c7cb505c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <224881@nixpkgs.nixlore.dev>
+References: <224881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881/commits/19c7cb505c4f7eeabb4c006ad85dfc684a78decc
 X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Include a patch which removes the termcap linking. Without this patch,
+pihole-ftl fails to link with the following error:
 
-[Pihole](https://pi-hole.net) describes itself as "A black hole for Internet advertisements".
+> /nix/store/fhzz4yrdy17czwc9i4swhlpcp445inzb-binutils-2.40/bin/ld: shell.c:(.text+0x2e282): undefined reference to `stifle_history'
+> /nix/store/fhzz4yrdy17czwc9i4swhlpcp445inzb-binutils-2.40/bin/ld: shell.c:(.text+0x2e28a): undefined reference to `write_history'
+> /nix/store/fhzz4yrdy17czwc9i4swhlpcp445inzb-binutils-2.40/bin/ld: shell.c:(.text+0x2e886): undefined reference to `read_history'
+> /nix/store/fhzz4yrdy17czwc9i4swhlpcp445inzb-binutils-2.40/bin/ld: database/CMakeFiles/sqlite3.dir/shell.c.o: in function `readline_completion':
+> shell.c:(.text+0x7792): undefined reference to `rl_completion_matches'
+> /nix/store/fhzz4yrdy17czwc9i4swhlpcp445inzb-binutils-2.40/bin/ld: warning: creating DT_TEXTREL in a PIE
+> collect2: error: ld returned 1 exit status
 
-It's a suite for running and administrating a DNS sinkhole, which filters queries and caches their results, primarily to block advertisements and other undesirable traffic originating from the LAN.
+Also remove the reference to `/opt/pihole/libs`, to prevent non-sandboxed paths
+from being accessed at build time.
 
-Built on dnsmasq, the DNS server (called pihole-FTL) can also be used as a DHCP server to automatically configure LAN clients to use pihole's DNS.
-
-The pihole-ftl package is based on #108055 by @JamieMagee (itself based on the work of @nuxeh). The remaining work was done mostly from scratch.
-
-This PR resolves the package request issue #61617.
-
-This PR includes packages for:
-
-* [pihole-ftl](https://github.com/pi-hole/FTL): The DNS server, forked from dnsmasq
-* [pihole-adminlte:](https://github.com/pi-hole/AdminLTE) A web server which shows statistics, logs, and allows more advanced configuration of pihole-FTL
-* [pihole](https://github.com/pi-hole/pi-hole): A collection of scripts for managing pihole-FTL
-
-The last one needs the heaviest modifications, particularly to excise the reinstallation/upgrade functionality, which is not needed on NixOS.
-
-NixOS modules are provided for pihole-ftl and pihole-adminlte.
-
-pihole-ftl's module is largely a wrapper around the existing dnsmasq one, since they are mostly compatible applications. Some additional options are provided for automatically setting the adlists for pihole to download and apply.
-
-pihole-adminlte's module is rather minimal, with some cosmetic options for temperature units and the web theme.
-
-To do:
-
-- [x] Documentation
-- [ ] NixOS tests for AdminLTE and pihole-FTL?
-- [ ] Diagnose/resolve a bug where AdminLTE gets "attempt to write to a readonly database" errors until it is restarted.
-  - This only happens on the first run, when AdminLTE starts before `/etc/pihole/gravity.db` is created
-  - Could be systemd hardening?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: JamieMagee <jamie.magee@gmail.com>
+Co-Authored-By: nuxeh <1516017+nuxeh@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224881
-base-commit: 5f81b2812ea76d998cb25a3491cce03093326cb2
+ .../0000-fix-readline-linking.patch           | 35 ++++++++++
+ .../0001-remove-fortify-source.patch          | 11 +++
+ .../pihole-ftl/0002-fix-use-after-free.patch  | 17 +++++
+ pkgs/by-name/pi/pihole-ftl/package.nix        | 69 +++++++++++++++++++
+ 4 files changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pihole-ftl/0000-fix-readline-linking.patch
+ create mode 100644 pkgs/by-name/pi/pihole-ftl/0001-remove-fortify-source.patch
+ create mode 100644 pkgs/by-name/pi/pihole-ftl/0002-fix-use-after-free.patch
+ create mode 100644 pkgs/by-name/pi/pihole-ftl/package.nix
+
+diff --git a/pkgs/by-name/pi/pihole-ftl/0000-fix-readline-linking.patch b/pkgs/by-name/pi/pihole-ftl/0000-fix-readline-linking.patch
+new file mode 100644
+index 000000000000..9c5869537f6b
+--- /dev/null
++++ b/pkgs/by-name/pi/pihole-ftl/0000-fix-readline-linking.patch
+@@ -0,0 +1,35 @@
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -208,12 +208,11 @@
++ 
++ find_library(LIBREADLINE NAMES libreadline${CMAKE_STATIC_LIBRARY_SUFFIX} readline)
++ find_library(LIBHISTORY NAMES libhistory${CMAKE_STATIC_LIBRARY_SUFFIX} history)
++-find_library(LIBTERMCAP NAMES libtermcap${CMAKE_STATIC_LIBRARY_SUFFIX} termcap)
++-if(LIBREADLINE AND LIBHISTORY AND LIBTERMCAP)
+++if(LIBREADLINE AND LIBHISTORY)
++     message(STATUS "Building FTL with readline support: YES")
++     target_compile_definitions(FTL PRIVATE LUA_USE_READLINE)
++     target_compile_definitions(pihole-FTL PRIVATE LUA_USE_READLINE)
++-    target_link_libraries(pihole-FTL ${LIBREADLINE} ${LIBHISTORY} ${LIBTERMCAP})
+++    target_link_libraries(pihole-FTL ${LIBREADLINE} ${LIBHISTORY})
++ else()
++     message(STATUS "Building FTL with readline support: NO")
++ endif()
++--- a/src/lua/CMakeLists.txt
+++++ b/src/lua/CMakeLists.txt
++@@ -71,13 +71,13 @@
++ target_compile_definitions(lua PRIVATE LUA_USE_POSIX)
++ 
++ # Set the default path that Lua uses to look for Lua libraries.
++-target_compile_definitions(lua PRIVATE LUA_PATH_DEFAULT="/opt/pihole/libs/?.lua")
+++target_compile_definitions(lua PRIVATE LUA_PATH_DEFAULT="/var/empty/pihole/libs/?.lua")
++ 
++ if(LUA_DL STREQUAL "true")
++     target_compile_definitions(lua PRIVATE LUA_USE_DLOPEN)
++ endif()
++ 
++-if(LIBREADLINE AND LIBHISTORY AND LIBTERMCAP)
+++if(LIBREADLINE AND LIBHISTORY)
++     message(STATUS "Embedded LUA will use readline for history: YES")
++     target_compile_definitions(lua PRIVATE LUA_USE_READLINE)
++ else()
+diff --git a/pkgs/by-name/pi/pihole-ftl/0001-remove-fortify-source.patch b/pkgs/by-name/pi/pihole-ftl/0001-remove-fortify-source.patch
+new file mode 100644
+index 000000000000..c129a6ec250f
+--- /dev/null
++++ b/pkgs/by-name/pi/pihole-ftl/0001-remove-fortify-source.patch
+@@ -0,0 +1,11 @@
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -46,7 +46,7 @@ set(SQLITE_DEFINES "-DSQLITE_OMIT_LOAD_EXTENSION -DSQLITE_DEFAULT_MEMSTATUS=0 -D
++ # -Wl,-z,now: Disable lazy binding
++ # -Wl,-z,relro: Read-only segments after relocation
++ # -fno-common: Emit globals without explicit initializer from `.bss` to `.data`. This causes GCC to reject multiple definitions of global variables. This is the new default from GCC-10 on.
++-set(HARDENING_FLAGS "-fstack-protector-strong -Wp,-D_FORTIFY_SOURCE=2 -Wl,-z,relro,-z,now -fexceptions -funwind-tables -fasynchronous-unwind-tables -Wl,-z,defs -Wl,-z,now -Wl,-z,relro -fno-common")
+++set(HARDENING_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now -fexceptions -funwind-tables -fasynchronous-unwind-tables -Wl,-z,defs -Wl,-z,now -Wl,-z,relro -fno-common")
++ set(DEBUG_FLAGS "-rdynamic -fno-omit-frame-pointer")
++
++ # -Wall: This enables all the warnings about constructions that some users consider questionable, and that are easy to avoid (or modify to prevent the warning), even in conjunction with macros. This also enables some language-specific warnings described in C++ Dialect Options and Objective-C and Objective-C++ Dialect Options.
+diff --git a/pkgs/by-name/pi/pihole-ftl/0002-fix-use-after-free.patch b/pkgs/by-name/pi/pihole-ftl/0002-fix-use-after-free.patch
+new file mode 100644
+index 000000000000..3b3ca6221d01
+--- /dev/null
++++ b/pkgs/by-name/pi/pihole-ftl/0002-fix-use-after-free.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/syscalls/realloc.c b/src/syscalls/realloc.c
++index 9bdb3fa..9370421 100644
++--- a/src/syscalls/realloc.c
+++++ b/src/syscalls/realloc.c
++@@ -39,11 +39,11 @@ void __attribute__((alloc_size(2))) *FTLrealloc(void *ptr_in, const size_t size,
++ 
++ 	// Handle other errors than EINTR
++ 	if(ptr_out == NULL)
++-		logg("FATAL: Memory reallocation (%p -> %zu) failed in %s() (%s:%i)",
++-		     ptr_in, size, func, file, line);
+++		logg("FATAL: Memory reallocation (%zu) failed in %s() (%s:%i)",
+++		     size, func, file, line);
++ 
++ 	// Restore errno value
++ 	errno = _errno;
++ 
++ 	return ptr_out;
+diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
+new file mode 100644
+index 000000000000..8db8a4e55940
+--- /dev/null
++++ b/pkgs/by-name/pi/pihole-ftl/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gmp
++, libidn
++, nettle
++, readline
++, ncurses
++, xxd
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pihole-ftl";
++  version = "5.25.1";
++
++  src = fetchFromGitHub {
++    owner = "pi-hole";
++    repo = "FTL";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-LG/btYXRUJ97CpOB4OCmzkd+FOSN5E6sXV+kLt63GG8=";
++  };
++
++  patches = [
++    ./0000-fix-readline-linking.patch
++    # Nix enables fortification, avoid duplicating the compile definition
++    ./0001-remove-fortify-source.patch
++    ./0002-fix-use-after-free.patch
++  ];
++
++  nativeBuildInputs = [ cmake xxd ];
++
++  buildInputs = [ gmp libidn nettle readline ncurses ];
++
++  postPatch = [
++    # Swap the static library suffix options to shared for non-static builds
++    (lib.optionalString (!stdenv.hostPlatform.isStatic) ''
++      substituteInPlace src/CMakeLists.txt \
++        --replace "CMAKE_STATIC_LIBRARY_SUFFIX" "CMAKE_SHARED_LIBRARY_SUFFIX"
++    '')
++
++    ''
++      substituteInPlace src/version.h.in \
++        --replace "@GIT_VERSION@" "v${finalAttrs.version}" \
++        --replace "@GIT_DATE@" "1970-01-01" \
++        --replace "@GIT_BRANCH@" "master" \
++        --replace "@GIT_TAG@" "v${finalAttrs.version}" \
++        --replace "@GIT_HASH@" "builtfromreleasetarball"
++    ''
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp pihole-FTL $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Pi-hole FTL engine";
++    homepage = "https://github.com/pi-hole/FTL";
++    license = licenses.eupl12;
++    maintainers = with maintainers; [ williamvds ];
++    platforms = platforms.linux;
++    mainProgram = "pihole-FTL";
++  };
++})
