@@ -1,19 +1,27 @@
-From: "googleson78" <googleson78@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs stack uses different hpack than upstream binary release
-Date: Wed, 05 Apr 2023 07:54:42 +0000
-Message-ID: <223390.c1497072379@nixpkgs.nixlore.dev>
-In-Reply-To: <223390@nixpkgs.nixlore.dev>
-References: <223390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.csexp: 1.5.1 -> 1.5.2
+Date: Wed, 05 Apr 2023 08:05:59 +0000
+Message-ID: <223084.rc1158166518@nixpkgs.nixlore.dev>
+In-Reply-To: <223084.rc1158138565@nixpkgs.nixlore.dev>
+References: <223084@nixpkgs.nixlore.dev> <223084.rc1158138565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223390#issuecomment-1497072379
-X-GitHub-Login: googleson78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223084#discussion_r1158166518
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cdepillabout and sorry for not getting back to this earlier. I'll still have in mind trying to write a test for this.
+> diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+> @@ -1,24 +1,30 @@
+> [...]
+> -    sha256 = "sha256-1gXkBl+pCliABEDvLzOi2TE5i/LCIGGorLffhFwKrAI=";
+> +    hash = "sha256-GhTdBLtDeaQZkCSFUGKMd5E6nAfzw1wTcLaWDml3h/8=";
+>    };
+>  
+> -  minimumOCamlVersion = "4.03";
+> -  useDune2 = true;
+> +  postPatch = ''
+> +    substituteInPlace dune-project --replace "dune 3.4" "dune 2.0"
 
-> Just so I understand this right: If someone's team uses “stack-2.9.3: hpack-0.35.1” but they themselves get our “stack-2.9.1: hpack-0.35.0” do they still have this problem?
-
-It did somehow become an issue for my workplace, because this causes the original issue but in reverse - I was using a newer hpack(from nix) and someone was using the older one, causing some kind of issues for the other person. However, I currently can't dig out the exact complaints.
+I completely agree with you on this point, Ulrik.
