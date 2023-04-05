@@ -1,39 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_022/100]_gnome.gnome-system-monitor:_44.beta_=E2=86=92_4?= =?utf-8?q?4.rc?=
-Date: Wed, 05 Apr 2023 11:13:06 +0000
-Message-ID: <224806.patch.9aae7ce5d43a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_023/100]_gtk-frdp:_unstable-2023-02-11_=E2=86=92_unstabl?= =?utf-8?q?e-2023-03-03?=
+Date: Wed, 05 Apr 2023 11:13:07 +0000
+Message-ID: <224806.patch.75221eafd291@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/9aae7ce5d43a7de45b5416a91fcdcc9c889b4ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/75221eafd291ae668a95b1671a8caffcf457fe0d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-system-monitor/-/compare/44.beta...44.rc
+https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/f506b8a3e55a1bb4cab39c68c7c0c34629c78633...3f991a22c025cad3016a7aa55988e51884964050
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/gnome-system-monitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtk-frdp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-index 34998812363e..b8d8d3dc0553 100644
---- a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
+index 6b6be9455356..24f768a678a0 100644
+--- a/pkgs/development/libraries/gtk-frdp/default.nix
++++ b/pkgs/development/libraries/gtk-frdp/default.nix
+@@ -14,14 +14,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-system-monitor";
--  version = "44.beta";
-+  version = "44.rc";
+   pname = "gtk-frdp";
+-  version = "unstable-2023-02-11";
++  version = "unstable-2023-03-03";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-system-monitor/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "Egfvkub0i3xayAddrZlqML0YW1Ub2EuIJy6jnUDWD/I=";
-+    sha256 = "CnNLR1DrphUnVJF9bxdH90BmPotGi69OqegJtRKyOCY=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+-    rev = "f506b8a3e55a1bb4cab39c68c7c0c34629c78633";
+-    sha256 = "QHWhskJFbNkM+sLOE10NnBUhDRX9flz7aulJxGzSjWw=";
++    rev = "3f991a22c025cad3016a7aa55988e51884964050";
++    sha256 = "jzum4/iU1oSr5t/IrSOLFyZcj38VIL7ooIbfoJZhk+g=";
    };
  
-   patches = [
+   nativeBuildInputs = [
