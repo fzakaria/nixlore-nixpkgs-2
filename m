@@ -1,19 +1,27 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Wed, 05 Apr 2023 22:47:45 +0000
-Message-ID: <222254.c1498250829@nixpkgs.nixlore.dev>
-In-Reply-To: <222254@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Wed, 05 Apr 2023 22:48:05 +0000
+Message-ID: <222273.rc1159098045@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1159045723@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1159045723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498250829
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1159098045
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I actually decided to try and test it, but it seems trying to use the dbus backend fails with `ModuleNotFoundError: No module named 'gi'` and trying to use the filesystem backend expects `gnome-shell` and `gsettingsAre ` in PATH
-> 
-> Perhaps this needs `pygobject3` in `propagatedBuildInputs`? That seems to take care of most of that
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,253 @@
+> [...]
+> +in
+> +buildPythonPackage {
+> +  inherit pname version;
+> +
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "openai";
 
-You're on GNOME? This is odd, I had it working in this comment. Perhaps I just happened to have the right dependency installed by chance? https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1477166398
+is this a blocker for merging? seems like `torch.compile` is working without their custom fork?
