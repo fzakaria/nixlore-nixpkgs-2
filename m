@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmark-gfm: 0.29.0.gfm.9 -> 0.29.0.gfm.10
-Date: Wed, 05 Apr 2023 20:43:16 +0000
-Message-ID: <224870.patch.f3a038c827eb@nixpkgs.nixlore.dev>
-In-Reply-To: <224870@nixpkgs.nixlore.dev>
-References: <224870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] promexplorer: init at 0.0.3
+Date: Wed, 05 Apr 2023 20:43:21 +0000
+Message-ID: <224854.rc1159005083@nixpkgs.nixlore.dev>
+In-Reply-To: <224854.patch.0a02190f4bc8@nixpkgs.nixlore.dev>
+References: <224854@nixpkgs.nixlore.dev> <224854.patch.0a02190f4bc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224870/commits/f3a038c827ebdd3ebd50851e2af6510b0ec461f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854#discussion_r1159005083
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cmark-gfm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/promexplorer/default.nix b/pkgs/tools/misc/promexplorer/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A simple tool to explore prometheus exporter metrics";
+> +    homepage = "https://github.com/marcusramberg/promexplorer";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ marcusramberg ];
+> +    mainProgram = "promexplorer";
 
-diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
-index b88766952ee1..052f82ef5fd1 100644
---- a/pkgs/development/libraries/cmark-gfm/default.nix
-+++ b/pkgs/development/libraries/cmark-gfm/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, cmake }:
- stdenv.mkDerivation rec {
-   pname = "cmark-gfm";
--  version = "0.29.0.gfm.9";
-+  version = "0.29.0.gfm.10";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "cmark-gfm";
-     rev = version;
--    sha256 = "sha256-goQtLaiLCyEqVItPfH3e/pFroQWZuVT5oxLs1/GwdoU=";
-+    sha256 = "sha256-8TGwxZB/sT+VmQ0eIwK8rHJrCZXvpG69t+HA3aFz5h8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+```
