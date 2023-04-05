@@ -1,21 +1,29 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Wed, 05 Apr 2023 01:24:32 +0000
-Message-ID: <206476.r1372006349@nixpkgs.nixlore.dev>
-In-Reply-To: <206476@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildNpmPackage: patch npm to work around various roadblocks
+Date: Wed, 05 Apr 2023 01:34:27 +0000
+Message-ID: <206477.rc1157922584@nixpkgs.nixlore.dev>
+In-Reply-To: <206477.rc1125735492@nixpkgs.nixlore.dev>
+References: <206477@nixpkgs.nixlore.dev> <206477.rc1125735492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#pullrequestreview-1372006349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477#discussion_r1157922584
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so this looks good to me, but it seems to have broken the `mongosh` FOD
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/default.nix b/pkgs/build-support/node/build-npm-package/hooks/default.nix
+> @@ -1,10 +1,43 @@
+> -{ lib, makeSetupHook, nodejs, srcOnly, buildPackages, makeWrapper }:
+> +{ lib, stdenvNoCC, makeSetupHook, nodejs, srcOnly, buildPackages, makeWrapper }:
+>  
+> +let
+> +  patchedNode = stdenvNoCC.mkDerivation {
 
-I haven't dived into why yet but it may just be that it needs to be updated because it wasn't generating right to begin with (and I guess it maybe worked by chance since it's built from a workspaced repo and doesn't need all locked deps idk). Regardless I'll investigate hopefully tomorrow so that this can get merged
+I'll add the comment myself with specifics later, but we have to patch at all because the assumptions Node and npm make really don't do great for trying to reproducibly build all this stuff (like allowing packages to depend on their own node-gyp version instead of using the bundled version that we already patch to fix bad behavior)
 
-I manually checked all other FODs and nixpkgs-review came in with no new regressions over master
+The worst is the special handling of git deps in their pacote fetcher which straight up just forks a new `npm install` subprocess (from the pacote library!) which obviously is bad news for our tooling in regards to lockfile fixup and ensuring `patchShebangs` gets run for relevant scripts in `node_modules`
 
-Edit: The mongosh FOD hash changed becuase it wasn't downloading dev dependencies from https://github.com/mongodb-js/saslprep/tree/v1.0.4 (a transitive dependency) and so since including git dep lockfiles is the purpose of this PR, I will say that is Working As Intended and update the hash
+---
+
+I want to get rid of the `patchedNode` here at some point and just conditionally enable some of the patched code paths in the main `nodejs` derivation when run in a build environment (e.g. detected by a `NIX_NODE_FIX_NPM` var we could patch in) and that way we don't have to have a difficult-to-override version of nodejs here and manually juggle adding it in front of `nativeBuildInputs` env var for example
