@@ -1,566 +1,192 @@
 From: "williamvds" <william@williamvds.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/pihole-ftl: init
-Date: Wed, 05 Apr 2023 21:41:49 +0000
-Message-ID: <224881.patch.3329340b9c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/pihole-web: init
+Date: Wed, 05 Apr 2023 21:41:50 +0000
+Message-ID: <224881.patch.d2ddd8d49eee@nixpkgs.nixlore.dev>
 In-Reply-To: <224881@nixpkgs.nixlore.dev>
 References: <224881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881/commits/3329340b9c5747966bc9a18ec9f3aa8c45dae7b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881/commits/d2ddd8d49eeea7b6f3b31ca61ff15542bdf6a42e
 X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a module for pihole-ftl, which allows declaratively defining the
-setupVars.conf and pihole-FTL.conf configuration files.
+Pihole's dashboard is a web app which visualises statistics from pihole-FTL
+(i.e. dnsmasq), shows query logs, and allows configuration.
 
-Also provide options for adlists to use, which can be added through the pihole
-script (packaged as "pihole"). Other state such as clients and groups require
-complex database operations, which is normally performed by the pihole admin
-webapp (packaged as "pihole-admin").
+With this module, configuration is largely declarative and immutable, so
+settings can't be changed, but they can be viewed from the webpage.
 
-Extend the dnsmasq module to avoid duplication, since pihole-ftl is a soft-fork
-of dnsmasq which maintains compatibility.
-
-Provide the pihole script in `environment.systemPackages` so pihole-ftl can be
-easily administrated.
+The admin page also allows regenerating the DNS ("gravity") database, which
+requires write access to the pihole state directory, as well as being able to
+signal pihole-FTL to reload its DNS cache. For the latter, a polkit rule is
+optionally enabled.
 ---
- .../manual/release-notes/rl-2405.section.md   |   2 +
  nixos/modules/module-list.nix                 |   1 +
- .../modules/services/networking/pihole-ftl.md |  52 ++
- .../services/networking/pihole-ftl.nix        | 449 ++++++++++++++++++
- 4 files changed, 504 insertions(+)
- create mode 100644 nixos/modules/services/networking/pihole-ftl.md
- create mode 100644 nixos/modules/services/networking/pihole-ftl.nix
+ nixos/modules/services/web-apps/pihole-web.md |  13 ++
+ .../modules/services/web-apps/pihole-web.nix  | 131 ++++++++++++++++++
+ 3 files changed, 145 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/pihole-web.md
+ create mode 100644 nixos/modules/services/web-apps/pihole-web.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index faa0b9b10f59..cc895b4b6bf0 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -116,6 +116,8 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
-   Matter Controller Server exposing websocket connections for use with other services, notably Home Assistant.
-   Available as [services.matter-server](#opt-services.matter-server.enable)
- 
-+- [Pi-hole](https://pi-hole.net/), a DNS sinkhole for advertisements based on Dnsmasq. Available as [services.pihole-ftl](#opt-services.pihole-ftl.enable), and [services.pihole-web](#opt-services.pihole-web.enable) for the web GUI.
-+
- - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
- The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
- 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6c43cd06180a..26be165bdb2f 100644
+index 26be165bdb2f..47996d6e5654 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -1100,6 +1100,7 @@
-   ./services/networking/pdnsd.nix
-   ./services/networking/peroxide.nix
-   ./services/networking/picosnitch.nix
-+  ./services/networking/pihole-ftl.nix
-   ./services/networking/pixiecore.nix
-   ./services/networking/pleroma.nix
-   ./services/networking/polipo.nix
-diff --git a/nixos/modules/services/networking/pihole-ftl.md b/nixos/modules/services/networking/pihole-ftl.md
+@@ -1388,6 +1388,7 @@
+   ./services/web-apps/phylactery.nix
+   ./services/web-apps/photoprism.nix
+   ./services/web-apps/pict-rs.nix
++  ./services/web-apps/pihole-web.nix
+   ./services/web-apps/plantuml-server.nix
+   ./services/web-apps/plausible.nix
+   ./services/web-apps/powerdns-admin.nix
+diff --git a/nixos/modules/services/web-apps/pihole-web.md b/nixos/modules/services/web-apps/pihole-web.md
 new file mode 100644
-index 000000000000..07d8eae3f911
+index 000000000000..329eb0c0bd3d
 --- /dev/null
-+++ b/nixos/modules/services/networking/pihole-ftl.md
-@@ -0,0 +1,52 @@
-+# pihole-FTL {#module-services-networking-pihole-ftl}
++++ b/nixos/modules/services/web-apps/pihole-web.md
+@@ -0,0 +1,13 @@
++# Pi-hole Dashboard {#module-services-web-apps-pihole-web}
 +
-+*Upstream documentation*: <https://docs.pi-hole.net/ftldns/>
++The Pi-hole suite provides a web GUI for controlling and monitoring
++[pihole-FTL](#module-services-networking-pihole-ftl).
 +
-+pihole-FTL is a fork of [Dnsmasq](#module-services-networking-dnsmasq),
-+providing some additional features, including an API for analysis and
-+statistics.
++## Configuration {#module-services-web-apps-pihole-web-configuration}
 +
-+This module uses the configuration from [](#module-services-networking-dnsmasq).
-+Note that pihole-FTL and Dnsmasq cannot be enabled at
-+the same time.
++The dashboard requires little configuration, because it is largely parsed from
++[the Dnsmasq configuration](#module-services-networking-dnsmasq).
 +
-+## Configuration {#module-services-networking-pihole-configuration}
-+
-+See the [Dnsmasq
-+example](#module-services-networking-dnsmasq-configuration-home) for the
-+required Dnsmasq configuration. Make sure to set
-+[](#opt-services.dnsmasq.enable) to false and
-+[](#opt-services.pihole-ftl.enable) to true instead:
-+
-+```nix
-+{
-+  services.pihole-ftl = {
-+    enable = true;
-+    adlists = [
-+      {
-+        url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts";
-+        comment = "Steven Black's unified adlist";
-+      }
-+    ];
-+    extraSetupVars = {
-+      API_QUERY_LOG_SHOW = "blockedonly";
-+    };
-+  };
-+}
-+```
-+
-+## Administration {#module-services-networking-pihole-ftl-administration}
-+
-+*pihole command documentation*: <https://docs.pi-hole.net/core/pihole-command>
-+
-+Enabling pihole-FTL provides the `pihole` command, which can be used to control
-+the daemon and the configuration database in `/etc/pihole/`. This includes
-+blocking/allowing specific URLs, and adding adlists, e.g. **pihole -a adlist add
-+https://example.com/adlist.txt**.
-+
-+Note that in NixOS the script is patched to disable the reinstallation, update,
-+and Dnsmasq configuration commands. In NixOS, Pi-hole's configuration is
-+immutable and must be done with NixOS options.
-+
-+For more convenient administration and monitoring, see [Pi-hole
-+Dashboard](#module-services-web-apps-pihole-web).
-diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
++Note that most settings on the *Settings* page are Dnsmasq options. Since the
++configuration is immutable and comes from NixOS options, most settings cannot be
++changed.
+diff --git a/nixos/modules/services/web-apps/pihole-web.nix b/nixos/modules/services/web-apps/pihole-web.nix
 new file mode 100644
-index 000000000000..9f423e25a181
+index 000000000000..e74a429a5509
 --- /dev/null
-+++ b/nixos/modules/services/networking/pihole-ftl.nix
-@@ -0,0 +1,449 @@
++++ b/nixos/modules/services/web-apps/pihole-web.nix
+@@ -0,0 +1,131 @@
 +{ pkgs
 +, lib
 +, config
 +, ...
 +}:
 +
-+with {
-+  inherit (lib)
-+    elemAt
-+    getExe
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    strings
-+    types;
-+};
++with { inherit (lib) mkOption types; };
 +
 +let
-+  cfg = config.services.pihole-ftl;
-+  confFile = "${cfg.stateDirectory}/pihole-FTL.conf";
-+
-+  ftlConf = (pkgs.formats.keyValue { }).generate "pihole-FTL.conf" ({
-+    PRIVACYLEVEL = cfg.privacyLevel;
-+  } // cfg.extraConfig);
-+
-+  # Keys in setupVars.conf, reverse-engineered from the installation script,
-+  # adapted to use the dnsmasq module settings.
-+  setupVars =
-+    let
-+      dnsmasqConfig = config.services.dnsmasq;
-+      uiConfig = config.services.pihole-web;
-+      settings = dnsmasqConfig.settings;
-+      boolSetting = attribute: if lib.hasAttr attribute settings then (elemAt (lib.getAttr attribute settings) 0) else false;
-+      dhcpEnabled = lib.hasAttr "dhcp-range" settings;
-+    in
-+    {
-+      DHCP_ACTIVE = false;
-+      DNSMASQ_LISTENING =
-+        if boolSetting "local-service" then "local"
-+        else if boolSetting "bind-interfaces" then "bind"
-+        else "all";
-+      DNSSEC = boolSetting "dnssec";
-+      DNS_BOGUS_PRIV = boolSetting "bogus-priv";
-+      DNS_FQDN_REQUIRED = boolSetting "domain-needed";
-+      QUERY_LOGGING = boolSetting "log-queries";
-+      TEMPERATUREUNIT = uiConfig.temperatureUnit;
-+      WEBTHEME = uiConfig.theme;
-+    }
-+    // lib.listToAttrs (lib.imap1 (i: ip: lib.nameValuePair "PIHOLE_DNS_${toString i}" ip) settings.server)
-+    // lib.optionalAttrs dhcpEnabled (
-+      let
-+        # Ranges will be in the pattern "<start-ip>,<end-ip>,<lease-time>"
-+        splitIPv4 = builtins.split "\\.";
-+        isIPv4Address = range: builtins.length (splitIPv4 range) == 7;
-+        ranges = map (builtins.split ",") settings.dhcp-range;
-+        range = lib.head (lib.filter (range: isIPv4Address (elemAt range 0)) ranges);
-+      in
-+      {
-+        DHCP_ACTIVE = true;
-+        DHCP_END = elemAt (splitIPv4 (elemAt range 2)) 6;
-+        # Lease time can be "infinite", or a number and optional suffix. No suffix means seconds.
-+        # If not specified, defaults to 1 hour.
-+        # pihole expects lease time to be in hours.
-+        # If infinite is used, set it to 0.
-+        DHCP_LEASE_TIME =
-+          if (builtins.length range) < 4 then 1
-+          else
-+            let
-+              match = builtins.match "([[:digit:]]+)(m|h|d|w)?" (elemAt range 4);
-+              multipliers = rec {
-+                w = d * 7;
-+                d = h * 24;
-+                h = 1;
-+                m = h / 60.0;
-+                s = m / 60.0;
-+              };
-+              suffix = let value = (elemAt match 1); in if value != null then value else "s";
-+              multiplier = lib.getAttr suffix multipliers;
-+            in
-+            if match != null then (strings.toInt (elemAt match 0)) * multiplier
-+            else 0;
-+        DHCP_ROUTER = config.networking.defaultGateway.address;
-+        DHCP_START = elemAt (splitIPv4 (elemAt range 0)) 6;
-+        DHCP_rapid_commit = boolSetting "dhcp-rapid-commit";
-+      }
-+    )
-+    // cfg.extraSetupVars;
-+
-+  setupVarsConf = (pkgs.formats.keyValue { }).generate "setupVars.conf" setupVars;
-+
-+  dnsmasqConf = config.services.dnsmasq.configFile;
-+
-+  # Check the syntax of the config file. Note that this does not check that all options are all valid
-+  validatedDnsmasqConf = pkgs.runCommand "validated-dnsmasq.conf" {} ''
-+    ${getExe cfg.package} -- --test --conf-file=${dnsmasqConf} > out 2>&1 || true
-+    if ! grep -q "syntax check OK." out; then
-+      echo pihole-FTL config validation failed.
-+      echo config was ${dnsmasqConf}.
-+      echo pihole-FTL output:
-+      cat out
-+      exit 1
-+    fi
-+    cp ${dnsmasqConf} $out
-+  '';
-+
-+  pihole-script = pkgs.writeScriptBin "pihole" ''
-+    cd ${cfg.package}
-+    sudo=exec
-+    if [[ "$USER" != '${cfg.user}' ]]; then
-+      sudo='exec /run/wrappers/bin/sudo -u ${cfg.user}'
-+    fi
-+    $sudo ${getExe cfg.pihole-package} "$@"
-+  '';
++  cfg = config.services.pihole-web;
++  ftlCfg = config.services.pihole-ftl;
 +in
 +{
-+  options.services.pihole-ftl = {
-+    enable = mkEnableOption ("Pi-hole FTL");
-+
-+    package = lib.mkPackageOptionMD pkgs "pihole-ftl" {};
-+
-+    pihole-package = lib.mkPackageOptionMD pkgs "pihole" {};
-+
-+    privacyLevel = mkOption {
-+      type = types.numbers.between 0 3;
-+      description = ''
-+        Level of detail in generated statistics. 0 enables full statistics, 3
-+        shows only anonymous statistics.
-+
-+        See [the documentation](https://docs.pi-hole.net/ftldns/privacylevels).
-+
-+        Also see services.dnsmasq.settings.log-queries to completely disable
-+        query logging.
-+      '';
-+      default = 0;
-+      example = "3";
++  options.services.pihole-web = {
++    enable = lib.mkEnableOption "Pi-hole dashboard";
++    hostName = mkOption {
++      type = types.str;
++      description = "Domain name for the website.";
++      default = "pi.hole";
 +    };
-+
-+    openFirewall = mkOption {
++    package = lib.mkPackageOptionMD pkgs "pihole-web" {};
++    dnsServers = mkOption {
++      type = types.str;
++      description = ''
++        DNS providers list.
++        The default value is extracted from [the pihole installation
++        script](https://github.com/pi-hole/pi-hole/blob/6a45c6a8e027e1ac30d4556a88f31684bc80ccf1/advanced/Scripts/piholeLogFlush.sh#L45-L53).
++      '';
++      default = ''
++        Google (ECS);8.8.8.8;8.8.4.4;2001:4860:4860:0:0:0:0:8888;2001:4860:4860:0:0:0:0:8844
++        OpenDNS (ECS, DNSSEC);208.67.222.222;208.67.220.220;2620:119:35::35;2620:119:53::53
++        Level3;4.2.2.1;4.2.2.2;;
++        Comodo;8.26.56.26;8.20.247.20;;
++        DNS.WATCH;84.200.69.80;84.200.70.40;2001:1608:10:25:0:0:1c04:b12f;2001:1608:10:25:0:0:9249:d69b
++        Quad9 (filtered, DNSSEC);9.9.9.9;149.112.112.112;2620:fe::fe;2620:fe::9
++        Quad9 (unfiltered, no DNSSEC);9.9.9.10;149.112.112.10;2620:fe::10;2620:fe::fe:10
++        Quad9 (filtered + ECS);9.9.9.11;149.112.112.11;2620:fe::11;2620:fe::fe:11
++        Cloudflare;1.1.1.1;1.0.0.1;2606:4700:4700::1111;2606:4700:4700::1001
++      '';
++    };
++    theme = mkOption {
++      type = types.enum [ "default-light" "default-dark" "default-darker" "default-auto" "lcars" ];
++      description = "Website theme";
++      default = "default-light";
++      example = "default-dark";
++    };
++    temperatureUnit = mkOption {
++      type = types.enum [ "C" "F" ];
++      description = "Temperature display unit";
++      default = "C";
++      example = "F";
++    };
++    enablePolkitRule = mkOption {
 +      type = types.bool;
++      description = ''
++        Enable a Polkit rule which allows users to restart the pihole-FTL daemon
++        from the Update Gravity webpage.
++      '';
 +      default = true;
-+      description = "Open ports in the firewall for Pi-hole FTL.";
-+    };
-+
-+    stateDirectory = mkOption {
-+      type = types.path;
-+      default = "/etc/pihole";
-+      internal = true;
-+      description = ''
-+        Path for any pihole state files.
-+        pihole does not support any path other than /etc/pihole.
-+      '';
-+    };
-+
-+    logDirectory = mkOption {
-+      type = types.path;
-+      default = "/var/log/pihole";
-+      internal = true;
-+      description = ''
-+        Path for pihole log files.
-+        pihole does not support any path other than /var/log/pihole.
-+      '';
-+    };
-+
-+    extraConfig = mkOption {
-+      type = types.attrs;
-+      default = { };
-+      description = ''
-+        Additional configuration values for Pi-hole FTL.
-+
-+        See the upstream [documentation](https://docs.pi-hole.net/ftldns/configfile)
-+      '';
-+      example = {
-+        NICE = 0;
-+        DEBUG_ALL = true;
-+      };
-+    };
-+
-+    extraSetupVars = mkOption {
-+      type = types.attrs;
-+      default = { };
-+      description = ''
-+        Additional configuration values for Pi-hole setupVars.conf file.
-+      '';
-+      example = {
-+        API_QUERY_LOG_SHOW = "blockedonly";
-+      };
-+    };
-+
-+    pihole = mkOption {
-+      type = types.package;
-+      default = pihole-script;
-+      internal = true;
-+      description = "Pi-hole admin script";
-+    };
-+
-+    adlists =
-+      let
-+        adlistType = types.submodule {
-+          options = {
-+            url = mkOption {
-+              type = types.str;
-+              description = "URL of the adlist";
-+            };
-+            comment = mkOption {
-+              type = types.str;
-+              description = "Comment to attach to the adlist";
-+              default = "";
-+            };
-+          };
-+          default = { };
-+          description = "Pi-hole adlist definition";
-+        };
-+      in
-+      mkOption {
-+        type = with types; listOf attrs;
-+        description = "URLs of blocklists to use";
-+        default = [ ];
-+        example = [{ url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"; }];
-+      };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "pihole";
-+      description = "User to run the service as.";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "pihole";
-+      description = "Group to run the service as.";
-+    };
-+
-+    queryLogDeleter = {
-+      enable = mkEnableOption ("Pi-hole FTL DNS query log deleter");
-+
-+      age = mkOption {
-+        type = types.int;
-+        default = 90;
-+        description = ''
-+          Delete DNS query logs older than this many days, if
-+          [](#opt-services.pihole-ftl.queryLogDeleter.enable) is on.
-+        '';
-+      };
-+
-+      interval = mkOption {
-+        type = types.str;
-+        default = "weekly";
-+        description = ''
-+          How often the query log deleter is run. See systemd.time(7) for more
-+          information about the format.
-+        '';
-+      };
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+
-+    assertions = [
-+      {
-+        assertion = !config.services.dnsmasq.enable;
-+        message = "pihole-ftl conflicts with dnsmasq. Please disable one of them";
-+      }
-+    ];
-+
-+    systemd.tmpfiles.rules = [
-+      "d ${cfg.stateDirectory} 0700 ${cfg.user} ${cfg.group} - -"
-+      "d ${cfg.logDirectory} 0700 ${cfg.user} ${cfg.group} - -"
-+    ];
-+
-+    systemd.services = {
-+      pihole-ftl-setup = {
-+        description = "Pi-hole FTL setup";
-+        after = [ "network.target" ];
-+        serviceConfig = {
-+          Type = "oneshot";
-+          inherit (config.systemd.services.pihole-ftl.serviceConfig) User Group;
-+        };
-+        script =
-+          let
-+            escapeSQL = builtins.replaceStrings [ "'" ] [ "''" ];
-+            pihole = getExe cfg.pihole;
-+          in
-+          ''
-+            set -euo pipefail
-+
-+            # If the database doesn't exist, it needs to be created with gravity.sh
-+            if [ ! -f '${cfg.stateDirectory}'/gravity.db ]; then
-+              DONT_RESTART_FTL=1 ${pihole} -g
-+            fi
-+
-+            ${builtins.concatStringsSep ""
-+              (map (list: ''${pihole} -a adlist add \
-+                ${strings.escapeShellArg (escapeSQL list.url)} \
-+                ${strings.escapeShellArg (escapeSQL list.comment)}'')
-+              cfg.adlists)}
-+
-+            # Run gravity.sh to load any new adlists
-+            DONT_RESTART_FTL=1 ${pihole} -g
-+          '';
-+      };
-+
-+      pihole-ftl = {
-+        description = "Pi-hole FTL";
-+
-+        after = [ "network.target" "pihole-ftl-setup.service" ];
-+        requires = [ "pihole-ftl-setup.service" ];
-+        wantedBy = [ "multi-user.target" ];
-+
-+        serviceConfig = {
-+          Type = "simple";
-+          User = cfg.user;
-+          Group = cfg.group;
-+          AmbientCapabilities = [
-+            "CAP_NET_BIND_SERVICE"
-+            "CAP_NET_RAW"
-+            "CAP_NET_ADMIN"
-+            "CAP_SYS_NICE"
-+          ];
-+          ExecStart = "${getExe cfg.package} no-daemon -- --conf-file=${validatedDnsmasqConf}";
-+          # HUP reloads configuration and lists. Used by the unpatched pihole script.
-+          ExecReload = "${pkgs.procps}/bin/kill -HUP $MAINPID";
-+          Restart = "on-failure";
-+          # Hardening
-+          NoNewPrivileges = true;
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-+          DevicePolicy = "closed";
-+          ProtectSystem = "strict";
-+          ProtectHome = "read-only";
-+          ProtectControlGroups = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ReadWritePaths = [ cfg.stateDirectory cfg.logDirectory ];
-+          RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          MemoryDenyWriteExecute = true;
-+          LockPersonality = true;
-+        };
-+      };
-+
-+      pihole-ftl-log-deleter = mkIf cfg.queryLogDeleter.enable {
-+        description = "Pi-hole FTL DNS query log deleter";
-+        serviceConfig = let ftlCfg = config.systemd.services.pihole-ftl; in {
-+          Type = "oneshot";
-+          User = ftlCfg.serviceConfig.User;
-+          Group = ftlCfg.serviceConfig.Group;
-+          # Hardening
-+          NoNewPrivileges = true;
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-+          DevicePolicy = "closed";
-+          ProtectSystem = "strict";
-+          ProtectHome = "read-only";
-+          ProtectControlGroups = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ReadWritePaths = [ cfg.stateDirectory ];
-+          RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6 AF_NETLINK";
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          MemoryDenyWriteExecute = true;
-+          LockPersonality = true;
-+        };
-+        script =
-+          let
-+            days = toString cfg.queryLogDeleter.age;
-+            database = "${cfg.stateDirectory}/pihole-FTL.db";
-+          in
-+          ''
-+          set -euo pipefail
-+
-+          echo "Deleting query logs older than ${days} days"
-+          ${getExe cfg.package} sqlite3 "${database}" "DELETE FROM query_storage WHERE timestamp <= CAST(strftime('%s', date('now', '-${days} day')) AS INT); select changes() from query_storage limit 1"
-+
-+          echo 'Reloading pihole-FTL'
-+          ${pkgs.systemd}/bin/systemctl reload pihole-ftl
-+          '';
-+        };
-+    };
-+
-+    systemd.timers.pihole-ftl-log-deleter = mkIf cfg.queryLogDeleter.enable {
-+      description = "Pi-hole FTL DNS query log deleter";
-+      before = [ "pihole-ftl.service" "pihole-ftl-setup.service" ];
-+      wantedBy = [ "timers.target" ];
-+      timerConfig = {
-+        OnCalendar = cfg.queryLogDeleter.interval;
-+        Unit = "pihole-ftl-log-deleter.service";
++  config = lib.mkIf cfg.enable {
++    services.phpfpm.pools.pihole = {
++      user = ftlCfg.user;
++      group = ftlCfg.group;
++      phpPackage = pkgs.php;
++      settings = lib.mapAttrs (name: lib.mkDefault) {
++        "listen.owner" = config.services.nginx.user;
++        "listen.group" = config.services.nginx.group;
++        "pm" = "ondemand";
++        "pm.max_children" = 5;
 +      };
 +    };
 +
-+    services.dnsmasq.settings.dhcp-leasefile = "${cfg.stateDirectory}/dhcp.leases";
++    services.nginx.virtualHosts.${cfg.hostName} = {
++      root = "${cfg.package}/share";
++      locations = {
++        "/".index = "index.php";
++        "~ \\.php$".extraConfig = ''
++          include ${config.services.nginx.package}/conf/fastcgi.conf;
++          fastcgi_param SERVER_NAME $host;
++          fastcgi_pass unix:${config.services.phpfpm.pools.pihole.socket};
++          fastcgi_intercept_errors on;
++          fastcgi_request_buffering off;
++        '';
++        "= /favicon.ico".extraConfig = "access_log off; log_not_found off;";
++      };
 +
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedUDPPorts = [ 53 ];
-+      allowedTCPPorts = [ 53 ];
++      # Some inline styles and scripts require the unsafe-inline CSP
++      # See https://github.com/pi-hole/web/pull/1377
++      extraConfig = ''
++        add_header X-Pi-hole "The Pi-hole Web interface is working!";
++        add_header X-Frame-Options "SAMEORIGIN";
++        add_header X-XSS-Protection "0";
++        add_header X-Content-Type-Options "nosniff";
++        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';";
++        add_header X-Permitted-Cross-Domain-Policies "none";
++        add_header Referrer-Policy "same-origin";
++      '';
 +    };
 +
-+    users.users.${cfg.user} = {
-+      group = cfg.group;
-+      isSystemUser = true;
++    # The Update Gravity page requires writing to pihole's state directory
++    systemd.services.phpfpm-pihole.serviceConfig = {
++      ReadWritePaths = [ ftlCfg.stateDirectory ftlCfg.logDirectory ];
 +    };
 +
-+    users.groups.${cfg.group} = { };
-+
-+    environment.etc."pihole/setupVars.conf" = {
-+      source = setupVarsConf;
-+      user = cfg.user;
-+      group = cfg.group;
-+      mode = "400";
++    environment.etc."pihole/dns-servers.conf" = {
++      user = ftlCfg.user;
++      group = ftlCfg.group;
++      text = cfg.dnsServers;
 +    };
 +
-+    environment.etc."pihole/pihole-FTL.conf" = {
-+      source = ftlConf;
-+      user = cfg.user;
-+      group = cfg.group;
-+      mode = "400";
-+    };
-+
-+    environment.systemPackages = [ pihole-script ];
-+
-+    services.logrotate.settings.pihole-ftl = {
-+      enable = true;
-+      files = [ "/var/log/pihole/FTL.log" ];
-+    };
-+
-+    # Required by gravity script
-+    networking.hosts."127.0.0.1" = [ "pi.hole" ];
-+
-+    # The log deleter needs to reload pihole-ftl
-+    security.polkit.extraConfig = mkIf cfg.queryLogDeleter.enable ''
++    # The Update Gravity page needs to restart pihole-ftl
++    security.polkit.extraConfig = lib.mkIf cfg.enablePolkitRule ''
 +      polkit.addRule(function(action, subject) {
 +          if (action.id == "org.freedesktop.systemd1.manage-units" &&
 +              action.lookup("unit") == "pihole-ftl.service" &&
-+              action.lookup("verb") == "reload" &&
-+              subject.user == "${cfg.user}") {
++              action.lookup("verb") == "restart" &&
++              subject.user == "${ftlCfg.user}") {
 +              return polkit.Result.YES;
 +          }
 +      });
@@ -568,7 +194,7 @@ index 000000000000..9f423e25a181
 +  };
 +
 +  meta = {
-+    doc = ./pihole-ftl.md;
++    doc = ./pihole-web.md;
 +    maintainers = with lib.maintainers; [ williamvds ];
 +  };
 +}
