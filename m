@@ -1,21 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hyprland: init
-Date: Wed, 05 Apr 2023 07:23:51 +0000
-Message-ID: <221730.c1497040097@nixpkgs.nixlore.dev>
-In-Reply-To: <221730@nixpkgs.nixlore.dev>
-References: <221730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.11.0 -> 0.12.0
+Date: Wed, 05 Apr 2023 07:36:44 +0000
+Message-ID: <221856.merged.1680680204@nixpkgs.nixlore.dev>
+In-Reply-To: <221856@nixpkgs.nixlore.dev>
+References: <221856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221730#issuecomment-1497040097
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221856
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry if this is not the right place for it but could you add an analogue for `programs.sway.extraPackages`? I find this useful for having a more easy to read `configuration.nix`.
-
-We actually had that implemented in the upstream module, but we removed it. There's no point in having another option that is basically `environment.systemPackages` :man_shrugging:.
-
-> Would something like `programs.sway.wrapperFeatures.gtk`be useful for hyprland as well?
-
-I don't know what exactly it does in sway, but I haven't needed anything for GTK programs to work properly. Just `dbus-update-activation-environment` in the config file and it works fine.
+Merged into master as 87083d40c0c50974e4369dbe71364b0edf85cae6.
