@@ -1,20 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ipu6 webcam support
-Date: Wed, 05 Apr 2023 10:08:26 +0000
-Message-ID: <212799.c1497240255@nixpkgs.nixlore.dev>
-In-Reply-To: <212799@nixpkgs.nixlore.dev>
-References: <212799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.transformers: 4.26.1 -> 4.27.4
+Date: Wed, 05 Apr 2023 21:21:17 +0000
+Message-ID: <212711.c1498178488@nixpkgs.nixlore.dev>
+In-Reply-To: <212711@nixpkgs.nixlore.dev>
+References: <212711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799#issuecomment-1497240255
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212711#issuecomment-1498178488
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update regarding the above error:
-
-- the `capsfilter` element is missing
-- it is contained in gstreamer-core
-- it will not be available in `/run/current-system/sw/lib/gstreamer-1.0` when adding `pkgs.gstreamer` to `systemPackages`
-- you have to add `pkgs.gstreamer.out` to `systemPackages`
+@ofborg build python310Packages.spacy-transformers
