@@ -1,22 +1,27 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tests: Add test for VS Code - Remote SSH
-Date: Wed, 05 Apr 2023 09:57:06 +0000
-Message-ID: <207646.rc1158297970@nixpkgs.nixlore.dev>
-In-Reply-To: <207646.rc1149219001@nixpkgs.nixlore.dev>
-References: <207646@nixpkgs.nixlore.dev> <207646.rc1149219001@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 10:06:32 +0000
+Message-ID: <207646.rc1158307429@nixpkgs.nixlore.dev>
+In-Reply-To: <207646.rc1149207266@nixpkgs.nixlore.dev>
+References: <207646@nixpkgs.nixlore.dev> <207646.rc1149207266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207646#discussion_r1158297970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207646#discussion_r1158307429
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/update-vscode.sh b/pkgs/applications/editors/vscode/update-vscode.sh
-> @@ -14,15 +14,37 @@ if [ ! -f "$ROOT/vscode.nix" ]; then
->    exit 1
->  fi
->  
-> +NIXPKGS_ROOT="$(dirname $(dirname $(dirname $(dirname $ROOT))))"
+> diff --git a/nixos/tests/vscode-remote-ssh.nix b/nixos/tests/vscode-remote-ssh.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +      };
+> +    };
+> +  });
+> +
+> +  inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
+> +
+> +  # The commit hash for stable VS Code in Nixpkgs
+> +  rev = "ee2b180d582a7f601fa6ecfdad8d9fd269ab1884";
 
-Updated :+1:
+I've reworded this comment, I was referring to the stable build of VS Code rather than Insiders, as opposed to the stable channel of Nixpkgs
