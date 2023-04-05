@@ -1,15 +1,20 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: meraki
-Date: Wed, 05 Apr 2023 01:17:15 +0000
-Message-ID: <222267.closed.1680657435@nixpkgs.nixlore.dev>
-In-Reply-To: <222267@nixpkgs.nixlore.dev>
-References: <222267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
+Date: Wed, 05 Apr 2023 01:31:39 +0000
+Message-ID: <222254.rc1157921401@nixpkgs.nixlore.dev>
+In-Reply-To: <222254.rc1157913723@nixpkgs.nixlore.dev>
+References: <222254@nixpkgs.nixlore.dev> <222254.rc1157913723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222267
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1157921401
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, python3
+
+Fixed :)
