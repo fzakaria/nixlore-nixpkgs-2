@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
-Date: Tue, 04 Apr 2023 22:05:39 +0000
-Message-ID: <222633.rc1157814438@nixpkgs.nixlore.dev>
-In-Reply-To: <222633.patch.193816c52ebe@nixpkgs.nixlore.dev>
-References: <222633@nixpkgs.nixlore.dev> <222633.patch.193816c52ebe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: run through dbus
+Date: Wed, 05 Apr 2023 00:26:32 +0000
+Message-ID: <222826.c1496764811@nixpkgs.nixlore.dev>
+In-Reply-To: <222826@nixpkgs.nixlore.dev>
+References: <222826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#discussion_r1157814438
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222826#issuecomment-1496764811
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    fi
-> +  '';
-> +  mainProgram = if stdenv.hostPlatform.system == "i686-linux" then "etl.i386" else "etl.x86_64";
-> +in stdenv.mkDerivation rec {
-> +  pname = pkgname;
-> +  inherit version;
-> +
-> +  src = fetchgit {
-
-to fetch from github, we recommand fetchFromGitHub because it downloads an archive instead of using git, which is more effecient. Also more robust to github changes.
+I didn't realize this PR existed, happy to defer. I think the change @RaitoBezarius is asking for is to make the path to `dbus-run-session` explicit which can be done with `${pkgs.dbus}/bin/dbus-run-session`. That way this module doesn't have to rely on the PATH being set somewhere else as it's unclear where exactly that is.
