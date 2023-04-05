@@ -1,66 +1,88 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_047/100]_gnome.gdm:_43.0_=E2=86=92_44.rc?=
+Subject: [PATCH 1/1] tuba: 0.1.0 -> 0.2.0
 Date: Wed, 05 Apr 2023 11:13:31 +0000
-Message-ID: <224806.patch.cc6084e9e33a@nixpkgs.nixlore.dev>
-In-Reply-To: <224806@nixpkgs.nixlore.dev>
-References: <224806@nixpkgs.nixlore.dev>
+Message-ID: <224807.patch.4d25991c98d3@nixpkgs.nixlore.dev>
+In-Reply-To: <224807@nixpkgs.nixlore.dev>
+References: <224807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/cc6084e9e33ad7c1457249dd31cea5a63f1a1497
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224807/commits/4d25991c98d3629053e65cd61d761e4b7a88eed2
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdm/-/compare/43.0...44.rc
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/gdm/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/tuba/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
-index a2265387e1ef..21827476bfa9 100644
---- a/pkgs/desktops/gnome/core/gdm/default.nix
-+++ b/pkgs/desktops/gnome/core/gdm/default.nix
-@@ -4,7 +4,6 @@
- , substituteAll
- , meson
+diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+index f884a3984d6c..f98a5d0c3e98 100644
+--- a/pkgs/applications/misc/tuba/default.nix
++++ b/pkgs/applications/misc/tuba/default.nix
+@@ -6,16 +6,17 @@
  , ninja
--, python3
- , rsync
+ , python3
  , pkg-config
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , desktop-file-utils
+ , gtk4
+ , libadwaita
+ , json-glib
  , glib
-@@ -44,13 +43,13 @@ in
+ , glib-networking
++, gtksourceview5
+ , libxml2
+ , libgee
+-, libsoup
++, libsoup_3
+ , libsecret
+ , gst_all_1
+ , nix-update-script
+@@ -23,12 +24,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "gdm";
--  version = "43.0";
-+  version = "44.rc";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gdm/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "lNcNbtffWfp/3k/QL+0RaFk6itzhD87hE8FI1Ss5IpQ=";
-+    sha256 = "dxa9nkOVb4EpmZvdaLNs5ucCS8RHlFpYN2A4LTtSdok=";
+   pname = "tuba";
+-  version = "0.1.0";
++  version = "0.2.0";
+   src = fetchFromGitHub {
+     owner = "GeopJr";
+     repo = "Tuba";
+     rev = "v${version}";
+-    hash = "sha256-dkURVzbDBrE4bBUvf2fPqvgLKE07tn7jl3OudZpEWUo=";
++    hash = "sha256-LPhGGIHvN/hc71PL50TBw1Q0ysubdtJaEiUEI29HRrE=";
    };
  
-   mesonFlags = [
-@@ -71,7 +70,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
+   nativeBuildInputs = [
+@@ -37,17 +38,18 @@ stdenv.mkDerivation rec {
      pkg-config
--    python3
-     rsync
-     gobject-introspection
-   ];
-@@ -126,8 +124,6 @@ stdenv.mkDerivation rec {
+     vala
+     python3
+-    wrapGAppsHook
++    wrapGAppsHook4
+     desktop-file-utils
    ];
  
-   postPatch = ''
--    patchShebangs build-aux/meson_post_install.py
--
-     # Upstream checks some common paths to find an `X` binary. We already know it.
-     echo #!/bin/sh > build-aux/find-x-server.sh
-     echo "echo ${lib.getBin xorg.xorgserver}/bin/X" >> build-aux/find-x-server.sh
+   buildInputs = [
+     glib
+     glib-networking
++    gtksourceview5
+     json-glib
+     libxml2
+     libgee
+-    libsoup
++    libsoup_3
+     gtk4
+     libadwaita
+     libsecret
+@@ -68,7 +70,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Browse the Fediverse";
+     homepage = "https://tuba.geopjr.dev/";
++    mainProgram = "dev.geopjr.Tuba";
+     license = licenses.gpl3Only;
++    changelog = "https://github.com/GeopJr/Tuba/releases/tag/v${version}";
+     maintainers = with maintainers; [ chuangzhu ];
+   };
+ }
