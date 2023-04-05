@@ -1,43 +1,60 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] promexplorer: init at 0.0.3
-Date: Wed, 05 Apr 2023 18:31:23 +0000
-Message-ID: <224854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] illwillwidgets: init at 0.1.11
+Date: Wed, 05 Apr 2023 18:31:24 +0000
+Message-ID: <224854.patch.0079822b382e@nixpkgs.nixlore.dev>
+In-Reply-To: <224854@nixpkgs.nixlore.dev>
+References: <224854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854/commits/0079822b382efe87b6d3e42bf686c0b05021a72b
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- illwillwidgets: init at 0.1.11
-- promexplorer: init at 0.0.3
-
-###### Description of changes
-
-Package promexplorer, a simple tui for exploring Prometheus exporter metrics, and it's dependency illwillwidgets.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224854
-base-commit: 0e14793a6bad22c0bad4b2f1fb093018cf0084a5
+ .../nim-packages/illwillwidgets/default.nix   | 21 +++++++++++++++++++
+ pkgs/top-level/nim-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/nim-packages/illwillwidgets/default.nix
+
+diff --git a/pkgs/development/nim-packages/illwillwidgets/default.nix b/pkgs/development/nim-packages/illwillwidgets/default.nix
+new file mode 100644
+index 000000000000..de0dbfa11645
+--- /dev/null
++++ b/pkgs/development/nim-packages/illwillwidgets/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildNimPackage, fetchFromGitHub }:
++
++buildNimPackage rec {
++  pname = "illwillwidgets";
++  version = "0.1.11";
++
++  src = fetchFromGitHub {
++    owner = "enthus1ast";
++    repo = "illwillWidgets";
++    rev = "04f507cfd651df430b1421403b3a70cb061c4624";
++    hash = "sha256-YVNdgs8jquJ58qbcyNMMJt+hJYcvahYpkSrDBbO4ILU=";
++  };
++
++  meta = with lib;
++    src.meta // {
++      description = "Mouse enabled widgets for illwill";
++
++      license = [ licenses.mit ];
++      maintainers = with maintainers; [ marcusramberg ];
++    };
++}
+diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+index 9d20a473dc6a..da443780e6f8 100644
+--- a/pkgs/top-level/nim-packages.nix
++++ b/pkgs/top-level/nim-packages.nix
+@@ -49,6 +49,8 @@ lib.makeScope newScope (self:
+ 
+     illwill = callPackage ../development/nim-packages/illwill { };
+ 
++    illwillwidgets = callPackage ../development/nim-packages/illwillwidgets { };
++
+     jester = callPackage ../development/nim-packages/jester { };
+ 
+     jsonschema = callPackage ../development/nim-packages/jsonschema { };
