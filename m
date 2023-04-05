@@ -1,21 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: Introduce overrides
-Date: Wed, 05 Apr 2023 19:21:04 +0000
-Message-ID: <224845.c1497998872@nixpkgs.nixlore.dev>
-In-Reply-To: <224845@nixpkgs.nixlore.dev>
-References: <224845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.14.0 -> 0.15.0
+Date: Wed, 05 Apr 2023 19:22:28 +0000
+Message-ID: <224819.c1498000280@nixpkgs.nixlore.dev>
+In-Reply-To: <224819@nixpkgs.nixlore.dev>
+References: <224819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224845#issuecomment-1497998872
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224819#issuecomment-1498000280
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-12 packages failed to build:
-chickenPackages.chickenEggs.awful-sqlite3 chickenPackages.chickenEggs.awful-ssl chickenPackages.chickenEggs.dust chickenPackages.chickenEggs.gl-type chickenPackages.chickenEggs.gl-utils chickenPackages.chickenEggs.glls chickenPackages.chickenEggs.hypergiant chickenPackages.chickenEggs.noise chickenPackages.chickenEggs.sdl2-image chickenPackages.chickenEggs.sdl2-ttf chickenPackages.chickenEggs.sourcehut chickenPackages.chickenEggs.topham
+Oh right, upstream uses `-extldflags '-static'`[^1]  and `withoutebpf`[^2] with `CGO_ENABLED=0`[^3].
+Guess this works as well.
+Nice catch.
 
-27 packages built:
-chickenPackages.chickenEggs.breadline chickenPackages.chickenEggs.cairo chickenPackages.chickenEggs.cmark chickenPackages.chickenEggs.epoxy chickenPackages.chickenEggs.exif chickenPackages.chickenEggs.expat chickenPackages.chickenEggs.gemini chickenPackages.chickenEggs.gemini-client chickenPackages.chickenEggs.glfw3 chickenPackages.chickenEggs.imlib2 chickenPackages.chickenEggs.magic chickenPackages.chickenEggs.mdh chickenPackages.chickenEggs.nanomsg chickenPackages.chickenEggs.openssl chickenPackages.chickenEggs.rocksdb chickenPackages.chickenEggs.sdl-base chickenPackages.chickenEggs.sdl2 chickenPackages.chickenEggs.sqlite3 chickenPackages.chickenEggs.stemmer chickenPackages.chickenEggs.stfl chickenPackages.chickenEggs.taglib chickenPackages.chickenEggs.uuid-lib chickenPackages.chickenEggs.ws-client chickenPackages.chickenEggs.yaml chickenPackages.chickenEggs.zlib chickenPackages.chickenEggs.zmq chickenPackages.chickenEggs.zstd
-```
+But please don't forget to squash and reword your commit :) 
+
+
+[^1]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L51
+[^2]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L119
+[^3]: https://github.com/inspektor-gadget/inspektor-gadget/blob/541f22ef10294aef62d19855cf8e8855bc45aecb/Makefile#L116
