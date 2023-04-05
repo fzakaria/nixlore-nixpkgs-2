@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] terraform-providers: update 2023-04-05
-Date: Wed, 05 Apr 2023 04:34:11 +0000
-Message-ID: <224760.merged.1680669251@nixpkgs.nixlore.dev>
-In-Reply-To: <224760@nixpkgs.nixlore.dev>
-References: <224760@nixpkgs.nixlore.dev>
+Subject: Re: `services.grafana.provision.datasources` is parsing `assertions` into the generated `yaml` file
+Date: Wed, 05 Apr 2023 04:38:27 +0000
+Message-ID: <224623.c1496907112@nixpkgs.nixlore.dev>
+In-Reply-To: <224623@nixpkgs.nixlore.dev>
+References: <224623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224760
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224623#issuecomment-1496907112
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c8ff8b426a8b07b9e0a131ac3218740dc85ba1e.
+Yeah that's exactly the problem. Should this be closed for duplicate?
