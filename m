@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.redis: 4.5.1 -> 4.5.4
-Date: Wed, 05 Apr 2023 00:59:09 +0000
-Message-ID: <223831.c1496782986@nixpkgs.nixlore.dev>
-In-Reply-To: <223831@nixpkgs.nixlore.dev>
-References: <223831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-skk: init at 5.0.15
+Date: Wed, 05 Apr 2023 02:04:38 +0000
+Message-ID: <223819.c1496821924@nixpkgs.nixlore.dev>
+In-Reply-To: <223819@nixpkgs.nixlore.dev>
+References: <223819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223831#issuecomment-1496782986
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223819#issuecomment-1496821924
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Aha looks like it's already tagged https://github.com/redis/redis-py/compare/4.3.7
-
-That's just a branch, not a tag.
-See https://github.com/redis/redis-py/issues/2696.
+You can add fcitx5-skk into https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/fcitx5/update.py to make it update by script with other packages togather.
