@@ -1,43 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_013/100]_gnome-online-accounts:_3.46.0_=E2=86=92_3.47.1?=
-Date: Wed, 05 Apr 2023 11:12:57 +0000
-Message-ID: <224806.patch.4a8fff88fc0a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_014/100]_epiphany:_44.beta_=E2=86=92_44.rc?=
+Date: Wed, 05 Apr 2023 11:12:58 +0000
+Message-ID: <224806.patch.3b9d20a5116b@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/4a8fff88fc0a5651f346762c2e1993f21d388572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/3b9d20a5116b7d37581c4baedc6b160863484b18
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.46.0...3.47.1
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/44.beta...44.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/epiphany/default.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 2028e3eaef63..4486182fb140 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index bd14b3c4a05c..3e77e77e67c7 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -31,26 +31,18 @@
+ , libadwaita
+ , buildPackages
+ , withPantheon ? false
++, pantheon
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-online-accounts";
--  version = "3.46.0";
-+  version = "3.47.1";
+   pname = "epiphany";
+-  version = "44.beta";
++  version = "44.rc";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
- 
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "gnome-online-accounts";
-     rev = version;
--    sha256 = "sha256-qVd55fmhY05zJ871OWc3hd1eWjYbYJuxlE/T2i3VCUA=";
-+    sha256 = "sha256-UKw6dV7pbck1zx4ChuFrL6yv1nh7bv1fJghyqdtDJIg=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "UccRkzgLjdoM7opWyLROzZLDi8fDStCGkP0rbXggApE=";
++    sha256 = "33X7U1yAQbzvhNZSWGfVEjw58MaIUDxGBhTNs3Tp+Sk=";
    };
  
+-  patches = [
+-    # Fix compatibility with latest WebKitGTK
+-    # https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/1281
+-    (fetchurl {
+-      url = "https://src.fedoraproject.org/rpms/epiphany/raw/a8965d48efad1cbd41f67f1468d6d10e4407cd57/f/webkitgtk-2.39.90.patch";
+-      hash = "sha256-07eoyWL/z5MgbU+tlq5CJ8CdR+90qHM8EJPJIQ/5Y0M=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     desktop-file-utils
+     gettext
+@@ -89,11 +81,15 @@ stdenv.mkDerivation rec {
+     p11-kit
+     sqlite
+     webkitgtk_6_0
++  ] ++ lib.optionals withPantheon [
++    pantheon.granite7
+   ];
+ 
+   # Tests need an X display
    mesonFlags = [
+     "-Dunit_tests=disabled"
++  ] ++ lib.optionals (!withPantheon) [
++    "-Dgranite=disabled"
+   ];
+ 
+   passthru = {
