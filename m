@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spacy-transformers: relax deps
-Date: Wed, 05 Apr 2023 21:20:46 +0000
-Message-ID: <224867.merged.1680729646@nixpkgs.nixlore.dev>
-In-Reply-To: <224867@nixpkgs.nixlore.dev>
-References: <224867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 1.19.0-2 -> 1.19.0-3, use "predictable URLs" in `src.url`
+Date: Wed, 05 Apr 2023 21:20:58 +0000
+Message-ID: <224877.rc1159034081@nixpkgs.nixlore.dev>
+In-Reply-To: <224877.patch.9f1a1b9373cb@nixpkgs.nixlore.dev>
+References: <224877@nixpkgs.nixlore.dev> <224877.patch.9f1a1b9373cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224867
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224877#discussion_r1159034081
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc4a9bae4f271a06312f3440f7fe15e67fde3cbf.
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -25,13 +25,11 @@
+> [...]
+>    src = fetchurl {
+> -    name = "${pname}-src-${version}.tar.gz";
+> -    # see https://codeberg.org/forgejo/forgejo/releases
+> -    url = "https://codeberg.org/attachments/2bf497db-fa91-4260-9c98-5c791b6b397c";
+> -    hash = "sha256-neDIT+V3qHR8xgP4iy4TJQ6PCWO3svpSA7FLCacQSMI=";
+> +    url = "https://codeberg.org/forgejo/forgejo/releases/download/v${version}/forgejo-src-${version}.tar.gz";
+> +    hash = "sha256-u27DDw3JUtVJ2nvkKfaGzpYP8bpRnwc1LUVra8Epkjc=";
+>    };
+
+We also have `fetchFromGitea` fwiw.
