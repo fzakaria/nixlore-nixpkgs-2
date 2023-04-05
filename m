@@ -1,55 +1,86 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_gnome-photos:_43.0_=E2=86=92_44.0?=
-Date: Wed, 05 Apr 2023 11:14:02 +0000
-Message-ID: <224806.patch.5871a21187bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] abiword: clean up
+Date: Wed, 05 Apr 2023 11:14:03 +0000
+Message-ID: <224806.patch.992dffb5b136@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/5871a21187bdba01b93ea73bc3c63e9d3643f4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/992dffb5b1360da3bed235da08e309c310a4abac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-photos/-/compare/43.0...44.0
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+- Format the expression.
+- Remove Adwaita icon theme, it does not do anything as a dependency.
 ---
- .../applications/graphics/gnome-photos/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/applications/office/abiword/default.nix | 47 ++++++++++++++++----
+ 1 file changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
-index d3d3d66feb97..7a51f037f995 100644
---- a/pkgs/applications/graphics/gnome-photos/default.nix
-+++ b/pkgs/applications/graphics/gnome-photos/default.nix
-@@ -35,27 +35,17 @@
+diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+index c064ea94d04e..954c50befc8a 100644
+--- a/pkgs/applications/office/abiword/default.nix
++++ b/pkgs/applications/office/abiword/default.nix
+@@ -1,6 +1,22 @@
+-{ lib, stdenv, fetchurl, pkg-config, gtk3, fribidi
+-, libpng, popt, libgsf, enchant, wv, librsvg, bzip2, libjpeg, perl
+-, boost, libxslt, goffice, wrapGAppsHook, gnome
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, gtk3
++, fribidi
++, libpng
++, popt
++, libgsf
++, enchant
++, wv
++, librsvg
++, bzip2
++, libjpeg
++, perl
++, boost
++, libxslt
++, goffice
++, wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-photos";
--  version = "43.0";
-+  version = "44.0";
- 
-   outputs = [ "out" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "x6x0WNUz8p2VUBHHS3YiTXnqMbzBLp1tDOe2w3BNCOE=";
-+    sha256 = "544hA5fTxigJxs1VIdpuzLShHd6lvyr4YypH9Npcgp4=";
+@@ -12,15 +28,30 @@ stdenv.mkDerivation rec {
+     hash = "sha256-ElckfplwUI1tFFbT4zDNGQnEtCsl4PChvDJSbW86IbQ=";
    };
  
-   patches = [
-     ./installed-tests-path.patch
+-  enableParallelBuilding = true;
 -
--    # Support babel 0.1.100
--    (fetchpatch2 {
--      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/64c6f733a44bac5b7f08445a686c000681f93f5f.patch";
--      hash = "sha256-iB5qCcDEH8pEX42ypEGJ9QMJWE8VXirv5JfdC1jP218=";
--    })
--    (fetchpatch2 {
--      url = "https://gitlab.gnome.org/GNOME/gnome-photos/-/commit/9db32c3508a8c5d357a053d5f8278c34b4df18f3.patch";
--      hash = "sha256-iz6gSu5rUBZ3Ki5GSRVuLcwX0LRQvJT17XmXQ7WJSmI=";
--    })
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook
++  ];
+ 
+   buildInputs = [
+-    gtk3 librsvg bzip2 fribidi libpng popt
+-    libgsf enchant wv libjpeg perl boost libxslt goffice gnome.adwaita-icon-theme
++    gtk3
++    librsvg
++    bzip2
++    fribidi
++    libpng
++    popt
++    libgsf
++    enchant
++    wv
++    libjpeg
++    perl
++    boost
++    libxslt
++    goffice
    ];
  
-   nativeBuildInputs = [
++  enableParallelBuilding = true;
++
+   meta = with lib; {
+     description = "Word processing program, similar to Microsoft Word";
+     homepage = "https://www.abisource.com/";
