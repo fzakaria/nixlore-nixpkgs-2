@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] python310Packages.zwave-js-server-python: 0.46.0 -> 0.47.3
-Date: Wed, 05 Apr 2023 21:42:47 +0000
-Message-ID: <224882.patch.3f943f754eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] python310Packages.snitun: 0.33.0 -> 0.34.0
+Date: Wed, 05 Apr 2023 21:42:48 +0000
+Message-ID: <224882.patch.5df7aa01ed07@nixpkgs.nixlore.dev>
 In-Reply-To: <224882@nixpkgs.nixlore.dev>
 References: <224882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/3f943f754eb082777b1202d7d7bea93adfe0397f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/5df7aa01ed07195d3d41bc6ab13a17a29dae4e82
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NabuCasa/snitun/releases/tag/0.34.0
 ---
- .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
+ pkgs/development/python-modules/snitun/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index d4c1ebea5107..a818987a05b5 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index b99cc3cf8e53..8dcc90b0a009 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.46.0";
-+  version = "0.47.3";
+   pname = "snitun";
+-  version = "0.33.0";
++  version = "0.34.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "NabuCasa";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-EeQ0gUSDsHIJnp1Oc2Imld4ZFa5maX8xj6GzchHlCoc=";
-+    hash = "sha256-TJXzB6w1Kp2cT3sRMtMyL0Nx3ZEUeaHfL0P+qC88ohU=";
+-    hash = "sha256-6aLvNw5/I5UvTRFzUK93YruKarM8S+gHIYd4hyTp/Qs=";
++    hash = "sha256-7UGsziNUI4dxdMGuJWrvsQiwl+IvcO/rQqEOjl9wS1Y=";
    };
  
    propagatedBuildInputs = [
