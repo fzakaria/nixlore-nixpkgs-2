@@ -1,72 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_069/100]_spice-gtk:_0.41_=E2=86=92_0.42?=
-Date: Wed, 05 Apr 2023 11:13:53 +0000
-Message-ID: <224806.patch.1301ddbd4e25@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_070/100]_gnome.gnome-boxes:_44.beta.1_=E2=86=92_44.rc?=
+Date: Wed, 05 Apr 2023 11:13:54 +0000
+Message-ID: <224806.patch.1877a8750afe@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/1301ddbd4e25e1258d8551164b51d4ac4f06dcea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/1877a8750afe882458e8656f49a799e51fe1e4fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/spice/spice-gtk/-/compare/v0.41...v0.42
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/44.beta.1...44.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../libraries/spice-gtk/default.nix           | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
-index d54ffa3bd19b..81311fb23700 100644
---- a/pkgs/development/libraries/spice-gtk/default.nix
-+++ b/pkgs/development/libraries/spice-gtk/default.nix
-@@ -62,25 +62,15 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index e01e4fa09797..ed3e66aa759f 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -48,11 +48,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "spice-gtk";
--  version = "0.41";
-+  version = "0.42";
- 
-   outputs = [ "out" "dev" "devdoc" "man" ];
+   pname = "gnome-boxes";
+-  version = "44.beta.1";
++  version = "44.rc";
  
    src = fetchurl {
-     url = "https://www.spice-space.org/download/gtk/${pname}-${version}.tar.xz";
--    sha256 = "sha256-2Pi1y+qRhHAu64zCdqZ9cqzbbjbnxzNJ+4RF5byglp8=";
-+    sha256 = "sha256-k4ARfxgRrR+qGBLLZgJHm2KQ1KDYzEQtREJ/f2wOelg=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "vUCk0EoXGLWk26+RGZ9N0gKqysevegyJPisFUykg7ug=";
++    sha256 = "sIC8A8VFn+W4H6AtQKpgYb5ZiJf2gQ4KG37VY2p6JhQ=";
    };
  
--  postPatch = ''
--    # get rid of absolute path to helper in store so we can use a setuid wrapper
--    substituteInPlace src/usb-acl-helper.c \
--      --replace 'ACL_HELPER_PATH"/' '"'
--    # don't try to setcap/suid in a nix builder
--    substituteInPlace src/meson.build \
--      --replace "meson.add_install_script('../build-aux/setcap-or-suid'," \
--      "# meson.add_install_script('../build-aux/setcap-or-suid',"
--  '';
--
-   depsBuildBuild = [
-     pkg-config
-   ];
-@@ -149,6 +139,18 @@ stdenv.mkDerivation rec {
-     "-Dcoroutine=gthread" # Fixes "Function missing:makecontext"
-   ];
- 
-+  postPatch = ''
-+    # get rid of absolute path to helper in store so we can use a setuid wrapper
-+    substituteInPlace src/usb-acl-helper.c \
-+      --replace 'ACL_HELPER_PATH"/' '"'
-+    # don't try to setcap/suid in a nix builder
-+    substituteInPlace src/meson.build \
-+      --replace "meson.add_install_script('../build-aux/setcap-or-suid'," \
-+      "# meson.add_install_script('../build-aux/setcap-or-suid',"
-+
-+    patchShebangs subprojects/keycodemapdb/tools/keymap-gen
-+  '';
-+
-   meta = with lib; {
-     description = "GTK 3 SPICE widget";
-     longDescription = ''
+   patches = [
