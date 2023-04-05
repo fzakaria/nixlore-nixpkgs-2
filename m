@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] promexplorer: init at 0.0.3
-Date: Wed, 05 Apr 2023 21:50:18 +0000
-Message-ID: <224854.rc1159060225@nixpkgs.nixlore.dev>
-In-Reply-To: <224854.rc1159005083@nixpkgs.nixlore.dev>
-References: <224854@nixpkgs.nixlore.dev> <224854.rc1159005083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.30.2 -> 1.30.3
+Date: Wed, 05 Apr 2023 21:52:52 +0000
+Message-ID: <224568.r1373749844@nixpkgs.nixlore.dev>
+In-Reply-To: <224568@nixpkgs.nixlore.dev>
+References: <224568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854#discussion_r1159060225
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224568#pullrequestreview-1373749844
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/promexplorer/default.nix b/pkgs/tools/misc/promexplorer/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A simple tool to explore prometheus exporter metrics";
-> +    homepage = "https://github.com/marcusramberg/promexplorer";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ marcusramberg ];
-> +    mainProgram = "promexplorer";
+Approved.
 
-> do you suggest removing mainProgram because it's the same as the package name?
-
-Yes
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>
