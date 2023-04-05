@@ -1,19 +1,24 @@
-From: "Zaedus" <Zaedus@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notes: init at 2.2.0
-Date: Wed, 05 Apr 2023 00:32:04 +0000
-Message-ID: <223554.c1496768158@nixpkgs.nixlore.dev>
-In-Reply-To: <223554@nixpkgs.nixlore.dev>
-References: <223554@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs stack uses different hpack than upstream binary release
+Date: Wed, 05 Apr 2023 05:23:27 +0000
+Message-ID: <223390.c1496934234@nixpkgs.nixlore.dev>
+In-Reply-To: <223390@nixpkgs.nixlore.dev>
+References: <223390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223554#issuecomment-1496768158
-X-GitHub-Login: Zaedus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223390#issuecomment-1496934234
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 223554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Currently `master` / `haskell-updates` provides stack-2.9.1 as the top-level `stack` attribute (even though the latest release of `stack` is 2.9.3), and it uses hpack-0.35.2.
 
-  1 package built:
+Upstream `stack` uses the following hpack versions:
 
-- notes
+- stack-2.9.1: hpack-0.35.0
+- stack-2.9.3: hpack-0.35.1
+
+I've just pushed cbc30e4bbc3 in https://github.com/NixOS/nixpkgs/pull/223827, which drops `stack`'s hpack dependency to 0.35.0, in-line with upstream `stack`.  This should make sure people getting `stack` from Nixpkgs use a compatible `hpack` version with people that get stack from upstream.
+
+I'm going to keep this issue open in case anyone is able to send a PR implementing some sort of test in Nixpkgs that upstream stack and our stack use the same hpack version.
