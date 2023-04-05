@@ -1,43 +1,56 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hardening flags: enable `fortify3` by default
-Date: Wed, 05 Apr 2023 14:29:09 +0000
-Message-ID: <224822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hardening flags: enable fortify3 by default
+Date: Wed, 05 Apr 2023 14:29:10 +0000
+Message-ID: <224822.patch.db3e94c3b204@nixpkgs.nixlore.dev>
+In-Reply-To: <224822@nixpkgs.nixlore.dev>
+References: <224822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224822/commits/db3e94c3b2046108932442d0b9c77711d4588574
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-See #212498 where `fortify3` support was added for more information.
-
-~This is mostly to get the discussion going ahead of 23.05~. I personally think we should follow other distributions' lead (fedora and opensuse) in enabling it by default - they have reported few if any problems with it AFAIK.
-
-See #217390 for some tests around this and #219421 for an attempt to add basic fortify support for musl.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224822
-base-commit: da7359f8c71a23afa66b4cc2a0972c0c9730e420
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 2 +-
+ pkgs/stdenv/generic/make-derivation.nix     | 9 +++------
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index be01c51a71ff..9326d76e2a8f 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -111,7 +111,7 @@ export CC${role_post}=@named_cc@
+ export CXX${role_post}=@named_cxx@
+ 
+ # If unset, assume the default hardening flags.
+-: ${NIX_HARDENING_ENABLE="fortify stackprotector pic strictoverflow format relro bindnow"}
++: ${NIX_HARDENING_ENABLE="fortify fortify3 stackprotector pic strictoverflow format relro bindnow"}
+ export NIX_HARDENING_ENABLE
+ 
+ # No local scope in sourced file
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 232ba2f8a8ac..2ae603049d41 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -195,16 +195,13 @@ let
+   # Musl-based platforms will keep "pie", other platforms will not.
+   # If you change this, make sure to update section `{#sec-hardening-in-nixpkgs}`
+   # in the nixpkgs manual to inform users about the defaults.
+-  defaultHardeningFlags = let
+-    # not ready for this by default
+-    supportedHardeningFlags' = lib.remove "fortify3" supportedHardeningFlags;
+-  in if stdenv.hostPlatform.isMusl &&
++  defaultHardeningFlags = if stdenv.hostPlatform.isMusl &&
+       # Except when:
+       #    - static aarch64, where compilation works, but produces segfaulting dynamically linked binaries.
+       #    - static armv7l, where compilation fails.
+       !(stdenv.hostPlatform.isAarch && stdenv.hostPlatform.isStatic)
+-    then supportedHardeningFlags'
+-    else lib.remove "pie" supportedHardeningFlags';
++    then supportedHardeningFlags
++    else lib.remove "pie" supportedHardeningFlags;
+   enabledHardeningOptions =
+     if builtins.elem "all" hardeningDisable'
+     then []
