@@ -1,19 +1,25 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meraki: init at 1.30.0
-Date: Wed, 05 Apr 2023 01:10:34 +0000
-Message-ID: <222268.c1496790740@nixpkgs.nixlore.dev>
-In-Reply-To: <222268@nixpkgs.nixlore.dev>
-References: <222268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
+Date: Wed, 05 Apr 2023 01:11:49 +0000
+Message-ID: <222254.rc1157913723@nixpkgs.nixlore.dev>
+In-Reply-To: <222254.patch.f8c705059f98@nixpkgs.nixlore.dev>
+References: <222254@nixpkgs.nixlore.dev> <222254.patch.f8c705059f98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222268#issuecomment-1496790740
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#discussion_r1157913723
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thank you so much. I'm guessing gnome-extensions-cli would be mergeable as well once that passes?
-> 
-> I'll give it another review in a few minutes. It might still need the `typer` stuff removed and need unused args at the top removed too
+> diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, python3
 
-I went ahead and removed typer. The rest appear to be referenced/used in the file.
+Okay, one last nit and this looks good to me
+
+```suggestion
+```
+
+This arg isn't used anymore
