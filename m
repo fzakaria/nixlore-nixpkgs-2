@@ -1,42 +1,37 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: improve reproducibility
-Date: Wed, 05 Apr 2023 18:36:22 +0000
-Message-ID: <224855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: improve reproducibility
+Date: Wed, 05 Apr 2023 18:36:23 +0000
+Message-ID: <224855.patch.fbc69ad1983e@nixpkgs.nixlore.dev>
+In-Reply-To: <224855@nixpkgs.nixlore.dev>
+References: <224855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224855/commits/fbc69ad1983e0ecd2417613a0e2d4d3a65c1fefb
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The dvilualatex format also needs to be (re)-created with faketime to avoid embedded timestamps.
+The dvilualatex format also needs to be (re)-created with faketime to avoid
+embedded timestamps.
 
 Fixes #209449.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224855
-base-commit: 37e8b04cc76a2af79994b2b4439bf67e00559082
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 5681d2cd454e..1276157704c4 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -241,6 +241,10 @@ in (buildEnv {
+     then
+       faketime $(date --utc -d@$SOURCE_DATE_EPOCH --iso-8601=seconds) luahbtex --output-directory="$TEXMFSYSVAR"/web2c/luahbtex -ini -jobname=lualatex -progname=lualatex lualatex.ini
+     fi
++    if [[ -f "$TEXMFSYSVAR"/web2c/luatex/dvilualatex.fmt ]]
++    then
++      faketime $(date --utc -d@$SOURCE_DATE_EPOCH --iso-8601=seconds) luatex --output-directory="$TEXMFSYSVAR"/web2c/luatex -ini -jobname=dvilualatex -progname=dvilualatex dvilualatex.ini
++    fi
+ 
+     # Disable unavailable map files
+     echo y | updmap --sys --syncwithtrees --force
