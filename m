@@ -1,15 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Wed, 05 Apr 2023 04:32:02 +0000
-Message-ID: <224457.c1496903296@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 1.7.4 -> 1.7.5
+Date: Wed, 05 Apr 2023 05:01:51 +0000
+Message-ID: <224150.c1496920015@nixpkgs.nixlore.dev>
+In-Reply-To: <224150@nixpkgs.nixlore.dev>
+References: <224150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1496903296
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1496920015
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this would be a good time to un-hide the `boot.initrd.systemd` options from the manual. For one, apparently we haven't been all that good about hiding them so a lot of them are visible anyway. But I also think we've reached the point that it's very nearly feature complete and a lot of people are using it on their systems. It would be good to have it in the documentation for this release so we can potentially start thinking about making it default in the next year or so.
+Result of `nixpkgs-review pr 224150 --extra-nixpkgs-config '{ cudaSupport = true; cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- python310Packages.xgboost
+- python310Packages.xgboost.dist
+- python311Packages.xgboost
+- python311Packages.xgboost.dist
+- xgboost (xgboostWithCuda)
