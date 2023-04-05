@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highfive-mpi: 2.6.2 -> 2.7.1
-Date: Wed, 05 Apr 2023 01:35:35 +0000
-Message-ID: <224745.patch.39d59b9a2bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <224745@nixpkgs.nixlore.dev>
-References: <224745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/scripts/update.nix: Remove unicode from message
+Date: Wed, 05 Apr 2023 01:37:10 +0000
+Message-ID: <224746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224745/commits/39d59b9a2bf8b8048c4a44f008065c428367a4a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224746
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/highfive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Remove unicode from message and comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes):
+```
+Format the commit messages in the following way:
 
-diff --git a/pkgs/development/libraries/highfive/default.nix b/pkgs/development/libraries/highfive/default.nix
-index 769da9546e49..ef0030f1d3ab 100644
---- a/pkgs/development/libraries/highfive/default.nix
-+++ b/pkgs/development/libraries/highfive/default.nix
-@@ -12,13 +12,13 @@ assert mpiSupport -> mpi != null;
- 
- stdenv.mkDerivation rec {
-   pname = "highfive${lib.optionalString mpiSupport "-mpi"}";
--  version = "2.6.2";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "BlueBrain";
-     repo = "HighFive";
-     rev = "v${version}";
--    sha256 = "sha256-rUuhhoVH4Jdve7eY0M5THWtoHoIluiujfQwfTYULEiQ=";
-+    sha256 = "sha256-apKmIB34uqkqSCtTUzrUOhcRC5a2UG6KCdhp1jnXUgQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+(pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
+```
+It's not used frequently and the ascii version is nicer (because it's type-able regardless of layout) / expected (because it's documented) for automatic parsing.
+```
+git log --grep '->' --oneline --since '2022-01-01' | wc -l
+   67791
+git log --grep '→' --oneline --since '2022-01-01' | wc -l
+    2914
+```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224746
+base-commit: 83344f5d458d4ba94a6b081df5d1eade7b9ffcf5
