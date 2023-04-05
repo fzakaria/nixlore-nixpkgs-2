@@ -1,17 +1,15 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ankisyncd-rs: add package for anki-sync-server-rs
-Date: Wed, 05 Apr 2023 11:07:05 +0000
-Message-ID: <224366.r1372674919@nixpkgs.nixlore.dev>
-In-Reply-To: <224366@nixpkgs.nixlore.dev>
-References: <224366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.20 -> 6.1.22, linux_xanmod_latest: 6.2.7 -> 6.2.9
+Date: Wed, 05 Apr 2023 11:16:25 +0000
+Message-ID: <224249.merged.1680693385@nixpkgs.nixlore.dev>
+In-Reply-To: <224249@nixpkgs.nixlore.dev>
+References: <224249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224366#pullrequestreview-1372674919
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224249
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matt-snider <matt-snider@users.noreply.github.com>
+Merged into master as 68618ee152faf3badf3a581b773caaf36f369fff.
