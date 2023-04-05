@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clickhouse: set default logging level to error
-Date: Sun, 02 Apr 2023 08:41:44 +0000
-Message-ID: <190933.c1493267472@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 22:46:53 +0000
+Message-ID: <190933.c1498250223@nixpkgs.nixlore.dev>
 In-Reply-To: <190933@nixpkgs.nixlore.dev>
 References: <190933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190933#issuecomment-1493267472
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190933#issuecomment-1498250223
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Please create a issue upstream asking them to lower the default logging level or clarify why it's that by default
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2021
+https://github.com/ClickHouse/ClickHouse/blob/14d6373bc75b548e13d8f48dead3c8048ed19776/programs/server/config.xml#L7-L24
