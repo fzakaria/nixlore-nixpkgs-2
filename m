@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
-Date: Wed, 05 Apr 2023 12:24:40 +0000
-Message-ID: <219498.rc1158447076@nixpkgs.nixlore.dev>
-In-Reply-To: <219498.patch.3c7b83c71e24@nixpkgs.nixlore.dev>
-References: <219498@nixpkgs.nixlore.dev> <219498.patch.3c7b83c71e24@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 14:41:16 +0000
+Message-ID: <219498.rc1158620664@nixpkgs.nixlore.dev>
+In-Reply-To: <219498.rc1158447076@nixpkgs.nixlore.dev>
+References: <219498@nixpkgs.nixlore.dev> <219498.rc1158447076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#discussion_r1158447076
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#discussion_r1158620664
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/sbin/hwclock\"''
 
-This is under sbin, but does it really require the suid bit? If so this needs to be the wrapper path because the store file does not have that.
+it was there before i chaged i don't know
+i just formatted with my patch
