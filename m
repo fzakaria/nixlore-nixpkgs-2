@@ -1,28 +1,25 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doas does not cross-compile
-Date: Wed, 05 Apr 2023 12:39:17 +0000
-Message-ID: <224490.c1497420124@nixpkgs.nixlore.dev>
-In-Reply-To: <224490@nixpkgs.nixlore.dev>
-References: <224490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: 0.2.6 -> 0.3.0
+Date: Wed, 05 Apr 2023 12:40:07 +0000
+Message-ID: <224402.r1372825530@nixpkgs.nixlore.dev>
+In-Reply-To: <224402@nixpkgs.nixlore.dev>
+References: <224402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224490#issuecomment-1497420124
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224402#pullrequestreview-1372825530
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also missing something, since even 53dad94e874c9586e71decf82d972dfb640ef044 builds successfully for me :sweat_smile: 
+Approved.
 
-```
-$ nix-build -A pkgsCross.aarch64-multiplatform.doas
-/nix/store/nizpkqa1xiijnj8fqdzv6wcz5n1j2cnf-doas-aarch64-unknown-linux-gnu-6.8.2
-$ nix-build -A pkgsCross.aarch64-multiplatform-musl.doas
-/nix/store/lz44law50ipjjindnlasrm8b605fp8yn-doas-aarch64-unknown-linux-musl-6.8.2
-$ git rev-parse HEAD
-53dad94e874c9586e71decf82d972dfb640ef044
-```
+The app builds and runs well  :heavy_check_mark:
 
-Maybe you have some overlays somewhere messing with this?
+Result of `nixpkgs-review pr 224402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Regardless, glad it's solved for you now :)
+  1 package built:
+
+- d2
+
+Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
