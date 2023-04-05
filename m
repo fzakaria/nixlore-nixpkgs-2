@@ -1,17 +1,17 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir-ls: rename elixir_ls to elixir-ls
-Date: Wed, 05 Apr 2023 13:47:14 +0000
-Message-ID: <224802.c1497517188@nixpkgs.nixlore.dev>
-In-Reply-To: <224802@nixpkgs.nixlore.dev>
-References: <224802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
+Date: Wed, 05 Apr 2023 13:48:11 +0000
+Message-ID: <224794.r1372955508@nixpkgs.nixlore.dev>
+In-Reply-To: <224794@nixpkgs.nixlore.dev>
+References: <224794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224802#issuecomment-1497517188
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#pullrequestreview-1372955508
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj Ah nice.
+Approved.
 
-@happysalada Alias was already added by @superherointj.
+Reviewed-by: wegank <wegank@users.noreply.github.com>
