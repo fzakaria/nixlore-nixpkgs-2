@@ -1,192 +1,40 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plaso: init at 20230311
-Date: Wed, 05 Apr 2023 02:58:33 +0000
-Message-ID: <224579.c1496853181@nixpkgs.nixlore.dev>
-In-Reply-To: <224579@nixpkgs.nixlore.dev>
-References: <224579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildBazelPackage: support multiple targets
+Date: Wed, 05 Apr 2023 03:02:34 +0000
+Message-ID: <224756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224579#issuecomment-1496853181
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224756
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224579` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-3 packages marked as broken and skipped:
+Change `buildTarget` to `buildTargets` for packages that depend on multiple bazel targets.
 
--  qemu_full
--  qemu_xen
--  qemu_xen_4_15
+###### Things done
 
-168 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.acstore
-- python310Packages.acstore.dist
-- python310Packages.artifacts
-- python310Packages.artifacts.dist
-- python310Packages.dfdatetime
-- python310Packages.dfdatetime.dist
-- python310Packages.dfvfs
-- python310Packages.dfvfs.dist
-- python310Packages.dfwinreg
-- python310Packages.dfwinreg.dist
-- python310Packages.dtfabric
-- python310Packages.dtfabric.dist
-- python310Packages.flor
-- python310Packages.flor.dist
-- python310Packages.libbde-python
-- python310Packages.libbde-python.dist
-- python310Packages.libcreg-python
-- python310Packages.libcreg-python.dist
-- python310Packages.libesedb-python
-- python310Packages.libesedb-python.dist
-- python310Packages.libevt-python
-- python310Packages.libevt-python.dist
-- python310Packages.libevtx-python
-- python310Packages.libevtx-python.dist
-- python310Packages.libewf-python
-- python310Packages.libewf-python.dist
-- python310Packages.libfsapfs-python
-- python310Packages.libfsapfs-python.dist
-- python310Packages.libfsext-python
-- python310Packages.libfsext-python.dist
-- python310Packages.libfsfat-python
-- python310Packages.libfsfat-python.dist
-- python310Packages.libfshfs-python
-- python310Packages.libfshfs-python.dist
-- python310Packages.libfsntfs-python
-- python310Packages.libfsntfs-python.dist
-- python310Packages.libfsxfs-python
-- python310Packages.libfsxfs-python.dist
-- python310Packages.libfvde-python
-- python310Packages.libfvde-python.dist
-- python310Packages.libfwnt-python
-- python310Packages.libfwnt-python.dist
-- python310Packages.libfwsi-python
-- python310Packages.libfwsi-python.dist
-- python310Packages.liblnk-python
-- python310Packages.liblnk-python.dist
-- python310Packages.libluksde-python
-- python310Packages.libluksde-python.dist
-- python310Packages.libmodi-python
-- python310Packages.libmodi-python.dist
-- python310Packages.libmsiecf-python
-- python310Packages.libmsiecf-python.dist
-- python310Packages.libolecf-python
-- python310Packages.libolecf-python.dist
-- python310Packages.libphdi-python
-- python310Packages.libphdi-python.dist
-- python310Packages.libqcow-python
-- python310Packages.libqcow-python.dist
-- python310Packages.libregf-python
-- python310Packages.libregf-python.dist
-- python310Packages.libscca-python
-- python310Packages.libscca-python.dist
-- python310Packages.libsigscan-python
-- python310Packages.libsigscan-python.dist
-- python310Packages.libsmdev-python
-- python310Packages.libsmdev-python.dist
-- python310Packages.libsmraw-python
-- python310Packages.libsmraw-python.dist
-- python310Packages.libvhdi-python
-- python310Packages.libvhdi-python.dist
-- python310Packages.libvmdk-python
-- python310Packages.libvmdk-python.dist
-- python310Packages.libvsgpt-python
-- python310Packages.libvsgpt-python.dist
-- python310Packages.libvshadow-python
-- python310Packages.libvshadow-python.dist
-- python310Packages.libvslvm-python
-- python310Packages.libvslvm-python.dist
-- python310Packages.plaso
-- python310Packages.plaso.dist
-- python310Packages.pytsk3
-- python310Packages.pytsk3.dist
-- python310Packages.pyxattr
-- python310Packages.pyxattr.dist
-- python311Packages.acstore
-- python311Packages.acstore.dist
-- python311Packages.artifacts
-- python311Packages.artifacts.dist
-- python311Packages.dfdatetime
-- python311Packages.dfdatetime.dist
-- python311Packages.dfvfs
-- python311Packages.dfvfs.dist
-- python311Packages.dfwinreg
-- python311Packages.dfwinreg.dist
-- python311Packages.dtfabric
-- python311Packages.dtfabric.dist
-- python311Packages.flor
-- python311Packages.flor.dist
-- python311Packages.libbde-python
-- python311Packages.libbde-python.dist
-- python311Packages.libcreg-python
-- python311Packages.libcreg-python.dist
-- python311Packages.libesedb-python
-- python311Packages.libesedb-python.dist
-- python311Packages.libevt-python
-- python311Packages.libevt-python.dist
-- python311Packages.libevtx-python
-- python311Packages.libevtx-python.dist
-- python311Packages.libewf-python
-- python311Packages.libewf-python.dist
-- python311Packages.libfsapfs-python
-- python311Packages.libfsapfs-python.dist
-- python311Packages.libfsext-python
-- python311Packages.libfsext-python.dist
-- python311Packages.libfsfat-python
-- python311Packages.libfsfat-python.dist
-- python311Packages.libfshfs-python
-- python311Packages.libfshfs-python.dist
-- python311Packages.libfsntfs-python
-- python311Packages.libfsntfs-python.dist
-- python311Packages.libfsxfs-python
-- python311Packages.libfsxfs-python.dist
-- python311Packages.libfvde-python
-- python311Packages.libfvde-python.dist
-- python311Packages.libfwnt-python
-- python311Packages.libfwnt-python.dist
-- python311Packages.libfwsi-python
-- python311Packages.libfwsi-python.dist
-- python311Packages.liblnk-python
-- python311Packages.liblnk-python.dist
-- python311Packages.libluksde-python
-- python311Packages.libluksde-python.dist
-- python311Packages.libmodi-python
-- python311Packages.libmodi-python.dist
-- python311Packages.libmsiecf-python
-- python311Packages.libmsiecf-python.dist
-- python311Packages.libolecf-python
-- python311Packages.libolecf-python.dist
-- python311Packages.libphdi-python
-- python311Packages.libphdi-python.dist
-- python311Packages.libqcow-python
-- python311Packages.libqcow-python.dist
-- python311Packages.libregf-python
-- python311Packages.libregf-python.dist
-- python311Packages.libscca-python
-- python311Packages.libscca-python.dist
-- python311Packages.libsigscan-python
-- python311Packages.libsigscan-python.dist
-- python311Packages.libsmdev-python
-- python311Packages.libsmdev-python.dist
-- python311Packages.libsmraw-python
-- python311Packages.libsmraw-python.dist
-- python311Packages.libvhdi-python
-- python311Packages.libvhdi-python.dist
-- python311Packages.libvmdk-python
-- python311Packages.libvmdk-python.dist
-- python311Packages.libvsgpt-python
-- python311Packages.libvsgpt-python.dist
-- python311Packages.libvshadow-python
-- python311Packages.libvshadow-python.dist
-- python311Packages.libvslvm-python
-- python311Packages.libvslvm-python.dist
-- python311Packages.plaso
-- python311Packages.plaso.dist
-- python311Packages.pytsk3
-- python311Packages.pytsk3.dist
-- python311Packages.pyxattr
-- python311Packages.pyxattr.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224756
+base-commit: bb5bacf70b355e5ee519af6fdae580c1195dd13c
