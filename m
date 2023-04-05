@@ -1,21 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "kranurag7" <kranurag7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: binaries return an empty string for `runtime.GOROOT()`
-Date: Wed, 05 Apr 2023 16:06:49 +0000
-Message-ID: <224701.c1497756228@nixpkgs.nixlore.dev>
-In-Reply-To: <224701@nixpkgs.nixlore.dev>
-References: <224701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.14.0 -> 0.15.0
+Date: Wed, 05 Apr 2023 16:08:34 +0000
+Message-ID: <224819.c1497758785@nixpkgs.nixlore.dev>
+In-Reply-To: <224819@nixpkgs.nixlore.dev>
+References: <224819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224701#issuecomment-1497756228
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224819#issuecomment-1497758785
+X-GitHub-Login: kranurag7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It uses the GOROOT environment variable, if set at process start, or else the root used during the Go build. 
+> the package builds, but the result is empty:
 
-Yep either drop `-trimpath` or provide a `GOROOT` env var either when running the command or use a wrapper.
+Hey @IndeedNotJames I'm not sure what I'm missing here. I checked it locally as well and the binary is missing. In the first attempt, I was only looking for successful builds and once it was successful, I raised a PR. Can you please guide me here or give me a reference for this? 
 
----
+I tried the same with previous version and that seems to be working. 
+```bash
+$ tree /nix/store/l2wd1jsm86x4c1g8sr5nmk8i172c6ryf-kubectl-gadget-0.14.0
+/nix/store/l2wd1jsm86x4c1g8sr5nmk8i172c6ryf-kubectl-gadget-0.14.0
+└── bin
+    └── kubectl-gadget
 
-Although in this case I think this a bug that go-swag needs to resolve. It should check if the GOROOT function actually gives a value & not just ignore everything. Then it wouldn't matter if we're using `-trimpath`
+1 directory, 1 file
+```
