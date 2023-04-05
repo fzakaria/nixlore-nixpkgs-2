@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/10]_terraform-providers.baiducloud:_1.19.5_=E2=86=92_?= =?utf-8?q?1.19.6?=
-Date: Wed, 05 Apr 2023 03:18:09 +0000
-Message-ID: <224760.patch.3fe78565d1a0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/10]_terraform-providers.bitbucket:_2.30.2_=E2=86=92_2?= =?utf-8?q?.31.0?=
+Date: Wed, 05 Apr 2023 03:18:10 +0000
+Message-ID: <224760.patch.831c4a62a06c@nixpkgs.nixlore.dev>
 In-Reply-To: <224760@nixpkgs.nixlore.dev>
 References: <224760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224760/commits/3fe78565d1a04ef2a97be46ac4c63b3cfc67e1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224760/commits/831c4a62a06cbc56bfbeee7d9d61626b432d4bc3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 33f56b915b8e..e2c21b08cc61 100644
+index e2c21b08cc61..f352c8d1ec08 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -146,11 +146,11 @@
+@@ -164,13 +164,13 @@
      "vendorHash": null
    },
-   "baiducloud": {
--    "hash": "sha256-htNkDa60XHpH0aoJhMvsMiqUl8Ldqa/ZMl5dp7OKwGA=",
-+    "hash": "sha256-J17jzgCTCG87Cieci/TrMpEUxA4Ynfm1+Cr4fRjDtNY=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.19.5",
-+    "rev": "v1.19.6",
+   "bitbucket": {
+-    "hash": "sha256-FrKNPpwPCpL7GuPkjYCPqHit/VPJG5Fe0Ew4WMzp1AI=",
++    "hash": "sha256-2JTJF+zYuf9ZKaEMSOxxjODbmIBXnhpwE8LJUdRIkYY=",
+     "homepage": "https://registry.terraform.io/providers/DrFaust92/bitbucket",
+     "owner": "DrFaust92",
+     "repo": "terraform-provider-bitbucket",
+-    "rev": "v2.30.2",
++    "rev": "v2.31.0",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-rtPbHItqsgHoHs85QO6Uix2yvJkHE6B2XYMOdcJvoGc="
++    "vendorHash": "sha256-mnG2CZ/ko4p4CTs0YskJP41sQD9lmEz4dRQLiklim34="
    },
+   "brightbox": {
+     "hash": "sha256-e4WvQKtf6zVEZ74c+lE3ZkbX24rPazp8MrJCNQDTz2c=",
