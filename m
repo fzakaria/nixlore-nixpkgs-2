@@ -1,39 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_051/100]_gnome.gnome-font-viewer:_44.beta_=E2=86=92_44.r?= =?utf-8?q?c?=
-Date: Wed, 05 Apr 2023 11:13:35 +0000
-Message-ID: <224806.patch.b11877010771@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_052/100]_gnome.gnome-music:_44.beta_=E2=86=92_44.rc?=
+Date: Wed, 05 Apr 2023 11:13:36 +0000
+Message-ID: <224806.patch.65865b1a1a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/b11877010771cc4fc6a8f91156e3f6492dfe7673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/65865b1a1a0b687fb11a7b95409d6a97b75a1f44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-font-viewer/-/compare/44.beta...44.rc
+https://gitlab.gnome.org/GNOME/gnome-music/-/compare/44.beta...44.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/gnome-font-viewer/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-music/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-index 8b45aee0fd6f..3389ddb37cb8 100644
---- a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+index 30f5153c937f..fd8acf509aa9 100644
+--- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+@@ -30,13 +30,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-font-viewer";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
 -  version = "44.beta";
 +  version = "44.rc";
  
+   format = "other";
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0Dhb3qjH9AYWx8Fyp0SnbaaaKgUWs8lug6abc50Il+0=";
-+    sha256 = "9olDJvoL8/hc/SeA7hQv0V9UdBo9PQ6pIY39o4O1yOw=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "tdbhsIlD/XP/EKHpAnU5gS0k88rOpB9nGlmRqWkLEag=";
++    sha256 = "PfHJTph3193a2btUujw/QmsGAFsqbbG75VB+cngDNhE=";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [
