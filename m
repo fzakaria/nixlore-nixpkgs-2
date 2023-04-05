@@ -1,30 +1,53 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
-Date: Wed, 05 Apr 2023 19:23:24 +0000
-Message-ID: <224848.rc1158924801@nixpkgs.nixlore.dev>
-In-Reply-To: <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
-References: <224848@nixpkgs.nixlore.dev> <224848.patch.6b7ccec01cd0@nixpkgs.nixlore.dev>
+Subject: Firefox uses incorrect mouse cursor in Wayland sessions in KDE Plasma 5.27.3
+Date: Wed, 05 Apr 2023 19:24:21 +0000
+Message-ID: <224860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#discussion_r1158924801
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224860
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xmrig/xmrig-cuda.nix b/pkgs/applications/misc/xmrig/xmrig-cuda.nix
-> @@ -0,0 +1,46 @@
-> +{ stdenv
-> +, autoAddOpenGLRunpathHook
-> +, fetchFromGitHub
-> +, cmake
-> +, pkgs
-> +, tree
-> +, cudaArch ? 61
+### Describe the bug
+In NixOS unstable, Firefox uses incorrect mouse cursor in Wayland sessions within KDE Plasma 5.27.3. This problem doesn't happen on NixOS stable.
 
-It would seem that upstream accepts a semicolon-separated list of architectures: https://github.com/xmrig/xmrig-cuda/blob/f04d875daffc1725e60511fff609ab19555c7a84/cmake/CUDA.cmake#L52
+In HiDPI sessions the mouse cursor shown in Firefox doesn't scale resulting in a tiny cursor.
 
-Also, can move this down to the `let ... in` and use the default list of architectures from `cudaPackages.cudaFlags`.
-Here's an example of generating a semicolon-separated list of architectures, represented as double digit numbers without any periods: https://github.com/NixOS/nixpkgs/blob/6ed024336b9f28e05dda6b2102effad0d717a30c/pkgs/development/libraries/science/math/faiss/default.nix#L101
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Plasma
+2. Boot into KDE Wayland session
+3. Start Firefox
+4. Look at the mouse cursor within Firefox session
 
-Again, I know it's not ideal, but it's what we have right now
+### Expected behavior
+Firefox should be using the same mouse cursor as rest of the system.
+
+### Screenshots
+![](https://user-images.githubusercontent.com/1297598/230183243-617c09fa-e12f-4a05-a991-6d83b988d150.png)
+
+Above: mouse cursor as seen in Firefox, below: mouse cursor outside of Firefox.
+
+### Additional context
+This problem doesn't occur in Wayland session on NixOS stable or Fedora Linux running KDE Plasma 5.27.3 in Wayland session.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.9, NixOS, 23.05 (Stoat), 23.05pre470275.53dad94e874`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos, nixos-hardware"`
+ - channels(xfix): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/224860
