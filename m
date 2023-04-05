@@ -1,35 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.19.0-2 -> 1.19.0-3, use "predictable URLs" in `src.url`
-Date: Wed, 05 Apr 2023 21:25:28 +0000
-Message-ID: <224877.rc1159037241@nixpkgs.nixlore.dev>
-In-Reply-To: <224877.rc1159034081@nixpkgs.nixlore.dev>
-References: <224877@nixpkgs.nixlore.dev> <224877.rc1159034081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iaito: 5.8.2 -> 5.8.4
+Date: Wed, 05 Apr 2023 21:25:51 +0000
+Message-ID: <224880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224877#discussion_r1159037241
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224880
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -25,13 +25,11 @@
-> [...]
->    src = fetchurl {
-> -    name = "${pname}-src-${version}.tar.gz";
-> -    # see https://codeberg.org/forgejo/forgejo/releases
-> -    url = "https://codeberg.org/attachments/2bf497db-fa91-4260-9c98-5c791b6b397c";
-> -    hash = "sha256-neDIT+V3qHR8xgP4iy4TJQ6PCWO3svpSA7FLCacQSMI=";
-> +    url = "https://codeberg.org/forgejo/forgejo/releases/download/v${version}/forgejo-src-${version}.tar.gz";
-> +    hash = "sha256-u27DDw3JUtVJ2nvkKfaGzpYP8bpRnwc1LUVra8Epkjc=";
->    };
+###### Description of changes
 
-`fetchFromGitea` needs a `rev`, but this URL doesn't. We are using a release artifact/tarball.
+Fixes: #224862
 
-I can reach back to explain why, if you are interested.
-But the tl;dr; is forgejo provides release tarballs, that already include the frontend.
-So we don't need to build everything from source. Similarly to Gitea[^1].
+###### Things done
 
-If you go to https://codeberg.org/forgejo/forgejo/releases/tag/v1.19.0-3 you can compare [Source Code (TAR.GZ)](https://codeberg.org/forgejo/forgejo/archive/v1.19.0-3.tar.gz) with [forgejo-src-1.19.0-3.tar.gz](https://codeberg.org/attachments/8538f5e0-fe73-4257-810a-ee6f0339914c)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[^1]: https://github.com/NixOS/nixpkgs/blob/9c8ff8b426a8b07b9e0a131ac3218740dc85ba1e/pkgs/applications/version-management/gitea/default.nix#L24-L28
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224880
+base-commit: 58d32e9e0da364eb76b962fcfb2cb350f7d85351
