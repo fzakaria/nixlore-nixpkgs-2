@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zef: 0.18.1 -> 0.18.2
-Date: Wed, 05 Apr 2023 20:52:48 +0000
-Message-ID: <224872.patch.ca3b8758aba7@nixpkgs.nixlore.dev>
-In-Reply-To: <224872@nixpkgs.nixlore.dev>
-References: <224872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: Introduce overrides
+Date: Wed, 05 Apr 2023 20:53:06 +0000
+Message-ID: <224845.c1498137897@nixpkgs.nixlore.dev>
+In-Reply-To: <224845@nixpkgs.nixlore.dev>
+References: <224845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224872/commits/ca3b8758aba7ea31fb5a57454334f74c92b6cc9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224845#issuecomment-1498137897
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/zef.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+7 packages failed to build:
+chickenPackages.chickenEggs.awful-sqlite3 chickenPackages.chickenEggs.awful-ssl chickenPackages.chickenEggs.dust chickenPackages.chickenEggs.gl-type chickenPackages.chickenEggs.hypergiant chickenPackages.chickenEggs.sourcehut chickenPackages.chickenEggs.topham
 
-diff --git a/pkgs/development/interpreters/rakudo/zef.nix b/pkgs/development/interpreters/rakudo/zef.nix
-index b9388663ca36..37132f17c016 100644
---- a/pkgs/development/interpreters/rakudo/zef.nix
-+++ b/pkgs/development/interpreters/rakudo/zef.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zef";
--  version = "0.18.1";
-+  version = "0.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "ugexe";
-     repo = "zef";
-     rev = "v${version}";
--    sha256 = "sha256-F4q8cHM1CLp9FLZTo6WmxEiK2sqmAx3LOHevNXn2kOw=";
-+    sha256 = "sha256-0EWajziWoxWLGaj54FfvEMNPPTc2Wb6O050o2qWGJ9c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+36 packages built:
+chickenPackages.chickenEggs.breadline chickenPackages.chickenEggs.cairo chickenPackages.chickenEggs.cmark chickenPackages.chickenEggs.dbus chickenPackages.chickenEggs.epoxy chickenPackages.chickenEggs.exif chickenPackages.chickenEggs.expat chickenPackages.chickenEggs.ezd chickenPackages.chickenEggs.gemini chickenPackages.chickenEggs.gemini-client chickenPackages.chickenEggs.gl-utils chickenPackages.chickenEggs.glfw3 chickenPackages.chickenEggs.glls chickenPackages.chickenEggs.imlib2 chickenPackages.chickenEggs.magic chickenPackages.chickenEggs.mdh chickenPackages.chickenEggs.nanomsg chickenPackages.chickenEggs.noise chickenPackages.chickenEggs.openssl chickenPackages.chickenEggs.rocksdb chickenPackages.chickenEggs.scheme2c-compatibility chickenPackages.chickenEggs.sdl-base chickenPackages.chickenEggs.sdl2 chickenPackages.chickenEggs.sdl2-image chickenPackages.chickenEggs.sdl2-ttf chickenPackages.chickenEggs.sqlite3 chickenPackages.chickenEggs.stemmer chickenPackages.chickenEggs.stfl chickenPackages.chickenEggs.taglib chickenPackages.chickenEggs.uuid-lib chickenPackages.chickenEggs.ws-client chickenPackages.chickenEggs.xlib chickenPackages.chickenEggs.yaml chickenPackages.chickenEggs.zlib chickenPackages.chickenEggs.zmq chickenPackages.chickenEggs.zstd
+```
