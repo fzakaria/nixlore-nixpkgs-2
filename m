@@ -1,61 +1,84 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib.filesystem.pathType: Improve error for non-existent paths
-Date: Wed, 05 Apr 2023 15:33:10 +0000
-Message-ID: <224834.patch.d064d972f07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lib.filesystem.pathType and co.: Improve documentation
+Date: Wed, 05 Apr 2023 15:33:11 +0000
+Message-ID: <224834.patch.84a3d633d6f3@nixpkgs.nixlore.dev>
 In-Reply-To: <224834@nixpkgs.nixlore.dev>
 References: <224834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834/commits/d064d972f07b908db3efb909d6663bee3adf8d40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834/commits/84a3d633d6f3653675d794ef5e8e90bf0cb7c502
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously it would fail with
-
-  error: attribute 'nonexistent' missing
-
-         at nixpkgs/lib/filesystem.nix:29:10:
-
-             28|     if dirOf path == path then "directory"
-             29|     else (readDir (dirOf path)).${baseNameOf path};
-               |          ^
-             30|
 ---
- lib/filesystem.nix      | 6 +++++-
- lib/tests/filesystem.sh | 1 +
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ lib/filesystem.nix | 43 ++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 40 insertions(+), 3 deletions(-)
 
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 13f4ebb26402..db120a48c64b 100644
+index db120a48c64b..6dfd273b0a55 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -22,10 +22,14 @@ in
-     Returns the type of a path: regular (for file), symlink, or directory.
+@@ -19,7 +19,18 @@ in
+ {
+ 
+   /*
+-    Returns the type of a path: regular (for file), symlink, or directory.
++    The type of a path. The path needs to exist and be accessible.
++    The result is either "directory" for a directory, "regular" for a regular file, "symlink" for a symlink, or "unknown" for anything else.
++
++    Type:
++      pathType :: Path -> String
++
++    Example:
++      pathType /.
++      => "directory"
++
++      pathType /some/file.nix
++      => "regular"
    */
    pathType = path:
-+    if ! pathExists path
-+    # Fail irrecoverably to mimic the historic behavior of this function and
-+    # the new builtins.readFileType
-+    then abort "lib.filesystem.pathType: Path ${toString path} does not exist."
-     # The filesystem root is the only path where `dirOf / == /` and
-     # `baseNameOf /` is not valid. We can detect this and directly return
-     # "directory", since we know the filesystem root can't be anything else.
--    if dirOf path == path
-+    else if dirOf path == path
-     then "directory"
+     if ! pathExists path
+@@ -34,13 +45,39 @@ in
      else (readDir (dirOf path)).${baseNameOf path};
  
-diff --git a/lib/tests/filesystem.sh b/lib/tests/filesystem.sh
-index 61710da92ba2..4a5ffeb12431 100755
---- a/lib/tests/filesystem.sh
-+++ b/lib/tests/filesystem.sh
-@@ -51,6 +51,7 @@ checkPathType "$PWD/directory" '"directory"'
- checkPathType "$PWD/regular" '"regular"'
- checkPathType "$PWD/symlink" '"symlink"'
- checkPathType "$PWD/fifo" '"unknown"'
-+checkPathType "$PWD/non-existent" "error: evaluation aborted with the following error message: 'lib.filesystem.pathType: Path $PWD/non-existent does not exist.'"
+   /*
+-    Returns true if the path exists and is a directory, false otherwise.
++    Whether a path exists and is a directory.
++
++    Type:
++      pathIsDirectory :: Path -> Bool
++
++    Example:
++      pathIsDirectory /.
++      => true
++
++      pathIsDirectory /this/does/not/exist
++      => false
++
++      pathIsDirectory /some/file.nix
++      => false
+   */
+   pathIsDirectory = path:
+     pathExists path && pathType path == "directory";
  
- checkPathIsDirectory() {
-     local path=$1
+   /*
+-    Returns true if the path exists and is a regular file, false otherwise.
++    Whether a path exists and is a regular file, meaning not a symlink or any other special file type.
++
++    Type:
++      pathIsRegularFile :: Path -> Bool
++
++    Example:
++      pathIsRegularFile /.
++      => false
++
++      pathIsRegularFile /this/does/not/exist
++      => false
++
++      pathIsRegularFile /some/file.nix
++      => true
+   */
+   pathIsRegularFile = path:
+     pathExists path && pathType path == "regular";
