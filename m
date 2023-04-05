@@ -1,17 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "G3zz" <G3zz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Wed, 05 Apr 2023 15:17:42 +0000
-Message-ID: <224457.c1497668340@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/darwin-builder: add disk space options
+Date: Wed, 05 Apr 2023 15:34:13 +0000
+Message-ID: <224480.rc1158688832@nixpkgs.nixlore.dev>
+In-Reply-To: <224480.rc1157412944@nixpkgs.nixlore.dev>
+References: <224480@nixpkgs.nixlore.dev> <224480.rc1157412944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1497668340
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224480#discussion_r1158688832
+X-GitHub-Login: G3zz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On "installer/rescue/ISO" side: https://github.com/NixOS/nixpkgs/issues/224830 is a serious problem. We should probably have a Nix team in nixpkgs.
+> diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+> @@ -61,3 +61,74 @@ builders-use-substitutes = true
+> [...]
+> +              system = linuxSystem;
+> +              maxJobs = 4;
+> +              supportedFeatures = [ "kvm" "benchmark" "bigparallel" ];
+> +            }];
+> +
+> +            launchd.daemons.darwin-builder = {
+> +              command = "${darwin-builder.config.system.build.macos-builder-installer}/bin/create-builder";
+> +              path = [ "/usr/bin" pkgs.coreutils pkgs.nix ];
 
-cc @fricklerhandwerk @edolstra @roberth @tomberek @Ericson2314
+Indeed, you are correct. I just had to qualify the use of nix-shell in the `create-builder` script and then it worked. I have deleted this line now.
