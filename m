@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_orca:_43.1_=E2=86=92_44.rc?=
-Date: Wed, 05 Apr 2023 11:13:58 +0000
-Message-ID: <224806.patch.a33f4efd55c3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_xdg-desktop-portal-gnome:_44.beta_=E2=86=92_44.?= =?utf-8?q?rc?=
+Date: Wed, 05 Apr 2023 11:13:59 +0000
+Message-ID: <224806.patch.5113382afe98@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/a33f4efd55c300e7ffe40e43a9137d25de420e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/5113382afe98a5a1ec7771468644ef6912480429
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/orca/-/compare/ORCA_43_1...ORCA_44_RC
+https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/44.beta...44.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/applications/misc/orca/default.nix | 4 ++--
+ .../libraries/xdg-desktop-portal-gnome/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index d88c4f549d31..8a399ad3d4c9 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -34,13 +34,13 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+index a811245c9ec1..f1863fc28f77 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+@@ -20,11 +20,11 @@
  
- buildPythonApplication rec {
-   pname = "orca";
--  version = "43.1";
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-gnome";
+-  version = "44.beta";
 +  version = "44.rc";
- 
-   format = "other";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "9ljgSc4WknO4Q0aBBCTW9QkpHwXX7MOnegPZEqo+aEA=";
-+    sha256 = "pVG+LdbqRtfO5TTOyk0cH8HM+lL5E6pSizNXmf4oifs=";
+-    sha256 = "g6GQnwPOHm+rByv38TahQVmxScc5mwkfkB8ND0Z4VeI=";
++    sha256 = "rj4WkLhwoJYqnyXBTp7EZtcSpPZpXVgKU/HfJblWzgI=";
    };
  
-   patches = [
+   nativeBuildInputs = [
