@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapper: support more options
-Date: Wed, 05 Apr 2023 19:38:58 +0000
-Message-ID: <221750.c1498018793@nixpkgs.nixlore.dev>
-In-Reply-To: <221750@nixpkgs.nixlore.dev>
-References: <221750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: init at 0.3.4
+Date: Wed, 05 Apr 2023 23:35:35 +0000
+Message-ID: <221863.rc1159126860@nixpkgs.nixlore.dev>
+In-Reply-To: <221863.patch.aea8ccf67e40@nixpkgs.nixlore.dev>
+References: <221863@nixpkgs.nixlore.dev> <221863.patch.aea8ccf67e40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221750#issuecomment-1498018793
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221863#discussion_r1159126860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39116,6 +39116,8 @@ with pkgs;
+>  
+>    zoneminder = callPackage ../servers/zoneminder { };
+>  
+> +  zrok-bin = callPackage ../tools/networking/zrok-bin { };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2036
+```suggestion
+  zrok = callPackage ../tools/networking/zrok { };
+```
+please set meta.sourceProvenance to reflect this
