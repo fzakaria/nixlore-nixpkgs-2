@@ -1,69 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_005/100]_gnome-connections:_43.0_=E2=86=92_44.beta?=
-Date: Wed, 05 Apr 2023 11:12:49 +0000
-Message-ID: <224806.patch.ffa5d0597f1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_006/100]_gnome-builder:_43.6_=E2=86=92_44.beta?=
+Date: Wed, 05 Apr 2023 11:12:50 +0000
+Message-ID: <224806.patch.a67dd08a66d7@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/ffa5d0597f1f8b248629ac9c5bd5944dafbc552e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/a67dd08a66d7c4fe18652c52048a1e621cb6f677
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/connections/-/compare/43.0...44.beta
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/43.6...44.beta
 
 Co-authored-by: Bobby Rong <rjl931189261@126.com>
----
- .../desktops/gnome/apps/gnome-connections/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-connections/default.nix b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-index 6fc3519e5e54..e95b99e66a2e 100644
---- a/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-@@ -7,7 +7,6 @@
- , vala
- , gettext
- , itstool
--, python3
- , appstream-glib
- , desktop-file-utils
- , wrapGAppsHook
-@@ -23,11 +22,11 @@
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/applications/editors/gnome-builder/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index d04e2507c917..d77c41706f74 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -18,6 +18,7 @@
+ , json-glib
+ , jsonrpc-glib
+ , libadwaita
++, libdex
+ , libpanel
+ , libpeas
+ , libportal-gtk4
+@@ -41,13 +42,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-connections";
--  version = "43.0";
+   pname = "gnome-builder";
+-  version = "43.6";
 +  version = "44.beta";
+ 
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-hdrYL5PAsvYJ/o7H7N7scGAKVWEq/A4/AndMJaC7MJ8=";
-+    hash = "sha256-qK2JDgbg7PJclBcrsGr/1fX8bFPKr9GeJPh7wem02sw=";
+-    sha256 = "m08hPdloyVL75CJoUPXJVk3f1XimoPiT06K2rhmjd6k=";
++    sha256 = "74fv2E600Arm015dKXQbgaZkeIENhH8U3z4SCaLg7rc=";
    };
  
-   nativeBuildInputs = [
-@@ -37,7 +36,6 @@ stdenv.mkDerivation rec {
-     vala
-     gettext
-     itstool
--    python3
-     appstream-glib
-     desktop-file-utils
-     glib # glib-compile-resources
-@@ -54,11 +52,6 @@ stdenv.mkDerivation rec {
-     gtk-frdp
-   ];
- 
--  postPatch = ''
--    chmod +x build-aux/meson/postinstall.py
--    patchShebangs build-aux/meson/postinstall.py
--  '';
--
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+   patches = [
+@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
+     json-glib
+     jsonrpc-glib
+     libadwaita
++    libdex
+     libpanel
+     libxml2
+     ostree
