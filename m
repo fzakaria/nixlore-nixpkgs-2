@@ -1,42 +1,34 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clasp-common-lisp: set correct platforms
-Date: Wed, 05 Apr 2023 14:37:52 +0000
-Message-ID: <224823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clasp-common-lisp: set correct platforms
+Date: Wed, 05 Apr 2023 14:37:53 +0000
+Message-ID: <224823.patch.7fa285932c9b@nixpkgs.nixlore.dev>
+In-Reply-To: <224823@nixpkgs.nixlore.dev>
+References: <224823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224823/commits/7fa285932c9b17ab27677b8bbcad432cc2c9ff44
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-There may be more platforms, but I don't have the hardware to test them, adding these two right now.
-
-See #218870
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224823
-base-commit: 27e517373d27f7aadd8b858af61b1875e16ebea1
+ pkgs/development/compilers/clasp/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+index 6d9ff74087d8..04d6951c402a 100644
+--- a/pkgs/development/compilers/clasp/default.nix
++++ b/pkgs/development/compilers/clasp/default.nix
+@@ -90,7 +90,10 @@ in llvmPackages_15.stdenv.mkDerivation {
+     description = "A Common Lisp implementation based on LLVM with C++ integration";
+     license = lib.licenses.lgpl21Plus ;
+     maintainers = [lib.maintainers.raskin lib.maintainers.uthar];
+-    platforms = lib.platforms.linux;
++    platforms = ["x86_64-linux" "x86_64-darwin"];
++    # Upstream claims support, but breaks with:
++    # error: use of undeclared identifier 'aligned_alloc'
++    broken = llvmPackages_15.stdenv.isDarwin;
+     homepage = "https://github.com/clasp-developers/clasp";
+   };
+ 
