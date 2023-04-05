@@ -1,41 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/36] python310Packages.aiohomekit: 2.6.2 -> 2.6.3
-Date: Wed, 05 Apr 2023 21:42:26 +0000
-Message-ID: <224882.patch.4b3b94f7e7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/36] python310Packages.aiounifi: 45 -> 46
+Date: Wed, 05 Apr 2023 21:42:27 +0000
+Message-ID: <224882.patch.1e6bece50a81@nixpkgs.nixlore.dev>
 In-Reply-To: <224882@nixpkgs.nixlore.dev>
 References: <224882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/4b3b94f7e7cf7a8b4166b2e4963765f622111651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224882/commits/1e6bece50a818e70d085613e7ad79e66892b0b78
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Jc2k/aiohomekit/releases/tag/2.6.3
+https://github.com/Kane610/aiounifi/releases/tag/v46
 ---
- pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index c2c625b4f408..94b12357ad39 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index db3a77e8a9b1..42e89147d686 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "2.6.2";
-+  version = "2.6.3";
-   format = "pyproject";
+   pname = "aiounifi";
+-  version = "45";
++  version = "46";
+   format = "setuptools";
  
    disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "Jc2k";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-FqZYJoNaRISuZ5m5ZeeregPdBT4fh8NdcgzEho0ZWd0=";
-+    hash = "sha256-bVvz5ruc1OpRnSKso3XHAnppnN/4ySfRHodE787eLFw=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VwuZj0TBc8BBO6ZxpIAR0s0hrOI1muiT4AsDZ+xZPcI=";
++    hash = "sha256-M6N7KTFYmtjmRSiIYummn2GbO3XemQzCEW+6GVXq9ZI=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
