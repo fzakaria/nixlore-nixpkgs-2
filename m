@@ -1,39 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libsForQt5.qtutilities: 6.11.0 -> 6.12.0
-Date: Wed, 05 Apr 2023 07:45:10 +0000
-Message-ID: <224786.patch.34e995914c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] syncthingtray: 1.3.3 -> 1.4.1
+Date: Wed, 05 Apr 2023 07:45:11 +0000
+Message-ID: <224786.patch.7a099d691af6@nixpkgs.nixlore.dev>
 In-Reply-To: <224786@nixpkgs.nixlore.dev>
 References: <224786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224786/commits/34e995914c04d54680ff99fb1755825fc79aaa56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224786/commits/7a099d691af630e995b4025e526204519c339788
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Martchus/qtutilities/compare/v6.11.0...v6.12.0
+Diff: https://github.com/Martchus/syncthingtray/compare/v1.3.3...v1.4.1
 ---
- pkgs/development/libraries/qtutilities/default.nix | 4 ++--
+ pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 984a28a2c85f..cc68ae8d9276 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+index 0912fc1abcc5..2822d1374549 100644
+--- a/pkgs/applications/misc/syncthingtray/default.nix
++++ b/pkgs/applications/misc/syncthingtray/default.nix
+@@ -28,14 +28,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "qtutilities";
--  version = "6.11.0";
-+  version = "6.12.0";
+ mkDerivation rec {
+-  version = "1.3.3";
++  version = "1.4.1";
+   pname = "syncthingtray";
  
    src = fetchFromGitHub {
      owner = "Martchus";
-     repo = pname;
+     repo = "syncthingtray";
      rev = "v${version}";
--    hash = "sha256-eMQyXxBupqcLmNtAcVBgTWtAtuyRlWB9GKNpomM10B0=";
-+    hash = "sha256-zkuVD6TH3eHFMu31PmKF2qlQ3itwWHMzVp0ZjdspWTk=";
+-    sha256 = "sha256-6H5pV7/E4MP9UqVpm59DqfcK8Z8GwknO3+oWxAcnIsk=";
++    sha256 = "sha256-6s78vytYxU7FWGQRO56qgmtZBlHbXMz3iVAbBXycDmI=";
    };
  
-   buildInputs = [ qtbase cpp-utilities ];
+   buildInputs = [
