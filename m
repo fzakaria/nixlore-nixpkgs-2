@@ -1,42 +1,55 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundix: 2.5.1 -> 2.5.2
-Date: Wed, 05 Apr 2023 02:37:42 +0000
-Message-ID: <224752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundix: 2.5.1 -> 2.5.2
+Date: Wed, 05 Apr 2023 02:37:43 +0000
+Message-ID: <224752.patch.20044799c063@nixpkgs.nixlore.dev>
+In-Reply-To: <224752@nixpkgs.nixlore.dev>
+References: <224752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224752/commits/20044799c06374ef1e16139940bd3b145496b4bc
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fixes downloading of bundled gems eg rexml
-
-this is also compatible with ruby_2_7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224752
-base-commit: 84a811905193d5825cf23e764b48b0613c27d86d
+ pkgs/development/ruby-modules/bundix/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 94c47f4e566d..36e453b9f7e6 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -1,6 +1,5 @@
+ { buildRubyGem
+ , fetchFromGitHub
+-, fetchpatch
+ , makeWrapper
+ , lib
+ , bundler
+@@ -13,23 +12,15 @@ buildRubyGem rec {
+ 
+   name = "${gemName}-${version}";
+   gemName = "bundix";
+-  version = "2.5.1";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "bundix";
+     rev = version;
+-    sha256 = "sha256-iMp6Yj7TSWDqge3Lw855/igOWdTIuFH1LGeIN/cpq7U=";
++    sha256 = "sha256-QnNdseCSwQYhO/ybzWsflMEk68TMgPU3HqXJ7av3SHE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/nix-community/bundix/pull/80
+-    (fetchpatch {
+-      url = "https://github.com/nix-community/bundix/commit/3d7820efdd77281234182a9b813c2895ef49ae1f.patch";
+-      hash = "sha256-ShluCWfRQxR+vkXqa7Fh7+WHKf6vAsa9/DVeXjpAXLk=";
+-    })
+-  ];
+-
+   buildInputs = [ ruby bundler ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
