@@ -1,162 +1,193 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_010/100]_webkitgtk:_2.38.5_=E2=86=92_2.39.90?=
-Date: Wed, 05 Apr 2023 11:12:54 +0000
-Message-ID: <224806.patch.ee55ba505ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] webkitgtk_6_0: init, webkitgtk_5_0: drop
+Date: Wed, 05 Apr 2023 11:12:55 +0000
+Message-ID: <224806.patch.0f4129cc5a17@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/ee55ba505ddb82bb28a7e1c6ea17104bc3eeaabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/0f4129cc5a17989e84fc0af8c01091a4524df258
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/11/11/webkitgtk2.39.1-released.html
-https://webkitgtk.org/2022/11/28/webkitgtk2.39.2-released.html
-https://webkitgtk.org/2022/12/14/webkitgtk2.39.3-released.html
-https://webkitgtk.org/2023/01/16/webkitgtk2.39.4-released.html
-https://webkitgtk.org/2023/01/19/webkitgtk2.39.5-released.html
-https://webkitgtk.org/2023/01/30/webkitgtk2.39.6-released.html
-https://webkitgtk.org/2023/01/31/webkitgtk2.39.7-released.html
-https://webkitgtk.org/2023/02/20/webkitgtk2.39.90-released.html
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+GTK 4 API version is bumped to 6.0.
+i.e. we now only have webkitgtk-6.0, and no more webkit2gtk-5.0.
 ---
- .../libraries/webkitgtk/default.nix           | 28 +++++++++++++++----
- .../webkitgtk/fdo-backend-path.patch          |  6 ++--
- .../webkitgtk/libglvnd-headers.patch          | 12 --------
- 3 files changed, 26 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/libraries/webkitgtk/libglvnd-headers.patch
+ pkgs/applications/editors/gnome-builder/default.nix           | 4 ++--
+ pkgs/applications/graphics/komikku/default.nix                | 4 ++--
+ .../networking/instant-messengers/tangram/default.nix         | 4 ++--
+ pkgs/applications/office/iotas/default.nix                    | 4 ++--
+ pkgs/desktops/gnome/core/evolution-data-server/default.nix    | 4 ++--
+ pkgs/desktops/gnome/core/gnome-initial-setup/default.nix      | 4 ++--
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 4 ++--
+ 8 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 73073a6b7117..4ab35fc9d4ba 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , runCommand
- , fetchurl
-+, fetchpatch
- , perl
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index d77c41706f74..7579b4866366 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -34,7 +34,7 @@
+ , template-glib
+ , vala
+ , vte-gtk4
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ , wrapGAppsHook4
+ , dbus
+ , xvfb-run
+@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
+     sysprof
+     template-glib
+     vala
+-    webkitgtk_5_0
++    webkitgtk_6_0
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
+index 2e9847ca44f5..474d43258c2e 100644
+--- a/pkgs/applications/graphics/komikku/default.nix
++++ b/pkgs/applications/graphics/komikku/default.nix
+@@ -7,7 +7,7 @@
+ , gtk4
+ , libadwaita
+ , libnotify
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ , meson
+ , ninja
+ , pkg-config
+@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication rec {
+     gtk4
+     libadwaita
+     libnotify
+-    webkitgtk_5_0
++    webkitgtk_6_0
+     gobject-introspection
+   ];
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+index 6f9b7269bf9b..30727553248f 100644
+--- a/pkgs/applications/networking/instant-messengers/tangram/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+@@ -18,7 +18,7 @@
+ , ninja
+ , pkg-config
  , python3
- , ruby
-@@ -25,6 +26,7 @@
- , enchant2
- , xorg
- , libxkbcommon
-+, libavif
- , libepoxy
- , at-spi2-core
- , libxml2
-@@ -60,6 +62,7 @@
- , xdg-dbus-proxy
- , substituteAll
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ , blueprint-compiler
+ , wrapGAppsHook
+ }:
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     gsettings-desktop-schemas
+     gtk4
+     libadwaita
+-    webkitgtk_5_0
++    webkitgtk_6_0
+   ] ++ (with gst_all_1; [
+     gstreamer
+     gst-libav
+diff --git a/pkgs/applications/office/iotas/default.nix b/pkgs/applications/office/iotas/default.nix
+index 0ec2939fa470..532880f9e7b3 100644
+--- a/pkgs/applications/office/iotas/default.nix
++++ b/pkgs/applications/office/iotas/default.nix
+@@ -14,7 +14,7 @@
+ , libsecret
+ , libadwaita
+ , gtksourceview5
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -47,7 +47,7 @@ python3.pkgs.buildPythonApplication rec {
+     libsecret
+     libadwaita
+     gtksourceview5
+-    webkitgtk_5_0
++    webkitgtk_6_0
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+index dafbb4f6cd93..20c2256d012b 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+@@ -31,7 +31,7 @@
+ , openldap
+ , enableOAuth2 ? stdenv.isLinux
+ , webkitgtk_4_1
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ , libaccounts-glib
+ , json-glib
  , glib
-+, unifdef
- , addOpenGLRunpath
- , enableGeoLocation ? true
- , withLibsecret ? true
-@@ -69,8 +72,8 @@
+@@ -111,7 +111,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals withGtk4 [
+     gtk4
+   ] ++ lib.optionals (withGtk4 && enableOAuth2) [
+-    webkitgtk_5_0
++    webkitgtk_6_0
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.38.5";
--  name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "5.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
-+  version = "2.39.90";
-+  name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+   propagatedBuildInputs = [
+diff --git a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+index 48a4ef4462d2..3f831f1f9ef0 100644
+--- a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
+@@ -27,7 +27,7 @@
+ , networkmanager
+ , pango
+ , polkit
+-, webkitgtk_5_0
++, webkitgtk_6_0
+ , systemd
+ , libadwaita
+ , libnma-gtk4
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     networkmanager
+     pango
+     polkit
+-    webkitgtk_5_0
++    webkitgtk_6_0
+   ];
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -80,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QMIMQwIidN9Yk/IrEFT6iUw+6gVzibsIruCMWwuwwac=";
-+    hash = "sha256-gnWGbDUppxXCPK442/Lt0xDYGIVGpHxaL3CdGT96X8A=";
+   mesonFlags = [
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2f61cd10a6a5..60f53a8edbef 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1685,6 +1685,7 @@ mapAliases ({
+   way-cooler = throw "way-cooler is abandoned by its author: https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"; # Added 2020-01-13
+   webbrowser = throw "webbrowser was removed because it's unmaintained upstream and was marked as broken in nixpkgs for over a year"; # Added 2022-03-21
+   webkit = throw "'webkit' has been renamed to/replaced by 'webkitgtk'"; # Converted to throw 2022-02-22
++  webkitgtk_5_0 = throw "'webkitgtk_5_0' has been superseded by 'webkitgtk_6_0'"; # Added 2023-02-25
+   weechat-matrix-bridge = throw "'weechat-matrix-bridge' has been renamed to/replaced by 'weechatScripts.weechat-matrix-bridge'"; # Converted to throw 2022-02-22
+   weighttp = throw "weighttp has been removed: abandoned by upstream"; # Added 2022-04-20
+   whirlpool-gui = throw "whirlpool-gui has been removed as it depended on an insecure version of Electron"; # added 2022-02-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94b0ae916caa..c6b2a1622c68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24080,7 +24080,7 @@ with pkgs;
+     libsoup = libsoup_3;
    };
  
-   patches = lib.optionals stdenv.isLinux [
-@@ -90,14 +93,27 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit (addOpenGLRunpath) driverLink;
-     })
+-  webkitgtk_5_0 = webkitgtk.override {
++  webkitgtk_6_0 = webkitgtk.override {
+     libsoup = libsoup_3;
+     gtk3 = gtk4;
+   };
+@@ -32232,7 +32232,7 @@ with pkgs;
+   netmaker-full = callPackage ../applications/networking/netmaker { };
  
--    ./libglvnd-headers.patch
--
-     # Hardcode path to WPE backend
-     # https://github.com/NixOS/nixpkgs/issues/110468
-     (substituteAll {
-       src = ./fdo-backend-path.patch;
-       wpebackend_fdo = libwpe-fdo;
-     })
-+
-+    # Various build fixes for 2.39.90, should be part of final release
-+    # https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1445126808
-+    (fetchpatch {
-+      url = "https://github.com/WebKit/WebKit/commit/5f8dc9d4cc01a31e53670acdcf7a9c4ea4626f58.patch";
-+      hash = "sha256-dTok1QK93Fp8RFED4wgbVdLErUnmIB4Xsm/VPutmQuw=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/WebKit/WebKit/commit/f51987a0f316621a0ab324696c9a576bbaf1e686.patch";
-+      hash = "sha256-TZVrrH4+JS2I/ist7MdMLsuk9X/Nyx62AcODvzGkdx8=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/WebKit/WebKit/commit/fe4fdc28cd214d36425d861791d05d1afaee60f5.patch";
-+      hash = "sha256-p1LNyvc6kGRhptov6AKVl2Rc+rrRnzHEtpF/AhqbA+E=";
-+    })
-   ];
+   newsflash = callPackage ../applications/networking/feedreaders/newsflash {
+-    webkitgtk = webkitgtk_5_0;
++    webkitgtk = webkitgtk_6_0;
+   };
  
-   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -122,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ruby
-     gi-docgen
-     glib # for gdbus-codegen
-+    unifdef
-   ] ++ lib.optionals stdenv.isLinux [
-     wayland # for wayland-scanner
-   ];
-@@ -129,6 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     at-spi2-core
-     enchant2
-+    libavif
-     libepoxy
-     gnutls
-     gst-plugins-bad
-diff --git a/pkgs/development/libraries/webkitgtk/fdo-backend-path.patch b/pkgs/development/libraries/webkitgtk/fdo-backend-path.patch
-index 9ddef67f1c1d..f46c0fe8a15c 100644
---- a/pkgs/development/libraries/webkitgtk/fdo-backend-path.patch
-+++ b/pkgs/development/libraries/webkitgtk/fdo-backend-path.patch
-@@ -1,11 +1,11 @@
- --- a/Source/WebKit/UIProcess/glib/WebProcessPoolGLib.cpp
- +++ b/Source/WebKit/UIProcess/glib/WebProcessPoolGLib.cpp
--@@ -89,7 +89,7 @@
-+@@ -84,7 +84,7 @@ void WebProcessPool::platformInitializeWebProcess(const WebProcessProxy& process
-+ 
-  #if PLATFORM(WAYLAND)
-      if (WebCore::PlatformDisplay::sharedDisplay().type() == WebCore::PlatformDisplay::Type::Wayland) {
-- #if USE(WPE_RENDERER)
- -        wpe_loader_init("libWPEBackend-fdo-1.0.so.1");
- +        wpe_loader_init("@wpebackend_fdo@/lib/libWPEBackend-fdo-1.0.so.1");
-          if (AcceleratedBackingStoreWayland::checkRequirements()) {
--             parameters.hostClientFileDescriptor = IPC::Attachment(UnixFileDescriptor(wpe_renderer_host_create_client(), UnixFileDescriptor::Adopt));
-+             parameters.hostClientFileDescriptor = UnixFileDescriptor { wpe_renderer_host_create_client(), UnixFileDescriptor::Adopt };
-              parameters.implementationLibraryName = FileSystem::fileSystemRepresentation(String::fromLatin1(wpe_loader_get_loaded_implementation_library_name()));
-diff --git a/pkgs/development/libraries/webkitgtk/libglvnd-headers.patch b/pkgs/development/libraries/webkitgtk/libglvnd-headers.patch
-deleted file mode 100644
-index 8d7f2477b55a..000000000000
---- a/pkgs/development/libraries/webkitgtk/libglvnd-headers.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/Source/WebKit/UIProcess/gtk/WaylandCompositor.cpp b/Source/WebKit/UIProcess/gtk/WaylandCompositor.cpp
--index 8d848ce4..46d42c11 100644
----- a/Source/WebKit/UIProcess/gtk/WaylandCompositor.cpp
--+++ b/Source/WebKit/UIProcess/gtk/WaylandCompositor.cpp
--@@ -31,6 +31,7 @@
-- #include "WebKitWaylandServerProtocol.h"
-- #include <EGL/egl.h>
-- #include <EGL/eglext.h>
--+#include <EGL/eglmesaext.h>
-- #include <WebCore/GLContext.h>
-- #include <WebCore/PlatformDisplayWayland.h>
-- #include <WebCore/Region.h>
+   nicotine-plus = callPackage ../applications/networking/soulseek/nicotine-plus { };
