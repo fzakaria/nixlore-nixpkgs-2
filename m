@@ -1,15 +1,21 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabula: pin jre version
-Date: Wed, 05 Apr 2023 13:31:02 +0000
-Message-ID: <222581.c1497491402@nixpkgs.nixlore.dev>
-In-Reply-To: <222581@nixpkgs.nixlore.dev>
-References: <222581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/esphome: init module
+Date: Wed, 05 Apr 2023 14:46:15 +0000
+Message-ID: <222617.r1372751272@nixpkgs.nixlore.dev>
+In-Reply-To: <222617@nixpkgs.nixlore.dev>
+References: <222617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1497491402
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222617#pullrequestreview-1372751272
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else needed for this to be merged?
+Approved.
+
+Solid work overall, I think I'll be trying this :)
+
+Just a couple of change suggestions.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
