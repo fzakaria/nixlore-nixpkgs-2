@@ -1,15 +1,55 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: take makeBinaryWrapper from buildPackages
-Date: Wed, 05 Apr 2023 23:27:39 +0000
-Message-ID: <224906.merged.1680737259@nixpkgs.nixlore.dev>
-In-Reply-To: <224906@nixpkgs.nixlore.dev>
-References: <224906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 13.6.0 -> 13.6.1
+Date: Wed, 05 Apr 2023 23:28:47 +0000
+Message-ID: <224897.c1498279400@nixpkgs.nixlore.dev>
+In-Reply-To: <224897@nixpkgs.nixlore.dev>
+References: <224897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224906
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224897#issuecomment-1498279400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9b902210366173c8bc62b46bc0eeb15c8c302d6.
+Result of `nixpkgs-review pr 224897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  37 packages built:
+
+- esphome
+- esphome.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
