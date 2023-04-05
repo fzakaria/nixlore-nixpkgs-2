@@ -1,40 +1,27 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iaito: 5.8.2 -> 5.8.4
-Date: Wed, 05 Apr 2023 21:25:52 +0000
-Message-ID: <224880.patch.87880509322e@nixpkgs.nixlore.dev>
-In-Reply-To: <224880@nixpkgs.nixlore.dev>
-References: <224880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 1.19.0-2 -> 1.19.0-3, use "predictable URLs" in `src.url`
+Date: Wed, 05 Apr 2023 21:32:38 +0000
+Message-ID: <224877.rc1159043558@nixpkgs.nixlore.dev>
+In-Reply-To: <224877.rc1159034081@nixpkgs.nixlore.dev>
+References: <224877@nixpkgs.nixlore.dev> <224877.rc1159034081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224880/commits/87880509322e0b4e46598a34e59b4902dd6fbdf5
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224877#discussion_r1159043558
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #224862
----
- pkgs/tools/security/iaito/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -25,13 +25,11 @@
+> [...]
+>    src = fetchurl {
+> -    name = "${pname}-src-${version}.tar.gz";
+> -    # see https://codeberg.org/forgejo/forgejo/releases
+> -    url = "https://codeberg.org/attachments/2bf497db-fa91-4260-9c98-5c791b6b397c";
+> -    hash = "sha256-neDIT+V3qHR8xgP4iy4TJQ6PCWO3svpSA7FLCacQSMI=";
+> +    url = "https://codeberg.org/forgejo/forgejo/releases/download/v${version}/forgejo-src-${version}.tar.gz";
+> +    hash = "sha256-u27DDw3JUtVJ2nvkKfaGzpYP8bpRnwc1LUVra8Epkjc=";
+>    };
 
-diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
-index 4e7567d45fda..a33db947ac9f 100644
---- a/pkgs/tools/security/iaito/default.nix
-+++ b/pkgs/tools/security/iaito/default.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iaito";
--  version = "5.8.2";
-+  version = "5.8.4";
- 
-   srcs = [
-     (fetchFromGitHub rec {
-       owner = "radareorg";
-       repo = "iaito";
-       rev = version;
--      hash = "sha256-6Do06u9axqH+DpGASEce8j3iGlrkIZGv50seyazOo1w=";
-+      hash = "sha256-pt2vq+JN+Ccv+9o8s2y87xTVeQp2WJ0UfKdoWGsBkUI=";
-       name = repo;
-     })
-     (fetchFromGitHub rec {
+Ideally, we would build the frontend from source. This could be done using `buildNpmPackage`, but should probably happen outside a regular update.
