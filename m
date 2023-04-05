@@ -1,17 +1,19 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay: fix xcb plugin issue
-Date: Tue, 04 Apr 2023 19:51:03 +0000
-Message-ID: <220767.c1496510767@nixpkgs.nixlore.dev>
-In-Reply-To: <220767@nixpkgs.nixlore.dev>
-References: <220767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.8.1 -> 1.9.0
+Date: Wed, 05 Apr 2023 00:36:52 +0000
+Message-ID: <220974.c1496770946@nixpkgs.nixlore.dev>
+In-Reply-To: <220974@nixpkgs.nixlore.dev>
+References: <220974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220767#issuecomment-1496510767
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220974#issuecomment-1496770946
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that the error you're running into is wayland-specific, and syncplay launches fine without this on X.
+Result of `nixpkgs-review pr 220974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Now I'm confused, because I'm running into this on an Xorg session with `bspwm`... but if it solves something for others, I guess that works too!
+  1 package built:
+
+- jellyfin-media-player
