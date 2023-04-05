@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 12.1.0 -> 12.1.5
-Date: Wed, 05 Apr 2023 22:10:33 +0000
-Message-ID: <224379.c1498223423@nixpkgs.nixlore.dev>
-In-Reply-To: <224379@nixpkgs.nixlore.dev>
-References: <224379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evcc: 0.114.1 -> 0.115.0; enumer: 1.5.7 -> 1.5.8
+Date: Wed, 05 Apr 2023 22:11:46 +0000
+Message-ID: <224363.rc1159075242@nixpkgs.nixlore.dev>
+In-Reply-To: <224363.rc1159072465@nixpkgs.nixlore.dev>
+References: <224363@nixpkgs.nixlore.dev> <224363.rc1159072465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224379#issuecomment-1498223423
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224363#discussion_r1159075242
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guessing there isn't much hope for the stable branch given the breadth of changes in https://github.com/gravitational/teleport/pull/23864 and that stable release backports don't appear to be a thing upstream.
+> diff --git a/pkgs/tools/misc/enumer/default.nix b/pkgs/tools/misc/enumer/default.nix
+> @@ -6,16 +6,16 @@
+> [...]
+>      repo = "enumer";
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-2fVWrrWOiCtg7I3Lul2PgQ2u/qDEDioPSB61Tp0rfEo=";
+> +    hash = "sha256-+YTsXYWVmJ32V/Eptip3WAiqIYv+6nqbdph0K2XzLdc=";
+>    };
+>  
+> -  vendorSha256 = "sha256-BmFv0ytRnjaB7z7Gb+38Fw2ObagnaFMnMhlejhaGxsk=";
+> +  vendorSha256 = "sha256-+dCitvPz2JUbybXVJxUOo1N6+SUPCSjlacL8bTSlb7w=";
+
+Thanks.
