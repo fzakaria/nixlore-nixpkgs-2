@@ -1,29 +1,42 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Wed, 05 Apr 2023 22:33:42 +0000
-Message-ID: <224881.rc1159089090@nixpkgs.nixlore.dev>
-In-Reply-To: <224881.patch.3329340b9c57@nixpkgs.nixlore.dev>
-References: <224881@nixpkgs.nixlore.dev> <224881.patch.3329340b9c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grafana: fix assertions leaking into YAML
+Date: Wed, 05 Apr 2023 22:39:09 +0000
+Message-ID: <224891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224881#discussion_r1159089090
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224891
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-> @@ -0,0 +1,330 @@
-> [...]
-> +        else if boolSetting "bind-interfaces" then "bind"
-> +        else "all";
-> +      DNSSEC = boolSetting "dnssec";
-> +      DNS_BOGUS_PRIV = boolSetting "bogus-priv";
-> +      DNS_FQDN_REQUIRED = boolSetting "domain-needed";
-> +      QUERY_LOGGING = boolSetting "log-queries";
-> +      TEMPERATUREUNIT = uiConfig.temperatureUnit;
-> +      WEBTHEME = uiConfig.theme;
+This commit deletes the assertions that were added in 4ec456b. Those assertions weren't even working to begin with, and they also cause assertions leak into the generated YAML.
 
-These two settings come from the pihole-admin module. It's a bit dodgy that this single config file is shared between the two.
+###### Description of changes
 
-I think patching pihole-admin to use a separate config file will be difficult, since it accesses both its own and pihole-ftl's settings here.
+Fixes #224623 and #211060
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224891
+base-commit: 6057bb42d15bb23822883790933909ebea4d13ce
