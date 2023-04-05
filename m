@@ -1,75 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_076/100]_glib:_2.75.4_=E2=86=92_2.76.0?=
-Date: Wed, 05 Apr 2023 11:14:00 +0000
-Message-ID: <224806.patch.703500d5fd66@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_gnome.zenity:_3.90.0_=E2=86=92_3.91.0?=
+Date: Wed, 05 Apr 2023 11:14:01 +0000
+Message-ID: <224806.patch.3863e0ff0df7@nixpkgs.nixlore.dev>
 In-Reply-To: <224806@nixpkgs.nixlore.dev>
 References: <224806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/703500d5fd6667680a08a90acb0d9168aae0aad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806/commits/3863e0ff0df7dab228716be01301cb3bf556e399
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib/-/compare/2.75.4...2.76.0
+https://gitlab.gnome.org/GNOME/zenity/-/compare/3.90.0...3.91.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/glib/default.nix | 26 ++-------------------
- 1 file changed, 2 insertions(+), 24 deletions(-)
+ pkgs/desktops/gnome/core/zenity/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index acd67bb136a6..3c97e542f9be 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -3,7 +3,6 @@
- , stdenv
- , fetchurl
- , fetchpatch2
--, fetchpatch
- , gettext
- , meson
- , ninja
-@@ -57,11 +56,11 @@ in
+diff --git a/pkgs/desktops/gnome/core/zenity/default.nix b/pkgs/desktops/gnome/core/zenity/default.nix
+index 8539b21b3540..b5968f92f3d7 100644
+--- a/pkgs/desktops/gnome/core/zenity/default.nix
++++ b/pkgs/desktops/gnome/core/zenity/default.nix
+@@ -15,11 +15,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
--  version = "2.75.4";
-+  version = "2.76.0";
+ stdenv.mkDerivation rec {
+   pname = "zenity";
+-  version = "3.90.0";
++  version = "3.91.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
--    sha256 = "Fs4ku488DqO9vak3wJC5O7i1rS1Bfl5eQsFKpM9ratE=";
-+    sha256 = "Ulu3A7gHFC4a7lzPIiw0ToBkshwMRWd+9ZTlh4dMZ5c=";
+     url = "mirror://gnome/sources/zenity/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "XsvlcxBVqYfiDB+vBQdfECLd4wenLp0UUiRA1IHWhtA=";
++    sha256 = "N2GeCYAwgXj9vPaDItmaB7MzbBwLuY7ysyycsQkCI5k=";
    };
  
-   patches = lib.optionals stdenv.isDarwin [
-@@ -110,27 +109,6 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.gnome.org/GNOME/glib/-/commit/cc7f2f81cc59751fcc689731dcd60af5da5723ba.patch";
-       hash = "sha256-8y+rl17buxazMK9Oj28CasC9AyRwt700knyCL1jDIJ0=";
-     })
--
--    # Fix copying files on btrfs.
--    # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/3309
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/406143b072ec92c2810f93441f037793215b04d9.patch";
--      hash = "sha256-s2OZZWNgf+gp9TwhLR2nOL9OgV9jUyBrJN8FR8zcE1I=";
--    })
--
--    # Fix GJS tests.
--    # https://gitlab.gnome.org/GNOME/glib/-/issues/2932
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/4e62e55d6d0109012869a589eae2371e836e9cb3.patch";
--      hash = "sha256-BadhneyDTINPMkNZ+Z/sqUtuHXipHE5gbXLki7dFmmA=";
--    })
--
--    # Fix g_file_info_get_is_backup.
--    # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/3311
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/448a163bee9906ba3937ea8cdb4a08afeb6f9dc3.patch";
--      hash = "sha256-YXMcmY4RnV9wUkM6Lrcu8o71ir+k2p385rb52wogHQc=";
--    })
-   ];
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
+   nativeBuildInputs = [
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Tool to display dialogs from the commandline and shell scripts";
+     homepage = "https://wiki.gnome.org/Projects/Zenity";
++    license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+   };
