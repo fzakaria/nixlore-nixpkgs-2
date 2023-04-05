@@ -1,15 +1,30 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: support multiple targets
-Date: Wed, 05 Apr 2023 10:40:42 +0000
-Message-ID: <224756.merged.1680691242@nixpkgs.nixlore.dev>
-In-Reply-To: <224756@nixpkgs.nixlore.dev>
-References: <224756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bilibili: init at 1.9.2-1
+Date: Wed, 05 Apr 2023 10:50:35 +0000
+Message-ID: <224794.rc1158350509@nixpkgs.nixlore.dev>
+In-Reply-To: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
+References: <224794@nixpkgs.nixlore.dev> <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224756
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794#discussion_r1158350509
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eff0472ab6cb8429f7925408758be775b1ff6a27.
+> diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      --add-flags "$out/opt/app.asar"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "bilibili client in linux, based on electron";
+> +    homepage = "https://github.com/msojocs/bilibili-linux";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ jedsek ];
+
+```suggestion
+    maintainers = with maintainers; [ jedsek ];
+    platforms = platforms.unix;
+```
