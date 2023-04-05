@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apng2gif, gif2apng, apngopt: init
-Date: Wed, 05 Apr 2023 23:22:50 +0000
-Message-ID: <223931.rc1159118959@nixpkgs.nixlore.dev>
-In-Reply-To: <223931.patch.0c77de452ccc@nixpkgs.nixlore.dev>
-References: <223931@nixpkgs.nixlore.dev> <223931.patch.0c77de452ccc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-skk: init at 5.0.15
+Date: Wed, 05 Apr 2023 23:44:20 +0000
+Message-ID: <223819.rc1159136124@nixpkgs.nixlore.dev>
+In-Reply-To: <223819.rc1157935599@nixpkgs.nixlore.dev>
+References: <223819@nixpkgs.nixlore.dev> <223819.rc1157935599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223931#discussion_r1159118959
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223819#discussion_r1159136124
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/gif2apng/default.nix b/pkgs/tools/graphics/gif2apng/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +    url = "mirror://sourceforge/gif2apng/gif2apng-${version}-src.zip";
-> +    stripRoot = false;
-> +    hash = "sha256-rt1Vp4hjeFAVWJOU04BdU2YvBwECe9Q1c7EpNpIN+uE=";
-> +  };
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://sources.debian.org/data/main/g/gif2apng/1.9%2Bsrconly-3%2Bdeb11u1/debian/patches/10-7z.patch";
+> +, pkg-config
+> +, cmake
+> +, extra-cmake-modules
+> +, gettext
+> +, fcitx5
+> +, fcitx5-qt
+> +, libskk
+> +, qtbase
 
-I think those links are not save to use because they disappear when new versions are released
+Fixed.
+
+It seems we have to add `fcitx5-qt` in https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/qt6-packages.nix before build `fcitx5-skk` with Qt6.
