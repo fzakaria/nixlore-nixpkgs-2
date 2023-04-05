@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Wed, 05 Apr 2023 21:34:48 +0000
-Message-ID: <222273.rc1159045723@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.patch.632cff6fcef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
+Date: Wed, 05 Apr 2023 22:46:04 +0000
+Message-ID: <222254.c1498249692@nixpkgs.nixlore.dev>
+In-Reply-To: <222254@nixpkgs.nixlore.dev>
+References: <222254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1159045723
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498249692
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -0,0 +1,253 @@
-> [...]
-> +in
-> +buildPythonPackage {
-> +  inherit pname version;
-> +
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openai";
+So I actually decided to try and test it, but it seems trying to use the dbus backend fails with `ModuleNotFoundError: No module named 'gi'` and trying to use the filesystem backend expects `gnome-shell` and `gsettings` in PATH
 
-I only now realize, that upstream is actually using a fork of triton, when building for ROCM: https://github.com/openai/triton/issues/46#issuecomment-1497666398
+Perhaps this needs `pygobject3` in `propagatedBuildInputs`? That seems to take care of most of that
