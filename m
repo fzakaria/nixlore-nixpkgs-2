@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Wed, 05 Apr 2023 22:58:12 +0000
-Message-ID: <222254.c1498257672@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2023 22:59:25 +0000
+Message-ID: <222254.c1498259186@nixpkgs.nixlore.dev>
 In-Reply-To: <222254@nixpkgs.nixlore.dev>
 References: <222254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498257672
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498259186
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the source code, it only uses Gio from gobject and that's just to handle DBus
+> Looking at the source code, it only uses Gio from gobject and that's just to handle DBus
+
+So you think that the pygobject3 will fix this? Still waiting on my virtual machine to install.
