@@ -1,87 +1,42 @@
-From: "Jedsek" <jedsek@qq.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bilibili: init at 1.9.2-1
-Date: Wed, 05 Apr 2023 09:00:36 +0000
-Message-ID: <224794.patch.c5a3aeba6fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <224794@nixpkgs.nixlore.dev>
-References: <224794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libplacebo: 4.208.0 -> 5.264.1
+Date: Wed, 05 Apr 2023 09:02:41 +0000
+Message-ID: <224795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224794/commits/c5a3aeba6fe5bd254334aa3119902d7c2487b110
-X-GitHub-Login: Jedsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224795
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/bilibili/default.nix | 48 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/video/bilibili/default.nix
+Diff: https://code.videolan.org/videolan/libplacebo/-/compare/v4.208.0...v5.264.1
 
-diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
-new file mode 100644
-index 000000000000..c7c2b6faa7a2
---- /dev/null
-+++ b/pkgs/applications/video/bilibili/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, electron
-+, makeWrapper
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bilibili";
-+  version = "1.9.2-1";
-+  src = fetchurl {
-+    url = "https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_amd64.deb";
-+    hash = "sha256-y3dUBImvcIG89m82RaIOa0cxJXIAIGa+n3FJkASacaY=";
-+  };
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    ar x $src
-+    tar xf data.tar.xz
-+
-+    runHook postUnpack
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -r usr/share $out/share
-+    sed -i "s|Exec=.*|Exec=$out/bin/bilibili|" $out/share/applications/*.desktop
-+    cp -r opt/apps/io.github.msojocs.bilibili/files/bin/app $out/opt
-+    makeWrapper ${electron}/bin/electron $out/bin/bilibili \
-+      --argv0 "bilibili" \
-+      --add-flags "$out/opt/app.asar"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Electron-based bilibili desktop client";
-+    homepage = "https://github.com/msojocs/bilibili-linux";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jedsek ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ccad6f3ac12..c450a5ce498e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3802,6 +3802,8 @@ with pkgs;
- 
-   biliass = with python3.pkgs; toPythonApplication biliass;
- 
-+  bilibili = callPackage ../applications/video/bilibili { };
-+
-   bindfs = callPackage ../tools/filesystems/bindfs { };
- 
-   binwalk = with python3Packages; toPythonApplication binwalk;
+Changelog: https://code.videolan.org/videolan/libplacebo/-/tags/v5.264.1
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224795
+base-commit: 8913e46b4e370d38036d3b729656cab076c07173
