@@ -1,31 +1,17 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wv: set enableParallelBuilding=true
-Date: Thu, 06 Apr 2023 02:39:19 +0000
-Message-ID: <224932.patch.c556c242bbf7@nixpkgs.nixlore.dev>
-In-Reply-To: <224932@nixpkgs.nixlore.dev>
-References: <224932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gmime/3.x: fix cross compilation
+Date: Thu, 06 Apr 2023 02:43:04 +0000
+Message-ID: <224933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224932/commits/c556c242bbf767667edbca22630f0f2c107a6bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224933
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks to Void Linux for the trick that makes this work.  Their workaround can be found in [48ce73c6cca6bfbade802f513a7b19d4e18ed583](https://github.com/void-linux/void-packages/commit/48ce73c6cca6bfbade802f513a7b19d4e18ed583).
 
-diff --git a/pkgs/tools/misc/wv/default.nix b/pkgs/tools/misc/wv/default.nix
-index 3b581f8ea154..ed1b39b38df4 100644
---- a/pkgs/tools/misc/wv/default.nix
-+++ b/pkgs/tools/misc/wv/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
-+  enableParallelBuilding = true;
-+
-   # autoreconfHook fails hard if these two files do not exist
-   postPatch = ''
-     touch AUTHORS ChangeLog
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224933
+base-commit: 0e4477c9137032b7c195dbc280bed02b8e5ec54a
