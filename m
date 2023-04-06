@@ -1,15 +1,15 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildBazelPackage: fix difference between linux and darwin deps
-Date: Thu, 06 Apr 2023 00:51:17 +0000
-Message-ID: <224917.c1498347049@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 00:51:25 +0000
+Message-ID: <224917.c1498347115@nixpkgs.nixlore.dev>
 In-Reply-To: <224917@nixpkgs.nixlore.dev>
 References: <224917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224917#issuecomment-1498347049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224917#issuecomment-1498347115
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build envoy
+@ofborg build verible
