@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vscode-extensions.devsense.phptools-vscode: init at 1.33.12924
-Date: Thu, 06 Apr 2023 17:43:14 +0000
-Message-ID: <225025.patch.ec5d68c93a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode-extensions.devsense.profiler-php-vscode: init at 1.33.12924
+Date: Thu, 06 Apr 2023 17:43:15 +0000
+Message-ID: <225025.patch.0d7295ade22f@nixpkgs.nixlore.dev>
 In-Reply-To: <225025@nixpkgs.nixlore.dev>
 References: <225025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225025/commits/ec5d68c93a83bb26b60dd396dd22a66707b1cba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225025/commits/0d7295ade22f125bfd5e40687e665bb664a7cfb9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1a8e31380c39..625ad0b733d9 100644
+index 625ad0b733d9..ea64eeacfdc6 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -815,6 +815,23 @@ let
+@@ -832,6 +832,23 @@ let
          };
        };
  
-+      devsense.phptools-vscode = buildVscodeMarketplaceExtension {
++      devsense.profiler-php-vscode = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          name = "phptools-vscode";
++          name = "profiler-php-vscode";
 +          publisher = "devsense";
 +          version = "1.33.12924";
-+          sha256 = "sha256-ImaGkIe+MTO/utfVh3Giu0+jTSN0mmhgg6LvOod1suE=";
++          sha256 = "sha256-6+spMS+oypq8KFW5vsoy0Cmn7RD5L1JQnHSyJAvYhTk=";
 +        };
 +        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/DEVSENSE.phptools-vscode/changelog";
-+          description = "A visual studio code extension for full development integration for the PHP language.";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DEVSENSE.phptools-vscode";
++          changelog = "https://marketplace.visualstudio.com/items/DEVSENSE.profiler-php-vscode/changelog";
++          description = "A visual studio code extension for PHP and XDebug profiling and inspecting.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DEVSENSE.profiler-php-vscode";
 +          homepage = "https://github.com/DEVSENSE/phptools-docs";
 +          license = lib.licenses.asl20;
 +          maintainers = [ lib.maintainers.drupol ];
