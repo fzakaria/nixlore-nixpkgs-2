@@ -1,42 +1,31 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: =?utf-8?q?Lennart_M=C3=BChlenmeier?= <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/rl-2305: add highlight for Budgie DE
-Date: Thu, 06 Apr 2023 22:22:20 +0000
-Message-ID: <225061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/rl-2305: add highlight for Budgie DE
+Date: Thu, 06 Apr 2023 22:22:21 +0000
+Message-ID: <225061.patch.8518c86f67b1@nixpkgs.nixlore.dev>
+In-Reply-To: <225061@nixpkgs.nixlore.dev>
+References: <225061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225061/commits/8518c86f67b15220147746e863eeeb0120a431a2
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a highlight in the Release Notes of the upcoming 23.05 release for Budgie desktop environment, as proposed by @RaitoBezarius.
-
-We would be hotlinking to one screenshot of the DE, hosted on GitHub. I gladly appreciate feedback on that proposal. Adding screenshots should be helpful, especially for new users of NixOS.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225061
-base-commit: 0cca0c5d18ba7313fad961c9d2c0f39addea3c61
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index b4557312166e..bf3d92c26f6c 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -24,6 +24,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `libxcrypt`, the library providing the `crypt(3)` password hashing function, is now built without support for algorithms not flagged [`strong`](https://github.com/besser82/libxcrypt/blob/v4.4.33/lib/hashes.conf#L48). This affects the availability of password hashing algorithms used for system login (`login(1)`, `passwd(1)`), but also Apache2 Basic-Auth, Samba, OpenLDAP, Dovecot, and [many other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20libxcrypt&type=code).
+ 
++- Added the [Budgie Desktop](https://github.com/BuddiesOfBudgie/budgie-desktop) environment. It can be enabled through services.xserver.desktopManager.budgie.enable. Take a look at the [project's repository for screenshots](https://github.com/BuddiesOfBudgie/budgie-desktop/blob/fcd9d971239b6960bb48d4ad264bdffe0fd803f0/.github/screenshots/MainDesktop.jpg).
++
+ ## New Services {#sec-release-23.05-new-services}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
