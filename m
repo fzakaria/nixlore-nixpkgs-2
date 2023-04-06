@@ -1,21 +1,17 @@
-From: "Zaedus" <Zaedus@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snobol4: init at 2.3.1
-Date: Thu, 06 Apr 2023 20:10:11 +0000
-Message-ID: <225028.c1499558079@nixpkgs.nixlore.dev>
-In-Reply-To: <225028@nixpkgs.nixlore.dev>
-References: <225028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bind:_replace_hard-coded_`allow-query`_zone_set?= =?utf-8?q?ting_with_a_real_zone_=E2=80=A6?=
+Date: Thu, 06 Apr 2023 20:10:17 +0000
+Message-ID: <224776.c1499558149@nixpkgs.nixlore.dev>
+In-Reply-To: <224776@nixpkgs.nixlore.dev>
+References: <224776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225028#issuecomment-1499558079
-X-GitHub-Login: Zaedus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224776#issuecomment-1499558149
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks @peti and @yu-re-ka!
 
-  3 packages failed to build:
-
-- snobol4
-- snobol4.doc
-- snobol4.man
+Anyone care to hit the button?
