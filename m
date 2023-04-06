@@ -1,68 +1,53 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] xorg.xdm: fix build w/glibc-2.36
-Date: Thu, 06 Apr 2023 19:45:00 +0000
-Message-ID: <225035.patch.7046f09fe464@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] gccgo6: fix build w/glibc-2.36
+Date: Thu, 06 Apr 2023 19:45:01 +0000
+Message-ID: <225035.patch.89fda21faecc@nixpkgs.nixlore.dev>
 In-Reply-To: <225035@nixpkgs.nixlore.dev>
 References: <225035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/7046f09fe464d6959209793e48d987635f4da156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/89fda21faeccce95f523e3b1c20327a137c83014
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/193323749
+Failing Hydra build: https://hydra.nixos.org/build/193810432
 ---
- pkgs/servers/x11/xorg/overrides.nix           |  1 +
- .../x11/xorg/xdm-fix-header-inclusion.patch   | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/servers/x11/xorg/xdm-fix-header-inclusion.patch
+ pkgs/development/compilers/gcc/6/default.nix       |  1 +
+ .../gcc/6/gogcc-workaround-glibc-2.36.patch        | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 7438f35e74b3..fe572da71565 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -164,6 +164,7 @@ self: super:
-   });
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index cd45ac0354a0..1c0f727cbb98 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -78,6 +78,7 @@ let majorVersion = "6";
+       ++ optional langAda ./gnat-glibc234.patch
+       ++ optional langFortran ../gfortran-driving.patch
+       ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
++      ++ optional langGo ./gogcc-workaround-glibc-2.36.patch
  
-   xdm = super.xdm.overrideAttrs (attrs: {
-+    patches = (attrs.patches or []) ++ [ ./xdm-fix-header-inclusion.patch ];
-     buildInputs = attrs.buildInputs ++ [ libxcrypt ];
-     configureFlags = attrs.configureFlags or [] ++ [
-       "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
-diff --git a/pkgs/servers/x11/xorg/xdm-fix-header-inclusion.patch b/pkgs/servers/x11/xorg/xdm-fix-header-inclusion.patch
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+       ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
+diff --git a/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch b/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
 new file mode 100644
-index 000000000000..7bde988aefd1
+index 000000000000..bc11f990e5e9
 --- /dev/null
-+++ b/pkgs/servers/x11/xorg/xdm-fix-header-inclusion.patch
-@@ -0,0 +1,29 @@
-+On glibc-2.36 this fails with
-+
-+    genauth.c:45:12: fatal error: bsd/stdlib.h: No such file or directory
-+       45 | #  include <bsd/stdlib.h>
-+          |            ^~~~~~~~~~~~~~
-+
-+This is because the file will be included if HAVE_ARC4RANDOM is true and `__linux__` is set.
-+However, this is wrong: arc4random is now defined in glibc-2.36 and thus stdlib.h must be included
-+even though HAVE_ARC4RANDOM is true.
-+
-+diff --git a/xdm/genauth.c b/xdm/genauth.c
-+index cd2ad61..74d0ae1 100644
-+--- a/xdm/genauth.c
-++++ b/xdm/genauth.c
-+@@ -40,13 +40,7 @@ from The Open Group.
-+ 
-+ #include <errno.h>
-+ 
-+-#ifdef HAVE_ARC4RANDOM
-+-# ifdef __linux__
-+-#  include <bsd/stdlib.h>
-+-# else
-+-#  include <stdlib.h>
-+-# endif
++++ b/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
+@@ -0,0 +1,14 @@
++diff --git a/libgo/mksysinfo.sh b/libgo/mksysinfo.sh
++index dd456e907..24e607c7b 100755
++--- a/libgo/mksysinfo.sh
+++++ b/libgo/mksysinfo.sh
++@@ -148,9 +148,6 @@ cat > sysinfo.c <<EOF
++ #if defined(HAVE_LINUX_ETHER_H)
++ #include <linux/ether.h>
++ #endif
++-#if defined(HAVE_LINUX_FS_H)
++-#include <linux/fs.h>
 +-#endif
-++#include <stdlib.h>
-+ 
-+ #include <time.h>
-+ #define Time_t time_t
++ #if defined(HAVE_LINUX_REBOOT_H)
++ #include <linux/reboot.h>
++ #endif
