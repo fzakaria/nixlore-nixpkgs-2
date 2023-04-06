@@ -1,41 +1,36 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] llvmPackages_16.libcxxabi: apply wasm.patch unconditionally
-Date: Thu, 06 Apr 2023 14:19:17 +0000
-Message-ID: <225000.patch.eb2764d64d40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] llvmPackages_16.libcxx: apply wasm.patch from libcxxabi
+Date: Thu, 06 Apr 2023 14:19:18 +0000
+Message-ID: <225000.patch.5e0ab54e7147@nixpkgs.nixlore.dev>
 In-Reply-To: <225000@nixpkgs.nixlore.dev>
 References: <225000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225000/commits/eb2764d64d404c6bfd32c354dcd73496cb70cfc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225000/commits/5e0ab54e714715e9dd803bf048677536b2421ea1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will catch issue like the one that was present: Since we did not
-make ../llvm writeable, the patch wouldn't apply.
+Seems like sometime between LLVM 12 and 16 the platform check sneaked
+into libcxx as well.
 ---
- pkgs/development/compilers/llvm/16/libcxxabi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/16/libcxx/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-index cb5fa44f0700..b90698c6b9a5 100644
---- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-@@ -28,13 +28,13 @@ stdenv.mkDerivation rec {
- 
-   postUnpack = lib.optionalString stdenv.isDarwin ''
-     export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d llvm -i ${./wasm.patch}
-   '';
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+index 94374c8a312d..420e7d91f288 100644
+--- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+@@ -41,8 +41,10 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
  
    prePatch = ''
--    cd ../${pname}
+-    cd ../${basename}
 +    cd ../
      chmod -R u+w .
-+    cd ${pname}
-+    patch -p1 -d ../llvm -i ${./wasm.patch}
++    cd ${basename}
++    patch -d ../llvm -p1 -i "${../libcxxabi/wasm.patch}"
    '';
  
    patches = [
