@@ -1,27 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] deepin(core part2): init at 20.8
-Date: Thu, 06 Apr 2023 08:38:05 +0000
-Message-ID: <224016.rc1159470220@nixpkgs.nixlore.dev>
-In-Reply-To: <224016.rc1159109714@nixpkgs.nixlore.dev>
-References: <224016@nixpkgs.nixlore.dev> <224016.rc1159109714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyrosimple: init at 2.7.0
+Date: Thu, 06 Apr 2023 09:53:43 +0000
+Message-ID: <223712.rc1159565557@nixpkgs.nixlore.dev>
+In-Reply-To: <223712.patch.7432b75233b0@nixpkgs.nixlore.dev>
+References: <223712@nixpkgs.nixlore.dev> <223712.patch.7432b75233b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016#discussion_r1159470220
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223712#discussion_r1159565557
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/core/dde-app-services/default.nix b/pkgs/desktops/deepin/core/dde-app-services/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/applications/networking/p2p/pyrosimple/default.nix b/pkgs/applications/networking/p2p/pyrosimple/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  cmakeFlags = [
-> +    "-DDVERSION=${version}"
-> +    "-DDSG_DATA_DIR=/run/current-system/sw/share/dsg"
-> +  ];
+> +  };
 > +
-> +  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
-> +  qtWrapperArgs = [
-> +    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
+> +  meta = with lib; {
+> +    homepage = "https://kannibalox.github.io/pyrosimple/";
+> +    description = "A rTorrent client and Python 3 fork of the pyrocore tools";
+> +    license = licenses.gpl3Plus;
+> +    changelog = "https://github.com/kannibalox/pyrosimple/blob/v${version}/CHANGELOG.md";
+> +    platforms   = platforms.all;
 
-The situation is strange，in dde-dock/dde-control-center/dde-launcher individual icons will render incorrectly if qt5integration is not `--prefix`，even librsvg is installed
+`inotify` only works on linux, should this be platforms.linux or does it work without inotify on other plaforms?
