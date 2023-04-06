@@ -1,26 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] default-crate-overrides.nix: prevent `git fetch`
-Date: Thu, 06 Apr 2023 20:12:46 +0000
-Message-ID: <224893.rc1160207810@nixpkgs.nixlore.dev>
-In-Reply-To: <224893.rc1159105834@nixpkgs.nixlore.dev>
-References: <224893@nixpkgs.nixlore.dev> <224893.rc1159105834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] WIP: python3Packages.openai-triton: make cudaSupport optional
+Date: Thu, 06 Apr 2023 20:14:09 +0000
+Message-ID: <224898.rc1160210181@nixpkgs.nixlore.dev>
+In-Reply-To: <224898.rc1160204792@nixpkgs.nixlore.dev>
+References: <224898@nixpkgs.nixlore.dev> <224898.rc1160204792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224893#discussion_r1160207810
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224898#discussion_r1160210181
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-> @@ -86,6 +86,13 @@ in
->    evdev-sys = attrs: {
->      nativeBuildInputs = [ pkg-config ];
->      buildInputs = [ libevdev ];
-> +
-> +    # upstream has a separate and totally unnecessary codepath for
-> +    # host!=target which does things like fetching git repositories
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -5,7 +5,9 @@
+>  , fetchFromGitHub
+>  , addOpenGLRunpath
+>  , cmake
+> +, config
+>  , cudaPackages ? { }
+> +, cudaSupport ? config.cudaSupport or false
 
-It works!
-
-Nice idea, @figsoda.
+Oh, so `config` already supports options?!!
