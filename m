@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] qt6: 6.4.3 -> 6.5.0
-Date: Thu, 06 Apr 2023 14:17:37 +0000
-Message-ID: <224469.c1499140235@nixpkgs.nixlore.dev>
-In-Reply-To: <224469@nixpkgs.nixlore.dev>
-References: <224469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib.formats: consistent comment support
+Date: Thu, 06 Apr 2023 14:26:25 +0000
+Message-ID: <224456.rc1159875031@nixpkgs.nixlore.dev>
+In-Reply-To: <224456.patch.3a7967dfa1f4@nixpkgs.nixlore.dev>
+References: <224456@nixpkgs.nixlore.dev> <224456.patch.3a7967dfa1f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1499140235
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224456#discussion_r1159875031
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  It could be that it’s part of another and that’s just what I’m missing to bring in.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -34,7 +39,7 @@ rec {
+>    inherit (import ./formats/java-properties/default.nix { inherit lib pkgs; })
+>      javaProperties;
+>  
+> -  json = {}: {
+> +  json = { ... }: {
 
-Part of `qtdeclarative`
+Why is `...` added to all the formatters? As far as I can see this is not needed
