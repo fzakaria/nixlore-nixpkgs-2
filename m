@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jfrog-cli: 2.35.0 -> 2.36.0
-Date: Thu, 06 Apr 2023 17:18:51 +0000
-Message-ID: <225021.patch.3ba8d2c464fe@nixpkgs.nixlore.dev>
-In-Reply-To: <225021@nixpkgs.nixlore.dev>
-References: <225021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] pipewire: 0.3.67 -> 0.3.68
+Date: Thu, 06 Apr 2023 17:20:29 +0000
+Message-ID: <225022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225021/commits/3ba8d2c464fe9d9941d25c0b6e9a74c63eea185b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225022
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jfrog-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/0.3.67...0.3.68
+Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.68
 
-diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
-index 96a812986f03..a3dea2a9a60d 100644
---- a/pkgs/tools/misc/jfrog-cli/default.nix
-+++ b/pkgs/tools/misc/jfrog-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "jfrog-cli";
--  version = "2.35.0";
--  vendorHash = "sha256-vOYfm6V1SyfhT7gX/Nk01hD/Txwh5UXCorzi6Jfl9I8=";
-+  version = "2.36.0";
-+  vendorHash = "sha256-oAekCcPoaruEq7oENhrpRj2K5l+y2/b6IzqtpQSAzk8=";
- 
-   src = fetchFromGitHub {
-     owner = "jfrog";
-     repo = "jfrog-cli";
-     rev = "v${version}";
--    sha256 = "sha256-kaPGVNS+h+kZjG7+GupRxn6ypUfIU4BefPEl6QNA4cE=";
-+    sha256 = "sha256-dyhJuKIUgWalpyM2DASjPsj3tpV9W3Z7AeMlHtWoQrk=";
-   };
- 
-   postInstall = ''
+###### Description of changes
+
+![image](https://user-images.githubusercontent.com/386765/230450931-b9d2cb5a-e28a-4c9d-9951-b6a4fef4b536.png)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225022
+base-commit: 638ad26bf6c7e1163eecc988ad32e7f0e407aca7
