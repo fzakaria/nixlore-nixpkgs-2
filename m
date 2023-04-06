@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python311Packages.aiobiketrax: 0.5.0 -> 1.0.0
-Date: Thu, 06 Apr 2023 02:28:22 +0000
-Message-ID: <224927.patch.2ad18c3c7ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python311Packages.aiooss2: 0.2.5 -> 0.2.6
+Date: Thu, 06 Apr 2023 02:28:23 +0000
+Message-ID: <224927.patch.d154f62fc7e8@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/2ad18c3c7cccc04f7f8180184f0ed7031fe5a2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/d154f62fc7e8406c6fa9a6c849de89b8042930a7
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/basilfx/aiobiketrax/compare/refs/tags/v0.5.0...v1.0.0
+Diff: https://github.com/karajan1001/aiooss2/compare/refs/tags/0.2.5...0.2.6
 
-Changelog: https://github.com/basilfx/aiobiketrax/blob/v1.0.0/CHANGELOG.md
+Changelog: https://github.com/karajan1001/aiooss2/blob/0.2.6/CHANGES.txt
 ---
- pkgs/development/python-modules/aiobiketrax/default.nix | 4 ++--
+ pkgs/development/python-modules/aiooss2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobiketrax/default.nix b/pkgs/development/python-modules/aiobiketrax/default.nix
-index 399f499b380c..ab357dc61856 100644
---- a/pkgs/development/python-modules/aiobiketrax/default.nix
-+++ b/pkgs/development/python-modules/aiobiketrax/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/aiooss2/default.nix b/pkgs/development/python-modules/aiooss2/default.nix
+index e1f5758377e1..03aa8543ffbe 100644
+--- a/pkgs/development/python-modules/aiooss2/default.nix
++++ b/pkgs/development/python-modules/aiooss2/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "aiobiketrax";
--  version = "0.5.0";
-+  version = "1.0.0";
+   pname = "aiooss2";
+-  version = "0.2.5";
++  version = "0.2.6";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "basilfx";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-exxpJJA+JnVuehCnWs/ihk/SSPUqV7ODXZxvbmuHe8U=";
-+    hash = "sha256-lMgD315movmr+u+8BMaqhb1L46Wf0Ak56VAT2jpg1kM=";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "karajan1001";
+     repo = "aiooss2";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-NYr8i5OAYRaRnDkNmnw1IWXnSp7HAovNaSV79xcwyHo=";
++    hash = "sha256-VVfDH9QWF9gBhd2pOjKH5+VdNSvl1q0iauAbo88wNaM=";
    };
  
-   postPatch = ''
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
