@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.lamdera: 1.0.1 -> 1.1.0
-Date: Thu, 06 Apr 2023 13:59:31 +0000
-Message-ID: <224529.c1499109894@nixpkgs.nixlore.dev>
-In-Reply-To: <224529@nixpkgs.nixlore.dev>
-References: <224529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] qt6: 6.4.3 -> 6.5.0
+Date: Thu, 06 Apr 2023 14:17:37 +0000
+Message-ID: <224469.c1499140235@nixpkgs.nixlore.dev>
+In-Reply-To: <224469@nixpkgs.nixlore.dev>
+References: <224469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224529#issuecomment-1499109894
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1499140235
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+>  It could be that it’s part of another and that’s just what I’m missing to bring in.
+
+Part of `qtdeclarative`
