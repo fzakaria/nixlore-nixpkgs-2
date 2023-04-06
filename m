@@ -1,25 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] default-crate-overrides.nix: prevent `git fetch`
-Date: Thu, 06 Apr 2023 20:19:46 +0000
-Message-ID: <224893.rc1160223149@nixpkgs.nixlore.dev>
-In-Reply-To: <224893.patch.579b812b0e03@nixpkgs.nixlore.dev>
-References: <224893@nixpkgs.nixlore.dev> <224893.patch.579b812b0e03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdctl: init at 0.11
+Date: Thu, 06 Apr 2023 20:19:55 +0000
+Message-ID: <225037.rc1160223258@nixpkgs.nixlore.dev>
+In-Reply-To: <225037.rc1160214930@nixpkgs.nixlore.dev>
+References: <225037@nixpkgs.nixlore.dev> <225037.rc1160214930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224893#discussion_r1160223149
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225037#discussion_r1160223258
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-> @@ -85,8 +88,16 @@ in
->    };
->  
->    evdev-sys = attrs: {
-> -    nativeBuildInputs = [ pkg-config ];
-> +    nativeBuildInputs =
-> +      [ pkg-config
-> +        python3 autoconf automake libtool  # used only if HOST!=TARGET
+> diff --git a/pkgs/os-specific/linux/amdctl/default.nix b/pkgs/os-specific/linux/amdctl/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "amdctl";
+> +  version = "0.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kevinlekiller";
+> +    repo = "amdctl";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-2wBk/9aAD7ARMGbcVxk+CzEvUf8U4RS4ZwTCj8cHNNo=";
 
-can this be put behind a `lib.optionals`?
+Done.
