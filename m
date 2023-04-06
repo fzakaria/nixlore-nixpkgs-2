@@ -1,54 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive/bin: remove unnecessary parentheses
-Date: Thu, 06 Apr 2023 19:45:50 +0000
-Message-ID: <225036.patch.353c38092a31@nixpkgs.nixlore.dev>
-In-Reply-To: <225036@nixpkgs.nixlore.dev>
-References: <225036@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] qemu: fix build w/ glibc-2.37
+Date: Thu, 06 Apr 2023 19:45:51 +0000
+Message-ID: <225035.patch.26495c833ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <225035@nixpkgs.nixlore.dev>
+References: <225035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225036/commits/353c38092a3135ef26285d0c5e91c16dda32e4fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/26495c833ffb8d9a72def3a890d15948b99d1872
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested here:
-
-  https://github.com/NixOS/nixpkgs/pull/223303#pullrequestreview-1374897294
-
-These parentheses are unnecessary.  No change to eval.
+Failing Hydra build: https://hydra.nixos.org/build/214419156
+Relevant upstream thread: https://lore.kernel.org/qemu-devel/20230110174901.2580297-1-berrange@redhat.com/
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 0513c5de61bd..59fe64072fd8 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -41,7 +41,7 @@ let
-     '' +
-     # when cross compiling, we must use himktables from PATH
-     # (i.e. from buildPackages.texlive.bin.core.dev)
--    lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))  ''
-+    lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)  ''
-       sed -i 's|\./himktables|himktables|' texk/web2c/Makefile.in
-     ''
- ;
-@@ -85,7 +85,7 @@ core = stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c20a2c53d600..7928181e3db1 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -117,6 +117,15 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
+       revert = true;
+     })
++    # glibc >=2.37 compat, see https://lore.kernel.org/qemu-devel/20230110174901.2580297-1-berrange@redhat.com/
++    (fetchpatch {
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/9f0246539ae84a5e21efd1cc4516fc343f08115a.patch";
++      sha256 = "sha256-1iWOWkLH0WP1Hk23fmrRVdX7YZWUXOvWRMTt8QM93BI=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/6003159ce18faad4e1bc7bf9c85669019cd4950e.patch";
++      sha256 = "sha256-DKGCbR+VDIFLp6FhER78gyJ3Rn1dD47pMtkcIIMd0B8=";
++    })
+   ]
+   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
  
-   nativeBuildInputs = [
-     pkg-config
--  ] ++ lib.optionals (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     # configure: error: tangle was not found but is required when cross-compiling.
-     # dev (himktables) is used when building hitex to generate the additional source file hitables.c
-     texlive.bin.core
-@@ -238,7 +238,7 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
-         else
-           extraConfig=""
-         fi
--  '' + lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
-+  '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-     # results of the tests performed by the configure scripts are
-     # toolchain-dependent, so native components and cross components cannot use
-     # the same cached test results.
