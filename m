@@ -1,47 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-absorb: 0.6.9 -> 0.6.10
-Date: Thu, 06 Apr 2023 21:14:05 +0000
-Message-ID: <225049.patch.6bd07dbee1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <225049@nixpkgs.nixlore.dev>
-References: <225049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsMusl.systemd: update patches
+Date: Thu, 06 Apr 2023 21:17:40 +0000
+Message-ID: <225050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225049/commits/6bd07dbee1d98157529c114200daac625ffd9338
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225050
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tummychow/git-absorb/releases/tag/0.6.10
----
- pkgs/applications/version-management/git-absorb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/git-absorb/default.nix b/pkgs/applications/version-management/git-absorb/default.nix
-index d80e481bd5bf..39e834168c32 100644
---- a/pkgs/applications/version-management/git-absorb/default.nix
-+++ b/pkgs/applications/version-management/git-absorb/default.nix
-@@ -2,20 +2,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-absorb";
--  version = "0.6.9";
-+  version = "0.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "tummychow";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-z02bMJ+KQaLHqIzsdB3BCVzTQ0NRG0ylAfTHYgOxZYk=";
-+    hash = "sha256-lFaiv9bgzu6XVcQuLXWoWsKl0cylfrF5rC0i3qj+zU0=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "sha256-lP0fU2Cirta4WWha7Pgje537u6TbD5oiHLfamfzJtpU=";
-+  cargoHash = "sha256-hksSyVdsGe/Ha3F5orL4W/k2nzFCuMqQjBgsT1jiWLw=";
- 
-   postInstall = ''
-     installManPage Documentation/git-absorb.1
+Also reenables systemd-boot and fixes #196261
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225050
+base-commit: 1a14c8d6b157e2402695db4e5a05bd3f5c90a16c
