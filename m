@@ -1,19 +1,26 @@
-From: "ylecornec" <ylecornec@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: fix difference between linux and darwin deps
-Date: Thu, 06 Apr 2023 08:42:00 +0000
-Message-ID: <224917.r1374349180@nixpkgs.nixlore.dev>
-In-Reply-To: <224917@nixpkgs.nixlore.dev>
-References: <224917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.atdgen:_2.10.0_=E2=86=92_2.11.0?=
+Date: Thu, 06 Apr 2023 08:51:07 +0000
+Message-ID: <224951.c1498709007@nixpkgs.nixlore.dev>
+In-Reply-To: <224951@nixpkgs.nixlore.dev>
+References: <224951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224917#pullrequestreview-1374349180
-X-GitHub-Login: ylecornec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224951#issuecomment-1498709007
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 224951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It looks good to me :+1:
+  8 packages built:
 
-Reviewed-by: ylecornec <ylecornec@users.noreply.github.com>
+- coqPackages.coq-elpi
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.mathcomp-algebra-tactics
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-apery
+- coqPackages.mathcomp-classical
+- coqPackages.trakt
