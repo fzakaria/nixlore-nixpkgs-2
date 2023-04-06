@@ -1,52 +1,41 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apptainer Cannot open pixbuf loader module file
-Date: Thu, 06 Apr 2023 11:35:20 +0000
-Message-ID: <224828.c1498924642@nixpkgs.nixlore.dev>
-In-Reply-To: <224828@nixpkgs.nixlore.dev>
-References: <224828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonmail-bridge: 3.0.21 -> 3.1.0
+Date: Thu, 06 Apr 2023 11:38:41 +0000
+Message-ID: <224985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224828#issuecomment-1498924642
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224985
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solve the problem. It's the XDG_DATA_DIRS environment variable.
+###### Description of changes
 
-After commenting out the above-mentioned file deletion commands, the error message becomes
-```
-Gtk:ERROR:../../../../gtk/gtkiconhelper.c:494:ensure_surface_for_gicon: assertion failed (error == NULL): Failed to load /org/gtk/libgtk/icons/16x16/status/image-missing.png: 无法识别的图像文件格式 (gdk-pixbuf-error-quark, 3)
-```
-which means `Unrecognized image file format`.
+- Update to 3.1.0 https://github.com/ProtonMail/proton-bridge/releases/tag/v3.1.0
+- remove proxyVendor (package is now pure go AFAIU)
 
-After some web searching, I saw some articles mentioning the environment variable XDG_DATA_DIRS, which also appears often in Nixpkgs code and issues.
+###### Things done
 
-https://askubuntu.com/questions/1351607/gtk-warning-could-not-load-a-pixbuf-from-icon-theme
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In POSIX environment following FHS, the XDG_DATA_DIRS is usually set to `/usr/local/share:/usr/share`. But as you might have heard, Nix doesn't follow FHS, so the related variables are set otherwise, and that somewhat affects the guest system inside the container (probably through some configuration files or rc files inside the home directory). This can be verified by running
-
-```sh
-apptainer exec wechat-web-devtools.sif bash -c "echo \$XDG_DATA_DIRS"
-```
-
-Now, enter the shell by
-```sh
-apptainer exec wechat-web-devtools.sif bash
-```
-and
-```console
-Apptainer> XDG_DATA_DIRS=/usr/local/share:/usr/share
-Apptainer> export XDG_DATA_DIRS
-Apptainer> /opt/apps/github.cytle.wechat-web-devtools/files/bin/wechat-devtools
-```
-
-and voilà! A GUI app that can open the file selector without crashing.
-
-So forget about `--bind /nix/store`. Just add
-
-```singularity
-%environment
-    XDG_DATA_DIRS=/usr/local/share:/usr/share
-```
-to the def file, and you're good to go!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224985
+base-commit: 3195efb8c36790b627a4e64e902efe868949d28f
