@@ -1,15 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane-backends: fails to find any scanners
-Date: Thu, 06 Apr 2023 15:46:39 +0000
-Message-ID: <224569.c1499275991@nixpkgs.nixlore.dev>
-In-Reply-To: <224569@nixpkgs.nixlore.dev>
-References: <224569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.13.7 -> 0.13.8
+Date: Thu, 06 Apr 2023 15:51:39 +0000
+Message-ID: <224998.rc1159982240@nixpkgs.nixlore.dev>
+In-Reply-To: <224998.rc1159947031@nixpkgs.nixlore.dev>
+References: <224998@nixpkgs.nixlore.dev> <224998.rc1159947031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224569#issuecomment-1499275991
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224998#discussion_r1159982240
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this issue as well. `scanimage -L` doesn't find anything, but `sane-find-scanner` find it like this: `found possible USB scanner (vendor=0x04a9 [Canon], product=0x174a [MG6100 series]) at libusb:002:002`
+> diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
+> @@ -2,39 +2,47 @@
+> [...]
+> +  ];
+>  
+>    buildNoDefaultFeatures = true;
+>  
+>    # tests require internet access
+>    doCheck = false;
+>  
+> +  ZSTD_SYS_USE_PKG_CONFIG = true;
+
+I put it in a `env = { };` to make adding new env vars easier, I moved it up, but after `buildNoDefaultFeatures` since `buildNoDefaultFeatures` is closer to `buildFlags` IMO, which goes before `env` in [nixpkgs-hammering](https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md), and it also affects `buildInputs`
