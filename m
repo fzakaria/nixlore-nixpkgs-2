@@ -1,46 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.devsense.profiler-php-vscode: init at 1.33.12924
-Date: Thu, 06 Apr 2023 17:43:15 +0000
-Message-ID: <225025.patch.0d7295ade22f@nixpkgs.nixlore.dev>
-In-Reply-To: <225025@nixpkgs.nixlore.dev>
-References: <225025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] geoserver: 2.21.2 -> 2.21.4
+Date: Thu, 06 Apr 2023 17:45:53 +0000
+Message-ID: <225026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225025/commits/0d7295ade22f125bfd5e40687e665bb664a7cfb9
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225026
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 625ad0b733d9..ea64eeacfdc6 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -832,6 +832,23 @@ let
-         };
-       };
- 
-+      devsense.profiler-php-vscode = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "profiler-php-vscode";
-+          publisher = "devsense";
-+          version = "1.33.12924";
-+          sha256 = "sha256-6+spMS+oypq8KFW5vsoy0Cmn7RD5L1JQnHSyJAvYhTk=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/DEVSENSE.profiler-php-vscode/changelog";
-+          description = "A visual studio code extension for PHP and XDebug profiling and inspecting.";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DEVSENSE.profiler-php-vscode";
-+          homepage = "https://github.com/DEVSENSE/phptools-docs";
-+          license = lib.licenses.asl20;
-+          maintainers = [ lib.maintainers.drupol ];
-+        };
-+      };
-+
-       dhall.dhall-lang = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "dhall-lang";
+https://nvd.nist.gov/vuln/detail/CVE-2023-25157
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225026
+base-commit: 9ede5d5b569bb9c5c0e7ed4d89cbc926f9f905d4
