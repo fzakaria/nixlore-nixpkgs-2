@@ -1,23 +1,15 @@
-From: "orthros" <orthros@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upspin: init at unstable-2023-02-05
-Date: Thu, 06 Apr 2023 15:44:52 +0000
-Message-ID: <224850.rc1159975085@nixpkgs.nixlore.dev>
-In-Reply-To: <224850.rc1159246889@nixpkgs.nixlore.dev>
-References: <224850@nixpkgs.nixlore.dev> <224850.rc1159246889@nixpkgs.nixlore.dev>
+Subject: Re: sane-backends: fails to find any scanners
+Date: Thu, 06 Apr 2023 15:46:39 +0000
+Message-ID: <224569.c1499275991@nixpkgs.nixlore.dev>
+In-Reply-To: <224569@nixpkgs.nixlore.dev>
+References: <224569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224850#discussion_r1159975085
-X-GitHub-Login: orthros
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224569#issuecomment-1499275991
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39535,6 +39535,8 @@ with pkgs;
->  
->    go-license-detector = callPackage ../development/tools/misc/go-license-detector { };
->  
-> +  upspin = callPackage ../tools/filesystems/upspin { };
-> +
-
-Done.
+I have this issue as well. `scanimage -L` doesn't find anything, but `sane-find-scanner` find it like this: `found possible USB scanner (vendor=0x04a9 [Canon], product=0x174a [MG6100 series]) at libusb:002:002`
