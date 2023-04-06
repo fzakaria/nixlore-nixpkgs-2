@@ -1,53 +1,28 @@
-From: "mradke" <mradke@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: furtherance breaks on startup
-Date: Thu, 06 Apr 2023 15:26:59 +0000
-Message-ID: <225010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
+Date: Thu, 06 Apr 2023 15:42:40 +0000
+Message-ID: <224804.rc1159972809@nixpkgs.nixlore.dev>
+In-Reply-To: <224804.rc1159837827@nixpkgs.nixlore.dev>
+References: <224804@nixpkgs.nixlore.dev> <224804.rc1159837827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225010
-X-GitHub-Login: mradke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224804#discussion_r1159972809
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to run the furtherance time tracker the application crashes with:
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -23,9 +24,18 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -  cargoSha256 = "sha256-DZICb85B9pWT8bV06FYjS604RdomB5nqtR55R00CT8c=";
+> +  cargoHash = "sha256-7Xfnc91yQiAwAF5fvtiwnELUDb7LJeye3GtXNzYkUo8=";
+> +
+> +  cargoPatches = [
+> +    # resolved in 1.31.2
+> +    (fetchpatch {
+> +      name = "CVE-2023-28446.patch";
+> +      url = "https://github.com/denoland/deno/pull/18108/commits/d2442d27bf5bac5720bdf39341925a8592d5dd71.patch";
 
-```
-thread 'main' panicked at 'Failed to retrieve template child. Please check that it has been bound and has a #[template_child] attribute.', /build/furtherance-1.6.0-vendor.tar.gz/gtk4/src/subclass/widget.rs:1305:17
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run furtherance from the unstable channel: `nix-shell -p furtherance --run "furtherance"`
-
-### Expected behavior
-I expected the application to start.
-
-### Screenshots
-n/a
-
-### Additional context
-This seems to be a problem with multiple gtk-rs applications at the moment. I think this is basically a duplicate of #219216 or #216770 but if I'm understanding it correctly the issue has to be addressed in each application separately.
-
-### Notify maintainers
-
-@CaptainJawZ 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.9, NixOS, 22.11 (Raccoon), 22.11.3535.799d153e4f3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(radke): `""`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-unstable"`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225010
+I know some maintainers who fetch the PR ref, update the patch locally, merge it locally, and push the merged commit to `origin/main`; the GitHub UI shows the PR as merged but the contents from the original PR could vary.
+Sorry for the noise, I know is a very specific workflow.
