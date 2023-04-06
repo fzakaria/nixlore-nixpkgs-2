@@ -1,40 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipa: avoid use of aliases
-Date: Thu, 06 Apr 2023 08:17:34 +0000
-Message-ID: <224967.patch.e6be63bec2f2@nixpkgs.nixlore.dev>
-In-Reply-To: <224967@nixpkgs.nixlore.dev>
-References: <224967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apptainer: 1.1.5 -> 1.1.7, singularity: 3.10.4 -> 3.11.1 and add test image-hello-cowsay
+Date: Thu, 06 Apr 2023 08:19:55 +0000
+Message-ID: <224683.c1498670879@nixpkgs.nixlore.dev>
+In-Reply-To: <224683@nixpkgs.nixlore.dev>
+References: <224683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224967/commits/e6be63bec2f2ae5269a8ef6c67111efcc912f90c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224683#issuecomment-1498670879
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/freeipa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 21.11 is end of life so we can't backport anything to it.
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index c08eb86e6dc1..5e705bda2cbd 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -41,7 +41,7 @@ let
-   pythonInputs = with python3.pkgs; [
-     six
-     python-ldap
--    dns
-+    dnspython
-     netaddr
-     netifaces
-     gssapi
-@@ -52,7 +52,7 @@ let
-     lxml
-     dbus-python
-     cryptography
--    memcached
-+    python-memcached
-     qrcode
-     pyusb
-     yubico
+Time flies.
