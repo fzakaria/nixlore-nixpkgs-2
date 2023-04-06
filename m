@@ -1,27 +1,16 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ronin: init at 2.0.1
-Date: Thu, 06 Apr 2023 01:27:28 +0000
-Message-ID: <224580.rc1159198561@nixpkgs.nixlore.dev>
-In-Reply-To: <224580.patch.91d57a60f40f@nixpkgs.nixlore.dev>
-References: <224580@nixpkgs.nixlore.dev> <224580.patch.91d57a60f40f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.3.0 -> 6.3.1
+Date: Thu, 06 Apr 2023 01:29:03 +0000
+Message-ID: <224918.c1498370701@nixpkgs.nixlore.dev>
+In-Reply-To: <224918@nixpkgs.nixlore.dev>
+References: <224918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224580#discussion_r1159198561
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224918#issuecomment-1498370701
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2590,6 +2590,12 @@
-> [...]
->      ];
->    };
-> +  Ch1keen = {
-> +    email = "gihoong7@gmail.com";
-> +    github = "Ch1keen";
-> +    githubId = 40013212;
-> +    name = "Han Jeongjun";
-> +  };
-
-Please add maintainer in a separate commit.
+~~@ofborg test pantheon~~
+We cannot test stuff on ofborg when it has no enough RAM to build webkitgtk :see_no_evil:
