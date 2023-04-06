@@ -1,15 +1,21 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gnome-extensions-cli
-Date: Thu, 06 Apr 2023 18:40:41 +0000
-Message-ID: <222099.closed.1680806441@nixpkgs.nixlore.dev>
-In-Reply-To: <222099@nixpkgs.nixlore.dev>
-References: <222099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
+Date: Thu, 06 Apr 2023 18:48:44 +0000
+Message-ID: <222266.c1499479224@nixpkgs.nixlore.dev>
+In-Reply-To: <222266@nixpkgs.nixlore.dev>
+References: <222266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#issuecomment-1499479224
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> The latter has working tests, but there are no tags in the repo. I'm not sure which is preferred.
+
+Oof, no tags 😕
+
+I would give working tests slight preference personally, but this really sucks (especially for automated updates where you would have to guess which commits match to which release...)
+
+Maybe we can just have it as an `unstable-yyyy-mm-dd` version too and just package straight from their master branch?
