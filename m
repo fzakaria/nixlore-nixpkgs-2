@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive.bin.core{,-big}: fix cross compilation
-Date: Thu, 06 Apr 2023 19:41:28 +0000
-Message-ID: <223303.rc1160184083@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 19:44:29 +0000
+Message-ID: <223303.rc1160186205@nixpkgs.nixlore.dev>
 In-Reply-To: <223303.rc1159818921@nixpkgs.nixlore.dev>
 References: <223303@nixpkgs.nixlore.dev> <223303.rc1159818921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223303#discussion_r1160184083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223303#discussion_r1160186205
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # (i.e. from buildPackages.texlive.bin.core.dev)
 > +    lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))  ''
 
-I think so.  I can never remember the precedence rules for `!` and `&&`.  I guess it's like my own personal version of dyslexia.  I confess that it is at least part of why I opened https://github.com/NixOS/nixpkgs/pull/220435
+~https://github.com/NixOS/nixpkgs/pull/225035~ https://github.com/NixOS/nixpkgs/pull/225036
