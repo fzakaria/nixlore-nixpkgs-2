@@ -1,27 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Mertzenich" <Mertzenich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 06 Apr 2023 21:13:19 +0000
-Message-ID: <223664.rc1160263413@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.rc1160253845@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.rc1160253845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dra: init at 2022-08-13
+Date: Thu, 06 Apr 2023 21:22:40 +0000
+Message-ID: <224041.c1499645744@nixpkgs.nixlore.dev>
+In-Reply-To: <224041@nixpkgs.nixlore.dev>
+References: <224041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160263413
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224041#issuecomment-1499645744
+X-GitHub-Login: Mertzenich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
-> @@ -1,10 +1,17 @@
-> [...]
->  
-> -overrideCC stdenv (wrapCCWith rec {
-> -  cc = compatibleStdenv.cc.cc;
-> -  libcxx = stdenv.cc.cc.lib;
-> +overrideCC nixpkgsStdenv (wrapCCWith {
-> +  cc = nvccCompatibleStdenv.cc.cc;
-> +
-> +  # This option is for libcxx, but we (ab)use it for gcc's libstdc++. Note that
+> Where is the top-level entry?
 
-(it also "rhymes" with the end of the sentence: "gcc's libstdc++")
+Forgot to add the change, should be rectified. Please let me know if there is anything else I mised.
