@@ -1,27 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
-Date: Thu, 06 Apr 2023 14:42:07 +0000
-Message-ID: <224804.rc1159894560@nixpkgs.nixlore.dev>
-In-Reply-To: <224804.rc1159837827@nixpkgs.nixlore.dev>
-References: <224804@nixpkgs.nixlore.dev> <224804.rc1159837827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: Add @infinisil to pkgs/pkgs-lib
+Date: Thu, 06 Apr 2023 14:45:13 +0000
+Message-ID: <225003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224804#discussion_r1159894560
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225003
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -23,9 +24,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  cargoSha256 = "sha256-DZICb85B9pWT8bV06FYjS604RdomB5nqtR55R00CT8c=";
-> +  cargoHash = "sha256-7Xfnc91yQiAwAF5fvtiwnELUDb7LJeye3GtXNzYkUo8=";
-> +
-> +  cargoPatches = [
-> +    # resolved in 1.31.2
-> +    (fetchpatch {
-> +      name = "CVE-2023-28446.patch";
-> +      url = "https://github.com/denoland/deno/pull/18108/commits/d2442d27bf5bac5720bdf39341925a8592d5dd71.patch";
+###### Description of changes
 
-due to `fetchpatch`'s normalization the output is identical. Not sure it was worth delaying for
+I originally added this directory in https://github.com/NixOS/nixpkgs/pull/75584
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225003
+base-commit: ab73fe13705026cda6997ec6a71ddd6e4dc618cf
