@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tracy: fix build on macos (fixes #223469)
-Date: Thu, 06 Apr 2023 08:14:03 +0000
-Message-ID: <223835.merged.1680768843@nixpkgs.nixlore.dev>
-In-Reply-To: <223835@nixpkgs.nixlore.dev>
-References: <223835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] deepin(core part2): init at 20.8
+Date: Thu, 06 Apr 2023 08:38:05 +0000
+Message-ID: <224016.rc1159470220@nixpkgs.nixlore.dev>
+In-Reply-To: <224016.rc1159109714@nixpkgs.nixlore.dev>
+References: <224016@nixpkgs.nixlore.dev> <224016.rc1159109714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223835
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224016#discussion_r1159470220
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5c42df2a9bdee2814761565b15b54873340e27.
+> diff --git a/pkgs/desktops/deepin/core/dde-app-services/default.nix b/pkgs/desktops/deepin/core/dde-app-services/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  cmakeFlags = [
+> +    "-DDVERSION=${version}"
+> +    "-DDSG_DATA_DIR=/run/current-system/sw/share/dsg"
+> +  ];
+> +
+> +  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
+> +  qtWrapperArgs = [
+> +    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
+
+The situation is strange，in dde-dock/dde-control-center/dde-launcher individual icons will render incorrectly if qt5integration is not `--prefix`，even librsvg is installed
