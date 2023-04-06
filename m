@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orangecms" <orangecms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbspy: 0.16.0 -> 0.17.0
-Date: Thu, 06 Apr 2023 16:53:29 +0000
-Message-ID: <225015.patch.7d574da9c96a@nixpkgs.nixlore.dev>
-In-Reply-To: <225015@nixpkgs.nixlore.dev>
-References: <225015@nixpkgs.nixlore.dev>
+Subject: Build failure: chipsec
+Date: Thu, 06 Apr 2023 16:55:08 +0000
+Message-ID: <225016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225015/commits/7d574da9c96af0c08e6b70d004b9c9d87818939b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225016
+X-GitHub-Login: orangecms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rbspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
-index 0e66f21a5ccb..d54d52e139ef 100644
---- a/pkgs/development/tools/rbspy/default.nix
-+++ b/pkgs/development/tools/rbspy/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbspy";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yM3bE79flvFSZvpkHXhhEh1MJrSSJzqZcX9aVRmz1ew=";
-+    hash = "sha256-NshDX7sbXnmK6k/EDD5thUcNKvSV4bNdJ5N2hNLlsnA=";
-   };
- 
--  cargoHash = "sha256-qvx5zPEIwvh2AIFCGNbVMNIRFtVjSLR9+exbSeQ9oXI=";
-+  cargoHash = "sha256-JzspNL4T28awa/1Uajw0gLM3bYyUBYTjnfCXn9qG7SY=";
-   doCheck = true;
- 
-   # The current implementation of rbspy fails to detect the version of ruby
+Steps to reproduce the behavior:
+1. build *X*
+
+### Build log
+```
+sh: line 1: pahole: command not found
+```
+### Additional context
+
+Building modules with dkms needs pahole:
+https://bugs.archlinux.org/task/69654
+https://bugs.archlinux.org/task/69687
+
+It is a standard tool:
+https://lwn.net/Articles/335942/
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225016
