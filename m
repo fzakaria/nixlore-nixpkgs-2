@@ -1,25 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio: Add Wayland support; format drv
-Date: Thu, 06 Apr 2023 11:04:22 +0000
-Message-ID: <221180.r1374636079@nixpkgs.nixlore.dev>
-In-Reply-To: <221180@nixpkgs.nixlore.dev>
-References: <221180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Thu, 06 Apr 2023 13:25:24 +0000
+Message-ID: <221129.r1374863833@nixpkgs.nixlore.dev>
+In-Reply-To: <221129@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221180#pullrequestreview-1374636079
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#pullrequestreview-1374863833
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: for the formatting
+Changes requested.
 
-But I don't see wayland working?
+`sunlight-kernel: maintainers: added new user in list` -> `maintainers: add ionutnechita`
 
-I'm running it on Sway like this:
+Sign-offs and change-ids aren't necessary here but you can leave them in if you want.
 
-```
-SDL_VIDEODRIVER=wayland ./result/bin/factorio
-```
-
-I'm testing it with xeyes, the eyes are still moving when I move the cursor into the factorio window. Am I missing something?
+Please squash the two commits which add the sunlight kernel. It's one logical step.
