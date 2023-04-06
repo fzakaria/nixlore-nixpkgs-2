@@ -1,33 +1,42 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] bundler: 2.4.9 -> 2.4.10
-Date: Thu, 06 Apr 2023 19:45:10 +0000
-Message-ID: <225035.patch.83cb871d8b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] maturin: 0.14.15 -> 0.14.16
+Date: Thu, 06 Apr 2023 19:45:11 +0000
+Message-ID: <225035.patch.952a8a21cece@nixpkgs.nixlore.dev>
 In-Reply-To: <225035@nixpkgs.nixlore.dev>
 References: <225035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/83cb871d8b40a78c4b4a541fc8c69056b77d96e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/952a8a21ceceb563db3a38865f2089ae8c0ff323
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/maturin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index e123240c6330..5a64808f5f16 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.4.9";
--  source.sha256 = "sha256-biRQBhoRrRwbkxVR7Se6YOnqzuFI4l4dc6Z92JRFhNM=";
-+  version = "2.4.10";
-+  source.sha256 = "sha256-uYBvqUQGOmqGdqj57Ux8d2o2w7yC8mxXYIZ6AoW0oSE=";
-   dontPatchShebangs = true;
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index e5c32722807d..8198a8b413c3 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -11,16 +11,16 @@
  
-   postFixup = ''
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "0.14.15";
++  version = "0.14.16";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-+Fb0oaUr8oL5L3uGxN8jojrc6lQ3eTYqzVg4qNITQRA=";
++    hash = "sha256-I7hZctfBsynO6Aii20nIEbhaJVeOlUsJr8W5sgBCTaU=";
+   };
+ 
+-  cargoHash = "sha256-HBHcoQT1rBd2DKMwQdBLS3r8QhMowdv6fBcsABGW9Xw=";
++  cargoHash = "sha256-m5rXNnVuVrhyWVJP7wpVFY4eflrTZs314UBhf2JC6D8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
