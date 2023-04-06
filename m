@@ -1,25 +1,28 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq: add support for -native-compiler yes
-Date: Thu, 06 Apr 2023 16:27:07 +0000
-Message-ID: <224110.rc1160019215@nixpkgs.nixlore.dev>
-In-Reply-To: <224110.patch.555faa05d4ac@nixpkgs.nixlore.dev>
-References: <224110@nixpkgs.nixlore.dev> <224110.patch.555faa05d4ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib.formats: consistent comment support
+Date: Thu, 06 Apr 2023 16:45:17 +0000
+Message-ID: <224456.rc1160035644@nixpkgs.nixlore.dev>
+In-Reply-To: <224456.rc1159875031@nixpkgs.nixlore.dev>
+References: <224456@nixpkgs.nixlore.dev> <224456.rc1159875031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224110#discussion_r1160019215
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224456#discussion_r1160035644
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -152,7 +154,9 @@ self = stdenv.mkDerivation {
->         else [ ocamlPackages.lablgtk ])
->    ;
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -34,7 +39,7 @@ rec {
+>    inherit (import ./formats/java-properties/default.nix { inherit lib pkgs; })
+>      javaProperties;
 >  
-> -  propagatedBuildInputs = ocamlPropagatedBuildInputs;
-> +  propagatedBuildInputs =
-> +    ocamlPropagatedBuildInputs
-> +    ++ optional native-compiler [ ocamlPackages.ocaml ];
+> -  json = {}: {
+> +  json = { ... }: {
 
-This could probably be added directly inside `ocamlPropagatedBuildInputs`...
+Originally I added `...` only to the `ini` formatter because the `generators.toINI` supported extra arguments that I didn't want to all duplicate.
+
+
+> so that you could treat the formatter as arbitrary. (Any arguments they don't use are just ignored, so you could swap out without issue.)
+
+I think it's better to get an error in such a case, it protects against spelling mistakes, e.g. `yaml { coment = "nope"; }` should error, not just ignore the argument. And this makes it clear which arguments are supported by which functions. The formats are individual and have very individual arguments, they don't need to share the same ones.
