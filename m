@@ -1,17 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mu: 1.8.14 -> 1.10.3
-Date: Thu, 06 Apr 2023 02:48:33 +0000
-Message-ID: <223229.c1498415698@nixpkgs.nixlore.dev>
-In-Reply-To: <223229@nixpkgs.nixlore.dev>
-References: <223229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
+Date: Thu, 06 Apr 2023 02:50:58 +0000
+Message-ID: <223553.rc1159232181@nixpkgs.nixlore.dev>
+In-Reply-To: <223553.patch.f674237d9fea@nixpkgs.nixlore.dev>
+References: <223553@nixpkgs.nixlore.dev> <223553.patch.f674237d9fea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223229#issuecomment-1498415698
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1159232181
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mu4e doesn't play nice with `evil-collection` which breaks things for me with this change (PR here: https://github.com/emacs-evil/evil-collection/pull/720)
+> diff --git a/pkgs/applications/misc/kickoff/default.nix b/pkgs/applications/misc/kickoff/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, wayland
+> +, libxkbcommon
+> +, makeWrapper
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "kickoff";
+> +  version = "v0.7.0";
 
-I'm very much in favour of waiting until that's fixed.
+```suggestion
+  version = "0.7.0";
+```
