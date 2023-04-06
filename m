@@ -1,39 +1,43 @@
 From: "Val Lorentz" <progval+git+nix@progval.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mrustc-bootstrap: Recompile minicargo
-Date: Thu, 06 Apr 2023 09:31:44 +0000
-Message-ID: <224970.patch.70455de76d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mrustc-bootstrap: Document workarounds
+Date: Thu, 06 Apr 2023 09:31:45 +0000
+Message-ID: <224970.patch.9faa070404d7@nixpkgs.nixlore.dev>
 In-Reply-To: <224970@nixpkgs.nixlore.dev>
 References: <224970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970/commits/70455de76d1564a711d1d16caf3ef66063340641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970/commits/9faa070404d743c3d2ab61f2bc2a5555b053c2cf
 X-GitHub-Login: progval
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mrustc/bootstrap.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/mrustc/bootstrap.nix                | 2 +-
+ .../compilers/mrustc/patches/0001-dont-download-rustc.patch    | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
-index 40aac0f159c1..95c4ec04037e 100644
+index 95c4ec04037e..a8bf26bacdfd 100644
 --- a/pkgs/development/compilers/mrustc/bootstrap.nix
 +++ b/pkgs/development/compilers/mrustc/bootstrap.nix
 @@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
    makeFlags = [
      # Use shared mrustc/minicargo/llvm instead of rebuilding them
      "MRUSTC=${mrustc}/bin/mrustc"
--    "MINICARGO=${mrustc-minicargo}/bin/minicargo"
-+    #"MINICARGO=${mrustc-minicargo}/bin/minicargo"  # FIXME: uncomment this so minicargo doesn't get rebuilt
+-    #"MINICARGO=${mrustc-minicargo}/bin/minicargo"  # FIXME: uncomment this so minicargo doesn't get rebuilt
++    #"MINICARGO=${mrustc-minicargo}/bin/minicargo"  # FIXME: we need to rebuild minicargo locally so --manifest-overrides is applied
      "LLVM_CONFIG=${llvm_12.dev}/bin/llvm-config"
      "RUSTC_TARGET=${rust.toRustTarget stdenv.targetPlatform}"
    ];
-@@ -89,6 +89,7 @@ stdenv.mkDerivation rec {
-     export OUTDIR_SUF=-${rustcVersion}
-     export RUSTC_VERSION=${rustcVersion}
-     export MRUSTC_TARGET_VER=${mrustcTargetVersion}
-+    export MRUSTC_PATH=${mrustc}/bin/mrustc
- 
-     echo minicargo.mk: libs
-     make -f minicargo.mk "''${flagsArray[@]}" LIBS
+diff --git a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+index 6fa2bca1ab44..7b92958af498 100644
+--- a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
++++ b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+@@ -1,3 +1,6 @@
++The $(RUSTC_SRC_DL) file already exists, but for some reason Make wants to rebuild
++this target when it has $(RUSTC_SRC_TARBALL) as a dependency.
++
+ --- a/minicargo.mk	2023-04-06 08:26:18.408817572 +0200
+ +++ b/minicargo.mk	2023-04-06 08:27:11.553536996 +0200
+ @@ -176,7 +176,7 @@
