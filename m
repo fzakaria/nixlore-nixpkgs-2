@@ -1,15 +1,15 @@
-From: "vgvassilev" <vgvassilev@users.noreply.github.com>
+From: "vivlim" <vivlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] cling: update to 0.9
-Date: Wed, 05 Apr 2023 06:00:34 +0000
-Message-ID: <202114.c1496960468@nixpkgs.nixlore.dev>
-In-Reply-To: <202114@nixpkgs.nixlore.dev>
-References: <202114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
+Date: Thu, 06 Apr 2023 07:54:43 +0000
+Message-ID: <202408.c1498640790@nixpkgs.nixlore.dev>
+In-Reply-To: <202408@nixpkgs.nixlore.dev>
+References: <202408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114#issuecomment-1496960468
-X-GitHub-Login: vgvassilev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#issuecomment-1498640790
+X-GitHub-Login: vivlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will release as soon as we fix cling's current test failures due to the migration to llvm13. I cannot give a timeline unfortunately.
+Sorry for the delay on this, the earlier churning on labels and such in this PR really sapped my motivation to push this and it hasn’t come back yet.
