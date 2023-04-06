@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] subfinder: 2.5.9 -> 2.6.0
-Date: Thu, 06 Apr 2023 02:27:21 +0000
-Message-ID: <224927.patch.eb201eedd39e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] kubefirst: 2.0.8 -> 2.1.0
+Date: Thu, 06 Apr 2023 02:27:22 +0000
+Message-ID: <224927.patch.9a2263c0519b@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/eb201eedd39ed626ee1e2187a856777ce3673320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/9a2263c0519b652554f97abc0d0ad4fceeb7e1b5
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/subfinder/default.nix | 6 +++---
+ pkgs/applications/networking/cluster/kubefirst/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
-index aebf6d63fa58..6259e12ab780 100644
---- a/pkgs/tools/networking/subfinder/default.nix
-+++ b/pkgs/tools/networking/subfinder/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/networking/cluster/kubefirst/default.nix b/pkgs/applications/networking/cluster/kubefirst/default.nix
+index c90460d1692b..87aeb15141ab 100644
+--- a/pkgs/applications/networking/cluster/kubefirst/default.nix
++++ b/pkgs/applications/networking/cluster/kubefirst/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "subfinder";
--  version = "2.5.9";
-+  version = "2.6.0";
+   pname = "kubefirst";
+-  version = "2.0.8";
++  version = "2.1.0";
  
    src = fetchFromGitHub {
-     owner = "projectdiscovery";
+     owner = "kubefirst";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-d2xVK7KdmSUeOVBtTysKX5cB7E59tXt9d/uORA31Wd4=";
-+    sha256 = "sha256-oNRQ+71j+i2ED3JJ+7iMh0jTpbxDD+b/P1rTT47YSmc=";
+-    hash = "sha256-JGseXRUehRuH1kuTfmkAJcfRN3vM0zN7K8pnOfJ0LAs=";
++    hash = "sha256-t5tbgLXpJX2yWUdEW7zKb4A7B7budAOitOkL5I2CWpk=";
    };
  
--  vendorHash = "sha256-WZrwvKEznv2LFuOVW4kRzS9bmKuGbanMiV7TpvnxTIo=";
-+  vendorHash = "sha256-KEmTbMt8gPTEvoLDLpFWO/8JS0So+g9oh0wc8kfeqhw=";
+-  vendorHash = "sha256-Sc6HXJXkZ9vW6sxEKCTo6LDHeOGLTz0oN9JH11iUA/k=";
++  vendorHash = "sha256-D2Gi90seLPTM0ttlz7V6FW1ZMiVN22YLWKeTquXvagY=";
  
-   modRoot = "./v2";
+   ldflags = [ "-s" "-w" "-X github.com/kubefirst/runtime/configs.K1Version=v${version}"];
  
