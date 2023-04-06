@@ -1,15 +1,15 @@
-From: "ooliver1" <ooliver1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eludris: init at 0.3.3
-Date: Thu, 06 Apr 2023 06:46:49 +0000
-Message-ID: <220556.c1498573249@nixpkgs.nixlore.dev>
-In-Reply-To: <220556@nixpkgs.nixlore.dev>
-References: <220556@nixpkgs.nixlore.dev>
+Subject: Re: Get pkgsCross.wasi32.buildPackages.haskell.compiler.{ghc961,ghcHEAD} to work
+Date: Thu, 06 Apr 2023 14:31:10 +0000
+Message-ID: <220835.c1499159039@nixpkgs.nixlore.dev>
+In-Reply-To: <220835@nixpkgs.nixlore.dev>
+References: <220835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556#issuecomment-1498573249
-X-GitHub-Login: ooliver1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220835#issuecomment-1499159039
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilianar Any update on the Darwin test?
+Some progress in #225000, but we'll need to somehow use LLVM >= 16 to compile GHC. As it turns out GHC upstream also has a custom fork of wasi-sdk which I hope we can avoid packaging.
