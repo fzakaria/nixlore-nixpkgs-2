@@ -1,73 +1,222 @@
-From: "progval" <progval@users.noreply.github.com>
+From: "Val Lorentz" <progval+git+nix@progval.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mrustc: 0.9 -> 0.10
-Date: Thu, 06 Apr 2023 09:31:40 +0000
-Message-ID: <224970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mrustc: 0.9 -> 0.10
+Date: Thu, 06 Apr 2023 09:31:41 +0000
+Message-ID: <224970.patch.fd3641ec2603@nixpkgs.nixlore.dev>
+In-Reply-To: <224970@nixpkgs.nixlore.dev>
+References: <224970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970/commits/fd3641ec26038e0f23260a7ae3c20f9d412a0f7a
 X-GitHub-Login: progval
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-And switch from Rust 1.29 to 1.54, as this is the top version supported by mrustc.
-
-Addresses https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-1497723466 (cc @RaitoBezarius)
-
-This fails to build on my machine, with this error:
-```
-(171/175) BUILDING rustc_privacy v0.0.0
-> /nix/store/54w5f18vb7xy2frx5i091q77l2zaz76x-mrustc-0.10/bin/mrustc rustc-1.54.0-src/compiler/rustc_privacy/src/lib.rs -o output-1.54.0/rustc-build/librustc_privacy.rlib --crate-name rustc_privacy --crate-type rlib -C emit-depfile=output-1.54.0/rustc-build/librustc_privacy.rlib.d --crate-tag 0_0_0 -g --cfg debug_assertions -O -L output-1.54.0 -L output-1.54.0/rustc-build --edition 2018 --extern rustc_middle=output-1.54.0/rustc-build/librustc_middle.rlib --extern rustc_attr=output-1.54.0/rustc-build/librustc_attr.rlib --extern rustc_errors=output-1.54.0/rustc-build/librustc_errors.rlib --extern rustc_hir=output-1.54.0/rustc-build/librustc_hir.rlib --extern rustc_typeck=output-1.54.0/rustc-build/librustc_typeck.rlib --extern rustc_session=output-1.54.0/rustc-build/librustc_session.rlib --extern rustc_span=output-1.54.0/rustc-build/librustc_span.rlib --extern rustc_data_structures=output-1.54.0/rustc-build/librustc_data_structures.rlib --extern rustc_trait_selection=output-1.54.0/rustc-build/librustc_trait_selection.rlib --extern tracing=output-1.54.0/rustc-build/libtracing-0_1_26_H30002.rlib
-(172/175) BUILDING rustc_interface v0.0.0 with features [llvm,rustc_codegen_llvm]
-> /nix/store/54w5f18vb7xy2frx5i091q77l2zaz76x-mrustc-0.10/bin/mrustc rustc-1.54.0-src/compiler/rustc_interface/src/lib.rs -o output-1.54.0/rustc-build/librustc_interface.rlib --crate-name rustc_interface --crate-type rlib -C emit-depfile=output-1.54.0/rustc-build/librustc_interface.rlib.d --crate-tag 0_0_0_H3 -g --cfg debug_assertions -O -L output-1.54.0 -L output-1.54.0/rustc-build --cfg feature="llvm" --cfg feature="rustc_codegen_llvm" --edition 2018 --extern libc=output-1.54.0/rustc-build/liblibc-0_2_95_H20.rlib --extern tracing=output-1.54.0/rustc-build/libtracing-0_1_26_H30002.rlib --extern rustc_rayon_core=output-1.54.0/rustc-build/librustc_rayon_core-0_3_1.rlib --extern rayon=output-1.54.0/rustc-build/librustc_rayon-0_3_1.rlib --extern smallvec=output-1.54.0/rustc-build/libsmallvec-1_6_1_H12.rlib --extern rustc_ast=output-1.54.0/rustc-build/librustc_ast.rlib --extern rustc_attr=output-1.54.0/rustc-build/librustc_attr.rlib --extern rustc_builtin_macros=output-1.54.0/rustc-build/librustc_builtin_macros.rlib --extern rustc_expand=output-1.54.0/rustc-build/librustc_expand.rlib --extern rustc_parse=output-1.54.0/rustc-build/librustc_parse.rlib --extern rustc_session=output-1.54.0/rustc-build/librustc_session.rlib --extern rustc_span=output-1.54.0/rustc-build/librustc_span.rlib --extern rustc_serialize=output-1.54.0/rustc-build/librustc_serialize.rlib --extern rustc_middle=output-1.54.0/rustc-build/librustc_middle.rlib --extern rustc_ast_lowering=output-1.54.0/rustc-build/librustc_ast_lowering.rlib --extern rustc_ast_passes=output-1.54.0/rustc-build/librustc_ast_passes.rlib --extern rustc_incremental=output-1.54.0/rustc-build/librustc_incremental.rlib --extern rustc_traits=output-1.54.0/rustc-build/librustc_traits.rlib --extern rustc_data_structures=output-1.54.0/rustc-build/librustc_data_structures.rlib --extern rustc_codegen_ssa=output-1.54.0/rustc-build/librustc_codegen_ssa.rlib --extern rustc_symbol_mangling=output-1.54.0/rustc-build/librustc_symbol_mangling.rlib --extern rustc_codegen_llvm=output-1.54.0/rustc-build/librustc_codegen_llvm.rlib --extern rustc_hir=output-1.54.0/rustc-build/librustc_hir.rlib --extern rustc_index=output-1.54.0/rustc-build/librustc_index.rlib --extern rustc_metadata=output-1.54.0/rustc-build/librustc_metadata.rlib --extern rustc_mir=output-1.54.0/rustc-build/librustc_mir.rlib --extern rustc_mir_build=output-1.54.0/rustc-build/librustc_mir_build.rlib --extern rustc_passes=output-1.54.0/rustc-build/librustc_passes.rlib --extern rustc_typeck=output-1.54.0/rustc-build/librustc_typeck.rlib --extern rustc_lint=output-1.54.0/rustc-build/librustc_lint.rlib --extern rustc_errors=output-1.54.0/rustc-build/librustc_errors.rlib --extern rustc_plugin_impl=output-1.54.0/rustc-build/librustc_plugin_impl.rlib --extern rustc_privacy=output-1.54.0/rustc-build/librustc_privacy.rlib --extern rustc_query_impl=output-1.54.0/rustc-build/librustc_query_impl.rlib --extern rustc_resolve=output-1.54.0/rustc-build/librustc_resolve.rlib --extern rustc_trait_selection=output-1.54.0/rustc-build/librustc_trait_selection.rlib --extern rustc_ty_utils=output-1.54.0/rustc-build/librustc_ty_utils.rlib --extern tempfile=output-1.54.0/rustc-build/libtempfile-3_2_0.rlib
-(173/175) BUILDING rustc_driver v0.0.0 with features [llvm]
-> /nix/store/54w5f18vb7xy2frx5i091q77l2zaz76x-mrustc-0.10/bin/mrustc rustc-1.54.0-src/compiler/rustc_driver/src/lib.rs -o output-1.54.0/rustc-build/librustc_driver.rlib --crate-name rustc_driver --crate-type rlib -C emit-depfile=output-1.54.0/rustc-build/librustc_driver.rlib.d --crate-tag 0_0_0_H1 -g --cfg debug_assertions -O -L output-1.54.0 -L output-1.54.0/rustc-build --cfg feature="llvm" --edition 2018 --extern libc=output-1.54.0/rustc-build/liblibc-0_2_95_H20.rlib --extern atty=output-1.54.0/rustc-build/libatty-0_2_14.rlib --extern tracing=output-1.54.0/rustc-build/libtracing-0_1_26_H30002.rlib --extern tracing_subscriber=output-1.54.0/rustc-build/libtracing_subscriber-0_2_18_H7ffff.rlib --extern tracing_tree=output-1.54.0/rustc-build/libtracing_tree-0_1_9_H1.rlib --extern rustc_middle=output-1.54.0/rustc-build/librustc_middle.rlib --extern rustc_ast_pretty=output-1.54.0/rustc-build/librustc_ast_pretty.rlib --extern rustc_target=output-1.54.0/rustc-build/librustc_target.rlib --extern rustc_lint=output-1.54.0/rustc-build/librustc_lint.rlib --extern rustc_data_structures=output-1.54.0/rustc-build/librustc_data_structures.rlib --extern rustc_errors=output-1.54.0/rustc-build/librustc_errors.rlib --extern rustc_feature=output-1.54.0/rustc-build/librustc_feature.rlib --extern rustc_hir=output-1.54.0/rustc-build/librustc_hir.rlib --extern rustc_hir_pretty=output-1.54.0/rustc-build/librustc_hir_pretty.rlib --extern rustc_metadata=output-1.54.0/rustc-build/librustc_metadata.rlib --extern rustc_mir=output-1.54.0/rustc-build/librustc_mir.rlib --extern rustc_parse=output-1.54.0/rustc-build/librustc_parse.rlib --extern rustc_plugin_impl=output-1.54.0/rustc-build/librustc_plugin_impl.rlib --extern rustc_save_analysis=output-1.54.0/rustc-build/librustc_save_analysis.rlib --extern rustc_codegen_ssa=output-1.54.0/rustc-build/librustc_codegen_ssa.rlib --extern rustc_session=output-1.54.0/rustc-build/librustc_session.rlib --extern rustc_error_codes=output-1.54.0/rustc-build/librustc_error_codes.rlib --extern rustc_interface=output-1.54.0/rustc-build/librustc_interface.rlib --extern rustc_serialize=output-1.54.0/rustc-build/librustc_serialize.rlib --extern rustc_ast=output-1.54.0/rustc-build/librustc_ast.rlib --extern rustc_span=output-1.54.0/rustc-build/librustc_span.rlib --extern rustc_mir_build=output-1.54.0/rustc-build/librustc_mir_build.rlib --extern rustc_typeck=output-1.54.0/rustc-build/librustc_typeck.rlib
-BUILDING rustc_main from rustc-main v0.0.0 with features [llvm]
-> /nix/store/54w5f18vb7xy2frx5i091q77l2zaz76x-mrustc-0.10/bin/mrustc rustc-1.54.0-src/compiler/rustc/src/main.rs -o output-1.54.0/rustc-build/rustc_main --crate-name rustc_main --crate-type bin -C emit-depfile=output-1.54.0/rustc-build/rustc_main.d --crate-tag 0_0_0_H2 -g --cfg debug_assertions -O -L output-1.54.0 -L output-1.54.0/rustc-build --cfg feature="llvm" --edition 2018 --extern rustc_driver=output-1.54.0/rustc-build/librustc_driver.rlib --extern rustc_codegen_ssa=output-1.54.0/rustc-build/librustc_codegen_ssa.rlib
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: warning: x86_64.o: missing .note.GNU-stack section implies executable stack
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMX86CodeGen.a(X86WinEHState.cpp.o): in function `void std::deque<llvm::BasicBlock*, std::allocator<llvm::BasicBlock*> >::_M_push_back_aux<llvm::BasicBlock* const&>(llvm::BasicBlock* const&)':
-(.text._ZNSt5dequeIPN4llvm10BasicBlockESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_[_ZNSt5dequeIPN4llvm10BasicBlockESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_]+0x207): undefined reference to `std::__throw_bad_array_new_length()'
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMX86CodeGen.a(X86FloatingPoint.cpp.o): in function `(anonymous namespace)::FPS::runOnMachineFunction(llvm::MachineFunction&) [clone .part.0]':
-(.text._ZN12_GLOBAL__N_13FPS20runOnMachineFunctionERN4llvm15MachineFunctionE.part.0+0xc49): undefined reference to `std::__throw_bad_array_new_length()'
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMX86CodeGen.a(X86InstrInfo.cpp.o): in function `llvm::X86InstrInfo::getOutliningCandidateInfo(std::vector<llvm::outliner::Candidate, std::allocator<llvm::outliner::Candidate> >&) const':
-(.text._ZNK4llvm12X86InstrInfo25getOutliningCandidateInfoERSt6vectorINS_8outliner9CandidateESaIS3_EE+0x8a6): undefined reference to `std::__throw_bad_array_new_length()'
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMX86CodeGen.a(X86LoadValueInjectionLoadHardening.cpp.o): in function `(anonymous namespace)::X86LoadValueInjectionLoadHardeningPass::getGadgetGraph(llvm::MachineFunction&, llvm::MachineLoopInfo const&, llvm::MachineDominatorTree const&, llvm::MachineDominanceFrontier const&) const::{lambda(llvm::rdf::NodeAddr<llvm::rdf::DefNode*>)#2}::operator()(llvm::rdf::NodeAddr<llvm::rdf::DefNode*>) const::{lambda(llvm::rdf::NodeAddr<llvm::rdf::DefNode*>)#1}::operator()(llvm::rdf::NodeAddr<llvm::rdf::DefNode*>) const':
-(.text._ZZZNK12_GLOBAL__N_138X86LoadValueInjectionLoadHardeningPass14getGadgetGraphERN4llvm15MachineFunctionERKNS1_15MachineLoopInfoERKNS1_20MachineDominatorTreeERKNS1_24MachineDominanceFrontierEENKUlNS1_3rdf8NodeAddrIPNSD_7DefNodeEEEE0_clESH_ENKUlSH_E_clESH_+0x1aba): undefined reference to `std::__throw_bad_array_new_length()'
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMRISCVCodeGen.a(RISCVInstrInfo.cpp.o): in function `llvm::RISCVInstrInfo::getOutliningCandidateInfo(std::vector<llvm::outliner::Candidate, std::allocator<llvm::outliner::Candidate> >&) const':
-(.text._ZNK4llvm14RISCVInstrInfo25getOutliningCandidateInfoERSt6vectorINS_8outliner9CandidateESaIS3_EE+0x72a): undefined reference to `std::__throw_bad_array_new_length()'
-/nix/store/8qm6sjqa09a03glzmafprpp69k74l4lm-binutils-2.40/bin/ld: /nix/store/5i7p4ls89a87lw5sz7fydkg9xim4izxj-llvm-12.0.1-lib/lib/libLLVMPowerPCCodeGen.a(PPCInstrInfo.cpp.o):(.text._ZZNK4llvm12PPCInstrInfo28shouldReduceRegisterPressureEPNS_17MachineBasicBlockEPNS_17RegisterClassInfoEENKUlS2_E_clES2_+0x4a8): more undefined references to `std::__throw_bad_array_new_length()' follow
-collect2: error: ld returned 1 exit status
-C Compiler failed to execute - error code 256
-Process exited with non-zero exit status 1
-FAILING COMMAND:  /nix/store/54w5f18vb7xy2frx5i091q77l2zaz76x-mrustc-0.10/bin/mrustc rustc-1.54.0-src/compiler/rustc/src/main.rs -o output-1.54.0/rustc-build/rustc_main --crate-name rustc_main --crate-type bin -C emit-depfile=output-1.54.0/rustc-build/rustc_main.d --crate-tag 0_0_0_H2 -g --cfg debug_assertions -O -L output-1.54.0 -L output-1.54.0/rustc-build --cfg feature="llvm" --edition 2018 --extern rustc_driver=output-1.54.0/rustc-build/librustc_driver.rlib --extern rustc_codegen_ssa=output-1.54.0/rustc-build/librustc_codegen_ssa.rlib
-BUILD FAILED
-```
-but it already failed with this error before this patch (though it did within 10 min instead of an hour), and I don't see how to fix it. Help welcome.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And switch from Rust 1.29 to 1.54, as this is the top version
+supported by mrustc
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224970
-base-commit: 6bf4cde63f78b2d58346d2574beb6c49c23ff247
+ .../compilers/mrustc/bootstrap.nix            | 58 +++++++++----------
+ pkgs/development/compilers/mrustc/default.nix |  6 +-
+ .../compilers/mrustc/minicargo.nix            |  6 +-
+ .../patches/0001-dont-download-rustc.patch    | 11 ++++
+ 4 files changed, 43 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+
+diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
+index cb96ac2e56d4..40aac0f159c1 100644
+--- a/pkgs/development/compilers/mrustc/bootstrap.nix
++++ b/pkgs/development/compilers/mrustc/bootstrap.nix
+@@ -3,8 +3,8 @@
+ , mrustc
+ , mrustc-minicargo
+ , rust
+-, llvm_7
+-, llvmPackages_7
++, llvm_12
++, llvmPackages_12
+ , libffi
+ , cmake
+ , python3
+@@ -18,12 +18,14 @@
+ }:
+ 
+ let
+-  rustcVersion = "1.29.0";
++  mrustcTargetVersion = "1.54";
++  rustcVersion = "1.54.0";
+   rustcSrc = fetchurl {
+     url = "https://static.rust-lang.org/dist/rustc-${rustcVersion}-src.tar.gz";
+-    sha256 = "1sb15znckj8pc8q3g7cq03pijnida6cg64yqmgiayxkzskzk9sx4";
++    sha256 = "0xk9dhfff16caambmwij67zgshd8v9djw6ha0fnnanlv7rii31dc";
+   };
+   rustcDir = "rustc-${rustcVersion}-src";
++  outputDir = "output-${rustcVersion}";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -37,20 +39,12 @@ stdenv.mkDerivation rec {
+   dontFixLibtool = true;
+ 
+   patches = [
+-    ./patches/0001-use-shared-llvm.patch
+-    ./patches/0002-dont-build-llvm.patch
+-    ./patches/0003-echo-newlines.patch
+-    ./patches/0004-increase-parallelism.patch
++    ./patches/0001-dont-download-rustc.patch
+   ];
+ 
+   postPatch = ''
+     echo "applying patch ./rustc-${rustcVersion}-src.patch"
+     patch -p0 -d ${rustcDir}/ < rustc-${rustcVersion}-src.patch
+-
+-    for p in ${lib.concatStringsSep " " llvmPackages_7.compiler-rt.patches}; do
+-      echo "applying patch $p"
+-      patch -p1 -d ${rustcDir}/src/libcompiler_builtins/compiler-rt < $p
+-    done
+   '';
+ 
+   # rustc unfortunately needs cmake to compile llvm-rt but doesn't
+@@ -69,7 +63,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     # for rustc
+-    llvm_7 libffi zlib libxml2
++    llvm_12 libffi zlib libxml2
+     # for cargo
+     openssl
+     (curl.override { inherit openssl; })
+@@ -79,7 +73,7 @@ stdenv.mkDerivation rec {
+     # Use shared mrustc/minicargo/llvm instead of rebuilding them
+     "MRUSTC=${mrustc}/bin/mrustc"
+     "MINICARGO=${mrustc-minicargo}/bin/minicargo"
+-    "LLVM_CONFIG=${llvm_7.dev}/bin/llvm-config"
++    "LLVM_CONFIG=${llvm_12.dev}/bin/llvm-config"
+     "RUSTC_TARGET=${rust.toRustTarget stdenv.targetPlatform}"
+   ];
+ 
+@@ -91,26 +85,26 @@ stdenv.mkDerivation rec {
+       ${toString makeFlags}
+     )
+ 
++    touch ${rustcDir}/dl-version
++    export OUTDIR_SUF=-${rustcVersion}
++    export RUSTC_VERSION=${rustcVersion}
++    export MRUSTC_TARGET_VER=${mrustcTargetVersion}
++
+     echo minicargo.mk: libs
+     make -f minicargo.mk "''${flagsArray[@]}" LIBS
+ 
+-    echo minicargo.mk: deps
+-    mkdir -p output/cargo-build
+-    # minicargo has concurrency issues when running these; let's build them
+-    # without parallelism
+-    for crate in regex regex-0.2.11 curl-sys
+-    do
+-      echo "building $crate"
+-      minicargo ${rustcDir}/src/vendor/$crate \
+-        --vendor-dir ${rustcDir}/src/vendor \
+-        --output-dir output/cargo-build -L output/
+-    done
++    echo test
++    make "''${flagsArray[@]}" test
++
++    # disabled because it expects ./bin/mrustc
++    #echo local_tests
++    #make "''${flagsArray[@]}" local_tests
+ 
+     echo minicargo.mk: rustc
+-    make -f minicargo.mk "''${flagsArray[@]}" output/rustc
++    make -f minicargo.mk "''${flagsArray[@]}" ${outputDir}/rustc
+ 
+     echo minicargo.mk: cargo
+-    make -f minicargo.mk "''${flagsArray[@]}" output/cargo
++    make -f minicargo.mk "''${flagsArray[@]}" ${outputDir}/cargo
+ 
+     echo run_rustc
+     make -C run_rustc "''${flagsArray[@]}"
+@@ -123,17 +117,17 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck
+-    run_rustc/output/prefix/bin/hello_world | grep "hello, world"
++    run_rustc/${outputDir}/prefix/bin/hello_world | grep "hello, world"
+     runHook postCheck
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin/ $out/lib/
+-    cp run_rustc/output/prefix/bin/cargo $out/bin/cargo
+-    cp run_rustc/output/prefix/bin/rustc_binary $out/bin/rustc
++    cp run_rustc/${outputDir}/prefix/bin/cargo $out/bin/cargo
++    cp run_rustc/${outputDir}/prefix/bin/rustc_binary $out/bin/rustc
+ 
+-    cp -r run_rustc/output/prefix/lib/* $out/lib/
++    cp -r run_rustc/${outputDir}/prefix/lib/* $out/lib/
+     cp $out/lib/rustlib/${rust.toRustTarget stdenv.targetPlatform}/lib/*.so $out/lib/
+     runHook postInstall
+   '';
+diff --git a/pkgs/development/compilers/mrustc/default.nix b/pkgs/development/compilers/mrustc/default.nix
+index 2172c61099f2..6570199f8523 100644
+--- a/pkgs/development/compilers/mrustc/default.nix
++++ b/pkgs/development/compilers/mrustc/default.nix
+@@ -4,9 +4,9 @@
+ }:
+ 
+ let
+-  version = "0.9";
++  version = "0.10";
+   tag = "v${version}";
+-  rev = "15773561e40ca5c8cffe0a618c544b6cfdc5ad7e";
++  rev = "b364724f15fd6fce8234ad8add68107c23a22151";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     owner = "thepowersgang";
+     repo = "mrustc";
+     rev = tag;
+-    sha256 = "194ny7vsks5ygiw7d8yxjmp1qwigd71ilchis6xjl6bb2sj97rd2";
++    sha256 = "0f7kh4n2663sn0z3xib8gzw0s97qpvwag40g2vs3bfjlrbpgi9z0";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/compilers/mrustc/minicargo.nix b/pkgs/development/compilers/mrustc/minicargo.nix
+index 8505e5b8d7cf..76d19d4d96d7 100644
+--- a/pkgs/development/compilers/mrustc/minicargo.nix
++++ b/pkgs/development/compilers/mrustc/minicargo.nix
+@@ -12,14 +12,14 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+   makefile = "minicargo.mk";
+-  makeFlags = [ "tools/bin/minicargo" ];
++  makeFlags = [ "bin/minicargo" ];
+ 
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+-    cp tools/bin/minicargo $out/bin
++    cp bin/minicargo $out/bin
+ 
+-    # without it, minicargo defaults to "<minicargo_path>/../../bin/mrustc"
++    # without it, minicargo defaults to "<minicargo_path>/../bin/mrustc"
+     wrapProgram "$out/bin/minicargo" --set MRUSTC_PATH ${mrustc}/bin/mrustc
+     runHook postInstall
+   '';
+diff --git a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+new file mode 100644
+index 000000000000..6fa2bca1ab44
+--- /dev/null
++++ b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+@@ -0,0 +1,11 @@
++--- a/minicargo.mk	2023-04-06 08:26:18.408817572 +0200
+++++ b/minicargo.mk	2023-04-06 08:27:11.553536996 +0200
++@@ -176,7 +176,7 @@
++ 	@echo [CURL] $@
++ 	@rm -f $@
++ 	@curl -sS https://static.rust-lang.org/dist/$@ -o $@
++-$(RUSTC_SRC_DL): $(RUSTC_SRC_TARBALL) rustc-$(RUSTC_VERSION)-src.patch
+++$(RUSTC_SRC_DL): rustc-$(RUSTC_VERSION)-src.patch
++ 	tar -xf $(RUSTC_SRC_TARBALL)
++ 	cd $(RUSTCSRC) && patch -p0 < ../rustc-$(RUSTC_VERSION)-src.patch;
++ 	touch $(RUSTC_SRC_DL)
