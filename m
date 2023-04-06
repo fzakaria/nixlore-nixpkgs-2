@@ -1,23 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chafa: fix cross-compilation
-Date: Thu, 06 Apr 2023 09:46:52 +0000
-Message-ID: <224923.rc1159555844@nixpkgs.nixlore.dev>
-In-Reply-To: <224923.patch.537fdfca2074@nixpkgs.nixlore.dev>
-References: <224923@nixpkgs.nixlore.dev> <224923.patch.537fdfca2074@nixpkgs.nixlore.dev>
+Subject: Re: python310Packages.openmm: causes ImportError when imported before other modules
+Date: Thu, 06 Apr 2023 09:47:29 +0000
+Message-ID: <224831.c1498783102@nixpkgs.nixlore.dev>
+In-Reply-To: <224831@nixpkgs.nixlore.dev>
+References: <224831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224923#discussion_r1159555844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224831#issuecomment-1498783102
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-> @@ -31,7 +32,9 @@ stdenv.mkDerivation rec {
->    patches = [ ./xmlcatalog_patch.patch ];
->  
->    preConfigure = ''
-> -    ./autogen.sh
-> +    substituteInPlace ./autogen.sh --replace pkg-config '$PKGCONFIG'
+I am afraid it is the override of stdenv and gfortran. The override became necessary due to https://github.com/NixOS/nixpkgs/pull/217481 and https://github.com/NixOS/nixpkgs/issues/216577 and I am afraid for the moment I cannot fix both this issue and #216577 until the upstream problems are gone.
 
-Or `$PKG_CONFIG`? Which is set by stdenv.
+However, #216577 only hits you if you compile the OpenCL kernels, so if disabling OpenCL in OpenMM is an option for you, you should be able to use plain `stdenv` and `gfortran` and work around the python import issue.
