@@ -1,17 +1,28 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
-Date: Thu, 06 Apr 2023 21:14:29 +0000
-Message-ID: <222266.c1499639020@nixpkgs.nixlore.dev>
-In-Reply-To: <222266@nixpkgs.nixlore.dev>
-References: <222266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Thu, 06 Apr 2023 22:14:27 +0000
+Message-ID: <222273.rc1160298807@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1160202071@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1160202071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#issuecomment-1499639020
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1160298807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's odd it worked fine for me on Linux - all my tests passed when I tried to build it.
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,253 @@
+> +{ lib
+> +, buildPythonPackage
+> +, python
+> +, fetchpatch
+> +, fetchFromGitHub
+> +, addOpenGLRunpath
+> +, cmake
+> +, cudaPackages ? { }
 
-Same, which spooks me because `pip install` or `pip upgrade` should generally be failing here (and did in fact fail on darwin)
+cudePackages.backendStdenv is accessed in preConfigure unconditional. 
+
+Also cudaPackages exists in all-packages, so it always exists here.
