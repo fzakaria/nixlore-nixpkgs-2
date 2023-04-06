@@ -1,45 +1,44 @@
-From: "emilylange" <git@emilylange.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] grafana-agent: 0.34.0 -> 0.34.1
-Date: Thu, 06 Apr 2023 02:28:03 +0000
-Message-ID: <224927.patch.781052862d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] frugal: 3.16.21 -> 3.16.23
+Date: Thu, 06 Apr 2023 02:28:04 +0000
+Message-ID: <224927.patch.6e43312a048f@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/781052862d6c7c8153e373541fba504369254c3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/6e43312a048faebcadb0138a6f9caf2aaf47aef5
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/blob/v0.34.1/CHANGELOG.md
-https://github.com/grafana/agent/releases/tag/v0.34.1
-diff: https://github.com/grafana/agent/compare/v0.34.0...v0.34.1
 ---
- pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
+ pkgs/development/tools/frugal/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 8055990c1a23..c095c86108d7 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/tools/frugal/default.nix b/pkgs/development/tools/frugal/default.nix
+index 91d90044b5a0..5ec86e703127 100644
+--- a/pkgs/development/tools/frugal/default.nix
++++ b/pkgs/development/tools/frugal/default.nix
+@@ -2,18 +2,18 @@
  
  buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.34.0";
-+  version = "0.34.1";
+   pname = "frugal";
+-  version = "3.16.21";
++  version = "3.16.23";
  
    src = fetchFromGitHub {
+     owner = "Workiva";
+     repo = pname;
      rev = "v${version}";
-     owner = "grafana";
-     repo = "agent";
--    hash = "sha256-OIvLgI853qQ4Nc8xBKfwWKohyW/b53UBxpNauAgOS48=";
-+    hash = "sha256-xgmh5oFI6Pd0q31zJluLtbhF0ZfuXy2cEPk06sW9SH8=";
+-    sha256 = "sha256-iNj3E5JtvOHAiEC+81KnAb32TWi+Zq8Av24oLm01ty4=";
++    sha256 = "sha256-Ofem3oSwas5X3D8zSzS5HpJANR6TNVSJ8hWb13hr0W4=";
    };
  
--  vendorHash = "sha256-BfEnMGP3IMtJwOjZRFpNc58PaQ116U/p9jRsiGdIpCQ=";
-+  vendorHash = "sha256-LKHs6KHdXtCMImYiUmi2pfMbfpt9alpvWS4rlo5kuCI=";
-   proxyVendor = true; # darwin/linux hash mismatch
+   subPackages = [ "." ];
  
-   ldflags = let
+-  vendorHash = "sha256-29LwvekhevOn/1zrtQEZWqeQMEAN2xPxSRzas/5EhVM=";
++  vendorHash = "sha256-wuT58Weyc8AB9i5bVe0696BGRWsl814Fz9bmnuJwgPM=";
+ 
+   meta = with lib; {
+     description = "Thrift improved";
