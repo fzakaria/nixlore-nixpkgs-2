@@ -1,15 +1,45 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_061/100]_Merge_pull_request_#237478_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
-Date: Thu, 06 Apr 2023 02:28:02 +0000
-Message-ID: <224927.patch.f2c328c3ac29@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] grafana-agent: 0.34.0 -> 0.34.1
+Date: Thu, 06 Apr 2023 02:28:03 +0000
+Message-ID: <224927.patch.781052862d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/f2c328c3ac2923fa9060fd507ecd830470157b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/781052862d6c7c8153e373541fba504369254c3d
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f2c328c3ac2923fa9060fd507ecd830470157b0b is a merge and has no patch of its own.]
+https://github.com/grafana/agent/blob/v0.34.1/CHANGELOG.md
+https://github.com/grafana/agent/releases/tag/v0.34.1
+diff: https://github.com/grafana/agent/compare/v0.34.0...v0.34.1
+---
+ pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
+index 8055990c1a23..c095c86108d7 100644
+--- a/pkgs/servers/monitoring/grafana-agent/default.nix
++++ b/pkgs/servers/monitoring/grafana-agent/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "grafana-agent";
+-  version = "0.34.0";
++  version = "0.34.1";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "agent";
+-    hash = "sha256-OIvLgI853qQ4Nc8xBKfwWKohyW/b53UBxpNauAgOS48=";
++    hash = "sha256-xgmh5oFI6Pd0q31zJluLtbhF0ZfuXy2cEPk06sW9SH8=";
+   };
+ 
+-  vendorHash = "sha256-BfEnMGP3IMtJwOjZRFpNc58PaQ116U/p9jRsiGdIpCQ=";
++  vendorHash = "sha256-LKHs6KHdXtCMImYiUmi2pfMbfpt9alpvWS4rlo5kuCI=";
+   proxyVendor = true; # darwin/linux hash mismatch
+ 
+   ldflags = let
