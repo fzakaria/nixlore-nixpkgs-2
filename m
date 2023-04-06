@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: regularly scheduled patchset update
-Date: Thu, 06 Apr 2023 04:16:07 +0000
-Message-ID: <224500.c1498470296@nixpkgs.nixlore.dev>
-In-Reply-To: <224500@nixpkgs.nixlore.dev>
-References: <224500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trurl: init at 0.3
+Date: Thu, 06 Apr 2023 06:10:49 +0000
+Message-ID: <224526.rc1159322778@nixpkgs.nixlore.dev>
+In-Reply-To: <224526.rc1158962935@nixpkgs.nixlore.dev>
+References: <224526@nixpkgs.nixlore.dev> <224526.rc1158962935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224500#issuecomment-1498470296
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224526#discussion_r1159322778
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a fix already.
+> diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "sha256-rUYw5LOHTfjVseODxsW4GhH67SSIpY03l1Gp3ke+xX0=";
+> +  };
+> +
+> +  separateDebugInfo = stdenv.isLinux;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  propagatedBuildInputs = [ curl ];
+
+Thanks, fixed!
