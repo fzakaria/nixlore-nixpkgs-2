@@ -1,27 +1,19 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
-Date: Thu, 06 Apr 2023 20:35:18 +0000
-Message-ID: <222266.rc1160236645@nixpkgs.nixlore.dev>
-In-Reply-To: <222266.rc1160150578@nixpkgs.nixlore.dev>
-References: <222266@nixpkgs.nixlore.dev> <222266.rc1160150578@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 21:00:49 +0000
+Message-ID: <222266.c1499625946@nixpkgs.nixlore.dev>
+In-Reply-To: <222266@nixpkgs.nixlore.dev>
+References: <222266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#discussion_r1160236645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#issuecomment-1499625946
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/meraki-cli/default.nix b/pkgs/tools/admin/meraki-cli/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "meraki-cli";
-> +  version = "1.5.0";
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub { # We could use fetchFromPypi but it is missing files needed for tests to pass.
+Upstream has two of their test cases backwards... https://github.com/PackeTsar/meraki-cli/blob/9f0fcb6793b2b107b2507b6605906b9d82b2929a/tests/test_upgrade.py#L34-L40
 
-Yep, it looks good to me now! I'm just waiting on ofborg builds and if they're all green this seems ready for merge
+It looks like `TestUpgrade.testUpgradeSDKOnly` (which should be `testUpgradeEager` but upstream typo'd it) fails on x86_64-darwin and I've no clue why it doesn't fail on more platforms because it tries to do a `pip upgrade`?
+
+Given every single one of the upgrade tests calls `pip` and if the tests were working they should probably be failing, can you also add `TestUpgrade` to `disabledTests` too
