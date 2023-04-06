@@ -1,27 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/programs/dconf: redesign profiles
-Date: Thu, 06 Apr 2023 22:01:25 +0000
-Message-ID: <189099.rc1160291812@nixpkgs.nixlore.dev>
-In-Reply-To: <189099.rc1160227620@nixpkgs.nixlore.dev>
-References: <189099@nixpkgs.nixlore.dev> <189099.rc1160227620@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 22:10:16 +0000
+Message-ID: <189099.rc1160296818@nixpkgs.nixlore.dev>
+In-Reply-To: <189099.patch.0967cce18586@nixpkgs.nixlore.dev>
+References: <189099@nixpkgs.nixlore.dev> <189099.patch.0967cce18586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189099#discussion_r1160291812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189099#discussion_r1160296818
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/dconf.nix b/lib/dconf.nix
-> @@ -0,0 +1,15 @@
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -229,39 +229,13 @@ in
 > [...]
-> +  };
-> +
-> +  mkTuple = _elements: {
-> +    inherit _elements;
-> +
-> +    _type = types.tuple;
-> +  };
-> +}
+> -            sleep-inactive-battery-timeout=0
+> -          ''}
+> -        '';
+> +    programs.dconf.profiles.gdm.databases = [ "${gdm}/share/gdm/greeter-dconf-defaults" ] ++ lib.lists.optional cfg.gdm.autoSuspend {
+> +      org.gnome.settings-daemon.plugins.power = {
+> +        sleep-inactive-ac-type = "nothing";
+> +        sleep-inactive-battery-type = "nothing";
+> +        sleep-inactive-ac-timeout = 0;
 
-This incomplete implementation of GVariant type system. Ideally, we would have a full implementation like [home-manager has](https://github.com/nix-community/home-manager/blob/ec06f419af79207b33d797064dfb3fc9dbe1df4a/modules/lib/gvariant.nix) and having it separately is nicer for using it in different context, including tests.
+I wonder if we should require an explicit integer type (eg. `lib.gvariant.mkInt`). For example, `org.gnome.desktop.session`’s `idle-delay` requires `uint32` and people regularly trip on it, passing it a Nix number in home-manager, which implicitly gets turned into an int.
+
+Alternative would be making the dconf module internal and creating a separate GSettings module that would also perform validation against schema.
