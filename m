@@ -1,43 +1,17 @@
-From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: 251.13 -> 251.15
-Date: Thu, 06 Apr 2023 20:18:32 +0000
-Message-ID: <225043.patch.2c7a87b7f3d4@nixpkgs.nixlore.dev>
-In-Reply-To: <225043@nixpkgs.nixlore.dev>
-References: <225043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/smokeping: use ln with -f
+Date: Thu, 06 Apr 2023 20:18:59 +0000
+Message-ID: <224996.r1375519423@nixpkgs.nixlore.dev>
+In-Reply-To: <224996@nixpkgs.nixlore.dev>
+References: <224996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225043/commits/2c7a87b7f3d49090fd31e7f18335a0817fbb743a
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224996#pullrequestreview-1375519423
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/systemd/systemd-stable/compare/v251.13...v251.15
-Commits: 53
-Files changed: 102
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 8b456cd80d6e..78e87c251a05 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -122,7 +122,7 @@ assert withHomed -> withCryptsetup;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "251.13";
-+  version = "251.15";
- 
-   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-   # command:
-@@ -139,7 +139,7 @@ stdenv.mkDerivation {
-     owner = "systemd";
-     repo = "systemd-stable";
-     rev = "v${version}";
--    sha256 = "sha256-CD/jNRhdMQ5NoJGofJl2FsxU+ubh2GZah/SO0uFasQI=";
-+    sha256 = "sha256-/vLu5aNW9qudZJhbisiq7Oteh5IP2hi71OEI2dZi0EA=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* reformat the patches,
+Reviewed-by: flokli <flokli@users.noreply.github.com>
