@@ -1,42 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add 3 vscode extensions
-Date: Thu, 06 Apr 2023 17:43:12 +0000
-Message-ID: <225025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.devsense.composer-php-code: init at 1.33.12924
+Date: Thu, 06 Apr 2023 17:43:13 +0000
+Message-ID: <225025.patch.0150df8d513f@nixpkgs.nixlore.dev>
+In-Reply-To: <225025@nixpkgs.nixlore.dev>
+References: <225025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225025/commits/0150df8d513f97cc85cdff47d025339d580ded20
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add 3 vscode extensions for PHP language.
-
-Link: https://marketplace.visualstudio.com/search?term=devsense&target=VSCode&category=All%20categories&sortBy=Relevance
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225025
-base-commit: d82b65d4dc1f29d435b97b3b16f953530c8012da
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 44fb209b2bea..1a8e31380c39 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -798,6 +798,23 @@ let
+         };
+       };
+ 
++      devsense.composer-php-vscode = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "composer-php-vscode";
++          publisher = "devsense";
++          version = "1.33.12924";
++          sha256 = "sha256-9Uz8B4qQ57gfETitzRAVEq/Ou/s3jOF/p2EyEDo1jP8=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/DEVSENSE.composer-php-vscode/changelog";
++          description = "A visual studio code extension for full development integration for Composer, the PHP package manager.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=DEVSENSE.composer-php-vscode";
++          homepage = "https://github.com/DEVSENSE/phptools-docs";
++          license = lib.licenses.asl20;
++          maintainers = [ lib.maintainers.drupol ];
++        };
++      };
++
+       dhall.dhall-lang = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "dhall-lang";
