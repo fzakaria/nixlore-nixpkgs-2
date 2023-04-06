@@ -1,17 +1,27 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildTensorRTPackage: expose function
-Date: Thu, 06 Apr 2023 21:06:52 +0000
-Message-ID: <220007.r1375576093@nixpkgs.nixlore.dev>
-In-Reply-To: <220007@nixpkgs.nixlore.dev>
-References: <220007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Thu, 06 Apr 2023 22:37:53 +0000
+Message-ID: <219815.rc1160311564@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1159882485@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1159882485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220007#pullrequestreview-1375576093
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1160311564
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +, symlinkJoin
+> +}:
+> +
+> +let
+> +  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+> +  inherit (cudaPackages) backendStdenv cudaVersion;
+> +
+> +  # for cuda support, we are waiting on opencv: misc CUDA-related updates and fixes; add enableLto #221370
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+it was merged in Nixos:Staging not master. so its still relevant
