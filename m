@@ -1,39 +1,46 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme: init 33.8.0
-Date: Thu, 06 Apr 2023 19:42:55 +0000
-Message-ID: <225034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.equinusocio.vsc-material-theme: init 33.8.0
+Date: Thu, 06 Apr 2023 19:42:56 +0000
+Message-ID: <225034.patch.476edc5035a7@nixpkgs.nixlore.dev>
+In-Reply-To: <225034@nixpkgs.nixlore.dev>
+References: <225034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225034/commits/476edc5035a760e8805591b82e4696e431bb3b30
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/material-theme/vsc-material-theme
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225034
-base-commit: b2b9e9802645a134ded2ab9bf6df4c8b79b2759b
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 44fb209b2bea..b522b8d505b7 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1005,6 +1005,23 @@ let
+         };
+       };
+ 
++      equinusocio.vsc-material-theme = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vsc-material-theme";
++          publisher = "Equinusocio";
++          version = "33.8.0";
++          sha256 = "sha256-+I4AUwsrElT62XNvmuAC2iBfHfjNYY0bmAqzQvfwUYM=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/Equinusocio.vsc-material-theme/changelog";
++          description = "The most epic theme now for Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Equinusocio.vsc-material-theme";
++          homepage = "https://github.com/material-theme/vsc-material-theme";
++          license = lib.licenses.asl20;
++          maintainers = [ lib.maintainers.stunkymonkey ];
++        };
++      };
++
+       esbenp.prettier-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "prettier-vscode";
