@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 06 Apr 2023 21:27:12 +0000
-Message-ID: <223664.rc1160272243@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.rc1160184357@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.rc1160184357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.193.0 -> 0.203.0
+Date: Thu, 06 Apr 2023 23:20:55 +0000
+Message-ID: <223997.merged.1680823255@nixpkgs.nixlore.dev>
+In-Reply-To: <223997@nixpkgs.nixlore.dev>
+References: <223997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160272243
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223997
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
-> @@ -0,0 +1,10 @@
-> [...]
-> +, wrapCCWith
-> +, stdenv
-> +, compatibleStdenv
-> +}:
-> +
-> +overrideCC stdenv (wrapCCWith rec {
-> +  cc = compatibleStdenv.cc.cc;
-> +  libcxx = stdenv.cc.cc.lib;
-
-As I mentioned, I'd also like `cudaStdenv` to include a working `nvcc`, so there's another reason to learn more about these inputs
+Merged into master as 616b79d55358238eb35147eb457061f72ce9cb75.
