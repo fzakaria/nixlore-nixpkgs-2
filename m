@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq: add support for -native-compiler yes
-Date: Thu, 06 Apr 2023 16:46:17 +0000
-Message-ID: <224110.c1499346201@nixpkgs.nixlore.dev>
-In-Reply-To: <224110@nixpkgs.nixlore.dev>
-References: <224110@nixpkgs.nixlore.dev>
+Subject: Re: `dontCheck` for haskell packages doesn't remove dependencies
+Date: Thu, 06 Apr 2023 17:11:41 +0000
+Message-ID: <224197.c1499374454@nixpkgs.nixlore.dev>
+In-Reply-To: <224197@nixpkgs.nixlore.dev>
+References: <224197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224110#issuecomment-1499346201
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224197#issuecomment-1499374454
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change to compcert is wrong.
-
-Also you may want to fix #34657 before (possible fixes include: resolve the path to the compilers at (coq) build time; wrap the coq binaries).
+Related: https://github.com/NixOS/cabal2nix/issues/531 https://github.com/NixOS/cabal2nix/pull/593
