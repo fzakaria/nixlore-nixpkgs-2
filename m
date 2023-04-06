@@ -1,15 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Respect global config.cudaSupport
-Date: Thu, 06 Apr 2023 17:24:44 +0000
-Message-ID: <224068.c1499391982@nixpkgs.nixlore.dev>
-In-Reply-To: <224068@nixpkgs.nixlore.dev>
-References: <224068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trurl: init at 0.3
+Date: Thu, 06 Apr 2023 18:01:54 +0000
+Message-ID: <224526.r1375342658@nixpkgs.nixlore.dev>
+In-Reply-To: <224526@nixpkgs.nixlore.dev>
+References: <224526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224068#issuecomment-1499391982
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224526#pullrequestreview-1375342658
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224068 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+lgtm
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
