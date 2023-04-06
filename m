@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: 2.11.0 -> 2.11.1
-Date: Thu, 06 Apr 2023 11:18:04 +0000
-Message-ID: <224846.c1498904612@nixpkgs.nixlore.dev>
-In-Reply-To: <224846@nixpkgs.nixlore.dev>
-References: <224846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/garage: fix links to config reference
+Date: Thu, 06 Apr 2023 11:20:05 +0000
+Message-ID: <224971.rc1159666788@nixpkgs.nixlore.dev>
+In-Reply-To: <224971.rc1159564735@nixpkgs.nixlore.dev>
+References: <224971@nixpkgs.nixlore.dev> <224971.rc1159564735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224846#issuecomment-1498904612
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224971#discussion_r1159666788
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+> @@ -51,11 +51,11 @@ in
+> [...]
+>              apply = v: toString v;
+> -            description = lib.mdDoc "Garage replication mode, defaults to none, see: <https://garagehq.deuxfleurs.fr/reference_manual/configuration.html#replication_mode> for reference.";
+> +            description = lib.mdDoc "Garage replication mode, defaults to none, see: <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#replication-mode> for reference.";
+>            };
+>          };
+>        };
+> -      description = lib.mdDoc "Garage configuration, see <https://garagehq.deuxfleurs.fr/reference_manual/configuration.html> for reference.";
+> +      description = lib.mdDoc "Garage configuration, see <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/> for reference.";
 
-https://discourse.nixos.org/t/tensorflow-unstable-not-installing-after-update/27041/2
+Strange ligatures of jetbrains mono and whatever frontend thing that goes beyond my understanding.
