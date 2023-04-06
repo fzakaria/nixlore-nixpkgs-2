@@ -1,15 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2023.1.2 -> 2023.2.4
-Date: Wed, 05 Apr 2023 23:47:34 +0000
-Message-ID: <223260.c1498295493@nixpkgs.nixlore.dev>
-In-Reply-To: <223260@nixpkgs.nixlore.dev>
-References: <223260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: enable multiple proxyCachePath support
+Date: Thu, 06 Apr 2023 00:52:26 +0000
+Message-ID: <223085.r1373916724@nixpkgs.nixlore.dev>
+In-Reply-To: <223085@nixpkgs.nixlore.dev>
+References: <223085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223260#issuecomment-1498295493
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223085#pullrequestreview-1373916724
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gnome/x11 only
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
