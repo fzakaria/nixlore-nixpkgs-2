@@ -1,27 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restool: fix source location
-Date: Thu, 06 Apr 2023 19:05:23 +0000
-Message-ID: <224975.rc1160157137@nixpkgs.nixlore.dev>
-In-Reply-To: <224975.rc1160014783@nixpkgs.nixlore.dev>
-References: <224975@nixpkgs.nixlore.dev> <224975.rc1160014783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmbusmeters: init at 1.12.0
+Date: Thu, 06 Apr 2023 19:07:05 +0000
+Message-ID: <225032.c1499498281@nixpkgs.nixlore.dev>
+In-Reply-To: <225032@nixpkgs.nixlore.dev>
+References: <225032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224975#discussion_r1160157137
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225032#issuecomment-1499498281
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/restool/default.nix b/pkgs/os-specific/linux/restool/default.nix
-> @@ -1,11 +1,12 @@
-> [...]
->    pname = "restool";
->    version = "2.4";
->  
-> -  src = fetchgit {
-> -    url = "https://source.codeaurora.org/external/qoriq/qoriq-components/restool";
-> +  src = fetchFromGitHub {
-> +    owner = "nxp-qoriq";
-> +    repo="restool";
+I was doing my best, but I still haven't contibuted to that many packages so I may still not know many best practices.
 
-Done.
+The installation script provided with the package does plenty of stuff we don't need (https://github.com/wmbusmeters/wmbusmeters/blob/master/install.sh), like installing default configuration files, creating users, logrotate rules, creating a systemd service. So instead of neutering it I chose to build my own `installPhase` from scratch. Not sure this is the best idea though :/
+
+Are there any resources covering code guidelines? I found https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md and https://nixos.org/manual/nixpkgs/stable/#chap-reviewing-contributions but I feel like these two don't really cover everything...
