@@ -1,15 +1,17 @@
-From: "tarunKoyalwar" <tarunKoyalwar@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alterx: init at 0.0.1
-Date: Thu, 06 Apr 2023 20:28:10 +0000
-Message-ID: <224645.c1499584840@nixpkgs.nixlore.dev>
-In-Reply-To: <224645@nixpkgs.nixlore.dev>
-References: <224645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snobol4: init at 2.3.1
+Date: Thu, 06 Apr 2023 20:28:26 +0000
+Message-ID: <225028.c1499585042@nixpkgs.nixlore.dev>
+In-Reply-To: <225028@nixpkgs.nixlore.dev>
+References: <225028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224645#issuecomment-1499584840
-X-GitHub-Login: tarunKoyalwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225028#issuecomment-1499585042
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IndeedNotJames , thanks !!
+> 3 packages failed to build:
+
+Any decipherable errors? I suppose I should have been stricter with the sandbox. The Makefile tries too hard to find things in `/usr` sometimes.
