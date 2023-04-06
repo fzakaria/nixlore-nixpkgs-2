@@ -1,21 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Lykos153 to maintainer-list.nix
-Date: Thu, 06 Apr 2023 13:31:51 +0000
-Message-ID: <224966.c1499070560@nixpkgs.nixlore.dev>
-In-Reply-To: <224966@nixpkgs.nixlore.dev>
-References: <224966@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.cudatoolkit: use nix-built dependencies to avoid spurious failures
+Date: Thu, 06 Apr 2023 13:32:44 +0000
+Message-ID: <224646.c1499071700@nixpkgs.nixlore.dev>
+In-Reply-To: <224646@nixpkgs.nixlore.dev>
+References: <224646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224966#issuecomment-1499070560
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1499071700
+X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I include my entry in `maintainer-list.nix` in my first package submission?
+@SomeoneSerge Ah thanks for clearing that up! I'll try out the patch later today 😊
 
-Yes, that's how it's usually done.
-
-> Added the template back in, but I can't see how any of it applies.
-
-Please read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+@SpamDoodler It's new, its shiny, I want it 😄. I think https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1498945232 was the insight we needed which explains why our non-local cuda toolchains are so fragile. We should rework our `*_nvptx` toolchains to use this cuda properly. I think this also explains why things didn't work with WSL.
