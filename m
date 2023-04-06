@@ -1,68 +1,80 @@
 From: "Sridhar Ratnakumar" <srid@srid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] luabind: Fix compilation on darwin
-Date: Thu, 06 Apr 2023 15:14:16 +0000
-Message-ID: <225009.patch.96c2e70e7d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] osrm-backend: Fix build on darwin
+Date: Thu, 06 Apr 2023 15:14:17 +0000
+Message-ID: <225009.patch.bc35385153eb@nixpkgs.nixlore.dev>
 In-Reply-To: <225009@nixpkgs.nixlore.dev>
 References: <225009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225009/commits/96c2e70e7d61a4ec079e07c85b6467300cc246f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225009/commits/bc35385153ebf3648206a1f260309a675ebfcf2e
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/luabind/0.9.1_darwin_dylib.patch      | 13 +++++++++++++
- pkgs/development/libraries/luabind/default.nix      | 10 +++++-----
- 2 files changed, 18 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/luabind/0.9.1_darwin_dylib.patch
+ pkgs/servers/osrm-backend/darwin.patch | 28 ++++++++++++++++++++++++++
+ pkgs/servers/osrm-backend/default.nix  |  6 ++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/osrm-backend/darwin.patch
 
-diff --git a/pkgs/development/libraries/luabind/0.9.1_darwin_dylib.patch b/pkgs/development/libraries/luabind/0.9.1_darwin_dylib.patch
+diff --git a/pkgs/servers/osrm-backend/darwin.patch b/pkgs/servers/osrm-backend/darwin.patch
 new file mode 100644
-index 000000000000..b6a8b0f290d3
+index 000000000000..55396d7eaae2
 --- /dev/null
-+++ b/pkgs/development/libraries/luabind/0.9.1_darwin_dylib.patch
-@@ -0,0 +1,13 @@
-+diff --git a/Jamroot b/Jamroot
-+index 83dfcbb..cc4eb62 100755
-+--- a/Jamroot
-++++ b/Jamroot
-+@@ -84,7 +84,7 @@ else if [ os.name ] in LINUX MACOSX FREEBSD
-+     local lib = $(prefix)/lib ;
++++ b/pkgs/servers/osrm-backend/darwin.patch
+@@ -0,0 +1,28 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index e49fac2..25e3302 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -34,6 +34,14 @@ option(ENABLE_GLIBC_WORKAROUND "Workaround GLIBC symbol exports" OFF)
 + 
-+     local names = liblua5.1 liblua51 liblua libluajit-5.1 ;
-+-    local extensions = .a .so ;
-++    local extensions = .a .so .dylib ;
++ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 + 
-+     library = [ GLOB $(lib)/lua51 $(lib)/lua5.1 $(lib)/lua $(lib) :
-+         $(names)$(extensions) ] ;
-diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
-index b36e6f34c826..b6b1ef9e6a12 100644
---- a/pkgs/development/libraries/luabind/default.nix
-+++ b/pkgs/development/libraries/luabind/default.nix
-@@ -5,13 +5,13 @@ stdenv.mkDerivation rec {
-   version = "0.9.1";
+++IF(APPLE)
+++    set(CMAKE_THREAD_LIBS_INIT "-lpthread")
+++    set(CMAKE_HAVE_THREADS_LIBRARY 1)
+++    set(CMAKE_USE_WIN32_THREADS_INIT 0)
+++    set(CMAKE_USE_PTHREADS_INIT 1)
+++    set(THREADS_PREFER_PTHREAD_FLAG ON)
+++ENDIF()
+++
++ if(ENABLE_MASON)
++   # versions in use
++   set(MASON_BOOST_VERSION "1.65.1")
++@@ -405,7 +413,7 @@ endif()
++ if(APPLE)
++   set(CMAKE_OSX_DEPLOYMENT_TARGET "10.10")
++   execute_process(COMMAND xcrun --sdk macosx --show-sdk-path OUTPUT_VARIABLE CMAKE_OSX_SYSROOT OUTPUT_STRIP_TRAILING_WHITESPACE)
++-  set(CMAKE_OSX_ARCHITECTURES "x86_64")
+++  set(CMAKE_OSX_ARCHITECTURES "arm64")
++   message(STATUS "Set Architecture to x64 on OS X")
++   exec_program(uname ARGS -v  OUTPUT_VARIABLE DARWIN_VERSION)
++   string(REGEX MATCH "[0-9]+" DARWIN_VERSION ${DARWIN_VERSION})
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index 452163ee82cf..aaffbcac0e21 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchFromGitHub, cmake, pkg-config, bzip2, libxml2, libzip, boost, lua, luabind, tbb, expat}:
++{lib, stdenv, fetchFromGitHub, cmake, pkg-config, bzip2, libxml2, libzip, boost, lua, luabind,  tbb, expat}:
  
-   src = fetchFromGitHub {
--    owner = "luabind";
-+    owner = "juspay";
-     repo = "luabind";
--    rev = "v${version}";
--    sha256 = "sha256-sK1ca2Oj9yXdmxyXeDO3k8YZ1g+HxIXLhvdTWdPDdag=";
-+    rev = "darwin";
-+    sha256 = "sha256-U2kJ/aMszto9hmcDDhabqaB63WmLpjMn5AEJ31j+RbI=";
-   };
+ stdenv.mkDerivation rec {
+   pname = "osrm-backend";
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
  
--  patches = [ ./0.9.1_modern_boost_fix.patch ./0.9.1_boost_1.57_fix.patch ./0.9.1_discover_luajit.patch ];
-+  # patches = [ ./0.9.1_modern_boost_fix.patch ./0.9.1_boost_1.57_fix.patch ./0.9.1_discover_luajit.patch ./0.9.1_darwin_dylib.patch ];
+   buildInputs = [ bzip2 libxml2 libzip boost lua luabind tbb expat ];
  
-   buildInputs = [ boost-build lua boost ];
- 
-@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/luabind/luabind";
-     description = "A library that helps you create bindings between C++ and Lua";
-     license = lib.licenses.mit;
++  patches = [ ./darwin.patch ];
++
+   env.NIX_CFLAGS_COMPILE = toString [
+     # Needed with GCC 12
+     "-Wno-error=stringop-overflow"
+@@ -28,6 +30,6 @@ stdenv.mkDerivation rec {
+     description = "Open Source Routing Machine computes shortest paths in a graph. It was designed to run well with map data from the Openstreetmap Project";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers;[ erictapen ];
 -    platforms = lib.platforms.linux;
 +    platforms = lib.platforms.unix;
    };
