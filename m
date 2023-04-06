@@ -1,42 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] kubefirst: 2.0.8 -> 2.1.0
-Date: Thu, 06 Apr 2023 02:27:22 +0000
-Message-ID: <224927.patch.9a2263c0519b@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ockam: 0.88.0 -> 0.89.0
+Date: Thu, 06 Apr 2023 02:27:23 +0000
+Message-ID: <224927.patch.e84b8cc15f7e@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/9a2263c0519b652554f97abc0d0ad4fceeb7e1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/e84b8cc15f7ebec61a158ac2328b1622b057bae7
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubefirst/default.nix | 6 +++---
+ pkgs/tools/networking/ockam/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubefirst/default.nix b/pkgs/applications/networking/cluster/kubefirst/default.nix
-index c90460d1692b..87aeb15141ab 100644
---- a/pkgs/applications/networking/cluster/kubefirst/default.nix
-+++ b/pkgs/applications/networking/cluster/kubefirst/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
+index edd14b0c6a9c..d2275df840de 100644
+--- a/pkgs/tools/networking/ockam/default.nix
++++ b/pkgs/tools/networking/ockam/default.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule rec {
-   pname = "kubefirst";
--  version = "2.0.8";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubefirst";
+ let
+   pname = "ockam";
+-  version = "0.88.0";
++  version = "0.89.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
+     owner = "build-trust";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JGseXRUehRuH1kuTfmkAJcfRN3vM0zN7K8pnOfJ0LAs=";
-+    hash = "sha256-t5tbgLXpJX2yWUdEW7zKb4A7B7budAOitOkL5I2CWpk=";
+     rev = "ockam_v${version}";
+-    sha256 = "sha256-M7lDXgQ1ofzg6LwI9ZcvtzjWyKuon+hdtxKmLqyOQpc=";
++    sha256 = "sha256-KyhOPcE23nvCVGLnQSxL88WeQVWeTx+70CTvH2KfqK8=";
    };
  
--  vendorHash = "sha256-Sc6HXJXkZ9vW6sxEKCTo6LDHeOGLTz0oN9JH11iUA/k=";
-+  vendorHash = "sha256-D2Gi90seLPTM0ttlz7V6FW1ZMiVN22YLWKeTquXvagY=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/kubefirst/runtime/configs.K1Version=v${version}"];
- 
+-  cargoHash = "sha256-ZTTfxndoTOgtg6rWVEPv5vmdNxdn7wPXXwTDVJoTc+c=";
++  cargoHash = "sha256-LMGm+/fjyHMj8fZjw8uhVHTbG4PuxJjzq8kKP+DPVWE=";
+   nativeBuildInputs = [ git pkg-config ];
+   buildInputs = [ openssl dbus ]
+     ++ lib.optionals stdenv.isDarwin [ Security ];
