@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smokeping: fix css and js symlink
-Date: Thu, 06 Apr 2023 14:12:27 +0000
-Message-ID: <219496.rc1159857698@nixpkgs.nixlore.dev>
-In-Reply-To: <219496.rc1130011675@nixpkgs.nixlore.dev>
-References: <219496@nixpkgs.nixlore.dev> <219496.rc1130011675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
+Date: Thu, 06 Apr 2023 14:18:18 +0000
+Message-ID: <219498.rc1159864687@nixpkgs.nixlore.dev>
+In-Reply-To: <219498.rc1158447076@nixpkgs.nixlore.dev>
+References: <219498@nixpkgs.nixlore.dev> <219498.rc1158447076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219496#discussion_r1159857698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#discussion_r1159864687
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-> @@ -339,6 +339,10 @@ in
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -115,10 +118,20 @@ mkDerivation {
 > [...]
->          rm -f ${smokepingHome}/cropper
->          ln -s ${cfg.package}/htdocs/cropper ${smokepingHome}/cropper
-> +        rm -f ${smokepingHome}/css
-> +        ln -s ${cfg.package}/htdocs/css ${smokepingHome}/css
-> +        rm -f ${smokepingHome}/js
-> +        ln -s ${cfg.package}/htdocs/js ${smokepingHome}/js
->          rm -f ${smokepingHome}/smokeping.fcgi
->          ln -s ${cgiHome} ${smokepingHome}/smokeping.fcgi
+> +      # run gsettings with desktop schemas for using in kcm_accces kcm
+> +      gsettings-wrapper = writeShellScript "gsettings-wrapper" ''
+> +        export XDG_DATA_DIRS=$XDG_DATA_DIRS:${gsettings-desktop-schemas.out}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
+> +        exec ${glib}/bin/gsettings "$@"
+> +      '';
+> +    in
+> +    [
+> +      ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/sbin/hwclock\"''
 
-#224996
+sbin is a symlink to bin so we can just change that to avoid further questions
