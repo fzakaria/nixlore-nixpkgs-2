@@ -1,45 +1,56 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Beat singularity-tools up to shape
-Date: Tue, 04 Apr 2023 09:15:33 +0000
-Message-ID: <177908.c1495625986@nixpkgs.nixlore.dev>
-In-Reply-To: <177908@nixpkgs.nixlore.dev>
-References: <177908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
+Date: Thu, 06 Apr 2023 15:36:06 +0000
+Message-ID: <177578.c1499262836@nixpkgs.nixlore.dev>
+In-Reply-To: <177578@nixpkgs.nixlore.dev>
+References: <177578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177908#issuecomment-1495625986
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1499262836
+X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It won't help much
-> 
-> I was rather wondering if we could prepare the file-tree outside qemu and somehow pack the whole batch into an ext3/squashfs image without the `mount`. But then again, I didn't measure, maybe that too is insignificant
+Hi @Rotaerk , thanks for all the work you put in this PR so far. I have been long observing this thread. Today I wanted to checkout your current progress and built a small flake and encountered a build error which i just wanted to feedback here.
 
-I also prefer an approach that doesn't involve creating and running virtual machines. singularity/apptainer can run filesytems in squashfs, and I use this script to create containers:
-
+```bash
+error: builder for '/nix/store/6hlx0kgx91bvp8ss6qpqvlspf125r3kq-godot-mono-glue-3.5.1.drv' failed with exit code 2;
+       last 10 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/712nc5l06rfd7ci36sxh5ml8kv8fz8bd-source
+       > source root is source
+       > patching sources
+       > applying patch /nix/store/wzhb6zkgl2vv5rqkjqjhm5a41c8sv7im-detect.py.patch
+       > patching file platform/x11/detect.py
+       > applying patch /nix/store/ld9ijahcrfwdnf63dmj6gr41f7fz2074-dont_clobber_environment.patch
+       > patching file SConstruct
+       > patch: **** malformed patch at line 24: +#
+       >
+       For full logs, run 'nix log /nix/store/6hlx0kgx91bvp8ss6qpqvlspf125r3kq-godot-mono-glue-3.5.1.drv'.
+error: 1 dependencies of derivation '/nix/store/3x2ymawjl4p88wh42bh5f3pi8d03839q-godot-mono-3.5.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ay844ms0a75prlfvrsqiyvld4gfhcdgj-nix-shell-env.drv' failed to build
 ```
-{ pkgs
-, contents
-, runscript ? "#!/bin/sh\nexec ${pkgs.hello}/bin/hello"
-, startscript ? "#!/bin/sh\nexec ${pkgs.hello}/bin/hello"
-}:
-pkgs.runCommand "make-container" {} ''
-  set -o pipefail
-  closureInfo=${pkgs.closureInfo { rootPaths=contents ++ [pkgs.bashInteractive]; }}
-  mkdir -p $out/r/{bin,etc,dev,proc,sys,usr,.singularity.d/{actions,env,libs}}
-  cd $out/r
-  cp -na --parents $(cat $closureInfo/store-paths) .
-  touch etc/{passwd,group}
-  ln -s /bin usr/
-  ln -s ${pkgs.bashInteractive}/bin/bash bin/sh
-  for p in ${pkgs.lib.concatStringsSep " " contents}; do
-    ln -sn $p/bin/* bin/ || true
-  done
-  echo "${runscript}" >.singularity.d/runscript
-  echo "${startscript}" >.singularity.d/startscript
-  chmod +x .singularity.d/{runscript,startscript}
-  cd $out
-  ${pkgs.squashfsTools}/bin/mksquashfs r container.sqfs -no-hardlinks -all-root
-  ''
+
+And here my flake file to reproduce:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:Rotaerk/nixpkgs/3ceed29c44841fc796869a67e7a6d4cead464a07";
+  };
+
+  outputs = {
+    self,
+    nixpkgs,
+  }: let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+  in {
+    devShells.${system}.default = pkgs.mkShell {
+      buildInputs = [pkgs.godot-mono];
+    };
+  };
+}
+
 ```
