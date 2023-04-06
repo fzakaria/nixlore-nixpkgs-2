@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.03.19 -> 23.04.05
-Date: Thu, 06 Apr 2023 09:53:26 +0000
-Message-ID: <224770.merged.1680774806@nixpkgs.nixlore.dev>
-In-Reply-To: <224770@nixpkgs.nixlore.dev>
-References: <224770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: add tensorflow dnn backend support
+Date: Thu, 06 Apr 2023 09:53:45 +0000
+Message-ID: <224730.c1498792367@nixpkgs.nixlore.dev>
+In-Reply-To: <224730@nixpkgs.nixlore.dev>
+References: <224730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224770
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224730#issuecomment-1498792367
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f875cbdc39e03d5605972597939c7131d529d566.
+@Atemu should `withTensorflow` be enabled when `withFullDeps` is set?
