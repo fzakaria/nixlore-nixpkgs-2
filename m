@@ -1,39 +1,32 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
-Date: Thu, 06 Apr 2023 22:20:01 +0000
-Message-ID: <222266.rc1160303030@nixpkgs.nixlore.dev>
-In-Reply-To: <222266.patch.2bac5de0f91d@nixpkgs.nixlore.dev>
-References: <222266@nixpkgs.nixlore.dev> <222266.patch.2bac5de0f91d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Thu, 06 Apr 2023 22:31:54 +0000
+Message-ID: <222273.rc1160308996@nixpkgs.nixlore.dev>
+In-Reply-To: <222273.rc1160202071@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev> <222273.rc1160202071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#discussion_r1160303030
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1160308996
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/meraki-cli/default.nix b/pkgs/tools/admin/meraki-cli/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  };
-> +
-> +  # requires files not in PyPI tarball
-> +  disabledTests = [
-> +    "TestDocVersions"
-> +    "TestHelps"
-> +    "TestUpgrade"
-> +  ];
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -0,0 +1,253 @@
+> +{ lib
+> +, buildPythonPackage
+> +, python
+> +, fetchpatch
+> +, fetchFromGitHub
+> +, addOpenGLRunpath
+> +, cmake
+> +, cudaPackages ? { }
 
-```suggestion
-  disabledTests = [
-    # requires files not in PyPI tarball
-    "TestDocVersions"
-    "TestHelps"
-    # requires running "pip install"
-    "TestUpgrade"
-  ];
-```
+> cudePackages.backendStdenv is accessed in preConfigure unconditional.
 
-I think this comment needs updating now that another test class has been disabled
+Ah, I forgot, I make it optionalString in the follow-up PR.
 
-I think this should be last change and I'll merge tonight assuming OfBorg looks green (and I'll probably test aarch64-darwin myself if it's the only build not finished by then)
+> Also cudaPackages exists in all-packages, so it always exists here.
+
+Hmm, I think it was originally Fridh's idea that `cudaPackages` may not exist on some platforms, and this went into the manual. I wasn't sure I know everything about how the package set is put together, so I just eventually picked up this tradition. I'll be happy to drop it
