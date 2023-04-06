@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ooliver1" <ooliver1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wayfire: 0.7.2 -> 0.7.5
-Date: Wed, 05 Apr 2023 22:40:26 +0000
-Message-ID: <220714.merged.1680734426@nixpkgs.nixlore.dev>
-In-Reply-To: <220714@nixpkgs.nixlore.dev>
-References: <220714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eludris: init at 0.3.3
+Date: Thu, 06 Apr 2023 06:46:49 +0000
+Message-ID: <220556.c1498573249@nixpkgs.nixlore.dev>
+In-Reply-To: <220556@nixpkgs.nixlore.dev>
+References: <220556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220714
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220556#issuecomment-1498573249
+X-GitHub-Login: ooliver1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12b639a80b3bf7e625944d0d2b50d2d3fe090bee.
+@kilianar Any update on the Darwin test?
