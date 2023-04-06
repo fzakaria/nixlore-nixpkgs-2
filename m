@@ -1,18 +1,18 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: init at 0.3.4
-Date: Thu, 06 Apr 2023 07:53:11 +0000
-Message-ID: <221863.c1498639199@nixpkgs.nixlore.dev>
-In-Reply-To: <221863@nixpkgs.nixlore.dev>
-References: <221863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulsar: init at 1.103.0
+Date: Thu, 06 Apr 2023 08:48:44 +0000
+Message-ID: <221862.c1498706247@nixpkgs.nixlore.dev>
+In-Reply-To: <221862@nixpkgs.nixlore.dev>
+References: <221862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221863#issuecomment-1498639199
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221862#issuecomment-1498706247
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000!
+Hello ! Sorry for the downtime !
 
-I'm also more interested in the source package than the re-packaging of the binary release.
-If @bbigras manages to get it built using source, that'd be swell. I don't think I will get another urge to have a go at the npm based ui component of the release. In my $dayjob npm is quite abstracted for me and right now I like it that way. ;-)
+Applied the suggestions, still building on x86_64 and aarch64 :)
+The update scripts now base itself on the provided sha256 sums in the release page (making the build slightly more secure, and *substantially* faster)
