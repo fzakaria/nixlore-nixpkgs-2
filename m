@@ -1,33 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "gunar" <gunar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-copilot-cli: init at version 0.1.21
-Date: Thu, 06 Apr 2023 18:17:41 +0000
-Message-ID: <221090.c1499446740@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 18:42:49 +0000
+Message-ID: <221090.c1499473047@nixpkgs.nixlore.dev>
 In-Reply-To: <221090@nixpkgs.nixlore.dev>
 References: <221090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1499446740
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221090#issuecomment-1499473047
+X-GitHub-Login: gunar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice catch!
+Thanks! I'm able to use this tool now. Awesome!
 
-I was trying to build the package:
-```shell
-nix build .#nodePackages.github-copilot-cli --impure                                                                                                                                                                                                                                                                                                                                                                                                                                                   
-error: flake 'git+file:///NixPkgs' does not provide attribute 'packages.aarch64-darwin.nodePackages.github-copilot-cli', 'legacyPackages.aarch64-darwin.nodePackages.github-copilot-cli' or 'nodePackages.github-copilot-cli'
-```
+It seems then that this change to `pkgs/development/node-packages/main-programs.nix` didn't have the desired effect: https://github.com/NixOS/nixpkgs/pull/221090/files#diff-0f08eb17864401a903ab3bd4239a5bfc61a39a23d97351f1df7c09dab5a5df2dR23
 
-Then I tried:
-```shell
-nix build .#nodePackages."@githubnext/github-copilot-cli" --impure
-```
-
-It produced:
-```shell
-result -> /nix/store/sa1xnbq2pj2085y70mcr23kzr6r1iwk1-_at_githubnext_slash_github-copilot-cli-0.1.21
-```
-
-So probably you'll need to reference the package with `unstable.nodePackages."@githubnext/github-copilot-cli"`.
+Wondering what I did wrong there.
