@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "septem9er" <septem9er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jiwer: fix build
-Date: Thu, 06 Apr 2023 07:20:05 +0000
-Message-ID: <224953.r1374204285@nixpkgs.nixlore.dev>
-In-Reply-To: <224953@nixpkgs.nixlore.dev>
-References: <224953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] altgraph: init at 0.17.3
+Date: Thu, 06 Apr 2023 07:20:58 +0000
+Message-ID: <224856.c1498606180@nixpkgs.nixlore.dev>
+In-Reply-To: <224856@nixpkgs.nixlore.dev>
+References: <224856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224953#pullrequestreview-1374204285
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856#issuecomment-1498606180
+X-GitHub-Login: septem9er
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM ! Thanks for fixing it :)
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Done. Thanks for the review. :)
