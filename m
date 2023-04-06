@@ -1,31 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libpg_query: also build shared library
-Date: Thu, 06 Apr 2023 22:39:41 +0000
-Message-ID: <222575.rc1160312305@nixpkgs.nixlore.dev>
-In-Reply-To: <222575.patch.0c355fe2d173@nixpkgs.nixlore.dev>
-References: <222575@nixpkgs.nixlore.dev> <222575.patch.0c355fe2d173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] functiontrace: init at 0.3.7
+Date: Thu, 06 Apr 2023 23:34:35 +0000
+Message-ID: <222970.rc1160334401@nixpkgs.nixlore.dev>
+In-Reply-To: <222970.patch.f2589ad2624c@nixpkgs.nixlore.dev>
+References: <222970@nixpkgs.nixlore.dev> <222970.patch.f2589ad2624c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222575#discussion_r1160312305
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222970#discussion_r1160334401
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
-> @@ -13,13 +13,20 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/functiontrace/default.nix b/pkgs/development/python-modules/functiontrace/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->  
->    installPhase = ''
->      install -Dm644 -t $out/lib libpg_query.a
->      install -Dm644 -t $out/include pg_query.h
-> +  '' + lib.optionalString stdenv.isLinux ''
-> +    install -Dm644 -t $out/lib libpg_query.so
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    install -Dm644 -t $out/lib libpg_query.dylib
+> +, fetchPypi
+> +, toml
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "functiontrace";
+> +  version = "0.3.7";
+> +  format = "setuptools";
 
-Sorry for the delay. I think you can use:
+This actually has a pyproject.toml, even if it still uses the setuptools build system. So it should probably be `pyproject` I think?
+
 ```suggestion
-    install -Dm644 -t $out/lib libpg_query${stdenv.hostPlatform.extensions.sharedLibrary}
+  format = "pyproject";
 ```
-Besides that, LGTM
