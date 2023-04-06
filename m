@@ -1,15 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Merge staging-next into staging
-Date: Thu, 06 Apr 2023 19:45:09 +0000
-Message-ID: <225035.patch.00a3584a5fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] bundler: 2.4.9 -> 2.4.10
+Date: Thu, 06 Apr 2023 19:45:10 +0000
+Message-ID: <225035.patch.83cb871d8b40@nixpkgs.nixlore.dev>
 In-Reply-To: <225035@nixpkgs.nixlore.dev>
 References: <225035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/00a3584a5fdd9a804877dd7d1a6fdd8c4366d3bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/83cb871d8b40a78c4b4a541fc8c69056b77d96e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00a3584a5fdd9a804877dd7d1a6fdd8c4366d3bf is a merge and has no patch of its own.]
+---
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index e123240c6330..5a64808f5f16 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.4.9";
+-  source.sha256 = "sha256-biRQBhoRrRwbkxVR7Se6YOnqzuFI4l4dc6Z92JRFhNM=";
++  version = "2.4.10";
++  source.sha256 = "sha256-uYBvqUQGOmqGdqj57Ux8d2o2w7yC8mxXYIZ6AoW0oSE=";
+   dontPatchShebangs = true;
+ 
+   postFixup = ''
