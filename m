@@ -1,21 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: init at 0.9.5
-Date: Wed, 05 Apr 2023 23:31:20 +0000
-Message-ID: <222254.c1498281903@nixpkgs.nixlore.dev>
-In-Reply-To: <222254@nixpkgs.nixlore.dev>
-References: <222254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Thu, 06 Apr 2023 00:07:43 +0000
+Message-ID: <222273.c1498314213@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222254#issuecomment-1498281903
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1498314213
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push adds gobject-introspection as a nativeBuildInput. 
-
-> > it is probably best if `glib` is in `GI_TYPELIB_PATH` added by the wrapper just to be sure.
-> 
-> It isn't clear from this comment what you think I need to edit to make this work. Can you clarify this bit?
-
-Oh, I get it now, this is just saying I need to add wrapGAppsNoGuiHook. Let me add that too just in case.
+Ok, merging is currently blocked on https://discourse.nixos.org/t/prs-ready-for-review/3032/2037. If we fail to find someone with the right hardware in the next few days, I vote that we go ahead and merge.
