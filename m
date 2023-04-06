@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.3.0 -> 6.3.1
-Date: Thu, 06 Apr 2023 15:21:04 +0000
-Message-ID: <224918.c1499243927@nixpkgs.nixlore.dev>
-In-Reply-To: <224918@nixpkgs.nixlore.dev>
-References: <224918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
+Date: Thu, 06 Apr 2023 15:21:49 +0000
+Message-ID: <224804.rc1159950386@nixpkgs.nixlore.dev>
+In-Reply-To: <224804.rc1159837827@nixpkgs.nixlore.dev>
+References: <224804@nixpkgs.nixlore.dev> <224804.rc1159837827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224918#issuecomment-1499243927
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224804#discussion_r1159950386
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test has been queued for a day :upside_down_face: I will try to re-trigger them `@ofborg test pantheon` tomorrow, or you might do that [as soon as](https://github.com/NixOS/nixpkgs/pull/224918#issuecomment-1498370701) you found the webkitgtk builds done on hydra (i.e. nothing queued in [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk.aarch64-linux), [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk.x86_64-linux), [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk_4_1.x86_64-linux) and [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk_4_1.aarch64-linux)). Though I don't expect the test to fail as long as nixpkgs-review is happy.
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -23,9 +24,18 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -  cargoSha256 = "sha256-DZICb85B9pWT8bV06FYjS604RdomB5nqtR55R00CT8c=";
+> +  cargoHash = "sha256-7Xfnc91yQiAwAF5fvtiwnELUDb7LJeye3GtXNzYkUo8=";
+> +
+> +  cargoPatches = [
+> +    # resolved in 1.31.2
+> +    (fetchpatch {
+> +      name = "CVE-2023-28446.patch";
+> +      url = "https://github.com/denoland/deno/pull/18108/commits/d2442d27bf5bac5720bdf39341925a8592d5dd71.patch";
+
+if it's an already merged PR how can you change the patch before merging?
+It makes sense to pin the commit **before** the PR is merged
