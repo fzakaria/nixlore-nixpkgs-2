@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.13.7 -> 0.13.8
-Date: Thu, 06 Apr 2023 15:20:36 +0000
-Message-ID: <224998.r1375103793@nixpkgs.nixlore.dev>
-In-Reply-To: <224998@nixpkgs.nixlore.dev>
-References: <224998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.3.0 -> 6.3.1
+Date: Thu, 06 Apr 2023 15:21:04 +0000
+Message-ID: <224918.c1499243927@nixpkgs.nixlore.dev>
+In-Reply-To: <224918@nixpkgs.nixlore.dev>
+References: <224918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224998#pullrequestreview-1375103793
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224918#issuecomment-1499243927
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for updating. 1 comment
+The test has been queued for a day :upside_down_face: I will try to re-trigger them `@ofborg test pantheon` tomorrow, or you might do that [as soon as](https://github.com/NixOS/nixpkgs/pull/224918#issuecomment-1498370701) you found the webkitgtk builds done on hydra (i.e. nothing queued in [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk.aarch64-linux), [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk.x86_64-linux), [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk_4_1.x86_64-linux) and [here](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk_4_1.aarch64-linux)). Though I don't expect the test to fail as long as nixpkgs-review is happy.
