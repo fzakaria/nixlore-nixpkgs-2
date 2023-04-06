@@ -1,23 +1,27 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systray-x: init at 0.9.2
-Date: Thu, 06 Apr 2023 01:27:14 +0000
-Message-ID: <224691.c1498369803@nixpkgs.nixlore.dev>
-In-Reply-To: <224691@nixpkgs.nixlore.dev>
-References: <224691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ronin: init at 2.0.1
+Date: Thu, 06 Apr 2023 01:27:28 +0000
+Message-ID: <224580.rc1159198561@nixpkgs.nixlore.dev>
+In-Reply-To: <224580.patch.91d57a60f40f@nixpkgs.nixlore.dev>
+References: <224580@nixpkgs.nixlore.dev> <224580.patch.91d57a60f40f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224691#issuecomment-1498369803
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224580#discussion_r1159198561
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you sure this works?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2590,6 +2590,12 @@
+> [...]
+>      ];
+>    };
+> +  Ch1keen = {
+> +    email = "gihoong7@gmail.com";
+> +    github = "Ch1keen";
+> +    githubId = 40013212;
+> +    name = "Han Jeongjun";
+> +  };
 
-As I mention in the PR,
-
-> The only catch and last mile I didn't figure out is that thunderbird seems to ignore the files in /run/current-system/sw/lib/mozilla. So after installation, I manually did the following commands and could confirm it works properly:
-> ```
-> cp /run/current-system/sw/lib/mozilla/native-messaging-hosts/SysTray_X.json ~/.mozilla/native-messaging-hosts
-> cp /run/current-system/sw/lib/mozilla/thunderbird-addons/extensions/systray-x@Ximi1970.xpi ~/.thunderbird/${myprofile}/extensions/
-> ```
+Please add maintainer in a separate commit.
