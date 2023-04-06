@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zaedus" <Zaedus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 15.0.2 -> 15.1.0
-Date: Thu, 06 Apr 2023 20:02:28 +0000
-Message-ID: <224791.merged.1680811348@nixpkgs.nixlore.dev>
-In-Reply-To: <224791@nixpkgs.nixlore.dev>
-References: <224791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cariddi: 1.3.0 -> 1.3.1
+Date: Thu, 06 Apr 2023 20:03:40 +0000
+Message-ID: <225017.c1499551713@nixpkgs.nixlore.dev>
+In-Reply-To: <225017@nixpkgs.nixlore.dev>
+References: <225017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225017#issuecomment-1499551713
+X-GitHub-Login: Zaedus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b740337fb5b41e893d456e3b6cd5b62b6dad5098.
+Result of `nixpkgs-review pr 225017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cariddi
