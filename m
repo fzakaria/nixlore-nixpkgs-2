@@ -1,27 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "tarunKoyalwar" <tarunKoyalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] altgraph: init at 0.17.3
-Date: Thu, 06 Apr 2023 18:48:55 +0000
-Message-ID: <224856.rc1160144248@nixpkgs.nixlore.dev>
-In-Reply-To: <224856.patch.3bdb5541a6f3@nixpkgs.nixlore.dev>
-References: <224856@nixpkgs.nixlore.dev> <224856.patch.3bdb5541a6f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alterx: init at 0.0.1
+Date: Thu, 06 Apr 2023 18:57:25 +0000
+Message-ID: <224645.c1499488066@nixpkgs.nixlore.dev>
+In-Reply-To: <224645@nixpkgs.nixlore.dev>
+References: <224645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856#discussion_r1160144248
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224645#issuecomment-1499488066
+X-GitHub-Login: tarunKoyalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/altgraph/default.nix b/pkgs/development/python-modules/altgraph/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    description = "A fork of graphlib: a graph (network) package for constructing graphs";
-> +    longDescription = ''
-> +      altgraph is a fork of graphlib: a graph (network) package for constructing graphs,
-> +      BFS and DFS traversals, topological sort, shortest paths, etc. with graphviz output.
-> +      altgraph includes some additional usage of Python 2.6+ features and enhancements related to modulegraph and macholib.
-> +    '';
-> +    homepage = "https://altgraph.readthedocs.io/";
-> +    downloadPage = "https://pypi.org/project/altgraph/";
+@IndeedNotJames , yeah, no worries It was not a critique from my end too , just wanted to know nixOs better we actually intend to use nixOs for our usecase https://github.com/projectdiscovery/gozero/issues/6 . so its great that pd tools are part of nixpkgs .
 
-Wouldn't it be better to just set the pypi.org url as the homepage and drop the link to readthedocs.io?
+yeah it is known that maintainers do patch the update flags as we have seen it done with nuclei in kali , gitlab etc and we are ok with that and our goal is not replacing `package managers` so all good on that front , Thanks for the the compile flag / build tag suggestion . It seems like a great solution . I will raise the issue internally to check if we can do that . 
+
+also @IndeedNotJames , does nixpkgs have some sort of automation to check/pull latest versions of packages . if so does it support a custom endpoint for pulling latest version of a tool
