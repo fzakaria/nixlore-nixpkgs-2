@@ -1,46 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix pkgsMusl
-Date: Thu, 06 Apr 2023 05:37:45 +0000
-Message-ID: <224947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix pkgsMusl
+Date: Thu, 06 Apr 2023 05:37:46 +0000
+Message-ID: <224947.patch.3778e07994ec@nixpkgs.nixlore.dev>
+In-Reply-To: <224947@nixpkgs.nixlore.dev>
+References: <224947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224947/commits/3778e07994ec7727aa40d70420bce1ec504d6168
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 I broke `pkgsMusl` with #209870.
 
-Something odd is happening with `xgcc` (the temporary compiler that should be used only to compile `gcc`, although we are using it to compile a temporary `patchelf` too) and `libstdc++`.
+Something odd is happening with `xgcc` (the temporary compiler that
+should be used only to compile `gcc`, although we are using it to
+compile a temporary `patchelf` too) and `libstdc++`.
 
-The temporary fix in this commit is to use `-static-libstdc++` for the ephemeral `patchelf` built by `xgcc`.  It isn't pretty, but it appears to work.
+The temporary fix in this commit is to use `-static-libstdc++` for
+the ephemeral `patchelf` built by `xgcc`.  It isn't pretty, but it
+appears to work.
 
-I'm starting to think we shouldn't even be trying to recompile `patchelf` until we build the final `gcc`.  But that is too big of a change to be making this close to ZHF.
+Incorporates:
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- https://github.com/NixOS/nixpkgs/pull/224945
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224947
-base-commit: 6afd316cbc14071bcb099ae5705d9b8fc9a3427c
+ pkgs/stdenv/linux/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index ddfbc11b6405..e227b6850773 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -458,6 +458,14 @@ in
+           '';
+         };
+       };
++
++      # TODO(amjoseph): It is not yet entirely clear why this is necessary.
++      # Something strange is going on with xgcc and libstdc++ on pkgsMusl.
++      patchelf = super.patchelf.overrideAttrs(previousAttrs:
++        lib.optionalAttrs super.stdenv.hostPlatform.isMusl {
++          NIX_CFLAGS_COMPILE = (previousAttrs.NIX_CFLAGS_COMPILE or "") + " -static-libstdc++";
++        });
++
+     };
+ 
+     # `libtool` comes with obsolete config.sub/config.guess that don't recognize Risc-V.
