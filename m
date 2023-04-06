@@ -1,23 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 06 Apr 2023 21:11:46 +0000
-Message-ID: <223664.rc1160262437@nixpkgs.nixlore.dev>
-In-Reply-To: <223664.rc1160157818@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev> <223664.rc1160157818@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 21:13:19 +0000
+Message-ID: <223664.rc1160263413@nixpkgs.nixlore.dev>
+In-Reply-To: <223664.rc1160253845@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev> <223664.rc1160253845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160262437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160263413
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-> @@ -25,17 +25,19 @@
->    builtins.head optLevels
->  , faiss # To run demos in the tests
->  , runCommand
-> -}:
-> +}@inputs:
+> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
+> @@ -1,10 +1,17 @@
+> [...]
+>  
+> -overrideCC stdenv (wrapCCWith rec {
+> -  cc = compatibleStdenv.cc.cc;
+> -  libcxx = stdenv.cc.cc.lib;
+> +overrideCC nixpkgsStdenv (wrapCCWith {
+> +  cc = nvccCompatibleStdenv.cc.cc;
+> +
+> +  # This option is for libcxx, but we (ab)use it for gcc's libstdc++. Note that
 
-ok that's a fair point. I'm happy to go either way
+(it also "rhymes" with the end of the sentence: "gcc's libstdc++")
