@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] bearer: 1.9.0 -> 1.11.0
-Date: Thu, 06 Apr 2023 02:27:03 +0000
-Message-ID: <224927.patch.4ebc4f74783b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] telegraf: 1.26.3 -> 1.27.0
+Date: Thu, 06 Apr 2023 02:27:04 +0000
+Message-ID: <224927.patch.6f3ea67cff55@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/4ebc4f74783bd02abd3a3d534225962d633d0d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/6f3ea67cff553268fe0b562b97c54bac94ac2e70
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/influxdata/telegraf/compare/v1.26.3...v1.27.0
+
+Changelog: https://github.com/influxdata/telegraf/blob/v1.27.0/CHANGELOG.md
 ---
- pkgs/development/tools/bearer/default.nix | 6 +++---
+ pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/bearer/default.nix b/pkgs/development/tools/bearer/default.nix
-index 6ca484de1506..1ddf5460b7ed 100644
---- a/pkgs/development/tools/bearer/default.nix
-+++ b/pkgs/development/tools/bearer/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index 4f8108472dc5..45a793ee2abf 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -8,7 +8,7 @@
  
  buildGoModule rec {
-   pname = "bearer";
--  version = "1.9.0";
-+  version = "1.11.0";
+   pname = "telegraf";
+-  version = "1.26.3";
++  version = "1.27.0";
  
-   src = fetchFromGitHub {
-     owner = "bearer";
-     repo = "bearer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p+nQiIZfTScS6zNc8+qa+X5onfSecJzIrwMkWonJ3/w=";
-+    hash = "sha256-JbxITOF+6LxITA1Ujy9ZbCO9vSym/qfbEascKDvogJk=";
+   excludedPackages = "test";
+ 
+@@ -18,10 +18,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "sha256-B1jYtJFj9hQT2ub9KaeoiWJZN9CHyZzA7juk0JZ0ZAo=";
++    sha256 = "sha256-uA3vmFVYTr0iUDFpYPHSzpsCXzGE0qdIw+5LoVzfkug=";
    };
  
--  vendorHash = "sha256-FRB01Tfz87MZp4V0HPeiEgYV8KEPcbzkeUM0uIBh6DU=";
-+  vendorHash = "sha256-MKfD6RBMaCxB09SX0FlH+mJnzXyw2KkkOnVvBTMdb/w=";
+-  vendorHash = "sha256-dwUVmUzQn66Pz4vY9JIHVImiM4FwbAPZctSach/jH4c=";
++  vendorHash = "sha256-CHYJOnPfE7En9PXnpt+nWFPRDMh8RPDcgOS/gJu9l3w=";
+   proxyVendor = true;
  
-   subPackages = [
-     "cmd/bearer"
+   ldflags = [
