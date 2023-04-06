@@ -1,44 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] rustus: 0.7.2 -> 0.7.3
-Date: Thu, 06 Apr 2023 02:27:20 +0000
-Message-ID: <224927.patch.4476d1994229@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] subfinder: 2.5.9 -> 2.6.0
+Date: Thu, 06 Apr 2023 02:27:21 +0000
+Message-ID: <224927.patch.eb201eedd39e@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/4476d19942290a863ad712d989b964e1d4f73e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/eb201eedd39ed626ee1e2187a856777ce3673320
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/networking/rustus/default.nix | 6 +++---
+ pkgs/tools/networking/subfinder/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/networking/rustus/default.nix b/pkgs/servers/networking/rustus/default.nix
-index a656a80958f5..6506143c592e 100644
---- a/pkgs/servers/networking/rustus/default.nix
-+++ b/pkgs/servers/networking/rustus/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
+index aebf6d63fa58..6259e12ab780 100644
+--- a/pkgs/tools/networking/subfinder/default.nix
++++ b/pkgs/tools/networking/subfinder/default.nix
+@@ -5,16 +5,16 @@
  
- let
-   pname = "rustus";
--  version = "0.7.2";
-+  version = "0.7.3";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "s3rius";
+ buildGoModule rec {
+   pname = "subfinder";
+-  version = "2.5.9";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
      repo = pname;
-     rev = version;
--    hash = "sha256-In/GKtQbp52Zg1cePMJds9aagS3Ga/CKIM+k2efFnKs=";
-+    hash = "sha256-lVNbUCU+D8Q4qDj1xBab6ka4T1ainp/GSgUgdDkprEk=";
+     rev = "v${version}";
+-    sha256 = "sha256-d2xVK7KdmSUeOVBtTysKX5cB7E59tXt9d/uORA31Wd4=";
++    sha256 = "sha256-oNRQ+71j+i2ED3JJ+7iMh0jTpbxDD+b/P1rTT47YSmc=";
    };
  
--  cargoHash = "sha256-6pOXiTRquxumoS8fD/yjZI4fh8mGeF2XT4rvkjx0AuU=";
-+  cargoHash = "sha256-ueZIKFnXuhQ4MHZX2e5yJXOyKuzhWOIBJbTbvoeV3m8=";
+-  vendorHash = "sha256-WZrwvKEznv2LFuOVW4kRzS9bmKuGbanMiV7TpvnxTIo=";
++  vendorHash = "sha256-KEmTbMt8gPTEvoLDLpFWO/8JS0So+g9oh0wc8kfeqhw=";
  
-   env.OPENSSL_NO_VENDOR = 1;
+   modRoot = "./v2";
  
