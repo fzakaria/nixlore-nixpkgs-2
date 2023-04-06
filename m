@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring the Haskell documentation back into nixpkgs
-Date: Sun, 26 Mar 2023 14:00:49 +0000
-Message-ID: <121403.closed.1679839249@nixpkgs.nixlore.dev>
-In-Reply-To: <121403@nixpkgs.nixlore.dev>
-References: <121403@nixpkgs.nixlore.dev>
+Subject: Re: SHA Sum of Ideamaker no longer correct
+Date: Thu, 06 Apr 2023 17:30:48 +0000
+Message-ID: <121185.c1499398276@nixpkgs.nixlore.dev>
+In-Reply-To: <121185@nixpkgs.nixlore.dev>
+References: <121185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121185#issuecomment-1499398276
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ideamaker has been marked broken since 2021-05-02
