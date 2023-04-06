@@ -1,15 +1,17 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trurl: init at 0.3
-Date: Thu, 06 Apr 2023 07:16:50 +0000
-Message-ID: <224526.c1498602292@nixpkgs.nixlore.dev>
-In-Reply-To: <224526@nixpkgs.nixlore.dev>
-References: <224526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: 2023-03-11 -> 2023-04-03
+Date: Thu, 06 Apr 2023 07:18:58 +0000
+Message-ID: <224522.r1374202772@nixpkgs.nixlore.dev>
+In-Reply-To: <224522@nixpkgs.nixlore.dev>
+References: <224522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224526#issuecomment-1498602292
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224522#pullrequestreview-1374202772
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[trurl 0.3](https://github.com/curl/trurl/releases/tag/trurl-0.3)  has been tagged.
+Approved.
+
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>
