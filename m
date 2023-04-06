@@ -1,73 +1,73 @@
 From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ocamlPackages.iomux: init at 0.3
-Date: Thu, 06 Apr 2023 02:28:08 +0000
-Message-ID: <224927.patch.bf7e951996bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ocamlPacakges.domain-local-await: init at 0.2.0
+Date: Thu, 06 Apr 2023 02:28:09 +0000
+Message-ID: <224927.patch.b81b9b0df913@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/bf7e951996bc9d6ad734e5670e2a517dfdbaa7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/b81b9b0df913cee1ffffd99d09ea19258813518e
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/iomux/default.nix           | 34 +++++++++++++++++++
+ .../domain-local-await/default.nix            | 34 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/iomux/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/domain-local-await/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/iomux/default.nix b/pkgs/development/ocaml-modules/iomux/default.nix
+diff --git a/pkgs/development/ocaml-modules/domain-local-await/default.nix b/pkgs/development/ocaml-modules/domain-local-await/default.nix
 new file mode 100644
-index 000000000000..f1dc827a32d0
+index 000000000000..b5c4c980f063
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/iomux/default.nix
++++ b/pkgs/development/ocaml-modules/domain-local-await/default.nix
 @@ -0,0 +1,34 @@
 +{ lib
-+, fetchurl
 +, buildDunePackage
-+, dune-configurator
-+, alcotest
++, fetchurl
++, mdx
 +}:
 +
 +buildDunePackage rec {
-+  pname = "iomux";
-+  version = "0.3";
++  pname = "domain-local-await";
++  version = "0.2.0";
 +
-+  minimalOCamlVersion = "4.08";
++  minimalOCamlVersion = "5.0";
 +  duneVersion = "3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/haesbaert/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "zNJ3vVOv0BEpHLiC8Y610F87uiMlfYNo28ej0H+EU+c=";
++    url = "https://github.com/ocaml-multicore/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "2DCJsI3nGPtbXnU8jRvzR1iNAkNuekVy4Lid1qnHXDo=";
 +  };
 +
-+  buildInputs = [
-+    dune-configurator
++  checkInputs = [
++    mdx
 +  ];
 +
-+  checkInputs = [
-+    alcotest
++  nativeCheckInputs = [
++    mdx.bin
 +  ];
 +
 +  meta = {
-+    homepage = "https://github.com/haesbaert/ocaml-${pname}";
-+    description = "IO Multiplexers for OCaml";
-+    license = with lib.licenses; [ isc ];
++    homepage = "https://github.com/ocaml-multicore/ocaml-${pname}";
++    changelog = "https://github.com/ocaml-multicore/ocaml-${pname}/raw/v${version}/CHANGES.md";
++    description = "A scheduler independent blocking mechanism";
++    license = with lib.licenses; [ bsd0 ];
 +    maintainers = with lib.maintainers; [ toastal ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 05be94f39eaf..bf1d3eb65887 100644
+index bf1d3eb65887..c29f7b187bb5 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -663,6 +663,8 @@ let
+@@ -345,6 +345,8 @@ let
  
-     integers_stubs_js = callPackage ../development/ocaml-modules/integers_stubs_js { };
+     dolog = callPackage ../development/ocaml-modules/dolog { };
  
-+    iomux = callPackage ../development/ocaml-modules/iomux { };
++    domain-local-await = callPackage ../development/ocaml-modules/domain-local-await { };
 +
-     io-page = callPackage ../development/ocaml-modules/io-page { };
+     domain-name = callPackage ../development/ocaml-modules/domain-name { };
  
-     ipaddr = callPackage ../development/ocaml-modules/ipaddr { };
+     domainslib = callPackage ../development/ocaml-modules/domainslib { };
