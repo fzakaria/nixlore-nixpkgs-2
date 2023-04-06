@@ -1,15 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs-lib.formats: consistent comment support
-Date: Thu, 06 Apr 2023 14:36:44 +0000
-Message-ID: <224456.r1374981259@nixpkgs.nixlore.dev>
-In-Reply-To: <224456@nixpkgs.nixlore.dev>
-References: <224456@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 14:57:08 +0000
+Message-ID: <224456.rc1159919163@nixpkgs.nixlore.dev>
+In-Reply-To: <224456.rc1159875031@nixpkgs.nixlore.dev>
+References: <224456@nixpkgs.nixlore.dev> <224456.rc1159875031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224456#pullrequestreview-1374981259
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224456#discussion_r1159919163
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -34,7 +39,7 @@ rec {
+>    inherit (import ./formats/java-properties/default.nix { inherit lib pkgs; })
+>      javaProperties;
+>  
+> -  json = {}: {
+> +  json = { ... }: {
+
+From my understanding, the `...` was added so that all of the formatters accept the same arguments (even if unused) ,so that you could treat the formatter as arbitrary. (Any arguments they don't use are just ignored, so you could swap out without issue.)
