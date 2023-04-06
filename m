@@ -1,28 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "orthros" <orthros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
-Date: Thu, 06 Apr 2023 15:42:40 +0000
-Message-ID: <224804.rc1159972809@nixpkgs.nixlore.dev>
-In-Reply-To: <224804.rc1159837827@nixpkgs.nixlore.dev>
-References: <224804@nixpkgs.nixlore.dev> <224804.rc1159837827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upspin: init at unstable-2023-02-05
+Date: Thu, 06 Apr 2023 15:44:44 +0000
+Message-ID: <224850.rc1159974921@nixpkgs.nixlore.dev>
+In-Reply-To: <224850.rc1159248046@nixpkgs.nixlore.dev>
+References: <224850@nixpkgs.nixlore.dev> <224850.rc1159248046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224804#discussion_r1159972809
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224850#discussion_r1159974921
+X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -23,9 +24,18 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/tools/filesystems/upspin/default.nix b/pkgs/tools/filesystems/upspin/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> -  cargoSha256 = "sha256-DZICb85B9pWT8bV06FYjS604RdomB5nqtR55R00CT8c=";
-> +  cargoHash = "sha256-7Xfnc91yQiAwAF5fvtiwnELUDb7LJeye3GtXNzYkUo8=";
 > +
-> +  cargoPatches = [
-> +    # resolved in 1.31.2
-> +    (fetchpatch {
-> +      name = "CVE-2023-28446.patch";
-> +      url = "https://github.com/denoland/deno/pull/18108/commits/d2442d27bf5bac5720bdf39341925a8592d5dd71.patch";
+> +  vendorSha256 = "sha256-Jl++FvKyqz5WFa/Eoly+UnFsoC9Qwdaizhkq6LyJ+XQ=";
+> +
+> +  # No upstream tests
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A set of protocols and reference implementations that can be used to join things like file systems and other storage services to a global name space.";
 
-I know some maintainers who fetch the PR ref, update the patch locally, merge it locally, and push the merged commit to `origin/main`; the GitHub UI shows the PR as merged but the contents from the original PR could vary.
-Sorry for the noise, I know is a very specific workflow.
+Good point. I tried to simplify it.
