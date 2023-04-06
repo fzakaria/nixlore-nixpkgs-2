@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: cleanup
-Date: Thu, 06 Apr 2023 10:27:35 +0000
-Message-ID: <224968.c1498845170@nixpkgs.nixlore.dev>
-In-Reply-To: <224968@nixpkgs.nixlore.dev>
-References: <224968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: disable dvi support if cross-compiling
+Date: Thu, 06 Apr 2023 10:27:36 +0000
+Message-ID: <224930.c1498845184@nixpkgs.nixlore.dev>
+In-Reply-To: <224930@nixpkgs.nixlore.dev>
+References: <224930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224968#issuecomment-1498845170
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224930#issuecomment-1498845184
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224968` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tracy
+Apparently texlive can now be cross compiled... https://github.com/NixOS/nixpkgs/pull/223303#issuecomment-1498571630
