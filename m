@@ -1,60 +1,46 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.buildDunePackage: Drop support for useDune2
-Date: Thu, 06 Apr 2023 20:32:40 +0000
-Message-ID: <225044.rc1160234665@nixpkgs.nixlore.dev>
-In-Reply-To: <225044.patch.15371087f4c4@nixpkgs.nixlore.dev>
-References: <225044@nixpkgs.nixlore.dev> <225044.patch.15371087f4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 2.0.0 -> 2.0.1
+Date: Thu, 06 Apr 2023 20:33:11 +0000
+Message-ID: <225045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225044#discussion_r1160234665
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225045
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -3,7 +3,15 @@
-> [...]
-> +    args.duneVersion or (
-> +        if builtins.hasAttr "useDune2" args then
-> +          if args.useDune2 or true then
-> +            builtins.trace "`useDune2 = true` is deprecated please consider replacing it with duneVersion = \"2\"" "2"
-> +          else
-> +            builtins.trace "`useDune2 = false` is deprecated please consider replacing it with duneVersion = \"1\"" "1"
-> +        else "2"
-> +      ); in
+###### Description of changes
 
-I tested this change with this file:
+https://github.com/sigstore/cosign/releases/tag/v2.0.1
 
-dune.nix:
-```nix
-dune = args: args.duneVersion or (if args.useDune2 or true then "2" else "1")
-dune = args:
-    args.duneVersion or (
-        if builtins.hasAttr "useDune2" args then
-          if args.useDune2 or true then
-            builtins.trace "`useDune2 = true` is deprecated please consider replacing it with duneVersion = \"2\"" "2"
-          else
-            builtins.trace "`useDune2 = false` is deprecated please consider replacing it with duneVersion = \"1\"" "1"
-        else "2"
-      )
+###### Things done
 
-assert (dune { }) == "2"; true
-assert (dune { useDune2 = true; }) == "2"; true 
-assert (dune { useDune2 = false; }) == "1"; true
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-assert (dune { duneVersion = "1"; }) == "1"; true
-assert (dune { duneVersion = "1"; useDune2 = true; }) == "1"; true
-assert (dune { duneVersion = "1"; useDune2 = false; }) == "1"; true
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-assert (dune { duneVersion = "2"; }) == "2"; true
-assert (dune { duneVersion = "2"; useDune2 = true; }) == "2"; true
-assert (dune { duneVersion = "2"; useDune2 = false; }) == "2"; true
+  1 package built:
 
-assert (dune { duneVersion = "3"; }) == "3"; true
-assert (dune { duneVersion = "3"; useDune2 = true; }) == "3"; true
-assert (dune { duneVersion = "3"; useDune2 = false; }) == "3"; true
-```
-and this command `nix repl < dune.nix 2>&1 | grep -v TCSADRAIN` I see no assert triggered ans see only two trace.
+- cosign
 
-If you uncomment the second implementation you get the same result. I enumerated all possible case (duneVersion: absent, "1", "2" and "3", useDune2: absent, true, false). So I am confident this change will doesn't cause regression.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225045
+base-commit: 1a14c8d6b157e2402695db4e5a05bd3f5c90a16c
