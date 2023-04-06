@@ -1,49 +1,15 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: Fix rvim :diffpatch security issue
-Date: Thu, 06 Apr 2023 10:29:04 +0000
-Message-ID: <224977.patch.2d0cb31053f4@nixpkgs.nixlore.dev>
-In-Reply-To: <224977@nixpkgs.nixlore.dev>
-References: <224977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: cleanup
+Date: Thu, 06 Apr 2023 10:29:46 +0000
+Message-ID: <224968.merged.1680776986@nixpkgs.nixlore.dev>
+In-Reply-To: <224968@nixpkgs.nixlore.dev>
+References: <224968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224977/commits/2d0cb31053f4db49efaca62edf3bc33bf9a4bb8b
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224968
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 66369c266d60..633392fffb3e 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,20 @@
--{ lib, fetchFromGitHub }:
-+{ lib, fetchFromGitHub, fetchpatch, applyPatches }:
- rec {
-   version = "9.0.0609";
- 
--  src = fetchFromGitHub {
--    owner = "vim";
--    repo = "vim";
--    rev = "v${version}";
--    hash = "sha256-UBj3pXY6rdekKnCX/V/4o8LLBMZkNs1U4Z4KuvisIYQ=";
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "vim";
-+      repo = "vim";
-+      rev = "v${version}";
-+      hash = "sha256-UBj3pXY6rdekKnCX/V/4o8LLBMZkNs1U4Z4KuvisIYQ=";
-+    };
-+    patches = [
-+      (fetchpatch {
-+        url = "https://github.com/vim/vim/commit/23a971da506249fc8388f06cd5c011b83406ac5c.patch";
-+        hash = "sha256-G9WiIU6gyIsfL6KL4qku3sgxtp0aitol60VJSUmSKdo=";
-+      })
-+    ];
-   };
- 
-   enableParallelBuilding = true;
+Merged into master as 729fd555e695ad66b409c99c571e242e114fc2a2.
