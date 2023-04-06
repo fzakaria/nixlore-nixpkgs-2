@@ -1,17 +1,15 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cudatoolkit: use nix-built dependencies to avoid spurious failures
-Date: Thu, 06 Apr 2023 13:32:44 +0000
-Message-ID: <224646.c1499071700@nixpkgs.nixlore.dev>
-In-Reply-To: <224646@nixpkgs.nixlore.dev>
-References: <224646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages_12.cudatoolkit: hotfix after switching to autoPatchelfHook
+Date: Thu, 06 Apr 2023 13:35:53 +0000
+Message-ID: <224986.c1499075820@nixpkgs.nixlore.dev>
+In-Reply-To: <224986@nixpkgs.nixlore.dev>
+References: <224986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1499071700
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224986#issuecomment-1499075820
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge Ah thanks for clearing that up! I'll try out the patch later today 😊
-
-@SpamDoodler It's new, its shiny, I want it 😄. I think https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1498945232 was the insight we needed which explains why our non-local cuda toolchains are so fragile. We should rework our `*_nvptx` toolchains to use this cuda properly. I think this also explains why things didn't work with WSL.
+Since I broke both `cudaPackages_11_8` and `cudaPackages_12`, should we consider `recurseIntoAttrs` for minor releases of `cudaPackages`? This would add a lot of noise to `nix search`, but IIUC would force `nixpkgs-review` to build all these flavours of cuda
