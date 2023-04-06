@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Thu, 06 Apr 2023 20:29:01 +0000
-Message-ID: <223664.rc1160229536@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 20:31:46 +0000
+Message-ID: <223664.rc1160233479@nixpkgs.nixlore.dev>
 In-Reply-To: <223664.rc1160157818@nixpkgs.nixlore.dev>
 References: <223664@nixpkgs.nixlore.dev> <223664.rc1160157818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160229536
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#discussion_r1160233479
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -}:
 > +}@inputs:
 
->   `stdenv = if cudaSupport then backendStdenv else stdenv;`
-
-This causes infinite recursion in (whatever version of Nix I've tried this with a month ago)
+What about something like
+```nix
+effectiveStdenv = if cudaSupport then backendStdenv else stdenv;
+```
+?
