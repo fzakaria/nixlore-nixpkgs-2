@@ -1,50 +1,19 @@
-From: "Arthur Outhenin-Chalandre" <arthur.outhenin-chalandre@proton.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-bridge: 3.0.21 -> 3.1.0
-Date: Thu, 06 Apr 2023 11:38:42 +0000
-Message-ID: <224985.patch.9f6596ebe707@nixpkgs.nixlore.dev>
-In-Reply-To: <224985@nixpkgs.nixlore.dev>
-References: <224985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.14.0.1720 -> 5.14.2.2046
+Date: Thu, 06 Apr 2023 11:42:34 +0000
+Message-ID: <224825.c1498932147@nixpkgs.nixlore.dev>
+In-Reply-To: <224825@nixpkgs.nixlore.dev>
+References: <224825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224985/commits/9f6596ebe707e2722f59bd545a95661b23de5a28
-X-GitHub-Login: MrFreezeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224825#issuecomment-1498932147
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Outhenin-Chalandre <arthur.outhenin-chalandre@proton.ch>
----
- .../applications/networking/protonmail-bridge/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 224825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-index 3cac4a2dcdd6..340adc657a51 100644
---- a/pkgs/applications/networking/protonmail-bridge/default.nix
-+++ b/pkgs/applications/networking/protonmail-bridge/default.nix
-@@ -2,23 +2,21 @@
- 
- buildGoModule rec {
-   pname = "protonmail-bridge";
--  version = "3.0.21";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonMail";
-     repo = "proton-bridge";
-     rev = "v${version}";
--    hash = "sha256-aRzVXmAWRifIGCAPWYciBhK9XMvsmtHc67XRoI19VYU=";
-+    hash = "sha256-jCoTFpxEHk0ITEzJ3RaVeUpzX4E7tuI9ZBKwabtOT6w=";
-   };
- 
--  vendorHash = "sha256-zCE4LO6m4uyOvSzhUbzH2F9EgDs0UZH4eCl6lfRjIRQ=";
-+  vendorHash = "sha256-zWcqEAeHbBUVRLPw37NgWOoiq/CXCcP/geP3lfo4TWg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ libsecret ];
- 
--  proxyVendor = true; # Bridge uses some C headers so we have to enable proxyVendor
--
-   preBuild = ''
-     patchShebangs ./utils/
-     (cd ./utils/ && ./credits.sh bridge)
+  1 package built:
+
+- zoom-us
