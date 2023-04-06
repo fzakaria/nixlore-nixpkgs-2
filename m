@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.nitime: disable test_psd_matlab
-Date: Wed, 05 Apr 2023 19:30:31 +0000
-Message-ID: <216091.closed.1680723031@nixpkgs.nixlore.dev>
-In-Reply-To: <216091@nixpkgs.nixlore.dev>
-References: <216091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: fix file urls
+Date: Thu, 06 Apr 2023 17:15:23 +0000
+Message-ID: <216247.c1499378225@nixpkgs.nixlore.dev>
+In-Reply-To: <216247@nixpkgs.nixlore.dev>
+References: <216247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216091
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216247#issuecomment-1499378225
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+was fixed in 7097fbe6
