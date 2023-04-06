@@ -1,18 +1,30 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: disable tests if cross
-Date: Thu, 06 Apr 2023 03:22:05 +0000
-Message-ID: <224903.c1498438433@nixpkgs.nixlore.dev>
-In-Reply-To: <224903@nixpkgs.nixlore.dev>
-References: <224903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] terraform-providers: update 2023-04-06
+Date: Thu, 06 Apr 2023 03:22:42 +0000
+Message-ID: <224936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224903#issuecomment-1498438433
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224936
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this changes nothing for native builds, but at least builds for aarch64 on x86-64 (tested with #224901), I'm not opposed to merging this, but I'd strongly prefer fixing the stuff that does not work over disabling it:
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-- the manpages build when we use `buildPackages.python3Packages.sphinx` instead of `python3.pkgs.sphinx` and move `check` to `buildInputs`.
-- synctex support works when texlive.bin cross-compiles, so I'd love to get #223303 in instead (yes, I know that this is terrible to review)
+https://github.com/NixOS/nixpkgs/actions/runs/4625008735
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224936
+base-commit: 060e8eee747772fe07b4751404ddcf998aeccbf3
