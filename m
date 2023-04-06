@@ -1,41 +1,50 @@
-From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
+From: "Arthur Outhenin-Chalandre" <arthur.outhenin-chalandre@proton.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-bridge: 3.0.21 -> 3.1.0
-Date: Thu, 06 Apr 2023 11:38:41 +0000
-Message-ID: <224985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-bridge: 3.0.21 -> 3.1.0
+Date: Thu, 06 Apr 2023 11:38:42 +0000
+Message-ID: <224985.patch.9f6596ebe707@nixpkgs.nixlore.dev>
+In-Reply-To: <224985@nixpkgs.nixlore.dev>
+References: <224985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224985/commits/9f6596ebe707e2722f59bd545a95661b23de5a28
 X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Update to 3.1.0 https://github.com/ProtonMail/proton-bridge/releases/tag/v3.1.0
-- remove proxyVendor (package is now pure go AFAIU)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Outhenin-Chalandre <arthur.outhenin-chalandre@proton.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224985
-base-commit: 3195efb8c36790b627a4e64e902efe868949d28f
+ .../applications/networking/protonmail-bridge/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+index 3cac4a2dcdd6..340adc657a51 100644
+--- a/pkgs/applications/networking/protonmail-bridge/default.nix
++++ b/pkgs/applications/networking/protonmail-bridge/default.nix
+@@ -2,23 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "protonmail-bridge";
+-  version = "3.0.21";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonMail";
+     repo = "proton-bridge";
+     rev = "v${version}";
+-    hash = "sha256-aRzVXmAWRifIGCAPWYciBhK9XMvsmtHc67XRoI19VYU=";
++    hash = "sha256-jCoTFpxEHk0ITEzJ3RaVeUpzX4E7tuI9ZBKwabtOT6w=";
+   };
+ 
+-  vendorHash = "sha256-zCE4LO6m4uyOvSzhUbzH2F9EgDs0UZH4eCl6lfRjIRQ=";
++  vendorHash = "sha256-zWcqEAeHbBUVRLPw37NgWOoiq/CXCcP/geP3lfo4TWg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ libsecret ];
+ 
+-  proxyVendor = true; # Bridge uses some C headers so we have to enable proxyVendor
+-
+   preBuild = ''
+     patchShebangs ./utils/
+     (cd ./utils/ && ./credits.sh bridge)
