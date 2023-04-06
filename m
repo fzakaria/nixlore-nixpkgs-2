@@ -1,32 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] rage: fix hash
-Date: Thu, 06 Apr 2023 02:27:39 +0000
-Message-ID: <224927.patch.28eaa7ebc151@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] terraform-providers.cloudamqp: 1.26.2 -> 1.27.0
+Date: Thu, 06 Apr 2023 02:27:40 +0000
+Message-ID: <224927.patch.7fd1f842a0be@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/28eaa7ebc151292f24b32d17016ad3aa950ecfc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/7fd1f842a0be6c1f40c70eb440610784f9215248
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream retagged v0.9.2
 ---
- pkgs/tools/security/rage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/rage/default.nix b/pkgs/tools/security/rage/default.nix
-index bf17556b03a6..ea8e304099c0 100644
---- a/pkgs/tools/security/rage/default.nix
-+++ b/pkgs/tools/security/rage/default.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "str4d";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JLtP3zimNL1UIFsbvtV2JO3PVV6w9VnfjpROs2UoFcU=";
-+    hash = "sha256-hFuuwmwe0ti4Y8mSJyNqUIhZjFC6qtv6W5cwtNjPUFQ=";
-   };
- 
-   cargoHash = "sha256-1gtLWU6uiWzUfYy9y3pb2vcnUC3H+Mf9rglmqNd989M=";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 49279d7595b9..6c149a416b15 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -209,11 +209,11 @@
+     "vendorHash": null
+   },
+   "cloudamqp": {
+-    "hash": "sha256-1INYBqZcv7IRqhbt5Q/aZ2MYMwH7A0h1UzF4KZ9AK3U=",
++    "hash": "sha256-35pcXFmVCO2naCeDDcNtgzUeMdkGfGBxZvYSSGtH824=",
+     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
+     "owner": "cloudamqp",
+     "repo": "terraform-provider-cloudamqp",
+-    "rev": "v1.26.2",
++    "rev": "v1.27.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-qIgr+ynaNSfNx1iW5RJrNHvEnlr46dBzIi+5IXYn+3Q="
+   },
