@@ -1,41 +1,36 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "Silvio Ankermann" <silvio@booq.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add Lykos153 to maintainer-list.nix
-Date: Thu, 06 Apr 2023 08:13:37 +0000
-Message-ID: <224966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add Lykos153 to maintainer-list.nix
+Date: Thu, 06 Apr 2023 08:13:38 +0000
+Message-ID: <224966.patch.3ef998fa14e7@nixpkgs.nixlore.dev>
+In-Reply-To: <224966@nixpkgs.nixlore.dev>
+References: <224966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224966/commits/3ef998fa14e7fc04ff90c017cd8eac42ea91e978
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-svn path=/nixpkgs/branches/0.5-stable/; revision=993
-
-###### Description of changes
-Add Lykos153 to maintainer-list.nix
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224966
-base-commit: bd573376adf61001f9bc6ebef36c5c6b220ccb39
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ca162d3ddba7..d65679c9f064 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7294,6 +7294,13 @@
+     githubId = 7910815;
+     name = "Alex McGrath";
+   };
++  lykos153 = {
++    email = "silvio@booq.org";
++    matrix = "@silvio:booq.org";
++    github = "Lykos153";
++    githubId = 6453662;
++    name = "Silvio Ankermann";
++  };
+   lynty = {
+     email = "ltdong93+nix@gmail.com";
+     github = "lynty";
