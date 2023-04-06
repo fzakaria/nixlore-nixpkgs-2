@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restool: fix source location
-Date: Thu, 06 Apr 2023 19:11:45 +0000
-Message-ID: <224975.merged.1680808305@nixpkgs.nixlore.dev>
-In-Reply-To: <224975@nixpkgs.nixlore.dev>
-References: <224975@nixpkgs.nixlore.dev>
+Subject: Re: Package request: typstfmt
+Date: Thu, 06 Apr 2023 19:13:05 +0000
+Message-ID: <224797.c1499503998@nixpkgs.nixlore.dev>
+In-Reply-To: <224797@nixpkgs.nixlore.dev>
+References: <224797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224975
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224797#issuecomment-1499503998
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc2bb7163bf6115582c1332465e3c1a4b8b9114.
+looks like it is still a WIP in https://github.com/astrale-sharp/typst-fmt/pull/13?
