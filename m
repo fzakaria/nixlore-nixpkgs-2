@@ -1,15 +1,21 @@
-From: "sapphire-arches" <sapphire-arches@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nut: 2.7.4 -> 2.8.0 WIP
-Date: Tue, 28 Feb 2023 11:02:31 +0000
-Message-ID: <170930.c1447981322@nixpkgs.nixlore.dev>
-In-Reply-To: <170930@nixpkgs.nixlore.dev>
-References: <170930@nixpkgs.nixlore.dev>
+Subject: Re: command_not_found_handle needs to be rewritten for flakes
+Date: Thu, 06 Apr 2023 21:24:08 +0000
+Message-ID: <171054.c1499647004@nixpkgs.nixlore.dev>
+In-Reply-To: <171054@nixpkgs.nixlore.dev>
+References: <171054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170930#issuecomment-1447981322
-X-GitHub-Login: sapphire-arches
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171054#issuecomment-1499647004
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, is anything still blocking now that #186002 is in? If there is, I can maybe take a stab at it -- I'd like to update to nut 2.8 =)
+Just want to report success [with the nix-index approach](https://github.com/edrex/nixcfg/commit/2d7a61395db0e7c0b8832e97a2c3cf060c3d4109). 
+
+Given someone willing to contribute labor, would this be suitable for upstreaming to enable NixOS's command-not-found to work with flakes?
+
+> one would have to pin the prebuilt index and bump it manually?
+
+There are auto-updated references to the latest release in https://github.com/Mic92/nix-index-database/blob/main/packages.nix
