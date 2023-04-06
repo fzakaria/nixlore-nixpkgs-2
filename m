@@ -1,15 +1,21 @@
 From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghosttohugo: init at v0.5.3
-Date: Thu, 06 Apr 2023 03:08:55 +0000
-Message-ID: <222502.r1373990980@nixpkgs.nixlore.dev>
-In-Reply-To: <222502@nixpkgs.nixlore.dev>
-References: <222502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cannelloni: init at 1.1.0
+Date: Thu, 06 Apr 2023 03:09:25 +0000
+Message-ID: <222367.rc1159239737@nixpkgs.nixlore.dev>
+In-Reply-To: <222367.patch.d9a45f203438@nixpkgs.nixlore.dev>
+References: <222367@nixpkgs.nixlore.dev> <222367.patch.d9a45f203438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222502#pullrequestreview-1373990980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222367#discussion_r1159239737
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/cannelloni/default.nix b/pkgs/os-specific/linux/cannelloni/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, lib, pkgs, sctpSupport ? true, ... }:
+
+```suggestion
+{ stdenv, lib, pkgs, sctpSupport ? true }:
+```
