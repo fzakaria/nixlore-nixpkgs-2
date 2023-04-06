@@ -1,40 +1,122 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/buildbot: pin sqlalchemy at 1.4.47
-Date: Thu, 06 Apr 2023 21:47:13 +0000
-Message-ID: <225056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/buildbot: pin sqlalchemy at 1.4.47
+Date: Thu, 06 Apr 2023 21:47:14 +0000
+Message-ID: <225056.patch.41bf34d127cb@nixpkgs.nixlore.dev>
+In-Reply-To: <225056@nixpkgs.nixlore.dev>
+References: <225056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225056/commits/41bf34d127cb7840d60a70bf1ecb9c5e33bd6db7
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #224459
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225056
-base-commit: ed045294122a9a2d50e98c8c8e8eb879d72af280
+ .../python-modules/buildbot/default.nix       | 55 ++++++++-----------
+ 1 file changed, 22 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index c1a0de718200..6accc257af64 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -1,33 +1,9 @@
+ { lib
+ , stdenv
+-, buildPythonPackage
+-, fetchPypi
+ , makeWrapper
+ , pythonOlder
+-, python
+-, twisted
+-, jinja2
+-, msgpack
+-, zope_interface
+-, sqlalchemy
+-, alembic
+-, python-dateutil
+-, txaio
+-, autobahn
+-, pyjwt
+-, pyyaml
+-, treq
+-, txrequests
+-, pypugjs
+-, boto3
+-, moto
+-, mock
+-, lz4
+-, setuptoolsTrial
+-, buildbot-worker
++, python3
+ , buildbot-pkg
+-, buildbot-plugins
+-, parameterized
+ , git
+ , openssh
+ , glibcLocales
+@@ -35,7 +11,19 @@
+ }:
+ 
+ let
+-  withPlugins = plugins: buildPythonPackage {
++  python = python3.override {
++    packageOverrides = (self: super: {
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
++        version = "1.4.47";
++        src = self.fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-lfwC9/wfMZmqpHqKdXQ3E0z2GOnZlMhO/9U/Uww4WG8=";
++        };
++      });
++    });
++  };
++  withPlugins = plugins: python.pkgs.buildPythonPackage {
+     pname = "${package.pname}-with-plugins";
+     inherit (package) version;
+     format = "other";
+@@ -61,19 +49,19 @@ let
+     };
+   };
+ 
+-  package = buildPythonPackage rec {
++  package = python.pkgs.buildPythonPackage rec {
+     pname = "buildbot";
+     version = "3.7.0";
+     format = "setuptools";
+ 
+     disabled = pythonOlder "3.7";
+ 
+-    src = fetchPypi {
++    src = python.pkgs.fetchPypi {
+       inherit pname version;
+       hash = "sha256-YMLT1SP6NenJIUVTvr58GVrtNXHw+bhfgMpZu3revG4=";
+     };
+ 
+-    propagatedBuildInputs = [
++    propagatedBuildInputs = with python.pkgs; [
+       # core
+       twisted
+       jinja2
+@@ -87,10 +75,10 @@ let
+       pyjwt
+       pyyaml
+     ]
+-      # tls
+-      ++ twisted.optional-dependencies.tls;
++    # tls
++    ++ twisted.optional-dependencies.tls;
+ 
+-    nativeCheckInputs = [
++    nativeCheckInputs = with python.pkgs; [
+       treq
+       txrequests
+       pypugjs
+@@ -149,4 +137,5 @@ let
+       broken = stdenv.isDarwin;
+     };
+   };
+-in package
++in
++package
