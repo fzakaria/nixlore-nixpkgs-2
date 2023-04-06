@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/home-assistant:_fix_infinite_recursion_wh?= =?utf-8?q?en_derivations_are_use=E2=80=A6?=
-Date: Thu, 06 Apr 2023 14:56:47 +0000
-Message-ID: <224908.merged.1680793007@nixpkgs.nixlore.dev>
-In-Reply-To: <224908@nixpkgs.nixlore.dev>
-References: <224908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cryptography: 39.0.1 -> 40.0.1
+Date: Thu, 06 Apr 2023 14:57:33 +0000
+Message-ID: <224890.rc1159919846@nixpkgs.nixlore.dev>
+In-Reply-To: <224890.rc1159840165@nixpkgs.nixlore.dev>
+References: <224890@nixpkgs.nixlore.dev> <224890.rc1159840165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224908
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224890#discussion_r1159919846
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b81862da7833337c8c2f647994f375716ac1725.
+> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+> @@ -28,26 +29,27 @@ let
+> [...]
+> +    hash = "sha256-gFfDTc2QWBWHBCycVH1dYlCsWQMVcRZfOBIau+njtDU=";
+>    };
+>  
+>    cargoRoot = "src/rust";
+>  
+>    nativeBuildInputs = lib.optionals (!isPyPy) [
+>      cffi
+> +    pkg-config
+
+Nope, builds without pkg-config, because it also doesn't use cffi.
