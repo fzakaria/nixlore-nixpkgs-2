@@ -1,19 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 06 Apr 2023 04:51:24 +0000
-Message-ID: <209870.c1498488737@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 06:19:14 +0000
+Message-ID: <209870.c1498550812@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1498488737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1498550812
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, darwin is likely broken by a `--disable-bootstrap` flag as it's source compiler is `clang`. Ideally we should use `--disable-bootstrap` only when booter and target compilers are of the same version.
+> @alyssais I'm looking at `pkgsMusl.stdenv` right now.
 
-It was always my goal for this PR to have no effect at all on Darwin, because I can't test that (no hardware).
+Fix for `pkgsMusl` is https://github.com/NixOS/nixpkgs/pull/224947
 
-I screwed that up when I removed the conditionals that let you turn this PR on and off (the `enableExternalBootstrap` flags from the earlier versions).  My mistake.
+Sorry again about the breakage.
