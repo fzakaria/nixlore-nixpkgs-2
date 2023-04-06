@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] terraform-providers.scaleway: 2.16.0 -> 2.16.2
-Date: Thu, 06 Apr 2023 03:22:48 +0000
-Message-ID: <224936.patch.5ce929052728@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] terraform-providers.oci: 4.114.0 -> 4.115.0
+Date: Thu, 06 Apr 2023 03:22:49 +0000
+Message-ID: <224936.patch.016a11ea1eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <224936@nixpkgs.nixlore.dev>
 References: <224936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224936/commits/5ce9290527281a66fe137e2100fed22211558448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224936/commits/016a11ea1eb2d236c2ade2dc424f88468f1920a4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7d17fde64cb8..27c38217d4b3 100644
+index 27c38217d4b3..fd04a76f15fb 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -973,11 +973,11 @@
-     "vendorHash": null
+@@ -820,11 +820,11 @@
+     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
    },
-   "scaleway": {
--    "hash": "sha256-8bo+bJdzEZWQN6dATt9ln2BlEu11/9abWLl5V09mQX8=",
-+    "hash": "sha256-pNiDT5yV+0nnNrwLbgq68csegGyvkqnOOgm9M+WKc0Y=",
-     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
-     "owner": "scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.16.0",
-+    "rev": "v2.16.2",
+   "oci": {
+-    "hash": "sha256-pgiuMw/ciguj54C1qN8VYWsozXuNNXiU36ZdzYP+Eds=",
++    "hash": "sha256-r+GmKd+kOnx9xwuSORbcCamb1ea1/YZaTvyw59e0nZg=",
+     "homepage": "https://registry.terraform.io/providers/oracle/oci",
+     "owner": "oracle",
+     "repo": "terraform-provider-oci",
+-    "rev": "v4.114.0",
++    "rev": "v4.115.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-KUbE00fajvs4p8QxmuKV5IoRfCdWtfZTrOftcRAPSws="
+     "vendorHash": null
    },
