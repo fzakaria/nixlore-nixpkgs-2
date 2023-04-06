@@ -1,15 +1,27 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: bump cudaPackages_11 -> cudaPackages_12
-Date: Thu, 06 Apr 2023 02:21:53 +0000
-Message-ID: <222778.c1498401724@nixpkgs.nixlore.dev>
-In-Reply-To: <222778@nixpkgs.nixlore.dev>
-References: <222778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
+Date: Thu, 06 Apr 2023 02:37:58 +0000
+Message-ID: <222633.rc1159226691@nixpkgs.nixlore.dev>
+In-Reply-To: <222633.rc1156563231@nixpkgs.nixlore.dev>
+References: <222633@nixpkgs.nixlore.dev> <222633.rc1156563231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222778#issuecomment-1498401724
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#discussion_r1159226691
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not familiar with the derivation for pytorch, but I see it's coded to accept nixpkgs' default library for CUDA. Should that be left [as-is](https://github.com/nviets/nixpkgs/blob/master/pkgs/development/python-modules/torch/default.nix#L2) to build with 11.8, or should it be an option? I was under the impression in my [xgboost update](https://github.com/nviets/nixpkgs/blob/xgboost175/pkgs/development/libraries/xgboost/default.nix#L11) that it's better to have a configurable version of CUDA using `cudaPackages ? {}`. If pytorch should also have the option, should it be handled here or in a separate PR?
+> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +  pak2 = fetchAsset
+> +    { asset = "pak2.pk3";
+> +    sha256 = "a48ab749a1a12ab4d9137286b1f23d642c29da59845b2bafc8f64e052cf06f3e";
+> +    };
+> +  fakeGit = writeScriptBin "git" ''
+> +    #! ${stdenv.shell} -e
+> +    if [ "$1" = "describe" ]; then
+> +      if [ -r VERSION.txt ]; then
+
+@teto for the time being I've used the simplified `fakeGit` script above, as I didn't see a robust way to use `substituteInPlace` on the cmake file.
