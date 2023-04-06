@@ -1,27 +1,15 @@
-From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
-Date: Thu, 06 Apr 2023 18:27:23 +0000
-Message-ID: <219498.rc1160126973@nixpkgs.nixlore.dev>
-In-Reply-To: <219498.rc1159864807@nixpkgs.nixlore.dev>
-References: <219498@nixpkgs.nixlore.dev> <219498.rc1159864807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ndeflib: init at 0.3.3
+Date: Thu, 06 Apr 2023 18:54:16 +0000
+Message-ID: <219251.c1499484778@nixpkgs.nixlore.dev>
+In-Reply-To: <219251@nixpkgs.nixlore.dev>
+References: <219251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#discussion_r1160126973
-X-GitHub-Login: Alper-Celik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219251#issuecomment-1499484778
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-> @@ -115,10 +119,19 @@ mkDerivation {
-> [...]
-> +    let
-> +      # run gsettings with desktop schemas for using in kcm_accces kcm
-> +      gsettings-wrapper = runCommandLocal "gsettings-wrapper" { nativeBuildInputs = [ makeWrapper ]; } ''
-> +        makeWrapper ${glib}/bin/gsettings $out --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas.out}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
-> +      '';
-> +    in
-> +    [
-> +      ''-DNIXPKGS_HWCLOCK=\"${lib.getBin util-linux}/sbin/hwclock\"''
-
-okay applied it. thanks for reviewing
+Fixed.
