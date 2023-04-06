@@ -1,48 +1,80 @@
 From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] ocamlPacakges.domain-local-await: init at 0.2.0
-Date: Thu, 06 Apr 2023 02:28:09 +0000
-Message-ID: <224927.patch.b81b9b0df913@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] ocamlPackages.eio: init at 0.10
+Date: Thu, 06 Apr 2023 02:28:10 +0000
+Message-ID: <224927.patch.a748ffdb6edb@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/b81b9b0df913cee1ffffd99d09ea19258813518e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/a748ffdb6edbfc19eac10c522cb2e45af86c8e08
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../domain-local-await/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/domain-local-await/default.nix
+ .../development/ocaml-modules/eio/default.nix | 60 +++++++++++++++++++
+ pkgs/development/ocaml-modules/eio/linux.nix  | 23 +++++++
+ pkgs/development/ocaml-modules/eio/main.nix   | 23 +++++++
+ pkgs/development/ocaml-modules/eio/posix.nix  | 28 +++++++++
+ pkgs/top-level/ocaml-packages.nix             |  5 ++
+ 5 files changed, 139 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/eio/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/eio/linux.nix
+ create mode 100644 pkgs/development/ocaml-modules/eio/main.nix
+ create mode 100644 pkgs/development/ocaml-modules/eio/posix.nix
 
-diff --git a/pkgs/development/ocaml-modules/domain-local-await/default.nix b/pkgs/development/ocaml-modules/domain-local-await/default.nix
+diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
 new file mode 100644
-index 000000000000..b5c4c980f063
+index 000000000000..c925928433a0
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/domain-local-await/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/ocaml-modules/eio/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, buildDunePackage
++, bigstringaf
++, cstruct
++, domain-local-await
++, dune-configurator
 +, fetchurl
++, fmt
++, hmap
++, lwt-dllist
++, mtime
++, optint
++, psq
++, alcotest
++, crowbar
 +, mdx
 +}:
 +
 +buildDunePackage rec {
-+  pname = "domain-local-await";
-+  version = "0.2.0";
++  pname = "eio";
++  version = "0.10";
 +
 +  minimalOCamlVersion = "5.0";
 +  duneVersion = "3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ocaml-multicore/${pname}/releases/download/${version}/${pname}-${version}.tbz";
-+    sha256 = "2DCJsI3nGPtbXnU8jRvzR1iNAkNuekVy4Lid1qnHXDo=";
++    url = "https://github.com/ocaml-multicore/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    sha256 = "OQ94FFB7gTPWwl46Z6dC1zHHymYlKyh7H7DjrU0Q7sw=";
 +  };
 +
++  propagatedBuildInputs = [
++    bigstringaf
++    cstruct
++    domain-local-await
++    fmt
++    hmap
++    lwt-dllist
++    mtime
++    optint
++    psq
++  ];
++
 +  checkInputs = [
++    alcotest
++    crowbar
 +    mdx
 +  ];
 +
@@ -53,21 +85,116 @@ index 000000000000..b5c4c980f063
 +  meta = {
 +    homepage = "https://github.com/ocaml-multicore/ocaml-${pname}";
 +    changelog = "https://github.com/ocaml-multicore/ocaml-${pname}/raw/v${version}/CHANGES.md";
-+    description = "A scheduler independent blocking mechanism";
-+    license = with lib.licenses; [ bsd0 ];
++    description = "Effects-Based Parallel IO for OCaml";
++    license = with lib.licenses; [ isc ];
 +    maintainers = with lib.maintainers; [ toastal ];
 +  };
 +}
+diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
+new file mode 100644
+index 000000000000..62f9800790b5
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/eio/linux.nix
+@@ -0,0 +1,23 @@
++{ buildDunePackage
++, eio
++, fmt
++, logs
++, uring
++}:
++
++buildDunePackage {
++  pname = "eio_linux";
++  inherit (eio) meta src version;
++
++  minimalOCamlVersion = "5.0";
++  duneVersion = "3";
++
++  dontStrip = true;
++
++  propagatedBuildInputs = [
++    eio
++    fmt
++    logs
++    uring
++  ];
++}
+diff --git a/pkgs/development/ocaml-modules/eio/main.nix b/pkgs/development/ocaml-modules/eio/main.nix
+new file mode 100644
+index 000000000000..32a6affef0e0
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/eio/main.nix
+@@ -0,0 +1,23 @@
++{ lib
++, stdenv
++, buildDunePackage
++, eio
++, eio_posix
++, uring
++}:
++
++buildDunePackage {
++  pname = "eio_main";
++  inherit (eio) meta src version;
++
++  minimalOCamlVersion = "5.0";
++  duneVersion = "3";
++
++  dontStrip = true;
++
++  propagatedBuildInputs = [
++    eio_posix
++  ] ++ lib.optionals stdenv.isLinux [
++    uring
++  ];
++}
+diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
+new file mode 100644
+index 000000000000..6c3042e65fae
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/eio/posix.nix
+@@ -0,0 +1,28 @@
++{ buildDunePackage
++, dune-configurator
++, eio
++, fmt
++, logs
++, iomux
++}:
++
++buildDunePackage {
++  pname = "eio_posix";
++  inherit (eio) meta src version;
++
++  minimalOCamlVersion = "5.0";
++  duneVersion = "3";
++
++  dontStrip = true;
++
++  buildInputs = [
++    dune-configurator
++  ];
++
++  propagatedBuildInputs = [
++    eio
++    fmt
++    logs
++    iomux
++  ];
++}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index bf1d3eb65887..c29f7b187bb5 100644
+index c29f7b187bb5..64fabf5d1b32 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -345,6 +345,8 @@ let
+@@ -419,6 +419,11 @@ let
  
-     dolog = callPackage ../development/ocaml-modules/dolog { };
+     eigen = callPackage ../development/ocaml-modules/eigen { };
  
-+    domain-local-await = callPackage ../development/ocaml-modules/domain-local-await { };
++    eio = callPackage ../development/ocaml-modules/eio { };
++    eio_linux = callPackage ../development/ocaml-modules/eio/linux.nix { };
++    eio_main = callPackage ../development/ocaml-modules/eio/main.nix { };
++    eio_posix = callPackage ../development/ocaml-modules/eio/posix.nix { };
 +
-     domain-name = callPackage ../development/ocaml-modules/domain-name { };
+     either = callPackage ../development/ocaml-modules/either { };
  
-     domainslib = callPackage ../development/ocaml-modules/domainslib { };
+     elina = callPackage ../development/ocaml-modules/elina { };
