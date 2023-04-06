@@ -1,46 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vieb: 9.6.0 -> 9.7.0
-Date: Thu, 06 Apr 2023 05:49:04 +0000
-Message-ID: <224949.patch.64fe36f682b0@nixpkgs.nixlore.dev>
-In-Reply-To: <224949@nixpkgs.nixlore.dev>
-References: <224949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] u-Boot: add Orange Pi 3 support
+Date: Thu, 06 Apr 2023 05:53:44 +0000
+Message-ID: <224950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224949/commits/64fe36f682b0af1de1f9f3381daf01531fed64c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224950
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vieb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index e9b690e933c7..6e15e5d955dd 100644
---- a/pkgs/applications/networking/browsers/vieb/default.nix
-+++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -2,20 +2,20 @@
- 
- buildNpmPackage rec {
-   pname = "vieb";
--  version = "9.6.0";
-+  version = "9.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Jelmerro";
-     repo = pname;
-     rev = version;
--    hash = "sha256-846yfD8B0/fX5cJOK62f/Uc+iS5WY0odKN7CXAUL6qY=";
-+    hash = "sha256-uo5V5RRDSR+f9+AqojikrlybmtcWTmB7TPXEvLG9n4E=";
-   };
- 
-   postPatch = ''
-     sed -i '/"electron"/d' package.json
-   '';
- 
--  npmDepsHash = "sha256-IOlYip1AXsqsjRD/5Cd/E+hsT3ZbXP7qSHfCDzESisc=";
-+  npmDepsHash = "sha256-RUpeqbb8bnSQ6sCYH8O9mL3Rpb+ZlcPi7fq6LlbkSic=";
-   dontNpmBuild = true;
- 
-   nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.isAarch64 python3;
+Enable build of U-Boot for Orange Pi 3.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/224950
+base-commit: 0e19daa510e47a40e06257e205965f3b96ce0ac9
