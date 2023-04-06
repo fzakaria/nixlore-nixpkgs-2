@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] frugal: 3.16.21 -> 3.16.23
-Date: Thu, 06 Apr 2023 02:28:04 +0000
-Message-ID: <224927.patch.6e43312a048f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_064/100]_ocamlPackages.mtime:_1.2.0_=E2=86=92_2.0.0?=
+Date: Thu, 06 Apr 2023 02:28:05 +0000
+Message-ID: <224927.patch.126fd86c3eef@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/6e43312a048faebcadb0138a6f9caf2aaf47aef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927/commits/126fd86c3eefcc49bb894225cc5c4a870ce1a84a
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/frugal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/mtime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/frugal/default.nix b/pkgs/development/tools/frugal/default.nix
-index 91d90044b5a0..5ec86e703127 100644
---- a/pkgs/development/tools/frugal/default.nix
-+++ b/pkgs/development/tools/frugal/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/development/ocaml-modules/mtime/default.nix b/pkgs/development/ocaml-modules/mtime/default.nix
+index 3ca6e4ac973b..ff53efb9d9a4 100644
+--- a/pkgs/development/ocaml-modules/mtime/default.nix
++++ b/pkgs/development/ocaml-modules/mtime/default.nix
+@@ -5,11 +5,11 @@ lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
  
- buildGoModule rec {
-   pname = "frugal";
--  version = "3.16.21";
-+  version = "3.16.23";
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-mtime";
+-  version = "1.4.0";
++  version = "2.0.0";
  
-   src = fetchFromGitHub {
-     owner = "Workiva";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iNj3E5JtvOHAiEC+81KnAb32TWi+Zq8Av24oLm01ty4=";
-+    sha256 = "sha256-Ofem3oSwas5X3D8zSzS5HpJANR6TNVSJ8hWb13hr0W4=";
+   src = fetchurl {
+     url = "https://erratique.ch/software/mtime/releases/mtime-${version}.tbz";
+-    sha256 = "sha256-VQyYEk8+57Yq8SUuYossaQUHZKqemHDJtf4LK8qjxvc=";
++    sha256 = "Pz2g6gBts0RlsDCE3npYqxWg8W9HgoxQC+U63fHgROs=";
    };
  
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-29LwvekhevOn/1zrtQEZWqeQMEAN2xPxSRzas/5EhVM=";
-+  vendorHash = "sha256-wuT58Weyc8AB9i5bVe0696BGRWsl814Fz9bmnuJwgPM=";
- 
-   meta = with lib; {
-     description = "Thrift improved";
+   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
