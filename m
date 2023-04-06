@@ -1,35 +1,53 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mradke" <mradke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alterx: init at 0.0.1
-Date: Thu, 06 Apr 2023 15:23:49 +0000
-Message-ID: <224645.c1499247297@nixpkgs.nixlore.dev>
-In-Reply-To: <224645@nixpkgs.nixlore.dev>
-References: <224645@nixpkgs.nixlore.dev>
+Subject: furtherance breaks on startup
+Date: Thu, 06 Apr 2023 15:26:59 +0000
+Message-ID: <225010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224645#issuecomment-1499247297
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225010
+X-GitHub-Login: mradke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tarunKoyalwar thanks for chiming in!
-You seem to be part of the @projectdiscovery org :)
+### Describe the bug
+When trying to run the furtherance time tracker the application crashes with:
 
-This wasn't really a critique or anything.
-Most updaters are just inherently incompatible with nix/nixpkgs.
-I personally don't expect software to care how nixpkgs does stuff -- like at all.
+```
+thread 'main' panicked at 'Failed to retrieve template child. Please check that it has been bound and has a #[template_child] attribute.', /build/furtherance-1.6.0-vendor.tar.gz/gtk4/src/subclass/widget.rs:1305:17
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
 
-But just to clarify: `/nix/store` is read-only, even with `sudo`/as `root`.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run furtherance from the unstable channel: `nix-shell -p furtherance --run "furtherance"`
 
-Some programs do however provide a compile flag to disable their updater (or replace it with a message like "_Installed via package manager; consult your package manager instead_").
+### Expected behavior
+I expected the application to start.
 
-Which is really handy for package managers, as you would usually not want to allow a package installed via a package manager to circumvent the very same package manager.
-As it would undermine a lot of the reasons why one prefers to use a package manager in the first place.
+### Screenshots
+n/a
 
-And in the nixpkgs world, updaters are essentially guaranteed to be not working/broken anyway.
-So that's in no way specific to @projectdiscovery^^
+### Additional context
+This seems to be a problem with multiple gtk-rs applications at the moment. I think this is basically a duplicate of #219216 or #216770 but if I'm understanding it correctly the issue has to be addressed in each application separately.
 
-See for example https://github.com/NixOS/nixpkgs/pull/34127
+### Notify maintainers
 
-It kinda depends on the pkgs maintainer here in nixpkgs for each package if they decide to manually patch-out updater.
-At least that's my impression. I couldn't really find any discussions about this in the past https://github.com/NixOS/nixpkgs/pull/222269#pullrequestreview-1349673423
+@CaptainJawZ 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.9, NixOS, 22.11 (Raccoon), 22.11.3535.799d153e4f3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(radke): `""`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-unstable"`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225010
