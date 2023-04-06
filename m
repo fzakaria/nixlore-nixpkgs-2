@@ -1,40 +1,54 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] gamemode: fix build w/ glibc-2.36
+Subject: [PATCH 1/1] texlive/bin: remove unnecessary parentheses
 Date: Thu, 06 Apr 2023 19:45:50 +0000
-Message-ID: <225035.patch.cea8b33d31ed@nixpkgs.nixlore.dev>
-In-Reply-To: <225035@nixpkgs.nixlore.dev>
-References: <225035@nixpkgs.nixlore.dev>
+Message-ID: <225036.patch.353c38092a31@nixpkgs.nixlore.dev>
+In-Reply-To: <225036@nixpkgs.nixlore.dev>
+References: <225036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/cea8b33d31ed8ca361e6e9573f16b8d233fbc729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225036/commits/353c38092a3135ef26285d0c5e91c16dda32e4fe
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To correctly find the implementation of `pidfd_open` - which was
-introduced in glibc 2.36 - an additional `#include` is needed. The newly
-introduced patch adds that.
+As suggested here:
 
-Failing Hydra build: https://hydra.nixos.org/build/214432977
+  https://github.com/NixOS/nixpkgs/pull/223303#pullrequestreview-1374897294
+
+These parentheses are unnecessary.  No change to eval.
 ---
- pkgs/tools/games/gamemode/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
-index 230ccb2ed5f2..25acf8cebb1e 100644
---- a/pkgs/tools/games/gamemode/default.nix
-+++ b/pkgs/tools/games/gamemode/default.nix
-@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
-     ./preload-nix-workaround.patch
-     # Do not install systemd sysusers configuration
-     ./no-install-systemd-sysusers.patch
-+
-+    # fix build with glibc >=2.36 (declaration of pidfd_open)
-+    (fetchpatch {
-+      url = "https://github.com/FeralInteractive/gamemode/commit/4934191b1928ef695c3e8af21e75781f8591745f.patch";
-+      sha256 = "sha256-pWf2NGbd3gEJFwVP/EIJRbTD29V7keTQHy388enktsY=";
-+    })
-   ];
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 0513c5de61bd..59fe64072fd8 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -41,7 +41,7 @@ let
+     '' +
+     # when cross compiling, we must use himktables from PATH
+     # (i.e. from buildPackages.texlive.bin.core.dev)
+-    lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))  ''
++    lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)  ''
+       sed -i 's|\./himktables|himktables|' texk/web2c/Makefile.in
+     ''
+ ;
+@@ -85,7 +85,7 @@ core = stdenv.mkDerivation rec {
  
-   postPatch = ''
+   nativeBuildInputs = [
+     pkg-config
+-  ] ++ lib.optionals (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     # configure: error: tangle was not found but is required when cross-compiling.
+     # dev (himktables) is used when building hitex to generate the additional source file hitables.c
+     texlive.bin.core
+@@ -238,7 +238,7 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+         else
+           extraConfig=""
+         fi
+-  '' + lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
++  '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+     # results of the tests performed by the configure scripts are
+     # toolchain-dependent, so native components and cross components cannot use
+     # the same cached test results.
