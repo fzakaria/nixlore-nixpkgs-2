@@ -1,26 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
-Date: Thu, 06 Apr 2023 20:07:09 +0000
-Message-ID: <222273.rc1160203885@nixpkgs.nixlore.dev>
-In-Reply-To: <222273.rc1160202071@nixpkgs.nixlore.dev>
-References: <222273@nixpkgs.nixlore.dev> <222273.rc1160202071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
+Date: Thu, 06 Apr 2023 20:12:34 +0000
+Message-ID: <222266.rc1160207690@nixpkgs.nixlore.dev>
+In-Reply-To: <222266.rc1160150578@nixpkgs.nixlore.dev>
+References: <222266@nixpkgs.nixlore.dev> <222266.rc1160150578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1160203885
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#discussion_r1160207690
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -0,0 +1,253 @@
-> +{ lib
-> +, buildPythonPackage
-> +, python
-> +, fetchpatch
-> +, fetchFromGitHub
-> +, addOpenGLRunpath
-> +, cmake
-> +, cudaPackages ? { }
+> diff --git a/pkgs/tools/admin/meraki-cli/default.nix b/pkgs/tools/admin/meraki-cli/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +}:
+> +
+> +buildPythonApplication rec {
+> +  pname = "meraki-cli";
+> +  version = "1.5.0";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub { # We could use fetchFromPypi but it is missing files needed for tests to pass.
 
-These attrs are only evaluated when `cudaSupport` is `true` (I'm like 80% sure xD)
+That totally worked, updated the PR.
