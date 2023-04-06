@@ -1,36 +1,49 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] libcdio: fix build w/glibc-2.36
-Date: Thu, 06 Apr 2023 19:44:54 +0000
-Message-ID: <225035.patch.1e33e8506313@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] lxc: fix build w/glibc-2.36
+Date: Thu, 06 Apr 2023 19:44:55 +0000
+Message-ID: <225035.patch.7f06aa700a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <225035@nixpkgs.nixlore.dev>
 References: <225035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/1e33e8506313d84a12c0cab7dd2291d47112adc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225035/commits/7f06aa700a6dd875dcfbd23165dc132747877596
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/193374680
----
- pkgs/development/libraries/libcdio/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Failing Hydra build: https://hydra.nixos.org/build/193338640
 
-diff --git a/pkgs/development/libraries/libcdio/default.nix b/pkgs/development/libraries/libcdio/default.nix
-index aacb7555a4b6..c2bdea588dc0 100644
---- a/pkgs/development/libraries/libcdio/default.nix
-+++ b/pkgs/development/libraries/libcdio/default.nix
-@@ -10,6 +10,12 @@ stdenv.mkDerivation rec {
-   };
+We don't need the `meson.build` fixes because (1) lxc4 doesn't use meson
+and (2) it contains some fixes to make sure it works both with newer and
+older glibc versions. Since we only ship glibc 2.36 from now on, we can
+skip that.
+---
+ pkgs/os-specific/linux/lxc/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+index 18c23c46c13c..49f16db002f3 100644
+--- a/pkgs/os-specific/linux/lxc/default.nix
++++ b/pkgs/os-specific/linux/lxc/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, autoreconfHook, pkg-config, perl, docbook2x
+-, docbook_xml_dtd_45, python3Packages, pam
++, docbook_xml_dtd_45, python3Packages, pam, fetchpatch
+ 
+ # Optional Dependencies
+ , libapparmor ? null, gnutls ? null, libselinux ? null, libseccomp ? null
+@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
  
    patches = [
-+    # Fixes test failure of realpath test with glibc-2.36
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/libcdio/raw/d49ccdd9c8b4e9d57c01539f4c8948f28ce82bca/f/realpath-test-fix.patch";
-+      sha256 = "sha256-ldAGlcf79uQ8QAt4Au8Iv6jsI6ICZXtXOKZBpyELtN8=";
-+    })
+     ./support-db2x.patch
 +
-     # pull pending upstream patch to fix build on ncurses-6.3:
-     #  https://savannah.gnu.org/patch/index.php?10130
-     (fetchpatch {
++    # Backport of https://github.com/lxc/lxc/pull/4179 for glibc-2.36 build
++    (fetchpatch {
++      url = "https://github.com/lxc/lxc/commit/c1115e1503bf955c97f4cf3b925a6a9f619764c3.patch";
++      sha256 = "sha256-aC1XQesRJfkyQnloB3NvR4p/1WITrqkGYzw50PDxDrs=";
++      excludes = [ "meson.build" ];
++    })
+   ];
+ 
+   postPatch = ''
