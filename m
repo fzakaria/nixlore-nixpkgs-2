@@ -1,13 +1,13 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meraki-cli: init at 1.5.0
-Date: Thu, 06 Apr 2023 20:12:34 +0000
-Message-ID: <222266.rc1160207690@nixpkgs.nixlore.dev>
+Date: Thu, 06 Apr 2023 20:13:21 +0000
+Message-ID: <222266.rc1160208478@nixpkgs.nixlore.dev>
 In-Reply-To: <222266.rc1160150578@nixpkgs.nixlore.dev>
 References: <222266@nixpkgs.nixlore.dev> <222266.rc1160150578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#discussion_r1160207690
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222266#discussion_r1160208478
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub { # We could use fetchFromPypi but it is missing files needed for tests to pass.
 
-That totally worked, updated the PR.
+Thank you! I just _really_ didn't want to have to pick between tests for the majority of the code and sane version handling if we can
