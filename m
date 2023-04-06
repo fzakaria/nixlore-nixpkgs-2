@@ -1,27 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/garage: fix links to config reference
-Date: Thu, 06 Apr 2023 09:52:52 +0000
-Message-ID: <224971.rc1159564735@nixpkgs.nixlore.dev>
-In-Reply-To: <224971.patch.0ff543e3119e@nixpkgs.nixlore.dev>
-References: <224971@nixpkgs.nixlore.dev> <224971.patch.0ff543e3119e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.03.19 -> 23.04.05
+Date: Thu, 06 Apr 2023 09:53:20 +0000
+Message-ID: <224770.r1374489209@nixpkgs.nixlore.dev>
+In-Reply-To: <224770@nixpkgs.nixlore.dev>
+References: <224770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224971#discussion_r1159564735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224770#pullrequestreview-1374489209
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
-> @@ -51,11 +51,11 @@ in
-> [...]
->              apply = v: toString v;
-> -            description = lib.mdDoc "Garage replication mode, defaults to none, see: <https://garagehq.deuxfleurs.fr/reference_manual/configuration.html#replication_mode> for reference.";
-> +            description = lib.mdDoc "Garage replication mode, defaults to none, see: <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#replication-mode> for reference.";
->            };
->          };
->        };
-> -      description = lib.mdDoc "Garage configuration, see <https://garagehq.deuxfleurs.fr/reference_manual/configuration.html> for reference.";
-> +      description = lib.mdDoc "Garage configuration, see <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/> for reference.";
+Approved.
 
-An extraneous white space here.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
