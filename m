@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: allow buildAttrs and fetchAttrs to override inherited attrs
-Date: Thu, 06 Apr 2023 00:13:54 +0000
-Message-ID: <224765.merged.1680740034@nixpkgs.nixlore.dev>
-In-Reply-To: <224765@nixpkgs.nixlore.dev>
-References: <224765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.telescope-zf-native-nvim: init at 2023-03-15
+Date: Thu, 06 Apr 2023 00:19:30 +0000
+Message-ID: <224751.merged.1680740370@nixpkgs.nixlore.dev>
+In-Reply-To: <224751@nixpkgs.nixlore.dev>
+References: <224751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224765
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224751
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df364d185cbf7948f4e7dff4cbe800d99bf635f.
+Merged into master as ae5a8d73a57c2834c3da779bc43e79351974c1d1.
