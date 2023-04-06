@@ -1,45 +1,40 @@
-From: "Sorixelle" <Sorixelle@users.noreply.github.com>
+From: "Ruby Iris Juric" <ruby@srxl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/cifs: Configure cifs.upcall/idmap to be used when needed
-Date: Thu, 06 Apr 2023 12:41:23 +0000
-Message-ID: <224990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cifs-utils: add samba to buildInputs
+Date: Thu, 06 Apr 2023 12:41:24 +0000
+Message-ID: <224990.patch.383b512538b5@nixpkgs.nixlore.dev>
+In-Reply-To: <224990@nixpkgs.nixlore.dev>
+References: <224990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224990/commits/383b512538b5b827e80f6970ad53e1717fca865f
 X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Adds `samba` to `cifs-utils`' `buildInputs`, since some binaries (namely, `cifs.idmap`) were not being produced without it
-- Creates a new `programs.keyutils` module to allow for configuration of `request-key.conf`
-  - Also updates the NFS module to use it, since it was writing to the `request-key.conf` file
-- Updates the existing CIFS module to create entries in `request-key.conf` for some of it's functionality (`sec=krb5` mounts, ID mapping with `cifsacl`)
-
-Fixes #34638.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Some binaries, like cifs.idmap, depend on libraries in Samba, and won't be built
+without it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/224990
-base-commit: 0a657473246481df9bbf9b3320bacea1819afb9e
+ pkgs/os-specific/linux/cifs-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cifs-utils/default.nix b/pkgs/os-specific/linux/cifs-utils/default.nix
+index cae7901386d1..ba31c98cf5bb 100644
+--- a/pkgs/os-specific/linux/cifs-utils/default.nix
++++ b/pkgs/os-specific/linux/cifs-utils/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, autoreconfHook, docutils, pkg-config
+-, libkrb5, keyutils, pam, talloc, python3 }:
++, libkrb5, keyutils, pam, talloc, python3, samba }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cifs-utils";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook docutils pkg-config ];
+ 
+-  buildInputs = [ libkrb5 keyutils pam talloc python3 ];
++  buildInputs = [ libkrb5 keyutils pam talloc python3 samba ];
+ 
+   configureFlags = [ "ROOTSBINDIR=$(out)/sbin" ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     # AC_FUNC_MALLOC is broken on cross builds.
