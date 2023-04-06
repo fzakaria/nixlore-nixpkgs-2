@@ -1,27 +1,18 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib.formats: consistent comment support
-Date: Thu, 06 Apr 2023 14:57:55 +0000
-Message-ID: <224456.rc1159920453@nixpkgs.nixlore.dev>
-In-Reply-To: <224456.rc1159883733@nixpkgs.nixlore.dev>
-References: <224456@nixpkgs.nixlore.dev> <224456.rc1159883733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Thu, 06 Apr 2023 15:09:58 +0000
+Message-ID: <224090.c1499228956@nixpkgs.nixlore.dev>
+In-Reply-To: <224090@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224456#discussion_r1159920453
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1499228956
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -60,14 +65,20 @@ rec {
-> [...]
-> +  yaml = {
-> +    comment ? "Generated with Nix",
-> +    ...
-> +  }: {
->  
-> -    generate = name: value: pkgs.callPackage ({ runCommand, remarshal }: runCommand name {
-> +    generate = let
-> +      addComment = lib.optionalString (comment != null) "echo ${lib.escapeShellArg (addCommentPrefix "#" comment)} > $out";
+After I fix the arm64 hashes, this should be complete.
+It remains future work to deprecate flutter2 and probably mkFlutterApp with it.
 
-I'll look into it!
+In the future, the most safe way to proceed seems to be to create a dartPackages.
