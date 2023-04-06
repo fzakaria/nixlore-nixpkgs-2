@@ -1,44 +1,124 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpactor: init at 2023.01.21
-Date: Thu, 06 Apr 2023 21:35:51 +0000
-Message-ID: <225054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpactor: init at 2023.01.21
+Date: Thu, 06 Apr 2023 21:35:52 +0000
+Message-ID: <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
+In-Reply-To: <225054@nixpkgs.nixlore.dev>
+References: <225054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054/commits/3fdb0346d778334c44a36e7d371df5dcec832c61
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Initialized as a fixed output derivation because composer needs to access the internet to download dependencies. I've tested the reproducibility of it following my steps here:
+Initialized as a fixed output derivation because composer needs to
+access the internet to download dependencies. I've tested the
+reproducibility of it following my steps here:
 
 https://discourse.nixos.org/t/reproducibility-checking-with-new-cli-and-fixed-output-derivations/27053
 
 composer2nix didn't work for this package and it seemed simpler to do this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225054
-base-commit: d294db09cbf852c9de58a7efc4ef4daec04d386e
+ pkgs/development/tools/phpactor/default.nix | 79 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  1 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/tools/phpactor/default.nix
+
+diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+new file mode 100644
+index 000000000000..b657b9d8a494
+--- /dev/null
++++ b/pkgs/development/tools/phpactor/default.nix
+@@ -0,0 +1,79 @@
++{ lib, stdenvNoCC, fetchFromGitHub, php, phpPackages }:
++
++let
++  version = "2023.01.21";
++
++  src = fetchFromGitHub {
++    owner = "phpactor";
++    repo = "phpactor";
++    rev = version;
++    hash = "sha256-jWZgBEaffjQ5wCStSEe+eIi7BJt6XAQFEjmq5wvW5V8=";
++  };
++
++  vendor = stdenvNoCC.mkDerivation rec {
++    pname = "phpactor-vendor";
++    inherit src version;
++
++
++    # See https://github.com/NixOS/nix/issues/6660
++    dontPatchShebangs = true;
++
++    nativeBuildInputs = [
++      php
++      phpPackages.composer
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      substituteInPlace composer.json \
++        --replace '"config": {' '"config": { "autoloader-suffix": "Phpactor",' \
++        --replace '"name": "phpactor/phpactor",' '"name": "phpactor/phpactor", "version": "${version}",'
++      composer install --no-interaction --optimize-autoloader --no-dev --no-scripts
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -ar ./vendor $out/
++
++      runHook postInstall
++    '';
++
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = "sha256-7R6nadWFv7A5Hv14D9egsTD/zcKK5uK9LQlHmwtbKdE=";
++  };
++in
++stdenvNoCC.mkDerivation {
++  pname = "phpactor";
++  inherit src version;
++
++  buildInputs = [
++    php
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/php/phpactor $out/bin
++    cp -r . $out/share/php/phpactor
++    cp -r ${vendor}/vendor $out/share/php/phpactor
++    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Mainly a PHP Language Server";
++    homepage = "https://github.com/phpactor/phpactor";
++    license = lib.licenses.mit;
++    maintainers = lib.teams.php.members ++ [ lib.maintainers.ryantm ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 73a8cbffd9eb..ab87a14b24c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16755,6 +16755,7 @@ with pkgs;
+   php80Extensions = recurseIntoAttrs php80.extensions;
+   php80Packages = recurseIntoAttrs php80.packages;
+ 
++  phpactor = callPackage ../development/tools/phpactor { };
+ 
+   picoc = callPackage ../development/interpreters/picoc { };
+ 
