@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-xdist: 3.2.0 -> 3.2.1
-Date: Fri, 07 Apr 2023 00:11:19 +0000
-Message-ID: <224920.merged.1680826279@nixpkgs.nixlore.dev>
-In-Reply-To: <224920@nixpkgs.nixlore.dev>
-References: <224920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ancp-bids: init at 0.2.1
+Date: Fri, 07 Apr 2023 00:12:12 +0000
+Message-ID: <224558.merged.1680826332@nixpkgs.nixlore.dev>
+In-Reply-To: <224558@nixpkgs.nixlore.dev>
+References: <224558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224558
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 209b40b83be1395b83526995f64572555ccc44b6.
+Merged into master as 28b804515b4580b605bdce5a67b02a4b03f1fe28.
