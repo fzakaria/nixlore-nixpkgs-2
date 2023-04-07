@@ -1,15 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.8.3 -> 4.8.4
-Date: Fri, 07 Apr 2023 17:09:56 +0000
-Message-ID: <225063.c1500473062@nixpkgs.nixlore.dev>
-In-Reply-To: <225063@nixpkgs.nixlore.dev>
-References: <225063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [22.11] zoneminder: 1.36.28 -> 1.36.33
+Date: Fri, 07 Apr 2023 17:15:10 +0000
+Message-ID: <225185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225063#issuecomment-1500473062
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225185
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `Fixes: CVE-2023-26437` into the commit message, so anyone can easily  grep for it.
+###### Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2023-26034
+https://nvd.nist.gov/vuln/detail/CVE-2023-26032
+https://nvd.nist.gov/vuln/detail/CVE-2023-25825
+https://nvd.nist.gov/vuln/detail/CVE-2023-26039
+https://nvd.nist.gov/vuln/detail/CVE-2023-26038
+https://nvd.nist.gov/vuln/detail/CVE-2023-26037
+https://nvd.nist.gov/vuln/detail/CVE-2023-26036
+https://nvd.nist.gov/vuln/detail/CVE-2023-26035
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225185
+base-commit: fa98075869eb8264052548dde5c2ce9e68cf4cf1
