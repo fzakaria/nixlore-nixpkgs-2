@@ -1,35 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qcs-api-client: 0.21.3 -> 0.21.4
-Date: Fri, 07 Apr 2023 20:40:45 +0000
-Message-ID: <225216.c1500624112@nixpkgs.nixlore.dev>
-In-Reply-To: <225216@nixpkgs.nixlore.dev>
-References: <225216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oracle-instantclient: 19.16.0.0.0 -> 21.9.0.0.0 (x86_64-linux), 19.3.0.0.0 -> 19.8.0.0.0 (x86_64-darwin)
+Date: Fri, 07 Apr 2023 20:42:14 +0000
+Message-ID: <225217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225216#issuecomment-1500624112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225217
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  10 packages failed to build:
+This will close #222060
 
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.cirq-rigetti.dist
-- python310Packages.cirq.dist
-- python310Packages.pyquil
-- python310Packages.pyquil.dist
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
+###### Things done
 
-  4 packages built:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.qcs-api-client
-- python310Packages.qcs-api-client.dist
-- python311Packages.qcs-api-client
-- python311Packages.qcs-api-client.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225217
+base-commit: cfe69b703b81229729c5d71d65edf66d19825169
