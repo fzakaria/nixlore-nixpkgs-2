@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.7 -> 0.20.8
-Date: Fri, 07 Apr 2023 13:13:16 +0000
-Message-ID: <225148.c1500278871@nixpkgs.nixlore.dev>
-In-Reply-To: <225148@nixpkgs.nixlore.dev>
-References: <225148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
+Date: Fri, 07 Apr 2023 13:14:23 +0000
+Message-ID: <225152.c1500279581@nixpkgs.nixlore.dev>
+In-Reply-To: <225152@nixpkgs.nixlore.dev>
+References: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225148#issuecomment-1500278871
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500279581
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieracDelta could you push the fix you proposed https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500264419 here ?
+Are things like luv, luajit should also be updated? Neovim usually bumps them regularly.
