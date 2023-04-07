@@ -1,22 +1,27 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prosemd-lsp: init at 0.1.0
-Date: Fri, 07 Apr 2023 01:48:33 +0000
-Message-ID: <223488.rc1160376995@nixpkgs.nixlore.dev>
-In-Reply-To: <223488.rc1160366650@nixpkgs.nixlore.dev>
-References: <223488@nixpkgs.nixlore.dev> <223488.rc1160366650@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 01:52:58 +0000
+Message-ID: <223488.rc1160378467@nixpkgs.nixlore.dev>
+In-Reply-To: <223488.patch.5f81e0f316f2@nixpkgs.nixlore.dev>
+References: <223488@nixpkgs.nixlore.dev> <223488.patch.5f81e0f316f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223488#discussion_r1160376995
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223488#discussion_r1160378467
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23074,6 +23074,8 @@ with pkgs;
->      buildPythonApplication click future six;
->    };
->  
-> +  proselint-lsp = callPackage ../development/tools/misc/proselint-lsp {};
+> diff --git a/pkgs/development/tools/misc/prosemd-lsp/default.nix b/pkgs/development/tools/misc/prosemd-lsp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    description =
+> +      "An experimental proofreading and linting language server for markdown files";
+> +    homepage = "https://github.com/kitten/prosemd-lsp";
+> +    license = licenses.lgpl21;
+> +    maintainers = [ maintainers.caarlos0 ];
+> +  };
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-that is what happens when you do 5 things at the same time, fixed, sorry about it, and thanks for pointing it out 🙏
+It's better to move this above the meta.
