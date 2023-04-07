@@ -1,18 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Set up XDG Base Directory environment variables
-Date: Fri, 07 Apr 2023 12:40:20 +0000
-Message-ID: <224525.c1500253904@nixpkgs.nixlore.dev>
-In-Reply-To: <224525@nixpkgs.nixlore.dev>
-References: <224525@nixpkgs.nixlore.dev>
+Subject: Re: [NVIDIA] Missing hardware acceleration libraries (Wayland)?
+Date: Fri, 07 Apr 2023 12:58:27 +0000
+Message-ID: <224332.c1500266604@nixpkgs.nixlore.dev>
+In-Reply-To: <224332@nixpkgs.nixlore.dev>
+References: <224332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224525#issuecomment-1500253904
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1500266604
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are non-compliant in that they do not use the implicit default values 
+This used to work:
 
-I've never come across anything like this. Anyway, I think the point of these variables is to customise the default locations of the XDG directories, without setting hunders of application-specific variables. For example, I like them to be visible so I rename them to etc, bin, var.
-I don't understand why you're saying this is something "dirty" to have in the `xdg` namespace.
+```
+╰─λ nvidia-offload vainfo
+Trying display: wayland
+libva info: VA-API version 1.17.0
+libva info: User environment variable requested driver 'nvidia'
+libva info: Trying to open /run/opengl-driver/lib/dri/nvidia_drv_video.so
+libva info: Found init function __vaDriverInit_1_0
+libva error: /run/opengl-driver/lib/dri/nvidia_drv_video.so init failed
+libva info: va_openDriver() returns 1
+vaInitialize failed with error code 1 (operation failed),exit
+
+╰─λ file (readlink /run/opengl-driver/lib/dri/nvidia_drv_video.so)
+/nix/store/4s8pxgva2xfg618gs1jilqm3ksisjc8f-nvidia-vaapi-driver-0.0.9/lib/dri/nvidia_drv_video.so: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+```
+
+NOTES:
+1. I had glxgears running on this GPU in another window, so the GPU was on;
+2. I have `LIBVA_DRIVER_NAME="nvidia"` in the `nvidia-offload` as I always had.
+
+
+I'll try to bisect it later.
