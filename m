@@ -1,40 +1,50 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "Mikhail Klementev" <blame@dumpstack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] out-of-tree: 1.4.0 -> 2.0.4
-Date: Fri, 07 Apr 2023 00:15:34 +0000
-Message-ID: <225078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] out-of-tree: 1.4.0 -> 2.0.4
+Date: Fri, 07 Apr 2023 00:15:35 +0000
+Message-ID: <225078.patch.5b903249fb7d@nixpkgs.nixlore.dev>
+In-Reply-To: <225078@nixpkgs.nixlore.dev>
+References: <225078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225078/commits/5b903249fb7d43351e61f12aaaf77f1132f9b414
 X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225078
-base-commit: b392d9b827cf4bb52141ab86e4202ec340f0b181
+ pkgs/development/tools/out-of-tree/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/out-of-tree/default.nix b/pkgs/development/tools/out-of-tree/default.nix
+index 597d680cc2bb..f76c96dd6f81 100644
+--- a/pkgs/development/tools/out-of-tree/default.nix
++++ b/pkgs/development/tools/out-of-tree/default.nix
+@@ -2,23 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "out-of-tree";
+-  version = "1.4.0";
++  version = "2.0.4";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   src = fetchgit {
+     rev = "refs/tags/v${version}";
+     url = "https://code.dumpstack.io/tools/${pname}.git";
+-    sha256 = "1rn824l3dzh3xjxsbzzj053qg1abhzjimc8l73r0n5qrl44k2qk2";
++    sha256 = "sha256-D2LiSDnF7g1h0XTulctCnZ+I6FZSLA0XRd9LQLOMP9c=";
+   };
+ 
+-  vendorSha256 = "0kg5c4h7xnwfcfshrh5n76xv98wzr73kxzr8q65iphsjimbxcpy3";
++  vendorSha256 = "sha256-p1dqzng3ak9lrnzrEABhE1TP1lM2Ikc8bmvp5L3nUp0=";
+ 
+   doCheck = false;
+ 
+   postFixup = ''
+     wrapProgram $out/bin/out-of-tree \
+-      --prefix PATH : "${lib.makeBinPath [ qemu docker which ]}"
++      --prefix PATH : "${lib.makeBinPath [ qemu ]}"
+   '';
+ 
+   meta = with lib; {
