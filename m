@@ -1,29 +1,23 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 2.1.15 -> 2.1.60
-Date: Fri, 07 Apr 2023 11:19:48 +0000
-Message-ID: <221229.rc1160636457@nixpkgs.nixlore.dev>
-In-Reply-To: <221229.rc1160332400@nixpkgs.nixlore.dev>
-References: <221229@nixpkgs.nixlore.dev> <221229.rc1160332400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: Add gappsWrapperArgs to wrapProgram
+Date: Fri, 07 Apr 2023 11:21:08 +0000
+Message-ID: <221441.c1500199512@nixpkgs.nixlore.dev>
+In-Reply-To: <221441@nixpkgs.nixlore.dev>
+References: <221441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221229#discussion_r1160636457
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221441#issuecomment-1500199512
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -1,199 +1,264 @@
-> [...]
-> +    '';
-> +
-> +    installPhase = ''
-> +      mv node_modules $out
-> +    '';
-> +  };
-> +in
-> +python39.pkgs.buildPythonApplication {
+> The documentation [mentions](https://github.com/NixOS/nixpkgs/blob/955cf9d5dde0105399505b7dea462edf1706713d/doc/languages-frameworks/gnome.section.md#when-using-wrapgappshook-with-special-derivers-you-can-end-up-with-double-wrapped-binaries-ssec-gnome-common-issues-double-wrapped) that with special derivers we end up with double wrapping but insomnia is packaged with `stdenv.mkDerivation`. Is this still going to be an issue?
 
-We might be able to, but upstream uses 3.9 so I thought 3.9 would be less likely to have subtle bugs.
+`stdenv.mkDerivation` doesn't indeed cause the double wrapping; it's the `wrapGAppsHook` in `nativeBuildInputs` and `wrapProgram` in `preFixup` that makes the binary doubly wrapped. 
 
-Should I be trying to update? Python 3.9 is still supported for a couple years upstream, so I figured nixpkgs would keep it around for that duration too.
+```bash
+$ ls -a result/bin
+.   insomnia           .insomnia-wrapped_
+..  .insomnia-wrapped  ..insomnia-wrapped-wrapped
+```
