@@ -1,79 +1,112 @@
 From: "Dennis" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.pkgs.mercadopago: init at 2.2.0
-Date: Fri, 07 Apr 2023 17:36:33 +0000
-Message-ID: <225188.patch.ea0fe11aea5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3.pkgs.django-payments: init at 2.0.0
+Date: Fri, 07 Apr 2023 17:36:34 +0000
+Message-ID: <225188.patch.bddff58799c1@nixpkgs.nixlore.dev>
 In-Reply-To: <225188@nixpkgs.nixlore.dev>
 References: <225188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225188/commits/ea0fe11aea5b14dce8838f58c8381e0dc4c8d75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225188/commits/bddff58799c11c7f52684022c4c012eeb5ddc355
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mercadopago/default.nix    | 40 +++++++++++++++++++
+ .../django-payments/default.nix               | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/mercadopago/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-payments/default.nix
 
-diff --git a/pkgs/development/python-modules/mercadopago/default.nix b/pkgs/development/python-modules/mercadopago/default.nix
+diff --git a/pkgs/development/python-modules/django-payments/default.nix b/pkgs/development/python-modules/django-payments/default.nix
 new file mode 100644
-index 000000000000..aebb28c185a5
+index 000000000000..577a2ca5132e
 --- /dev/null
-+++ b/pkgs/development/python-modules/mercadopago/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/django-payments/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
 +, buildPythonPackage
++, braintree
++, cryptography
++, django
++, django-phonenumber-field
 +, fetchFromGitHub
++, mercadopago
 +, pythonOlder
 +, requests
++, setuptools-scm
++, sphinx-rtd-theme
++, stripe
++, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mercadopago";
-+  version = "2.2.0";
++  pname = "django-payments";
++  version = "2.0.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "mercadopago";
-+    repo = "sdk-python";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-HtPyIwip/cjvnBDZ0qGpLKJOkwETGSqXvTkH2pcd6cc=";
++    owner = "jazzband";
++    repo = "django-payments";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6WPV08CV+rko/tRnsT5GyTGYaJbiIKTvpisfRwizBIo=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    requests
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "django-phonenumber-field[phonenumberslite]" "django-phonenumber-field"
++  '';
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
-+  # require internet
++  propagatedBuildInputs = [
++    django
++    django-phonenumber-field
++    requests
++  ] ++ django-phonenumber-field.optional-dependencies.phonenumbers;
++
++  # require internet connection
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "mercadopago"
++    "payments"
 +  ];
 +
++  passthru.optional-dependencies = {
++    all = [ braintree /* suds-community */ mercadopago cryptography xmltodict stripe ];
++    braintree = [ braintree ];
++    cybersource = [ /* suds-community */ ];
++    docs = [ sphinx-rtd-theme ];
++    mercadopago = [ mercadopago ];
++    sagepay = [ cryptography ];
++    sofort = [ xmltodict ];
++    stripe = [ stripe ];
++  };
++
 +  meta = with lib; {
-+    description = "This library provides developers with a simple set of bindings to help you integrate Mercado Pago API to a website and start receiving payments.";
-+    homepage = "https://www.mercadopago.com";
-+    changelog = "https://github.com/mercadopago/sdk-python/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Universal payment handling for Django.";
++    homepage = "https://github.com/jazzband/django-payments/";
++    changelog = "https://github.com/jazzband/django-payments/releases/tag/v${version}";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ derdennisop ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 627b11b5ad99..136f5bb2cc43 100644
+index 136f5bb2cc43..1d09b2970961 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5961,6 +5961,8 @@ self: super: with self; {
+@@ -2681,6 +2681,8 @@ self: super: with self; {
  
-   meraki = callPackage ../development/python-modules/meraki { };
+   django-pattern-library = callPackage ../development/python-modules/django-pattern-library { };
  
-+  mercadopago = callPackage ../development/python-modules/mercadopago { };
++  django-payments = callPackage ../development/python-modules/django-payments { };
 +
-   mercantile = callPackage ../development/python-modules/mercantile { };
+   django-pglocks = callPackage ../development/python-modules/django-pglocks { };
  
-   mercurial = toPythonModule (pkgs.mercurial.override {
+   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };
