@@ -1,50 +1,40 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcl: follow up fixes for #223317
-Date: Fri, 07 Apr 2023 22:38:15 +0000
-Message-ID: <225235.patch.9071d06d01ed@nixpkgs.nixlore.dev>
-In-Reply-To: <225235@nixpkgs.nixlore.dev>
-References: <225235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.sqlmap: 1.7.3 -> 1.7.4
+Date: Fri, 07 Apr 2023 22:39:35 +0000
+Message-ID: <225236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225235/commits/9071d06d01ed34c80c97d44de879da93e98512fb
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/compilers/abcl/default.nix | 6 ++++--
- pkgs/development/compilers/abcl/update.sh   | 4 ++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+Changelog: https://github.com/sqlmapproject/sqlmap/releases/tag/1.7.4
 
-diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
-index 46b369cce416..94f74e81906e 100644
---- a/pkgs/development/compilers/abcl/default.nix
-+++ b/pkgs/development/compilers/abcl/default.nix
-@@ -29,9 +29,11 @@ stdenv.mkDerivation rec {
-     runHook postConfigure
-   '';
- 
--  buildInputs = [ jre ant jdk jre ];
-+  buildInputs = [ jre ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  # note for the future:
-+  # if you use makeBinaryWrapper, you will trade bash for glibc, the closure will be slightly larger
-+  nativeBuildInputs = [ makeWrapper ant jdk ];
- 
-   buildPhase = ''
-     runHook preBuild
-diff --git a/pkgs/development/compilers/abcl/update.sh b/pkgs/development/compilers/abcl/update.sh
-index e3f05b8a394b..a8b38e776f25 100755
---- a/pkgs/development/compilers/abcl/update.sh
-+++ b/pkgs/development/compilers/abcl/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nix-update curl
-+#!nix-shell -i bash -p nix-update subversion
- 
--new_version=$(curl https://armedbear.common-lisp.dev/ | grep abcl-src | sed 's;[^>]*>abcl-src-\(.*\).tar[^$]*;\1;' | head -n 1)
-+new_version=$(svn ls https://abcl.org/svn/tags | tail -1 | tr -d /)
- nix-update abcl --version "$new_version"
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225236
+base-commit: d294db09cbf852c9de58a7efc4ef4daec04d386e
