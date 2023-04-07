@@ -1,15 +1,15 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
-Date: Fri, 07 Apr 2023 14:15:29 +0000
-Message-ID: <225152.c1500329687@nixpkgs.nixlore.dev>
-In-Reply-To: <225152@nixpkgs.nixlore.dev>
-References: <225152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.20.7 -> 0.20.8
+Date: Fri, 07 Apr 2023 14:17:20 +0000
+Message-ID: <225148.c1500331088@nixpkgs.nixlore.dev>
+In-Reply-To: <225148@nixpkgs.nixlore.dev>
+References: <225148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500329687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225148#issuecomment-1500331088
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I think that it won't build without `CoreServices`. The change you made is necessary AFAICT. I ran `nix build "github:teto/nixpkgs?rev=18adb220145f31f7b1bb507b13b7badb76f4c98b"#neovim` which is just the derivation without `CoreServices`, and that fails to link. But this branch as it currently stands builds correctly.
+err do I have push perms? The fix is the change [here](https://github.com/NixOS/nixpkgs/blob/09f49769746a9ba87ea3985402615e0f90dc7ffb/pkgs/development/tools/parsing/tree-sitter/default.nix#L115)
