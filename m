@@ -1,38 +1,35 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3.pkgs.django-payments: init at 2.0.0
-Date: Fri, 07 Apr 2023 17:36:30 +0000
-Message-ID: <225188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add derdennisop
+Date: Fri, 07 Apr 2023 17:36:31 +0000
+Message-ID: <225188.patch.4bc8335bb4e3@nixpkgs.nixlore.dev>
+In-Reply-To: <225188@nixpkgs.nixlore.dev>
+References: <225188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225188/commits/4bc8335bb4e33456284682459fe15c4dbdd5bcaf
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225188
-base-commit: 039a18a90877908472430629a094f49afab9d5b9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4f0dc0531b2f..f599ed191611 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3679,6 +3679,12 @@
+     githubId = 706758;
+     name = "Christian Gerbrandt";
+   };
++  derdennisop = {
++    email = "dennish@wuitz.de";
++    github = "derdennisop";
++    githubId = 52411861;
++    name = "Dennis";
++  };
+   derekcollison = {
+     email = "derek@nats.io";
+     github = "derekcollison";
