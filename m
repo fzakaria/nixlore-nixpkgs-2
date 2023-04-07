@@ -1,27 +1,21 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosemd-lsp: init at 0.1.0
-Date: Fri, 07 Apr 2023 03:51:24 +0000
-Message-ID: <223488.rc1160415946@nixpkgs.nixlore.dev>
-In-Reply-To: <223488.rc1160390673@nixpkgs.nixlore.dev>
-References: <223488@nixpkgs.nixlore.dev> <223488.rc1160390673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_16: init
+Date: Fri, 07 Apr 2023 10:25:21 +0000
+Message-ID: <223282.c1500156903@nixpkgs.nixlore.dev>
+In-Reply-To: <223282@nixpkgs.nixlore.dev>
+References: <223282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223488#discussion_r1160415946
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1500156903
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/prosemd-lsp/default.nix b/pkgs/development/tools/misc/prosemd-lsp/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "An experimental proofreading and linting language server for markdown files";
-> +    homepage = "https://github.com/kitten/prosemd-lsp";
-> +    license = licenses.lgpl21;
-> +    maintainers = [ maintainers.caarlos0 ];
+> Would it be possible to introduce `lld` as default linker for the `llvmPackages_16.stdenv` as part of this?
 
-done too
+The current behavior is intentional and it certainly should not be tied to LLVM version. As usual, having a separate attribute (in the spirit of the historical `lldClang`) is very much on the table, but in another place.
+
+Why it isn't done yet is simply because it's a bit of a messy situation and a nightmare to name, since you can additionally offer a choice between using libc++ or libstdc++ and even if you are feeling adventurous libunwind/compiler-rt and libgcc. Consequently you get an explosion of possiblities that needs representing somehow.
+
+Platforms and cross bootstrapping would be the ideal fit to represent such things, but our LLVM support there is not quite as advanced and convenient as it could be.
