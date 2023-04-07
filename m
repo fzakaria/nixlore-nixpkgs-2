@@ -1,21 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_16: init
-Date: Fri, 07 Apr 2023 10:25:21 +0000
-Message-ID: <223282.c1500156903@nixpkgs.nixlore.dev>
-In-Reply-To: <223282@nixpkgs.nixlore.dev>
-References: <223282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
+Date: Fri, 07 Apr 2023 13:02:16 +0000
+Message-ID: <223056.rc1160686565@nixpkgs.nixlore.dev>
+In-Reply-To: <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev> <223056.patch.7493289d0387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1500156903
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1160686565
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be possible to introduce `lld` as default linker for the `llvmPackages_16.stdenv` as part of this?
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -313,6 +313,80 @@ self: super: {
+> [...]
+> +      pynvim
+> +      pyyaml
+> +      (let
+> +        version = extractDepVersion "pynvim_pp";
+> +
+> +        # This maps the current version of pynvim_pp to the sha256 of its source.
+> +        # Hence, if the dependency version changes in the requirements.txt, the build will fail.
+> +        version2Hash."456765f6dc8cef6df39ae3e61c79585258d38517" = "sha256-edDDzxR60ILFbv1CnYGxW/sJDMeRIFPjmTeiMRdvA3k=";
 
-The current behavior is intentional and it certainly should not be tied to LLVM version. As usual, having a separate attribute (in the spirit of the historical `lldClang`) is very much on the table, but in another place.
+Basically this.
 
-Why it isn't done yet is simply because it's a bit of a messy situation and a nightmare to name, since you can additionally offer a choice between using libc++ or libstdc++ and even if you are feeling adventurous libunwind/compiler-rt and libgcc. Consequently you get an explosion of possiblities that needs representing somehow.
+But you can pass directly to the hash parameter like
 
-Platforms and cross bootstrapping would be the ideal fit to represent such things, but our LLVM support there is not quite as advanced and convenient as it could be.
+```
+hash = { *commit* = "*hash*";}."${parsedCommit}"
+```
