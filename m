@@ -1,42 +1,30 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] perl536Packages.XMLLibXSLT: fix cross compilation
-Date: Fri, 07 Apr 2023 02:07:09 +0000
-Message-ID: <225086.patch.716c4f9084d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] perl536Packages.XMLSAX: fix cross compilation
+Date: Fri, 07 Apr 2023 02:07:10 +0000
+Message-ID: <225086.patch.ce6f7dbb5eae@nixpkgs.nixlore.dev>
 In-Reply-To: <225086@nixpkgs.nixlore.dev>
 References: <225086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086/commits/716c4f9084d0bd2458df58cdca82b6107072bd98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086/commits/ce6f7dbb5eaee6931133dcaac8fe5e8219c3adaa
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index adfa57ff4076..e2e72d2901ba 100644
+index e2e72d2901ba..2799a5dc37f1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -27367,7 +27367,18 @@ let
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/XML-LibXSLT-1.99.tar.gz";
-       hash = "sha256-En4XqHf7YeR7nouHv42q0xM5pioAEh+XUdUitDiw9/A=";
+@@ -27542,6 +27542,7 @@ let
+       url = "mirror://cpan/authors/id/G/GR/GRANTM/XML-SAX-1.02.tar.gz";
+       hash = "sha256-RQbDhwQ6pqd7RV8A9XQJ83IKp+VTSVqyU1JjtO0eoSo=";
      };
--    nativeBuildInputs = [ pkgs.pkg-config ];
-+    patches = lib.optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-+      (fetchpatch {
-+        # Remove the 'have_library()' check. It breaks cross compilation.
-+        # The checked for libxslt and libexslt are pulled in via buildInputs and
-+        # therefore do exist, anyway.
-+        url = "https://raw.githubusercontent.com/void-linux/void-packages/5c37bd5f21c4be14761d85c98c996b2d11ae80c4/srcpkgs/perl-XML-LibXSLT/patches/fix-cross-remove-have_library.patch";
-+        hash = "sha256-ejSdl3HVrMgWLmJK9YEioeheTVJ1J4OHMiQP1oZAsqI=";
-+      });
-+    preConfigure = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      makeMakerFlags="CC=$CC LD=$LD INC=-I${pkgs.libxml2.dev}/include/libxml2";
-+    '';
-+    nativeBuildInputs = [ buildPackages.perl buildPackages.pkg-config ];
-     buildInputs = [ pkgs.zlib pkgs.libxml2 pkgs.libxslt ];
-     propagatedBuildInputs = [ XMLLibXML ];
-     meta = {
++    nativeBuildInputs = [ buildPackages.perl ];
+     propagatedBuildInputs = [ XMLNamespaceSupport XMLSAXBase ];
+     postInstall = ''
+       perl -MXML::SAX -e "XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers()"
