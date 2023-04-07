@@ -1,27 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Fri, 07 Apr 2023 21:07:40 +0000
-Message-ID: <223317.rc1160965034@nixpkgs.nixlore.dev>
-In-Reply-To: <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
-References: <223317@nixpkgs.nixlore.dev> <223317.patch.1173a1c198b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: add missing control auth variables
+Date: Fri, 07 Apr 2023 22:19:37 +0000
+Message-ID: <223433.merged.1680905977@nixpkgs.nixlore.dev>
+In-Reply-To: <223433@nixpkgs.nixlore.dev>
+References: <223433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1160965034
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223433
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/abcl/default.nix b/pkgs/development/compilers/abcl/default.nix
-> @@ -1,38 +1,67 @@
-> [...]
->      chmod a+x nix-tools/*
->  
->      hostname
-> +
-> +    runHook postConfigure
->    '';
-> +
-> +  buildInputs = [ jre ant jdk jre ];
-
-Even though you did just move it, maybe this is a good opportunity to move `ant` and `jdk` into `nativeBuildInputs` because I dont think abcl needs those at runtime and only at build time.
+Merged into master as d294db09cbf852c9de58a7efc4ef4daec04d386e.
