@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Set up XDG Base Directory environment variables
-Date: Fri, 07 Apr 2023 00:59:26 +0000
-Message-ID: <224525.c1499803116@nixpkgs.nixlore.dev>
-In-Reply-To: <224525@nixpkgs.nixlore.dev>
-References: <224525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faiss: 1.7.2 -> 1.7.4
+Date: Fri, 07 Apr 2023 01:58:39 +0000
+Message-ID: <224083.c1499842323@nixpkgs.nixlore.dev>
+In-Reply-To: <224083@nixpkgs.nixlore.dev>
+References: <224083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224525#issuecomment-1499803116
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224083#issuecomment-1499842323
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, I would be in favour of a more user friendly option to set these variables. There are already options like `xdg.portal`, `xdg.mime`, etc. so something like `xdg.directories` would be ideal.
+Result of `nixpkgs-review pr 224083 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; cudaSupport = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Those other options are required to have a XDG compliant system. But you should never need to set those variables unless you want to override the defaults so having the option under `xdg` namespace feels dirty. At best, you could name it `xdg.setBasedirEnvironmentVariablesToDefaultValuesForNoncompliantApps`.
+  2 packages failed to build:
+
+- python310Packages.pytorch-metric-learning
+- python310Packages.pytorch-metric-learning.dist
+
+  8 packages built:
+
+- faiss (faissWithCuda ,python310Packages.faiss)
+- faiss.demos (faissWithCuda.demos ,python310Packages.faiss.demos)
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.faiss
+- python311Packages.faiss.demos
