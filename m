@@ -1,40 +1,35 @@
-From: "yamashitax" <yamashitax@users.noreply.github.com>
+From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <hello@yamashit.ax>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gitx-bin: init at 0.23
-Date: Fri, 07 Apr 2023 08:26:32 +0000
-Message-ID: <225130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add yamashitax
+Date: Fri, 07 Apr 2023 08:26:33 +0000
+Message-ID: <225130.patch.6d2df37845ab@nixpkgs.nixlore.dev>
+In-Reply-To: <225130@nixpkgs.nixlore.dev>
+References: <225130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130/commits/6d2df37845ab6692d1ccc1f908ecf8bf554d579c
 X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add package [GitX](https://gitx.github.io) as per [package request](https://github.com/NixOS/nixpkgs/issues/222533).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225130
-base-commit: af9110471a6e75d5eb30b2d625953aa18887dca5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4b05b741837..a1e4a201c79b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17784,6 +17784,12 @@
+     githubId = 973709;
+     name = "Jairo Llopis";
+   };
++  yamashitax = {
++    email = "hello@yamashit.ax";
++    github = "yamashitax";
++    githubId = 99486674;
++    name = "山下";
++  };
+   yana = {
+     email = "yana@riseup.net";
+     github = "yanalunaterra";
