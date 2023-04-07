@@ -1,12 +1,12 @@
 From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rke2:init at 1.26.3+rke2r1
-Date: Fri, 07 Apr 2023 13:45:39 +0000
-Message-ID: <224120.rc1160712289@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 13:55:49 +0000
+Message-ID: <224120.rc1160718875@nixpkgs.nixlore.dev>
 In-Reply-To: <224120.rc1160351461@nixpkgs.nixlore.dev>
 References: <224120@nixpkgs.nixlore.dev> <224120.rc1160351461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120#discussion_r1160712289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120#discussion_r1160718875
 X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  ldflags = [ "-s" "-w" "-X=main.VERSION=v${version}" ];
 
-Ok, yes, that makes sense! Sorry.
+Updated the PR now @lilyinstarlight , checked locally and the version shows correctly.
+I knew the version defaults to "dev" so seeing that as the --version output I overlooked it.
 
-I will update the PR now with your suggestion. :)
+Thank you so much for all the help!
