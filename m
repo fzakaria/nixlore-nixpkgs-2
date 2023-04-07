@@ -1,19 +1,15 @@
-From: "Jedsek" <Jedsek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipe: 7.2.24 -> 7.2.26
-Date: Fri, 07 Apr 2023 17:05:57 +0000
-Message-ID: <225159.c1500469890@nixpkgs.nixlore.dev>
-In-Reply-To: <225159@nixpkgs.nixlore.dev>
-References: <225159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.8.3 -> 4.8.4
+Date: Fri, 07 Apr 2023 17:09:56 +0000
+Message-ID: <225063.c1500473062@nixpkgs.nixlore.dev>
+In-Reply-To: <225063@nixpkgs.nixlore.dev>
+References: <225063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225159#issuecomment-1500469890
-X-GitHub-Login: Jedsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225063#issuecomment-1500473062
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225159` run on x86_64-linux:
-
-  1 package built:
-
-- ipe
+Please add `Fixes: CVE-2023-26437` into the commit message, so anyone can easily  grep for it.
