@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x241F31" <0x241F31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.17.0 -> 1.19.0
-Date: Fri, 07 Apr 2023 06:57:17 +0000
-Message-ID: <224596.merged.1680850637@nixpkgs.nixlore.dev>
-In-Reply-To: <224596@nixpkgs.nixlore.dev>
-References: <224596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
+Date: Fri, 07 Apr 2023 06:58:00 +0000
+Message-ID: <224848.c1500001542@nixpkgs.nixlore.dev>
+In-Reply-To: <224848@nixpkgs.nixlore.dev>
+References: <224848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#issuecomment-1500001542
+X-GitHub-Login: 0x241F31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 671d22f41fdf1f246e35f3e705c581cc87a34b71.
+Maybe @SChernykh can help us make xmrig able to find `libnvrtc-builtins.so`?
+tldr, we are building xmrig and xmrig-cuda, but there is a error when using with KawPow algorithm, see log: https://github.com/NixOS/nixpkgs/pull/224848#issuecomment-1498637058
