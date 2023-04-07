@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
-Date: Fri, 07 Apr 2023 06:22:46 +0000
-Message-ID: <221390.c1499981348@nixpkgs.nixlore.dev>
-In-Reply-To: <221390@nixpkgs.nixlore.dev>
-References: <221390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
+Date: Fri, 07 Apr 2023 06:27:03 +0000
+Message-ID: <221129.r1375871556@nixpkgs.nixlore.dev>
+In-Reply-To: <221129@nixpkgs.nixlore.dev>
+References: <221129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#issuecomment-1499981348
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#pullrequestreview-1375871556
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.jaxlib-build
+`maintainers: added new user in list` -> `maintainers: add ionutnechita`
+
+`sunlight-kernel: init at 6.1.21` -> `linux_sunlight: init at 6.1.21`
+
+Please read https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md.
