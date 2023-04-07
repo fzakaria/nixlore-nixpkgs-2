@@ -1,27 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add assertion for only allowing one sidekiq scheduler queue
-Date: Fri, 07 Apr 2023 09:41:19 +0000
-Message-ID: <225005.rc1160586019@nixpkgs.nixlore.dev>
-In-Reply-To: <225005.rc1159941698@nixpkgs.nixlore.dev>
-References: <225005@nixpkgs.nixlore.dev> <225005.rc1159941698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix assertions leaking into YAML
+Date: Fri, 07 Apr 2023 09:44:44 +0000
+Message-ID: <224891.c1500127456@nixpkgs.nixlore.dev>
+In-Reply-To: <224891@nixpkgs.nixlore.dev>
+References: <224891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225005#discussion_r1160586019
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224891#issuecomment-1500127456
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -513,6 +513,17 @@ in {
-> [...]
-> +      {
-> +        assertion = 1 == builtins.length
-> +          (lib.mapAttrsToList
-> +            (_: v: builtins.elem "scheduler" v.jobClasses || v.jobClasses == [ ])
-> +            cfg.sidekiqProcesses);
-> +        message = ''
-> +          There can be only one Sidekiq queue in
-> +          <option>services.mastodon.sidekiqProcesses</option> with jobClass
+> IMHO it would be nicer to fix this rather than silently removing it. Especially considering that nobody seems to have gotten a warning.
 
-Good to know! I removed the `<option>` tag.
+It would be, yeah. But I've spent some time digging into it and haven't really found a way to fix it. Assertions in submodules are kinda weird.
