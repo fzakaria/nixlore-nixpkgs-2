@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xmldiff: 2.5 -> 2.6.1
-Date: Fri, 07 Apr 2023 21:17:26 +0000
-Message-ID: <224543.c1500655679@nixpkgs.nixlore.dev>
-In-Reply-To: <224543@nixpkgs.nixlore.dev>
-References: <224543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.torchaudio: init at 2.0.1
+Date: Fri, 07 Apr 2023 21:19:28 +0000
+Message-ID: <224323.c1500656792@nixpkgs.nixlore.dev>
+In-Reply-To: <224323@nixpkgs.nixlore.dev>
+References: <224323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224543#issuecomment-1500655679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224323#issuecomment-1500656792
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.xmldiff
+If so, it is great! Thx!
