@@ -1,29 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
-Date: Fri, 07 Apr 2023 15:45:16 +0000
-Message-ID: <221390.rc1160789700@nixpkgs.nixlore.dev>
-In-Reply-To: <221390.patch.c734173bee8c@nixpkgs.nixlore.dev>
-References: <221390@nixpkgs.nixlore.dev> <221390.patch.c734173bee8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio: Add Wayland support; format drv
+Date: Fri, 07 Apr 2023 16:49:22 +0000
+Message-ID: <221180.c1500455806@nixpkgs.nixlore.dev>
+In-Reply-To: <221180@nixpkgs.nixlore.dev>
+References: <221180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#discussion_r1160789700
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221180#issuecomment-1500455806
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -169,83 +212,54 @@ let
-> [...]
-> +      TF_SYSTEM_LIBS = lib.concatStringsSep "," tf_system_libs;
-> +      # we have to force @mkl_dnn_v1 since it's not needed on darwin
-> +      bazelTargets = bazelTargets ++ [ "@mkl_dnn_v1//:mkl_dnn" ];
-> +      bazelFlags = bazelFlags ++ [
-> +        "--config=avx_posix"
-> +      ] ++ lib.optionals cudaSupport [
-> +        # ideally we'd add this unconditionally too, but it doesn't work on darwin
-> +        # we make this conditional instead of the system, so that the hash for both the cuda and the non-cuda deps
+@ocfox I formatted with nixpkgs-format, as that, afaik, is the preferred format. I don’t always agree with its style, but it does make for consistency and something to default to in formatting discussions.
 
-```suggestion
-        # we make this conditional on `cudaSupport` instead of the system, so that the hash for both the cuda and the non-cuda deps
-```
+@erictapen I am also running Sway, and had verified by launching and checking in `swaymsg -t get_tree` that Factorio’s window has `"shell": "xdg_shell"` rather than XWayland; I have just re-verified. Note it needs Factorio 1.1.77 (currently experimental).
