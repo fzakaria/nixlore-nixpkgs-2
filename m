@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger: 3.3.1 -> 3.3.2
-Date: Fri, 07 Apr 2023 14:40:29 +0000
-Message-ID: <223893.merged.1680878429@nixpkgs.nixlore.dev>
-In-Reply-To: <223893@nixpkgs.nixlore.dev>
-References: <223893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
+Date: Fri, 07 Apr 2023 15:46:55 +0000
+Message-ID: <223664.merged.1680882415@nixpkgs.nixlore.dev>
+In-Reply-To: <223664@nixpkgs.nixlore.dev>
+References: <223664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223893
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e56152d7d90c734a341f98fd845a67298ce2c14.
+Merged into master as cd07e0258cf73e1bcbd0c9abc5513baa091ee801.
