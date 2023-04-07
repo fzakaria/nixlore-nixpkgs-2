@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub: debug output is unreproducible
-Date: Wed, 05 Apr 2023 07:39:21 +0000
-Message-ID: <201143.c1497055940@nixpkgs.nixlore.dev>
-In-Reply-To: <201143@nixpkgs.nixlore.dev>
-References: <201143@nixpkgs.nixlore.dev>
+Subject: Re: Linker error for atomic functions on aarch64-linux
+Date: Fri, 07 Apr 2023 14:58:40 +0000
+Message-ID: <201254.c1500363986@nixpkgs.nixlore.dev>
+In-Reply-To: <201254@nixpkgs.nixlore.dev>
+References: <201254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201143#issuecomment-1497055940
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201254#issuecomment-1500363986
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the problem with `nix-build '<nixpkgs>' -A grub2.debug --check --keep-failed`
-
-Or also: `nix-build /nix/store/hash-for-grub-2.06.drv\!debug --check --keep-failed`
+PR #209870 was marked to close this issue. Since that PR is now merged, this can be closed?
