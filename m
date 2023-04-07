@@ -1,15 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 74.0.0 -> 75.0.0
-Date: Fri, 07 Apr 2023 18:33:34 +0000
-Message-ID: <225075.merged.1680892414@nixpkgs.nixlore.dev>
-In-Reply-To: <225075@nixpkgs.nixlore.dev>
-References: <225075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa_23: 23.0.1 -> 23.0.2
+Date: Fri, 07 Apr 2023 18:34:14 +0000
+Message-ID: <225192.rc1160885130@nixpkgs.nixlore.dev>
+In-Reply-To: <225192.rc1160876768@nixpkgs.nixlore.dev>
+References: <225192@nixpkgs.nixlore.dev> <225192.rc1160876768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225075
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225192#discussion_r1160885130
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039a18a90877908472430629a094f49afab9d5b9.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22520,13 +22520,13 @@ with pkgs;
+>      inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
+>      inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+>    };
+> -  mesa_23_0_1 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/23.0.1.nix {
+> +  mesa_23_0_2 = darwin.apple_sdk_11_0.callPackage ../development/libraries/mesa/23.0.2.nix {
+
+We need to keep these two to avoid rebuild when this gets merged to `staging-next` where 23.0.1 is the default right now.
