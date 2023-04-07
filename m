@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: 21.1.7 -> 21.1.8 fixes CVE-2023-1393
-Date: Fri, 07 Apr 2023 08:01:57 +0000
-Message-ID: <224067.c1500047385@nixpkgs.nixlore.dev>
-In-Reply-To: <224067@nixpkgs.nixlore.dev>
-References: <224067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Fri, 07 Apr 2023 08:17:35 +0000
+Message-ID: <224090.c1500059984@nixpkgs.nixlore.dev>
+In-Reply-To: <224090@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224067#issuecomment-1500047385
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1500059984
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so done in https://github.com/NixOS/nixpkgs/pull/225125
+We got the arm64 hashes thanks to @aktaboot.
+Undrafting, ready for re-review.
+
+I've been dogfooding this for the last few days without issues.
