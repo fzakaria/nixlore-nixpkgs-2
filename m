@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 10.1 -> 10.3
-Date: Fri, 07 Apr 2023 15:05:57 +0000
-Message-ID: <225105.merged.1680879957@nixpkgs.nixlore.dev>
-In-Reply-To: <225105@nixpkgs.nixlore.dev>
-References: <225105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Ipu6 continuation
+Date: Fri, 07 Apr 2023 15:06:57 +0000
+Message-ID: <225160.rc1160765858@nixpkgs.nixlore.dev>
+In-Reply-To: <225160.rc1160754075@nixpkgs.nixlore.dev>
+References: <225160@nixpkgs.nixlore.dev> <225160.rc1160754075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225105
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225160#discussion_r1160765858
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec41d4917b31f5b30e56d20004da9c6396cdb67.
+> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+> @@ -1,4 +1,4 @@
+> -{ callPackage, AudioToolbox, AVFoundation, Cocoa, CoreFoundation, CoreMedia, CoreServices, CoreVideo, DiskArbitration, Foundation, IOKit, MediaToolbox, OpenGL, VideoToolbox }:
+> +{ callPackage, AudioToolbox, AVFoundation, Cocoa, CoreFoundation, CoreMedia, CoreServices, CoreVideo, DiskArbitration, Foundation, IOKit, MediaToolbox, OpenGL, VideoToolbox, ipu6ep-camera-hal }:
+
+done
