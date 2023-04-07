@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Thu, 06 Apr 2023 23:55:09 +0000
-Message-ID: <219815.c1499769420@nixpkgs.nixlore.dev>
-In-Reply-To: <219815@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: Fix configuration persistence
+Date: Fri, 07 Apr 2023 08:01:55 +0000
+Message-ID: <219740.c1500047344@nixpkgs.nixlore.dev>
+In-Reply-To: <219740@nixpkgs.nixlore.dev>
+References: <219740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#issuecomment-1499769420
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219740#issuecomment-1500047344
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Results of nixpkgs-review on x86_64-NixOS:
+As @mogorman is the other maintainer but only semi-active on GH, I will use this ping to try to rise their awarenes.
 
-Btw, nixpkgs-review has a `--post-result` option that uses `gh` cli to post a comment containing the exact command you used to run it. Makes it easier to reproduce the results
+I will also request their review.
+
+If they do not react until 2023-04-14 I will merge this.
