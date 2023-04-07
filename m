@@ -1,25 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
-Date: Fri, 07 Apr 2023 19:45:46 +0000
-Message-ID: <223317.rc1160924688@nixpkgs.nixlore.dev>
-In-Reply-To: <223317.rc1150783730@nixpkgs.nixlore.dev>
-References: <223317@nixpkgs.nixlore.dev> <223317.rc1150783730@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 20:46:26 +0000
+Message-ID: <223317.merged.1680900386@nixpkgs.nixlore.dev>
+In-Reply-To: <223317@nixpkgs.nixlore.dev>
+References: <223317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#discussion_r1160924688
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/abcl/update.sh b/pkgs/development/compilers/abcl/update.sh
-> @@ -0,0 +1,7 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p nix-update curl
-> +
-> +new_version=$(curl https://armedbear.common-lisp.dev/ | grep abcl-src | sed 's;[^>]*>abcl-src-\(.*\).tar[^$]*;\1;' | head -n 1)
-> +nix-update abcl --version "$new_version"
-> +
-> +
-
-Sorry, forgot about that. Solved.
+Merged into master as 1164354c9850313fd1bd24e34a8908157c1f980c.
