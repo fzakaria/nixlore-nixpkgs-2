@@ -1,33 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpactor: init at 2023.01.21
-Date: Fri, 07 Apr 2023 03:07:34 +0000
-Message-ID: <225054.rc1160403765@nixpkgs.nixlore.dev>
-In-Reply-To: <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
-References: <225054@nixpkgs.nixlore.dev> <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 03:10:02 +0000
+Message-ID: <225054.rc1160404461@nixpkgs.nixlore.dev>
+In-Reply-To: <225054.rc1160402640@nixpkgs.nixlore.dev>
+References: <225054@nixpkgs.nixlore.dev> <225054.rc1160402640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#discussion_r1160403765
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#discussion_r1160404461
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    composer install --no-interaction --optimize-autoloader --no-dev
-> +
-> +    mkdir -p $out/share/php/phpactor $out/bin
-> +    cp -r . $out/share/php/phpactor
-> +    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
-> +  '';
-> +
-> +  dontInstall = true;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16755,6 +16755,7 @@ with pkgs;
+>    php80Extensions = recurseIntoAttrs php80.extensions;
+>    php80Packages = recurseIntoAttrs php80.packages;
+>  
+> +  phpactor = callPackage ../development/tools/phpactor { composer = phpPackages.composer; };
 
-```suggestion
-  installPhase = ''
-    mkdir -p $out/share/php/phpactor $out/bin
-    cp -r . $out/share/php/phpactor
-    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
-  '';
-```
+Can you explain this? I've never seen so far this way of doing. What are the benefits?
