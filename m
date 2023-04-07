@@ -1,62 +1,15 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 111.0.5563.147 -> 112.0.5615.50
-Date: Fri, 07 Apr 2023 15:04:49 +0000
-Message-ID: <225167.patch.c37fcd89275a@nixpkgs.nixlore.dev>
-In-Reply-To: <225167@nixpkgs.nixlore.dev>
-References: <225167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 10.1 -> 10.3
+Date: Fri, 07 Apr 2023 15:05:57 +0000
+Message-ID: <225105.merged.1680879957@nixpkgs.nixlore.dev>
+In-Reply-To: <225105@nixpkgs.nixlore.dev>
+References: <225105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225167/commits/c37fcd89275ae42917f5f5dac0a667d094104955
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225105
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/chromium/ungoogled-flags.toml         |  1 -
- .../browsers/chromium/upstream-info.json           | 14 +++++++-------
- 2 files changed, 7 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-index 10cd77df21a7..8578089ae41a 100644
---- a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-+++ b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-@@ -3,7 +3,6 @@ chrome_pgo_phase=0
- clang_use_chrome_plugins=false
- disable_fieldtrial_testing_config=true
- enable_hangout_services_extension=false
--enable_js_type_check=false
- enable_mdns=false
- enable_mse_mpeg2ts_stream_parser=true
- enable_nacl=false
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index afb638bce8e0..19b777b5e366 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,19 +45,19 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "111.0.5563.147",
--    "sha256": "0absyydskz59pxicq4z468sr0cxcmrcanx0yk4lla9hvs05lx7f4",
-+    "version": "112.0.5615.50",
-+    "sha256": "006x62z7cpb2aqi2q67l1n3nq1wyrmdgdnkdc46xjw751jax8h8j",
-     "sha256bin64": null,
-     "deps": {
-       "gn": {
--        "version": "2022-12-12",
-+        "version": "2023-02-17",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
--        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
-+        "rev": "b25a2f8c2d33f02082f0f258350f5e22c0973108",
-+        "sha256": "075p4jwk1apvwmqmvhwfw5f669ci7nxwjq9mz5aa2g5lz4fkdm4c"
-       },
-       "ungoogled-patches": {
--        "rev": "111.0.5563.147-1",
--        "sha256": "1ynnwrjjdwjlhzpc51rl03dv10bn4dxvwxvd29jksf5brwcr9bzb"
-+        "rev": "112.0.5615.50-1",
-+        "sha256": "0axz76hbcc5h6gqv41yxd0yy9vcldps5xn9ffx98iyzghi76z1sa"
-       }
-     }
-   }
+Merged into master as dec41d4917b31f5b30e56d20004da9c6396cdb67.
