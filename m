@@ -1,33 +1,49 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "python3Packages.scikit-learn: hack-fix missing libstdc++"
-Date: Fri, 07 Apr 2023 20:59:06 +0000
-Message-ID: <225220.patch.88fc22661515@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gcc: never disableBootstrap for gfortran
+Date: Fri, 07 Apr 2023 20:59:07 +0000
+Message-ID: <225220.patch.f06ab170fae6@nixpkgs.nixlore.dev>
 In-Reply-To: <225220@nixpkgs.nixlore.dev>
 References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220/commits/88fc226615153f73e951279063637fc5ab8ef4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220/commits/f06ab170fae68622dbfd254aac094fb13b0cfcaa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 46f29d4bd6305a9f7c743d3f9022a8d5f6d3cb12.
----
- pkgs/development/python-modules/scikit-learn/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+As suggested by @trofi here:
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index 4a365b86dadb..bd2a9be69b67 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -55,9 +55,6 @@ buildPythonPackage rec {
-     export SKLEARN_BUILD_PARALLEL=$NIX_BUILD_CORES
-   '';
+  https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500635687
+
+This should fix failures among packages which use gfortran:
+
+  https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
+  https://hydra.nixos.org/build/215195834
+---
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index eadc6967acfc..e0f7ccc7b59a 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -44,6 +44,9 @@ let
+   inherit (stdenv)
+     buildPlatform hostPlatform targetPlatform;
  
--  # TODO: a proper fix?  See around PR #225220
--  NIX_LDFLAGS = if stdenv.cc.isGNU then "-L${stdenv.cc.cc.lib}/lib" else null;
--
-   doCheck = !stdenv.isAarch64;
++  # See https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
++  disableBootstrap' = disableBootstrap && !langFortran;
++
+   crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+   crossDarwin = targetPlatform != hostPlatform && targetPlatform.libc == "libSystem";
  
-   disabledTests = [
+@@ -217,7 +220,7 @@ let
+     # TODO: aarch64-darwin has clang stdenv and its arch and cpu flag values are incompatible with gcc
+     ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) (import ../common/platform-flags.nix { inherit (stdenv)  targetPlatform; inherit lib; })
+     ++ lib.optionals (targetPlatform != hostPlatform) crossConfigureFlags
+-    ++ lib.optional disableBootstrap "--disable-bootstrap"
++    ++ lib.optional disableBootstrap' "--disable-bootstrap"
+ 
+     # Platform-specific flags
+     ++ lib.optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}"
