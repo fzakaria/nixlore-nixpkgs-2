@@ -1,38 +1,43 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zoneminder: replace /bin/rm with Nix path
-Date: Fri, 07 Apr 2023 17:15:13 +0000
-Message-ID: <225185.patch.4dfba87c1473@nixpkgs.nixlore.dev>
-In-Reply-To: <225185@nixpkgs.nixlore.dev>
-References: <225185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.pyzerproc: 0.4.11 -> 0.4.12; python310Packages.pykulersky: 0.5.4 -> 0.5.5
+Date: Fri, 07 Apr 2023 17:20:16 +0000
+Message-ID: <225186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225185/commits/4dfba87c1473ecedf24e0d0a2be7d72488152621
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225186
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes running zmaudit.pl, among others.
+https://github.com/emlove/pyzerproc@refs/tags/0.4.11...0.4.12
+https://github.com/emlove/pykulersky/compare/0.5.4...0.5.5
 
-(cherry picked from commit 2a6fe23bacef46e08f2e8cb54aaa48168d96ee49)
+Basically bleak>=0.20 support.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/zoneminder/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 8b0715751294..503f7b04cd28 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -116,6 +116,12 @@ in stdenv.mkDerivation rec {
-         --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
-     done
- 
-+    for f in scripts/ZoneMinder/lib/ZoneMinder/Event.pm \
-+             scripts/ZoneMinder/lib/ZoneMinder/Storage.pm ; do
-+      substituteInPlace $f \
-+        --replace '/bin/rm' "${coreutils}/bin/rm"
-+    done
-+
-     substituteInPlace web/includes/functions.php \
-       --replace "'date " "'${coreutils}/bin/date " \
-       --subst-var-by srcHash "`basename $out`"
+GitHub: https://github.com/NixOS/nixpkgs/pull/225186
+base-commit: 9278e8808486038c6e47565f6148008f3946c37b
