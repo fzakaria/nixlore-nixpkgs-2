@@ -1,90 +1,109 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] gst_all_1.icamerasrc: 20221209 -> 2023-03-09
-Date: Fri, 07 Apr 2023 13:50:10 +0000
-Message-ID: <225160.patch.e3802695c8d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] v4l2loopback: unstable-2022-08-05 -> unstable-2023-02-19
+Date: Fri, 07 Apr 2023 13:50:11 +0000
+Message-ID: <225160.patch.fc6c5c71b4c5@nixpkgs.nixlore.dev>
 In-Reply-To: <225160@nixpkgs.nixlore.dev>
 References: <225160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225160/commits/e3802695c8d5f610b871a51d47330c40a2ec5676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225160/commits/fc6c5c71b4c571aa0bef04b04f66780f1e88730f
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/default.nix           | 22 +++++++++++++++++--
- .../gstreamer/icamerasrc/default.nix          | 12 ++++++----
- 2 files changed, 28 insertions(+), 6 deletions(-)
+ .../linux/v4l2loopback/default.nix            | 11 +++-
+ .../linux/v4l2loopback/revert-pr518.patch     | 55 +++++++++++++++++++
+ 2 files changed, 63 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/v4l2loopback/revert-pr518.patch
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 69ee36149776..9acad3fb6244 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -1,4 +1,19 @@
--{ callPackage, AudioToolbox, AVFoundation, Cocoa, CoreFoundation, CoreMedia, CoreServices, CoreVideo, DiskArbitration, Foundation, IOKit, MediaToolbox, OpenGL, VideoToolbox }:
-+{ callPackage
-+, AVFoundation
-+, AudioToolbox
-+, Cocoa
-+, CoreFoundation
-+, CoreMedia
-+, CoreServices
-+, CoreVideo
-+, DiskArbitration
-+, Foundation
-+, IOKit
-+, MediaToolbox
-+, OpenGL
-+, VideoToolbox
-+, ipu6ep-camera-hal
-+}:
- 
- {
-   gstreamer = callPackage ./core { inherit CoreServices; };
-@@ -25,7 +40,10 @@
- 
-   gst-vaapi = callPackage ./vaapi { };
- 
--  icamerasrc = callPackage ./icamerasrc { };
-+  icamerasrc-ipu6 = callPackage ./icamerasrc { };
-+  icamerasrc-ipu6ep = callPackage ./icamerasrc {
-+    ipu6-camera-hal = ipu6ep-camera-hal;
-+  };
- 
-   # note: gst-python is in ./python/default.nix - called under pythonPackages
- }
-diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-index d67f646b2b62..f7ef0018cb25 100644
---- a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-+++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-@@ -9,14 +9,14 @@
- }:
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index 3bb1650e8c85..2c1b4fbb4f4f 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -2,15 +2,20 @@
  
  stdenv.mkDerivation rec {
--  pname = "icamerasrc";
--  version = "20221209";
-+  pname = "icamerasrc-${ipu6-camera-hal.ipuVersion}";
-+  version = "unstable-2023-03-09";
+   pname = "v4l2loopback";
+-  version = "unstable-2022-08-05-${kernel.version}";
++  version = "unstable-2023-02-19-${kernel.version}";
  
    src = fetchFromGitHub {
-     owner = "intel";
-     repo = "icamerasrc";
--    rev = "refs/tags/rpl_plat_${version}_pv";
--    hash = "sha256-qlV363l4tUjUAa1LiZQq55byKpz1tLESKAXEmgiYHVo=";
-+    rev = "17841ab6249aaa69bd9b3959262bf182dee74111";
-+    hash = "sha256-j8ZYe4nyy5yfo10CGeXDwbAaAPvdr0ptMWB8hQDyESQ=";
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+-    rev = "76434ab6f71d5ecbff8a218ff6bed91ea2bf73b8";
+-    sha256 = "sha256-TdZacRkFAO2HAEbljzXeJ241VcDqSwBECq3bnn7yvBY=";
++    rev = "fb410fc7af40e972058809a191fae9517b9313af";
++    hash = "sha256-gLFtR7s+3LUQ0BZxHbmaArHbufuphbtAX99nxJU3c84=";
    };
  
-   nativeBuildInputs = [
-@@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    inherit (ipu6-camera-hal) ipuVersion;
-+  };
++  patches = [
++    # fix bug https://github.com/umlaeute/v4l2loopback/issues/535
++    ./revert-pr518.patch
++  ];
 +
-   meta = with lib; {
-     description = "GStreamer Plugin for MIPI camera support through the IPU6/IPU6EP/IPU6SE on Intel Tigerlake/Alderlake/Jasperlake platforms";
-     homepage = "https://github.com/intel/icamerasrc/tree/icamerasrc_slim_api";
+   hardeningDisable = [ "format" "pic" ];
+ 
+   preBuild = ''
+diff --git a/pkgs/os-specific/linux/v4l2loopback/revert-pr518.patch b/pkgs/os-specific/linux/v4l2loopback/revert-pr518.patch
+new file mode 100644
+index 000000000000..d5d2564c32c4
+--- /dev/null
++++ b/pkgs/os-specific/linux/v4l2loopback/revert-pr518.patch
+@@ -0,0 +1,55 @@
++diff --git a/v4l2loopback.c b/v4l2loopback.c
++index 2ab1f76..2514f09 100644
++--- a/v4l2loopback.c
+++++ b/v4l2loopback.c
++@@ -92,17 +92,6 @@ MODULE_LICENSE("GPL");
++ 		}                                                      \
++ 	} while (0)
++ 
++-/* TODO: Make sure that function is never interrupted. */
++-static inline int mod_inc(int *number, int mod)
++-{
++-	int result;
++-	result = (*number + 1) % mod;
++-	if (unlikely(result < 0))
++-		result += mod;
++-	*number = result;
++-	return result;
++-}
++-
++ static inline void v4l2l_get_timestamp(struct v4l2_buffer *b)
++ {
++ 	/* ktime_get_ts is considered deprecated, so use ktime_get_ts64 if possible */
++@@ -1424,8 +1413,9 @@ static int vidioc_reqbufs(struct file *file, void *fh,
++ 			i = dev->write_position;
++ 			list_for_each_entry(pos, &dev->outbufs_list,
++ 					    list_head) {
++-				dev->bufpos2index[mod_inc(&i, b->count)] =
+++				dev->bufpos2index[i % b->count] =
++ 					pos->buffer.index;
+++				++i;
++ 			}
++ 		}
++ 
++@@ -1489,9 +1479,10 @@ static void buffer_written(struct v4l2_loopback_device *dev,
++ 	del_timer_sync(&dev->timeout_timer);
++ 	spin_lock_bh(&dev->lock);
++ 
++-	dev->bufpos2index[mod_inc(&dev->write_position, dev->used_buffers)] =
+++	dev->bufpos2index[dev->write_position % dev->used_buffers] =
++ 		buf->buffer.index;
++ 	list_move_tail(&buf->list_head, &dev->outbufs_list);
+++	++dev->write_position;
++ 	dev->reread_count = 0;
++ 
++ 	check_timers(dev);
++@@ -1586,7 +1577,8 @@ static int get_capture_buffer(struct file *file)
++ 		if (dev->write_position >
++ 		    opener->read_position + dev->used_buffers)
++ 			opener->read_position = dev->write_position - 1;
++-		pos = mod_inc(&opener->read_position, dev->used_buffers);
+++		pos = opener->read_position % dev->used_buffers;
+++		++opener->read_position;
++ 	}
++ 	timeout_happened = dev->timeout_happened;
++ 	dev->timeout_happened = 0;
