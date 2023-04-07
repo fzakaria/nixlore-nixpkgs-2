@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.11.1.1262 -> 1.11.1.1273
-Date: Fri, 07 Apr 2023 04:21:49 +0000
-Message-ID: <225102.patch.da32ad668de5@nixpkgs.nixlore.dev>
-In-Reply-To: <225102@nixpkgs.nixlore.dev>
-References: <225102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] cross compilation fixes
+Date: Fri, 07 Apr 2023 04:46:57 +0000
+Message-ID: <225103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225102/commits/da32ad668de5ff436c049332c4df23ec5b2f5d87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 1228a765a775..00ebc8562334 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.11.1.1262";
-+  version = "1.11.1.1273";
- 
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "sha256-k++uGj1CdOjPXYAVERs6UqLnrUXE1Bv/hm1JXRxAHuI=";
-+    sha256 = "sha256-X4uvzyS9FIrJvL5gqOe4CTye2OuODzhxmXcOOPDkDOY=";
-   };
- 
-   nativeBuildInputs = [
+the following packages which previously failed to build now build:
+```
+$ nix build '.#pkgsCross.aarch64-multiplatform.libjcat' '.#pkgsCross.aarch64-multiplatform.fuzzel' '.#pkgsCross.aarch64-multiplatform.libchamplain' '.#pkgsCross.aarch64-multiplatform.libHX' '.#pkgsCross.aarch64-multiplatform.librest' '.#pkgsCross.aarch64-multiplatform.rapidfuzz-cpp' '.#pkgsCross.aarch64-multiplatform.tpm2-abrmd'
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux  (i.e. native compilation)
+  - [x] pkgsCross.aarch64-multiplatform  from x86_64-linux build machine
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225103
+base-commit: 8d474038efd0085703316411c89309b1920172f1
