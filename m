@@ -1,37 +1,44 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] libHX: move libtool into nativeBuildInputs to unbreak cross compilation
-Date: Fri, 07 Apr 2023 04:47:00 +0000
-Message-ID: <225103.patch.c82580fd1195@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] librest (0.8): don't build docs when cross compiling
+Date: Fri, 07 Apr 2023 04:47:01 +0000
+Message-ID: <225103.patch.2231d4882472@nixpkgs.nixlore.dev>
 In-Reply-To: <225103@nixpkgs.nixlore.dev>
 References: <225103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103/commits/c82580fd11955f020104fc839da032534a582e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103/commits/2231d4882472033c2f7a2042531af3e82421b6a8
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+librest_1_0 supports cross compilation (in staging: https://github.com/NixOS/nixpkgs/pull/223142),
+but the old 0.8 version still doesn't. unlike 1.0 -- which builds with
+meson -- librest 0.8 uses autotools with no obvious way to tell
+`configure` to use the native gtk-doc, so just skip docs for cross
+builds of this older version.
 ---
- pkgs/development/libraries/libHX/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/librest/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libHX/default.nix b/pkgs/development/libraries/libHX/default.nix
-index e7172b493c79..7016c5c86593 100644
---- a/pkgs/development/libraries/libHX/default.nix
-+++ b/pkgs/development/libraries/libHX/default.nix
-@@ -11,12 +11,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/librest/default.nix b/pkgs/development/libraries/librest/default.nix
+index abe53ff3692f..19f7ced5986f 100644
+--- a/pkgs/development/libraries/librest/default.nix
++++ b/pkgs/development/libraries/librest/default.nix
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     gobject-introspection
++  ] ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_412
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   patches = [];
- 
--  nativeBuildInputs = [ autoconf automake ];
--  buildInputs = [ libtool ];
-+  nativeBuildInputs = [ autoconf automake libtool ];
- 
-   preConfigure = ''
-     sh autogen.sh
--    '';
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://libhx.sourceforge.net/";
+   configureFlags = [
+-    "--enable-gtk-doc"
++    (lib.enableFeature (stdenv.hostPlatform == stdenv.buildPlatform) "gtk-doc")
+     # Remove when https://gitlab.gnome.org/GNOME/librest/merge_requests/2 is merged.
+     "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt"
+   ];
