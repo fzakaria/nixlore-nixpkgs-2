@@ -1,39 +1,67 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3scanner: init at 2.0.2
-Date: Fri, 07 Apr 2023 14:26:06 +0000
-Message-ID: <225164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3scanner: init at 2.0.2
+Date: Fri, 07 Apr 2023 14:26:07 +0000
+Message-ID: <225164.patch.c80e00b04abd@nixpkgs.nixlore.dev>
+In-Reply-To: <225164@nixpkgs.nixlore.dev>
+References: <225164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225164/commits/c80e00b04abd9482197641bf88aefa9491550b60
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add [S3Scanner](https://github.com/sa7mon/S3Scanner), a tool to "scan for open S3 buckets and dump the contents", to the nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225164
-base-commit: 80ae5ea27163024826e828c969af919f54fa36b2
+ pkgs/tools/security/s3scanner/default.nix | 28 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/s3scanner/default.nix
+
+diff --git a/pkgs/tools/security/s3scanner/default.nix b/pkgs/tools/security/s3scanner/default.nix
+new file mode 100644
+index 000000000000..1cafa9c8ff44
+--- /dev/null
++++ b/pkgs/tools/security/s3scanner/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, python3
++}:
++
++with python3.pkgs;
++
++buildPythonApplication rec {
++  pname = "S3Scanner";
++  version = "2.0.2";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-RRx2u+PHxcdinemQoekExH2+TU+brGJud7XmeZ3ARc4=";
++  };
++
++  propagatedBuildInputs = [
++    boto3
++  ];
++
++  meta = with lib; {
++    description = "Scan for open S3 buckets and dump the contents";
++    homepage = "https://github.com/sa7mon/S3Scanner";
++    license = licenses.mit;
++    maintainers = with maintainers; [ oxzi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01b088004bbf..34445533102b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11886,6 +11886,8 @@ with pkgs;
+ 
+   s3-credentials = with python3Packages; toPythonApplication s3-credentials;
+ 
++  s3scanner = callPackage ../tools/security/s3scanner { };
++
+   s4cmd = callPackage ../tools/networking/s4cmd { };
+ 
+   s5cmd = callPackage ../tools/networking/s5cmd { };
