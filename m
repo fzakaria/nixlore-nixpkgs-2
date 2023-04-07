@@ -1,17 +1,17 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zerotierone: 1.10.3 -> 1.10.6
-Date: Fri, 07 Apr 2023 11:29:48 +0000
-Message-ID: <224992.c1500204276@nixpkgs.nixlore.dev>
-In-Reply-To: <224992@nixpkgs.nixlore.dev>
-References: <224992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickjs: fix build on darwin
+Date: Fri, 07 Apr 2023 11:30:22 +0000
+Message-ID: <225004.r1376113346@nixpkgs.nixlore.dev>
+In-Reply-To: <225004@nixpkgs.nixlore.dev>
+References: <225004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224992#issuecomment-1500204276
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225004#pullrequestreview-1376113346
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No idea what "This PR does not cleanly list package outputs after merging" is about...
+Approved.
 
-oh it probably means "please duplicate the upstream Cargo.lock because IFD", ok, coming up...
+Reviewed-by: wegank <wegank@users.noreply.github.com>
