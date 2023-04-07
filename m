@@ -1,38 +1,62 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 111.0.5563.147 -> 112.0.5615.50
-Date: Fri, 07 Apr 2023 15:04:48 +0000
-Message-ID: <225167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 111.0.5563.147 -> 112.0.5615.50
+Date: Fri, 07 Apr 2023 15:04:49 +0000
+Message-ID: <225167.patch.c37fcd89275a@nixpkgs.nixlore.dev>
+In-Reply-To: <225167@nixpkgs.nixlore.dev>
+References: <225167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225167/commits/c37fcd89275ae42917f5f5dac0a667d094104955
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225167
-base-commit: 9695631fe9a52827d384543bd085400a861acc59
+ .../browsers/chromium/ungoogled-flags.toml         |  1 -
+ .../browsers/chromium/upstream-info.json           | 14 +++++++-------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
+index 10cd77df21a7..8578089ae41a 100644
+--- a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
++++ b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
+@@ -3,7 +3,6 @@ chrome_pgo_phase=0
+ clang_use_chrome_plugins=false
+ disable_fieldtrial_testing_config=true
+ enable_hangout_services_extension=false
+-enable_js_type_check=false
+ enable_mdns=false
+ enable_mse_mpeg2ts_stream_parser=true
+ enable_nacl=false
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index afb638bce8e0..19b777b5e366 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "111.0.5563.147",
+-    "sha256": "0absyydskz59pxicq4z468sr0cxcmrcanx0yk4lla9hvs05lx7f4",
++    "version": "112.0.5615.50",
++    "sha256": "006x62z7cpb2aqi2q67l1n3nq1wyrmdgdnkdc46xjw751jax8h8j",
+     "sha256bin64": null,
+     "deps": {
+       "gn": {
+-        "version": "2022-12-12",
++        "version": "2023-02-17",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
+-        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
++        "rev": "b25a2f8c2d33f02082f0f258350f5e22c0973108",
++        "sha256": "075p4jwk1apvwmqmvhwfw5f669ci7nxwjq9mz5aa2g5lz4fkdm4c"
+       },
+       "ungoogled-patches": {
+-        "rev": "111.0.5563.147-1",
+-        "sha256": "1ynnwrjjdwjlhzpc51rl03dv10bn4dxvwxvd29jksf5brwcr9bzb"
++        "rev": "112.0.5615.50-1",
++        "sha256": "0axz76hbcc5h6gqv41yxd0yy9vcldps5xn9ffx98iyzghi76z1sa"
+       }
+     }
+   }
