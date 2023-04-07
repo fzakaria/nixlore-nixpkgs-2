@@ -1,17 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] altgraph: init at 0.17.3
-Date: Fri, 07 Apr 2023 10:34:59 +0000
-Message-ID: <224856.r1376076682@nixpkgs.nixlore.dev>
-In-Reply-To: <224856@nixpkgs.nixlore.dev>
-References: <224856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.0.3 -> 4.0.4
+Date: Fri, 07 Apr 2023 10:44:47 +0000
+Message-ID: <224662.c1500169326@nixpkgs.nixlore.dev>
+In-Reply-To: <224662@nixpkgs.nixlore.dev>
+References: <224662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224856#pullrequestreview-1376076682
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224662#issuecomment-1500169326
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+@erictapen we don't actually use mastodon, just saw your other pr and looked out of curiosity. can't do much here :)
