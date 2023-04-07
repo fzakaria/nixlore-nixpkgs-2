@@ -1,27 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpactor: init at 2023.01.21
-Date: Fri, 07 Apr 2023 17:03:07 +0000
-Message-ID: <225054.rc1160836578@nixpkgs.nixlore.dev>
-In-Reply-To: <225054.rc1160835798@nixpkgs.nixlore.dev>
-References: <225054@nixpkgs.nixlore.dev> <225054.rc1160835798@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 17:04:20 +0000
+Message-ID: <225054.c1500468359@nixpkgs.nixlore.dev>
+In-Reply-To: <225054@nixpkgs.nixlore.dev>
+References: <225054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#discussion_r1160836578
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#issuecomment-1500468359
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    outputHashMode = "recursive";
-> +    outputHashAlgo = "sha256";
-> +    outputHash = "sha256-7R6nadWFv7A5Hv14D9egsTD/zcKK5uK9LQlHmwtbKdE=";
-> +  };
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "phpactor";
-> +  version = "2023.01.21";
+> > I would not use `let/in` in this particular case
+> 
+> let/in is correct for derivations inside derivations
+> 
+> 
 
-thanks, fixed.
+Of course but do you think we can avoid having duplicated attributes ?
