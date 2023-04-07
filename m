@@ -1,30 +1,31 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] perl536Packages.AlienBuild: fix cross compilation
-Date: Fri, 07 Apr 2023 02:06:51 +0000
-Message-ID: <225086.patch.1e5e07f56f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] perl536Packages.AlienLibxml2: fix cross compilation
+Date: Fri, 07 Apr 2023 02:06:52 +0000
+Message-ID: <225086.patch.94c7f4352e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <225086@nixpkgs.nixlore.dev>
 References: <225086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086/commits/1e5e07f56f3d2bffeb8e7aa372c4caa0f4ee1a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086/commits/94c7f4352e1d280632080771e79daa12ab2c4821
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 492e5baf70c5..aa283889359d 100644
+index aa283889359d..9d6a6038e8f8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -255,6 +255,7 @@ let
-       url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-2.37.tar.gz";
-       hash = "sha256-MAC8vphIJkP3a7z/zkL9SPJMY6ZFf4qiwWlfSBrJ7VE=";
+@@ -305,7 +305,7 @@ let
+       hash = "sha256-c7RSRPC1w25TMsM1abgqGrLDPiY/HQB4XSADvK7GjbM=";
      };
-+    nativeBuildInputs = [ buildPackages.perl ];
-     propagatedBuildInputs = [ CaptureTiny FFICheckLib FileWhich Filechdir PathTiny PkgConfig ];
-     buildInputs = [ DevelHide Test2Suite ];
+     strictDeps = true;
+-    nativeBuildInputs = [ pkgs.pkg-config ];
++    nativeBuildInputs = [ buildPackages.perl buildPackages.pkg-config ];
+     propagatedBuildInputs = [ AlienBuild ];
+     buildInputs = [ pkgs.libxml2 MojoDOM58 SortVersions Test2Suite URI ];
      meta = {
