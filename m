@@ -1,45 +1,73 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <github@i.m.mmlb.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bring gnat6 back
-Date: Fri, 07 Apr 2023 17:55:53 +0000
-Message-ID: <225191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnat-bootstrap4: init
+Date: Fri, 07 Apr 2023 17:55:54 +0000
+Message-ID: <225191.patch.ad003f41c1f6@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191/commits/ad003f41c1f69bb3cf8cdfcb3d8b17becaf14adb
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Re-enables gnat6. This is mostly so we can build coreboot-4.11 without having to override its own build-tools scripts. coreboot seems to be very picky about its compilers and I'd like to let it do its thing. This will be helpful for https://github.com/osresearch/heads/pull/1269 for example.
-
-I've also renamed gnatboot to gnat-bootstrap. I did this primarily for 2 reasons.
-
-1. Most of the other boostrap packages are named $compiler-bootstrap so it makes sense to keep that pattern.
-2. As someone not super knowledgeable about GCC's Ada and co I originally assumed `gnatboot` was the name of an actual binary, not a bootstrapping compiler. The new names makes it much more obvious to others like me.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mostly a partial revert of 6e6436963d558d89c5fb902f4b7a831323ecb9dc but
+massaged to make it work with the current gnat-bootstrap/default.nix setup.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225191
-base-commit: eac4faced1588170b1e709acb6e9ab1fa11dae24
+ .../compilers/gnat-bootstrap/default.nix        | 17 +++++++++++++++--
+ pkgs/top-level/all-packages.nix                 |  1 +
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+index 162518adb56b..02bf0de69204 100644
+--- a/pkgs/development/compilers/gnat-bootstrap/default.nix
++++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
+@@ -10,6 +10,16 @@ stdenv.mkDerivation(finalAttrs:
+   let versionMap =
+     let url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-${finalAttrs.version}/gnat-${stdenv.hostPlatform.system}-${finalAttrs.version}.tar.gz";
+     in {
++    "4" = {
++      gccVersion = "4.1";
++      alireRevision = "";
++    } // {
++      x86_64-linux = {
++        upstreamTriplet = "x86_64-pc-linux-gnu";
++        url = "https://github.com/mmlb/nixpkgs-gnat-bootstrap/releases/download/v1.0.0/gnatboot-4.1-amd64.tar.bz2";
++        hash = "sha256-hqyUHBcMbbRHQZ6YoEsBLuYP6zjwaj7syzskRqR4YME=";
++      };
++    }.${stdenv.hostPlatform.system} or throwUnsupportedSystem;
+     "11" = {
+       gccVersion = "11.2.0";
+       alireRevision = "4";
+@@ -81,13 +91,16 @@ in {
+   # PATH environment variable for the executable if its first argument does not
+   # contain a slash, so we can just change the string to "sed" and zero the
+   # other bytes.
+-  + ''
+-     sed -i "s,/usr/bin/sed,sed\x00\x00\x00\x00\x00\x00\x00\x00\x00," libexec/gcc/${upstreamTriplet}/${gccVersion}/install-tools/fixincl
++  + lib.optionalString (majorVersion > "4") ''
++    sed -i "s,/usr/bin/sed,sed\x00\x00\x00\x00\x00\x00\x00\x00\x00," libexec/gcc/${upstreamTriplet}/${gccVersion}/install-tools/fixincl
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out
+     cp -ar * $out/
++  '' + lib.optionalString (majorVersion == "4") ''
++    mv $out/bin/gnatgcc_2wrap $out/bin/gnatgcc
++    ln -s $out/bin/gnatgcc $out/bin/gcc
+   ''
+ 
+   # So far with the Darwin gnat-bootstrap binary packages, there have been two
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d91b07108261..2e1e61583d6b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16178,6 +16178,7 @@ with pkgs;
+   });
+ 
+   gnat-bootstrap = gnat-bootstrap12;
++  gnat-bootstrap4 = wrapCC (callPackage ../development/compilers/gnat-bootstrap { majorVersion = "4"; });
+   gnat-bootstrap11 = wrapCC (callPackage ../development/compilers/gnat-bootstrap { majorVersion = "11"; });
+   gnat-bootstrap12 = wrapCCWith ({
+     cc = callPackage ../development/compilers/gnat-bootstrap { majorVersion = "12"; };
