@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 3.1.0 -> 3.2.2
-Date: Fri, 07 Apr 2023 11:40:30 +0000
-Message-ID: <224179.c1500210691@nixpkgs.nixlore.dev>
-In-Reply-To: <224179@nixpkgs.nixlore.dev>
-References: <224179@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Set up XDG Base Directory environment variables
+Date: Fri, 07 Apr 2023 12:40:20 +0000
+Message-ID: <224525.c1500253904@nixpkgs.nixlore.dev>
+In-Reply-To: <224525@nixpkgs.nixlore.dev>
+References: <224525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224179#issuecomment-1500210691
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224525#issuecomment-1500253904
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> They are non-compliant in that they do not use the implicit default values 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2043
+I've never come across anything like this. Anyway, I think the point of these variables is to customise the default locations of the XDG directories, without setting hunders of application-specific variables. For example, I like them to be visible so I rename them to etc, bin, var.
+I don't understand why you're saying this is something "dirty" to have in the `xdg` namespace.
