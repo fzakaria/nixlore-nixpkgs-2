@@ -1,47 +1,27 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvscode-server: 1.76.2 -> 1.77.1
-Date: Fri, 07 Apr 2023 21:50:59 +0000
-Message-ID: <225228.patch.22b3ae923c58@nixpkgs.nixlore.dev>
-In-Reply-To: <225228@nixpkgs.nixlore.dev>
-References: <225228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
+Date: Fri, 07 Apr 2023 21:52:43 +0000
+Message-ID: <225226.rc1160985209@nixpkgs.nixlore.dev>
+In-Reply-To: <225226.patch.0d49c6248493@nixpkgs.nixlore.dev>
+References: <225226@nixpkgs.nixlore.dev> <225226.patch.0d49c6248493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225228/commits/22b3ae923c587ab2cf1988242574d267b27e507d
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#discussion_r1160985209
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/openvscode-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12506,6 +12506,15 @@
+> [...]
+> +    email = "quentin@mit.edu";
+> +    github = "quentinmit";
+> +    githubId = 115761;
+> +    name = "Quentin Smith";
+> +    keys = [{
+> +      fingerprint = "1C71 A066 5400 AACD 142E  B1A0 04EE 05A8 FCEF B697";
+> +    }];
+> +  };
 
-diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-index 6dbd84cf12f4..d8eccd3e1076 100644
---- a/pkgs/servers/openvscode-server/default.nix
-+++ b/pkgs/servers/openvscode-server/default.nix
-@@ -40,13 +40,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "openvscode-server";
--  version = "1.76.2";
-+  version = "1.77.1";
- 
-   src = fetchFromGitHub {
-     owner = "gitpod-io";
-     repo = "openvscode-server";
-     rev = "openvscode-server-v${version}";
--    sha256 = "IZyuMcu3f0jOflJsor/gMDoONgyOGU8Py+wRbRV38RU=";
-+    sha256 = "i1AexC4EmVi7xSjdCfYmMIUU+CgKT48o03n39XQ0nVY=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -69,7 +69,7 @@ in stdenv.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-zcT74h1bEPPwHCXPB2VoVDVelQlDW6FBO/b6SP1x8b4=";
-+    outputHash = "sha256-Ca2qd9Q88BNUIT9avq1KiMwKcKkMX/NkU2q8DjGYQjg=";
-   };
- 
-   nativeBuildInputs = [
+Needs go do into its own commit. `maintainers: add quentin`.
