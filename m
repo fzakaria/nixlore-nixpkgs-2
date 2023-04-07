@@ -1,16 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: mark meta.broken if cross
-Date: Fri, 07 Apr 2023 08:35:52 +0000
-Message-ID: <225123.c1500073308@nixpkgs.nixlore.dev>
-In-Reply-To: <225123@nixpkgs.nixlore.dev>
-References: <225123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 0.2.1 -> 1.0.0-RC1
+Date: Fri, 07 Apr 2023 08:55:10 +0000
+Message-ID: <225101.r1375992585@nixpkgs.nixlore.dev>
+In-Reply-To: <225101@nixpkgs.nixlore.dev>
+References: <225101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225123#issuecomment-1500073308
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225101#pullrequestreview-1375992585
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What aspect of cross compilation is broken?
-If it's related to native compilation we should just disable that by default on cross.
+Approved.
+
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
