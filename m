@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: using a newer mesa version for drivers crashes DEs under wayland
-Date: Fri, 07 Apr 2023 18:43:49 +0000
-Message-ID: <223729.c1500540748@nixpkgs.nixlore.dev>
-In-Reply-To: <223729@nixpkgs.nixlore.dev>
-References: <223729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-skk: init at 5.0.15
+Date: Fri, 07 Apr 2023 19:04:47 +0000
+Message-ID: <223819.c1500556741@nixpkgs.nixlore.dev>
+In-Reply-To: <223819@nixpkgs.nixlore.dev>
+References: <223819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223729#issuecomment-1500540748
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223819#issuecomment-1500556741
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 I just tested it. I still get the same behavior.
-
-- CPU: Ryzen 7950X
-- iGPU: OpenGL renderer string: AMD Radeon Graphics (gfx1036, LLVM 15.0.7, DRM 3.49, 6.1.21)
-- GPU: OpenGL renderer string: AMD Radeon RX 7900 XT (gfx1100, LLVM 15.0.7, DRM 3.49, 6.1.21)
+@Vonfry sorry, I made a minor format fix. Could you check this again?
