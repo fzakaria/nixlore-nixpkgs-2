@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] tailscale: 1.38.3 -> 1.38.4
-Date: Fri, 07 Apr 2023 19:25:46 +0000
-Message-ID: <225199.r1376514670@nixpkgs.nixlore.dev>
-In-Reply-To: <225199@nixpkgs.nixlore.dev>
-References: <225199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] WIP phpactor: init at 2023.01.21
+Date: Fri, 07 Apr 2023 19:26:17 +0000
+Message-ID: <225129.closed.1680895577@nixpkgs.nixlore.dev>
+In-Reply-To: <225129@nixpkgs.nixlore.dev>
+References: <225129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225199#pullrequestreview-1376514670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Closed without merging.
