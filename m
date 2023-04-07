@@ -1,13 +1,13 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lssecret: init at `722013dc`
-Date: Fri, 07 Apr 2023 01:03:22 +0000
-Message-ID: <202089.rc1160362949@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 11:07:19 +0000
+Message-ID: <202089.rc1160630476@nixpkgs.nixlore.dev>
 In-Reply-To: <202089.rc1160168055@nixpkgs.nixlore.dev>
 References: <202089@nixpkgs.nixlore.dev> <202089.rc1160168055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202089#discussion_r1160362949
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202089#discussion_r1160630476
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = "install -Dsm555 lssecret $out/bin/lssecret";
 
-See https://github.com/NixOS/nixpkgs/issues/65718 for the correct usage of DESTDIR
+I think this is different because its a single file, and the makefile doesnt mention `PREFIX` at all
