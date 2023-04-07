@@ -1,40 +1,39 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hare: unstable-2023-02-08 -> unstable-2023-03-15
-Date: Fri, 07 Apr 2023 08:21:50 +0000
-Message-ID: <225128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] harec: unstable-2023-02-08 -> unstable-2023-02-18
+Date: Fri, 07 Apr 2023 08:21:51 +0000
+Message-ID: <225128.patch.c3a0a214bfbf@nixpkgs.nixlore.dev>
+In-Reply-To: <225128@nixpkgs.nixlore.dev>
+References: <225128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225128/commits/c3a0a214bfbfdb46922502ac7cfa0129b19463ed
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is mainly for building latest Helios kernel.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225128
-base-commit: c17904b9802a35acf088ee315b669bd4be8f7633
+ pkgs/development/compilers/hare/harec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+index b29f53151ae4..e7902f6c29a5 100644
+--- a/pkgs/development/compilers/hare/harec/default.nix
++++ b/pkgs/development/compilers/hare/harec/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation (self: {
+   pname = "harec";
+-  version = "unstable-2023-02-08";
++  version = "unstable-2023-02-18";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "harec";
+-    rev = "4730fa6b835f08c44bd7991cc8b264fbc27d752b";
+-    hash = "sha256-XOhZWdmkMAuXbj7svILJI3wI7RF9OAb/OE1uGel4/vE=";
++    rev = "dd50ca7740408e3c6e41c0ca48b59b9f7f5911f2";
++    hash = "sha256-616mPMdy4yHHuwGcq+aDdEOteEiWgufRzreXHGhmHr0=";
+   };
+ 
+   nativeBuildInputs = [
