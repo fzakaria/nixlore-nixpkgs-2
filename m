@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
-Date: Fri, 07 Apr 2023 14:51:45 +0000
-Message-ID: <223271.c1500358201@nixpkgs.nixlore.dev>
-In-Reply-To: <223271@nixpkgs.nixlore.dev>
-References: <223271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcl: explicit update script + makeWrapper
+Date: Fri, 07 Apr 2023 15:10:38 +0000
+Message-ID: <223317.c1500375731@nixpkgs.nixlore.dev>
+In-Reply-To: <223317@nixpkgs.nixlore.dev>
+References: <223317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#issuecomment-1500358201
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223317#issuecomment-1500375731
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qt6.qtdoc qtcreator-qt6
+Sorry about conflict with a global refactoring of Lisp infra…
