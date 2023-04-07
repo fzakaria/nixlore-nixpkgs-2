@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: init at 2023.01.21
-Date: Fri, 07 Apr 2023 14:21:12 +0000
-Message-ID: <225054.c1500333962@nixpkgs.nixlore.dev>
-In-Reply-To: <225054@nixpkgs.nixlore.dev>
-References: <225054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cpp-utilities: 5.21.0 -> 5.22.0 and more
+Date: Fri, 07 Apr 2023 14:22:51 +0000
+Message-ID: <224786.merged.1680877371@nixpkgs.nixlore.dev>
+In-Reply-To: <224786@nixpkgs.nixlore.dev>
+References: <224786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#issuecomment-1500333962
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224786
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the reviews! I incorporated all of @drupol's fixes and fixed the version string.
+Merged into master as 80ae5ea27163024826e828c969af919f54fa36b2.
