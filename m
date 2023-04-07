@@ -1,17 +1,44 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oracle-instantclient: 19.16.0.0.0 -> 21.9.0.0.0 (x86_64-linux), 19.3.0.0.0 -> 19.8.0.0.0 (x86_64-darwin)
-Date: Fri, 07 Apr 2023 21:35:17 +0000
-Message-ID: <225217.c1500665199@nixpkgs.nixlore.dev>
-In-Reply-To: <225217@nixpkgs.nixlore.dev>
-References: <225217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fnott: 1.3.0 -> 1.4.0
+Date: Fri, 07 Apr 2023 21:39:30 +0000
+Message-ID: <225224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225217#issuecomment-1500665199
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225224
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this commit message format was used historically: https://github.com/NixOS/nixpkgs/commit/93b55c29ec61b34c940b1acde67e70f1615c7ff1
+###### Description of changes
 
-I know it's a bit different, but I wasn't sure how to handle two different versions for different architectures.
+Changelog: https://codeberg.org/dnkl/fnott/releases/tag/1.4.0
+
+Fixes an actual problem for me, as older versions crash on scaled output devices.
+
+This also removes the dot at the end of the description, which should not be there per the style-guides (very small nit, thus thought I just include it).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225224
+base-commit: 4701bbea36695099063aee8f6796237598b837a3
