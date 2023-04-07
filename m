@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mydumper: 0.13.1-1 -> 0.14.1-1
-Date: Tue, 28 Mar 2023 22:12:06 +0000
-Message-ID: <211010.closed.1680041526@nixpkgs.nixlore.dev>
-In-Reply-To: <211010@nixpkgs.nixlore.dev>
-References: <211010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuro: init at 9.0.0
+Date: Fri, 07 Apr 2023 06:55:45 +0000
+Message-ID: <211022.rc1160483666@nixpkgs.nixlore.dev>
+In-Reply-To: <211022.patch.76fc5cb1e421@nixpkgs.nixlore.dev>
+References: <211022@nixpkgs.nixlore.dev> <211022.patch.76fc5cb1e421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211010
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211022#discussion_r1160483666
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/misc/kuro/default.nix b/pkgs/applications/misc/kuro/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    copyDesktopItems
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # resources
+> +    echo "Installing resources..."
+
+```suggestion
+```
