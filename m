@@ -1,25 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 4.208.0 -> 5.264.1
-Date: Fri, 07 Apr 2023 16:01:25 +0000
-Message-ID: <224795.rc1160799602@nixpkgs.nixlore.dev>
-In-Reply-To: <224795.rc1160727447@nixpkgs.nixlore.dev>
-References: <224795@nixpkgs.nixlore.dev> <224795.rc1160727447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: set QT_QPA_PLATFORM=xcb
+Date: Fri, 07 Apr 2023 16:17:29 +0000
+Message-ID: <224969.c1500430901@nixpkgs.nixlore.dev>
+In-Reply-To: <224969@nixpkgs.nixlore.dev>
+References: <224969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224795#discussion_r1160799602
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224969#issuecomment-1500430901
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-> @@ -196,6 +196,11 @@ stdenv.mkDerivation rec {
->        url = "https://code.videolan.org/videolan/vlc/uploads/eb1c313d2d499b8a777314f789794f9d/0001-Add-lssl-and-lcrypto-to-liblive555_plugin_la_LIBADD.patch";
->        sha256 = "0kyi8q2zn2ww148ngbia9c7qjgdrijf4jlvxyxgrj29cb5iy1kda";
->      })
-> +    # patch to build with recent libplacebo
-> +    (fetchpatch {
-> +      url = "https://code.videolan.org/videolan/vlc/-/merge_requests/3027.patch";
-> +      hash = "sha256-aV+YT1l0ND/USoIIpxcPhdIlP/06J2FxVW4uArS8j88=";
+> My question is if there is any difference between setting or not setting this option. On the worst hypothesis we can add a guard option `steQtQpaPlatformAsXCB` (sorry no good ideas for names now).
 
-Already fixed in another pr.
+How do I provide additional information, if needed? The difference from an end-user perspective is in my case, that it runs fine with the option set and not without it.
+
+I'm okay with any solution that lets me use FreeCAD on wayland without repcompiling, let me know what you decide on or how it should be done. I opened the PR this way, because I saw the option being set in quite a lot of other packages
