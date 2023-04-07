@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.36.1 -> 1.36.2
-Date: Fri, 07 Apr 2023 11:06:41 +0000
-Message-ID: <224997.merged.1680865601@nixpkgs.nixlore.dev>
-In-Reply-To: <224997@nixpkgs.nixlore.dev>
-References: <224997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 1.19.0-2 -> 1.19.0-3, use "predictable URLs" in `src.url`
+Date: Fri, 07 Apr 2023 11:09:52 +0000
+Message-ID: <224877.c1500188991@nixpkgs.nixlore.dev>
+In-Reply-To: <224877@nixpkgs.nixlore.dev>
+References: <224877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224997
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224877#issuecomment-1500188991
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac4c1de3f7ded73d2ed23feafca4a4404879df0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2042
