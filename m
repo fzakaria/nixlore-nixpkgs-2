@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages: use the same libstdc++ as the rest of nixpkgs
-Date: Fri, 07 Apr 2023 13:14:48 +0000
-Message-ID: <223664.c1500279822@nixpkgs.nixlore.dev>
-In-Reply-To: <223664@nixpkgs.nixlore.dev>
-References: <223664@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_pnpm_v7.29.1_=E2=86=92_v8.1.0?=
+Date: Fri, 07 Apr 2023 14:08:07 +0000
+Message-ID: <224011.closed.1680876487@nixpkgs.nixlore.dev>
+In-Reply-To: <224011@nixpkgs.nixlore.dev>
+References: <224011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223664#issuecomment-1500279822
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224011
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela I think it's ready to go. All the extra work I can think of goes outside the current scope
+Closed.
