@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: disable tests if cross
-Date: Fri, 07 Apr 2023 05:56:41 +0000
-Message-ID: <224903.rc1160456198@nixpkgs.nixlore.dev>
-In-Reply-To: <224903.rc1160419688@nixpkgs.nixlore.dev>
-References: <224903@nixpkgs.nixlore.dev> <224903.rc1160419688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Missing src cleanups
+Date: Fri, 07 Apr 2023 05:57:48 +0000
+Message-ID: <225019.r1375851461@nixpkgs.nixlore.dev>
+In-Reply-To: <225019@nixpkgs.nixlore.dev>
+References: <225019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224903#discussion_r1160456198
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225019#pullrequestreview-1375851461
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-> @@ -15,28 +18,28 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-Dtests=enabled"
-> +    (lib.mesonEnable "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
->    ] ++ lib.optional (!stdenv.isLinux) "-Dseccomp=disabled";
->  
->    nativeBuildInputs = [
-> -    meson ninja pkg-config desktop-file-utils python3.pkgs.sphinx
-> -    gettext wrapGAppsHook libxml2 check appstream-glib
-> +    meson ninja pkg-config desktop-file-utils buildPackages.python3Packages.sphinx
+Approved.
 
-This does not eval.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
