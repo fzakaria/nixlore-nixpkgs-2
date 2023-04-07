@@ -1,57 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobject-introspection: fix pkgsCross.gnu32.gobject-introspection from x86_64-linux
-Date: Fri, 07 Apr 2023 15:58:46 +0000
-Message-ID: <225172.patch.437c5b6e082e@nixpkgs.nixlore.dev>
-In-Reply-To: <225172@nixpkgs.nixlore.dev>
-References: <225172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrct2: 0.4.3 -> 0.4.4
+Date: Fri, 07 Apr 2023 15:59:07 +0000
+Message-ID: <225173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225172/commits/437c5b6e082ed6cf7532b70ce144f1d93e4a7551
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225173
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gobject-introspection-i686-unknown-linux-gnu> FAILED: gir/GLib-2.0.gir
-gobject-introspection-i686-unknown-linux-gnu> /build/gobject-introspection-1.74.0/build/tools/g-ir-scanner --output=gir/GLib-2.0.gir --no-libtool --quiet --reparse-validate --add-include-path /build/gobject-introspection-1.74.0/build/gir --add-include-path /build/gobject-introspectio ...
-gobject-introspection-i686-unknown-linux-gnu> Traceback (most recent call last):
-gobject-introspection-i686-unknown-linux-gnu>   File "/build/gobject-introspection-1.74.0/build/tools/g-ir-scanner", line 98, in <module>
-gobject-introspection-i686-unknown-linux-gnu>     from giscanner.scannermain import scanner_main
-gobject-introspection-i686-unknown-linux-gnu>   File "/build/gobject-introspection-1.74.0/build/giscanner/scannermain.py", line 35, in <module>
-gobject-introspection-i686-unknown-linux-gnu>     from giscanner.ast import Include, Namespace
-gobject-introspection-i686-unknown-linux-gnu>   File "/build/gobject-introspection-1.74.0/build/giscanner/ast.py", line 29, in <module>
-gobject-introspection-i686-unknown-linux-gnu>     from .sourcescanner import CTYPE_TYPEDEF, CSYMBOL_TYPE_TYPEDEF
-gobject-introspection-i686-unknown-linux-gnu>   File "/build/gobject-introspection-1.74.0/build/giscanner/sourcescanner.py", line 34, in <module>
-gobject-introspection-i686-unknown-linux-gnu>     from giscanner._giscanner import SourceScanner as CSourceScanner
-gobject-introspection-i686-unknown-linux-gnu> ImportError: /build/gobject-introspection-1.74.0/build/giscanner/_giscanner.cpython-310-x86_64-linux-gnu.so: wrong ELF class: ELFCLASS32
-gobject-introspection-i686-unknown-linux-gnu> ninja: build stopped: subcommand failed.
----
- .../libraries/gobject-introspection/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
+Version bump: https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.4
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 02d2dbb6a532..4b388cba6b96 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -79,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
-     # Build definition checks for the Python modules needed at runtime by importing them.
-     (buildPackages.python3.withPackages pythonModules)
-     finalAttrs.setupHook # move .gir files
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ gobject-introspection-unwrapped ];
-+    # can't use canExecute, we need prebuilt when cross
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ gobject-introspection-unwrapped ];
- 
-   buildInputs = [
-     (python3.withPackages pythonModules)
-@@ -106,8 +107,10 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit (buildPackages) bash;
-       buildlddtree = "${buildPackages.pax-utils}/bin/lddtree";
-     }}"
--    "-Dgi_cross_use_prebuilt_gi=true"
-     "-Dgi_cross_binary_wrapper=${stdenv.hostPlatform.emulator buildPackages}"
-+    # can't use canExecute, we need prebuilt when cross
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dgi_cross_use_prebuilt_gi=true"
-   ];
- 
-   doCheck = !stdenv.isAarch64;
+This change introduces two new sub modules, OPENMSX and OPENSFX. The first one required a permission fix for cmake. Furthermore, I refactored the version check as we are now counting four modules and I don't want to copy and paste the same check with small modifications four times.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225173
+base-commit: cd07e0258cf73e1bcbd0c9abc5513baa091ee801
