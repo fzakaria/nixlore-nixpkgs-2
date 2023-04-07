@@ -1,89 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] Fix fixed-output derivation hash and other minor things
-Date: Fri, 07 Apr 2023 08:23:39 +0000
-Message-ID: <225129.patch.21f383d94f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] add `--no-scripts`
+Date: Fri, 07 Apr 2023 08:23:40 +0000
+Message-ID: <225129.patch.98cfe3cef6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <225129@nixpkgs.nixlore.dev>
 References: <225129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129/commits/21f383d94f599ad6a138755d33d7ca45ba187e28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129/commits/98cfe3cef6ae41f642db38d2d871e5ffb5a2ed66
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/phpactor/default.nix | 24 +++++++++++++--------
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 16 insertions(+), 10 deletions(-)
+ pkgs/development/tools/phpactor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-index 3d51c592bf22..20d9a415bd32 100644
+index 20d9a415bd32..01a4ad49c97b 100644
 --- a/pkgs/development/tools/phpactor/default.nix
 +++ b/pkgs/development/tools/phpactor/default.nix
-@@ -11,37 +11,43 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-jWZgBEaffjQ5wCStSEe+eIi7BJt6XAQFEjmq5wvW5V8=";
-   };
- 
--  buildInputs = [
-+  nativeBuildInputs = [
-     composer
-     php
-   ];
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     patchShebangs .
-     substituteInPlace composer.json \
+@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
        --replace '"config": {' '"config": { "autoloader-suffix": "Phpactor",' \
        --replace '"name": "phpactor/phpactor",' '"name": "phpactor/phpactor", "version": "${version}",'
  
--    composer dump-autoload --optimize --no-dev
-     composer install --no-interaction --optimize-autoloader --no-dev
+-    composer install --no-interaction --optimize-autoloader --no-dev
++    composer install --no-interaction --optimize-autoloader --no-dev --no-scripts
  
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/share/php/phpactor $out/bin
-     cp -r . $out/share/php/phpactor
-     ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
--  '';
- 
--  dontInstall = true;
-+    runHook postInstall
-+  '';
+     runHook postBuild
+   '';
+@@ -41,7 +41,7 @@ stdenvNoCC.mkDerivation rec {
  
    outputHashMode = "recursive";
    outputHashAlgo = "sha256";
--  outputHash = "sha256-Vf7tuzKekbWju0Tgef3MTAMi59dDxILV4A3DSRUORts=";
-+  outputHash = "sha256-kqwXaxNKCJNT/qWWqW2EUaM7BPlM4jrV+dGegD2J/uQ=";
+-  outputHash = "sha256-kqwXaxNKCJNT/qWWqW2EUaM7BPlM4jrV+dGegD2J/uQ=";
++  outputHash = "sha256-xNxhmPgdYLWxzmYk6srVEFwe39EfPDS79yuIuTxVDGY=";
  
--  meta = with lib; {
-+  meta = {
+   meta = {
      description = "Mainly a PHP Language Server";
-     homepage = "https://github.com/phpactor/phpactor";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ryantm ];
--    platforms = platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.php.members ++ [ lib.maintainers.ryantm ];
-   };
- 
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f4dcc513fb9..89230603a813 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16755,7 +16755,7 @@ with pkgs;
-   php80Extensions = recurseIntoAttrs php80.extensions;
-   php80Packages = recurseIntoAttrs php80.packages;
- 
--  phpactor = callPackage ../development/tools/phpactor { composer = phpPackages.composer; };
-+  phpactor = callPackage ../development/tools/phpactor { inherit (__splicedPackages.phpPackages) composer; };
- 
-   picoc = callPackage ../development/interpreters/picoc { };
- 
