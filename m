@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udpreplay: 1.0.0 -> 1.1.0
-Date: Fri, 07 Apr 2023 03:31:40 +0000
-Message-ID: <225095.patch.9fc1b4dbfbc4@nixpkgs.nixlore.dev>
-In-Reply-To: <225095@nixpkgs.nixlore.dev>
-References: <225095@nixpkgs.nixlore.dev>
+Subject: Build failure: nix-template-rpm
+Date: Fri, 07 Apr 2023 03:32:10 +0000
+Message-ID: <225096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225095/commits/9fc1b4dbfbc4c4627a974d6aaa47f52317cac3f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225096
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/udpreplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/networking/udpreplay/default.nix b/pkgs/tools/networking/udpreplay/default.nix
-index 2e91e884e6f2..73bbe7933499 100644
---- a/pkgs/tools/networking/udpreplay/default.nix
-+++ b/pkgs/tools/networking/udpreplay/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, cmake, libpcap, fetchFromGitHub, lib }:
- stdenv.mkDerivation rec {
-   pname = "updreplay";
--  version = "1.0.0";
-+  version = "1.1.0";
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ libpcap ];
-   src = fetchFromGitHub {
-     owner = "rigtorp";
-     repo = "udpreplay";
-     rev = "v${version}";
--    hash = "sha256-8cp1RyVBnq3vx2LPkAx7ktmdLo0bSq9UWlbb/DrJxpc=";
-+    hash = "sha256-kF9a3pjQbFKf25NKyK7uSq0AAO6JK7QeChLhm9Z3wEA=";
-   };
- 
-   meta = with lib; {
+Steps to reproduce the behavior:
+1. build `nix-template-rpm`. In this case I used:
+```console
+❯ NIXPKGS_ALLOW_INSECURE=1 nix shell nixpkgs#nix-template-rpm --impure
+```
+### Build log
+```console
+error: builder for '/nix/store/0ywrk5i0pki89ychl9mpynalxry38zy3-python2.7-toposort-1.10.drv' failed with exit code 1;
+       last 10 log lines:
+       > pythonRemoveBinBytecodePhase
+       > pythonImportsCheckPhase
+       > Executing pythonImportsCheckPhase
+       > Check whether the following modules can be imported: toposort
+       > Traceback (most recent call last):
+       >   File "<string>", line 1, in <module>
+       >   File "<string>", line 1, in <lambda>
+       >   File "/nix/store/q5cd2idrc3fwiq1kjib6znzjzndzcm93-python-2.7.18.6/lib/python2.7/importlib/__init__.py", line 37, in import_module
+       >     __import__(name)
+       > ImportError: No module named toposort
+       For full logs, run 'nix log /nix/store/0ywrk5i0pki89ychl9mpynalxry38zy3-python2.7-toposort-1.10.drv'.
+error: 1 dependencies of derivation '/nix/store/m2s1fylaq86rva6kjf9xi53zh27k9379-nix-template-rpm-0.1.drv' failed to build
+```
+### Notify maintainers
+
+None
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05.20230403.53dad94`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.14.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/fb5ci6653i73gr10by36bxg2f5v69lwf-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225096
