@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rke2:init at 1.26.3+rke2r1
-Date: Fri, 07 Apr 2023 13:42:26 +0000
-Message-ID: <224120.rc1160710303@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 13:45:39 +0000
+Message-ID: <224120.rc1160712289@nixpkgs.nixlore.dev>
 In-Reply-To: <224120.rc1160351461@nixpkgs.nixlore.dev>
 References: <224120@nixpkgs.nixlore.dev> <224120.rc1160351461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120#discussion_r1160710303
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224120#discussion_r1160712289
+X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  ldflags = [ "-s" "-w" "-X=main.VERSION=v${version}" ];
 
-Yeah, so if you run `rke2 --version` it currently shows "dev" as the version, but the above suggestion made it show the actually correct version number
+Ok, yes, that makes sense! Sorry.
 
-I don't have a hard preference on it (so I'd say it's probably mergeable either way because someone will probably open an issue if they care that much), just though you were wanting it to show up
+I will update the PR now with your suggestion. :)
