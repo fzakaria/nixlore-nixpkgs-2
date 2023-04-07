@@ -1,31 +1,33 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] rapidfuzz-cpp: disable tests when cross compiling
-Date: Fri, 07 Apr 2023 04:47:02 +0000
-Message-ID: <225103.patch.4f8d22c137d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] libjcat: support cross compilation
+Date: Fri, 07 Apr 2023 04:47:03 +0000
+Message-ID: <225103.patch.4e7d68aa63f8@nixpkgs.nixlore.dev>
 In-Reply-To: <225103@nixpkgs.nixlore.dev>
 References: <225103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103/commits/4f8d22c137d0244dbd30e0c3b57d8004dca8b2c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103/commits/4e7d68aa63f809edcf589081d9a18693597b38b2
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gnutls' certtool binary is required by libjcat during build (`data/tests/meson.build`),
+and gnutls is linked into the libjcat.so target,
+hence it appears in both nativeBuildInputs and buildInputs.
 ---
- pkgs/development/libraries/rapidfuzz-cpp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libjcat/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index d1524024dd4e..9cde99b69f06 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     catch2_3
+diff --git a/pkgs/development/libraries/libjcat/default.nix b/pkgs/development/libraries/libjcat/default.nix
+index 8c052b5ce80c..65ea75f2faaa 100644
+--- a/pkgs/development/libraries/libjcat/default.nix
++++ b/pkgs/development/libraries/libjcat/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+     docbook-xsl-nons
+     gobject-introspection
+     vala
++    gnutls
+     gtk-doc
+     python3
    ];
- 
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   meta = {
-     description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
