@@ -1,54 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "yamashitax" <yamashitax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] fix FOD hash
-Date: Fri, 07 Apr 2023 08:23:47 +0000
-Message-ID: <225129.patch.036211644386@nixpkgs.nixlore.dev>
-In-Reply-To: <225129@nixpkgs.nixlore.dev>
-References: <225129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitx-bin: init at 0.23
+Date: Fri, 07 Apr 2023 08:26:32 +0000
+Message-ID: <225130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129/commits/03621164438618907492a357ca0545da0bd325d4
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130
+X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/phpactor/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-index 16b370c3210a..84e8033f17e9 100644
---- a/pkgs/development/tools/phpactor/default.nix
-+++ b/pkgs/development/tools/phpactor/default.nix
-@@ -16,6 +16,7 @@ stdenvNoCC.mkDerivation rec {
- 
-     inherit src version;
- 
-+    # See https://github.com/NixOS/nix/issues/6660
-     dontPatchShebangs = true;
- 
-     nativeBuildInputs = [
-@@ -43,11 +44,7 @@ stdenvNoCC.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = {
--        aarch64-linux = "sha256-DeTJV0kBV83vJXgrK7qiTHxXjBQY+SNwj1HhFi48cMw=";
--        x86_64-linux = "sha256-7N6PGtk+pEzw7jsJzQ4s5jVOOiY6OW/1dAYnhOy2grE=";
--        x86_64-darwin = "sha256-IERtY7Eb1OMDagnblKMIk33Z0VO/qnhhI0UIAlTnDCY=";
--      }.${stdenvNoCC.system};
-+    outputHash = "sha256-7N6PGtk+pEzw7jsJzQ4s5jVOOiY6OW/1dAYnhOy2grE=";
-   };
- 
-   buildInputs = [
-@@ -59,9 +56,9 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    cp -r ${vendor}/vendor .
-     mkdir -p $out/share/php/phpactor $out/bin
-     cp -r . $out/share/php/phpactor
-+    cp -r ${vendor}/vendor $out/share/php/phpactor
-     ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
- 
-     runHook postInstall
+Add package [GitX](https://gitx.github.io) as per [package request](https://github.com/NixOS/nixpkgs/issues/222533).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225130
+base-commit: af9110471a6e75d5eb30b2d625953aa18887dca5
