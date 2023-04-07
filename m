@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.subarulink: 0.7.5 -> 0.7.6
-Date: Fri, 07 Apr 2023 20:19:34 +0000
-Message-ID: <225214.c1500611177@nixpkgs.nixlore.dev>
-In-Reply-To: <225214@nixpkgs.nixlore.dev>
-References: <225214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow dynamically linked embree
+Date: Fri, 07 Apr 2023 20:24:55 +0000
+Message-ID: <225168.merged.1680899095@nixpkgs.nixlore.dev>
+In-Reply-To: <225168@nixpkgs.nixlore.dev>
+References: <225168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225214#issuecomment-1500611177
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225168
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.subaru
-- python310Packages.subarulink
-- python310Packages.subarulink.dist
+Merged into master as c0615e86d1e78f500d54d76f341e0a200909b0cd.
