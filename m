@@ -1,51 +1,83 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] bqn386: split woff2 fonts into a separate output
-Date: Fri, 07 Apr 2023 02:08:34 +0000
-Message-ID: <225087.patch.8f78917c09ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] dt-shell-color-scripts: remove
+Date: Fri, 07 Apr 2023 02:08:35 +0000
+Message-ID: <225087.patch.3ac2ba8e8870@nixpkgs.nixlore.dev>
 In-Reply-To: <225087@nixpkgs.nixlore.dev>
 References: <225087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225087/commits/8f78917c09ab43f496e2d4e2d10c086594922b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225087/commits/3ac2ba8e8870ad03a149f97d94d9d8fd9528ed77
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/bqn386/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../misc/dt-shell-color-scripts/default.nix   | 45 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 46 deletions(-)
+ delete mode 100644 pkgs/tools/misc/dt-shell-color-scripts/default.nix
 
-diff --git a/pkgs/data/fonts/bqn386/default.nix b/pkgs/data/fonts/bqn386/default.nix
-index b908e2e2381e..de1be0cc6f55 100644
---- a/pkgs/data/fonts/bqn386/default.nix
-+++ b/pkgs/data/fonts/bqn386/default.nix
-@@ -11,20 +11,22 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-f0MbrxdkEiOqod41U07BvdDFDbFCqJuGyDIcx2Y24D0=";
-   };
+diff --git a/pkgs/tools/misc/dt-shell-color-scripts/default.nix b/pkgs/tools/misc/dt-shell-color-scripts/default.nix
+deleted file mode 100644
+index 4dedbd66b332..000000000000
+--- a/pkgs/tools/misc/dt-shell-color-scripts/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, installShellFiles
+-, runtimeShell
+-, makeWrapper
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "dt-shell-color-scripts";
+-  version = "unstable-2022-07-25";
+-
+-  src = fetchFromGitLab {
+-    owner = "dwt1";
+-    repo = "shell-color-scripts";
+-    rev = "da2e3c512b94f312ee54a38d5cde131b0511ad01";
+-    sha256 = "sha256-cdTgBbtsbJHaJuLIcZh0g0jKOrQyFx3P6QhYNx8hz0U=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper installShellFiles ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    patchShebangs ./colorscript.sh
+-    patchShebangs ./colorscripts
+-    mkdir -p $out/bin
+-    mkdir -p $out/opt/shell-color-scripts/
+-    cp -r colorscripts $out/opt/shell-color-scripts/colorscripts
+-    installManPage colorscript.1
+-    installShellCompletion --fish completions/colorscript.fish
+-    installShellCompletion --zsh completions/_colorscript
+-    chmod +x colorscript.sh
+-    cp colorscript.sh $out/bin/colorscript
+-    substituteInPlace $out/bin/colorscript \
+-      --replace "/opt/shell-color-scripts/colorscripts" "$out/opt/shell-color-scripts/colorscripts"
+-    runHook postInstall
+-  '';
+-
+-    meta = with lib; {
+-      description = "A collection of shell color scripts collected by dt (Derek Taylor)";
+-      homepage = "https://gitlab.com/dwt1/shell-color-scripts";
+-      license = with licenses; [ mit ];
+-      maintainers = with maintainers; [ drzoidberg ];
+-    };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c5ffc004877..d98acd81d359 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4564,7 +4564,6 @@ with pkgs;
  
-+  outputs = [ "out" "woff2" ];
-+
-   installPhase = ''
-     runHook preInstall
+   dtools = callPackage ../development/tools/dtools { };
  
--    install -Dm644 -t $out/share/fonts/truetype *.ttf
--    install -Dm644 -t $out/share/fonts/woff2 *.woff2
-+    install -Dm444 -t $out/share/fonts/truetype *.ttf
-+    install -Dm444 -t $woff2/share/fonts/woff2 *.woff2
+-  dt-shell-color-scripts = callPackage ../tools/misc/dt-shell-color-scripts { };
  
-     runHook postInstall
-   '';
+   dtrx = callPackage ../tools/compression/dtrx { };
  
--  meta = with lib; {
-+  meta = {
-     description = "An APL and BQN font extending on APL386";
-     homepage = "https://dzaima.github.io/BQN386/";
--    license = licenses.unlicense;
--    maintainers = with maintainers; [ skykanin ];
--    platforms = platforms.all;
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ skykanin ];
-+    platforms = lib.platforms.all;
-   };
- }
