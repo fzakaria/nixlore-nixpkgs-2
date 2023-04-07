@@ -1,56 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
-Date: Fri, 07 Apr 2023 22:10:19 +0000
-Message-ID: <225226.c1500688427@nixpkgs.nixlore.dev>
-In-Reply-To: <225226@nixpkgs.nixlore.dev>
-References: <225226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncplay: render natively under Wayland
+Date: Fri, 07 Apr 2023 22:11:41 +0000
+Message-ID: <225230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#issuecomment-1500688427
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225230
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-w1thermsensor> _________________________ test_repr_protocol[sensors0] _________________________
-w1thermsensor> 
-w1thermsensor> sensors = [{'id': '1', 'temperature': 20, 'type': <Sensor.DS18B20: 40>}]
-w1thermsensor> 
-w1thermsensor>     @pytest.mark.parametrize(
-w1thermsensor>         "sensors",
-w1thermsensor>         [
-w1thermsensor>             # just a sensor
-w1thermsensor>             ({"type": Sensor.DS18B20, "id": "1"},)
-w1thermsensor>         ],
-w1thermsensor>         indirect=["sensors"],
-w1thermsensor>     )
-w1thermsensor>     def test_repr_protocol(sensors):
-w1thermsensor>         """Test the __repr__ protocol of a sensor instance"""
-w1thermsensor>         # given
-w1thermsensor>         sensor = W1ThermSensor()
-w1thermsensor>         # when
-w1thermsensor> >       sensor_copy = eval(repr(sensor))
-w1thermsensor> 
-w1thermsensor> tests/test_core.py:517: 
-w1thermsensor> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-w1thermsensor> <string>:1: in <module>
-w1thermsensor>     ???
-w1thermsensor> /nix/store/44vp0f7j77ga3mkxwq3h3wvpd91qkn5i-python3.11-w1thermsensor-2.0.0/lib/python3.11/site-packages/w1thermsensor/core.py:150: in __init__
-w1thermsensor>     self.BASE_DIRECTORY / (self.slave_prefix + self.id) / self.SLAVE_FILE
-w1thermsensor> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-w1thermsensor> 
-w1thermsensor> self = W1ThermSensor(sensor_type=40, sensor_id='1')
-w1thermsensor> 
-w1thermsensor>     @property
-w1thermsensor>     def slave_prefix(self) -> str:
-w1thermsensor>         """Returns the slave prefix for this temperature sensor"""
-w1thermsensor> >       return "%s-" % hex(self.type.value)[2:]
-w1thermsensor> E       AttributeError: 'int' object has no attribute 'value'
-w1thermsensor> 
-w1thermsensor> /nix/store/44vp0f7j77ga3mkxwq3h3wvpd91qkn5i-python3.11-w1thermsensor-2.0.0/lib/python3.11/site-packages/w1thermsensor/core.py:222: AttributeError
-w1thermsensor> =========================== short test summary info ============================
-w1thermsensor> FAILED tests/test_core.py::test_repr_protocol[sensors0] - AttributeError: 'int' object has no attribute 'value'
-w1thermsensor> ======================== 1 failed, 144 passed in 1.05s =========================
-```
-Tests fail on python311. Best to report this upstream, if noone hasn't. We can disable the tests if it doesn't affect functionality, or disable the package on python311, if it does.
+###### Description of changes
+
+Adds Qt platform plugin `wayland` to render natively under Wayland, which also includes `xcb` for rendering under X11
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225230
+base-commit: b7fe469a23921c495aa0590ebdacea3f30c54798
