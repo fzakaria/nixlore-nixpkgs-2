@@ -1,96 +1,40 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mopidy-spotify: re-init at unstable-2023-04-21
-Date: Fri, 07 Apr 2023 10:56:17 +0000
-Message-ID: <225143.patch.77f0d2095a82@nixpkgs.nixlore.dev>
-In-Reply-To: <225143@nixpkgs.nixlore.dev>
-References: <225143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.imageio: 2.26.0 -> 2.27.0
+Date: Fri, 07 Apr 2023 10:58:38 +0000
+Message-ID: <225144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143/commits/77f0d2095a8271fdb6e0d08c90a7d93631fd2748
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225144
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/default.nix |  2 ++
- pkgs/applications/audio/mopidy/spotify.nix | 31 ++++++++++++++++++++++
- pkgs/top-level/aliases.nix                 |  1 -
- pkgs/top-level/all-packages.nix            |  1 +
- 4 files changed, 34 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/audio/mopidy/spotify.nix
+###### Description of changes
+https://github.com/imageio/imageio/releases/tag/v2.26.1
+https://github.com/imageio/imageio/releases/tag/v2.27.0
 
-diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-index 053be90621d7..958be098d7bb 100644
---- a/pkgs/applications/audio/mopidy/default.nix
-+++ b/pkgs/applications/audio/mopidy/default.nix
-@@ -37,6 +37,8 @@ lib.makeScope newScope (self: with self; {
- 
-   mopidy-soundcloud = callPackage ./soundcloud.nix { };
- 
-+  mopidy-spotify = callPackage ./spotify.nix { };
-+
-   mopidy-tidal = callPackage ./tidal.nix { };
- 
-   mopidy-tunein = callPackage ./tunein.nix { };
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-new file mode 100644
-index 000000000000..86d20ea5e83b
---- /dev/null
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -0,0 +1,31 @@
-+{ lib, fetchFromGitHub, pythonPackages, mopidy }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  pname = "mopidy-spotify";
-+  version = "unstable-2023-04-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "mopidy";
-+    repo = "mopidy-spotify";
-+    rev = "984151ac96c5f9c35892055bff20cc11f46092d5";
-+    hash = "sha256-4e9Aj0AOFR4/FK54gr1ZyPt0nYZDMrMetV4FPtBxapU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    mopidy
-+    pythonPackages.responses
-+  ];
-+
-+  nativeBuildInputs = [
-+    pythonPackages.pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "mopidy_spotify" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/mopidy/mopidy-spotify";
-+    description = "Mopidy extension for playing music from Spotify";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lilyinstarlight ];
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c124bc27d21b..370000fde9d8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1029,7 +1029,6 @@ mapAliases ({
-   mopidy-gmusic = throw "mopidy-gmusic has been removed because Google Play Music was discontinued"; # Added 2021-03-07
-   mopidy-local-images = throw "mopidy-local-images has been removed as it's unmaintained. Its functionality has been merged into the mopidy-local extension"; # Added 2020-10-18
-   mopidy-local-sqlite = throw "mopidy-local-sqlite has been removed as it's unmaintained. Its functionality has been merged into the mopidy-local extension"; # Added 2020-10-18
--  mopidy-spotify = throw "mopidy-spotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
-   mopidy-spotify-tunigo = throw "mopidy-spotify-tunigo has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
- 
-   morituri = throw "'morituri' has been renamed to/replaced by 'whipper'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e56031447ee9..862875c89773 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32069,6 +32069,7 @@ with pkgs;
-     mopidy-scrobbler
-     mopidy-somafm
-     mopidy-soundcloud
-+    mopidy-spotify
-     mopidy-subidy
-     mopidy-tidal
-     mopidy-tunein
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225144
+base-commit: b392d9b827cf4bb52141ab86e4202ec340f0b181
