@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.0.3 -> 4.0.4
-Date: Fri, 07 Apr 2023 11:10:20 +0000
-Message-ID: <224662.c1500189288@nixpkgs.nixlore.dev>
-In-Reply-To: <224662@nixpkgs.nixlore.dev>
-References: <224662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.14.0 -> 0.15.0
+Date: Fri, 07 Apr 2023 11:11:03 +0000
+Message-ID: <224819.c1500189771@nixpkgs.nixlore.dev>
+In-Reply-To: <224819@nixpkgs.nixlore.dev>
+References: <224819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224662#issuecomment-1500189288
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224819#issuecomment-1500189771
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a fix for [CVE-2023-28853](https://github.com/mastodon/mastodon/security/advisories/GHSA-38g9-pfm9-gfqv).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2042
