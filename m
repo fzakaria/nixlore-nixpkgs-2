@@ -1,26 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310: 3.10.10 -> 3.10.11; python311: 3.11.2 -> 3.11.3
-Date: Fri, 07 Apr 2023 00:13:18 +0000
-Message-ID: <224913.c1499782130@nixpkgs.nixlore.dev>
-In-Reply-To: <224913@nixpkgs.nixlore.dev>
-References: <224913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.catboost: 1.0.5 -> 1.1.1"
+Date: Fri, 07 Apr 2023 00:13:44 +0000
+Message-ID: <224873.rc1160347346@nixpkgs.nixlore.dev>
+In-Reply-To: <224873.rc1160346440@nixpkgs.nixlore.dev>
+References: <224873@nixpkgs.nixlore.dev> <224873.rc1160346440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224913#issuecomment-1499782130
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224873#discussion_r1160347346
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- aarch64-linux
-  - [x] python310.tests
-  - [x] python311.tests
-- x86_64-linux
-  - [x] python310.tests
-  - [x] python311.tests
-- aarch64-darwin
-  - [x] python310.tests
-  - [x] python311.tests
-- x86_64-darwin
-  - [x] python310.tests
-  - [x] python311.tests
+> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
+> @@ -5,15 +5,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "catboost";
+> -  version = "1.1.1";
+> +  version = "1.0.5";
+
+Done, thanks.
