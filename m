@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: fix build
-Date: Fri, 07 Apr 2023 11:23:49 +0000
-Message-ID: <224385.merged.1680866629@nixpkgs.nixlore.dev>
-In-Reply-To: <224385@nixpkgs.nixlore.dev>
-References: <224385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 3.1.0 -> 3.2.2
+Date: Fri, 07 Apr 2023 11:40:30 +0000
+Message-ID: <224179.c1500210691@nixpkgs.nixlore.dev>
+In-Reply-To: <224179@nixpkgs.nixlore.dev>
+References: <224179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224385
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224179#issuecomment-1500210691
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 252eaa411b93ca18da4b6347a52fc53210c75e44.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2043
