@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Fri, 07 Apr 2023 13:18:09 +0000
-Message-ID: <223056.rc1160695583@nixpkgs.nixlore.dev>
-In-Reply-To: <223056.rc1160686565@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev> <223056.rc1160686565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
+Date: Fri, 07 Apr 2023 14:51:45 +0000
+Message-ID: <223271.c1500358201@nixpkgs.nixlore.dev>
+In-Reply-To: <223271@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1160695583
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#issuecomment-1500358201
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -313,6 +313,80 @@ self: super: {
-> [...]
-> +      pynvim
-> +      pyyaml
-> +      (let
-> +        version = extractDepVersion "pynvim_pp";
-> +
-> +        # This maps the current version of pynvim_pp to the sha256 of its source.
-> +        # Hence, if the dependency version changes in the requirements.txt, the build will fail.
-> +        version2Hash."456765f6dc8cef6df39ae3e61c79585258d38517" = "sha256-edDDzxR60ILFbv1CnYGxW/sJDMeRIFPjmTeiMRdvA3k=";
-
-Done !
+@ofborg build qt6.qtdoc qtcreator-qt6
