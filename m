@@ -1,38 +1,44 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 74.0.0 -> 75.0.0
-Date: Thu, 06 Apr 2023 23:49:58 +0000
-Message-ID: <225075.patch.48f0235c7d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <225075@nixpkgs.nixlore.dev>
-References: <225075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluidsynth: include libpipewire for pipewire audio driver
+Date: Fri, 07 Apr 2023 00:03:38 +0000
+Message-ID: <225076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225075/commits/48f0235c7d0ea1c8d72053e78baf0803177c6af9
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225076
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 3befb8534916..6074064aec17 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "74.0.0";
-+  version = "75.0.0";
- 
-   src = fetchFromGitLab {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     rev = "release-${version}";
--    sha256 = "sha256-p8rIAHSqYCOlNbuxisQlIkMh2OArc+MOYn1kgC5kJsc=";
-+    sha256 = "c3I2ULSvKBTYIm1chVHPkaV0TxblLglBjzeUJ5TRmGw=";
-   };
- 
-   nativeBuildInputs = [
+Since [version 2.3.0](https://github.com/FluidSynth/fluidsynth/releases/tag/v2.3.0), `fluidsynth` includes a `pipewire` audio driver. In fact, it's configured to build with `pipewire` driver support by default, but it needs to be able to find `libpipewire` during configuration of course. This PR just includes `libpipewire` so nix now builds `fluidsynth` with the `pipewire` driver.
+
+(Note: I had hoped that including `pipewire.lib` in `buildInputs` would have worked, but only `pipewire` worked, not `pipewire.lib`.)
+
+I wasn't able to run `nixpkgs-review`, since evulation took up so much memory it blew up my 32GB workstation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225076
+base-commit: 78bed8e3f88edf115e33b3fc61b9a08fa6752236
