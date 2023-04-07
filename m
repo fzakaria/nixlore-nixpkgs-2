@@ -1,30 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] terraform-providers: update 2023-04-07
-Date: Fri, 07 Apr 2023 03:45:07 +0000
-Message-ID: <225097@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] terraform-providers.aiven: 4.2.0 -> 4.2.1
+Date: Fri, 07 Apr 2023 03:45:08 +0000
+Message-ID: <225097.patch.c18289d01d85@nixpkgs.nixlore.dev>
+In-Reply-To: <225097@nixpkgs.nixlore.dev>
+References: <225097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225097/commits/c18289d01d857ba8df945d341dbfe96c52330aa9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4635033230
-
-These providers failed to update:
-```
-terraform-provider-ksyun.log
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225097
-base-commit: e66c61a110eb519e6404da575a99b03847c69630
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 4b053673d0bc..5f1419f1e6f5 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -28,13 +28,13 @@
+     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
+   },
+   "aiven": {
+-    "hash": "sha256-dOdq/At0aUTaivvm557sgPwxC9EfRBexYrtpri8tzg4=",
++    "hash": "sha256-I8w8hnts3bELUm2e0fRfRcfK9uoS0ZbymZZPEVcizEI=",
+     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
+     "owner": "aiven",
+     "repo": "terraform-provider-aiven",
+-    "rev": "v4.2.0",
++    "rev": "v4.2.1",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-QDO/xE9ZK7+UscjVBV06BMGavExD248PhLIrDB5oROU="
++    "vendorHash": "sha256-nF/efMhmrXfBlF9w9tC4npHxjX2/299OfqTpvPapfMo="
+   },
+   "akamai": {
+     "hash": "sha256-ofwJs9rOi8l9O2g9adFr3LI4M4pjIc1GzZ5TD70Lgto=",
