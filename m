@@ -1,36 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: mark broken if cross
-Date: Fri, 07 Apr 2023 20:54:24 +0000
-Message-ID: <225112.c1500637071@nixpkgs.nixlore.dev>
-In-Reply-To: <225112@nixpkgs.nixlore.dev>
-References: <225112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 2.26.1 -> 2.27.0
+Date: Fri, 07 Apr 2023 20:57:42 +0000
+Message-ID: <225218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225112#issuecomment-1500637071
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225218
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This maybe addressed by #222427
+Diff: https://github.com/cli/cli/compare/v2.26.1...v2.27.0
 
-I don't think so; with that PR I still get
+Changelog: https://github.com/cli/cli/releases/tag/v2.27.0
 
-```
-perl5.36.0-Net-HTTP> /9g1gwhb1x39gk3khgn4mdcz8rlw646aq-perl5.36.0-Net-HTTP-6.19-aarch64-unknown-linux-gnu-devdoc
-error: builder for '/nix/store/ix5rr90qpjxcgyzsjlhfgl0lc4panj9n-perl5.36.0-File-BaseDir-0.08-aarch64-unknown-linux-gnu.drv' failed with exit code 1;
-       last 10 log lines:
-       > patching ./t/03_userdirs.t...
-       > patching ./t/03_icontheme.t...
-       > patching ./configure...
-       > patching ./Build.PL...
-       > # running Build.PL --prefix /nix/store/p54aidk6ancz8jcl9mm0sppj49frg519-perl5.36.0-File-BaseDir-0.08-aarch64-unknown-linux-gnu --installdirs site --config perl=/nix/store/cm26l5m4nrwijf5fp83ycdr3wja5377g-perl-aarch64-unknown-linux-gnu-5.36.0-mini/bin/perl --fullperl "/nix/store/gf0ldrf7v2xq4pwxf4a8av2ryaqsm3md-perl-5.36.0/bin/perl"
-       > Attempt to reload Scalar/Util.pm aborted.
-       > Compilation failed in require at /nix/store/5r6g7jkcnl8ipbi7gswrbl412yh8f41c-perl-aarch64-unknown-linux-gnu-5.36.0/lib/perl5/5.36.0/aarch64-linux/Data/Dumper.pm line 284.
-       > Couldn't run Build.PL: No such file or directory at /nix/store/28psm0z87mqfs0n8i15k9373php959dk-perl5.36.0-Module-Build-0.4231-aarch64-unknown-linux-gnu/lib/perl5/site_perl/5.36.0/Module/Build/Compat.pm line 341.
-       > /nix/store/cxliwlc49si5wdvmngnrmryqyrp7l2cv-stdenv-linux/setup: line 79: pop_var_context: head of shell_variables not a function context
-       > /nix/store/cxliwlc49si5wdvmngnrmryqyrp7l2cv-stdenv-linux/setup: line 1594: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/ix5rr90qpjxcgyzsjlhfgl0lc4panj9n-perl5.36.0-File-BaseDir-0.08-aarch64-unknown-linux-gnu.drv'.
-error: 1 dependencies of derivation '/nix/store/19wn8as9yz2vjykpgk1d7br9igqa5275-perl5.36.0-File-MimeInfo-0.30-aarch64-unknown-linux-gnu.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4g7l4b8rpypd807ybdr2rj6b62gvcldq-xdg-utils-aarch64-unknown-linux-gnu-unstable-2020-10-21.drv' failed to build
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225218
+base-commit: cfe69b703b81229729c5d71d65edf66d19825169
