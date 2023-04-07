@@ -1,75 +1,70 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.calysto: init at 1.0.6
-Date: Fri, 07 Apr 2023 17:26:59 +0000
-Message-ID: <225187.patch.a7b0ca02b97a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.calysto-scheme: init at 1.4.7
+Date: Fri, 07 Apr 2023 17:27:00 +0000
+Message-ID: <225187.patch.0ccf77ddcda8@nixpkgs.nixlore.dev>
 In-Reply-To: <225187@nixpkgs.nixlore.dev>
 References: <225187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225187/commits/a7b0ca02b97aea2b92c8a0b1b4451c87ac2ebde1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225187/commits/0ccf77ddcda8d00a3ecba75cf58e3d7cd1d3e6aa
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/calysto/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/calysto/default.nix
+ .../python-modules/calysto-scheme/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/calysto-scheme/default.nix
 
-diff --git a/pkgs/development/python-modules/calysto/default.nix b/pkgs/development/python-modules/calysto/default.nix
+diff --git a/pkgs/development/python-modules/calysto-scheme/default.nix b/pkgs/development/python-modules/calysto-scheme/default.nix
 new file mode 100644
-index 000000000000..81a10066d29b
+index 000000000000..a61c2ec18ff2
 --- /dev/null
-+++ b/pkgs/development/python-modules/calysto/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/calysto-scheme/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, python3
 +, fetchFromGitHub
 +}:
 +
 +python3.pkgs.buildPythonPackage rec {
-+  pname = "calysto";
-+  version = "1.0.6";
++  pname = "calysto-scheme";
++  version = "1.4.7";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
 +    owner = "Calysto";
-+    repo = "calysto";
++    repo = "calysto_scheme";
 +    rev = "v${version}";
-+    hash = "sha256-lr/cHFshpFs/PGMCsa3FKMRPTP+eE9ziH5XCpV+KzO8=";
++    hash = "sha256-5InImTbucggjf/tl8K31ZtLrwu5hqvggl7sYb0eqIEg=";
 +  };
 +
 +  propagatedBuildInputs = with python3.pkgs; [
++    yasi
 +    metakernel
-+    svgwrite
-+    ipywidgets
-+    cairosvg
-+    numpy
 +  ];
 +
-+  # Tests are failing not because of Nix.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "calysto" ];
++  pythonImportsCheck = [ "calysto_scheme" ];
 +
 +  meta = with lib; {
-+    description = "Tools for Jupyter and Python";
-+    homepage = "https://github.com/Calysto/calysto";
-+    license = licenses.bsd2;
++    description = "A Scheme kernel for Jupyter that can use Python libraries";
++    homepage = "https://github.com/Calysto/calysto_scheme";
++    changelog = "https://github.com/Calysto/calysto_scheme/blob/${src.rev}/ChangeLog.md";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ kranzes ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0f777499fb2..f407cac8f27d 100644
+index f407cac8f27d..91ad3ac0646e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1587,6 +1587,8 @@ self: super: with self; {
+@@ -1589,6 +1589,8 @@ self: super: with self; {
  
-   calmjs-parse = callPackage ../development/python-modules/calmjs-parse { };
+   calysto = callPackage ../development/python-modules/calysto { };
  
-+  calysto = callPackage ../development/python-modules/calysto { };
++  calysto-scheme = callPackage ../development/python-modules/calysto-scheme { };
 +
    camel-converter = callPackage ../development/python-modules/camel-converter { };
  
