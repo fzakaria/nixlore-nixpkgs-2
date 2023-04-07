@@ -1,27 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Ipu6 continuation
-Date: Fri, 07 Apr 2023 15:07:25 +0000
-Message-ID: <225160.rc1160766106@nixpkgs.nixlore.dev>
-In-Reply-To: <225160.rc1160755569@nixpkgs.nixlore.dev>
-References: <225160@nixpkgs.nixlore.dev> <225160.rc1160755569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 10.1 -> 10.3
+Date: Fri, 07 Apr 2023 15:07:40 +0000
+Message-ID: <225105.c1500373260@nixpkgs.nixlore.dev>
+In-Reply-To: <225105@nixpkgs.nixlore.dev>
+References: <225105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225160#discussion_r1160766106
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225105#issuecomment-1500373260
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/v4l2-relayd/default.nix b/pkgs/os-specific/linux/v4l2-relayd/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    autoreconfHook
-> +    libtool
-> +    makeWrapper
-> +    pkg-config
-> +    which
-> +  ];
-> +
-> +  buildInputs = [ glib ] ++ gst;
-
-done
+Thanks! 11.0 changelog looks nice (but indeed let's let this version reach the channels just in case someone needs a rollback option for 11.0)
