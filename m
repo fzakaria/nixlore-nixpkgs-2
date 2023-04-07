@@ -1,48 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: fix cross
-Date: Fri, 07 Apr 2023 07:35:23 +0000
-Message-ID: <225119.patch.af32997ae484@nixpkgs.nixlore.dev>
-In-Reply-To: <225119@nixpkgs.nixlore.dev>
-References: <225119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst: 0.1 -> 0.1.0
+Date: Fri, 07 Apr 2023 07:36:40 +0000
+Message-ID: <225120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225119/commits/af32997ae484a1fa694d87723a89c28f4549ab8c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225120
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixes cross compilation of alacritty by:
+The tag 0.1 has been removed from the project, therefore, submitting a new PR with the new tag.
 
-1. If xdg-utils.meta.broken (see
-   https://github.com/NixOS/nixpkgs/pull/225112#issuecomment-1500354929),
-   late-bind it via runtime $PATH rather than compile-time
-   reference.
+###### Description of changes
 
-2. Use `$STRIP` instead of `strip`
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/terminal-emulators/alacritty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
-index ae1bc591989d..574d9d17ccdf 100644
---- a/pkgs/applications/terminal-emulators/alacritty/default.nix
-+++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
-@@ -84,7 +84,7 @@ rustPlatform.buildRustPackage rec {
- 
-   outputs = [ "out" "terminfo" ];
- 
--  postPatch = ''
-+  postPatch = lib.optionalString (!xdg-utils.meta.broken) ''
-     substituteInPlace alacritty/src/config/ui_config.rs \
-       --replace xdg-open ${xdg-utils}/bin/xdg-open
-   '';
-@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage rec {
-       # patchelf generates an ELF that binutils' "strip" doesn't like:
-       #    strip: not enough room for program headers, try linking with -N
-       # As a workaround, strip manually before running patchelf.
--      strip -S $out/bin/alacritty
-+      $STRIP -S $out/bin/alacritty
- 
-       patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
-     ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/225120
+base-commit: 671d22f41fdf1f246e35f3e705c581cc87a34b71
