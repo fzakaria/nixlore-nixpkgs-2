@@ -1,17 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow dynamically linked embree
-Date: Fri, 07 Apr 2023 15:39:44 +0000
-Message-ID: <225168.r1376326434@nixpkgs.nixlore.dev>
-In-Reply-To: <225168@nixpkgs.nixlore.dev>
-References: <225168@nixpkgs.nixlore.dev>
+Subject: Update request: schildichat to 1.11.26.sc-1
+Date: Fri, 07 Apr 2023 15:43:04 +0000
+Message-ID: <225171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225168#pullrequestreview-1376326434
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225171
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is related to https://matrix.org/blog/2023/03/28/security-releases-matrix-js-sdk-24-0-0-and-matrix-react-sdk-3-69-0/
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+- Package name: schildichat-desktop, schildichat-web
+- Latest released version: https://github.com/SchildiChat/schildichat-desktop/releases/tag/v1.11.26-sc.1
+
+- Current version on the unstable channel: 1.11.22-sc.1
+- Current version on the stable/release channel: 1.11.13-sc.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@Ma27
+@fadenb
+@mguentner
+@Ekleog
+@Ralith
+@dali99
+@sumnerevans
+@Kloenk
+@yu-re-ka
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225171
