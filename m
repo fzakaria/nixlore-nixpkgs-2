@@ -1,40 +1,79 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harePackages.hare: remove patch
-Date: Fri, 07 Apr 2023 14:36:56 +0000
-Message-ID: <225165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harePackages.hare: remove patch
+Date: Fri, 07 Apr 2023 14:36:57 +0000
+Message-ID: <225165.patch.f5e6201f95b1@nixpkgs.nixlore.dev>
+In-Reply-To: <225165@nixpkgs.nixlore.dev>
+References: <225165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225165/commits/f5e6201f95b1a0543d322c9a9b6c1234378b5a92
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It is now passing the tests!
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225165
-base-commit: 74b703f59df672b350aa5287d1a1619634995326
+ .../hare/000-disable-failing-test-cases.diff  | 37 -------------------
+ .../compilers/hare/hare/default.nix           |  4 --
+ 2 files changed, 41 deletions(-)
+ delete mode 100644 pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff
+
+diff --git a/pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff b/pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff
+deleted file mode 100644
+index 4f8ba6056046..000000000000
+--- a/pkgs/development/compilers/hare/hare/000-disable-failing-test-cases.diff
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/math/complex/+test.ha b/math/complex/+test.ha
+-index a1cc0916..705a0a41 100644
+---- a/math/complex/+test.ha
+-+++ b/math/complex/+test.ha
+-@@ -567,8 +567,8 @@ const TEST_COSSC: [](c128, c128) = [
+- 		(math::INF, math::NAN)), // real sign unspecified
+- 	((math::INF, math::NAN),
+- 		(math::NAN, math::NAN)),
+--	((math::NAN, 0f64),
+--		(math::NAN, -0f64)), // imaginary sign unspecified
+-+//	((math::NAN, 0f64),
+-+//		(math::NAN, -0f64)), // imaginary sign unspecified
+- 	((math::NAN, 1f64),
+- 		(math::NAN, math::NAN)),
+- 	((math::NAN, math::INF),
+-@@ -583,8 +583,8 @@ const TEST_COSHSC: [](c128, c128) = [
+- 		(1f64, 0f64)),
+- 	((0f64, math::INF),
+- 		(math::NAN, 0f64)), // imaginary sign unspecified
+--	((0f64, math::NAN),
+--		(math::NAN, 0f64)), // imaginary sign unspecified
+-+//	((0f64, math::NAN),
+-+//		(math::NAN, 0f64)), // imaginary sign unspecified
+- 	((1f64, math::INF),
+- 		(math::NAN, math::NAN)),
+- 	((1f64, math::NAN),
+-@@ -627,8 +627,8 @@ const TEST_EXPSC: [](c128, c128) = [
+- 		(0f64, 0f64)), // real and imaginary sign unspecified
+- 	((math::INF, math::INF),
+- 		(math::INF, math::NAN)), // real sign unspecified
+--	((-math::INF, math::NAN),
+--		(0f64, 0f64)), // real and imaginary sign unspecified
+-+//	((-math::INF, math::NAN),
+-+//		(0f64, 0f64)), // real and imaginary sign unspecified
+- 	((math::INF, math::NAN),
+- 		(math::INF, math::NAN)), // real sign unspecified
+- 	((math::NAN, 0f64),
+diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
+index 546bb61bbc63..297e5e6c82ca 100644
+--- a/pkgs/development/compilers/hare/hare/default.nix
++++ b/pkgs/development/compilers/hare/hare/default.nix
+@@ -23,10 +23,6 @@ stdenv.mkDerivation (self: {
+     hash = "sha256-1cSXWD8jpW1VJZDTDOkIabczqbaDCOWsyaUSGtsKsUM=";
+   };
+ 
+-  patches = [
+-    ./000-disable-failing-test-cases.diff
+-  ];
+-
+   nativeBuildInputs = [
+     binutils-unwrapped
+     harec
