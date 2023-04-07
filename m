@@ -1,56 +1,23 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nix-template-rpm
-Date: Fri, 07 Apr 2023 03:32:10 +0000
-Message-ID: <225096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: init at unstable-2023-04-06
+Date: Fri, 07 Apr 2023 03:35:50 +0000
+Message-ID: <225058.c1499897107@nixpkgs.nixlore.dev>
+In-Reply-To: <225058@nixpkgs.nixlore.dev>
+References: <225058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225096
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225058#issuecomment-1499897107
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Works for me. Here's a possible way to reproduce:
 
-Steps to reproduce the behavior:
-1. build `nix-template-rpm`. In this case I used:
-```console
-❯ NIXPKGS_ALLOW_INSECURE=1 nix shell nixpkgs#nix-template-rpm --impure
-```
-### Build log
-```console
-error: builder for '/nix/store/0ywrk5i0pki89ychl9mpynalxry38zy3-python2.7-toposort-1.10.drv' failed with exit code 1;
-       last 10 log lines:
-       > pythonRemoveBinBytecodePhase
-       > pythonImportsCheckPhase
-       > Executing pythonImportsCheckPhase
-       > Check whether the following modules can be imported: toposort
-       > Traceback (most recent call last):
-       >   File "<string>", line 1, in <module>
-       >   File "<string>", line 1, in <lambda>
-       >   File "/nix/store/q5cd2idrc3fwiq1kjib6znzjzndzcm93-python-2.7.18.6/lib/python2.7/importlib/__init__.py", line 37, in import_module
-       >     __import__(name)
-       > ImportError: No module named toposort
-       For full logs, run 'nix log /nix/store/0ywrk5i0pki89ychl9mpynalxry38zy3-python2.7-toposort-1.10.drv'.
-error: 1 dependencies of derivation '/nix/store/m2s1fylaq86rva6kjf9xi53zh27k9379-nix-template-rpm-0.1.drv' failed to build
-```
-### Notify maintainers
+* Grab `llama7b-4bit.pt` files from [here](https://huggingface.co/maderix/llama-65b-4bit/tree/main)
+* Grab `tokenizer.model` from [here](https://huggingface.co/nyanko7/LLaMA-7B/tree/main)
+* `result/bin/convert-gptq-to-ggml llama7b-4bit.pt tokenizer.model 7b-4bit.bin`
+* Apply [this fix](https://github.com/ggerganov/llama.cpp/pull/770/files) by hand
+* `result/bin/llama-cpp -m 7b-4bit.bin -p "With just 10 simple steps, anybody can build a website:" -n 512`
 
-None
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05.20230403.53dad94`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.14.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/fb5ci6653i73gr10by36bxg2f5v69lwf-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225096
+It would be nice to grab a commit which doesn't need the magic numbers to be patched, but there might not be a better candidate.
