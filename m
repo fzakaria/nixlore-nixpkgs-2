@@ -1,59 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.chacha20poly1305-reuseable: 0.0.4 -> 0.2.2
-Date: Fri, 07 Apr 2023 23:28:23 +0000
-Message-ID: <225241.patch.89467c175129@nixpkgs.nixlore.dev>
-In-Reply-To: <225241@nixpkgs.nixlore.dev>
-References: <225241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cross compilation fixes
+Date: Fri, 07 Apr 2023 23:30:15 +0000
+Message-ID: <225103.rc1161023706@nixpkgs.nixlore.dev>
+In-Reply-To: <225103.rc1161008908@nixpkgs.nixlore.dev>
+References: <225103@nixpkgs.nixlore.dev> <225103.rc1161008908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225241/commits/89467c17512955ded5bd219a95fecb269ba51d04
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225103#discussion_r1161023706
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/chacha20poly1305-reuseable/blob/main/CHANGELOG.md
----
- .../chacha20poly1305-reuseable/default.nix             | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+> @@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+>      catch2_3
+>    ];
+>  
+> -  doCheck = true;
+> +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-diff --git a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
-index f3558c80ceac..2179364b9222 100644
---- a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
-+++ b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
-@@ -3,8 +3,10 @@
- , fetchFromGitHub
- , pythonOlder
- 
--# build
-+# build-system
-+, cython
- , poetry-core
-+, setuptools
- 
- # propagates
- , cryptography
-@@ -15,7 +17,7 @@
- 
- let
-   pname = "chacha20poly1305-reuseable";
--  version = "0.0.4";
-+  version = "0.2.2";
- in
- 
- buildPythonPackage {
-@@ -28,11 +30,13 @@ buildPythonPackage {
-     owner = "bdraco";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-iOGDTQyiznjYblT/NfHxewIwEZsPnp7bdNVD1p9/H1M=";
-+    hash = "sha256-vMc5fgFYS06m01WDLRyna3T1uuR+JinqM6huXAQ34rI=";
-   };
- 
-   nativeBuildInputs = [
-+    cython
-     poetry-core
-+    setuptools
+oh, the final value of `doCheck` isn't visible at this point in the derivation, so the above `cmakeFlags = lib.optionals doCheck ...` wouldn't evaluate as desired.
+
+here's an alternate way to achieve the same thing. i'll let you decide if it's better or not (feel free to commit it if you think so):
+```diff
+diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+index 9cde99b69f0..04480a5d31f 100644
+--- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
++++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+@@ -20,9 +20,11 @@ stdenv.mkDerivation rec {
+     cmake
    ];
  
-   propagatedBuildInputs = [
+-  cmakeFlags = lib.optionals doCheck [
+-    "-DRAPIDFUZZ_BUILD_TESTING=ON"
+-  ];
++  preConfigure = ''
++    if [ -n "$doCheck" ]; then
++      cmakeFlags="$cmakeFlags -DRAPIDFUZZ_BUILD_TESTING=ON"
++    fi
++ '';
+ 
+   CXXFLAGS = lib.optionals stdenv.cc.isClang [
+     # error: no member named 'fill' in namespace 'std'
+@@ -33,8 +35,6 @@ stdenv.mkDerivation rec {
+     catch2_3
+   ];
+ 
+-  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+-
+   meta = {
+     description = "Rapid fuzzy string matching in C++ using the Levenshtein Distance";
+     homepage = "https://github.com/maxbachmann/rapidfuzz-cpp";
+```
+
+i may peek upstream to see why they're using `RAPIDFUZZ_BUILD_TESTING` instead of `BUILD_TESTING`: might be able to remove this stuff here if they want to switch that.
