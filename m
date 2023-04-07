@@ -1,17 +1,27 @@
-From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lssecret: init at `722013dc`
-Date: Thu, 06 Apr 2023 19:24:22 +0000
-Message-ID: <202089.r1375421826@nixpkgs.nixlore.dev>
-In-Reply-To: <202089@nixpkgs.nixlore.dev>
-References: <202089@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2023 01:03:22 +0000
+Message-ID: <202089.rc1160362949@nixpkgs.nixlore.dev>
+In-Reply-To: <202089.rc1160168055@nixpkgs.nixlore.dev>
+References: <202089@nixpkgs.nixlore.dev> <202089.rc1160168055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202089#pullrequestreview-1375421826
-X-GitHub-Login: jordanisaacs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202089#discussion_r1160362949
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/lssecret/default.nix b/pkgs/misc/lssecret/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "GrantMoyer";
+> +    repo = name;
+> +    rev = version;
+> +    hash = "sha256-KLtxRXySoL9hT/c+O2arVR68ZYz+6Ce72YYCz60yot4=";
+> +  };
+> +
+> +  installPhase = "install -Dsm555 lssecret $out/bin/lssecret";
 
-Some comments, sorry these have been sitting for a while. Forgot I need to press finish review. A quick recommendation is to read https://nixos.org/manual/nixpkgs/stable/#id-1.6 as it has a lot of good information.
+See https://github.com/NixOS/nixpkgs/issues/65718 for the correct usage of DESTDIR
