@@ -1,44 +1,44 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "yvt" <yvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schildichat: 1.11.22-sc.1 -> 1.11.26-sc.1
-Date: Fri, 07 Apr 2023 16:19:39 +0000
-Message-ID: <225179.patch.888037fed9ba@nixpkgs.nixlore.dev>
-In-Reply-To: <225179@nixpkgs.nixlore.dev>
-References: <225179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fuse-7z-ng: add patch to zero-init `struct fuse_operations`
+Date: Fri, 07 Apr 2023 16:24:41 +0000
+Message-ID: <225180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225179/commits/888037fed9ba8b16b1c195c56e21f23c5a3ff1ef
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225180
+X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SchildiChat/schildichat-desktop/releases/tag/v1.11.26-sc.1
+###### Description of changes
 
-Closes #225171
+Fixes segfault when accessing archive files.
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
+`struct fuse_operations` contains function pointers specifying a filesystem's behavior for each operation. For unimplemented operations, they must be set to null so that libfuse can fall back to a default implementation or return an error. In fuse-7z-ng, however, they were left uninitialized, causing segfault due to garbage values stored in them.
+
+Upstream PR: <https://github.com/kedazo/fuse-7z-ng/pull/8>
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../instant-messengers/schildichat/pin.json        | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/pin.json b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-index a0e94dc0f1d6..41a5fa684ecf 100644
---- a/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-@@ -1,9 +1,9 @@
- {
--  "version": "1.11.22-sc.1",
--  "rev": "v1.11.22-sc.1",
--  "srcHash": "0di80hjd0d8bsbgbnddbmdjllc7cssgaxy27kd50j4dmw8qll1hv",
--  "webYarnHash": "182fh1ayh1y98kbg4mn8fxqvljs19b02j4ivvjszm55dcpwfp1df",
--  "jsSdkYarnHash": "0a8c7y34wh8bk1v35sa1s3s4piqkzvhjrzzapack4kzl1pfn0vix",
--  "reactSdkYarnHash": "0nhw9vk0yk2v738b2w6jjq5pfib5j66m5maxczhm40zync8b1wmp",
--  "desktopYarnHash": "0bq24rjf63rkq3jphv7raqaz2fnibmj41z905k5f3l4ln835ndfv"
-+  "version": "1.11.26-sc.1",
-+  "rev": "v1.11.26-sc.1",
-+  "srcHash": "1hnr2q3q18xb5fxlkdjsmydy12xw28rc7196dqsirbajqbmz48hz",
-+  "webYarnHash": "07q4gdn8dsh5w862a99v9c0cbryajznjcsm1wvqcs18wpf200xd7",
-+  "jsSdkYarnHash": "10fk4z60gf14mnqhkzc5z8pnfzrz0rdf8c3nbxcqgvqhralhr76d",
-+  "reactSdkYarnHash": "0db09ls1x5cfwa776dyxadp52cmg0mg6zjn144j3d2xz7l5hkl9b",
-+  "desktopYarnHash": "0zlh75f2k1yd9mc9zq2lrm53n91npl771ds79n3m04nbihn23xzy"
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/225180
+base-commit: 2dfbb7c8891da0429caa8c0d198570bd58d0f9be
