@@ -1,58 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: fix cross
-Date: Fri, 07 Apr 2023 07:49:19 +0000
-Message-ID: <225121.c1500037413@nixpkgs.nixlore.dev>
-In-Reply-To: <225121@nixpkgs.nixlore.dev>
-References: <225121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch: fix cross
+Date: Fri, 07 Apr 2023 07:50:15 +0000
+Message-ID: <225111.rc1160515271@nixpkgs.nixlore.dev>
+In-Reply-To: <225111.rc1160513273@nixpkgs.nixlore.dev>
+References: <225111@nixpkgs.nixlore.dev> <225111.rc1160513273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225121#issuecomment-1500037413
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225111#discussion_r1160515271
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index da32620cf58..7a5d7d4febf 100644
---- a/pkgs/applications/version-management/gh/default.nix
-+++ b/pkgs/applications/version-management/gh/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoModule, installShellFiles, testers, gh }:
-+{ lib, fetchFromGitHub, buildGoModule, installShellFiles, stdenv, testers, gh }:
- 
- buildGoModule rec {
-   pname = "gh";
-@@ -15,27 +15,23 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  # upstream unsets these to handle cross but it breaks our build
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace "GOOS= GOARCH= GOARM= GOFLAGS= CGO_ENABLED=" ""
--  '';
--
-   buildPhase = ''
-     runHook preBuild
--    make GO_LDFLAGS="-s -w" GH_VERSION=${version} bin/gh manpages
-+    make GO_LDFLAGS="-s -w" GH_VERSION=${version} bin/gh ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "manpages"}
-     runHook postBuild
-   '';
- 
-   installPhase = ''
-     runHook preInstall
-     install -Dm755 bin/gh -t $out/bin
-+   '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installManPage share/man/*/*.[1-9]
- 
-     installShellCompletion --cmd gh \
-       --bash <($out/bin/gh completion -s bash) \
-       --fish <($out/bin/gh completion -s fish) \
-       --zsh <($out/bin/gh completion -s zsh)
-+  '' + ''
-     runHook postInstall
-   '';
- 
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -37,17 +43,39 @@ stdenv.mkDerivation rec {
+>      pythonPackages.python
+>    ] ++ lib.optional withRuby ruby;
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/notmuch/patches/0001-configure-detect-version-by-compiler-for-build.patch";
 
-```
+f95b944252e3a1fc900a18c8eeed59e6de9b6e9a
