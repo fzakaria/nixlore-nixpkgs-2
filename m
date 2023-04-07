@@ -1,39 +1,38 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zoneminer: 1.36.32 -> 1.36.33
-Date: Fri, 07 Apr 2023 17:15:12 +0000
-Message-ID: <225185.patch.7196c9fad275@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zoneminder: replace /bin/rm with Nix path
+Date: Fri, 07 Apr 2023 17:15:13 +0000
+Message-ID: <225185.patch.4dfba87c1473@nixpkgs.nixlore.dev>
 In-Reply-To: <225185@nixpkgs.nixlore.dev>
 References: <225185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225185/commits/7196c9fad275c1482ff08be87ec2d138f0f94396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225185/commits/4dfba87c1473ecedf24e0d0a2be7d72488152621
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 630cbf639d8b99add16dc2bdeb319057056c7f23)
+This fixes running zmaudit.pl, among others.
+
+(cherry picked from commit 2a6fe23bacef46e08f2e8cb54aaa48168d96ee49)
 ---
- pkgs/servers/zoneminder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/zoneminder/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 80ff140122fd..8b0715751294 100644
+index 8b0715751294..503f7b04cd28 100644
 --- a/pkgs/servers/zoneminder/default.nix
 +++ b/pkgs/servers/zoneminder/default.nix
-@@ -57,13 +57,13 @@ let
+@@ -116,6 +116,12 @@ in stdenv.mkDerivation rec {
+         --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
+     done
  
- in stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.36.32";
-+  version = "1.36.33";
- 
-   src = fetchFromGitHub {
-     owner  = "ZoneMinder";
-     repo   = "zoneminder";
-     rev    = version;
--    sha256 = "sha256-8iRoGpkpZVOOr0wSY9iey2x4gPfKTfUNtt5TCHCCRIQ=";
-+    sha256 = "sha256-KUhFZrF7BuLB2Z3LnTcHEEZVA6iosam6YsOd8KWvx7E=";
-     fetchSubmodules = true;
-   };
- 
++    for f in scripts/ZoneMinder/lib/ZoneMinder/Event.pm \
++             scripts/ZoneMinder/lib/ZoneMinder/Storage.pm ; do
++      substituteInPlace $f \
++        --replace '/bin/rm' "${coreutils}/bin/rm"
++    done
++
+     substituteInPlace web/includes/functions.php \
+       --replace "'date " "'${coreutils}/bin/date " \
+       --subst-var-by srcHash "`basename $out`"
