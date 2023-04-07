@@ -1,42 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
-Date: Fri, 07 Apr 2023 12:17:21 +0000
-Message-ID: <225152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: 0.8.3 -> 0.9.0
+Date: Fri, 07 Apr 2023 12:17:22 +0000
+Message-ID: <225152.patch.8eb9ed0cd532@nixpkgs.nixlore.dev>
+In-Reply-To: <225152@nixpkgs.nixlore.dev>
+References: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152/commits/8eb9ed0cd532e776c7cba121c1f900b75980391f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/neovim/neovim/releases/tag/v0.9.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @rvolosatovs @manveru
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225152
-base-commit: 075dce259f6ced5cee1226dd76474d0674b54e64
+ pkgs/applications/editors/neovim/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 83d6796e6847..fb850c7ca366 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -35,13 +35,13 @@ let
+ in
+   stdenv.mkDerivation rec {
+     pname = "neovim-unwrapped";
+-    version = "0.8.3";
++    version = "0.9.0";
+ 
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "neovim";
+       rev = "v${version}";
+-      hash = "sha256-ItJ8aX/WUfcAovxRsXXyWKBAI92hFloYIZiv7viPIdQ=";
++      hash = "sha256-4uCPWnjSMU7ac6Q3LT+Em8lVk1MuSegxHMLGQRtFqAs=";
+     };
+ 
+     patches = [
+@@ -49,13 +49,6 @@ in
+       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
+       # it installs. See https://github.com/neovim/neovim/issues/9413.
+       ./system_rplugin_manifest.patch
+-      # make the build reproducible, rebased version of
+-      # https://github.com/neovim/neovim/pull/21586
+-      (fetchpatch {
+-        name = "neovim-build-make-generated-source-files-reproducible.patch";
+-        url = "https://github.com/raboof/neovim/commit/485dd2af3efbfd174163583c46e0bb2a01ff04f1.patch";
+-        hash = "sha256-9aRVK4lDkL/W4RVjeKptrZFY7rYYBx6/RGR4bQSbCsM=";
+-      })
+     ];
+ 
+     dontFixCmake = true;
