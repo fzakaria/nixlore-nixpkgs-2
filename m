@@ -1,53 +1,48 @@
-From: "marius david" <marius@mariusdavid.fr>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/yggdrasil: fix local peering test
-Date: Fri, 07 Apr 2023 21:39:54 +0000
-Message-ID: <225225.patch.83c344fedb86@nixpkgs.nixlore.dev>
-In-Reply-To: <225225@nixpkgs.nixlore.dev>
-References: <225225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
+Date: Fri, 07 Apr 2023 21:40:09 +0000
+Message-ID: <225226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225225/commits/83c344fedb862ca8ef1d24679eac732dc4120e53
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/yggdrasil.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
-index b60a0e6b06cc..eaf14e29acb0 100644
---- a/nixos/tests/yggdrasil.nix
-+++ b/nixos/tests/yggdrasil.nix
-@@ -10,8 +10,13 @@ let
-     InterfacePeers = {
-       eth1 = [ "tcp://192.168.1.200:12345" ];
-     };
--    MulticastInterfaces = [ "eth1" ];
--    LinkLocalTCPPort = 54321;
-+    MulticastInterfaces = [ {
-+      Regex = ".*";
-+      Beacon = true;
-+      Listen = true;
-+      Port = 54321;
-+      Priority = 0;
-+    } ];
-     PublicKey = "2b6f918b6c1a4b54d6bcde86cf74e074fb32ead4ee439b7930df2aa60c825186";
-     PrivateKey = "0c4a24acd3402722ce9277ed179f4a04b895b49586493c25fbaed60653d857d62b6f918b6c1a4b54d6bcde86cf74e074fb32ead4ee439b7930df2aa60c825186";
-   };
-@@ -115,8 +120,12 @@ in import ./make-test-python.nix ({ pkgs, ...} : {
-           settings = {
-             IfTAPMode = true;
-             IfName = "ygg0";
--            MulticastInterfaces = [ "eth1" ];
--            LinkLocalTCPPort = 43210;
-+            MulticastInterfaces = [
-+              {
-+                Port = 43210;
-+              }
-+            ];
-+            openMulticastPort = true;
-           };
-           persistentKeys = true;
-         };
+This is a package for accessing 1-Wire temperature sensors.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+```
+[root@bedroom-pi:~/nixpkgs]# w1thermsensor all
+Got temperatures of 4 sensors:
+  Sensor 1 (000002b1bcc5) measured temperature: 19.88 celsius
+  Sensor 2 (0120541bbaa7) measured temperature: 9.5 celsius
+  Sensor 3 (00000284c7a7) measured temperature: 20.81 celsius
+  Sensor 4 (000002849de2) measured temperature: 27.19 celsius
+```
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225226
+base-commit: 3b9f29cbe6468a4751a2715a92b5be67aecff0f7
