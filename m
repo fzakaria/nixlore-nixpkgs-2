@@ -1,29 +1,21 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-utils: mark broken if cross
-Date: Fri, 07 Apr 2023 07:11:33 +0000
-Message-ID: <225112.patch.7db4087a3238@nixpkgs.nixlore.dev>
-In-Reply-To: <225112@nixpkgs.nixlore.dev>
-References: <225112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: fetch patch from a specific commit
+Date: Fri, 07 Apr 2023 07:14:21 +0000
+Message-ID: <225109.c1500013364@nixpkgs.nixlore.dev>
+In-Reply-To: <225109@nixpkgs.nixlore.dev>
+References: <225109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225112/commits/7db4087a32387bb28586993a6487cd048ac96277
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225109#issuecomment-1500013364
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xdg-utils/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> merge_requests has changed
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index c3b1dd546fb7..18b2178ed5fb 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -83,5 +83,6 @@ stdenv.mkDerivation rec {
-     license = if mimiSupport then licenses.gpl2 else licenses.free;
-     maintainers = [ maintainers.eelco ];
-     platforms = platforms.all;
-+    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-   };
- }
+I can get the original hash with `fetchurl`, I imagine the original hash is obtained in a wrong way (e.g. nix-prefetch-url) since the MR has been merged 3 monthes ago and its hash shouldn't change by using `fetchpatch`. @Kranzes 
+
+This PR LGTM though.
+
+@ofborg build vlc
