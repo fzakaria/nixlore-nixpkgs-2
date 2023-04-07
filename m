@@ -1,42 +1,43 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.markdown-it-py: 2.1.0 -> 2.2.0
-Date: Fri, 07 Apr 2023 13:19:20 +0000
-Message-ID: <225158.patch.861514a07675@nixpkgs.nixlore.dev>
-In-Reply-To: <225158@nixpkgs.nixlore.dev>
-References: <225158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipe: 7.2.24 -> 7.2.26
+Date: Fri, 07 Apr 2023 13:20:04 +0000
+Message-ID: <225159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225158/commits/861514a076755f1645722794631fa73e4fba0c70
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225159
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/executablebooks/markdown-it-py/releases/tag/v2.2.0
-(cherry picked from commit 92004c8d619ea976aba03ad0c5f0be345645f97d)
----
- pkgs/development/python-modules/markdown-it-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
-index d408c0071003..0f6e4dbca530 100644
---- a/pkgs/development/python-modules/markdown-it-py/default.nix
-+++ b/pkgs/development/python-modules/markdown-it-py/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "markdown-it-py";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "executablebooks";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-6UATJho3SuIbLktZtFcDrCTWIAh52E+n5adcgl49un0=";
-+    hash = "sha256-qdRU1BxczFDGoIEtl0ZMkKNn4p5tec8YuPt5ZwX5fYM=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/otfried/ipe/releases/tag/v7.2.25 (adds spellchecking using QtSpell, disabled at compile-time for now because QtSpell is not yet packaged in nixpkgs)
+https://github.com/otfried/ipe/releases/tag/v7.2.26
+
+This also introduces a new option to make TeX Live optional. Ipe tries to find LaTeX executables in PATH and some users might prefer to use their existing TeX Live installation.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225159
+base-commit: 3a9113fb9d11f6c35ed2e755fb170eabbf00f317
