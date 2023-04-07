@@ -1,42 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.38.3 -> 1.38.4
-Date: Fri, 07 Apr 2023 12:13:42 +0000
-Message-ID: <225135.r1376142108@nixpkgs.nixlore.dev>
-In-Reply-To: <225135@nixpkgs.nixlore.dev>
-References: <225135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
+Date: Fri, 07 Apr 2023 12:17:21 +0000
+Message-ID: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225135#pullrequestreview-1376142108
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Thanks for the update.
+Changelog: https://github.com/neovim/neovim/releases/tag/v0.9.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @rvolosatovs @manveru
 
 ---
-
-The 1.20.3 PR you linked to hasn't reached master yet
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/1.20.nix#L49
-
-https://nixpk.gs/pr-tracker.html?pr=224714
-
-This tailscale update in and of itself will do nothing to resolve the CVEs
-
-I think we can probably keep the security tag on this for awareness but I just wanted to make the above clear.
-
----
-
-I see no reason not to merge this update PR and backport it but if the goal is to fix the CVEs we will need to build tailscale on both channels with a fixed build of go.
-
-Since 22.11 is on 1.19.6 it is probably easier to update that to 1.19.8 instead of 1.20.3 as that version is also fixed
-
-For reference:
-
-https://github.com/NixOS/nixpkgs/pull/220082
-https://github.com/NixOS/nixpkgs/pull/224713
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/225152
+base-commit: 075dce259f6ced5cee1226dd76474d0674b54e64
