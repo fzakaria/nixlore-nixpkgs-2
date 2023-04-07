@@ -1,42 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.subarulink: 0.7.5 -> 0.7.6
-Date: Fri, 07 Apr 2023 20:14:50 +0000
-Message-ID: <225214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
+Date: Fri, 07 Apr 2023 20:15:47 +0000
+Message-ID: <225152.c1500608831@nixpkgs.nixlore.dev>
+In-Reply-To: <225152@nixpkgs.nixlore.dev>
+References: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225214
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500608831
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/G-Two/subarulink/compare/refs/tags/v0.7.5...v0.7.6
+I was able to reproduce the build on `aarch64-darwin`:
 
-Changelog: https://github.com/G-Two/subarulink/releases/tag/v0.7.6
+```
+$ nix build .#neovim-unwrapped .#neovim
+$ ls
+...
+result   -> /nix/store/l160yrpx84lmxgm7djqvxab2n80lr5cr-neovim-0.9.0
+result-1 -> /nix/store/fgjf4f0lvrwi6xvbyb10wfph2msai0q1-neovim-unwrapped-0.9.0
+$ ./result/bin/nvim --version                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+NVIM v0.9.0
+Build type: Release
+LuaJIT 2.1.0-beta3
+system vimrc file: "$VIM/sysinit.vim"
+fall-back for $VIM: "/nix/store/fgjf4f0lvrwi6xvbyb10wfph2msai0q1-neovim-unwrapped-0.9.0/share/nvim"
+...
+```
 
-###### Description of changes
+> Failed to build on mine (M1 macbook pro), though:
+> ```
+> /nix/store/aj1qd82jb4pipx45pyx16rzbirx5fcza-make-shell-wrapper-hook/nix-support/setup-hook: line 115: /nix/store/29lay5mb4aj501fnxm2hxac12qhndz1w-neovim-0.9.0/bin/nvim-python3: Permission denied
+> ```
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/225214
-base-commit: 8f42de33bee34a9173cfd28cac980f36b5edcd6a
+Is it possible this might be caused by your configuration?
+* https://discourse.nixos.org/t/help-needed-neovim-completions-fail-to-build/14223
+* https://github.com/NixOS/nixpkgs/issues/137829
