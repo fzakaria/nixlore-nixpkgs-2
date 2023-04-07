@@ -1,17 +1,26 @@
-From: "0x241F31" <0x241F31@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
-Date: Fri, 07 Apr 2023 03:02:55 +0000
-Message-ID: <224848.c1499881587@nixpkgs.nixlore.dev>
-In-Reply-To: <224848@nixpkgs.nixlore.dev>
-References: <224848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: init at 2023.01.21
+Date: Fri, 07 Apr 2023 03:03:34 +0000
+Message-ID: <225054.rc1160402640@nixpkgs.nixlore.dev>
+In-Reply-To: <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
+References: <225054@nixpkgs.nixlore.dev> <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#issuecomment-1499881587
-X-GitHub-Login: 0x241F31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#discussion_r1160402640
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you'll have to look into `xmrig` which loads this plug-in. Did you rebuild `xmrig` with `WITH_NVML` and `WITH_CUDA` set?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16755,6 +16755,7 @@ with pkgs;
+>    php80Extensions = recurseIntoAttrs php80.extensions;
+>    php80Packages = recurseIntoAttrs php80.packages;
+>  
+> +  phpactor = callPackage ../development/tools/phpactor { composer = phpPackages.composer; };
 
-I don't think there is a difference, as I see by [CMakeLists.txt](https://github.com/xmrig/xmrig/blob/master/CMakeLists.txt) this flags are ON by default
+```suggestion
+  phpactor = callPackage ../development/tools/phpactor {  inherit (__splicedPackages.phpPackages) composer; };
+```
+
+`__splicedPackages` so cross works
