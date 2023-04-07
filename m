@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.7 -> 0.20.8
-Date: Fri, 07 Apr 2023 14:17:20 +0000
-Message-ID: <225148.c1500331088@nixpkgs.nixlore.dev>
-In-Reply-To: <225148@nixpkgs.nixlore.dev>
-References: <225148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-rs: init at 0.10.7, mopidy-spotify: re-init at unstable-2023-04-21
+Date: Fri, 07 Apr 2023 14:17:37 +0000
+Message-ID: <225143.c1500331339@nixpkgs.nixlore.dev>
+In-Reply-To: <225143@nixpkgs.nixlore.dev>
+References: <225143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225148#issuecomment-1500331088
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#issuecomment-1500331339
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-err do I have push perms? The fix is the change [here](https://github.com/NixOS/nixpkgs/blob/09f49769746a9ba87ea3985402615e0f90dc7ffb/pkgs/development/tools/parsing/tree-sitter/default.nix#L115)
+I made a push to update the timeout multiplier for checks because they can take a little more than a half hour on slower or busy systems it seems (I ran into it when testing x86_64-darwin through rosetta2)
