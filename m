@@ -1,38 +1,42 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 0.41.12 -> 0.42.3
-Date: Fri, 07 Apr 2023 12:00:17 +0000
-Message-ID: <225151.patch.ee61271b2f24@nixpkgs.nixlore.dev>
-In-Reply-To: <225151@nixpkgs.nixlore.dev>
-References: <225151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.38.3 -> 1.38.4
+Date: Fri, 07 Apr 2023 12:13:42 +0000
+Message-ID: <225135.r1376142108@nixpkgs.nixlore.dev>
+In-Reply-To: <225135@nixpkgs.nixlore.dev>
+References: <225135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225151/commits/ee61271b2f249e1b434f4691cf44a528e7e6ce52
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225135#pullrequestreview-1376142108
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index 02fa3de810b2..d1ee2e0588d9 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "gcsfuse";
--  version = "0.41.12";
-+  version = "0.42.3";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    hash = "sha256-s28vtcNodc5IL8SnZLTgSQBTPUf0FiIAv3TxZXMDuYE=";
-+    hash = "sha256-011QEWEnQBskn7xvdP6mbWeBIyUy94sF2T44gobiICg=";
-   };
- 
-   vendorHash = null;
+Thanks for the update.
+
+---
+
+The 1.20.3 PR you linked to hasn't reached master yet
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/1.20.nix#L49
+
+https://nixpk.gs/pr-tracker.html?pr=224714
+
+This tailscale update in and of itself will do nothing to resolve the CVEs
+
+I think we can probably keep the security tag on this for awareness but I just wanted to make the above clear.
+
+---
+
+I see no reason not to merge this update PR and backport it but if the goal is to fix the CVEs we will need to build tailscale on both channels with a fixed build of go.
+
+Since 22.11 is on 1.19.6 it is probably easier to update that to 1.19.8 instead of 1.20.3 as that version is also fixed
+
+For reference:
+
+https://github.com/NixOS/nixpkgs/pull/220082
+https://github.com/NixOS/nixpkgs/pull/224713
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
