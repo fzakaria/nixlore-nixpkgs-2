@@ -1,17 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sss-cli: init at 0.1.1
-Date: Fri, 07 Apr 2023 13:25:46 +0000
-Message-ID: <225134.r1376197792@nixpkgs.nixlore.dev>
-In-Reply-To: <225134@nixpkgs.nixlore.dev>
-References: <225134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipe: 7.2.24 -> 7.2.26
+Date: Fri, 07 Apr 2023 13:31:02 +0000
+Message-ID: <225159.c1500291225@nixpkgs.nixlore.dev>
+In-Reply-To: <225159@nixpkgs.nixlore.dev>
+References: <225159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225134#pullrequestreview-1376197792
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225159#issuecomment-1500291225
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 225159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+  1 package built:
+
+- ipe
