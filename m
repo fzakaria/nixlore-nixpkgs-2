@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.systemd: update patches
-Date: Fri, 07 Apr 2023 10:45:40 +0000
-Message-ID: <225050.merged.1680864340@nixpkgs.nixlore.dev>
-In-Reply-To: <225050@nixpkgs.nixlore.dev>
-References: <225050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] streamripper: fix cross compilation
+Date: Fri, 07 Apr 2023 10:53:16 +0000
+Message-ID: <224900.c1500174177@nixpkgs.nixlore.dev>
+In-Reply-To: <224900@nixpkgs.nixlore.dev>
+References: <224900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225050
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224900#issuecomment-1500174177
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b392d9b827cf4bb52141ab86e4202ec340f0b181.
+@ofborg build pkgsCross.aarch64-multiplatform.streamripper
