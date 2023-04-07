@@ -1,25 +1,80 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pip-audit: 2.4.12 -> 2.5.4
-Date: Fri, 07 Apr 2023 21:16:56 +0000
-Message-ID: <224590.rc1160969151@nixpkgs.nixlore.dev>
-In-Reply-To: <224590.patch.a60250522d1f@nixpkgs.nixlore.dev>
-References: <224590@nixpkgs.nixlore.dev> <224590.patch.a60250522d1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: 1.3.2 -> 1.3.3
+Date: Fri, 07 Apr 2023 21:17:07 +0000
+Message-ID: <224963.c1500655525@nixpkgs.nixlore.dev>
+In-Reply-To: <224963@nixpkgs.nixlore.dev>
+References: <224963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224590#discussion_r1160969151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224963#issuecomment-1500655525
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pip-audit/default.nix b/pkgs/development/tools/pip-audit/default.nix
-> @@ -43,13 +40,11 @@ buildPythonApplication rec {
->      cachecontrol
->      cyclonedx-python-lib
->      html5lib
-> -    lockfile
+Result of `nixpkgs-review pr 224963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-ERROR: Could not find a version that satisfies the requirement lockfile>=0.9; extra == "filecache" (from cachecontrol[filecache]) (from versions: none)
-ERROR: No matching distribution found for lockfile>=0.9; extra == "filecache"
-```
+  6 packages failed to build:
+
+- anki
+- anki.doc
+- anki.man
+- ankisyncd
+- mnemosyne
+- mnemosyne.dist
+
+  53 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- anime-downloader.dist
+- celluloid
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- dmlive
+- ff2mpv
+- gonic
+- haruna
+- hydrus
+- hydrus.doc
+- hypnotix
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- libsForQt5.plasmatube (plasma5Packages.plasmatube)
+- manga-cli
+- minitube
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- mujs
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- python310Packages.mpv
+- python310Packages.mpv.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- qimgv
+- radioboat
+- sioyek
+- somafm-cli
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- vimPlugins.openscad-nvim
+- wtwitch
+- ytfzf
+- zathura
