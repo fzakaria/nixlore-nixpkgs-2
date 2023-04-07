@@ -1,15 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] minio: add patch for CVE-2023-25812
-Date: Fri, 07 Apr 2023 20:34:36 +0000
-Message-ID: <225013.merged.1680899676@nixpkgs.nixlore.dev>
-In-Reply-To: <225013@nixpkgs.nixlore.dev>
-References: <225013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pip-audit: 2.4.12 -> 2.5.4
+Date: Fri, 07 Apr 2023 20:45:19 +0000
+Message-ID: <224590.c1500629213@nixpkgs.nixlore.dev>
+In-Reply-To: <224590@nixpkgs.nixlore.dev>
+References: <224590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225013
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224590#issuecomment-1500629213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d426ae4241ef89fcbd646cd796abd3e83167f54d.
+Result of `nixpkgs-review pr 224590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pip-audit
+- pip-audit.dist
