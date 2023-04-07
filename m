@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osrm-backend: support for mac
-Date: Fri, 07 Apr 2023 17:52:19 +0000
-Message-ID: <225008.rc1160862280@nixpkgs.nixlore.dev>
-In-Reply-To: <225008.patch.8ca6b762bf60@nixpkgs.nixlore.dev>
-References: <225008@nixpkgs.nixlore.dev> <225008.patch.8ca6b762bf60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: init at 2023.01.21
+Date: Fri, 07 Apr 2023 18:32:19 +0000
+Message-ID: <225054.rc1160884271@nixpkgs.nixlore.dev>
+In-Reply-To: <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
+References: <225054@nixpkgs.nixlore.dev> <225054.patch.3fdb0346d778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225008#discussion_r1160862280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225054#discussion_r1160884271
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
-> @@ -1,25 +1,25 @@
+> diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
->  
-> -  buildPhase = "LUA_PATH=${lua} bjam release";
-> +  configurePhase = "cmake -DCMAKE_INSTALL_PREFIX=$out/usr/ .";
 > +
-> +  buildPhase = "make";
->  
-> -  installPhase = "LUA_PATH=${lua} bjam --prefix=$out release install";
-> +  installPhase = "make install";
+> +    buildPhase = ''
+> +      runHook preBuild
+> +
+> +      substituteInPlace composer.json \
+> +        --replace '"config": {' '"config": { "autoloader-suffix": "Phpactor",' \
+> +        --replace '"name": "phpactor/phpactor",' '"name": "phpactor/phpactor", "version": "${version}",'
+> +      ${php.packages.composer}/bin/composer install --no-interaction --optimize-autoloader --no-dev --no-scripts
 
-Both those should also be done by cmake setup hook
+Shouldn't this be in nativeBuildInputs or would that break splicing?
