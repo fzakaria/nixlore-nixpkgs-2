@@ -1,15 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
-Date: Fri, 07 Apr 2023 12:33:24 +0000
-Message-ID: <225152.c1500249482@nixpkgs.nixlore.dev>
-In-Reply-To: <225152@nixpkgs.nixlore.dev>
-References: <225152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python3Packages.et=5Fxmlfile_1.0.1_=E2=86=92_1.?= =?utf-8?q?1.0?=
+Date: Fri, 07 Apr 2023 12:35:10 +0000
+Message-ID: <225154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500249482
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225154
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely will need https://github.com/NixOS/nixpkgs/pull/225148 . Also are you able to build without libiconv ?
+- Package name: et_xmlfile
+- Latest released version: 1.1.0
+
+- Current version on the unstable channel: 1.0.1
+- Current version on the stable/release channel: 1.0.1
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@symphorien
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225154
