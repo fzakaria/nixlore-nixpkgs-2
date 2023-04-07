@@ -1,30 +1,35 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubikey-manager-qt: set meta.mainProgram
-Date: Fri, 07 Apr 2023 21:45:09 +0000
-Message-ID: <225227.patch.266bbb12b427@nixpkgs.nixlore.dev>
-In-Reply-To: <225227@nixpkgs.nixlore.dev>
-References: <225227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] truvari: 2.1.1 -> 4.0.0
+Date: Fri, 07 Apr 2023 21:47:31 +0000
+Message-ID: <225098.rc1160982724@nixpkgs.nixlore.dev>
+In-Reply-To: <225098.patch.bcde2c154f46@nixpkgs.nixlore.dev>
+References: <225098@nixpkgs.nixlore.dev> <225098.patch.bcde2c154f46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225227/commits/266bbb12b427e7ed600a8beb71b179c126537af3
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225098#discussion_r1160982724
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubikey-manager-qt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
+> @@ -1,42 +1,69 @@
+> [...]
+> +, htslib
+>  }:
+>  
+> -python3Packages.buildPythonApplication rec {
+> +let
+> +  ssshtest = fetchFromGitHub {
+> +    owner = "ryanlayer";
+> +    repo = "ssshtest";
 
-diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-index bf7c724564ee..53270b5ff346 100644
---- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-@@ -80,6 +80,7 @@ mkDerivation rec {
-     homepage = "https://developers.yubico.com/yubikey-manager-qt/";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.cbley ];
-+    mainProgram = "ykman-gui";
-     platforms = platforms.linux;
-   };
- }
+what kind of owner / repo is this?
+
+The original repository seems to have been removed. I don't use this tool anymore, maybe we should just remove it?
+
+It seems to have moved here:
+
+https://github.com/ACEnglish/truvari
+
+but I can not confirm that.
