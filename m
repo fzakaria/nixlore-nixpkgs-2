@@ -1,40 +1,92 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] WIP phpactor: init at 2023.01.21
-Date: Fri, 07 Apr 2023 08:23:37 +0000
-Message-ID: <225129@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] phpactor: init at 2023.01.21
+Date: Fri, 07 Apr 2023 08:23:38 +0000
+Message-ID: <225129.patch.4827b0142bb6@nixpkgs.nixlore.dev>
+In-Reply-To: <225129@nixpkgs.nixlore.dev>
+References: <225129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225129/commits/4827b0142bb6cbafc1ae7730c72c0d5e4f6afc98
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is not meant to supersede the original one at #225054, it's just to test with a different fixed-output hash.
+Initialized as a fixed output derivation because composer needs to
+access the internet to download dependencies. I've tested the
+reproducibility of it following my steps here:
 
-###### Description of changes
+https://discourse.nixos.org/t/reproducibility-checking-with-new-cli-and-fixed-output-derivations/27053
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+composer2nix didn't work for this package and it seemed simpler to do this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225129
-base-commit: ea6a1aa7173eb62302f2890681c968234675be81
+ pkgs/development/tools/phpactor/default.nix | 47 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  1 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/phpactor/default.nix
+
+diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+new file mode 100644
+index 000000000000..3d51c592bf22
+--- /dev/null
++++ b/pkgs/development/tools/phpactor/default.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenvNoCC, fetchFromGitHub, php, composer }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "phpactor";
++  version = "2023.01.21";
++
++  src = fetchFromGitHub {
++    owner = "phpactor";
++    repo = "phpactor";
++    rev = version;
++    hash = "sha256-jWZgBEaffjQ5wCStSEe+eIi7BJt6XAQFEjmq5wvW5V8=";
++  };
++
++  buildInputs = [
++    composer
++    php
++  ];
++
++  buildPhase = ''
++    patchShebangs .
++    substituteInPlace composer.json \
++      --replace '"config": {' '"config": { "autoloader-suffix": "Phpactor",' \
++      --replace '"name": "phpactor/phpactor",' '"name": "phpactor/phpactor", "version": "${version}",'
++
++    composer dump-autoload --optimize --no-dev
++    composer install --no-interaction --optimize-autoloader --no-dev
++
++    mkdir -p $out/share/php/phpactor $out/bin
++    cp -r . $out/share/php/phpactor
++    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
++  '';
++
++  dontInstall = true;
++
++  outputHashMode = "recursive";
++  outputHashAlgo = "sha256";
++  outputHash = "sha256-Vf7tuzKekbWju0Tgef3MTAMi59dDxILV4A3DSRUORts=";
++
++  meta = with lib; {
++    description = "Mainly a PHP Language Server";
++    homepage = "https://github.com/phpactor/phpactor";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ryantm ];
++    platforms = platforms.unix;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 73a8cbffd9eb..0f4dcc513fb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16755,6 +16755,7 @@ with pkgs;
+   php80Extensions = recurseIntoAttrs php80.extensions;
+   php80Packages = recurseIntoAttrs php80.packages;
+ 
++  phpactor = callPackage ../development/tools/phpactor { composer = phpPackages.composer; };
+ 
+   picoc = callPackage ../development/interpreters/picoc { };
+ 
