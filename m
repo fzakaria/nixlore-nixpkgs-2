@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ModuleBuild and .FileBaseDir: fix cross-compilation WIP
-Date: Fri, 07 Apr 2023 22:31:33 +0000
-Message-ID: <222427.c1500697693@nixpkgs.nixlore.dev>
-In-Reply-To: <222427@nixpkgs.nixlore.dev>
-References: <222427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: 1.13.1 -> 2.0.0
+Date: Fri, 07 Apr 2023 22:55:13 +0000
+Message-ID: <222273.c1500707355@nixpkgs.nixlore.dev>
+In-Reply-To: <222273@nixpkgs.nixlore.dev>
+References: <222273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222427#issuecomment-1500697693
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222273#issuecomment-1500707355
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[No luck](https://logs.nix.ci/?key=nixos/nixpkgs.222427&attempt_id=607bf5fb-12dd-442b-8731-2e3b10a0f6e5)
+I suggest that we merge tomorrow. Even if we break rocm, we'll just get feedback faster and fix things. The release is not an issue since we can always backport
