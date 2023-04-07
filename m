@@ -1,49 +1,47 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gcc: never disableBootstrap for gfortran
-Date: Fri, 07 Apr 2023 20:59:07 +0000
-Message-ID: <225220.patch.f06ab170fae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cc-wrapper: deunify clang/gcc treatment of -isystem
+Date: Fri, 07 Apr 2023 20:59:08 +0000
+Message-ID: <225220.patch.de8ce81ff28d@nixpkgs.nixlore.dev>
 In-Reply-To: <225220@nixpkgs.nixlore.dev>
 References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220/commits/f06ab170fae68622dbfd254aac094fb13b0cfcaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220/commits/de8ce81ff28dea6298527043150218969ea47f9d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested by @trofi here:
+In https://github.com/NixOS/nixpkgs/pull/209870 I tried to unify the
+treatment of clang and gcc in cc-wrapper as much as possible.
+However it appears that I went too far.
 
-  https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500635687
-
-This should fix failures among packages which use gfortran:
+Clang requires -isystem flags in order to be able to find gcc's
+libstdc++.  Gcc does not need these flags.  If they are added,
+gfortran will get confused:
 
   https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
-  https://hydra.nixos.org/build/215195834
----
- pkgs/development/compilers/gcc/common/configure-flags.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-index eadc6967acfc..e0f7ccc7b59a 100644
---- a/pkgs/development/compilers/gcc/common/configure-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
-@@ -44,6 +44,9 @@ let
-   inherit (stdenv)
-     buildPlatform hostPlatform targetPlatform;
- 
-+  # See https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
-+  disableBootstrap' = disableBootstrap && !langFortran;
-+
-   crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
-   crossDarwin = targetPlatform != hostPlatform && targetPlatform.libc == "libSystem";
- 
-@@ -217,7 +220,7 @@ let
-     # TODO: aarch64-darwin has clang stdenv and its arch and cpu flag values are incompatible with gcc
-     ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) (import ../common/platform-flags.nix { inherit (stdenv)  targetPlatform; inherit lib; })
-     ++ lib.optionals (targetPlatform != hostPlatform) crossConfigureFlags
--    ++ lib.optional disableBootstrap "--disable-bootstrap"
-+    ++ lib.optional disableBootstrap' "--disable-bootstrap"
- 
-     # Platform-specific flags
-     ++ lib.optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}"
+This commit deunifies the chunk of code that adds the -isystem
+flags, and explains why this chunk applies only to clang.
+---
+ pkgs/build-support/cc-wrapper/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 597e8105fa1d..fdc1457cc469 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -407,7 +407,11 @@ stdenv.mkDerivation {
+       touch "$out/nix-support/libcxx-cxxflags"
+       touch "$out/nix-support/libcxx-ldflags"
+     ''
+-    + optionalString (libcxx == null && (useGccForLibs && gccForLibs.langCC or false)) ''
++    # Adding -isystem flags should be done only for clang; gcc
++    # already knows how to find its own libstdc++, and adding
++    # additional -isystem flags will confuse gfortran (see
++    # https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903)
++    + optionalString (libcxx == null && isClang && (useGccForLibs && gccForLibs.langCC or false)) ''
+       for dir in ${gccForLibs}${lib.optionalString (hostPlatform != targetPlatform) "/${targetPlatform.config}"}/include/c++/*; do
+         echo "-isystem $dir" >> $out/nix-support/libcxx-cxxflags
+       done
