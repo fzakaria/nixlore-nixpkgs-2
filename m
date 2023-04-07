@@ -1,29 +1,20 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: disable tests if cross
-Date: Fri, 07 Apr 2023 04:05:01 +0000
-Message-ID: <224903.rc1160419688@nixpkgs.nixlore.dev>
-In-Reply-To: <224903.patch.abab00a89c60@nixpkgs.nixlore.dev>
-References: <224903@nixpkgs.nixlore.dev> <224903.patch.abab00a89c60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girara: fix cross compilation
+Date: Fri, 07 Apr 2023 04:06:38 +0000
+Message-ID: <224901.rc1160420080@nixpkgs.nixlore.dev>
+In-Reply-To: <224901.patch.9600a18dc2d9@nixpkgs.nixlore.dev>
+References: <224901@nixpkgs.nixlore.dev> <224901.patch.9600a18dc2d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224903#discussion_r1160419688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224901#discussion_r1160420080
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-> @@ -15,28 +18,28 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-Dtests=enabled"
-> +    (lib.mesonEnable "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
->    ] ++ lib.optional (!stdenv.isLinux) "-Dseccomp=disabled";
->  
->    nativeBuildInputs = [
-> -    meson ninja pkg-config desktop-file-utils python3.pkgs.sphinx
-> -    gettext wrapGAppsHook libxml2 check appstream-glib
-> +    meson ninja pkg-config desktop-file-utils buildPackages.python3Packages.sphinx
+> diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+> @@ -1,4 +1,5 @@
+>  { lib, stdenv, fetchurl, meson, ninja, pkg-config, check, dbus, xvfb-run, glib, gtk, gettext, libiconv, json_c, libintl
+> +, python3Packages # for pkgconfig
 
-```suggestion
-    meson ninja pkg-config desktop-file-utils python3.pythonForBuild.sphinx
-```
+Unused
