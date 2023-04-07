@@ -1,27 +1,15 @@
-From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
-Date: Fri, 07 Apr 2023 13:22:23 +0000
-Message-ID: <214063.rc1160698051@nixpkgs.nixlore.dev>
-In-Reply-To: <214063.rc1158967922@nixpkgs.nixlore.dev>
-References: <214063@nixpkgs.nixlore.dev> <214063.rc1158967922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.x to 0.9.0
+Date: Fri, 07 Apr 2023 13:29:59 +0000
+Message-ID: <214231.c1500290500@nixpkgs.nixlore.dev>
+In-Reply-To: <214231@nixpkgs.nixlore.dev>
+References: <214231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#discussion_r1160698051
-X-GitHub-Login: michaelshmitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214231#issuecomment-1500290500
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/anuko-time-tracker.nix b/nixos/modules/services/web-apps/anuko-time-tracker.nix
-> @@ -0,0 +1,356 @@
-> [...]
-> +        default = "https://www.anuko.com/time-tracker/user-guide/index.htm";
-> +      };
-> +
-> +      email = {
-> +        sender = lib.mkOption {
-> +          type = lib.types.str;
-> +          description = lib.mdDoc "Default sender for mail.";
-> +          default = "Anuko Time Tracker <no-reply@timetracker.anuko.com>";
-
-Yeah, you're right, but same as above, these are [the upstream project's defaults](https://www.anuko.com/time-tracker/install-guide/mail.htm). Maybe I should revise this.
+dropping in favour of #225152
