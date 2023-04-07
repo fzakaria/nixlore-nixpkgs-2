@@ -1,15 +1,15 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "naggie" <naggie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_elmerfem:_9.0_=E2=86=92_unstable-2022-08-30?=
-Date: Tue, 04 Apr 2023 13:43:29 +0000
-Message-ID: <189014.closed.1680615809@nixpkgs.nixlore.dev>
-In-Reply-To: <189014@nixpkgs.nixlore.dev>
-References: <189014@nixpkgs.nixlore.dev>
+Subject: Re: libedgetpu: package and provide nixos module
+Date: Fri, 07 Apr 2023 07:26:58 +0000
+Message-ID: <188719.c1500021484@nixpkgs.nixlore.dev>
+In-Reply-To: <188719@nixpkgs.nixlore.dev>
+References: <188719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189014
-X-GitHub-Login: grindhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1500021484
+X-GitHub-Login: naggie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think closing this is very presumptuous. Could we please leave it open? There are lots of people with Corals (for frigate) and there are no indications that Google will stop making them, just supply issues.
