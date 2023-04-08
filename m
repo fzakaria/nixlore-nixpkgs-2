@@ -1,46 +1,44 @@
-From: "Et7f3" <cadeaudeelie@gmail.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.class_group_vdf: Bump MACOSX_DEPLOYMENT_TARGET to fix build
-Date: Sat, 08 Apr 2023 05:30:45 +0000
-Message-ID: <225260.patch.26214bb8887b@nixpkgs.nixlore.dev>
-In-Reply-To: <225260@nixpkgs.nixlore.dev>
-References: <225260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tenacity: unstable-2022-06-30 -> 1.3-beta2
+Date: Sat, 08 Apr 2023 05:48:02 +0000
+Message-ID: <225261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225260/commits/26214bb8887b44132615a5c4b634125301f3935d
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225261
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/class_group_vdf/default.nix            | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/class_group_vdf/default.nix b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
-index f59ad1448a9f..57f8023f79f1 100644
---- a/pkgs/development/ocaml-modules/class_group_vdf/default.nix
-+++ b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
-@@ -4,7 +4,7 @@
- , alcotest, bisect_ppx
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (rec {
-   pname = "class_group_vdf";
-   version = "0.0.4";
-   duneVersion = "3";
-@@ -43,8 +43,13 @@ buildDunePackage rec {
-   meta = {
-     description = "Verifiable Delay Functions bindings to Chia's VDF";
-     homepage = "https://gitlab.com/nomadic-labs/tezos";
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ulrikstrid ];
-   };
- }
-+# Darwin sdk on intel target 10.12 (2016) at the time of writing. It is likely that host will be at least 10.14 (2018). This fix allow it to build and run on 10.14 and build on 10.12 (but don't run).
-+// lib.optionalAttrs (lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.14" && stdenv.hostPlatform.isMacOS && stdenv.hostPlatform.isx86_64) {
-+  preHook = ''
-+    export MACOSX_DEPLOYMENT_TARGET=10.14
-+  '';
-+})
+The upstream maintainers have requested an update, as per https://github.com/NixOS/nixpkgs/issues/225176
+
+The changelog is on the upstream gitea: https://codeberg.org/tenacityteam/tenacity/releases
+
+This release also includes a change in upstream maintainership and hosting. I have dug into the details and can attest that yes, it's the same project (the history is interesting but beyond the scope of this PR).
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225261
+base-commit: 60a935583a17a60452b8c43a31a4ca75a8c017ae
