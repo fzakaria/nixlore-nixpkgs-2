@@ -1,23 +1,29 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] trivial-builders: replace writeReferencesToFile with writeClosure
-Date: Sat, 08 Apr 2023 06:03:37 +0000
-Message-ID: <178717.c1500801878@nixpkgs.nixlore.dev>
-In-Reply-To: <178717@nixpkgs.nixlore.dev>
-References: <178717@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 22:17:43 +0000
+Message-ID: <178717.rc1161164292@nixpkgs.nixlore.dev>
+In-Reply-To: <178717.rc1160293217@nixpkgs.nixlore.dev>
+References: <178717@nixpkgs.nixlore.dev> <178717.rc1160293217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#issuecomment-1500801878
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1161164292
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The equivalent of that is --cores.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -761,6 +761,36 @@ rec {
+> [...]
+>  
+> +  /**
+> +   * Write the references (i.e. the runtime dependencies in the Nix store) of the elements in `paths' to a file.
+> +   * The elements are sorted according to their hashes, and duplicated lines are removed.
+> +   */
+> +  writeMultipleReferencesToFile = paths: runCommand "runtime-deps-multiple" {
+> +    # Uniquely sort the input paths to reduce unnessesary rebuilds
+> +    referencesFiles = map writeReferencesToFile (lib.pipe (map toString paths) [ (builtins.sort builtins.lessThan) lib.unique ]);
 
-I just remembered that nix-build has --check, which is perhaps the
-easiest:
+Just implemented like that.
 
-    ❯ hyperfine --warmup 1 "nix-build --check -A hello '<nixpkgs>'"
-    Benchmark 1: nix-build --check -A hello '<nixpkgs>'
-    Time (mean ± σ):      9.452 s ±  0.094 s    [User: 0.117 s, System: 0.040 s]
-    Range (min … max):    9.324 s …  9.605 s    10 runs
+It's more simple and understandable, which is more important than the speed. It's lighter than most kind of compilation and file copying, so the speed doesn't really matter IMO. Nevertheless, it is likely to be faster than the bash associative array approach.
