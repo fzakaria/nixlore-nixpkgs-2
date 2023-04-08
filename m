@@ -1,15 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
-Date: Sat, 08 Apr 2023 21:27:11 +0000
-Message-ID: <225277.c1500980637@nixpkgs.nixlore.dev>
-In-Reply-To: <225277@nixpkgs.nixlore.dev>
-References: <225277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
+Date: Sat, 08 Apr 2023 21:38:25 +0000
+Message-ID: <225152.c1500982189@nixpkgs.nixlore.dev>
+In-Reply-To: <225152@nixpkgs.nixlore.dev>
+References: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500980637
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1500982189
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yashlala can you confirm no crash with all outputs scale set to 1? (`wlr-randr --output eDP-1 --scale 1` etc, or similar with `way-displays`)
+As the update of tree-sitter [has already been merged](https://github.com/NixOS/nixpkgs/pull/225148), I just removed the corresponding commit from this PR.
