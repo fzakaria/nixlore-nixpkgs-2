@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.100-preview.1.23115.2 -> 8.0.100-preview.2.23157.25
-Date: Sat, 08 Apr 2023 06:18:59 +0000
-Message-ID: <221427.c1500803924@nixpkgs.nixlore.dev>
-In-Reply-To: <221427@nixpkgs.nixlore.dev>
-References: <221427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browserpass: support cross compilation by only conditionally running tests
+Date: Sat, 08 Apr 2023 07:29:37 +0000
+Message-ID: <221310.r1376731968@nixpkgs.nixlore.dev>
+In-Reply-To: <221310@nixpkgs.nixlore.dev>
+References: <221310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221427#issuecomment-1500803924
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221310#pullrequestreview-1376731968
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2048
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
