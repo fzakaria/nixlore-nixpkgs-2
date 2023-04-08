@@ -1,20 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.ModuleBuild and .FileBaseDir: fix cross-compilation WIP
-Date: Sat, 08 Apr 2023 19:51:43 +0000
-Message-ID: <222427.c1500965566@nixpkgs.nixlore.dev>
-In-Reply-To: <222427@nixpkgs.nixlore.dev>
-References: <222427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add pointer to related nix option
+Date: Sat, 08 Apr 2023 23:30:28 +0000
+Message-ID: <222405.merged.1680996628@nixpkgs.nixlore.dev>
+In-Reply-To: <222405@nixpkgs.nixlore.dev>
+References: <222405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222427#issuecomment-1500965566
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222405
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The differences between perl and perl.mini in case of cross compilation are:
-
-1. Scrips in bin/ point to the wrong perl interpreter. These scripts will not run on the target.
-2. Target specific module directory is wrong. The directory name should be aarch64-linux/, but it is named x86_64-linux-thread-multi/.
-
-I will mark this PR as WIP as long we did not fix these issues.
+Merged into master as 842e8738cb1cb1b7f38bbbb5584f5e1468a13cbf.
