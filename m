@@ -1,15 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.76.2 -> 1.77.1
-Date: Sat, 08 Apr 2023 02:38:55 +0000
-Message-ID: <225228.c1500769134@nixpkgs.nixlore.dev>
-In-Reply-To: <225228@nixpkgs.nixlore.dev>
-References: <225228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_onlyoffice-bin_7.2.0_=E2=86=92_7.3.3?=
+Date: Sat, 08 Apr 2023 03:00:54 +0000
+Message-ID: <225249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225228#issuecomment-1500769134
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225249
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream (vscode) changelog: https://code.visualstudio.com/updates/v1_77
+- Package name: onlyoffice-bin
+- Latest released version: 7.3.3
+
+- Current version on the unstable channel: 7.2.0
+- Current version on the stable/release channel: 7.2.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@nh2
+@GTrunSec
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225249
