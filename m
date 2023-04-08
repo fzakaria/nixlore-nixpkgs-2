@@ -1,36 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: Make services.resolved discoverable via "systemd-resolved" search
-Date: Sat, 08 Apr 2023 17:15:03 +0000
-Message-ID: <225315.patch.bcd2d49d8512@nixpkgs.nixlore.dev>
-In-Reply-To: <225315@nixpkgs.nixlore.dev>
-References: <225315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.20.7 -> 0.20.8
+Date: Sat, 08 Apr 2023 17:19:43 +0000
+Message-ID: <225148.c1500937785@nixpkgs.nixlore.dev>
+In-Reply-To: <225148@nixpkgs.nixlore.dev>
+References: <225148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225315/commits/bcd2d49d8512a8530def8fe999d6183e0fff3f09
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225148#issuecomment-1500937785
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This query yielded no results on search.nixos.org.
-I don't think I can make all options magically appear, but you can
-the other options by reading the text.
----
- nixos/modules/system/boot/resolved.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 0ab2a875975d..4e7201833db6 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -16,7 +16,9 @@ in
-       default = false;
-       type = types.bool;
-       description = lib.mdDoc ''
--        Whether to enable the systemd DNS resolver daemon.
-+        Whether to enable the systemd DNS resolver daemon, `systemd-resolved`.
-+
-+        Search for `services.resolved` to see all options.
-       '';
-     };
- 
+nxipkgs-review looks broken for me, it builds 1300 packages (mostly vim plugins) than shows up with an internal error. Plugins  build fine, neovim and emacs too so merging this since it's a neovim 0.9 blocker.
