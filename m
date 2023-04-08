@@ -1,27 +1,27 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sweet-nova: init at unstable-2023-04-02
-Date: Sat, 08 Apr 2023 15:40:22 +0000
-Message-ID: <225161.rc1161126267@nixpkgs.nixlore.dev>
-In-Reply-To: <225161.rc1161125754@nixpkgs.nixlore.dev>
-References: <225161@nixpkgs.nixlore.dev> <225161.rc1161125754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipu6 hardware module
+Date: Sat, 08 Apr 2023 15:40:33 +0000
+Message-ID: <225292.rc1161126297@nixpkgs.nixlore.dev>
+In-Reply-To: <225292.rc1161123198@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev> <225292.rc1161123198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225161#discussion_r1161126267
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292#discussion_r1161126297
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/sweet-nova/default.nix b/pkgs/data/themes/sweet-nova/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    install -d $out/share
-> +    cp -r Kvantum $out/share
-> +    cp -r aurorae $out/share
-> +    cp -r color-schemes $out/share
-> +    cp -r icons $out/share
-> +    cp -r konsole $out/share
-> +    cp -r plasma $out/share
-> +    cp -r sddm $out/share
+> +
+> +    enable = mkEnableOption (lib.mdDoc "ipu6 kernel module");
+> +
+> +    platform = mkOption {
+> +      default = "ipu6";
+> +      type = types.enum [ "ipu6" "ipu6ep" ];
+> +      description = lib.mdDoc ''
+> +        Set platform to enable kernel module for.
 
-It has to be `$out/share/`, but yeah, thats a lot shorter.
+done
