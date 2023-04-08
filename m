@@ -1,17 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yashlala" <yashlala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: gross hack for staging-next to fix scipy **revert this when merging staging-next to staging**
-Date: Sat, 08 Apr 2023 19:29:55 +0000
-Message-ID: <225273.c1500961697@nixpkgs.nixlore.dev>
-In-Reply-To: <225273@nixpkgs.nixlore.dev>
-References: <225273@nixpkgs.nixlore.dev>
+Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
+Date: Sat, 08 Apr 2023 19:31:49 +0000
+Message-ID: <225277.c1500962037@nixpkgs.nixlore.dev>
+In-Reply-To: <225277@nixpkgs.nixlore.dev>
+References: <225277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225273#issuecomment-1500961697
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500962037
+X-GitHub-Login: yashlala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we won't need this more complex temporary hack (i.e. do this smaller amount of rebuilds).
+@edrex It's similar.
 
-Meaning that you intend to merge https://github.com/NixOS/nixpkgs/pull/225220 and revert 46f29d4bd6305a9f7c743d3f9022a8d5f6d3cb12?
+Test command: `chromium --user-data-dir=$(mktemp -d)`
+
+Output: 
+
+```
+[15233:15233:0408/122327.921960:ERROR:wayland_event_watcher.cc(38)] libwayland: xdg_wm_base@15: error 4: wrong configure serial: 13347
+
+[0408/122327.930374:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+[1]    15233 trace trap (core dumped)  chromium --user-data-dir=$(mktemp -d)
+```
+
+I've added package version numbers and log output to the Gist now.
