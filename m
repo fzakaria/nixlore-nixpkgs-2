@@ -1,12 +1,12 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] implement https://github.com/NixOS/nixpkgs/pull/225276#discussion_r1166083676
-Date: Sat, 08 Apr 2023 08:44:42 +0000
-Message-ID: <225276.patch.d9e11f91d6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] implement recommendations from https://github.com/NixOS/nixpkgs/pull/225276#discussion_r1166078941
+Date: Sat, 08 Apr 2023 08:44:43 +0000
+Message-ID: <225276.patch.2b6de0562a44@nixpkgs.nixlore.dev>
 In-Reply-To: <225276@nixpkgs.nixlore.dev>
 References: <225276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225276/commits/d9e11f91d6b760c6ceebe06fc47a80c42bdd89fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225276/commits/2b6de0562a4499a053e212ae062c10de96d4854c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index a50a1edb10c7..986c25b94695 100644
+index 986c25b94695..48b6efcc35da 100644
 --- a/doc/stdenv/meta.chapter.md
 +++ b/doc/stdenv/meta.chapter.md
-@@ -98,10 +98,10 @@ meta.platforms = lib.platforms.all;
- meta.badPlatforms = [ lib.systems.inspect.patterns.isStatic ];
- ```
+@@ -88,8 +88,8 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
  
--The `lib.meta.availableOn` function can be used to test whether or not a package is available (i.e. buildable) on a given platform.
-+The [`lib.meta.availableOn`](https://github.com/NixOS/nixpkgs/blob/b03ac42b0734da3e7be9bf8d94433a5195734b19/lib/meta.nix#L95-L106) function can be used to test whether or not a package is available (i.e. buildable) on a given platform.
- Some packages use this to automatically detect the maximum set of features with which they can be built.
--For example, `systemd` requires dynamic linking, and has a `meta.badPlatforms` setting similar to the one above.
--Packages which can be built with or without `systemd` support will use `lib.meta.availableOn` to detect whether or not `systemd` is available on the `hostPlatform` for which they are being built; if it is not available (e.g. due to a statically-linked host platform like `pkgsStatic`) this support will be disabled by default.
-+For example, `systemd` [requires dynamic linking](https://github.com/systemd/systemd/issues/20600#issuecomment-912338965), and [has a `meta.badPlatforms` setting](https://github.com/NixOS/nixpkgs/blob/b03ac42b0734da3e7be9bf8d94433a5195734b19/pkgs/os-specific/linux/systemd/default.nix#L752) similar to the one above.
-+Packages which can be built with or without `systemd` support will use `lib.meta.availableOn` to detect whether or not `systemd` is available on the [`hostPlatform`](#ssec-cross-platform-parameters) for which they are being built; if it is not available (e.g. due to a statically-linked host platform like `pkgsStatic`) this support will be disabled by default.
+ ### `badPlatforms` {#var-meta-badPlatforms}
  
- ### `tests` {#var-meta-tests}
+-The list of Nix platform types on which the package is known not to be buildable.
+-Hydra will never create prebuilt binaries for these platform types, even if they are in `meta.platforms`.
++The list of Nix [platform types](https://github.com/NixOS/nixpkgs/blob/b03ac42b0734da3e7be9bf8d94433a5195734b19/lib/meta.nix#L75-L81) on which the package is known not to be buildable.
++Hydra will never create prebuilt binaries for these platform types, even if they are in [`meta.platforms`](#var-meta-platforms).
+ In general it is preferable to set `meta.platforms = lib.platforms.all` and then exclude any platforms on which the package is known not to build.
+ For example, a package which requires dynamic linking and cannot be linked statically could use this:
  
+@@ -190,7 +190,7 @@ To be effective, it must be presented directly to an evaluation process that han
+ 
+ ### `hydraPlatforms` {#var-meta-hydraPlatforms}
+ 
+-The list of Nix platform types for which the Hydra instance at `hydra.nixos.org` will build the package. (Hydra is the Nix-based continuous build system.) It defaults to the value of `meta.platforms`. Thus, the only reason to set `meta.hydraPlatforms` is if you want `hydra.nixos.org` to build the package on a subset of `meta.platforms`, or not at all, e.g.
++The list of Nix platform types for which the [Hydra](https://github.com/nixos/hydra) [instance at `hydra.nixos.org`](https://nixos.org/hydra) will build the package. (Hydra is the Nix-based continuous build system.) It defaults to the value of `meta.platforms`. Thus, the only reason to set `meta.hydraPlatforms` is if you want `hydra.nixos.org` to build the package on a subset of `meta.platforms`, or not at all, e.g.
+ 
+ ```nix
+ meta.platforms = lib.platforms.linux;
