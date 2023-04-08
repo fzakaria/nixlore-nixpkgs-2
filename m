@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx-intl init at 2.1.0 and transifex-cli: init at 1.6.7
-Date: Sat, 08 Apr 2023 17:32:16 +0000
-Message-ID: <225312.rc1161137960@nixpkgs.nixlore.dev>
-In-Reply-To: <225312.patch.e9e20777cff7@nixpkgs.nixlore.dev>
-References: <225312@nixpkgs.nixlore.dev> <225312.patch.e9e20777cff7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwtk-sdl2: init at unstable-2023-02-28
+Date: Sat, 08 Apr 2023 17:32:17 +0000
+Message-ID: <225162.merged.1680975137@nixpkgs.nixlore.dev>
+In-Reply-To: <225162@nixpkgs.nixlore.dev>
+References: <225162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225312#discussion_r1161137960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225162
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-intl/default.nix b/pkgs/development/python-modules/sphinx-intl/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    babel
-> +    click
-> +    setuptools
-> +    sphinx
-> +  ];
-> +
-> +  checkInputs = [
-
-```suggestion
-  nativeCheckInputs = [
-```
+Merged into master as 7f3f7ec38154b9f4eb551a67bfe4214db43d4200.
