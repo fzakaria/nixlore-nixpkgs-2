@@ -1,27 +1,24 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
-Date: Sat, 08 Apr 2023 21:58:03 +0000
-Message-ID: <225226.rc1161162827@nixpkgs.nixlore.dev>
-In-Reply-To: <225226.rc1161102739@nixpkgs.nixlore.dev>
-References: <225226@nixpkgs.nixlore.dev> <225226.rc1161102739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail-riscv-rv32,sail-riscv-rv64: fix build on darwin
+Date: Sat, 08 Apr 2023 21:58:23 +0000
+Message-ID: <225346.rc1161162848@nixpkgs.nixlore.dev>
+In-Reply-To: <225346.patch.07c7ec4d1a3d@nixpkgs.nixlore.dev>
+References: <225346@nixpkgs.nixlore.dev> <225346.patch.07c7ec4d1a3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#discussion_r1161162827
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225346#discussion_r1161162848
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/w1thermsensor/default.nix b/pkgs/development/python-modules/w1thermsensor/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytest-mock
-> +    pytest-asyncio
-> +  ] ++ lib.optionals (pythonOlder "3.11") [
-> +    tomli
-> +    # Tests for 2.0.0 currently fail on python3.11
-> +    # https://github.com/timofurrer/w1thermsensor/issues/116
+> diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
+> @@ -24,14 +25,23 @@ stdenv.mkDerivation rec {
+>    buildInputs = with ocamlPackages; [ zlib linksem ];
+>    strictDeps = true;
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/riscv/sail-riscv/pull/250/commits/8bd37c484b83a8ce89c8bb7a001b8ae34dc4d77f.patch";
 
-If I do that, I would lose the import test on 3.11, no? It seems preferable to me to keep that, since it's still passing.
+Does this patch handle aarch64-darwin ?
