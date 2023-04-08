@@ -1,73 +1,40 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "ivanmoreau" <ivanmoreau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] factorio-experimental: 1.1.80 -> 1.1.81
-Date: Sat, 08 Apr 2023 04:56:44 +0000
-Message-ID: <225257.patch.05a5046b445e@nixpkgs.nixlore.dev>
-In-Reply-To: <225257@nixpkgs.nixlore.dev>
-References: <225257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] infisical: init at 0.3.7
+Date: Sat, 08 Apr 2023 05:05:13 +0000
+Message-ID: <225258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225257/commits/05a5046b445e19afa54a0b920f535dfad31eff9e
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258
+X-GitHub-Login: ivanmoreau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 0eaf6b8e779e..b68634b80bc3 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.80.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.81.tar.xz",
-         "needsAuth": true,
--        "sha256": "084j0vb3xp57c0i01jqfxnp8ky6c9rid5yx96l8jqg51071wai6g",
-+        "sha256": "0a8wql8lqlf7jd2bgsgqvkl62jz4gym03iwccif4xc5y1f8sqh32",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.80/alpha/linux64",
--        "version": "1.1.80"
-+        "url": "https://factorio.com/get-download/1.1.81/alpha/linux64",
-+        "version": "1.1.81"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.1.80.tar.xz",
-@@ -20,12 +20,12 @@
-     },
-     "demo": {
-       "experimental": {
--        "name": "factorio_demo_x64-1.1.78.tar.xz",
-+        "name": "factorio_demo_x64-1.1.81.tar.xz",
-         "needsAuth": false,
--        "sha256": "0q3jymggrxvh32kb0gxqx7py536r6kb1vxvjh96zl8pk6zy3l0s9",
-+        "sha256": "1rj6bcir4jjs23yh07w64rygf67xkpsvgi6byxmrhcv5pi1vavgj",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.78/demo/linux64",
--        "version": "1.1.78"
-+        "url": "https://factorio.com/get-download/1.1.81/demo/linux64",
-+        "version": "1.1.81"
-       },
-       "stable": {
-         "name": "factorio_demo_x64-1.1.76.tar.xz",
-@@ -38,12 +38,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.80.tar.xz",
-+        "name": "factorio_headless_x64-1.1.81.tar.xz",
-         "needsAuth": false,
--        "sha256": "0db6g50gwcq2lwlgagc7in12wag6siwcldlq367x2h0d2q0rxj36",
-+        "sha256": "1ibz80bc45lasmy46657awq002gs93nzgirli7zrwcdps50d7vbl",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.80/headless/linux64",
--        "version": "1.1.80"
-+        "url": "https://factorio.com/get-download/1.1.81/headless/linux64",
-+        "version": "1.1.81"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.1.80.tar.xz",
+Adds a new package, Infisical, an Open Source, End-to-End encrypted platform that enables secure syncing of env secrets and configs across teams, devices, and infrastructure.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225258
+base-commit: c2902c0f032c6b2123d09731f6406540ccc64475
