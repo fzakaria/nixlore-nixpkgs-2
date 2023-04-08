@@ -1,19 +1,17 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "bayazidbh" <bayazidbh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monica: init at 4.0.0 & nixos-module
-Date: Sat, 08 Apr 2023 13:49:20 +0000
-Message-ID: <224212.c1500895898@nixpkgs.nixlore.dev>
-In-Reply-To: <224212@nixpkgs.nixlore.dev>
-References: <224212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: fix build with libxcrypt and use autoPatchelfHook
+Date: Sat, 08 Apr 2023 14:55:38 +0000
+Message-ID: <224539.c1500907470@nixpkgs.nixlore.dev>
+In-Reply-To: <224539@nixpkgs.nixlore.dev>
+References: <224539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224212#issuecomment-1500895898
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224539#issuecomment-1500907470
+X-GitHub-Login: bayazidbh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm really not sure how to handle the data directory. @rembo10 used symlinks, but that will not work with the sandbox It looks like Laravel apps really want to use the app directory as the storage directory
-> 
-> Do we have a way to handle that in NixOS? Or should i open an upstream issue? For example, in Nextcloud, we [use an environment variable](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix#L52) to change the config directory, but Monica does not appear to provide an equivalent feature
+Was about to open an issue before I found this PR.
 
-So, I did try building in the sandbox, and it seems to work? So that's a non-issue
+For anyone having this issue, currently you can also install [libxcrypt-legacy](https://search.nixos.org/packages?channel=unstable&show=libxcrypt-legacy&from=0&size=50&sort=relevance&type=packages&query=libxcrypt) from the unstable branch and run resilio `LD_PRELOAD=$HOME/.nix-profile/lib/libcrypt.so.1 rslsync`.
