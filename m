@@ -1,28 +1,18 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Fri, 07 Apr 2023 20:53:15 +0000
-Message-ID: <209870.c1500635687@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 05:29:39 +0000
+Message-ID: <209870.c1500796833@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500635687
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500796833
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a hack I tried to drop `--disable-bootstrap` alone locally on `gfortran` and it seems to be enough to pull `libstdc++.so` back:
+> I see a regression that complains about libstdc++. Perhaps it's related? Any quick ideas? https://hydra.nixos.org/build/215195834
 
-```diff
---- a/pkgs/development/compilers/gcc/13/default.nix
-+++ b/pkgs/development/compilers/gcc/13/default.nix
-@@ -65,7 +65,7 @@ with builtins;
- let majorVersion = "13";
-     version = "${majorVersion}.0.0";
-     snapDate = "20230402";
--    disableBootstrap = true;
-+    disableBootstrap = true && !langFortran;
-
-     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
-```
+Fix is
+- https://github.com/NixOS/nixpkgs/pull/225220
