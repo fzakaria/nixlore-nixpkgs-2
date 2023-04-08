@@ -1,38 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fzf: add ohMyZsh integration
-Date: Sat, 08 Apr 2023 21:00:25 +0000
-Message-ID: <225341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fzf: add ohMyZsh integration
+Date: Sat, 08 Apr 2023 21:00:26 +0000
+Message-ID: <225341.patch.3c76624c7037@nixpkgs.nixlore.dev>
+In-Reply-To: <225341@nixpkgs.nixlore.dev>
+References: <225341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225341/commits/3c76624c7037a3bbc4c0f49366143067fac864a3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225341
-base-commit: f63ba61e63789ee3547a6b50c2720febcb5e72e2
+ nixos/modules/programs/fzf.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
+index eda4eacde4ac..4442d88941c6 100644
+--- a/nixos/modules/programs/fzf.nix
++++ b/nixos/modules/programs/fzf.nix
+@@ -1,8 +1,9 @@
+-{pkgs, config, lib, ...}:
++{ pkgs, config, lib, ... }:
+ with lib;
+ let
+   cfg = config.programs.fzf;
+-in {
++in
++{
+   options = {
+     programs.fzf = {
+       fuzzyCompletion = mkEnableOption (mdDoc "fuzzy completion with fzf");
+@@ -11,17 +12,21 @@ in {
+   };
+   config = {
+     environment.systemPackages = optional (cfg.keybindings || cfg.fuzzyCompletion) pkgs.fzf;
++
+     programs.bash.interactiveShellInit = optionalString cfg.fuzzyCompletion ''
+       source ${pkgs.fzf}/share/fzf/completion.bash
+     '' + optionalString cfg.keybindings ''
+       source ${pkgs.fzf}/share/fzf/key-bindings.bash
+     '';
+ 
+-    programs.zsh.interactiveShellInit = optionalString cfg.fuzzyCompletion ''
+-      source ${pkgs.fzf}/share/fzf/completion.zsh
+-    '' + optionalString cfg.keybindings ''
+-      source ${pkgs.fzf}/share/fzf/key-bindings.zsh
+-    '';
++    programs.zsh.interactiveShellInit = optionalString (!config.programs.zsh.ohMyZsh.enable)
++      (optionalString cfg.fuzzyCompletion ''
++        source ${pkgs.fzf}/share/fzf/completion.zsh
++      '' + optionalString cfg.keybindings ''
++        source ${pkgs.fzf}/share/fzf/key-bindings.zsh
++      '');
++
++    programs.zsh.ohMyZsh.plugins = optional (cfg.keybindings || cfg.fuzzyCompletion) [ "fzf" ];
+   };
+   meta.maintainers = with maintainers; [ laalsaas ];
+ }
