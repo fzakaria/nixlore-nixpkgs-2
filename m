@@ -1,27 +1,28 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sweet-nova: init at unstable-2023-04-02
-Date: Sat, 08 Apr 2023 19:37:38 +0000
-Message-ID: <225161.rc1161149719@nixpkgs.nixlore.dev>
-In-Reply-To: <225161.rc1161133131@nixpkgs.nixlore.dev>
-References: <225161@nixpkgs.nixlore.dev> <225161.rc1161133131@nixpkgs.nixlore.dev>
+Subject: Package request: amdgpu_top - rusty amd gpu util monitor
+Date: Sat, 08 Apr 2023 19:38:48 +0000
+Message-ID: <225331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225161#discussion_r1161149719
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225331
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/sweet-nova/default.nix b/pkgs/data/themes/sweet-nova/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    mv cursors icons
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -d $out/share
-> +    cp -r Kvantum aurorae color-schemes icons konsole plasma sddm $out/share
+**Project description**
 
-Update: I tried building it this way, which makes every piece of the theme unaccessible for KDE Plasma as I assumed earlier.
+>amdgpu_top is tool that display AMD GPU utilization, like [umr](https://gitlab.freedesktop.org/tomstdenis/umr/) or [clbr/radeontop](https://github.com/clbr/radeontop).
+The tool displays information gathered from performance counters (GRBM, GRBM2, CP_STAT), sensors, fdinfo, and AMDGPU driver.
+
+Presumably it wouldn't depend on `cudatoolkit` as `nvtop` does, and it's written in that one language. :lobster: 
+
+**Metadata**
+
+* homepage URL: https://github.com/Umio-Yasuno/amdgpu_top
+* source URL: https://github.com/Umio-Yasuno/amdgpu_top
+* license: **mit**
+* platforms:  **linux**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225331
