@@ -1,25 +1,28 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: unstable-2022-06-30 -> 1.3-beta2
-Date: Sat, 08 Apr 2023 19:11:00 +0000
-Message-ID: <225261.r1376794754@nixpkgs.nixlore.dev>
-In-Reply-To: <225261@nixpkgs.nixlore.dev>
-References: <225261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipu6 hardware module
+Date: Sat, 08 Apr 2023 19:12:02 +0000
+Message-ID: <225292.c1500958660@nixpkgs.nixlore.dev>
+In-Reply-To: <225292@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225261#pullrequestreview-1376794754
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292#issuecomment-1500958660
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+ok i got it.
+the creation of multiple `v4l2loopback` devices turned out to be a little more complicated.
+the outcome now is nice tho: devices get dynamically created and destroyed during runtime.
 
-Looks pretty good I think :)
-Compiles and runs on `x86_64-linux`
-
-And I feel like updating to a beta/pre-release makes sense in this case.
- 
-Just one thing:
-From https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
-
-> The `version` attribute *must* start with a digit e.g`"0.3.1rc2".
+you can add a test instance like this:
+```nix
+{ ... }: {
+  services.v4l2-relayd.instances.test = {
+    enable = true;
+    cardLabel = "TEST";
+    input.pipeline = "videotestsrc";
+  };
+}
+```
