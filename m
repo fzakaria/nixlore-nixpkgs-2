@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stepech" <stepech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-mozc: wrapQtApp for mozc_tool
-Date: Fri, 07 Apr 2023 22:17:58 +0000
-Message-ID: <224077.c1500691798@nixpkgs.nixlore.dev>
-In-Reply-To: <224077@nixpkgs.nixlore.dev>
-References: <224077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: Update IDEs
+Date: Sat, 08 Apr 2023 00:24:52 +0000
+Message-ID: <224528.c1500740019@nixpkgs.nixlore.dev>
+In-Reply-To: <224528@nixpkgs.nixlore.dev>
+References: <224528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224077#issuecomment-1500691798
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224528#issuecomment-1500740019
+X-GitHub-Login: stepech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #225232
+clion works without issue on nixos `x86_64-linux`
