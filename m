@@ -1,19 +1,29 @@
 From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clash-meta: 1.14.2 -> 1.14.3
-Date: Sat, 08 Apr 2023 12:04:41 +0000
-Message-ID: <224302.c1500877602@nixpkgs.nixlore.dev>
-In-Reply-To: <224302@nixpkgs.nixlore.dev>
-References: <224302@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 12:13:27 +0000
+Message-ID: <224302.rc1161105102@nixpkgs.nixlore.dev>
+In-Reply-To: <224302.patch.502b08d315e6@nixpkgs.nixlore.dev>
+References: <224302@nixpkgs.nixlore.dev> <224302.patch.502b08d315e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224302#issuecomment-1500877602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224302#discussion_r1161105102
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
+> @@ -1,19 +1,20 @@
+> [...]
+> +  version = "1.14.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "MetaCubeX";
+>      repo = "Clash.Meta";
+>      rev = "v${version}";
+> -    sha256 = "sha256-sn+0TNXCK4af4zfkf09hLsFkuvkcyjhwh35kKo993FQ=";
+> +    sha256 = "sha256-FGmUzv9Ae2dn6vqlAXcpM5xs1K8P4tGn5tchl7N2rqg=";
 
-  1 package built:
-
-- clash-meta
+```suggestion
+    hash = if stdenv.isDarwin then "sha256-WYmt0eJvY/+RXoraJINNuZDH5jtbmfuVBXF1cKBI6PU=" else "sha256-FGmUzv9Ae2dn6vqlAXcpM5xs1K8P4tGn5tchl7N2rqg=";
+```
