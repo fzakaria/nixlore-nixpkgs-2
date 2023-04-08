@@ -1,15 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreswan fixes
-Date: Fri, 07 Apr 2023 18:32:56 +0000
-Message-ID: <219580.merged.1680892376@nixpkgs.nixlore.dev>
-In-Reply-To: <219580@nixpkgs.nixlore.dev>
-References: <219580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Sat, 08 Apr 2023 23:16:28 +0000
+Message-ID: <219815.rc1161168669@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.patch.53feaedd8b56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219580
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1161168669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c3a8a4219015dd2a2c86600752041115aa2d94.
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +    "test_reader"
+> +  ];
+> +
+> +  nativeBuildInputs = [ ninja which ]
+> +    ++ lib.optionals cudaSupport [ cuda-native-redist ];
+> +
+> +
+> +  buildInputs = [ torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
+
+```suggestion
+
+  buildInputs = [ torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
+```
