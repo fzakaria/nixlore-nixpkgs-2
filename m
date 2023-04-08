@@ -1,62 +1,41 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freerdp: add wayland-scanner to nativeBuildInputs
-Date: Sat, 08 Apr 2023 21:09:25 +0000
-Message-ID: <225342.patch.c0bbacf13894@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freerdp: disable man pages if cross compiling
+Date: Sat, 08 Apr 2023 21:09:26 +0000
+Message-ID: <225342.patch.c1f183800f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <225342@nixpkgs.nixlore.dev>
 References: <225342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225342/commits/c0bbacf13894b6326d09c25bd602107dda298535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225342/commits/c1f183800f1d5107f85d01987c36910990fe588a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We must also pass `-DWAYLAND_SCANNER=` explicitly, because freerdp
-attempts to use the `hostPlatform`'s wayland-scanner (which it
-presumably is locating via the `wayland` in `buildInputs`)
+The manpage generator attempts to execute `hostPlatform` binaries.
 ---
- pkgs/applications/networking/remote/freerdp/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/remote/freerdp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-index dd1842e7d477..577c637dab6b 100644
+index 577c637dab6b..f586f4f3e9e9 100644
 --- a/pkgs/applications/networking/remote/freerdp/default.nix
 +++ b/pkgs/applications/networking/remote/freerdp/default.nix
-@@ -28,6 +28,7 @@
- , libxkbcommon
- , libxkbfile
- , wayland
-+, wayland-scanner
- , gstreamer
- , gst-plugins-base
- , gst-plugins-good
-@@ -48,6 +49,8 @@
- , Cocoa
+@@ -50,6 +50,9 @@
  , CoreMedia
  , withUnfree ? false
+ 
++# tries to compile and run generate_argument_docbook.c
++, withManPages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform
 +
-+, buildPackages
+ , buildPackages
  }:
  
- let
-@@ -149,7 +152,10 @@ stdenv.mkDerivation rec {
-     faac
-   ];
- 
--  nativeBuildInputs = [ cmake libxslt docbook-xsl-nons pkg-config ];
-+  nativeBuildInputs = [
-+    cmake libxslt docbook-xsl-nons pkg-config
-+    wayland-scanner
-+  ];
- 
-   doCheck = true;
- 
-@@ -158,6 +164,7 @@ stdenv.mkDerivation rec {
-     "-Wno-dev"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DDOCBOOKXSL_DIR=${docbook-xsl-nons}/xml/xsl/docbook"
-+    "-DWAYLAND_SCANNER=${buildPackages.wayland-scanner}/bin/wayland-scanner"
-   ]
-   ++ lib.mapAttrsToList (k: v: "-D${k}=${cmFlag v}") {
-     BUILD_TESTING = false; # false is recommended by upstream
+@@ -175,6 +178,7 @@ stdenv.mkDerivation rec {
+     WITH_JPEG = (libjpeg_turbo != null);
+     WITH_OPENH264 = (openh264 != null);
+     WITH_OSS = false;
++    WITH_MANPAGES = withManPages;
+     WITH_PCSC = (pcsclite != null);
+     WITH_PULSE = (libpulseaudio != null);
+     WITH_SERVER = buildServer;
