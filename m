@@ -1,17 +1,27 @@
-From: "yashlala" <yashlala@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
-Date: Sat, 08 Apr 2023 19:04:12 +0000
-Message-ID: <225277.c1500957097@nixpkgs.nixlore.dev>
-In-Reply-To: <225277@nixpkgs.nixlore.dev>
-References: <225277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.0
+Date: Sat, 08 Apr 2023 19:04:58 +0000
+Message-ID: <225326.rc1161146770@nixpkgs.nixlore.dev>
+In-Reply-To: <225326.patch.b11b116dce78@nixpkgs.nixlore.dev>
+References: <225326@nixpkgs.nixlore.dev> <225326.patch.b11b116dce78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500957097
-X-GitHub-Login: yashlala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225326#discussion_r1161146770
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the issue you filed upstream. I'm having the same issue on Arch Linux, with the same chromium versions, on an Intel gen7 CPU+GPU. I also couldn't reproduce this with the latest official chromium build. 
+> diff --git a/pkgs/applications/system/asusctl/default.nix b/pkgs/applications/system/asusctl/default.nix
+> @@ -13,32 +13,30 @@
+> [...]
+>      rev = version;
+> -    hash = "sha256-6AitRpyLIq5by9/rXdIC8AChMVKZmR1Eo5GTo+DtGhc=";
+> +    hash = "sha256-QXRUi/CiJTG04Kv/p3PWVloPIguLyfFQoiY6tCQIF/M=";
+>    };
+>  
+>    cargoLock = {
+> -    lockFile = ./Cargo.lock;
+> +    lockFile = "${src}/Cargo.lock";
 
-I recognize this is the NixOS bug tracker; just thought I'd provide the [backtraces and about:gpu](https://gist.github.com/yashlala/ba6654c6c6144e92c2577abc13dac754) on my end, in case the issues are related.
+That's IFD.
