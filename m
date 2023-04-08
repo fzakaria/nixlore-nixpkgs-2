@@ -1,40 +1,75 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "Cody Hiar" <cody@hiar.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.sphinx-intl init at 2.1.0 and transifex-cli: init at 1.6.7
-Date: Sat, 08 Apr 2023 16:14:36 +0000
-Message-ID: <225312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] transifex-cli: init at 1.6.7
+Date: Sat, 08 Apr 2023 16:14:37 +0000
+Message-ID: <225312.patch.9bc44ccfd766@nixpkgs.nixlore.dev>
+In-Reply-To: <225312@nixpkgs.nixlore.dev>
+References: <225312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225312/commits/9bc44ccfd766f56f34932c083578432f6a4cc519
 X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR packages up `sphinx-intl`. To get the tests passing I also had to package up `transifex-cli`. This is for packaging request #223863
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225312
-base-commit: c217fb605fca88042ff80af3f666521de7a8003e
+ .../misc/transifex-cli/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/transifex-cli/default.nix
+
+diff --git a/pkgs/applications/misc/transifex-cli/default.nix b/pkgs/applications/misc/transifex-cli/default.nix
+new file mode 100644
+index 000000000000..63372498136d
+--- /dev/null
++++ b/pkgs/applications/misc/transifex-cli/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "transifex-cli";
++  version = "1.6.7";
++
++  src = fetchFromGitHub {
++    owner = "transifex";
++    repo = "cli";
++    rev = "v${version}";
++    sha256 = "sha256-5166P44HSRKQ0pCh1BCPd1ZUryh/IBDumcnLYA+CSBY=";
++  };
++
++  vendorSha256 = "sha256-rcimaHr3fFeHSjZXw1w23cKISCT+9t8SgtPnY/uYGAU=";
++
++  ldflags = [
++    "-s" "-w" "-X 'github.com/transifex/cli/internal/txlib.Version=${version}'"
++  ];
++
++  postInstall = ''
++    mv $out/bin/cli $out/bin/tx
++  '';
++
++  # Tests contain network calls
++  doCheck = false;
++
++  meta = with lib; {
++    description = "The Transifex command-line client";
++    homepage = "https://github.com/transifex/transifex-cli";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ thornycrackers ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c1f44d0b9895..87434fb87722 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12979,6 +12979,8 @@ with pkgs;
+ 
+   transifex-client = python39.pkgs.callPackage ../tools/text/transifex-client { };
+ 
++  transifex-cli = callPackage ../applications/misc/transifex-cli { };
++
+   translate-shell = callPackage ../applications/misc/translate-shell { };
+ 
+   translatepy = with python3.pkgs; toPythonApplication translatepy;
