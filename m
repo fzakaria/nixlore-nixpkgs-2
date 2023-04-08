@@ -1,42 +1,62 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sail-riscv-rv32,sail-riscv-rv64: fix build on darwin
-Date: Sat, 08 Apr 2023 21:51:01 +0000
-Message-ID: <225346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sail-riscv-rv32,sail-riscv-rv64: fix build on x86_64-darwin
+Date: Sat, 08 Apr 2023 21:51:02 +0000
+Message-ID: <225346.patch.07c7ec4d1a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <225346@nixpkgs.nixlore.dev>
+References: <225346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225346/commits/07c7ec4d1a3da1ed14f4d3479ab94a808e37a568
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Found while testing https://github.com/NixOS/nixpkgs/pull/225044
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Opened-PR upstream and opened it here for visibility.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225346
-base-commit: 24757871eb56295d1fbed8ca74ac3be23956393c
+ .../virtualization/sail-riscv/default.nix            | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
+index b952b0f18918..9a1f650132fd 100644
+--- a/pkgs/applications/virtualization/sail-riscv/default.nix
++++ b/pkgs/applications/virtualization/sail-riscv/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , lib
+ , arch
+ , ocamlPackages
+@@ -24,14 +25,24 @@ stdenv.mkDerivation rec {
+   buildInputs = with ocamlPackages; [ zlib linksem ];
+   strictDeps = true;
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/riscv/sail-riscv/pull/250/commits/8bd37c484b83a8ce89c8bb7a001b8ae34dc4d77f.patch";
++      hash = "sha256-tDgkGhcbT6phoCAvilxMI56YUuUqQFgvh+2QduOjdMg=";
++    })
++  ];
++
+   postPatch = ''
+     rm -r prover_snapshots
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace Makefile --replace "-flto" ""
+   '';
+ 
+   makeFlags = [
+     "SAIL=sail"
+     "ARCH=${arch}"
+     "SAIL_DIR=${ocamlPackages.sail}/share/sail"
++    "LEM_DIR=${ocamlPackages.sail}/share/lem"
+   ];
+ 
+   installPhase = ''
+@@ -50,6 +61,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/riscv/sail-riscv";
+     description = "A formal specification of the RISC-V architecture, written in Sail";
+     maintainers = with maintainers; [ genericnerdyusername ];
++    broken = stdenv.isDarwin && stdenv.isAarch64;
+     license = licenses.bsd2;
+   };
+ }
