@@ -1,33 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.soxr: 0.3.4 -> 0.3.5
-Date: Sat, 08 Apr 2023 15:15:47 +0000
-Message-ID: <225299.c1500911992@nixpkgs.nixlore.dev>
-In-Reply-To: <225299@nixpkgs.nixlore.dev>
-References: <225299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sweet-nova: init at unstable-2023-04-02
+Date: Sat, 08 Apr 2023 15:18:34 +0000
+Message-ID: <225161.rc1161124109@nixpkgs.nixlore.dev>
+In-Reply-To: <225161.rc1161117246@nixpkgs.nixlore.dev>
+References: <225161@nixpkgs.nixlore.dev> <225161.rc1161117246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225299#issuecomment-1500911992
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225161#discussion_r1161124109
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/themes/sweet-nova/default.nix b/pkgs/data/themes/sweet-nova/default.nix
+> @@ -0,0 +1,63 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, gitUpdater
+> +,
+> +}:
+> +stdenv.mkDerivation rec {
 
-  15 packages built:
-
-- larynx-train (python310Packages.larynx-train)
-- larynx-train.dist (python310Packages.larynx-train.dist)
-- pianotrans
-- pianotrans.dist
-- pitivi
-- python310Packages.librosa
-- python310Packages.librosa.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.soxr
-- python310Packages.soxr.dist
-- python310Packages.torchlibrosa
-- python310Packages.torchlibrosa.dist
-- python311Packages.soxr
-- python311Packages.soxr.dist
+You removed the `rec`, without it I wasn't able to set sourceRoot though. Is it fine the way I updated it?
