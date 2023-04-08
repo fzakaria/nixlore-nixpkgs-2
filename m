@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] elixir-ls: fix build
-Date: Sat, 08 Apr 2023 12:18:07 +0000
-Message-ID: <225282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir-ls: fix build
+Date: Sat, 08 Apr 2023 12:18:08 +0000
+Message-ID: <225282.patch.c2862df762e7@nixpkgs.nixlore.dev>
+In-Reply-To: <225282@nixpkgs.nixlore.dev>
+References: <225282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225282/commits/c2862df762e72aeb1a6e21a6f413475aaab37a6b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #222687.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 43c964b1bec4ece6a6611bd4dd2b282b5c013da0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225282
-base-commit: 9f11d34182fc4801f328bbfcd880167e4d17d200
+ pkgs/development/beam-modules/elixir-ls/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+index acf73d094a2b..dd7ea4cacf74 100644
+--- a/pkgs/development/beam-modules/elixir-ls/default.nix
++++ b/pkgs/development/beam-modules/elixir-ls/default.nix
+@@ -36,7 +36,7 @@ mixRelease  {
+   # of the no-deps-check requirement
+   buildPhase = ''
+     runHook preBuild
+-    mix do compile --no-deps-check, elixir-ls.release
++    mix do compile --no-deps-check, elixir_ls.release
+     runHook postBuild
+   '';
+ 
