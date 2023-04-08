@@ -1,59 +1,113 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Ipu6 hardware module
-Date: Sat, 08 Apr 2023 13:37:16 +0000
-Message-ID: <225292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] v4l2-relayd: remove dependency to icamerasrc
+Date: Sat, 08 Apr 2023 13:37:17 +0000
+Message-ID: <225292.patch.615c0d9b2203@nixpkgs.nixlore.dev>
+In-Reply-To: <225292@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292/commits/615c0d9b220326405fe4fccd827f0c2495041c7c
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-followup to #225160
-
-This PR introduces two nixos-modules:
-- `hardware.ipu6` sets up drivers, firmware, udev and v4l2-relayd
-- `services.v4l2-relayd` sets up the gstreamer relay to expose the webcam
-
-This PR also makes the webcam available for `firefox`.
-
-So this is all the configuration that is required now:
-```nix
-{ ... }: {
-
-  hardware.ipu6 = {
-    enable = true;
-    platform = "ipu6ep";
-  };
-
-}
-```
-cc @mweinelt
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225292
-base-commit: e1252f831455fb7cc37629e92220fe973bb733eb
+ .../os-specific/linux/v4l2-relayd/default.nix | 42 ++-----------------
+ pkgs/top-level/all-packages.nix               |  7 +---
+ 2 files changed, 5 insertions(+), 44 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/v4l2-relayd/default.nix b/pkgs/os-specific/linux/v4l2-relayd/default.nix
+index 293210fa9f57..a089ce8c77f8 100644
+--- a/pkgs/os-specific/linux/v4l2-relayd/default.nix
++++ b/pkgs/os-specific/linux/v4l2-relayd/default.nix
+@@ -2,27 +2,14 @@
+ , stdenv
+ , fetchgit
+ , autoreconfHook
+-, coreutils
+ , glib
+-, gnugrep
+ , gst_all_1
+-, icamerasrc
+ , libtool
+-, makeWrapper
+ , pkg-config
+ , which
+ }:
+-let
+-  gst = [
+-    gst_all_1.gstreamer.out
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    icamerasrc
+-  ];
+-in
+ stdenv.mkDerivation rec {
+-  pname = "v4l2-relayd-${icamerasrc.ipuVersion}";
++  pname = "v4l2-relayd";
+   version = "0.1.3";
+ 
+   src = fetchgit {
+@@ -38,39 +25,18 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     libtool
+-    makeWrapper
+     pkg-config
+     which
+   ];
+ 
+   buildInputs = [
+     glib
+-  ] ++ gst;
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++  ];
+ 
+   preConfigure = "./autogen.sh --prefix=$out";
+ 
+-  postInstall = ''
+-    mkdir -p $out/lib/systemd/system $out/etc/default
+-    cp data/systemd/v4l2-relayd.service $out/lib/systemd/system
+-    cp data/etc/default/v4l2-relayd $out/etc/default
+-
+-    substituteInPlace $out/lib/systemd/system/v4l2-relayd.service \
+-      --replace grep ${gnugrep}/bin/grep \
+-      --replace cut ${coreutils}/bin/cut \
+-      --replace /usr/bin/test ${coreutils}/bin/test \
+-      --replace /usr/bin/v4l2-relayd $out/bin/v4l2-relayd \
+-      --replace /etc/default $out/etc/default \
+-      --replace "DeviceAllow=char-video4linux" ""
+-
+-    substituteInPlace $out/etc/default/v4l2-relayd \
+-      --replace 'FORMAT=YUY2' 'FORMAT=NV12' \
+-      --replace 'CARD_LABEL="Virtual Camera"' 'CARD_LABEL="Intel MIPI Camera"' \
+-      --replace 'VIDEOSRC="videotestsrc"' 'VIDEOSRC="icamerasrc"'
+-
+-    wrapProgram $out/bin/v4l2-relayd \
+-      --prefix GST_PLUGIN_PATH : ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst}
+-  '';
+-
+   meta = with lib; {
+     description = "Streaming relay for v4l2loopback using GStreamer";
+     homepage = "https://git.launchpad.net/v4l2-relayd";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f0487330181..267bba6c434f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27426,12 +27426,7 @@ with pkgs;
+ 
+   v4l-utils = qt5.callPackage ../os-specific/linux/v4l-utils { };
+ 
+-  v4l2-relayd-ipu6 = callPackage ../os-specific/linux/v4l2-relayd {
+-    icamerasrc = gst_all_1.icamerasrc-ipu6;
+-  };
+-  v4l2-relayd-ipu6ep = callPackage ../os-specific/linux/v4l2-relayd {
+-    icamerasrc = gst_all_1.icamerasrc-ipu6ep;
+-  };
++  v4l2-relayd = callPackage ../os-specific/linux/v4l2-relayd { };
+ 
+   vendir = callPackage ../development/tools/vendir { };
+ 
