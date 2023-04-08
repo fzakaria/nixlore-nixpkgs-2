@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flann: 1.9.1 -> 1.9.2
-Date: Sat, 08 Apr 2023 16:37:19 +0000
-Message-ID: <224817.c1500928613@nixpkgs.nixlore.dev>
-In-Reply-To: <224817@nixpkgs.nixlore.dev>
-References: <224817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pip-audit: 2.4.12 -> 2.5.4
+Date: Sat, 08 Apr 2023 17:13:01 +0000
+Message-ID: <224590.merged.1680973981@nixpkgs.nixlore.dev>
+In-Reply-To: <224590@nixpkgs.nixlore.dev>
+References: <224590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224817#issuecomment-1500928613
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: rtabmap is already failing on master
+Merged into master as 5c04ea5ccd3afd94125c51eddb01566a592b47fc.
