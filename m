@@ -1,30 +1,39 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "yamashitax" <yamashitax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
-Date: Sat, 08 Apr 2023 03:52:38 +0000
-Message-ID: <225226.c1500780479@nixpkgs.nixlore.dev>
-In-Reply-To: <225226@nixpkgs.nixlore.dev>
-References: <225226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] basecamp: init at 2.3.8
+Date: Sat, 08 Apr 2023 04:03:35 +0000
+Message-ID: <225256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#issuecomment-1500780479
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225256
+X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests fail on python311. Best to report this upstream, if noone hasn't. We can disable the tests if it doesn't affect functionality, or disable the package on python311, if it does.
+###### Description of changes
+Add package [Basecamp](https://basecamp.com/)
 
-It looks like basic functionality works on python311:
+###### Things done
 
-```
-[root@bedroom-pi:~/nixpkgs]# nix shell -L '.#python311.pkgs.w1thermsensor'
-...
-[root@bedroom-pi:~/nixpkgs]# w1thermsensor all
-Got temperatures of 4 sensors:
-  Sensor 1 (000002b1bcc5) measured temperature: 19.5 celsius
-  Sensor 2 (0120541bbaa7) measured temperature: 5.81 celsius
-  Sensor 3 (00000284c7a7) measured temperature: 20.69 celsius
-  Sensor 4 (000002849de2) measured temperature: 29.0 celsius
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So, I've updated the PR to disable the tests on 3.11 for now and filed https://github.com/timofurrer/w1thermsensor/issues/116 for the test failure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225256
+base-commit: 456d8190ad756a30d69064381b5149bceabc14a6
