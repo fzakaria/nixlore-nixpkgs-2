@@ -1,15 +1,25 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zerotierone: 1.10.3 -> 1.10.6
-Date: Sat, 08 Apr 2023 18:49:35 +0000
-Message-ID: <224992.c1500954418@nixpkgs.nixlore.dev>
-In-Reply-To: <224992@nixpkgs.nixlore.dev>
-References: <224992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiio: fix cross compilation
+Date: Sat, 08 Apr 2023 19:16:05 +0000
+Message-ID: <224926.rc1161147775@nixpkgs.nixlore.dev>
+In-Reply-To: <224926.rc1160418229@nixpkgs.nixlore.dev>
+References: <224926@nixpkgs.nixlore.dev> <224926.rc1160418229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224992#issuecomment-1500954418
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224926#discussion_r1161147775
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changed to `builtins.fetchurl` the lock file instead of duplicating it in the derivation source, at least `nixpkgs-review` seems to be happy with that (EDIT nope)
+> diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
+> @@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+>      flex
+>      bison
+>      pkg-config
+> +    python
+>    ];
+>  
+>    buildInputs = [
+
+diffed and yep it can be
