@@ -1,251 +1,109 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/v4l2-relayd: init
-Date: Sat, 08 Apr 2023 13:37:18 +0000
-Message-ID: <225292.patch.dd33a7a9b9a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/hardware/ipu6: init
+Date: Sat, 08 Apr 2023 13:37:19 +0000
+Message-ID: <225292.patch.e4e00d22bfb5@nixpkgs.nixlore.dev>
 In-Reply-To: <225292@nixpkgs.nixlore.dev>
 References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292/commits/dd33a7a9b9a926eca452e1f19e2945f6a59ecbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292/commits/e4e00d22bfb585a5d8abd0729c1f7ceeb2d85786
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2305.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/video/v4l2-relayd.nix  | 199 ++++++++++++++++++
- 3 files changed, 202 insertions(+)
- create mode 100644 nixos/modules/services/video/v4l2-relayd.nix
+ .../manual/release-notes/rl-2305.section.md   |  2 +
+ nixos/modules/hardware/video/webcam/ipu6.nix  | 57 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 3 files changed, 60 insertions(+)
+ create mode 100644 nixos/modules/hardware/video/webcam/ipu6.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index f5082bf226d7..3b8aea9d1cc0 100644
+index 3b8aea9d1cc0..c2c9f2d1a251 100644
 --- a/nixos/doc/manual/release-notes/rl-2305.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -101,6 +101,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+@@ -103,6 +103,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- - [ReGreet](https://github.com/rharish101/ReGreet), a clean and customizable greeter for greetd. Available as [programs.regreet](#opt-programs.regreet.enable).
+ - [v4l2-relayd](https://git.launchpad.net/v4l2-relayd), a streaming relay for v4l2loopback using gstreamer. Available as [services.v4l2-relayd](#opt-services.v4l2-relayd.instances._name_.enable).
  
-+- [v4l2-relayd](https://git.launchpad.net/v4l2-relayd), a streaming relay for v4l2loopback using gstreamer. Available as [services.v4l2-relayd](#opt-services.v4l2-relayd.instances._name_.enable).
++- [hardware.ipu6](#opt-hardware.ipu6.enable) adds support for ipu6 based webcams on intel tiger lake and alder lake.
 +
  ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
  
  <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ed6c12197668..a8f9cf674930 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1130,6 +1130,7 @@
-   ./services/video/replay-sorcery.nix
-   ./services/video/rtsp-simple-server.nix
-   ./services/video/unifi-video.nix
-+  ./services/video/v4l2-relayd.nix
-   ./services/wayland/cage.nix
-   ./services/web-apps/akkoma.nix
-   ./services/web-apps/alps.nix
-diff --git a/nixos/modules/services/video/v4l2-relayd.nix b/nixos/modules/services/video/v4l2-relayd.nix
+diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
 new file mode 100644
-index 000000000000..2a9dbe00158f
+index 000000000000..8a9b88f9e550
 --- /dev/null
-+++ b/nixos/modules/services/video/v4l2-relayd.nix
-@@ -0,0 +1,199 @@
-+{ config, lib, pkgs, utils, ... }:
++++ b/nixos/modules/hardware/video/webcam/ipu6.nix
+@@ -0,0 +1,57 @@
++{ config, lib, pkgs, ... }:
 +let
 +
-+  inherit (lib) attrValues concatStringsSep filterAttrs length listToAttrs literalExpression
-+    makeSearchPathOutput mkEnableOption mkIf mkOption nameValuePair optionals types;
-+  inherit (utils) escapeSystemdPath;
++  inherit (lib) mkDefault mkEnableOption mkIf mkOption optional types;
 +
-+  cfg = config.services.v4l2-relayd;
-+
-+  kernelPackages = config.boot.kernelPackages;
-+
-+  gst = (with pkgs.gst_all_1; [
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gstreamer.out
-+  ]);
-+
-+  instanceOpts = { name, ... }: {
-+    options = {
-+      enable = mkEnableOption (lib.mdDoc "this v4l2-relayd instance");
-+
-+      name = mkOption {
-+        type = types.str;
-+        default = name;
-+        description = lib.mdDoc ''
-+          The name of the instance.
-+        '';
-+      };
-+
-+      cardLabel = mkOption {
-+        type = types.str;
-+        description = lib.mdDoc ''
-+          The name the camera will show up as.
-+        '';
-+      };
-+
-+      extraPackages = mkOption {
-+        type = with types; listOf package;
-+        default = [ ];
-+        description = lib.mdDoc ''
-+          Extra packages to add to {env}`GST_PLUGIN_PATH` for the instance.
-+        '';
-+      };
-+
-+      input = {
-+        pipeline = mkOption {
-+          type = types.str;
-+          description = lib.mdDoc ''
-+            The gstreamer-pipeline to use for the input-stream.
-+          '';
-+        };
-+
-+        format = mkOption {
-+          type = types.str;
-+          default = "YUY2";
-+          description = lib.mdDoc ''
-+            The video-format to read from input-stream.
-+          '';
-+        };
-+
-+        width = mkOption {
-+          type = types.ints.positive;
-+          default = 1280;
-+          description = lib.mdDoc ''
-+            The width to read from input-stream.
-+          '';
-+        };
-+
-+        height = mkOption {
-+          type = types.ints.positive;
-+          default = 720;
-+          description = lib.mdDoc ''
-+            The height to read from input-stream.
-+          '';
-+        };
-+
-+        framerate = mkOption {
-+          type = types.ints.positive;
-+          default = 30;
-+          description = lib.mdDoc ''
-+            The framerate to read from input-stream.
-+          '';
-+        };
-+      };
-+
-+      output = {
-+        format = mkOption {
-+          type = types.str;
-+          default = "YUY2";
-+          description = lib.mdDoc ''
-+            The video-format to write to output-stream.
-+          '';
-+        };
-+      };
-+
-+    };
-+  };
++  cfg = config.hardware.ipu6;
 +
 +in
 +{
 +
-+  options.services.v4l2-relayd = {
++  options.hardware.ipu6 = {
 +
-+    instances = mkOption {
-+      type = with types; attrsOf (submodule instanceOpts);
-+      default = { };
-+      example = literalExpression ''
-+        {
-+          example = {
-+            cardLabel = "Example card";
-+            input.pipeline = "videotestsrc";
-+          };
-+        }
-+      '';
++    enable = mkEnableOption (lib.mdDoc "ipu6 kernel module");
++
++    platform = mkOption {
++      type = types.enum [ "ipu6" "ipu6ep" ];
 +      description = lib.mdDoc ''
-+        v4l2-relayd instances to be created.
++        Choose the version for your hardware platform.
++
++        Use `ipu6` for Tiger Lake and `ipu6ep` for Alder Lake respectively.
 +      '';
 +    };
 +
 +  };
 +
-+  config =
-+    let
++  config = mkIf cfg.enable {
 +
-+      mkInstanceService = instance: {
-+        description = "Streaming relay for v4l2loopback using GStreamer";
++    boot.extraModulePackages = with config.boot.kernelPackages; [
++      ipu6-drivers
++    ];
 +
-+        after = [ "modprobe@v4l2loopback.service" "systemd-logind.service" ];
-+        wantedBy = [ "multi-user.target" ];
++    hardware.firmware = with pkgs; [ ]
++      ++ optional (cfg.platform == "ipu6") ipu6-camera-bin
++      ++ optional (cfg.platform == "ipu6ep") ipu6ep-camera-bin;
 +
-+        serviceConfig = {
-+          Type = "simple";
-+          Restart = "always";
-+          PrivateNetwork = true;
-+          PrivateTmp = true;
-+          LimitNPROC = 1;
-+        };
++    services.udev.extraRules = ''
++      SUBSYSTEM=="intel-ipu6-psys", MODE="0660", GROUP="video"
++    '';
 +
-+        environment = {
-+          GST_PLUGIN_PATH = makeSearchPathOutput "lib" "lib/gstreamer-1.0" (gst ++ instance.extraPackages);
-+          V4L2_DEVICE_FILE = "/run/v4l2-relayd-${instance.name}/device";
-+        };
++    services.v4l2-relayd.instances.ipu6 = {
++      enable = mkDefault true;
 +
-+        script =
-+          let
-+            appsrcOptions = concatStringsSep "," [
-+              "caps=video/x-raw"
-+              "format=${instance.input.format}"
-+              "width=${toString instance.input.width}"
-+              "height=${toString instance.input.height}"
-+              "framerate=${toString instance.input.framerate}/1"
-+            ];
++      cardLabel = mkDefault "Intel MIPI Camera";
 +
-+            outputPipeline = [
-+              "appsrc name=appsrc ${appsrcOptions}"
-+              "videoconvert"
-+            ] ++ optionals (instance.input.format != instance.output.format) [
-+              "video/x-raw,format=${instance.output.format}"
-+              "queue"
-+            ] ++ [ "v4l2sink name=v4l2sink device=$(cat $V4L2_DEVICE_FILE)" ];
-+          in
-+          ''
-+            exec ${pkgs.v4l2-relayd}/bin/v4l2-relayd -i "${instance.input.pipeline}" -o "${concatStringsSep " ! " outputPipeline}"
-+          '';
++      extraPackages = with pkgs.gst_all_1; [ ]
++        ++ optional (cfg.platform == "ipu6") icamerasrc-ipu6
++        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep;
 +
-+        preStart = ''
-+          mkdir -p $(dirname $V4L2_DEVICE_FILE)
-+          ${kernelPackages.v4l2loopback.bin}/bin/v4l2loopback-ctl add -x 1 -n "${instance.cardLabel}" > $V4L2_DEVICE_FILE
-+        '';
-+
-+        postStop = ''
-+          ${kernelPackages.v4l2loopback.bin}/bin/v4l2loopback-ctl delete $(cat $V4L2_DEVICE_FILE)
-+          rm -rf $(dirname $V4L2_DEVICE_FILE)
-+        '';
++      input = {
++        pipeline = "icamerasrc";
++        format = mkIf (cfg.platform == "ipu6ep") (mkDefault "NV12");
 +      };
-+
-+      mkInstanceServices = instances: listToAttrs (map
-+        (instance:
-+          nameValuePair "v4l2-relayd-${escapeSystemdPath instance.name}" (mkInstanceService instance)
-+        )
-+        instances);
-+
-+      enabledInstances = attrValues (filterAttrs (n: v: v.enable) cfg.instances);
-+
-+    in
-+    {
-+
-+      boot = mkIf ((length enabledInstances) > 0) {
-+        extraModulePackages = [ kernelPackages.v4l2loopback ];
-+        kernelModules = [ "v4l2loopback" ];
-+      };
-+
-+      systemd.services = mkInstanceServices enabledInstances;
-+
 +    };
 +
-+  meta.maintainers = with lib.maintainers; [ betaboon ];
++  };
++
 +}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a8f9cf674930..cc464c18ca55 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -99,6 +99,7 @@
+   ./hardware/video/switcheroo-control.nix
+   ./hardware/video/uvcvideo/default.nix
+   ./hardware/video/webcam/facetimehd.nix
++  ./hardware/video/webcam/ipu6.nix
+   ./hardware/wooting.nix
+   ./hardware/xone.nix
+   ./hardware/xpadneo.nix
