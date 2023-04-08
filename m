@@ -1,39 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stratis-cli: 3.5.0 -> 3.5.1
-Date: Sat, 08 Apr 2023 03:06:46 +0000
-Message-ID: <225250.patch.83c7a01cb428@nixpkgs.nixlore.dev>
-In-Reply-To: <225250@nixpkgs.nixlore.dev>
-References: <225250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkrunfw: 3.10.0 -> 3.11.0
+Date: Sat, 08 Apr 2023 03:11:01 +0000
+Message-ID: <225251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225250/commits/83c7a01cb4280c0e406519b2b5ecd32c19fc195b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225251
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stratis-storage/stratis-cli/compare/v3.5.0...v3.5.1
----
- pkgs/tools/filesystems/stratis-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/containers/libkrunfw/compare/v3.10.0...v3.11.0
 
-diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
-index cf60c13f0fe2..89f1eb81822f 100644
---- a/pkgs/tools/filesystems/stratis-cli/default.nix
-+++ b/pkgs/tools/filesystems/stratis-cli/default.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "stratis-cli";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-IfvI8DVjm68SewHtQbhGGU1oku4eZnF7cRyeVPB/Ctk=";
-+    hash = "sha256-aDWHXKmlKKJo+ckW1vA0bm4q5z2g/Zx5frVDR6Kwgjw=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225251
+base-commit: 200c9183806b888894265b7ae47d84a61361232a
