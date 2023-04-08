@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginxMainline: 1.23.3 -> 1.23.4
-Date: Sat, 08 Apr 2023 09:49:55 +0000
-Message-ID: <224458.merged.1680947395@nixpkgs.nixlore.dev>
-In-Reply-To: <224458@nixpkgs.nixlore.dev>
-References: <224458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cartopy: fix failing tests with proj 9.2
+Date: Sat, 08 Apr 2023 09:56:39 +0000
+Message-ID: <224135.c1500850389@nixpkgs.nixlore.dev>
+In-Reply-To: <224135@nixpkgs.nixlore.dev>
+References: <224135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224458
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224135#issuecomment-1500850389
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a50962e4c4ee491a6c706a8432c3f36693c95662.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/installing-cartopy-cmaps-geocat-viz-metpy-for-a-python-project/27020/2
