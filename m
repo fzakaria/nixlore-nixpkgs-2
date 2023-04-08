@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2023-04-06 -> 2023-04-07
-Date: Sat, 08 Apr 2023 01:51:51 +0000
-Message-ID: <225200.merged.1680918711@nixpkgs.nixlore.dev>
-In-Reply-To: <225200@nixpkgs.nixlore.dev>
-References: <225200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.reolink-aio: 0.5.10 -> 0.5.11
+Date: Sat, 08 Apr 2023 01:52:26 +0000
+Message-ID: <225201.r1376686969@nixpkgs.nixlore.dev>
+In-Reply-To: <225201@nixpkgs.nixlore.dev>
+References: <225201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225201#pullrequestreview-1376686969
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a35b31b0a273d65509bb95d6ffce3a0a710c26e6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
