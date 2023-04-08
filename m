@@ -1,40 +1,210 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] nixos/atuin
-Date: Sat, 08 Apr 2023 15:40:11 +0000
-Message-ID: <225303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/atuin: init module
+Date: Sat, 08 Apr 2023 15:40:12 +0000
+Message-ID: <225303.patch.9e4a3c4bb677@nixpkgs.nixlore.dev>
+In-Reply-To: <225303@nixpkgs.nixlore.dev>
+References: <225303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225303/commits/9e4a3c4bb67773486463ea666ca93acc5815b15c
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport PR #205712 and #221849 to 22.11 (note: I'm not the original PR author).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a935888d452387d6ae5d96d87662c8d8388b8f43)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225303
-base-commit: dd3421702c1163111bbf88f47b853db7059ab1ba
+ nixos/modules/module-list.nix         |  1 +
+ nixos/modules/services/misc/atuin.nix | 85 +++++++++++++++++++++++++++
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/atuin.nix                 | 65 ++++++++++++++++++++
+ 4 files changed, 152 insertions(+)
+ create mode 100644 nixos/modules/services/misc/atuin.nix
+ create mode 100644 nixos/tests/atuin.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b73859dc152c..b6c394405ac2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -553,6 +553,7 @@
+   ./services/misc/airsonic.nix
+   ./services/misc/ankisyncd.nix
+   ./services/misc/apache-kafka.nix
++  ./services/misc/atuin.nix
+   ./services/misc/autofs.nix
+   ./services/misc/autorandr.nix
+   ./services/misc/bazarr.nix
+diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+new file mode 100644
+index 000000000000..c94852e3aad9
+--- /dev/null
++++ b/nixos/modules/services/misc/atuin.nix
+@@ -0,0 +1,85 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.services.atuin;
++in
++{
++  options = {
++    services.atuin = {
++      enable = mkEnableOption (mdDoc "Enable server for shell history sync with atuin.");
++
++      openRegistration = mkOption {
++        type = types.bool;
++        default = false;
++        description = mdDoc "Allow new user registrations with the atuin server.";
++      };
++
++      path = mkOption {
++        type = types.str;
++        default = "";
++        description = mdDoc "A path to prepend to all the routes of the server.";
++      };
++
++      host = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = mdDoc "The host address the atuin server should listen on.";
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 8888;
++        description = mdDoc "The port the atuin server should listen on.";
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = mdDoc "Open ports in the firewall for the atuin server.";
++      };
++
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    # enable postgres to host atuin db
++    services.postgresql = {
++      enable = true;
++      ensureUsers = [{
++        name = "atuin";
++        ensurePermissions = {
++          "DATABASE atuin" = "ALL PRIVILEGES";
++        };
++      }];
++      ensureDatabases = [ "atuin" ];
++    };
++
++    systemd.services.atuin = {
++      description = "atuin server";
++      after = [ "network.target" "postgresql.service" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        ExecStart = "${pkgs.atuin}/bin/atuin server start";
++        RuntimeDirectory = "atuin";
++        RuntimeDirectoryMode = "0700";
++        DynamicUser = true;
++      };
++
++      environment = {
++        ATUIN_HOST = cfg.host;
++        ATUIN_PORT = toString cfg.port;
++        ATUIN_OPEN_REGISTRATION = boolToString cfg.openRegistration;
++        ATUIN_DB_URI = "postgresql:///atuin";
++        ATUIN_PATH = cfg.path;
++        ATUIN_CONFIG_DIR = "/run/atuin"; # required to start, but not used as configuration is via environment variables
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 36ab9ab6af54..5a6b1eb3466b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -80,6 +80,7 @@ in {
+   apparmor = handleTest ./apparmor.nix {};
+   atd = handleTest ./atd.nix {};
+   atop = handleTest ./atop.nix {};
++  atuin = handleTest ./atuin.nix {};
+   auth-mysql = handleTest ./auth-mysql.nix {};
+   avahi = handleTest ./avahi.nix {};
+   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
+diff --git a/nixos/tests/atuin.nix b/nixos/tests/atuin.nix
+new file mode 100644
+index 000000000000..85213d1e53ea
+--- /dev/null
++++ b/nixos/tests/atuin.nix
+@@ -0,0 +1,65 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
++
++let
++  testPort = 8888;
++  testUser = "testerman";
++  testPass = "password";
++  testEmail = "test.testerman@test.com";
++in
++with lib;
++{
++  name = "atuin";
++  meta.maintainers = with pkgs.lib.maintainers; [ devusb ];
++
++  nodes = {
++    server =
++      { ... }:
++      {
++        services.atuin = {
++          enable = true;
++          port = testPort;
++          host = "0.0.0.0";
++          openFirewall = true;
++          openRegistration = true;
++        };
++      };
++
++    client =
++      { ... }:
++      { };
++
++  };
++
++  testScript = with pkgs; ''
++    start_all()
++
++    # wait for atuin server startup
++    server.wait_for_unit("atuin.service")
++    server.wait_for_open_port(${toString testPort})
++
++    # configure atuin client on server node
++    server.execute("mkdir -p ~/.config/atuin")
++    server.execute("echo 'sync_address = \"http://localhost:${toString testPort}\"' > ~/.config/atuin/config.toml")
++
++    # register with atuin server on server node
++    server.succeed("${atuin}/bin/atuin register -u ${testUser} -p ${testPass} -e ${testEmail}")
++    _, key = server.execute("${atuin}/bin/atuin key")
++
++    # store test record in atuin server and sync
++    server.succeed("ATUIN_SESSION=$(${atuin}/bin/atuin uuid) ${atuin}/bin/atuin history start 'shazbot'")
++    server.succeed("${atuin}/bin/atuin sync")
++
++    # configure atuin client on client node
++    client.execute("mkdir -p ~/.config/atuin")
++    client.execute("echo 'sync_address = \"http://server:${toString testPort}\"' > ~/.config/atuin/config.toml")
++
++    # log in to atuin server on client node
++    client.succeed(f"${atuin}/bin/atuin login -u ${testUser} -p ${testPass} -k {key}")
++
++    # pull records from atuin server
++    client.succeed("${atuin}/bin/atuin sync -f")
++
++    # check for test record
++    client.succeed("ATUIN_SESSION=$(${atuin}/bin/atuin uuid) ${atuin}/bin/atuin history list | grep shazbot")
++  '';
++})
