@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
-Date: Sat, 08 Apr 2023 08:26:05 +0000
-Message-ID: <225220.c1500824780@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 08:27:23 +0000
+Message-ID: <225220.c1500824949@nixpkgs.nixlore.dev>
 In-Reply-To: <225220@nixpkgs.nixlore.dev>
 References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1500824780
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1500824949
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was doing my own hack in parallel and it did not fix the build.  But mine was lighter on rebuilds and maybe I've made some mistake.
+My first draft of this PR included 4bdc817f052c1140897f20736735f183622d1563 which causes `scipy` (which is a prerequisite of `scikit-learn`) to fail for the same reason that `scikit-learn` fails.  So I wrote a fix for the failure under those circumstances.
+
+I'm currently verifying that the fix in this PR also fixes `scikit-learn`.  ~~I'm pretty sure it does.~~ Edit: it does not.
