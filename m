@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] out-of-tree: 2.0.4 > 2.1.1
-Date: Sat, 08 Apr 2023 16:04:02 +0000
-Message-ID: <225302.c1500921863@nixpkgs.nixlore.dev>
-In-Reply-To: <225302@nixpkgs.nixlore.dev>
-References: <225302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.60.0 -> 3.62.0
+Date: Sat, 08 Apr 2023 16:04:03 +0000
+Message-ID: <225301.c1500921866@nixpkgs.nixlore.dev>
+In-Reply-To: <225301@nixpkgs.nixlore.dev>
+References: <225301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225302#issuecomment-1500921863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225301#issuecomment-1500921866
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
