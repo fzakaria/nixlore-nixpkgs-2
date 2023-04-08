@@ -1,36 +1,30 @@
-From: "Bheesham Persaud" <me@bheesham.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ec2instanceconnectcli: 1.0.2 -> 1.0.3
-Date: Sat, 08 Apr 2023 03:49:27 +0000
-Message-ID: <225255.patch.2cd14d77467a@nixpkgs.nixlore.dev>
-In-Reply-To: <225255@nixpkgs.nixlore.dev>
-References: <225255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
+Date: Sat, 08 Apr 2023 03:52:38 +0000
+Message-ID: <225226.c1500780479@nixpkgs.nixlore.dev>
+In-Reply-To: <225226@nixpkgs.nixlore.dev>
+References: <225226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225255/commits/2cd14d77467a64cd0985e4d2a74df0c9a0eeccd8
-X-GitHub-Login: bheesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#issuecomment-1500780479
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/ec2instanceconnectcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Tests fail on python311. Best to report this upstream, if noone hasn't. We can disable the tests if it doesn't affect functionality, or disable the package on python311, if it does.
 
-diff --git a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
-index 1ce3c5d2f1b4..27830f9645ca 100644
---- a/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
-+++ b/pkgs/tools/virtualization/ec2instanceconnectcli/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "ec2instanceconnectcli";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-VaCyCnEhSx1I3bNo57p0IXf92+tO1tT7KSUXzO1IyIU=";
-+    sha256 = "sha256-/U59a6od0JI27VHX+Bvue/7tQy+iwU+g8yt9/GgdoH4=";
-   };
- 
-   propagatedBuildInputs = [ boto3 cryptography ];
+It looks like basic functionality works on python311:
+
+```
+[root@bedroom-pi:~/nixpkgs]# nix shell -L '.#python311.pkgs.w1thermsensor'
+...
+[root@bedroom-pi:~/nixpkgs]# w1thermsensor all
+Got temperatures of 4 sensors:
+  Sensor 1 (000002b1bcc5) measured temperature: 19.5 celsius
+  Sensor 2 (0120541bbaa7) measured temperature: 5.81 celsius
+  Sensor 3 (00000284c7a7) measured temperature: 20.69 celsius
+  Sensor 4 (000002849de2) measured temperature: 29.0 celsius
+```
+
+So, I've updated the PR to disable the tests on 3.11 for now and filed https://github.com/timofurrer/w1thermsensor/issues/116 for the test failure.
