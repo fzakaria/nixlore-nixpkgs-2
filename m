@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [22.11] prismlauncher: use jdk17 instead of jdk, prismlauncher: 6.1 -> 6.3, prismlauncher: use qtWrapperArgs, prismlauncher: use ninja
-Date: Sat, 08 Apr 2023 07:23:39 +0000
-Message-ID: <224412.c1500813821@nixpkgs.nixlore.dev>
-In-Reply-To: <224412@nixpkgs.nixlore.dev>
-References: <224412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxMainline: 1.23.3 -> 1.23.4
+Date: Sat, 08 Apr 2023 09:49:55 +0000
+Message-ID: <224458.merged.1680947395@nixpkgs.nixlore.dev>
+In-Reply-To: <224458@nixpkgs.nixlore.dev>
+References: <224458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412#issuecomment-1500813821
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224458
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#223908 should probably also be backported
+Merged into master as a50962e4c4ee491a6c706a8432c3f36693c95662.
