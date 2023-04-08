@@ -1,38 +1,97 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nas: 1.9.4 -> 1.9.5
-Date: Sat, 08 Apr 2023 13:35:21 +0000
-Message-ID: <225291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nas: 1.9.4 -> 1.9.5
+Date: Sat, 08 Apr 2023 13:35:22 +0000
+Message-ID: <225291.patch.05f445bca245@nixpkgs.nixlore.dev>
+In-Reply-To: <225291@nixpkgs.nixlore.dev>
+References: <225291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225291/commits/05f445bca245ca5d796249864ed1eba8dd2be440
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225291
-base-commit: 954a801cbe128e24e78230f711df17da01a5d98c
+ pkgs/servers/nas/default.nix | 57 ++++++++++++++++++++++++++----------
+ 1 file changed, 41 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/servers/nas/default.nix b/pkgs/servers/nas/default.nix
+index c5dba62c6e7c..e9355f489027 100644
+--- a/pkgs/servers/nas/default.nix
++++ b/pkgs/servers/nas/default.nix
+@@ -1,18 +1,43 @@
+-{ lib, stdenv, fetchurl, imake, bison, flex, gccmakedep
+-, xorgproto, libXau, libXt, libXext, libXaw, libXpm, xorgcffiles }:
+-
+-stdenv.mkDerivation rec {
++{ lib
++, stdenv
++, fetchurl
++, bison
++, flex
++, gccmakedep
++, imake
++, libXau
++, libXaw
++, libXext
++, libXpm
++, libXt
++, xorgcffiles
++, xorgproto
++}:
++
++stdenv.mkDerivation (self: {
+   pname = "nas";
+-  version = "1.9.4";
++  version = "1.9.5";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.src.tar.gz";
+-    sha256 = "17dk0ckm6mp1ajc0cd6bwyi638ynw2f6bhbn7gynrs0wfmiyldng";
++    url = "mirror://sourceforge/nas/nas-${self.version}.tar.gz";
++    hash = "sha256-t4hK+zj+7AOhlr07fpxHuAPIMOzRDXRV6cl+Eiw3lEw=";
+   };
+ 
+-  nativeBuildInputs = [ imake bison flex gccmakedep ];
+-
+-  buildInputs = [ xorgproto libXau libXt libXext libXaw libXpm ];
++  nativeBuildInputs = [
++    bison
++    flex
++    gccmakedep
++    imake
++  ];
++
++  buildInputs = [
++    libXau
++    libXaw
++    libXext
++    libXpm
++    libXt
++    xorgproto
++  ];
+ 
+   buildFlags = [ "WORLDOPTS=" "World" ];
+ 
+@@ -20,14 +45,14 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     mv $out/${xorgcffiles}/* $out
+-    rm -r $out/nix
++    rm -fr $out/nix
+   '';
+ 
+-  meta = with lib; {
+-    description = "A network transparent, client/server audio transport system";
++  meta = {
+     homepage = "http://radscan.com/nas.html";
+-    license = licenses.mit;
++    description = "A network transparent, client/server audio transport system";
++    license = lib.licenses.mit;
+     maintainers = [ ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})
