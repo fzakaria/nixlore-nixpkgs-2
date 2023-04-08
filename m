@@ -1,21 +1,30 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
-Date: Sat, 08 Apr 2023 20:43:43 +0000
-Message-ID: <225051.c1500974419@nixpkgs.nixlore.dev>
-In-Reply-To: <225051@nixpkgs.nixlore.dev>
-References: <225051@nixpkgs.nixlore.dev>
+Subject: Re: sane-backends: fails to find any scanners
+Date: Sat, 08 Apr 2023 20:44:36 +0000
+Message-ID: <224569.c1500974557@nixpkgs.nixlore.dev>
+In-Reply-To: <224569@nixpkgs.nixlore.dev>
+References: <224569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#issuecomment-1500974419
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224569#issuecomment-1500974557
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, I'd appreciate it if you would revert all of the unrelated formatting changes, it makes the diff much harder to review.
+Bisected down to 
+```
+$  git bisect view --graph --oneline
+*   f2499cd5ec2 Merge pull request #221215 from samuela/samuela/snappy
+|\  
+| * c3a42a047cf snappy: 1.1.9 -> 1.1.10
+* 19680e9902c Merge pull request #217568 from trofi/stdenv-parallel-install
+* 578fb7fd1ff Merge pull request #220557 from mweinelt/libxcrypt-strong
+* 4472cf44eba treewide: Make yescrypt the default algorithm for pam_unix.so
+* 909f394f28c pam: Make libxcrypt a non-optional dependency
+* 0d7cd666520 nixos/users-groups: Update password scheme validation
+* 4e300e071b9 libxcrypt: Build only with strong hashes
+```
+and weirdly disabling parallel installs (ie undoing 19680e9902c) does fix the issue, I don't know why.
 
-It turns out that the indentation difference is not just caused by `nixpkgs-fmt`, but the inherent difference of two structures.
-
-Even then, I managed to make them align by making reasonable adjustment to the original expression (mainly by simplifying the `go-modules` part before running `nixpkgs-fmt`). The adjustment (packed inside the first 2 commits) doesn't bring any rebuild. Maybe I could file another PR containing them to make this one easier to review.
-
-The last commit contains the actual change. The relation between the original implementation and the new implementation can be seen from the diff. The expected attributes are organized at the beginning of the expression, and the corresponding comment documentation are prefixed with `ATTRIBUTES:`.
+Please test https://github.com/NixOS/nixpkgs/pull/225339 to confirm it is the right solution.
