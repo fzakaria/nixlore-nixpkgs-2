@@ -1,17 +1,15 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: fix build
-Date: Sat, 08 Apr 2023 09:33:21 +0000
-Message-ID: <225266.r1376743121@nixpkgs.nixlore.dev>
-In-Reply-To: <225266@nixpkgs.nixlore.dev>
-References: <225266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: gross hack for staging-next to fix scipy **revert this when merging staging-next to staging**
+Date: Sat, 08 Apr 2023 09:34:30 +0000
+Message-ID: <225273.c1500844068@nixpkgs.nixlore.dev>
+In-Reply-To: <225273@nixpkgs.nixlore.dev>
+References: <225273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225266#pullrequestreview-1376743121
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225273#issuecomment-1500844068
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Leixb <Leixb@users.noreply.github.com>
+Pushed as 46f29d4bd63 as momentary unblocker.
