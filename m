@@ -1,29 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
-Date: Sat, 08 Apr 2023 03:35:49 +0000
-Message-ID: <224090.rc1161055594@nixpkgs.nixlore.dev>
-In-Reply-To: <224090.rc1161042999@nixpkgs.nixlore.dev>
-References: <224090@nixpkgs.nixlore.dev> <224090.rc1161042999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [22.11] prismlauncher: use jdk17 instead of jdk, prismlauncher: 6.1 -> 6.3, prismlauncher: use qtWrapperArgs, prismlauncher: use ninja
+Date: Sat, 08 Apr 2023 07:23:39 +0000
+Message-ID: <224412.c1500813821@nixpkgs.nixlore.dev>
+In-Reply-To: <224412@nixpkgs.nixlore.dev>
+References: <224412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#discussion_r1161055594
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224412#issuecomment-1500813821
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-> @@ -19,37 +18,34 @@ let
-> [...]
->      };
-> -    patches = flutter3Patches;
-> +    patches = getPatches ./patches/flutter3;
->    };
->  
-> -  v2 = flutterDrv {
-> -    pname = "flutter";
-> +  v2 = mkFlutter {
-
-that is the plan, but
-- this pr is already pretty large
-- I couldn't get it to build yet
+#223908 should probably also be backported
