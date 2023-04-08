@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Wed, 05 Apr 2023 22:37:10 +0000
-Message-ID: <210423.rc1159091016@nixpkgs.nixlore.dev>
-In-Reply-To: <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
-References: <210423@nixpkgs.nixlore.dev> <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 15:42:46 +0000
+Message-ID: <210423.rc1161126489@nixpkgs.nixlore.dev>
+In-Reply-To: <210423.rc1159091016@nixpkgs.nixlore.dev>
+References: <210423@nixpkgs.nixlore.dev> <210423.rc1159091016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1159091016
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1161126489
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +              second argument: "${toString path2}" (root "${toString deconPath2.root}")'';
 > +        f deconPath1 deconPath2;
 
-This is way too clever to be maintainable.
+I agree.
 
-Every day it looks more like what you actually want to implement is error tracing and type checking at the Nix language level.
+> generic type assertions
 
-Apparently what we really need here is
-1. generic type assertions, this seems reasonable to extract into a helper function
-2. the root check, but there is no reason to hard-code it to be about pairs of paths
+This would perhaps be nice to have in the language, although we'd have to choose between having a static type system or slow evaluation or more infinite recursions. I won't go into more detail here.
 
-   actually it's specific enough to duplicate it across the two functions, as it was originally.
+To move this forward, I suggest removing this function, which is a non-abstraction, and use more general checks at the call sites.
