@@ -1,15 +1,19 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsCross.aarch64-multiplatform.mongodb`
-Date: Sat, 08 Apr 2023 08:21:06 +0000
-Message-ID: <225209.c1500823792@nixpkgs.nixlore.dev>
-In-Reply-To: <225209@nixpkgs.nixlore.dev>
-References: <225209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
+Date: Sat, 08 Apr 2023 08:22:03 +0000
+Message-ID: <225220.c1500823966@nixpkgs.nixlore.dev>
+In-Reply-To: <225220@nixpkgs.nixlore.dev>
+References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225209#issuecomment-1500823792
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1500823966
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it is [sconsPackages.scons_3_1_2](https://search.nixos.org/packages?channel=22.11&from=0&size=50&sort=relevance&type=packages&query=scons) that plain does not work, but even if I hack around it by adding necessary `PYTHONPATH`s, the build still fails with failures to find `pkg_resources` or whatever other python packages when processing mongo’s build files.
+> I'm a bit confused that you mention `scipy` all the time, as that package ~worked~ built successfully: https://hydra.nixos.org/job/nixpkgs/staging-next/python310Packages.scipy.x86_64-linux
+
+~~You are right, I was very confused.  I diffed the wrong build!  But I think it doesn't matter.  Checking now, should take another 5-10 minutes.~~
+
+See below.
