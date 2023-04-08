@@ -1,38 +1,39 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] v2ray-geoip: 202303272340 -> 202304060040, v2ray-domain-list-community: 20230320093818 -> 20230407083123
-Date: Sat, 08 Apr 2023 07:24:53 +0000
-Message-ID: <225269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] v2ray-geoip: 202303272340 -> 202304060040
+Date: Sat, 08 Apr 2023 07:24:54 +0000
+Message-ID: <225269.patch.e52b753d2c25@nixpkgs.nixlore.dev>
+In-Reply-To: <225269@nixpkgs.nixlore.dev>
+References: <225269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225269/commits/e52b753d2c2539cbbc4bbad5fc43d796b5e9d63c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225269
-base-commit: 52a158c0a5758b22fdcd960f7ab913aa6ba18e93
+ pkgs/data/misc/v2ray-geoip/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
+index 622a2247b2a5..54a0c0320cea 100644
+--- a/pkgs/data/misc/v2ray-geoip/default.nix
++++ b/pkgs/data/misc/v2ray-geoip/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "v2ray-geoip";
+-  version = "202303272340";
++  version = "202304060040";
+ 
+   src = fetchFromGitHub {
+     owner = "v2fly";
+     repo = "geoip";
+-    rev = "0473ff6f84b7bb926af68238489d05f683b87e1d";
+-    sha256 = "sha256-76SsWF3jOi+I975C9WNVMGrLqvgtdM48n9bV0jevx3Q=";
++    rev = "8d65f1d075e077ffc5cdae297795c65f12b37159";
++    sha256 = "sha256-RGDHYgecNDcVwa9yXMgjml72QLf14oHtDGCjXOjeF5A=";
+   };
+ 
+   installPhase = ''
