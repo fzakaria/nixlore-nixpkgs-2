@@ -1,32 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sweet-nova: init at unstable-2023-04-02
-Date: Sat, 08 Apr 2023 15:22:39 +0000
-Message-ID: <225161.rc1161124474@nixpkgs.nixlore.dev>
-In-Reply-To: <225161.patch.6a8865ef3ea7@nixpkgs.nixlore.dev>
-References: <225161@nixpkgs.nixlore.dev> <225161.patch.6a8865ef3ea7@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 15:23:20 +0000
+Message-ID: <225161.r1376774742@nixpkgs.nixlore.dev>
+In-Reply-To: <225161@nixpkgs.nixlore.dev>
+References: <225161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225161#discussion_r1161124474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225161#pullrequestreview-1376774742
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/sweet-nova/default.nix b/pkgs/data/themes/sweet-nova/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  passthru.updateScript = gitUpdater { };
-> +
-> +  meta = with lib; {
-> +    description = "A dark and colorful, blurry theme for the KDE Plasma desktop";
-> +    homepage = "https://github.com/EliverLara/Sweet";
-> +    license = licenses.gpl3Only;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.dr460nf1r3 ];
-
-```suggestion
-    maintainers = [ maintainers.dr460nf1r3 ];
-    platforms = platforms.all;
-```
-
-Alphabetical ordering is nicer.
+LGTM
