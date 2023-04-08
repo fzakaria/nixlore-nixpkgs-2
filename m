@@ -1,42 +1,38 @@
-From: "gilice" <104317939+gilice@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluffychat: fix version number on package search
-Date: Sat, 08 Apr 2023 13:21:42 +0000
-Message-ID: <225286.patch.2741fe2ac110@nixpkgs.nixlore.dev>
-In-Reply-To: <225286@nixpkgs.nixlore.dev>
-References: <225286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 112.0.5615.49 -> 113.0.5672.24
+Date: Sat, 08 Apr 2023 13:26:03 +0000
+Message-ID: <225287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225286/commits/2741fe2ac110e33b9fd1b7713998a4dfe5dbae22
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225287
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version number wouldn't show up because search.nixos.org
-doesn't see the inherited variable.
----
- .../networking/instant-messengers/fluffychat/default.nix     | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index 28ffece57a40..7064a32365e1 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -13,15 +13,14 @@
- }:
- 
- let
--  version = "1.10.0";
-   # map of nix platform -> expected url platform
-   platformMap = {
-     x86_64-linux = "linux-x86";
-     aarch64-linux = "linux-arm64";
-   };
- in
--stdenv.mkDerivation {
--  inherit version;
-+stdenv.mkDerivation rec {
-+  version = "1.10.0";
-   name = "fluffychat";
- 
-   src = fetchzip {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225287
+base-commit: e8a861f940da69ca8d4607b893354b7177f7250e
