@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] terraform-providers.dnsimple: 0.16.3 -> 0.17.0
-Date: Sat, 08 Apr 2023 03:11:55 +0000
-Message-ID: <225252.patch.13c8f26332a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] terraform-providers.argocd: 5.0.1 -> 5.1.0
+Date: Sat, 08 Apr 2023 03:11:56 +0000
+Message-ID: <225252.patch.1afd83d61b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <225252@nixpkgs.nixlore.dev>
 References: <225252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225252/commits/13c8f26332a00bdee4d6734239bb2037b44703d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225252/commits/1afd83d61b1e4a564ac149273af54ea67f1e92b9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7d6a8b58ed2f..2b0aecdbdb0b 100644
+index 2b0aecdbdb0b..3095c1f69c90 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -327,13 +327,13 @@
-     "vendorHash": "sha256-Ba4J6LUchqhdZTxcJxTgP20aZVioybIzKvF4j5TDQIk="
+@@ -73,11 +73,11 @@
+     "vendorHash": "sha256-DqAHkNxfI1txtW9PadHzgWuRCiuV/CVqq/qba+e0O7M="
    },
-   "dnsimple": {
--    "hash": "sha256-fLYaGjQy4NtXuVePYQ8/dI7W04QM6UV3h6f2qU8hM6k=",
-+    "hash": "sha256-40ueiX2LrtTyiMgCgHRq07hMYrLKh6N+7wfrXr+MC7w=",
-     "homepage": "https://registry.terraform.io/providers/dnsimple/dnsimple",
-     "owner": "dnsimple",
-     "repo": "terraform-provider-dnsimple",
--    "rev": "v0.16.3",
-+    "rev": "v0.17.0",
+   "argocd": {
+-    "hash": "sha256-fmIbmjXOwIvtNMNQHtg3ucKzwXdh0do8DW5c6iYlil0=",
++    "hash": "sha256-IDPX+j9bxQGoBpG/XpLpsFx48iDLcCUzDso08xAsOf0=",
+     "homepage": "https://registry.terraform.io/providers/oboukili/argocd",
+     "owner": "oboukili",
+     "repo": "terraform-provider-argocd",
+-    "rev": "v5.0.1",
++    "rev": "v5.1.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-gARkcCVDxamHHyLhUaJ85OGDmUjeOW8LUxVyM348QUY="
-+    "vendorHash": "sha256-LXRNq5nxoZ6xZdKioT6cjyLaYChRAN28PzKsJ5BRako="
+     "vendorHash": "sha256-mKefDPwWPlUleoAkJpTvJwQeOb7pA80cZQ7fpwir6kk="
    },
-   "docker": {
-     "hash": "sha256-UyHOI8C0eDV5YllAi9clHp/CEldHjIp3FHHMPy1rK58=",
