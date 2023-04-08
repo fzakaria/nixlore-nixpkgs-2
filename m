@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay: fix xcb plugin issue
-Date: Fri, 07 Apr 2023 21:39:27 +0000
-Message-ID: <220767.merged.1680903567@nixpkgs.nixlore.dev>
-In-Reply-To: <220767@nixpkgs.nixlore.dev>
-References: <220767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] promscale: 0.10.0 -> 0.17.0
+Date: Sat, 08 Apr 2023 05:55:04 +0000
+Message-ID: <220812.c1500800640@nixpkgs.nixlore.dev>
+In-Reply-To: <220812@nixpkgs.nixlore.dev>
+References: <220812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220767
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812#issuecomment-1500800640
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4701bbea36695099063aee8f6796237598b837a3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2046
