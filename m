@@ -1,27 +1,33 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ipu6 hardware module
-Date: Sat, 08 Apr 2023 15:13:39 +0000
-Message-ID: <225292.rc1161123674@nixpkgs.nixlore.dev>
-In-Reply-To: <225292.patch.e4e00d22bfb5@nixpkgs.nixlore.dev>
-References: <225292@nixpkgs.nixlore.dev> <225292.patch.e4e00d22bfb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.soxr: 0.3.4 -> 0.3.5
+Date: Sat, 08 Apr 2023 15:15:47 +0000
+Message-ID: <225299.c1500911992@nixpkgs.nixlore.dev>
+In-Reply-To: <225299@nixpkgs.nixlore.dev>
+References: <225299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292#discussion_r1161123674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225299#issuecomment-1500911992
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    services.udev.extraRules = ''
-> +      SUBSYSTEM=="intel-ipu6-psys", MODE="0660", GROUP="video"
-> +    '';
-> +
-> +    services.v4l2-relayd = {
-> +      enable = mkDefault true;
-> +      input.format = mkIf (cfg.platform == "ipu6ep") (mkDefault "NV12");
-> +    };
+Result of `nixpkgs-review pr 225299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What worries me here is that we quietly set up the service here, and not even using our very own instance, something we could easily do.
+  15 packages built:
+
+- larynx-train (python310Packages.larynx-train)
+- larynx-train.dist (python310Packages.larynx-train.dist)
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python310Packages.librosa
+- python310Packages.librosa.dist
+- python310Packages.piano-transcription-inference
+- python310Packages.piano-transcription-inference.dist
+- python310Packages.soxr
+- python310Packages.soxr.dist
+- python310Packages.torchlibrosa
+- python310Packages.torchlibrosa.dist
+- python311Packages.soxr
+- python311Packages.soxr.dist
