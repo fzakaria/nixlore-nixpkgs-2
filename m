@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.srt: 3.5.2 -> 3.5.3
-Date: Sat, 08 Apr 2023 06:10:48 +0000
-Message-ID: <225263.patch.34763f48370a@nixpkgs.nixlore.dev>
-In-Reply-To: <225263@nixpkgs.nixlore.dev>
-References: <225263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
+Date: Sat, 08 Apr 2023 06:14:04 +0000
+Message-ID: <225258.r1376724811@nixpkgs.nixlore.dev>
+In-Reply-To: <225258@nixpkgs.nixlore.dev>
+References: <225258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225263/commits/34763f48370a3e46db2c0b1bdd8179c4de8f3ba9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#pullrequestreview-1376724811
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/srt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/srt/default.nix b/pkgs/development/python-modules/srt/default.nix
-index 1e91aad7b16d..62d03be0b177 100644
---- a/pkgs/development/python-modules/srt/default.nix
-+++ b/pkgs/development/python-modules/srt/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "srt";
--  version = "3.5.2";
-+  version = "3.5.3";
- 
-   disabled = pythonOlder "2.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7aa4ad5ce4126d3f53b3e7bc4edaa86653d0378bf1c0b1ab8c59f5ab41384450";
-+    sha256 = "sha256-SIQxUEOk8HQP0fh47WyqN2rAbXDhNfMGptxEYy7tDMA=";
-   };
- 
-   nativeCheckInputs = [
+Using nixpkgs-review:
+
+1 package built:
+infisical
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-225258]$ infisical 
+Infisical is a simple, end-to-end encrypted service that enables teams to sync and manage their environment variables across their development life cycle.
+
+Usage:
+  infisical [command]
+
+Available Commands:
+  export      Used to export environment variables to a file
+  help        Help about any command
+  init        Used to initialize your project with Infisical
+  login       Login into your Infisical account
+  reset       Used delete all Infisical related data on your machine
+  run         Used to inject environments variables into your application process
+  secrets     Used to create, read update and delete secrets
+  vault       Used to manage where your Infisical login token is saved on your machine
+
+Flags:
+  -d, --debug           Enable verbose logging
+      --domain string   Point the CLI to your own backend [can also set via environment variable name: INFISICAL_API_URL] (default "https://app.infisical.com/api")
+  -h, --help            help for infisical
+  -t, --toggle          Help message for toggle
+  -v, --version         version for infisical
+
+Use "infisical [command] --help" for more information about a command.
+```
+
+Builds and basic cli invocation works.
+
+Thanks for the contribution! UwU
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
