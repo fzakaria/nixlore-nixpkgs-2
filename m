@@ -1,15 +1,19 @@
-From: "luxus" <luxus@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.7 -> 0.20.8
-Date: Sat, 08 Apr 2023 09:06:04 +0000
-Message-ID: <225148.c1500831102@nixpkgs.nixlore.dev>
-In-Reply-To: <225148@nixpkgs.nixlore.dev>
-References: <225148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: fix build
+Date: Sat, 08 Apr 2023 09:12:34 +0000
+Message-ID: <225266.c1500832502@nixpkgs.nixlore.dev>
+In-Reply-To: <225266@nixpkgs.nixlore.dev>
+References: <225266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225148#issuecomment-1500831102
-X-GitHub-Login: luxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225266#issuecomment-1500832502
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm
+Result of `nixpkgs-review pr 225266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rustdesk
