@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.w1thermsensor: init at 2.0.0
-Date: Sat, 08 Apr 2023 11:49:49 +0000
-Message-ID: <225226.rc1161102739@nixpkgs.nixlore.dev>
-In-Reply-To: <225226.patch.27e4ed7bc051@nixpkgs.nixlore.dev>
-References: <225226@nixpkgs.nixlore.dev> <225226.patch.27e4ed7bc051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-rs: init at 0.10.7, mopidy-spotify: re-init at unstable-2023-04-21
+Date: Sat, 08 Apr 2023 11:57:10 +0000
+Message-ID: <225143.c1500875773@nixpkgs.nixlore.dev>
+In-Reply-To: <225143@nixpkgs.nixlore.dev>
+References: <225143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225226#discussion_r1161102739
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#issuecomment-1500875773
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/w1thermsensor/default.nix b/pkgs/development/python-modules/w1thermsensor/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytest-mock
-> +    pytest-asyncio
-> +  ] ++ lib.optionals (pythonOlder "3.11") [
-> +    tomli
-> +    # Tests for 2.0.0 currently fail on python3.11
-> +    # https://github.com/timofurrer/w1thermsensor/issues/116
-
-Would be better to set `doCheck = pythonOlder "3.11";` instead.
+I've gotta rebase this for a merge conflict anyway, but I'm going to push a test commit first to attempt to get logs out of ofborg for why that one test is failing on x86_64-linux (since I can't seem to replicate it any longer on my aarch64 system 🤔)
