@@ -1,41 +1,50 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "gilice" <104317939+gilice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluffychat: fix encryption
-Date: Sat, 08 Apr 2023 13:21:40 +0000
-Message-ID: <225286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fluffychat: fix encryption
+Date: Sat, 08 Apr 2023 13:21:41 +0000
+Message-ID: <225286.patch.984e27cd8467@nixpkgs.nixlore.dev>
+In-Reply-To: <225286@nixpkgs.nixlore.dev>
+References: <225286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225286/commits/984e27cd84672b1c9cbdabc3c88bea1e08acfbcf
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #225283.
-Also fixes this: https://github.com/NixOS/nixpkgs/pull/223117#issuecomment-1495032616
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #225283
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225286
-base-commit: e8a861f940da69ca8d4607b893354b7177f7250e
+ .../networking/instant-messengers/fluffychat/default.nix    | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+index e9b02b9cd385..28ffece57a40 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+@@ -8,6 +8,8 @@
+ , jsoncpp
+ , wrapGAppsHook
+ , makeDesktopItem
++, openssl
++, olm
+ }:
+ 
+ let
+@@ -36,7 +38,6 @@ stdenv.mkDerivation {
+     genericName = "Chat with your friends (matrix client)";
+     categories = [ "Chat" "Network" "InstantMessaging" ];
+   };
+-
+   buildInputs = [ gtk3 libsecret jsoncpp ];
+   nativeBuildInputs = [ autoPatchelfHook wrapGAppsHook imagemagick ];
+ 
+@@ -45,7 +46,8 @@ stdenv.mkDerivation {
+     mkdir -p $out/share
+     mv * $out/share
+ 
+-    ln -s $out/share/fluffychat $out/bin/fluffychat
++    makeWrapper "$out/share/fluffychat" "$out/bin/fluffychat" \
++      --prefix "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ openssl olm ]}"
+ 
+     FAV=$out/share/data/flutter_assets/assets/favicon.png
+     ICO=$out/share/icons
