@@ -1,31 +1,70 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkYarnPackage: fix uncopied resolutions field
-Date: Fri, 07 Apr 2023 17:23:14 +0000
-Message-ID: <214952.c1500484810@nixpkgs.nixlore.dev>
+Date: Sat, 08 Apr 2023 00:12:05 +0000
+Message-ID: <214952.r1376673460@nixpkgs.nixlore.dev>
 In-Reply-To: <214952@nixpkgs.nixlore.dev>
 References: <214952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1500484810
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#pullrequestreview-1376673460
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight how about now? I tested and it still seems to work.
+Approved.
 
-```console
-$ nix repl
-Welcome to Nix 2.14.1. Type :? for help.
+Looks good to me! No regressions against master either
 
-nix-repl> nixpkgs = builtins.getFlake (builtins.toString ./.)
+---
 
-nix-repl> pkgs = nixpkgs.legacyPackages.x86_64-linux
+Result of `nixpkgs-review pr 214952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-nix-repl> marp-cli = pkgs.mkYarnPackage { pname = "marp-cli"; version = "2.4.0"; src = pkgs.fetchFromGitHub { owner = "marp-team"; repo = "marp-cli"; rev = "v2.4.0"; sha256 = "vZ1EKjuicFxkzcT/akV3U7+1adhMkJUgC3mALsAw/WM="; }; }
+  1 package marked as broken and skipped:
 
-nix-repl> :b marp-cli
+- micropad
 
-This derivation produced the following outputs:
-  out -> /nix/store/acszdx7jxpvq693w1p5lklbazni7d0bs-marp-team-marp-cli-2.4.0
-```
+  6 packages failed to build: (all broken in master)
+
+- apache-airflow (python310Packages.apache-airflow) (dependency marked broken on master)
+- apache-airflow.dist (python310Packages.apache-airflow.dist) (dependency marked broken on master)
+- plausible (broken on master - Hydra failure <https://hydra.nixos.org/build/214562347>)
+- python311Packages.apache-airflow (dependency marked broken on master)
+- python311Packages.apache-airflow.dist (dependency marked broken on master)
+- zammad (broken on master - Hydra failure <https://hydra.nixos.org/build/214559699>)
+
+  31 packages built:
+
+- gotify-server
+- grafana-image-renderer
+- hedgedoc
+- heroic
+- heroic-unwrapped
+- jellyseerr
+- lemmy-ui
+- listmonk
+- matrix-alertmanager
+- matrix-appservice-discord
+- matrix-appservice-slack
+- matrix-hookshot
+- meshcentral
+- mirakurun
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pomerium
+- powerdns-admin
+- puppeteer-cli
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sharedown
+- synapse-admin
+- uivonim
+- v2raya
+- woodpecker-server
+- yarn2nix
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
