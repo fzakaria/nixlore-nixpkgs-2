@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_rssh: init at unstable-2023-01-09
-Date: Sat, 08 Apr 2023 19:34:14 +0000
-Message-ID: <209962.rc1161149439@nixpkgs.nixlore.dev>
-In-Reply-To: <209962.rc1131674200@nixpkgs.nixlore.dev>
-References: <209962@nixpkgs.nixlore.dev> <209962.rc1131674200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-kyocera: build reversed `rastertokpsl` from source, add models
+Date: Sat, 08 Apr 2023 22:11:00 +0000
+Message-ID: <209561.c1500986988@nixpkgs.nixlore.dev>
+In-Reply-To: <209561@nixpkgs.nixlore.dev>
+References: <209561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209962#discussion_r1161149439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209561#issuecomment-1500986988
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_rssh/default.nix b/pkgs/os-specific/linux/pam_rssh/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pname = "pam_rssh";
-> +  version = "unstable-2023-01-12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "z4yx";
-> +    repo = pname;
-> +    rev = "773823b9a8605436e5bcfabd1c3ff8deb8503f43";
-> +    hash = "sha512-rAr4ugo+IaxOKXtfEq9stK4edodork2uz10trHDv9MN4Oc296uDQjLh8Sle04Z4mbW56rWlT8eHrW6YpqGHFpw==";
-
-I am not sure if this is supported by the update bot by default.
+I'm not sure I can provide valuable input here. For example, I don't have one of the supported printers available to verify the change.
+Maybe it would be better to create a package independent of cups-kyocera or toggle the use of rastertokpsl via a parameter?
