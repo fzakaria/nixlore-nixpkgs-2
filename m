@@ -1,10 +1,12 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "Elias Naur" <mail@eliasnaur.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: tighten platform flags special-case for aarch64-darwin
-Date: Sat, 08 Apr 2023 19:12:55 +0000
-Message-ID: <225328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: tighten platform flags special-case for aarch64-darwin
+Date: Sat, 08 Apr 2023 19:12:56 +0000
+Message-ID: <225328.patch.c10a195ab1b5@nixpkgs.nixlore.dev>
+In-Reply-To: <225328@nixpkgs.nixlore.dev>
+References: <225328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225328/commits/c10a195ab1b577918fdfa1f4a08b7b634f137be9
 X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,28 +24,44 @@ not the build platform. This change fixes that.
 
 While we're here, tigthen the special-case to cover only the problematic
 flags: `-with-cpu` and `-with-arch`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225328
-base-commit: d7d3821ab83260e5b9d376b39fa139989c61c978
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 3 +--
+ pkgs/development/compilers/gcc/common/platform-flags.nix  | 7 +++++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 771c16d84b7b..aa8ecc62e55a 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -217,8 +217,7 @@ let
+     ++ lib.optional javaAwtGtk "--enable-java-awt=gtk"
+     ++ lib.optional (langJava && javaAntlr != null) "--with-antlr-jar=${javaAntlr}"
+ 
+-    # TODO: aarch64-darwin has clang stdenv and its arch and cpu flag values are incompatible with gcc
+-    ++ lib.optionals (!(stdenv.isDarwin && stdenv.isAarch64)) (import ../common/platform-flags.nix { inherit (stdenv)  targetPlatform; inherit lib; })
++    ++ import ../common/platform-flags.nix { inherit (stdenv)  targetPlatform; inherit lib; }
+     ++ lib.optionals (targetPlatform != hostPlatform) crossConfigureFlags
+     ++ lib.optional disableBootstrap' "--disable-bootstrap"
+ 
+diff --git a/pkgs/development/compilers/gcc/common/platform-flags.nix b/pkgs/development/compilers/gcc/common/platform-flags.nix
+index c0593cd781ed..57d7438fcd3a 100644
+--- a/pkgs/development/compilers/gcc/common/platform-flags.nix
++++ b/pkgs/development/compilers/gcc/common/platform-flags.nix
+@@ -1,12 +1,15 @@
+ { lib, targetPlatform }:
+ 
+ let
++  isAarch64Darwin = targetPlatform.isDarwin && targetPlatform.isAarch64;
+   gcc = targetPlatform.gcc or {};
+   p =  gcc
+     // targetPlatform.parsed.abi;
+ in lib.concatLists [
+-  (lib.optional (!targetPlatform.isx86_64 && p ? arch) "--with-arch=${p.arch}") # --with-arch= is unknown flag on x86_64
+-  (lib.optional (p ? cpu) "--with-cpu=${p.cpu}")
++  # --with-arch= is unknown flag on x86_64 and aarch64-darwin.
++  (lib.optional (!targetPlatform.isx86_64 && !isAarch64Darwin && p ? arch) "--with-arch=${p.arch}")
++  # --with-cpu on aarch64-darwin fails with "Unknown cpu used in --with-cpu=apple-a13".
++  (lib.optional (!isAarch64Darwin && p ? cpu) "--with-cpu=${p.cpu}")
+   (lib.optional (p ? abi) "--with-abi=${p.abi}")
+   (lib.optional (p ? fpu) "--with-fpu=${p.fpu}")
+   (lib.optional (p ? float) "--with-float=${p.float}")
