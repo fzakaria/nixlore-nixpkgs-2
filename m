@@ -1,27 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 0.18.4 -> 0.19.1
-Date: Sat, 08 Apr 2023 01:24:02 +0000
-Message-ID: <224152.rc1161041583@nixpkgs.nixlore.dev>
-In-Reply-To: <224152.rc1161038933@nixpkgs.nixlore.dev>
-References: <224152@nixpkgs.nixlore.dev> <224152.rc1161038933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
+Date: Sat, 08 Apr 2023 01:36:13 +0000
+Message-ID: <224090.rc1161042878@nixpkgs.nixlore.dev>
+In-Reply-To: <224090.patch.e8210b1596ce@nixpkgs.nixlore.dev>
+References: <224090@nixpkgs.nixlore.dev> <224090.patch.e8210b1596ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224152#discussion_r1161041583
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#discussion_r1161042878
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
-> @@ -121,21 +124,20 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-Wno-format-security"
-> -  ];
-> -
->    cmakeFlags = [
->      "-Wno-dev"
->    ];
+> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+> @@ -55,37 +71,67 @@ let
+>        export SNAPSHOT_PATH="$FLUTTER_ROOT/bin/cache/flutter_tools.snapshot"
+>        export STAMP_PATH="$FLUTTER_ROOT/bin/cache/flutter_tools.stamp"
 >  
-> +  NIX_LDFLAGS = "-lX11";
+> -      export DART_SDK_PATH="${dart}"
+> +      export DART_SDK_PATH="$(which dart)"
 
-Make a PR upstream and fetchpatch it is probably preferred
+Shouldn't it point to the root of the dart sdk, not the dart binary?
