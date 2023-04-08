@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
-Date: Sat, 08 Apr 2023 19:39:11 +0000
-Message-ID: <225220.c1500963383@nixpkgs.nixlore.dev>
-In-Reply-To: <225220@nixpkgs.nixlore.dev>
-References: <225220@nixpkgs.nixlore.dev>
+Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
+Date: Sat, 08 Apr 2023 19:39:48 +0000
+Message-ID: <225277.c1500963481@nixpkgs.nixlore.dev>
+In-Reply-To: <225277@nixpkgs.nixlore.dev>
+References: <225277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1500963383
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500963481
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have cherry-picked 4b9280f8fd008b7bd22aeff50ede5195dcf355fb and then reverted it so we won't forget to do so.
-
-Once `staging-next` merges to `staging` github will drop the cherry-picked commit, and then when this merges it will revert 4b9280f8fd008b7bd22aeff50ede5195dcf355fb.
+I just tested with `startplasma-wayland`, river, and Hyprland, trying to reproduce equivalent conditions as much as possible (esp fractional scaling of my hidpi laptop display to `2.25`) and I can only repro on sway. I do notice that text looks a little blurry on those compositors on the fractional scaling output, while on sway it looks crisp all the time.  :thinking:
