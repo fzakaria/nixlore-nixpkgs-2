@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.22 -> 6.1.23, linux_xanmod_latest: 6.2.9 -> 6.2.10
-Date: Sat, 08 Apr 2023 16:04:11 +0000
-Message-ID: <225295.c1500921894@nixpkgs.nixlore.dev>
-In-Reply-To: <225295@nixpkgs.nixlore.dev>
-References: <225295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.certifi: add support for system-wide cacert
+Date: Sat, 08 Apr 2023 16:04:13 +0000
+Message-ID: <225294.c1500921898@nixpkgs.nixlore.dev>
+In-Reply-To: <225294@nixpkgs.nixlore.dev>
+References: <225294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225295#issuecomment-1500921894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225294#issuecomment-1500921898
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
