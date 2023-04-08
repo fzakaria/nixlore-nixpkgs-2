@@ -1,27 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.0
-Date: Sat, 08 Apr 2023 19:28:50 +0000
-Message-ID: <225326.rc1161148912@nixpkgs.nixlore.dev>
-In-Reply-To: <225326.rc1161146770@nixpkgs.nixlore.dev>
-References: <225326@nixpkgs.nixlore.dev> <225326.rc1161146770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: gross hack for staging-next to fix scipy **revert this when merging staging-next to staging**
+Date: Sat, 08 Apr 2023 19:29:55 +0000
+Message-ID: <225273.c1500961697@nixpkgs.nixlore.dev>
+In-Reply-To: <225273@nixpkgs.nixlore.dev>
+References: <225273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225326#discussion_r1161148912
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225273#issuecomment-1500961697
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/asusctl/default.nix b/pkgs/applications/system/asusctl/default.nix
-> @@ -13,32 +13,30 @@
-> [...]
->      rev = version;
-> -    hash = "sha256-6AitRpyLIq5by9/rXdIC8AChMVKZmR1Eo5GTo+DtGhc=";
-> +    hash = "sha256-QXRUi/CiJTG04Kv/p3PWVloPIguLyfFQoiY6tCQIF/M=";
->    };
->  
->    cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> +    lockFile = "${src}/Cargo.lock";
+> Maybe we won't need this more complex temporary hack (i.e. do this smaller amount of rebuilds).
 
-Ah, okay, I'll revert that and update the vendored lockfile then.
+Meaning that you intend to merge https://github.com/NixOS/nixpkgs/pull/225220 and revert 46f29d4bd6305a9f7c743d3f9022a8d5f6d3cb12?
