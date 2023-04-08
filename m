@@ -1,17 +1,17 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: audiobookshelf
-Date: Sat, 08 Apr 2023 22:40:54 +0000
-Message-ID: <225337.c1500991094@nixpkgs.nixlore.dev>
-In-Reply-To: <225337@nixpkgs.nixlore.dev>
-References: <225337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipu6 hardware module
+Date: Sat, 08 Apr 2023 22:43:00 +0000
+Message-ID: <225292.c1500991383@nixpkgs.nixlore.dev>
+In-Reply-To: <225292@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225337#issuecomment-1500991094
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292#issuecomment-1500991383
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has already been packaged in https://github.com/NixOS/nixpkgs/pull/213265
+> Finally, new modules need to appear in the release notes.
 
-It's available in the unstable channel
+done
