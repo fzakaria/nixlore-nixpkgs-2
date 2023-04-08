@@ -1,25 +1,15 @@
-From: "ThatsNoMoon" <ThatsNoMoon@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: audiobookshelf
-Date: Sat, 08 Apr 2023 20:24:22 +0000
-Message-ID: <225337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] perl536Packages: cross fixes
+Date: Sat, 08 Apr 2023 20:29:22 +0000
+Message-ID: <225086.c1500972117@nixpkgs.nixlore.dev>
+In-Reply-To: <225086@nixpkgs.nixlore.dev>
+References: <225086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225337
-X-GitHub-Login: ThatsNoMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086#issuecomment-1500972117
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Audiobookshelf is a self-hosted podcast and audiobook server.
-
-**Metadata**
-
-* homepage URL: https://audiobookshelf.org
-* source URL: https://github.com/advplyr/audiobookshelf
-* license: GPL-3.0
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225337
+Marked as draft for now, see #222427
