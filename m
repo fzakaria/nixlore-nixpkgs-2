@@ -1,47 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "regadas" <regadas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.httpaf: use Dune 3
-Date: Sat, 08 Apr 2023 07:40:42 +0000
-Message-ID: <225270.patch.3fe937a0c385@nixpkgs.nixlore.dev>
-In-Reply-To: <225270@nixpkgs.nixlore.dev>
-References: <225270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trino-cli: 410 -> 412
+Date: Sat, 08 Apr 2023 07:41:13 +0000
+Message-ID: <225271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225270/commits/3fe937a0c385165c93c5f7471ccdb96652df2fa7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225271
+X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/httpaf/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
-index 508b2e4b7f76..f262d51ee7dc 100644
---- a/pkgs/development/ocaml-modules/httpaf/default.nix
-+++ b/pkgs/development/ocaml-modules/httpaf/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, fetchpatch, buildDunePackage, ocaml
-+{ lib, fetchFromGitHub, fetchpatch, buildDunePackage
- , angstrom, faraday, alcotest
- }:
- 
-@@ -6,7 +6,8 @@ buildDunePackage rec {
-   pname = "httpaf";
-   version = "0.7.1";
- 
--  useDune2 = true;
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-     owner = "inhabitedtype";
-@@ -17,7 +18,7 @@ buildDunePackage rec {
- 
-   checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ angstrom faraday ];
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
- 
-   meta = {
-     description = "A high-performance, memory-efficient, and scalable web server for OCaml";
+Bump trino-cli to the latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225271
+base-commit: 0d3d2a2231c762e59ac876b3920e569d5cf40646
