@@ -1,40 +1,21 @@
-From: "K900" <me@0upti.me>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qtwebengine: 5.15.12 -> 5.15.13
-Date: Sat, 08 Apr 2023 20:07:45 +0000
-Message-ID: <225336.patch.8e166f4acdca@nixpkgs.nixlore.dev>
-In-Reply-To: <225336@nixpkgs.nixlore.dev>
-References: <225336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipu6 hardware module
+Date: Sat, 08 Apr 2023 20:17:34 +0000
+Message-ID: <225292.rc1161153750@nixpkgs.nixlore.dev>
+In-Reply-To: <225292.rc1161152456@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev> <225292.rc1161152456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225336/commits/8e166f4acdcaf46142d967df103780e0a2ffd9a6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292#discussion_r1161153750
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.15/srcs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/video/v4l2-relayd.nix b/nixos/modules/services/video/v4l2-relayd.nix
+> @@ -0,0 +1,197 @@
+> +{ config, lib, pkgs, utils, ... }:
+> +with lib;
+> +with utils;
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-index 07631fa46af1..fad70cdcc7ee 100644
---- a/pkgs/development/libraries/qt-5/5.15/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-@@ -42,7 +42,7 @@ lib.mapAttrs mk (lib.importJSON ./srcs-generated.json)
- 
-   qtwebengine =
-     let
--      branchName = "5.15.12";
-+      branchName = "5.15.13";
-       rev = "v${branchName}-lts";
-     in
-     {
-@@ -50,7 +50,7 @@ lib.mapAttrs mk (lib.importJSON ./srcs-generated.json)
- 
-       src = fetchgit {
-         url = "https://github.com/qt/qtwebengine.git";
--        sha256 = "sha256-8EQqSvxw9rqf+64CIbcCb1VXhNx1GNC8eDIgLyYDyvk=";
-+        sha256 = "sha256-gZmhJTA5A3+GeySJoppYGffNC6Ych2pOYlsu3w+fnmw=";
-         inherit rev branchName;
-         fetchSubmodules = true;
-         leaveDotGit = true;
+done
