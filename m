@@ -1,17 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Thu, 06 Apr 2023 15:41:24 +0000
-Message-ID: <206476.c1499269278@nixpkgs.nixlore.dev>
-In-Reply-To: <206476@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bambu-studio: init at 01.06.02.04
+Date: Sat, 08 Apr 2023 21:00:40 +0000
+Message-ID: <206495.c1500977063@nixpkgs.nixlore.dev>
+In-Reply-To: <206495@nixpkgs.nixlore.dev>
+References: <206495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#issuecomment-1499269278
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1500977063
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done one push to rebase and another push to update the mongosh FOD hash (see commit message for why)
-
-I think this should be good now, but I'll do more tests and solicit another review so I'm not self-reviewing
+Just bumped the version to [01.05.00.61](https://github.com/bambulab/BambuStudio/releases/tag/v01.05.00.61) ([diff](https://github.com/bambulab/BambuStudio/compare/v01.05.00.59...v01.05.00.61)) and it works for me. We should look deeper into why it's segfaulting for some people.
