@@ -1,31 +1,22 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] remove trailing whitespace
-Date: Sat, 08 Apr 2023 07:46:08 +0000
-Message-ID: <225272.patch.75bbbbd39b15@nixpkgs.nixlore.dev>
-In-Reply-To: <225272@nixpkgs.nixlore.dev>
-References: <225272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] perl536Packages: cross fixes
+Date: Sat, 08 Apr 2023 08:00:20 +0000
+Message-ID: <225086.rc1161080472@nixpkgs.nixlore.dev>
+In-Reply-To: <225086.patch.b4f132adc7bf@nixpkgs.nixlore.dev>
+References: <225086@nixpkgs.nixlore.dev> <225086.patch.b4f132adc7bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225272/commits/75bbbbd39b15341bb54197db321ea37fc6e25b4b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225086#discussion_r1161080472
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/meta.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -255,6 +255,7 @@ let
+>        url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-2.37.tar.gz";
+>        hash = "sha256-MAC8vphIJkP3a7z/zkL9SPJMY6ZFf4qiwWlfSBrJ7VE=";
+>      };
+> +    nativeBuildInputs = [ buildPackages.perl ];
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 1ce44a9065fe..30bfb392c93d 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -185,7 +185,7 @@ meta.hydraPlatforms = [];
- If set to `true`, the package is marked as "broken", meaning that it won’t show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless the environment variable [`NIXPKGS_ALLOW_BROKEN`](#opt-allowBroken) is set.
- Such unconditionally-broken packages should be removed from Nixpkgs eventually unless they are fixed.
- 
--The value of this attribute can depend on a package's arguments, including `stdenv`. 
-+The value of this attribute can depend on a package's arguments, including `stdenv`.
- This means that `broken` can be used to express constraints, for example:
- 
- - Does not cross compile
+We should provide a comment to this hack and the assignment (which is an implicit override of perl.mini) should only be done for cross-compilation (to document the intention).
