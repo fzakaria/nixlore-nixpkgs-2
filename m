@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuid: 20230228 -> 20230406
-Date: Sat, 08 Apr 2023 22:22:14 +0000
-Message-ID: <225347.c1500988734@nixpkgs.nixlore.dev>
-In-Reply-To: <225347@nixpkgs.nixlore.dev>
-References: <225347@nixpkgs.nixlore.dev>
+Subject: Re: Package request: audiobookshelf
+Date: Sat, 08 Apr 2023 22:40:54 +0000
+Message-ID: <225337.c1500991094@nixpkgs.nixlore.dev>
+In-Reply-To: <225337@nixpkgs.nixlore.dev>
+References: <225337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225347#issuecomment-1500988734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225337#issuecomment-1500991094
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This has already been packaged in https://github.com/NixOS/nixpkgs/pull/213265
 
-  2 packages built:
-
-- cpuid
-- hw-probe
+It's available in the unstable channel
