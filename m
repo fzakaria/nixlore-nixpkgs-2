@@ -1,27 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
-Date: Sat, 08 Apr 2023 23:17:38 +0000
-Message-ID: <225051.rc1161168742@nixpkgs.nixlore.dev>
-In-Reply-To: <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
-References: <225051@nixpkgs.nixlore.dev> <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add assertion for only allowing one sidekiq scheduler queue
+Date: Sat, 08 Apr 2023 23:20:31 +0000
+Message-ID: <225005.rc1161169039@nixpkgs.nixlore.dev>
+In-Reply-To: <225005.patch.431ccf26e49e@nixpkgs.nixlore.dev>
+References: <225005@nixpkgs.nixlore.dev> <225005.patch.431ccf26e49e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#discussion_r1161168742
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225005#discussion_r1161169039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -309,18 +370,24 @@ let
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -513,6 +513,17 @@ in {
 > [...]
->      meta = {
->        # Add default meta information
->        platforms = go.meta.platforms or lib.platforms.all;
-> -    } // meta;
-> -  });
-> -in
-> -lib.warnIf (buildFlags != "" || buildFlagsArray != "")
-> -  "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
+> +          (lib.mapAttrsToList
+> +            (_: v: builtins.elem "scheduler" v.jobClasses || v.jobClasses == [ ])
+> +            cfg.sidekiqProcesses);
+> +        message = ''
+> +          There can be only one Sidekiq queue in
+> +          services.mastodon.sidekiqProcesses with jobClass
+> +          "scheduler".
+> +        '';
 
-This shouldn't be removed either.
+```suggestion
+        message = "There must be one and only one Sidekiq queue in services.mastodon.sidekiqProcesses with jobClass \"scheduler\".";
+```
