@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: Respect nixpkgs Python package overrides instead of replacing them
-Date: Sat, 11 Feb 2023 00:34:28 +0000
-Message-ID: <104161.closed.1676075668@nixpkgs.nixlore.dev>
-In-Reply-To: <104161@nixpkgs.nixlore.dev>
-References: <104161@nixpkgs.nixlore.dev>
+Subject: Re: Problem running Publii AppImage using appimage-run
+Date: Sat, 08 Apr 2023 20:08:27 +0000
+Message-ID: <104376.c1500968712@nixpkgs.nixlore.dev>
+In-Reply-To: <104376@nixpkgs.nixlore.dev>
+References: <104376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104161
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104376#issuecomment-1500968712
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+file dialog issue fixed in https://github.com/NixOS/nixpkgs/pull/161739
