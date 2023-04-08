@@ -1,15 +1,15 @@
-From: "0x241F31" <0x241F31@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --use-substitutes and flakes
-Date: Fri, 07 Apr 2023 09:38:55 +0000
-Message-ID: <220335.c1500123005@nixpkgs.nixlore.dev>
-In-Reply-To: <220335@nixpkgs.nixlore.dev>
-References: <220335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain: init at 0.0.105
+Date: Sat, 08 Apr 2023 15:44:22 +0000
+Message-ID: <220360.c1500917842@nixpkgs.nixlore.dev>
+In-Reply-To: <220360@nixpkgs.nixlore.dev>
+References: <220360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220335#issuecomment-1500123005
-X-GitHub-Login: 0x241F31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220360#issuecomment-1500917842
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any workaround for now?
+I wonder why this was closed without merging?
