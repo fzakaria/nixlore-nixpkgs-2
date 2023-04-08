@@ -1,24 +1,19 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail-riscv-rv32,sail-riscv-rv64: fix build on darwin
-Date: Sat, 08 Apr 2023 21:58:23 +0000
-Message-ID: <225346.rc1161162848@nixpkgs.nixlore.dev>
-In-Reply-To: <225346.patch.07c7ec4d1a3d@nixpkgs.nixlore.dev>
-References: <225346@nixpkgs.nixlore.dev> <225346.patch.07c7ec4d1a3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: init at 12.0.4
+Date: Sat, 08 Apr 2023 22:03:17 +0000
+Message-ID: <225322.c1500985830@nixpkgs.nixlore.dev>
+In-Reply-To: <225322@nixpkgs.nixlore.dev>
+References: <225322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225346#discussion_r1161162848
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#issuecomment-1500985830
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
-> @@ -24,14 +25,23 @@ stdenv.mkDerivation rec {
->    buildInputs = with ocamlPackages; [ zlib linksem ];
->    strictDeps = true;
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/riscv/sail-riscv/pull/250/commits/8bd37c484b83a8ce89c8bb7a001b8ae34dc4d77f.patch";
+There are some differences between the directory structure of Tor Browser & Mullvad Browser:
+[browser/config/mozconfigs/tor-browser](https://gitlab.torproject.org/tpo/applications/tor-browser/-/blob/tor-browser-102.9.0esr-12.5-1/browser/config/mozconfigs/tor-browser)
+[browser/config/mozconfigs/mullvad-browser](https://gitlab.torproject.org/tpo/applications/mullvad-browser/-/blob/mullvad-browser-102.9.0esr-12.0-2/browser/config/mozconfigs/mullvad-browser)
 
-Does this patch handle aarch64-darwin ?
+I've been trying various things, but I keep getting that profile error.
