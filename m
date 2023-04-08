@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: explicitly disable __contentAddressed
-Date: Sat, 08 Apr 2023 06:55:17 +0000
-Message-ID: <225264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: explicitly disable __contentAddressed
+Date: Sat, 08 Apr 2023 06:55:18 +0000
+Message-ID: <225264.patch.5eea75607435@nixpkgs.nixlore.dev>
+In-Reply-To: <225264@nixpkgs.nixlore.dev>
+References: <225264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225264/commits/5eea75607435e2d68cfa5b4d86c4919ee505ecb0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change attempt to enable content addressing on nodejs breaks the `nodejs` binary:
+Without the change attempt to enable content addressing on nodejs
+breaks the `nodejs` binary:
 
     $ nix build -f. nodejs --arg config '{ contentAddressedByDefault = true; }'
     $ LANG=C ./result/bin/node
@@ -35,30 +38,26 @@ Without the change attempt to enable content addressing on nodejs breaks the `no
     Trace/breakpoint trap (core dumped)
 
 Let's override the default by always disable content addressing.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225264
-base-commit: 456d8190ad756a30d69064381b5149bceabc14a6
+ pkgs/development/web/nodejs/nodejs.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 18edea1ab65b..52283d89bddf 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -96,6 +96,14 @@ let
+ 
+     enableParallelBuilding = true;
+ 
++    # Don't allow enabling content addressed conversion as `nodejs`
++    # checksums it's image before conversion happens and image loading
++    # breaks:
++    #   $ nix build -f. nodejs --arg config '{ contentAddressedByDefault = true; }'
++    #   $ ./result/bin/node
++    #   Check failed: VerifyChecksum(blob).
++    __contentAddressed = false;
++
+     passthru.interpreterName = "nodejs";
+ 
+     passthru.pkgs = callPackage ../../node-packages/default.nix {
