@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow-bin: 2.11.0 -> 2.12.0
-Date: Sat, 08 Apr 2023 09:17:06 +0000
-Message-ID: <225174.c1500833947@nixpkgs.nixlore.dev>
-In-Reply-To: <225174@nixpkgs.nixlore.dev>
-References: <225174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: fix build
+Date: Sat, 08 Apr 2023 09:23:17 +0000
+Message-ID: <225266.r1376742220@nixpkgs.nixlore.dev>
+In-Reply-To: <225266@nixpkgs.nixlore.dev>
+References: <225266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225174#issuecomment-1500833947
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225266#pullrequestreview-1376742220
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Changes requested.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-225174-to-release-22.11 origin/release-22.11
-cd .worktree/backport-225174-to-release-22.11
-git checkout -b backport-225174-to-release-22.11
-ancref=$(git merge-base cd07e0258cf73e1bcbd0c9abc5513baa091ee801 09d8f40cc3ea3c007e25256d9c75271410c5a55d)
-git cherry-pick -x $ancref..09d8f40cc3ea3c007e25256d9c75271410c5a55d
-```
+`cargoPatches` should be removed since we don't use it anymore. And the comment on magnus-opus moved next to `cargoLock` to make it clear the change from upstream.
+
+The rest LGTM!
