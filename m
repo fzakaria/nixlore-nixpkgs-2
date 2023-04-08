@@ -1,27 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.11] aws-workspaces: 4.1.0 -> 4.5.0
-Date: Sat, 08 Apr 2023 20:40:03 +0000
-Message-ID: <225163.rc1161155730@nixpkgs.nixlore.dev>
-In-Reply-To: <225163.patch.47525a9ff64c@nixpkgs.nixlore.dev>
-References: <225163@nixpkgs.nixlore.dev> <225163.patch.47525a9ff64c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyx: fix cross
+Date: Sat, 08 Apr 2023 20:40:08 +0000
+Message-ID: <225329.merged.1680986408@nixpkgs.nixlore.dev>
+In-Reply-To: <225329@nixpkgs.nixlore.dev>
+References: <225329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225163#discussion_r1161155730
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225329
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3822,6 +3822,18 @@
-> [...]
-> +    email = "hi@d-xo.org";
-> +    github = "d-xo";
-> +    githubId = 6689924;
-> +    name = "David Terry";
-> +  };
-> +  dylanmtaylor = {
-> +    email = "dylan@dylanmtaylor.com";
-> +    github = "dylamtaylor";
-
-Can you fix this to dylanmtaylor? There is a typo here.
+Merged into master as 7cb92d085df73b00e3fda431e0a00b2b9b61f6ac.
