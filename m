@@ -1,15 +1,26 @@
-From: "yashlala" <yashlala@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
-Date: Sat, 08 Apr 2023 22:18:12 +0000
-Message-ID: <225277.c1500988072@nixpkgs.nixlore.dev>
-In-Reply-To: <225277@nixpkgs.nixlore.dev>
-References: <225277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.immutabledict: 2.2.3 -> 2.2.4
+Date: Sat, 08 Apr 2023 22:18:55 +0000
+Message-ID: <225320.c1500988183@nixpkgs.nixlore.dev>
+In-Reply-To: <225320@nixpkgs.nixlore.dev>
+References: <225320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500988072
-X-GitHub-Login: yashlala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225320#issuecomment-1500988183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edrex I can confirm that. I can also confirm that there are no crashes with all outputs scaled to 3; there need to be _different_ scaling factors. Here's a link to the [Arch issue](https://bugs.archlinux.org/task/78149) I opened, where I record my findings.
+Result of `nixpkgs-review pr 225320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- mozphab
+- mozphab.dist
+- octoprint
+- octoprint.dist
+- python310Packages.immutabledict
+- python310Packages.immutabledict.dist
+- python311Packages.immutabledict
+- python311Packages.immutabledict.dist
