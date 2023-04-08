@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cartopy: fix failing tests with proj 9.2
-Date: Sat, 08 Apr 2023 09:56:39 +0000
-Message-ID: <224135.c1500850389@nixpkgs.nixlore.dev>
-In-Reply-To: <224135@nixpkgs.nixlore.dev>
-References: <224135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.14.3 -> 1.14.4
+Date: Sat, 08 Apr 2023 10:16:30 +0000
+Message-ID: <224297.c1500859972@nixpkgs.nixlore.dev>
+In-Reply-To: <224297@nixpkgs.nixlore.dev>
+References: <224297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224135#issuecomment-1500850389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224297#issuecomment-1500859972
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/installing-cartopy-cmaps-geocat-viz-metpy-for-a-python-project/27020/2
+Backport to release-22.11?
