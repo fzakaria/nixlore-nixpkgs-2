@@ -1,17 +1,20 @@
-From: "yashlala" <yashlala@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
-Date: Sat, 08 Apr 2023 22:21:11 +0000
-Message-ID: <225277.c1500988544@nixpkgs.nixlore.dev>
-In-Reply-To: <225277@nixpkgs.nixlore.dev>
-References: <225277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20230228 -> 20230406
+Date: Sat, 08 Apr 2023 22:22:14 +0000
+Message-ID: <225347.c1500988734@nixpkgs.nixlore.dev>
+In-Reply-To: <225347@nixpkgs.nixlore.dev>
+References: <225347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500988544
-X-GitHub-Login: yashlala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225347#issuecomment-1500988734
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do note that I don't have an issue when _moving_ windows, only when creating new ones. 
+Result of `nixpkgs-review pr 225347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I half-remember problems with moving windows yesterday, but couldn't reproduce it today. I wouldn't rule out the "two separate issues" case yet.
+  2 packages built:
+
+- cpuid
+- hw-probe
