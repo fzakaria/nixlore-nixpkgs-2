@@ -1,75 +1,85 @@
 From: "Cody Hiar" <cody@hiar.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] transifex-cli: init at 1.6.7
-Date: Sat, 08 Apr 2023 16:14:37 +0000
-Message-ID: <225312.patch.9bc44ccfd766@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sphinx-intl: init at 2.1.0
+Date: Sat, 08 Apr 2023 16:14:38 +0000
+Message-ID: <225312.patch.e9e20777cff7@nixpkgs.nixlore.dev>
 In-Reply-To: <225312@nixpkgs.nixlore.dev>
 References: <225312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225312/commits/9bc44ccfd766f56f34932c083578432f6a4cc519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225312/commits/e9e20777cff7124ba1bf51f410701a198016d254
 X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/transifex-cli/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/transifex-cli/default.nix
+ .../python-modules/sphinx-intl/default.nix    | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-intl/default.nix
 
-diff --git a/pkgs/applications/misc/transifex-cli/default.nix b/pkgs/applications/misc/transifex-cli/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-intl/default.nix b/pkgs/development/python-modules/sphinx-intl/default.nix
 new file mode 100644
-index 000000000000..63372498136d
+index 000000000000..1fdf937ae650
 --- /dev/null
-+++ b/pkgs/applications/misc/transifex-cli/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/sphinx-intl/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
-+, buildGoModule
++, buildPythonPackage
 +, fetchFromGitHub
++, transifex-cli
++, babel
++, click
++, setuptools
++, sphinx
++, pytestCheckHook
++, mock
 +}:
 +
-+buildGoModule rec {
-+  pname = "transifex-cli";
-+  version = "1.6.7";
++buildPythonPackage rec {
++  pname = "sphinx-intl";
++  version = "2.1.0";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "transifex";
-+    repo = "cli";
-+    rev = "v${version}";
-+    sha256 = "sha256-5166P44HSRKQ0pCh1BCPd1ZUryh/IBDumcnLYA+CSBY=";
++ src = fetchFromGitHub {
++    owner = "sphinx-doc";
++    repo = pname;
++    rev = version;
++    hash = "sha256-U/YCviGrsZNruVzfP0P2dGcB0K0Afh+XUZtp71OeP6c=";
 +  };
 +
-+  vendorSha256 = "sha256-rcimaHr3fFeHSjZXw1w23cKISCT+9t8SgtPnY/uYGAU=";
-+
-+  ldflags = [
-+    "-s" "-w" "-X 'github.com/transifex/cli/internal/txlib.Version=${version}'"
++  propagatedBuildInputs = [
++    babel
++    click
++    setuptools
++    sphinx
 +  ];
 +
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/tx
-+  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++    mock
++    transifex-cli
++  ];
 +
-+  # Tests contain network calls
-+  doCheck = false;
++  pythonImportsCheck = [ "sphinx_intl" ];
 +
 +  meta = with lib; {
-+    description = "The Transifex command-line client";
-+    homepage = "https://github.com/transifex/transifex-cli";
-+    license = licenses.asl20;
++    description = "Sphinx utility that make it easy to translate and to apply translation";
++    homepage = "https://github.com/sphinx-doc/sphinx-intl";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ thornycrackers ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1f44d0b9895..87434fb87722 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12979,6 +12979,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 267dc6f25fc6..f726fba05ef5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11069,6 +11069,8 @@ self: super: with self; {
  
-   transifex-client = python39.pkgs.callPackage ../tools/text/transifex-client { };
+   sphinx-hoverxref = callPackage ../development/python-modules/sphinx-hoverxref { };
  
-+  transifex-cli = callPackage ../applications/misc/transifex-cli { };
++  sphinx-intl = callPackage ../development/python-modules/sphinx-intl { };
 +
-   translate-shell = callPackage ../applications/misc/translate-shell { };
+   sphinx-jupyterbook-latex = callPackage ../development/python-modules/sphinx-jupyterbook-latex { };
  
-   translatepy = with python3.pkgs; toPythonApplication translatepy;
+   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
