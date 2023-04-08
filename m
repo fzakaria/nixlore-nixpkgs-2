@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MasterCATZ" <MasterCATZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests: Add test for VS Code - Remote SSH
-Date: Wed, 05 Apr 2023 13:21:26 +0000
-Message-ID: <207646.c1497477542@nixpkgs.nixlore.dev>
-In-Reply-To: <207646@nixpkgs.nixlore.dev>
-References: <207646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: mitigate data loss issues when resuming from hibernate
+Date: Sat, 08 Apr 2023 08:55:41 +0000
+Message-ID: <208037.c1500829148@nixpkgs.nixlore.dev>
+In-Reply-To: <208037@nixpkgs.nixlore.dev>
+References: <208037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207646#issuecomment-1497477542
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208037#issuecomment-1500829148
+X-GitHub-Login: MasterCATZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I really do hope ZFS gets this 
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/51
+every-time I Suspend to RAM / Hibernate the ZFS pools gets marked as Corrupted and have no choice but to restart the PC as it is forced into offline mode
