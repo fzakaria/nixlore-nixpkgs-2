@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis-theme: 2023-03-18 -> 2024-04-08
-Date: Sat, 08 Apr 2023 21:15:43 +0000
-Message-ID: <225335.r1376807481@nixpkgs.nixlore.dev>
-In-Reply-To: <225335@nixpkgs.nixlore.dev>
-References: <225335@nixpkgs.nixlore.dev>
+Subject: Re: chromium 111+ builds crashy under sway with output scale != 1
+Date: Sat, 08 Apr 2023 21:27:11 +0000
+Message-ID: <225277.c1500980637@nixpkgs.nixlore.dev>
+In-Reply-To: <225277@nixpkgs.nixlore.dev>
+References: <225277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225335#pullrequestreview-1376807481
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225277#issuecomment-1500980637
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+@yashlala can you confirm no crash with all outputs scale set to 1? (`wlr-randr --output eDP-1 --scale 1` etc, or similar with `way-displays`)
