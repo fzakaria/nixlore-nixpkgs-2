@@ -1,113 +1,251 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] v4l2-relayd: remove dependency to icamerasrc
-Date: Sat, 08 Apr 2023 13:37:17 +0000
-Message-ID: <225292.patch.615c0d9b2203@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/v4l2-relayd: init
+Date: Sat, 08 Apr 2023 13:37:18 +0000
+Message-ID: <225292.patch.dd33a7a9b9a9@nixpkgs.nixlore.dev>
 In-Reply-To: <225292@nixpkgs.nixlore.dev>
 References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292/commits/615c0d9b220326405fe4fccd827f0c2495041c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292/commits/dd33a7a9b9a926eca452e1f19e2945f6a59ecbc8
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/v4l2-relayd/default.nix | 42 ++-----------------
- pkgs/top-level/all-packages.nix               |  7 +---
- 2 files changed, 5 insertions(+), 44 deletions(-)
+ .../manual/release-notes/rl-2305.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/video/v4l2-relayd.nix  | 199 ++++++++++++++++++
+ 3 files changed, 202 insertions(+)
+ create mode 100644 nixos/modules/services/video/v4l2-relayd.nix
 
-diff --git a/pkgs/os-specific/linux/v4l2-relayd/default.nix b/pkgs/os-specific/linux/v4l2-relayd/default.nix
-index 293210fa9f57..a089ce8c77f8 100644
---- a/pkgs/os-specific/linux/v4l2-relayd/default.nix
-+++ b/pkgs/os-specific/linux/v4l2-relayd/default.nix
-@@ -2,27 +2,14 @@
- , stdenv
- , fetchgit
- , autoreconfHook
--, coreutils
- , glib
--, gnugrep
- , gst_all_1
--, icamerasrc
- , libtool
--, makeWrapper
- , pkg-config
- , which
- }:
--let
--  gst = [
--    gst_all_1.gstreamer.out
--    gst_all_1.gst-plugins-bad
--    gst_all_1.gst-plugins-base
--    gst_all_1.gst-plugins-good
--    icamerasrc
--  ];
--in
- stdenv.mkDerivation rec {
--  pname = "v4l2-relayd-${icamerasrc.ipuVersion}";
-+  pname = "v4l2-relayd";
-   version = "0.1.3";
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index f5082bf226d7..3b8aea9d1cc0 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -101,6 +101,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   src = fetchgit {
-@@ -38,39 +25,18 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoreconfHook
-     libtool
--    makeWrapper
-     pkg-config
-     which
-   ];
+ - [ReGreet](https://github.com/rharish101/ReGreet), a clean and customizable greeter for greetd. Available as [programs.regreet](#opt-programs.regreet.enable).
  
-   buildInputs = [
-     glib
--  ] ++ gst;
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+  ];
++- [v4l2-relayd](https://git.launchpad.net/v4l2-relayd), a streaming relay for v4l2loopback using gstreamer. Available as [services.v4l2-relayd](#opt-services.v4l2-relayd.instances._name_.enable).
++
+ ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
  
-   preConfigure = "./autogen.sh --prefix=$out";
- 
--  postInstall = ''
--    mkdir -p $out/lib/systemd/system $out/etc/default
--    cp data/systemd/v4l2-relayd.service $out/lib/systemd/system
--    cp data/etc/default/v4l2-relayd $out/etc/default
--
--    substituteInPlace $out/lib/systemd/system/v4l2-relayd.service \
--      --replace grep ${gnugrep}/bin/grep \
--      --replace cut ${coreutils}/bin/cut \
--      --replace /usr/bin/test ${coreutils}/bin/test \
--      --replace /usr/bin/v4l2-relayd $out/bin/v4l2-relayd \
--      --replace /etc/default $out/etc/default \
--      --replace "DeviceAllow=char-video4linux" ""
--
--    substituteInPlace $out/etc/default/v4l2-relayd \
--      --replace 'FORMAT=YUY2' 'FORMAT=NV12' \
--      --replace 'CARD_LABEL="Virtual Camera"' 'CARD_LABEL="Intel MIPI Camera"' \
--      --replace 'VIDEOSRC="videotestsrc"' 'VIDEOSRC="icamerasrc"'
--
--    wrapProgram $out/bin/v4l2-relayd \
--      --prefix GST_PLUGIN_PATH : ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gst}
--  '';
--
-   meta = with lib; {
-     description = "Streaming relay for v4l2loopback using GStreamer";
-     homepage = "https://git.launchpad.net/v4l2-relayd";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f0487330181..267bba6c434f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27426,12 +27426,7 @@ with pkgs;
- 
-   v4l-utils = qt5.callPackage ../os-specific/linux/v4l-utils { };
- 
--  v4l2-relayd-ipu6 = callPackage ../os-specific/linux/v4l2-relayd {
--    icamerasrc = gst_all_1.icamerasrc-ipu6;
--  };
--  v4l2-relayd-ipu6ep = callPackage ../os-specific/linux/v4l2-relayd {
--    icamerasrc = gst_all_1.icamerasrc-ipu6ep;
--  };
-+  v4l2-relayd = callPackage ../os-specific/linux/v4l2-relayd { };
- 
-   vendir = callPackage ../development/tools/vendir { };
- 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ed6c12197668..a8f9cf674930 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1130,6 +1130,7 @@
+   ./services/video/replay-sorcery.nix
+   ./services/video/rtsp-simple-server.nix
+   ./services/video/unifi-video.nix
++  ./services/video/v4l2-relayd.nix
+   ./services/wayland/cage.nix
+   ./services/web-apps/akkoma.nix
+   ./services/web-apps/alps.nix
+diff --git a/nixos/modules/services/video/v4l2-relayd.nix b/nixos/modules/services/video/v4l2-relayd.nix
+new file mode 100644
+index 000000000000..2a9dbe00158f
+--- /dev/null
++++ b/nixos/modules/services/video/v4l2-relayd.nix
+@@ -0,0 +1,199 @@
++{ config, lib, pkgs, utils, ... }:
++let
++
++  inherit (lib) attrValues concatStringsSep filterAttrs length listToAttrs literalExpression
++    makeSearchPathOutput mkEnableOption mkIf mkOption nameValuePair optionals types;
++  inherit (utils) escapeSystemdPath;
++
++  cfg = config.services.v4l2-relayd;
++
++  kernelPackages = config.boot.kernelPackages;
++
++  gst = (with pkgs.gst_all_1; [
++    gst-plugins-bad
++    gst-plugins-base
++    gst-plugins-good
++    gstreamer.out
++  ]);
++
++  instanceOpts = { name, ... }: {
++    options = {
++      enable = mkEnableOption (lib.mdDoc "this v4l2-relayd instance");
++
++      name = mkOption {
++        type = types.str;
++        default = name;
++        description = lib.mdDoc ''
++          The name of the instance.
++        '';
++      };
++
++      cardLabel = mkOption {
++        type = types.str;
++        description = lib.mdDoc ''
++          The name the camera will show up as.
++        '';
++      };
++
++      extraPackages = mkOption {
++        type = with types; listOf package;
++        default = [ ];
++        description = lib.mdDoc ''
++          Extra packages to add to {env}`GST_PLUGIN_PATH` for the instance.
++        '';
++      };
++
++      input = {
++        pipeline = mkOption {
++          type = types.str;
++          description = lib.mdDoc ''
++            The gstreamer-pipeline to use for the input-stream.
++          '';
++        };
++
++        format = mkOption {
++          type = types.str;
++          default = "YUY2";
++          description = lib.mdDoc ''
++            The video-format to read from input-stream.
++          '';
++        };
++
++        width = mkOption {
++          type = types.ints.positive;
++          default = 1280;
++          description = lib.mdDoc ''
++            The width to read from input-stream.
++          '';
++        };
++
++        height = mkOption {
++          type = types.ints.positive;
++          default = 720;
++          description = lib.mdDoc ''
++            The height to read from input-stream.
++          '';
++        };
++
++        framerate = mkOption {
++          type = types.ints.positive;
++          default = 30;
++          description = lib.mdDoc ''
++            The framerate to read from input-stream.
++          '';
++        };
++      };
++
++      output = {
++        format = mkOption {
++          type = types.str;
++          default = "YUY2";
++          description = lib.mdDoc ''
++            The video-format to write to output-stream.
++          '';
++        };
++      };
++
++    };
++  };
++
++in
++{
++
++  options.services.v4l2-relayd = {
++
++    instances = mkOption {
++      type = with types; attrsOf (submodule instanceOpts);
++      default = { };
++      example = literalExpression ''
++        {
++          example = {
++            cardLabel = "Example card";
++            input.pipeline = "videotestsrc";
++          };
++        }
++      '';
++      description = lib.mdDoc ''
++        v4l2-relayd instances to be created.
++      '';
++    };
++
++  };
++
++  config =
++    let
++
++      mkInstanceService = instance: {
++        description = "Streaming relay for v4l2loopback using GStreamer";
++
++        after = [ "modprobe@v4l2loopback.service" "systemd-logind.service" ];
++        wantedBy = [ "multi-user.target" ];
++
++        serviceConfig = {
++          Type = "simple";
++          Restart = "always";
++          PrivateNetwork = true;
++          PrivateTmp = true;
++          LimitNPROC = 1;
++        };
++
++        environment = {
++          GST_PLUGIN_PATH = makeSearchPathOutput "lib" "lib/gstreamer-1.0" (gst ++ instance.extraPackages);
++          V4L2_DEVICE_FILE = "/run/v4l2-relayd-${instance.name}/device";
++        };
++
++        script =
++          let
++            appsrcOptions = concatStringsSep "," [
++              "caps=video/x-raw"
++              "format=${instance.input.format}"
++              "width=${toString instance.input.width}"
++              "height=${toString instance.input.height}"
++              "framerate=${toString instance.input.framerate}/1"
++            ];
++
++            outputPipeline = [
++              "appsrc name=appsrc ${appsrcOptions}"
++              "videoconvert"
++            ] ++ optionals (instance.input.format != instance.output.format) [
++              "video/x-raw,format=${instance.output.format}"
++              "queue"
++            ] ++ [ "v4l2sink name=v4l2sink device=$(cat $V4L2_DEVICE_FILE)" ];
++          in
++          ''
++            exec ${pkgs.v4l2-relayd}/bin/v4l2-relayd -i "${instance.input.pipeline}" -o "${concatStringsSep " ! " outputPipeline}"
++          '';
++
++        preStart = ''
++          mkdir -p $(dirname $V4L2_DEVICE_FILE)
++          ${kernelPackages.v4l2loopback.bin}/bin/v4l2loopback-ctl add -x 1 -n "${instance.cardLabel}" > $V4L2_DEVICE_FILE
++        '';
++
++        postStop = ''
++          ${kernelPackages.v4l2loopback.bin}/bin/v4l2loopback-ctl delete $(cat $V4L2_DEVICE_FILE)
++          rm -rf $(dirname $V4L2_DEVICE_FILE)
++        '';
++      };
++
++      mkInstanceServices = instances: listToAttrs (map
++        (instance:
++          nameValuePair "v4l2-relayd-${escapeSystemdPath instance.name}" (mkInstanceService instance)
++        )
++        instances);
++
++      enabledInstances = attrValues (filterAttrs (n: v: v.enable) cfg.instances);
++
++    in
++    {
++
++      boot = mkIf ((length enabledInstances) > 0) {
++        extraModulePackages = [ kernelPackages.v4l2loopback ];
++        kernelModules = [ "v4l2loopback" ];
++      };
++
++      systemd.services = mkInstanceServices enabledInstances;
++
++    };
++
++  meta.maintainers = with lib.maintainers; [ betaboon ];
++}
