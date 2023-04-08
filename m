@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
-Date: Sat, 08 Apr 2023 06:15:38 +0000
-Message-ID: <225258.c1500803476@nixpkgs.nixlore.dev>
-In-Reply-To: <225258@nixpkgs.nixlore.dev>
-References: <225258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
+Date: Sat, 08 Apr 2023 06:44:14 +0000
+Message-ID: <225220.r1376727995@nixpkgs.nixlore.dev>
+In-Reply-To: <225220@nixpkgs.nixlore.dev>
+References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#issuecomment-1500803476
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#pullrequestreview-1376727995
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2047
+Reviewed-by: trofi <trofi@users.noreply.github.com>
