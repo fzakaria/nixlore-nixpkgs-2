@@ -1,16 +1,15 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: etlegacy
-Date: Thu, 23 Mar 2023 01:35:48 +0000
-Message-ID: <101187.c1480462109@nixpkgs.nixlore.dev>
-In-Reply-To: <101187@nixpkgs.nixlore.dev>
-References: <101187@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal 1.8.0 crashing (under Sway?)
+Date: Sat, 08 Apr 2023 20:06:05 +0000
+Message-ID: <101297.c1500968288@nixpkgs.nixlore.dev>
+In-Reply-To: <101297@nixpkgs.nixlore.dev>
+References: <101297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101187#issuecomment-1480462109
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101297#issuecomment-1500968288
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package created and pull request created. Just waiting on PR to be approved so the package can be added to nixpkgs.
-https://github.com/NixOS/nixpkgs/pull/222633
+it's been ~ 3 years so maybe fixed
