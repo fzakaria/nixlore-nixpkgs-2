@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_senpai:_unstable-2023-02-13_=E2=86=92_0.2.0?=
-Date: Sun, 09 Apr 2023 20:16:38 +0000
-Message-ID: <225465.r1376952400@nixpkgs.nixlore.dev>
-In-Reply-To: <225465@nixpkgs.nixlore.dev>
-References: <225465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark broken package broken
+Date: Sun, 09 Apr 2023 20:20:12 +0000
+Message-ID: <225441.c1501205638@nixpkgs.nixlore.dev>
+In-Reply-To: <225441@nixpkgs.nixlore.dev>
+References: <225441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225465#pullrequestreview-1376952400
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225441#issuecomment-1501205638
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm skeptical but maybe we can try
+
+```
+patches = [
+  ...
+  (fetchpatch { revert = true; url = "https://github.com/mreineck/pocketfft/commit/764893f3f232d778608025d1256a1c814ce0139e.patch"; hash = ""; })
+  (fetchpatch { revert = true; url = "https://github.com/mreineck/pocketfft/commit/5fb931a048d4ed6e2be304bbfb608f655f3da6bf.patch"; hash = ""; })
+];
+```
