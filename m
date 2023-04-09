@@ -1,344 +1,83 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/34] phpPackages.php-parallel-lint: use `builbComposerProject` builder
-Date: Sun, 09 Apr 2023 09:56:27 +0000
-Message-ID: <225401.patch.d442679dce06@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/34] phpPackages.phpcbf: removed, it is now included in phpcs
+Date: Sun, 09 Apr 2023 09:56:28 +0000
+Message-ID: <225401.patch.5170504c13f3@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/d442679dce06b7edadbfbabc3163783fb21c1cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/5170504c13f3d3f395e309d212faaa3b8284192b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-parallel-lint/composer.lock           | 255 ++++++++++++++++++
- .../php-parallel-lint/default.nix             |  43 +--
- 2 files changed, 265 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/php-packages/php-parallel-lint/composer.lock
+ .../php-packages/phpcbf/default.nix           | 35 -------------------
+ pkgs/top-level/php-packages.nix               |  4 +--
+ 2 files changed, 2 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/development/php-packages/phpcbf/default.nix
 
-diff --git a/pkgs/development/php-packages/php-parallel-lint/composer.lock b/pkgs/development/php-packages/php-parallel-lint/composer.lock
-new file mode 100644
-index 000000000000..07d9287ecb12
---- /dev/null
-+++ b/pkgs/development/php-packages/php-parallel-lint/composer.lock
-@@ -0,0 +1,255 @@
-+{
-+    "_readme": [
-+        "This file locks the dependencies of your project to a known state",
-+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
-+        "This file is @generated automatically"
-+    ],
-+    "content-hash": "6af3d2163a5c70028dd91fd6716df630",
-+    "packages": [],
-+    "packages-dev": [
-+        {
-+            "name": "nette/tester",
-+            "version": "v2.5.0",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/nette/tester.git",
-+                "reference": "78555c76859208ee049335863e63e357ba71578f"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/nette/tester/zipball/78555c76859208ee049335863e63e357ba71578f",
-+                "reference": "78555c76859208ee049335863e63e357ba71578f",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "php": ">=8.0 <8.3"
-+            },
-+            "require-dev": {
-+                "ext-simplexml": "*",
-+                "phpstan/phpstan": "^1.0"
-+            },
-+            "bin": [
-+                "src/tester"
-+            ],
-+            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-master": "2.5-dev"
-+                }
-+            },
-+            "autoload": {
-+                "classmap": [
-+                    "src/"
-+                ]
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "BSD-3-Clause",
-+                "GPL-2.0-only",
-+                "GPL-3.0-only"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "David Grudl",
-+                    "homepage": "https://davidgrudl.com"
-+                },
-+                {
-+                    "name": "Miloslav Hůla",
-+                    "homepage": "https://github.com/milo"
-+                },
-+                {
-+                    "name": "Nette Community",
-+                    "homepage": "https://nette.org/contributors"
-+                }
-+            ],
-+            "description": "Nette Tester: enjoyable unit testing in PHP with code coverage reporter. 🍏🍏🍎🍏",
-+            "homepage": "https://tester.nette.org",
-+            "keywords": [
-+                "Xdebug",
-+                "assertions",
-+                "clover",
-+                "code coverage",
-+                "nette",
-+                "pcov",
-+                "phpdbg",
-+                "phpunit",
-+                "testing",
-+                "unit"
-+            ],
-+            "support": {
-+                "issues": "https://github.com/nette/tester/issues",
-+                "source": "https://github.com/nette/tester/tree/v2.5.0"
-+            },
-+            "time": "2023-03-02T02:14:46+00:00"
-+        },
-+        {
-+            "name": "php-parallel-lint/php-console-color",
-+            "version": "v1.0.1",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/php-parallel-lint/PHP-Console-Color.git",
-+                "reference": "7adfefd530aa2d7570ba87100a99e2483a543b88"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Color/zipball/7adfefd530aa2d7570ba87100a99e2483a543b88",
-+                "reference": "7adfefd530aa2d7570ba87100a99e2483a543b88",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "php": ">=5.3.2"
-+            },
-+            "replace": {
-+                "jakub-onderka/php-console-color": "*"
-+            },
-+            "require-dev": {
-+                "php-parallel-lint/php-code-style": "^2.0",
-+                "php-parallel-lint/php-parallel-lint": "^1.0",
-+                "php-parallel-lint/php-var-dump-check": "0.*",
-+                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
-+            },
-+            "type": "library",
-+            "autoload": {
-+                "psr-4": {
-+                    "PHP_Parallel_Lint\\PhpConsoleColor\\": "src/"
-+                }
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "BSD-2-Clause"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Jakub Onderka",
-+                    "email": "jakub.onderka@gmail.com"
-+                }
-+            ],
-+            "description": "Simple library for creating colored console ouput.",
-+            "support": {
-+                "issues": "https://github.com/php-parallel-lint/PHP-Console-Color/issues",
-+                "source": "https://github.com/php-parallel-lint/PHP-Console-Color/tree/v1.0.1"
-+            },
-+            "time": "2021-12-25T06:49:29+00:00"
-+        },
-+        {
-+            "name": "php-parallel-lint/php-console-highlighter",
-+            "version": "v1.0.0",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/php-parallel-lint/PHP-Console-Highlighter.git",
-+                "reference": "5b4803384d3303cf8e84141039ef56c8a123138d"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/php-parallel-lint/PHP-Console-Highlighter/zipball/5b4803384d3303cf8e84141039ef56c8a123138d",
-+                "reference": "5b4803384d3303cf8e84141039ef56c8a123138d",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "ext-tokenizer": "*",
-+                "php": ">=5.3.2",
-+                "php-parallel-lint/php-console-color": "^1.0.1"
-+            },
-+            "replace": {
-+                "jakub-onderka/php-console-highlighter": "*"
-+            },
-+            "require-dev": {
-+                "php-parallel-lint/php-code-style": "^2.0",
-+                "php-parallel-lint/php-parallel-lint": "^1.0",
-+                "php-parallel-lint/php-var-dump-check": "0.*",
-+                "phpunit/phpunit": "^4.8.36 || ^5.7.21 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
-+            },
-+            "type": "library",
-+            "autoload": {
-+                "psr-4": {
-+                    "PHP_Parallel_Lint\\PhpConsoleHighlighter\\": "src/"
-+                }
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "MIT"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Jakub Onderka",
-+                    "email": "acci@acci.cz",
-+                    "homepage": "http://www.acci.cz/"
-+                }
-+            ],
-+            "description": "Highlight PHP code in terminal",
-+            "support": {
-+                "issues": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/issues",
-+                "source": "https://github.com/php-parallel-lint/PHP-Console-Highlighter/tree/v1.0.0"
-+            },
-+            "time": "2022-02-18T08:23:19+00:00"
-+        },
-+        {
-+            "name": "squizlabs/php_codesniffer",
-+            "version": "3.7.2",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/squizlabs/PHP_CodeSniffer.git",
-+                "reference": "ed8e00df0a83aa96acf703f8c2979ff33341f879"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/ed8e00df0a83aa96acf703f8c2979ff33341f879",
-+                "reference": "ed8e00df0a83aa96acf703f8c2979ff33341f879",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "ext-simplexml": "*",
-+                "ext-tokenizer": "*",
-+                "ext-xmlwriter": "*",
-+                "php": ">=5.4.0"
-+            },
-+            "require-dev": {
-+                "phpunit/phpunit": "^4.0 || ^5.0 || ^6.0 || ^7.0"
-+            },
-+            "bin": [
-+                "bin/phpcs",
-+                "bin/phpcbf"
-+            ],
-+            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-master": "3.x-dev"
-+                }
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "BSD-3-Clause"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Greg Sherwood",
-+                    "role": "lead"
-+                }
-+            ],
-+            "description": "PHP_CodeSniffer tokenizes PHP, JavaScript and CSS files and detects violations of a defined set of coding standards.",
-+            "homepage": "https://github.com/squizlabs/PHP_CodeSniffer",
-+            "keywords": [
-+                "phpcs",
-+                "standards",
-+                "static analysis"
-+            ],
-+            "support": {
-+                "issues": "https://github.com/squizlabs/PHP_CodeSniffer/issues",
-+                "source": "https://github.com/squizlabs/PHP_CodeSniffer",
-+                "wiki": "https://github.com/squizlabs/PHP_CodeSniffer/wiki"
-+            },
-+            "time": "2023-02-22T23:07:41+00:00"
-+        }
-+    ],
-+    "aliases": [],
-+    "minimum-stability": "stable",
-+    "stability-flags": [],
-+    "prefer-stable": false,
-+    "prefer-lowest": false,
-+    "platform": {
-+        "php": ">=5.3.0",
-+        "ext-json": "*"
-+    },
-+    "platform-dev": [],
-+    "plugin-api-version": "2.3.0"
-+}
-diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
-index e4977490c518..045ccc7b2a64 100644
---- a/pkgs/development/php-packages/php-parallel-lint/default.nix
-+++ b/pkgs/development/php-packages/php-parallel-lint/default.nix
-@@ -1,43 +1,20 @@
--{ mkDerivation, fetchFromGitHub, makeWrapper, lib, php, php81 }:
+diff --git a/pkgs/development/php-packages/phpcbf/default.nix b/pkgs/development/php-packages/phpcbf/default.nix
+deleted file mode 100644
+index 9a85a5ec47d3..000000000000
+--- a/pkgs/development/php-packages/phpcbf/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ mkDerivation, fetchurl, lib, php, makeWrapper }:
+-
 -let
-+{ lib, fetchFromGitHub, php }:
-+
-+php.buildComposerProject (finalAttrs: {
-   pname = "php-parallel-lint";
-   version = "1.3.2";
+-  pname = "phpcbf";
+-  version = "3.7.1";
 -in
 -mkDerivation {
 -  inherit pname version;
- 
-   src = fetchFromGitHub {
-     owner = "php-parallel-lint";
-     repo = "PHP-Parallel-Lint";
--    rev = "v${version}";
--    # `.gitattibutes` exclude `box.json` from the archive produced git.
--    forceFetchGit = true;
--    sha256 = "SPP1ynxJad2m5wknGt8z94fW7Ucx8nqLvwZVmlylOgM=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-pTHH19HwqyOj5pSmH7l0JlntNVtMdu4K9Cl+qyrrg9U=";
-   };
- 
--  nativeBuildInputs = [
--    makeWrapper
--    php.packages.composer
--    # box is only available for PHP ≥ 8.1 but the purpose of this tool is to validate
--    # that project does not use features not available on older PHP versions.
--    php81.packages.box
--  ];
 -
--  buildPhase = ''
--    runHook preBuild
--    composer dump-autoload
--    box compile
--    runHook postBuild
--  '';
+-  src = fetchurl {
+-    url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-    sha256 = "sha256-yTwOg8vaIcIfhJzPD0tCl50gAEpaYXLtDqJw7Keub6g=";
+-  };
+-
+-  dontUnpack = true;
+-
+-  nativeBuildInputs = [ makeWrapper ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -    mkdir -p $out/bin
--    install -D parallel-lint.phar $out/libexec/php-parallel-lint/php-parallel-lint.phar
--    makeWrapper ${php}/bin/php $out/bin/php-parallel-lint \
--      --add-flags "$out/libexec/php-parallel-lint/php-parallel-lint.phar"
+-    install -D $src $out/libexec/phpcbf/phpcbf.phar
+-    makeWrapper ${php}/bin/php $out/bin/phpcbf \
+-      --add-flags "$out/libexec/phpcbf/phpcbf.phar"
 -    runHook postInstall
 -  '';
-+  # TODO: Open a PR against https://github.com/php-parallel-lint/PHP-Parallel-Lint
-+  # Missing `composer.lock` from the repository.
-+  composerLock = ./composer.lock;
-+  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
- 
-   meta = with lib; {
-     description = "Tool to check syntax of PHP files faster than serial check with fancier output";
-@@ -45,4 +22,4 @@ mkDerivation {
-     homepage = "https://github.com/php-parallel-lint/PHP-Parallel-Lint";
-     maintainers = with maintainers; [ ] ++ teams.php.members;
-   };
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/${version}";
+-    description = "PHP coding standard beautifier and fixer";
+-    license = licenses.bsd3;
+-    homepage = "https://squizlabs.github.io/PHP_CodeSniffer/";
+-    maintainers = with maintainers; [ cmcdragonkai ] ++ teams.php.members;
+-  };
 -}
-+})
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 597c0fe93f33..6f395829c012 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -190,8 +190,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     php-parallel-lint = callPackage ../development/php-packages/php-parallel-lint { };
+ 
+-    phpcbf = callPackage ../development/php-packages/phpcbf { };
+-
+     phpcs = callPackage ../development/php-packages/phpcs { };
+ 
+     phpmd = callPackage ../development/php-packages/phpmd { };
+@@ -201,6 +199,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+     psalm = callPackage ../development/php-packages/psalm { };
+ 
+     psysh = callPackage ../development/php-packages/psysh { };
++  } // lib.optionalAttrs config.allowAliases {
++    phpcbf = throw "phpcbf is included in phpcs, use phpcs instead.";
+   };
+ 
+ 
