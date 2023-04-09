@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.29.1 -> 1.30.0
-Date: Sun, 09 Apr 2023 03:06:43 +0000
-Message-ID: <225369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.29.1 -> 1.30.0
+Date: Sun, 09 Apr 2023 03:06:44 +0000
+Message-ID: <225369.patch.4bb4f4ac9040@nixpkgs.nixlore.dev>
+In-Reply-To: <225369@nixpkgs.nixlore.dev>
+References: <225369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225369/commits/4bb4f4ac904079645d0590ddea41b65776663999
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,58 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/containers/buildah/compare/v1.29.1...v1.30.0
 
 Changelog: https://github.com/containers/buildah/releases/tag/v1.30.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225369
-base-commit: dc73bd6430dc594655488337944b64a9841bf8d8
+ pkgs/development/tools/buildah/default.nix | 10 ++++++++--
+ pkgs/development/tools/buildah/wrapper.nix |  2 +-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 43acdd762ebf..c40332ff8dab 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -11,17 +11,19 @@
+ , libapparmor
+ , libselinux
+ , libseccomp
++, testers
++, buildah
+ }:
+ 
+ buildGoModule rec {
+   pname = "buildah";
+-  version = "1.29.1";
++  version = "1.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+     rev = "v${version}";
+-    hash = "sha256-l21mirarWEOd+XxyM0YgfDiA1JSEr/uqREmBS22C9fs=";
++    hash = "sha256-h0fipw3lJKy+VkGkh1XbZ6wUOg4001uURoJpjNq7QOs=";
+   };
+ 
+   outputs = [ "out" "man" ];
+@@ -58,6 +60,10 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = buildah;
++  };
++
+   meta = with lib; {
+     description = "A tool which facilitates building OCI images";
+     homepage = "https://buildah.io/";
+diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
+index 575ee45d7d81..7b9a672d6993 100644
+--- a/pkgs/development/tools/buildah/wrapper.nix
++++ b/pkgs/development/tools/buildah/wrapper.nix
+@@ -41,7 +41,7 @@ let
+ 
+ in runCommand buildah-unwrapped.name {
+   name = "${buildah-unwrapped.pname}-wrapper-${buildah-unwrapped.version}";
+-  inherit (buildah-unwrapped) pname version;
++  inherit (buildah-unwrapped) pname version passthru;
+ 
+   preferLocalBuild = true;
+ 
