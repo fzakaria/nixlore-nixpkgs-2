@@ -1,40 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Misc staging next fixes
-Date: Sun, 09 Apr 2023 13:46:06 +0000
-Message-ID: <225423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pypy_prebuilt: fix libgcc_s reference
+Date: Sun, 09 Apr 2023 13:46:07 +0000
+Message-ID: <225423.patch.1c65dae56935@nixpkgs.nixlore.dev>
+In-Reply-To: <225423@nixpkgs.nixlore.dev>
+References: <225423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225423/commits/1c65dae569350506aa64cc6f0be9a3992f50c248
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Two small fixes.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225423
-base-commit: 20d94e414f823937b7886e50d98b75d40a20c316
+ pkgs/development/interpreters/python/pypy/prebuilt.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+index 4b47c642eca4..bed5cc6c5bbb 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+@@ -70,7 +70,7 @@ in with passthru; stdenv.mkDerivation {
+     ncurses6
+     sqlite
+     zlib
+-    stdenv.cc.cc.libgcc or null
++    stdenv.cc.cc.lib
+   ] ++ lib.optionals stdenv.isLinux [
+     tcl-8_5
+     tk-8_5
