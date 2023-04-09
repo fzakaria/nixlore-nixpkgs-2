@@ -1,33 +1,48 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid-mencia@inserm.fr>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: 1.7.2 -> 1.7.3
-Date: Sun, 09 Apr 2023 15:11:43 +0000
-Message-ID: <225443.patch.2c0c7b9b8a86@nixpkgs.nixlore.dev>
-In-Reply-To: <225443@nixpkgs.nixlore.dev>
-References: <225443@nixpkgs.nixlore.dev>
+Subject: Build failure: programs.hyprland.nvidiaPatches
+Date: Sun, 09 Apr 2023 15:23:18 +0000
+Message-ID: <225444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225443/commits/2c0c7b9b8a8665d82e8571f50092d35f19052255
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225444
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/crystal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 173cd93f34d5..e7047a81bd44 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -269,8 +269,8 @@ rec {
-   };
- 
-   crystal_1_7 = generic {
--    version = "1.7.2";
--    sha256 = "sha256-Bwd9Gmtwa/0oLhps3fc8GqBlB4o31LCR1Sf98Pz4i90=";
-+    version = "1.7.3";
-+    sha256 = "sha256-ULhLGHRIZbsKhaMvNhc+W74BwNgfEjHcMnVNApWY+EE=";
-     binary = binaryCrystal_1_2;
-   };
- 
+Steps to reproduce the behavior:
+Enable [programs.hyprland.nvidiaPatches](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/hyprland.nix)
+
+### Build log
+```
+error: hash mismatch in fixed-output derivation '/nix/store/qgf481lsadz4mm5mxh7wbh3gml87gng1-nvidia.patch?h=hyprland-nvidia-git-id=757614af7729352fda534abe9eb1a88fe77dfe04.drv':
+         specified: sha256-A9f1p5EW++mGCaNq8w7ZJfeWmvTfUm4iO+1KDcnqYX8=
+            got:    sha256-RuZ6IoXL6tc31v7AVLrZA2/gCwykKuN0bVOqzXeQsVQ=
+```
+### Additional context
+
+Broken nix config [here](https://gitlab.com/Fuzen-py/configsreborn/-/commit/15e820c1b0d33784f3b725d210ed7ac1b3807b7d):
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+melody in nixos🔒 on  hyprland-nvidia-npkgs-unstable [?] 
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.9-zen1, NixOS, 23.05 (Stoat), 23.05.20230405.da7761c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - channels(aizuzu): `""`
+ - channels(melody): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225444
