@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] firecracker: 1.1.2 -> 1.1.3
-Date: Sun, 09 Apr 2023 17:11:27 +0000
-Message-ID: <225461.c1501172921@nixpkgs.nixlore.dev>
-In-Reply-To: <225461@nixpkgs.nixlore.dev>
-References: <225461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: Fix invalid hash for aarch64-linux package
+Date: Sun, 09 Apr 2023 17:12:56 +0000
+Message-ID: <225433.c1501173231@nixpkgs.nixlore.dev>
+In-Reply-To: <225433@nixpkgs.nixlore.dev>
+References: <225433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225461#issuecomment-1501172921
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225433#issuecomment-1501173231
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: #225433
-
-cc @mikatammi
+Closing in favor of backport
