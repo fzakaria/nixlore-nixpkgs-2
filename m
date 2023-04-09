@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: adding advanced logs configuration
-Date: Sun, 09 Apr 2023 17:19:16 +0000
-Message-ID: <224654.rc1161316206@nixpkgs.nixlore.dev>
-In-Reply-To: <224654.rc1161311185@nixpkgs.nixlore.dev>
-References: <224654@nixpkgs.nixlore.dev> <224654.rc1161311185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: add tensorflow dnn backend support
+Date: Sun, 09 Apr 2023 17:20:54 +0000
+Message-ID: <224730.c1501174669@nixpkgs.nixlore.dev>
+In-Reply-To: <224730@nixpkgs.nixlore.dev>
+References: <224730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224654#discussion_r1161316206
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224730#issuecomment-1501174669
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -313,6 +313,51 @@ with lib;
-> [...]
-> +        gzip = mkOption { type = types.nullOr types.int; default = null; description = lib.mdDoc "Set the compression level for a log write"; };
-> +        flush = mkOption { type = types.nullOr types.str; default = null; description = lib.mdDoc "Set the flush time for a log write"; };
-> +        off = mkOption { type = bool; default = false; description = lib.mdDoc "Cancels all access_log directives on the current level"; };
-> +      }; });
-> +      default = [];
-> +      description = lib.mdDoc ''
-> +        Sets the path, format, and configuration for a buffered log write. Several
-> +        logs can be specified on the same configuration level.
-
-Fixed.
+(Noticed https://github.com/NixOS/nixpkgs/pull/225464 while reviewing this. Whoops.)
