@@ -1,32 +1,36 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_heroic_&_heroic-unwrapped_2.6.2_=E2=86=92_2.7.0?=
-Date: Sun, 09 Apr 2023 04:12:03 +0000
-Message-ID: <225372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
+Date: Sun, 09 Apr 2023 04:37:35 +0000
+Message-ID: <225258.rc1161204407@nixpkgs.nixlore.dev>
+In-Reply-To: <225258.rc1161180784@nixpkgs.nixlore.dev>
+References: <225258@nixpkgs.nixlore.dev> <225258.rc1161180784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225372
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#discussion_r1161204407
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `heroic` `heroic-unwrapped`
-- Latest released version: [2.7.0](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest)
+> diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +        securely sync secrets and configs across your team, devices, and infrastructure
+> +      '';
+> +      mainProgram = "infisical";
+> +      homepage = "https://infisical.com/";
+> +      downloadPage = "https://github.com/Infisical/infisical/releases/";
+> +      license = licenses.mit;
+> +      maintainers = [ maintainers.ivanmoreau ];
+> +      platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
 
-- Current version on the unstable channel: [2.6.2](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=heroic)
-- Current version on the stable/release channel: [2.4.3](https://search.nixos.org/packages?channel=22.11&from=0&size=50&sort=relevance&type=packages&query=heroic)
+Per platform releases:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+heroic)
+```
+   x86_64-linux = "194akxb692xpqppakw49aywp5ma43yfcwv5imw4pm05cna0n06b1";
+    x86_64-darwin = "0bgjx54c00v0nb88rzdv09g92yw9qsf2fxd8565g6fsw591va1pa";
+    aarch64-linux = "0z07aikjhk9055apbvyaxdp8cgjl291fqgwgfbp9y3826q7s0riq";
+    aarch64-darwin = "0garlx458jy6dpqbfd0y2p7xj9hagm815cflybbbxf5yz2v9da01";
+```
 
-**Notify maintainers**
-
-@aidalgol 
-
-Been five days, not sure if there will be a hotfix, but I guess in addition to bumping version to 2.7.0, should also remember to recheck in the next 5 days in case of hotfixes.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225372
+Unsure if packaged upstream for other unixes but would probably need manual support.
