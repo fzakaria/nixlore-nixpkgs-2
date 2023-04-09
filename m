@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-pytz: 2023.2.0.0 -> 2023.3.0.0
-Date: Sun, 09 Apr 2023 18:58:08 +0000
-Message-ID: <225478.merged.1681066688@nixpkgs.nixlore.dev>
-In-Reply-To: <225478@nixpkgs.nixlore.dev>
-References: <225478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gspread: 5.7.2 -> 5.8.0
+Date: Sun, 09 Apr 2023 19:02:48 +0000
+Message-ID: <225452.merged.1681066968@nixpkgs.nixlore.dev>
+In-Reply-To: <225452@nixpkgs.nixlore.dev>
+References: <225452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225452
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f6bc5742871b4349595175bf40159c2166806e0.
+Merged into master as 44fd8c41c0804e9c360e59f06448549332514c67.
