@@ -1,29 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] o: 2.58.0 -> 2.60.5
-Date: Sun, 09 Apr 2023 16:31:29 +0000
-Message-ID: <225427.rc1161310583@nixpkgs.nixlore.dev>
-In-Reply-To: <225427.patch.b96d7b5eadbd@nixpkgs.nixlore.dev>
-References: <225427@nixpkgs.nixlore.dev> <225427.patch.b96d7b5eadbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.22 -> 6.1.23, linux_xanmod_latest: 6.2.9 -> 6.2.10
+Date: Sun, 09 Apr 2023 16:33:22 +0000
+Message-ID: <225295.merged.1681058002@nixpkgs.nixlore.dev>
+In-Reply-To: <225295@nixpkgs.nixlore.dev>
+References: <225295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225427#discussion_r1161310583
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225295
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29678,7 +29678,7 @@ with pkgs;
->  
->    edlin = callPackage ../applications/editors/edlin { };
->  
-> -  o = callPackage ../applications/editors/o {
-> +  orbiton = callPackage ../applications/editors/orbiton {
->      buildGoModule = buildGo119Module; # go 1.20 build failure
->    };
-
-```suggestion
-  orbiton = callPackage ../applications/editors/orbiton { };
-```
-
-Builds with go 1.20 (since https://github.com/xyproto/orbiton/releases/tag/v2.59.3, I think)
+Merged into master as a8d81a4f2223f85166060a5f35ea803d80256d4d.
