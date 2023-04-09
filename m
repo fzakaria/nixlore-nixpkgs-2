@@ -1,10 +1,10 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] prometheus: cleanup version
-Date: Sun, 09 Apr 2023 01:34:05 +0000
-Message-ID: <225366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speedtest-exporter: resolve let in, format
+Date: Sun, 09 Apr 2023 01:36:13 +0000
+Message-ID: <225367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225367
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,5 +34,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225366
-base-commit: 46a7383d8779fd894523b8988b6d75e693dc4332
+GitHub: https://github.com/NixOS/nixpkgs/pull/225367
+base-commit: 431bf1e6cdd494e5230fbb72884afb4ca612c578
