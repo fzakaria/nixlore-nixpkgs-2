@@ -1,34 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] octoprint: test plugins with ofborg
-Date: Sun, 09 Apr 2023 00:19:40 +0000
-Message-ID: <225355.patch.86526d707ace@nixpkgs.nixlore.dev>
-In-Reply-To: <225355@nixpkgs.nixlore.dev>
-References: <225355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pufferpanel: init
+Date: Sun, 09 Apr 2023 00:20:44 +0000
+Message-ID: <225274.rc1161173406@nixpkgs.nixlore.dev>
+In-Reply-To: <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
+References: <225274@nixpkgs.nixlore.dev> <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225355/commits/86526d707acef0d854d4f35dcd9b0b2b4dbbb8d8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225274#discussion_r1161173406
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/octoprint/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/pufferpanel.nix b/nixos/modules/services/misc/pufferpanel.nix
+> @@ -0,0 +1,621 @@
+> [...]
+> +    else
+> +      null;
+> +
+> +  mkOptionNullable = { type, default ? null, ... }@args:
+> +    lib.mkOption (args // {
+> +      type = lib.types.nullOr type;
+> +      inherit default;
+> +    });
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 40bf9884f705..e3c67137243b 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -243,9 +243,10 @@ let
-               ];
- 
-               passthru = {
--                python = self.python;
-+                inherit (self) python;
-                 updateScript = nix-update-script { };
-                 tests = {
-+                  plugins = (callPackage ./plugins.nix { }) super self;
-                   inherit (nixosTests) octoprint;
-                 };
-               };
+These feel *very* out of place: this is one module. We have a `lib` with existing tools.
