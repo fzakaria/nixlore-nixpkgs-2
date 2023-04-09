@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod: 6.1.22 -> 6.1.23, linux_xanmod_latest: 6.2.9 -> 6.2.10
-Date: Sun, 09 Apr 2023 16:33:22 +0000
-Message-ID: <225295.merged.1681058002@nixpkgs.nixlore.dev>
-In-Reply-To: <225295@nixpkgs.nixlore.dev>
-References: <225295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: Passthru version when wrapping compilers
+Date: Sun, 09 Apr 2023 16:33:53 +0000
+Message-ID: <225449.c1501166053@nixpkgs.nixlore.dev>
+In-Reply-To: <225449@nixpkgs.nixlore.dev>
+References: <225449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225295
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225449#issuecomment-1501166053
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8d81a4f2223f85166060a5f35ea803d80256d4d.
+yep, it looks like 87225ff54dd632653480a68cb4223eb24d972d35 already solved this
+
+apologies for the noise 👍🏼
