@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 3.1.0 -> 3.2.2
-Date: Sun, 09 Apr 2023 11:52:54 +0000
-Message-ID: <224179.merged.1681041174@nixpkgs.nixlore.dev>
-In-Reply-To: <224179@nixpkgs.nixlore.dev>
-References: <224179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildLuaPackage: enable __structuredAttrs rocks
+Date: Sun, 09 Apr 2023 12:02:48 +0000
+Message-ID: <224553.c1501112926@nixpkgs.nixlore.dev>
+In-Reply-To: <224553@nixpkgs.nixlore.dev>
+References: <224553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224179
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224553#issuecomment-1501112926
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68bb0e03c4b2492802f7c6445104e4db03a21152.
+cc @Artturin @ncfavier as structured attrs experts could you check/advise if I am doing anything wrong here ? I feel like structuredAttrs could solve many lua related issues and I would like to get this in before the 23.05 release.
