@@ -1,71 +1,80 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] phpPackages.grumphp: use `buildComposerProject` builder
-Date: Sun, 09 Apr 2023 09:56:22 +0000
-Message-ID: <225401.patch.b22cdf95b6a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] phpPackages.phan: use `builbComposerProject` builder
+Date: Sun, 09 Apr 2023 09:56:23 +0000
+Message-ID: <225401.patch.0229594a53d0@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/b22cdf95b6a424072182849809a536ac839c4ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/0229594a53d032a5dbb4bbe9599bfc0d3605ab71
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/grumphp/default.nix          | 37 ++++++++-----------
- 1 file changed, 16 insertions(+), 21 deletions(-)
+ .../development/php-packages/phan/default.nix | 44 +++++++------------
+ 1 file changed, 17 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index c7c2d9fc323e..f5b97384a9df 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -1,32 +1,27 @@
--{ mkDerivation, fetchurl, makeWrapper, lib, php }:
-+{ fetchFromGitHub, fetchurl, lib, php }:
- 
--mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
+index 570d96ac2df7..9df39b94299d 100644
+--- a/pkgs/development/php-packages/phan/default.nix
++++ b/pkgs/development/php-packages/phan/default.nix
+@@ -1,33 +1,23 @@
+-{ lib
+-, php
+-, mkDerivation
+-, fetchurl
+-, makeWrapper
+-}:
+-let
+-  php' = php.withExtensions ({ enabled, all }: enabled ++ [ all.ast ]);
+-in
+-mkDerivation rec {
++{ lib, fetchFromGitHub, php }:
++
 +php.buildComposerProject (finalAttrs: {
-   pname = "grumphp";
--  version = "1.15.0";
-+  version = "2.0.0";
+   pname = "phan";
+-  version = "5.4.1";
++  version = "5.4.2";
  
 -  src = fetchurl {
--    url = "https://github.com/phpro/grumphp/releases/download/v${finalAttrs.version}/grumphp.phar";
--    sha256 = "sha256-EqzJb7DYZb7PnebErLVI/EZLxj0m26cniZlsu1feif0=";
+-    url = "https://github.com/phan/phan/releases/download/${version}/phan.phar";
+-    hash = "sha256-DJr1BWAfNI3hYvmBui5Dp+n7ec+f+gkOso21KEd6m8I=";
 +  src = fetchFromGitHub {
-+    owner = "phpro";
-+    repo = "grumphp";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-gQs05nrKh1A6N6xmoPayqoqFZdV2zK/2UAg6ZkpDzBs=";
++    owner = "phan";
++    repo = "phan";
++    rev = finalAttrs.version;
++    hash = "sha256-AoY0+2v9wXQQzrNLo3xnuq8djZg15epiV748/pUtBqM=";
    };
  
 -  dontUnpack = true;
 -
 -  nativeBuildInputs = [ makeWrapper ];
--
++  php = php.buildEnv {
++    extensions = ({ enabled, all }: enabled ++ (with all; [
++      ast
++    ]));
++  };
+ 
 -  installPhase = ''
 -    runHook preInstall
 -    mkdir -p $out/bin
--    install -D $src $out/libexec/grumphp/grumphp.phar
--    makeWrapper ${php}/bin/php $out/bin/grumphp \
--      --add-flags "$out/libexec/grumphp/grumphp.phar"
+-    install -D $src $out/libexec/phan/phan.phar
+-    makeWrapper ${php'}/bin/php $out/bin/phan \
+-      --add-flags "$out/libexec/phan/phan.phar"
 -    runHook postInstall
 -  '';
-+  composerLock = fetchurl {
-+    url = "https://github.com/phpro/grumphp-shim/raw/695f2f0be5f2790242c362e8b79d3f92c276c9a1/phar.composer.lock";
-+    hash = "sha256-XeWDUQUnUEOCtT+wjmR0kXikGHdE336KXglTfzfVVQo=";
-+  };
-+  vendorHash = "sha256-ZZ7fmsgCLH3nmSU9tE5F66u7XkaayRCEGyZnQdVGFYs=";
++  vendorHash = "sha256-X7HN0CGyjQ+Q93EaXfOt9Nf4S2NxwA4zDVIcW2ob7Xc=";
  
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";
-     description = "A PHP code-quality tool";
-     homepage = "https://github.com/phpro/grumphp";
--    license = licenses.mit;
--    maintainers = teams.php.members;
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.php.members;
+   meta = with lib; {
+     description = "Static analyzer for PHP";
+@@ -37,6 +27,6 @@ mkDerivation rec {
+     '';
+     license = licenses.mit;
+     homepage = "https://github.com/phan/phan";
+-    maintainers = [ maintainers.apeschar ];
++    maintainers = with maintainers; [ apeschar ] ++ teams.php.members;
    };
- })
+-}
++})
