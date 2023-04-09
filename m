@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/64] kubernetes-polaris: 7.3.2 -> 7.4.1
-Date: Sun, 09 Apr 2023 21:36:20 +0000
-Message-ID: <225505.patch.7680780aa593@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/64] python310Packages.google-cloud-spanner: 3.29.0 -> 3.30.0
+Date: Sun, 09 Apr 2023 21:36:21 +0000
+Message-ID: <225505.patch.c860442e20f7@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/7680780aa593b4acb641d479cf1c43e3f5e8b9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/c860442e20f7b7e3e401278b929a4d01a426a656
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kubernetes-polaris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kubernetes-polaris/default.nix b/pkgs/tools/security/kubernetes-polaris/default.nix
-index 26180e219f22..0b24ee043b92 100644
---- a/pkgs/tools/security/kubernetes-polaris/default.nix
-+++ b/pkgs/tools/security/kubernetes-polaris/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index 922f8163e171..f75b66cbc284 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -17,14 +17,14 @@
  
- buildGoModule rec {
-   pname = "kubernetes-polaris";
--  version = "7.3.2";
-+  version = "7.4.1";
+ buildPythonPackage rec {
+   pname = "google-cloud-spanner";
+-  version = "3.29.0";
++  version = "3.30.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "polaris";
-     rev = version;
--    sha256 = "sha256-LteclhYNMFNuGjFSuhPuY9ZA1Vlq4DPdcCGAQaujwh8=";
-+    sha256 = "sha256-PXyJpzmGTwSthaN0nVex8B7WpCxX7QxqRDoIJERSK6o=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Dk13N2SeCGBjjwXCffLGVM0iOL6fGptRcmNidbxnzQc=";
++    hash = "sha256-GwQtIivEho0/nuDABMdAlOQLc2zstGQ/9xJCeHMQX60=";
    };
  
--  vendorSha256 = "sha256-3htwwRkUOf8jLyLfRlhcWhftBImmcUglc/PP/Yk2oF0=";
-+  vendorHash = "sha256-SwHJRw75pP1zwi9ZMfUfcXt788pURM1KSbTNQF6XVqk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   propagatedBuildInputs = [
