@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-nuke: 0.29.0 -> 0.29.2
-Date: Sun, 09 Apr 2023 22:43:41 +0000
-Message-ID: <225408.merged.1681080221@nixpkgs.nixlore.dev>
-In-Reply-To: <225408@nixpkgs.nixlore.dev>
-References: <225408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.13.12 -> 1.14.0
+Date: Sun, 09 Apr 2023 22:43:56 +0000
+Message-ID: <225492.merged.1681080236@nixpkgs.nixlore.dev>
+In-Reply-To: <225492@nixpkgs.nixlore.dev>
+References: <225492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225492
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b6eaee14a30adc49d09ec7e11117263074ce670.
+Merged into master as 6ff8f71c27fc080cd7cdc0339217c4e65e13ce39.
