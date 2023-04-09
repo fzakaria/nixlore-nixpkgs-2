@@ -1,39 +1,53 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/64] eukleides: create pkgs fixpoint for texlive using mkDerivation
-Date: Sun, 09 Apr 2023 21:36:32 +0000
-Message-ID: <225505.patch.1890a6bd0325@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/64] mftrace: create pkgs fixpoint for texlive using mkDerivation
+Date: Sun, 09 Apr 2023 21:36:33 +0000
+Message-ID: <225505.patch.d00994b1ed57@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/1890a6bd0325006c028e0497ed2a280d1a7578be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/d00994b1ed57beef1e803dafc9b75a032899b891
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/eukleides/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/tex/mftrace/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
-index 42e17c70673e..cdfb3fdddefa 100644
---- a/pkgs/applications/science/math/eukleides/default.nix
-+++ b/pkgs/applications/science/math/eukleides/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, bison, flex, makeWrapper, texinfo4, getopt, readline, texlive }:
+diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
+index 627b08436581..14e3c2fe7ebe 100644
+--- a/pkgs/tools/typesetting/tex/mftrace/default.nix
++++ b/pkgs/tools/typesetting/tex/mftrace/default.nix
+@@ -20,7 +20,7 @@
+   - fontforge = null (limited functionality)
+ */
  
--lib.fix (eukleides: stdenv.mkDerivation rec {
+-let self = stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "eukleides";
-   version = "1.5.4";
+   pname = "mftrace";
+   version = "1.2.20";
  
-@@ -50,7 +50,7 @@ lib.fix (eukleides: stdenv.mkDerivation rec {
-   outputs = [ "out" "doc" "tex" ];
+@@ -39,13 +39,13 @@ let self = stdenv.mkDerivation rec {
+   buildInputs = [ fontforge potrace ];
  
-   passthru.tlType = "run";
--  passthru.pkgs = [ eukleides.tex ]
-+  passthru.pkgs = [ finalAttrs.finalPackage.tex ]
-     # packages needed by euktoeps, euktopdf and eukleides.sty
-     ++ (with texlive; collection-pstricks.pkgs ++ epstopdf.pkgs ++ iftex.pkgs ++ moreverb.pkgs);
+   postInstall = ''
+-    wrapProgram $out/bin/mftrace --prefix PATH : ${lib.makeBinPath buildInputs}
++    wrapProgram $out/bin/mftrace --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
+   '';
  
+   # experimental texlive.combine support
+   # (note that only the bin/ folder will be combined into texlive)
+   passthru.tlType = "bin";
+-  passthru.pkgs = [ self ] ++
++  passthru.pkgs = [ finalAttrs.finalPackage ] ++
+     (with texlive; kpathsea.pkgs ++ t1utils.pkgs ++ metafont.pkgs);
+ 
+   meta = with lib; {
+@@ -60,4 +60,4 @@ let self = stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ xworld21 ];
+     platforms = platforms.all;
+   };
+-}; in self
++})
