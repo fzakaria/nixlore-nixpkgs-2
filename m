@@ -1,31 +1,29 @@
-From: "Jonas Weissensel" <gitlab@jonasweissensel.de>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix trailing whitespace
-Date: Sun, 09 Apr 2023 19:17:45 +0000
-Message-ID: <225482.patch.a19df47131b3@nixpkgs.nixlore.dev>
-In-Reply-To: <225482@nixpkgs.nixlore.dev>
-References: <225482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: handle invalid json in disable-breaking-updates
+Date: Sun, 09 Apr 2023 19:22:01 +0000
+Message-ID: <225357.rc1161330091@nixpkgs.nixlore.dev>
+In-Reply-To: <225357.patch.420e184b14f3@nixpkgs.nixlore.dev>
+References: <225357@nixpkgs.nixlore.dev> <225357.patch.420e184b14f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225482/commits/a19df47131b3d9bebe75ae505804f381dc21cfa7
-X-GitHub-Login: joWeiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225357#discussion_r1161330091
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+> @@ -25,7 +26,11 @@
+>  
+>  if os.path.exists(settings_path):
+>      with settings_path.open(encoding="utf-8") as settings_file:
+> -        settings = json.load(settings_file)
+> +        try:
+> +            settings = json.load(settings_file)
+> +        except json.JSONDecodeError:
+> +            print("[Nix] settings.json is malformed, letting Discord fix itself")
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e895894f227b..9bae5eaa642b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6408,7 +6408,7 @@ with pkgs;
-   cloc = callPackage ../tools/misc/cloc { };
- 
-   c-lolcat = callPackage ../tools/misc/c-lolcat { };
--  
-+
-   clolcat = callPackage ../tools/misc/clolcat { };
- 
-   cloog = callPackage ../development/libraries/cloog {
+```suggestion
+            print(f"[Nix] {settings_file} is malformed; remove it to let Discord fix itself")
+```
+Perhaps tell the user where the file is and what to do?
