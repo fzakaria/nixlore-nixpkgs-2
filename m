@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: from 0.13.0 to 0.18.1
-Date: Sun, 09 Apr 2023 13:42:18 +0000
-Message-ID: <224814.r1376912930@nixpkgs.nixlore.dev>
-In-Reply-To: <224814@nixpkgs.nixlore.dev>
-References: <224814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix assertions leaking into YAML
+Date: Sun, 09 Apr 2023 14:22:51 +0000
+Message-ID: <224891.c1501140729@nixpkgs.nixlore.dev>
+In-Reply-To: <224891@nixpkgs.nixlore.dev>
+References: <224891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224814#pullrequestreview-1376912930
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224891#issuecomment-1501140729
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Want to add that the leakage of assertion into the yaml file doesn't cause any problem with the behavior of `grafana` itself.
