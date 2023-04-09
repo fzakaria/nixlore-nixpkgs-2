@@ -1,17 +1,27 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: init at unstable-2023-04-06
-Date: Sun, 09 Apr 2023 18:18:20 +0000
-Message-ID: <225058.r1376942479@nixpkgs.nixlore.dev>
-In-Reply-To: <225058@nixpkgs.nixlore.dev>
-References: <225058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
+Date: Sun, 09 Apr 2023 18:21:21 +0000
+Message-ID: <225401.rc1161323302@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1161319683@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1161319683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225058#pullrequestreview-1376942479
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161323302
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    in
+> +      ''
+> +      runHook preBuild
+> +
+> +      set -x
+> +
+> +      COMPOSER_HOME=${composerHome} \
+> +      COMPOSER_VENDOR_DIR=vendor \
 
-Reviewed-by: MostAwesomeDude <MostAwesomeDude@users.noreply.github.com>
+I'm doing that to override any potential local values from `composer.json`.
