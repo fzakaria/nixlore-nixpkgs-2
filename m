@@ -1,27 +1,40 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleek: init at 1.3.1
-Date: Sun, 09 Apr 2023 11:20:22 +0000
-Message-ID: <225175.rc1161268711@nixpkgs.nixlore.dev>
-In-Reply-To: <225175.rc1160968134@nixpkgs.nixlore.dev>
-References: <225175@nixpkgs.nixlore.dev> <225175.rc1160968134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Various pypy3Packages fixes
+Date: Sun, 09 Apr 2023 11:21:33 +0000
+Message-ID: <225137.rc1161268847@nixpkgs.nixlore.dev>
+In-Reply-To: <225137.rc1161170325@nixpkgs.nixlore.dev>
+References: <225137@nixpkgs.nixlore.dev> <225137.rc1161170325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225175#discussion_r1161268711
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225137#discussion_r1161268847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/sleek/default.nix b/pkgs/applications/office/sleek/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    owner = "ransome1";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-j5T4StCcHtNHEn0VycPJlX/w+F0jZYBPEgHI/n5nGiI=";
-> +  };
-> +
-> +  electron = fetchurl {
-> +    url = "https://github.com/electron/electron/releases/download/v18.3.7/electron-v18.3.7-linux-x64.zip";
+> diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+> @@ -76,6 +75,10 @@ buildPythonPackage rec {
+>      "test_seed_link_via_app_data"
+>      # Permission Error
+>      "test_bad_exe_py_info_no_raise"
+> +  ] ++ lib.optionals (isPyPy) [
+> +     "test_bash"
+> +     "test_can_build_c_extensions"
+> +     "test_discover_ok"
 
-Yep!
+```
+virtualenv> FAILED tests/unit/activation/test_bash.py::test_bash[with_prompt] - AssertionError: /nix/store/hd9sv84a4b5yk3kvnpgy51qqd4zh8bf5-pypy3.9-7.3.11/...
+virtualenv> FAILED tests/unit/activation/test_bash.py::test_bash[no_prompt] - AssertionError: /nix/store/hd9sv84a4b5yk3kvnpgy51qqd4zh8bf5-pypy3.9-7.3.11/...
+virtualenv> FAILED tests/unit/create/via_global_ref/test_build_c_ext.py::test_can_build_c_extensions[venv] - PermissionError: [Errno 13] Permission denied: PosixPath('/build/pytest-of-...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3.9.16-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3.9.16--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3.9-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3.9--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[PyPy-3--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3.9.16-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3.9.16--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3.9-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3.9--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3-64-bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
+virtualenv> FAILED tests/unit/discovery/py_info/test_py_info_exe_based_of.py::test_discover_ok[python-3--bin-] - RuntimeError: failed to detect pypy3.9.16-64|pypy3.9.16|pypy3.9-64|pypy3.9|...
