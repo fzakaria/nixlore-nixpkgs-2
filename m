@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/64] marwaita-manjaro: 10.3 -> 17.0
-Date: Sun, 09 Apr 2023 21:35:57 +0000
-Message-ID: <225505.patch.0b8282b77d75@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/64] python310Packages.rapidfuzz: 2.14.0 -> 2.15.0
+Date: Sun, 09 Apr 2023 21:35:58 +0000
+Message-ID: <225505.patch.1c9a7cc6d68f@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/0b8282b77d7522c9980bc4670c32c0b65b728c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/1c9a7cc6d68fc8fa878764ba4e36191f4cabe52e
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v2.14.0...v2.15.0
+
+Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v2.15.0/CHANGELOG.rst
 ---
- pkgs/data/themes/marwaita-manjaro/default.nix | 4 ++--
+ pkgs/development/python-modules/rapidfuzz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/themes/marwaita-manjaro/default.nix b/pkgs/data/themes/marwaita-manjaro/default.nix
-index 5cbf4c192085..e00fe5ff2254 100644
---- a/pkgs/data/themes/marwaita-manjaro/default.nix
-+++ b/pkgs/data/themes/marwaita-manjaro/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index 5d226835b79f..dc12f9cffe82 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "marwaita-manjaro";
--  version = "10.3";
-+  version = "17.0";
+ buildPythonPackage rec {
+   pname = "rapidfuzz";
+-  version = "2.14.0";
++  version = "2.15.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "0qihxipk7ya6n3p9kg20bk6plnb85pg3ahwd02qq4bqfiw6mx3gw";
-+    sha256 = "sha256-lNHzO5wxAFL1axLlxefXyJue0Zu6bM53AUNm74IE4y8=";
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "maxbachmann";
+     repo = "RapidFuzz";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qZfVr1V7YBuMoFiMwRoEVosof6kCSiIb944gXzPn4P0=";
++    hash = "sha256-GUwWyOgC8C4GhTcZvd9ccJEsRTkaS0i6rRYU286E7GI=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [
