@@ -1,132 +1,48 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/64] chickenPackages: Introduce overrides
-Date: Sun, 09 Apr 2023 21:36:44 +0000
-Message-ID: <225505.patch.a832f536c2f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/64] vscodium: 1.77.0.23093 -> 1.77.1.23095
+Date: Sun, 09 Apr 2023 21:36:45 +0000
+Message-ID: <225505.patch.0db07eeee142@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/a832f536c2f5d00612ec5f9de2c5fe6245c09a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/0db07eeee1422deee8a394e341c7b135280e197d
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/chicken/5/default.nix           |  2 +-
- .../compilers/chicken/5/eggDerivation.nix     | 10 ++--
- .../compilers/chicken/5/overrides.nix         | 58 ++++++++++++++++++-
- 3 files changed, 63 insertions(+), 7 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/chicken/5/default.nix b/pkgs/development/compilers/chicken/5/default.nix
-index 55b3e54e4154..6aed893c97e6 100644
---- a/pkgs/development/compilers/chicken/5/default.nix
-+++ b/pkgs/development/compilers/chicken/5/default.nix
-@@ -3,7 +3,7 @@ let
-   callPackage = newScope self;
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index a2c6b91f79b2..5d479cba9037 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -15,11 +15,11 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
  
-   self = with lib; {
--    pkgs = self;
-+    inherit callPackage;
+   sha256 = {
+-    x86_64-linux = "1dz0fppcbb1cbrq7lp72fdm53ss85bp7i9y5yk3l0yzlmb737syv";
+-    x86_64-darwin = "1m7j4fnlcjjfpx551svh67sj45zln798dsjc1b4hlwcn6qh65kfk";
+-    aarch64-linux = "0ym6l1zkqwwj7jx2k1765094krq6cw562hyvliv1cy6079xkahiy";
+-    aarch64-darwin = "14zq18s68nh8jq542kjn0pf92s7ld5x2p220z71xg3mywmlsgjqf";
+-    armv7l-linux = "05h96x5nngli7zv2yh8a2yp8z5d8mqq1a6427sdpg3aybyj7ij2d";
++    x86_64-linux = "0i73nkcja70k64ndwsajy69pb1x2cy71n6i42cmk5qh5mw56brxp";
++    x86_64-darwin = "08vx79aq4s6xsmvg6dv3klbg2yq1k1l6m3nq90kpng7j8anjh954";
++    aarch64-linux = "1bcn40j83pmssdzw0990fsm3hp8fbx9xblyc6zmf53f0yz41528p";
++    aarch64-darwin = "0w3gyrp01qflk6gcqzy54nd7wgmrlpsdpin0gfyk4fg46fss9b78";
++    armv7l-linux = "1bm26cgx2038alzxpcib8r4hd40zbr27kaixrrzamsn6wslg9p1f";
+   }.${system} or throwSystem;
  
-     fetchegg = { pname, version, sha256, ... }:
-       fetchurl {
-diff --git a/pkgs/development/compilers/chicken/5/eggDerivation.nix b/pkgs/development/compilers/chicken/5/eggDerivation.nix
-index d1c8fc9e4736..23c48ced2667 100644
---- a/pkgs/development/compilers/chicken/5/eggDerivation.nix
-+++ b/pkgs/development/compilers/chicken/5/eggDerivation.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, chicken, makeWrapper }:
-+{ callPackage, lib, stdenv, chicken, makeWrapper }:
- { name, src
- , buildInputs ? []
- , chickenInstallFlags ? []
-@@ -6,15 +6,15 @@
- , ...} @ args:
+   sourceRoot = if stdenv.isDarwin then "" else ".";
+@@ -29,7 +29,7 @@ in
  
- let
--  overrides = import ./overrides.nix;
-+  overrides = callPackage ./overrides.nix { };
-   baseName = lib.getName name;
-   override = if builtins.hasAttr baseName overrides
-    then
-      builtins.getAttr baseName overrides
-    else
--     {};
-+     lib.id;
- in
--stdenv.mkDerivation ({
-+(stdenv.mkDerivation ({
-   name = "chicken-${name}";
-   propagatedBuildInputs = buildInputs;
-   nativeBuildInputs = [ makeWrapper ];
-@@ -43,4 +43,4 @@ stdenv.mkDerivation ({
-   meta = {
-     inherit (chicken.meta) platforms;
-   } // args.meta or {};
--} // (builtins.removeAttrs args ["name" "buildInputs" "meta"]) // override)
-+} // builtins.removeAttrs args ["name" "buildInputs" "meta"]) ).overrideAttrs override
-diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
-index 2c63c0851048..4c286b59be07 100644
---- a/pkgs/development/compilers/chicken/5/overrides.nix
-+++ b/pkgs/development/compilers/chicken/5/overrides.nix
-@@ -1,2 +1,58 @@
--{
-+{ pkgs, lib, chickenEggs }:
-+let
-+  addToBuildInputs = pkg: old: {
-+    buildInputs = (old.buildInputs or [ ]) ++ lib.toList pkg;
-+  };
-+  addToPropagatedBuildInputs = pkg: old: {
-+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ])
-+      ++ lib.toList pkg;
-+  };
-+  addPkgConfig = old: {
-+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.pkg-config ];
-+  };
-+  addToBuildInputsWithPkgConfig = pkg: old:
-+    (addPkgConfig old) // (addToBuildInputs pkg old);
-+  addToPropagatedBuildInputsWithPkgConfig = pkg: old:
-+    (addPkgConfig old) // (addToPropagatedBuildInputs pkg old);
-+in {
-+  breadline = addToBuildInputs pkgs.readline;
-+  cairo = old:
-+    (addToBuildInputsWithPkgConfig pkgs.cairo old)
-+    // (addToPropagatedBuildInputs (with chickenEggs; [ srfi-1 srfi-13 ]) old);
-+  cmark = addToBuildInputs pkgs.cmark;
-+  dbus = addToBuildInputsWithPkgConfig pkgs.dbus;
-+  epoxy = addToPropagatedBuildInputsWithPkgConfig pkgs.libepoxy;
-+  exif = addToBuildInputs pkgs.libexif;
-+  expat = addToBuildInputs pkgs.expat;
-+  ezxdisp = addToBuildInputsWithPkgConfig pkgs.xorg.libX11;
-+  freetype = addToBuildInputs pkgs.freetype;
-+  glfw3 = addToBuildInputsWithPkgConfig pkgs.glfw3;
-+  icu = addToBuildInputsWithPkgConfig pkgs.icu;
-+  imlib2 = addToBuildInputsWithPkgConfig pkgs.imlib2;
-+  lazy-ffi = addToBuildInputs pkgs.libffi;
-+  leveldb = addToBuildInputs pkgs.leveldb;
-+  magic = addToBuildInputs pkgs.file;
-+  mdh = addToBuildInputs pkgs.pcre;
-+  nanomsg = addToBuildInputs pkgs.nanomsg;
-+  openssl = addToBuildInputs pkgs.openssl;
-+  rocksdb = addToBuildInputs pkgs.rocksdb;
-+  sdl-base = addToBuildInputs pkgs.SDL;
-+  sdl2 = addToPropagatedBuildInputsWithPkgConfig pkgs.SDL2;
-+  sdl2-image = addToBuildInputs pkgs.SDL2_image;
-+  sdl2-ttf = addToBuildInputs pkgs.SDL2_ttf;
-+  sqlite3 = addToBuildInputs pkgs.sqlite;
-+  stemmer = addToBuildInputs pkgs.libstemmer;
-+  stfl = addToBuildInputs [ pkgs.ncurses pkgs.stfl ];
-+  taglib = addToBuildInputs [ pkgs.zlib pkgs.taglib ];
-+  uuid-lib = addToBuildInputs pkgs.libuuid;
-+  ws-client = addToBuildInputs pkgs.zlib;
-+  xlib = addToPropagatedBuildInputs pkgs.xorg.libX11;
-+  yaml = addToBuildInputs pkgs.libyaml;
-+  zlib = addToBuildInputs pkgs.zlib;
-+  zmq = addToBuildInputs pkgs.zeromq;
-+  zstd = addToBuildInputs pkgs.zstd;
-+
-+  # platform changes
-+  pledge = old: { meta = old.meta // { platforms = lib.platforms.openbsd; }; };
-+  unveil = old: { meta = old.meta // { platforms = lib.platforms.openbsd; }; };
- }
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.77.0.23093";
++    version = "1.77.1.23095";
+     pname = "vscodium";
+ 
+     executableName = "codium";
