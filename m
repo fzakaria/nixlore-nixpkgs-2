@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire-media-session fails to build on master
-Date: Thu, 06 Apr 2023 17:34:17 +0000
-Message-ID: <211928.closed.1680802457@nixpkgs.nixlore.dev>
-In-Reply-To: <211928@nixpkgs.nixlore.dev>
-References: <211928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nginx: update test script
+Date: Sun, 09 Apr 2023 00:59:59 +0000
+Message-ID: <211607.merged.1681001999@nixpkgs.nixlore.dev>
+In-Reply-To: <211607@nixpkgs.nixlore.dev>
+References: <211607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211928
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 60a935583a17a60452b8c43a31a4ca75a8c017ae.
