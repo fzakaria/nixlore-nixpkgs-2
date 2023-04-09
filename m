@@ -1,60 +1,39 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] tests.texlive.shebangs: init, check that all shebangs are in Nix
-Date: Sun, 09 Apr 2023 21:25:19 +0000
-Message-ID: <225503.patch.39750551aa6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] tests.texlive.rpdfcrop: init, check that rpdfcrop runs in restricted mode
+Date: Sun, 09 Apr 2023 21:25:20 +0000
+Message-ID: <225503.patch.56af1c19817f@nixpkgs.nixlore.dev>
 In-Reply-To: <225503@nixpkgs.nixlore.dev>
 References: <225503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503/commits/39750551aa6aa0ea758af5457ea74f7bdfe7eb93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503/commits/56af1c19817f4a3a58937a7918e140a9797aa1b1
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/texlive/default.nix | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/test/texlive/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 5119b6e85704..5de8d9f26e4a 100644
+index 5de8d9f26e4a..a1a23bc01eda 100644
 --- a/pkgs/test/texlive/default.nix
 +++ b/pkgs/test/texlive/default.nix
-@@ -427,6 +427,37 @@
-         [[ $failedCount = 0 ]]
-       '';
+@@ -210,6 +210,16 @@
+     mkdir "$out"
+   '';
  
-+  # check that all scripts have a Nix shebang
-+  shebangs = let
-+      allPackages = with lib; concatLists (catAttrs "pkgs" (filter isAttrs (attrValues texlive)));
-+      binPackages = lib.filter (p: p.tlType == "bin") allPackages;
-+    in
-+    runCommand "texlive-test-shebangs" { }
-+      (''
-+        echo "checking that all texlive scripts shebangs are in '$NIX_STORE'"
-+        declare -i scriptCount=0 invalidCount=0
-+      '' +
-+      (lib.concatMapStrings
-+        (pkg: ''
-+          for bin in '${pkg.outPath}'/bin/* ; do
-+            grep -I -q . "$bin" || continue  # ignore binary files
-+            scriptCount=$((scriptCount + 1))
-+            read -r cmdline < "$bin"
-+            read -r interp <<< "$cmdline"
-+            if [[ "$interp" != "#!$NIX_STORE"/* && "$interp" != "#! $NIX_STORE"/* ]] ; then
-+              echo "error: non-nix shebang '$interp' in script '$bin'"
-+              invalidCount=$((invalidCount + 1))
-+            fi
-+          done
-+        '')
-+        binPackages)
-+      + ''
-+        echo "checked $scriptCount scripts, found $invalidCount non-nix shebangs"
-+        [[ $invalidCount -gt 0 ]] && exit 1
-+        mkdir -p "$out"
-+      ''
-+      );
++  # verify that the restricted mode gets enabled when
++  # needed (detected by checking if it disallows --gscmd)
++  rpdfcrop = runCommand "texlive-test-rpdfcrop" {
++    nativeBuildInputs = [ (texlive.combine { inherit (texlive) scheme-infraonly pdfcrop; }) ];
++  } ''
++    ! (pdfcrop --gscmd echo $(command -v pdfcrop) 2>&1 || true) | grep 'restricted mode' >/dev/null
++    (rpdfcrop --gscmd echo $(command -v pdfcrop) 2>&1 || true) | grep 'restricted mode' >/dev/null
++    mkdir "$out"
++  '';
 +
-   # verify that the precomputed licensing information in default.nix
-   # does indeed match the metadata of the individual packages.
-   #
+   # check that all binaries run successfully, in the following sense:
+   # (1) run --version, -v, --help, -h successfully; or
+   # (2) run --help, -h, or no argument with error code but show help text; or
