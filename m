@@ -1,12 +1,12 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] vimPlugins.neotest-dart: init at 2023-03-13
-Date: Sun, 09 Apr 2023 15:10:08 +0000
-Message-ID: <225442.patch.bae465665aac@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] vimPlugins.neotest-testthat: init at 2022-07-04
+Date: Sun, 09 Apr 2023 15:10:09 +0000
+Message-ID: <225442.patch.cf3aa530b52a@nixpkgs.nixlore.dev>
 In-Reply-To: <225442@nixpkgs.nixlore.dev>
 References: <225442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225442/commits/bae465665aacf024246975f3eb5698165b62640d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225442/commits/cf3aa530b52a622d4848193359179e22e466a743
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 1cdd4df4abc2..fd4db9294895 100644
+index fd4db9294895..285df3b3b102 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5529,6 +5529,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-neotest/neotest/";
+@@ -5613,6 +5613,18 @@ final: prev:
+     meta.homepage = "https://github.com/olimorris/neotest-rspec/";
    };
  
-+  neotest-dart = buildVimPluginFrom2Nix {
-+    pname = "neotest-dart";
-+    version = "2023-03-13";
++  neotest-testthat = buildVimPluginFrom2Nix {
++    pname = "neotest-testthat";
++    version = "2022-07-04";
 +    src = fetchFromGitHub {
-+      owner = "sidlatau";
-+      repo = "neotest-dart";
-+      rev = "43a61b8aab7908799d58369ba15dc4cd381d46ff";
-+      sha256 = "1kzb08sb38l2dzz9rs4qj6cfbgr0klplxrlb271q0i7xpaflif42";
++      owner = "shunsambongi";
++      repo = "neotest-testthat";
++      rev = "63be77b75a2ad33df39e3c4e4de10e163a21cfef";
++      sha256 = "1ljk81sfi900pidmlgxavjcjrffq1dnqfhilqqccnzj5rb1gjnj9";
 +    };
-+    meta.homepage = "https://github.com/sidlatau/neotest-dart/";
++    meta.homepage = "https://github.com/shunsambongi/neotest-testthat/";
 +  };
 +
-   neotest-go = buildVimPluginFrom2Nix {
-     pname = "neotest-go";
-     version = "2023-03-28";
+   neotest-vitest = buildVimPluginFrom2Nix {
+     pname = "neotest-vitest";
+     version = "2023-02-27";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index bd7cbb3acefb..ee9cc467f047 100644
+index ee9cc467f047..f3133281d3ab 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -464,6 +464,7 @@ https://github.com/Shougo/neosnippet-snippets/,,
- https://github.com/Shougo/neosnippet.vim/,,
- https://github.com/kassio/neoterm/,,
- https://github.com/nvim-neotest/neotest/,HEAD,
-+https://github.com/sidlatau/neotest-dart/,HEAD,
- https://github.com/nvim-neotest/neotest-go/,HEAD,
- https://github.com/MrcJkb/neotest-haskell/,HEAD,
- https://github.com/haydenmeade/neotest-jest/,HEAD,
+@@ -471,6 +471,7 @@ https://github.com/haydenmeade/neotest-jest/,HEAD,
+ https://github.com/nvim-neotest/neotest-plenary/,HEAD,
+ https://github.com/nvim-neotest/neotest-python/,HEAD,
+ https://github.com/olimorris/neotest-rspec/,HEAD,
++https://github.com/shunsambongi/neotest-testthat/,HEAD,
+ https://github.com/marilari88/neotest-vitest/,HEAD,
+ https://github.com/rose-pine/neovim/,main,rose-pine
+ https://github.com/Shatur/neovim-ayu/,,
