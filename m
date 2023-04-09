@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add assertion for only allowing one sidekiq scheduler queue
-Date: Sat, 08 Apr 2023 23:20:31 +0000
-Message-ID: <225005.rc1161169039@nixpkgs.nixlore.dev>
-In-Reply-To: <225005.patch.431ccf26e49e@nixpkgs.nixlore.dev>
-References: <225005@nixpkgs.nixlore.dev> <225005.patch.431ccf26e49e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: from 0.13.0 to 0.18.1
+Date: Sun, 09 Apr 2023 00:39:00 +0000
+Message-ID: <224814.rc1161174641@nixpkgs.nixlore.dev>
+In-Reply-To: <224814.rc1159074423@nixpkgs.nixlore.dev>
+References: <224814@nixpkgs.nixlore.dev> <224814.rc1159074423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225005#discussion_r1161169039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224814#discussion_r1161174641
+X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -513,6 +513,17 @@ in {
+> diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
+> @@ -10,13 +10,13 @@
 > [...]
-> +          (lib.mapAttrsToList
-> +            (_: v: builtins.elem "scheduler" v.jobClasses || v.jobClasses == [ ])
-> +            cfg.sidekiqProcesses);
-> +        message = ''
-> +          There can be only one Sidekiq queue in
-> +          services.mastodon.sidekiqProcesses with jobClass
-> +          "scheduler".
-> +        '';
+>      owner = pname;
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-JwrTwCn4qXcjXjy4cPYM3WCblJS0J5Xxnc6WESMwCpU=";
+> +    sha256 = "sha256-un+GQflxhMHCMH5UEeUVsYx59ryn7MR4ApooeOuhccc=";
+>    };
+>  
+>    cargoSha256 = "sha256-p3q5S6IFQQgNp/MHGSUE1DVLFyMLWDTv/dxrUACKSWo=";
 
-```suggestion
-        message = "There must be one and only one Sidekiq queue in services.mastodon.sidekiqProcesses with jobClass \"scheduler\".";
-```
+@taylor1791 
+Great work! I've committed your changes here.
+I haven't done that much, I just think it's better to keep all this information in one place.
