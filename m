@@ -1,20 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane_backends: disable parallel install
-Date: Sun, 09 Apr 2023 20:30:46 +0000
-Message-ID: <225339.c1501207315@nixpkgs.nixlore.dev>
-In-Reply-To: <225339@nixpkgs.nixlore.dev>
-References: <225339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mlterm: 3.9.2 -> 3.9.3
+Date: Sun, 09 Apr 2023 20:37:08 +0000
+Message-ID: <225462.merged.1681072628@nixpkgs.nixlore.dev>
+In-Reply-To: <225462@nixpkgs.nixlore.dev>
+References: <225462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225339#issuecomment-1501207315
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225462
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-diffoscope --html report.html --diff-mask 'cb76rxa72qn4pw6c54ha014hh08p3mw9|k05n99qgzjydsy7855asrndss345b2ix' fixed_sane broken_sane
-```
-https://blitiri.xlumurb.eu/~/report.html
-
-I see no meaningful change, and yet I double checked with nixos-rebuild build-vm that I get a listing with this commit and not without. This makes no sense.
+Merged into master as 89ec2cbc86a5ce991118afa4d675b514cde8263d.
