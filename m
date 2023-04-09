@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webfontkitgenerator: init at 1.0.3
-Date: Sun, 09 Apr 2023 01:14:51 +0000
-Message-ID: <208409.r1376821670@nixpkgs.nixlore.dev>
-In-Reply-To: <208409@nixpkgs.nixlore.dev>
-References: <208409@nixpkgs.nixlore.dev>
+Subject: Re: StumpWM is outdated and broken
+Date: Sun, 09 Apr 2023 02:21:45 +0000
+Message-ID: <208198.c1501022215@nixpkgs.nixlore.dev>
+In-Reply-To: <208198@nixpkgs.nixlore.dev>
+References: <208198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208409#pullrequestreview-1376821670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198#issuecomment-1501022215
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks @Uthar.
+
+StumpWM no longer fails to build now.
