@@ -1,39 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/64] python310Packages.et_xmlfile: disable on unsupported releases
-Date: Sun, 09 Apr 2023 21:36:11 +0000
-Message-ID: <225505.patch.858442645b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/64] python310Packages.et_xmlfile: move to pytestCheckHook
+Date: Sun, 09 Apr 2023 21:36:12 +0000
+Message-ID: <225505.patch.a064b696adb0@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/858442645b4f3a30d142a4ed9c299ca9152e65cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/a064b696adb0fe228432afd0713a427016245877
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add format
 ---
- pkgs/development/python-modules/et_xmlfile/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/et_xmlfile/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/et_xmlfile/default.nix b/pkgs/development/python-modules/et_xmlfile/default.nix
-index 0d04e264c389..88028bae07e3 100644
+index 88028bae07e3..f09d0042003a 100644
 --- a/pkgs/development/python-modules/et_xmlfile/default.nix
 +++ b/pkgs/development/python-modules/et_xmlfile/default.nix
-@@ -3,11 +3,15 @@
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
  , fetchPypi
  , lxml
- , pytest
-+, pythonOlder
+-, pytest
++, pytestCheckHook
+ , pythonOlder
  }:
  
- buildPythonPackage rec {
-   pname = "et-xmlfile";
-   version = "1.0.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -21,13 +21,9 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     pname = "et_xmlfile";
+   nativeCheckInputs = [
+     lxml
+-    pytest
++    pytestCheckHook
+   ];
+ 
+-  checkPhase = ''
+-    py.test $out
+-  '';
+-
+   pythonImportsCheck = [
+     "et_xmlfile"
+   ];
