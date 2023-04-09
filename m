@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mussh
-Date: Sun, 09 Apr 2023 19:37:57 +0000
-Message-ID: <221331.c1501198754@nixpkgs.nixlore.dev>
-In-Reply-To: <221331@nixpkgs.nixlore.dev>
-References: <221331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: fix permissions warning
+Date: Sun, 09 Apr 2023 19:44:57 +0000
+Message-ID: <221380.c1501199964@nixpkgs.nixlore.dev>
+In-Reply-To: <221380@nixpkgs.nixlore.dev>
+References: <221380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221331#issuecomment-1501198754
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221380#issuecomment-1501199964
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No project activity since 2013? What about using https://github.com/cea-hpc/clustershell instead?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2050
