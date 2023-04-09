@@ -1,83 +1,67 @@
-From: "StepBroBD" <Hi@StepBroBD.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crunchy-cli: init at 3.0.0-dev.10
-Date: Sun, 09 Apr 2023 21:19:21 +0000
-Message-ID: <225502.patch.9420326db0b7@nixpkgs.nixlore.dev>
-In-Reply-To: <225502@nixpkgs.nixlore.dev>
-References: <225502@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] texlive: generate bin containers from tlpdb
+Date: Sun, 09 Apr 2023 21:25:13 +0000
+Message-ID: <225503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225502/commits/9420326db0b7c04a4047610dace77d9d3c140fed
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/crunchy-cli/default.nix             | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/video/crunchy-cli/default.nix
+###### Description of changes
+Generate `tlType == "bin"` containers based on the lists of binary files in texlive.tlpdb.xz, and include all `doc` packages with man pages by default (since we were losing the `bin.core` man pages in the process).
 
-diff --git a/pkgs/applications/video/crunchy-cli/default.nix b/pkgs/applications/video/crunchy-cli/default.nix
-new file mode 100644
-index 000000000000..917fdd2f9a24
---- /dev/null
-+++ b/pkgs/applications/video/crunchy-cli/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenv
-+, clangStdenv
-+, darwin
-+, xcbuild
-+, openssl
-+, pkg-config
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
-+  pname = "crunchy-cli";
-+  version = "3.0.0-dev.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "crunchy-labs";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-uc19SmVfa5BZYDidlEgV6GNvcm9Dj0mSjdwHP5S+O4A=";
-+  };
-+
-+  cargoHash = "sha256-H3D55qMUAF6t45mRbGZl+DORAl1H1a7AOe+lQP0WUUQ=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    xcbuild
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "A pure Rust written Crunchyroll cli client and downloader";
-+    homepage = "https://github.com/crunchy-labs/crunchy-cli";
-+    license = with licenses; [ gpl3 ];
-+    maintainers = with maintainers; [ stepbrobd ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ccf3d838138..aaa418f009d7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4358,6 +4358,8 @@ with pkgs;
- 
-   crunch = callPackage ../tools/security/crunch { };
- 
-+  crunchy-cli = callPackage ../applications/video/crunchy-cli { };
-+
-   crudini = callPackage ../tools/misc/crudini { };
- 
-   csv2odf = callPackage ../applications/office/csv2odf { };
+Fixes #118745, fixes #171230, fixes #180475, fixes #223923, fixes #125068 (possibly fixes #107721?) and a variety of issues nobody ever reported about scripts. E.g. plenty of missing aliases (`cllualatex`, `latexdef`, `rpdfcrop`, ...).
+
+Other benefits:
+- `bin.core` is not included anymore: we are now free to split the outputs of `bin.core` even further, for instance separate `bin.kpathsea` – `mkPkgBin` will fail anytime we get the splitting wrong
+- prevent divergence from TeX Live by minimising hard-coded  paths (looking at you `scripts.lst`!)
+- ensure shebangs are in Nix (with `tests.texlive.shebangs`)
+- a generic mechanism for ad-hoc script patching
+- shorter and measurably faster `texlive.combine` (most of the time is still about the formats, of course)
+- discover missing binaries, right now `biber-ms` and `xpdfopen`
+- man pages for scripts!
+
+Downsides:
+- some binaries change name, or more precisely gain an extension, depending on how they are packaged on TeX Live (as opposed to stripping all extension, as it was done in `texlive.combine`)
+- I had to link `asymptote`, which may be on a slightly different version than TeX Live, and also becomes a ~cyclic build dependency which is very annoying
+
+###### OUTSTANDING ISSUES
+- [ ] evaluation of Nixpkgs is measurably slower
+- [X] unclear if tcl scripts should depend on `tcl` or on `tk` by default
+- [x] enable overriding interpreter versions using `extraBuildInputs` (e.g. to include packages) – requires using `$(command -v perl)` instead of `${perl}/bin/perl`
+- [X] `asymptote` is a major pain, I suggest we omit its binaries for now
+- [X] testing? (e.g. run `$script --help` for every binary?)
+- [x] ...I am forgetting something right now, will add later...
+
+###### Notes for future tweaks
+- scripts should be patched directly in `bin.nix` where possible (e.g. `mkocp`, `xdvi`)
+- switch to the true `mktexlsr`
+- `tlmgr` and `tlshell` are not quite working due to a few files missing (config.guess, texlive.tlpdb)
+- improve the code for runtime dependencies (including: does `lib.makeBinPath` cross compile correctly?)
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225503
+base-commit: 8da2ab6551f8e7fd5008948ec8c211f606da7e2c
