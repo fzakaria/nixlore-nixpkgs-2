@@ -1,40 +1,131 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-system-monitor: init at 5.9.32
-Date: Sun, 09 Apr 2023 06:17:58 +0000
-Message-ID: <225377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-system-monitor: init at 5.9.32
+Date: Sun, 09 Apr 2023 06:17:59 +0000
+Message-ID: <225377.patch.222cfb501b87@nixpkgs.nixlore.dev>
+In-Reply-To: <225377@nixpkgs.nixlore.dev>
+References: <225377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225377/commits/222cfb501b8731d5592a5dcc5f8b95290f53a222
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/linuxdeepin/dde-nixos/issues/9
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225377
-base-commit: 2eadf6c6e37d1f99433fb8145ea35093a5c1e750
+ .../apps/deepin-system-monitor/default.nix    | 93 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
+
+diff --git a/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
+new file mode 100644
+index 000000000000..2a499b428898
+--- /dev/null
++++ b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
+@@ -0,0 +1,93 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qttools
++, deepin-gettext-tools
++, wrapQtAppsHook
++, dtkwidget
++, qt5integration
++, qt5platform-plugins
++, qtbase
++, qtsvg
++, qtx11extras
++, dde-qt-dbus-factory
++, dde-dock
++, gsettings-qt
++, procps
++, libpcap
++, libnl
++, util-linux
++, systemd
++, polkit
++}:
++
++stdenv.mkDerivation rec {
++  pname = "deepin-system-monitor";
++  version = "5.9.32";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-jze5Pigk4edjojmpNNwaVVfcpk5Aed/S0y9YE0HdC0A";
++  };
++
++  postPatch = ''
++    substituteInPlace deepin-system-monitor-main/process/process_controller.cpp \
++      deepin-system-monitor-main/process/priority_controller.cpp \
++      deepin-system-monitor-main/service/service_manager.cpp \
++      deepin-system-monitor-main/translations/policy/com.deepin.pkexec.deepin-system-monitor.policy \
++        --replace "/usr/bin/kill" "${util-linux}/bin/kill" \
++        --replace "/usr/bin/renice" "${util-linux}/bin/renice" \
++        --replace '/usr/bin/systemctl' '${lib.getBin systemd}/systemctl'
++
++    substituteInPlace deepin-system-monitor-main/{service/service_manager.cpp,process/{priority_controller.cpp,process_controller.cpp}} \
++      --replace "/usr/bin/pkexec" "${lib.getBin polkit}/bin/pkexec"
++
++    for file in $(grep -rl "/usr")
++    do
++      substituteInPlace $file \
++        --replace "/usr" "$out"
++    done
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qttools
++    deepin-gettext-tools
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    dtkwidget
++    qt5integration
++    qt5platform-plugins
++    qtbase
++    qtsvg
++    qtx11extras
++    dde-qt-dbus-factory
++    dde-dock
++    gsettings-qt
++    procps
++    libpcap
++    libnl
++  ];
++
++  cmakeFlags = [
++    "-DVERSION=${version}"
++    "-DUSE_DEEPIN_WAYLAND=OFF"
++  ];
++
++  strictDeps = true;
++
++  meta = with lib; {
++    description = "A more user-friendly system monitor";
++    homepage = "https://github.com/linuxdeepin/deepin-system-monitor";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.deepin.members;
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index fd9af904d15c..59f051a66215 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -49,6 +49,7 @@ let
+     deepin-music = callPackage ./apps/deepin-music { };
+     deepin-picker = callPackage ./apps/deepin-picker { };
+     deepin-shortcut-viewer = callPackage ./apps/deepin-shortcut-viewer { };
++    deepin-system-monitor = callPackage ./apps/deepin-system-monitor { };
+     deepin-terminal = callPackage ./apps/deepin-terminal { };
+     deepin-reader = callPackage ./apps/deepin-reader { };
+     deepin-voice-note = callPackage ./apps/deepin-voice-note { };
