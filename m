@@ -1,91 +1,108 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.lua-curl: init at 0.3.13
-Date: Sun, 09 Apr 2023 08:34:18 +0000
-Message-ID: <225391.patch.e333259769a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] path-of-building: init at 2.28.0-unstable-2023-04-09
+Date: Sun, 09 Apr 2023 08:34:19 +0000
+Message-ID: <225391.patch.23f175d977e6@nixpkgs.nixlore.dev>
 In-Reply-To: <225391@nixpkgs.nixlore.dev>
 References: <225391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391/commits/e333259769a465709c1b36150a908717824d575f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391/commits/23f175d977e65def250a8493a2d93881e29e62fb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    |  7 ++++++
- 3 files changed, 31 insertions(+)
+ pkgs/games/path-of-building/default.nix | 69 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/games/path-of-building/default.nix
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 514a96700956..e93ceeebc94f 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -40,6 +40,7 @@ lrexlib-pcre,,,,,,vyp
- lrexlib-posix,,,,,,
- lua-cjson,,,,,,
- lua-cmsgpack,,,,,,
-+lua-curl,,,,,,
- lua-iconv,,,,,,
- lua-lsp,,,,,,
- lua-messagepack,,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index f42987787492..10601dbd7a4a 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1121,6 +1121,29 @@ buildLuarocksPackage {
-   };
- }) {};
- 
-+lua-curl = callPackage({ lua, buildLuarocksPackage, fetchzip, luaOlder, luaAtLeast }:
-+buildLuarocksPackage {
-+  pname = "lua-curl";
-+  version = "0.3.13-1";
-+  knownRockspec = (fetchurl {
-+    url    = "mirror://luarocks/lua-curl-0.3.13-1.rockspec";
-+    sha256 = "0lz534sm35hxazf1w71hagiyfplhsvzr94i6qyv5chjfabrgbhjn";
-+  }).outPath;
-+  src = fetchzip {
-+    url    = "https://github.com/Lua-cURL/Lua-cURLv3/archive/v0.3.13.zip";
-+    sha256 = "0gn59bwrnb2mvl8i0ycr6m3jmlgx86xlr9mwnc85zfhj7zhi5anp";
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+new file mode 100644
+index 000000000000..e83c24e22898
+--- /dev/null
++++ b/pkgs/games/path-of-building/default.nix
+@@ -0,0 +1,69 @@
++{ stdenv, lib, fetchFromGitHub, runCommand, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
++let
++  dataVersion = "2.28.0";
++  frontendVersion = "unstable-2023-04-09";
++in
++stdenv.mkDerivation {
++  pname = "path-of-building";
++  version = "${dataVersion}-${frontendVersion}";
++
++  src = fetchFromGitHub {
++    owner = "ernstp";
++    repo = "pobfrontend";
++    rev = "9faa19aa362f975737169824c1578d5011487c18";
++    hash = "sha256-zhw2PZ6ZNMgZ2hG+a6AcYBkeg7kbBHNc2eSt4if17Wk=";
 +  };
 +
-+  disabled = (luaOlder "5.1") || (luaAtLeast "5.5");
-+  propagatedBuildInputs = [ lua ];
++  data = runCommand "path-of-building-data" {
++    src = fetchFromGitHub {
++      owner = "PathOfBuildingCommunity";
++      repo = "PathOfBuilding";
++      rev = "v${dataVersion}";
++      hash = "sha256-IO6qUE6OcjNibljNzcJQlwji3DZqrBm7cvHedKuAwpM=";
++    };
++
++    nativeBuildInputs = [ unzip ];
++  }
++  ''
++    # I have absolutely no idea how this file is generated
++    # and I don't think I want to know. The Flatpak also does this.
++    unzip -j -d $out $src/runtime-win32.zip lua/sha1.lua
++
++    # Install the actual data
++    cp -r $src/src $src/runtime/lua/*.lua $src/manifest.xml $out
++
++    # Pretend this is an official build so we don't get the ugly "dev mode" warning
++    substituteInPlace $out/manifest.xml --replace '<Version' '<Version platform="nixos"'
++    touch $out/installed.cfg
++
++    # Completely stub out the update check
++    chmod +w $out/src/UpdateCheck.lua
++    echo 'return "none"' > $out/src/UpdateCheck.lua
++  '';
++
++  nativeBuildInputs = [ meson ninja pkg-config qttools wrapQtAppsHook ];
++  buildInputs = [ qtbase luajit luajit.pkgs.lua-curl ];
++  dontWrapQtApps = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 pobfrontend $out/bin/pobfrontend
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapQtApp $out/bin/pobfrontend \
++      --set LUA_PATH "$LUA_PATH" \
++      --set LUA_CPATH "$LUA_CPATH" \
++      --chdir "$data"
++  '';
 +
 +  meta = {
-+    homepage = "https://github.com/Lua-cURL";
-+    description = "Lua binding to libcurl";
-+    license.fullName = "MIT/X11";
++    description = "Offline build planner for Path of Exile";
++    homepage = "https://pathofbuilding.community/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.k900 ];
++    mainProgram = "pobfrontend";
++    broken = stdenv.isDarwin;  # doesn't find uic6 for some reason
 +  };
-+}) {};
-+
- lua-iconv = callPackage({ fetchurl, lua, buildLuarocksPackage, luaOlder }:
- buildLuarocksPackage {
-   pname = "lua-iconv";
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 419842a09677..78bb87b66eb4 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -1,6 +1,7 @@
- # do not add pkgs, it messes up splicing
- { stdenv
- , cmake
-+, curl
- , cyrus_sasl
- , dbus
- , expat
-@@ -255,6 +256,12 @@ with prev;
-     ];
-   });
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a6e1542ed3e6..f1b16d2b623b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36261,6 +36261,8 @@ with pkgs;
  
-+  lua-curl = prev.luaLib.overrideLuarocks prev.lua-curl (drv: {
-+    buildInputs = [
-+      curl
-+    ];
-+  });
+   papermc = callPackage ../games/papermc { };
+ 
++  path-of-building = qt6Packages.callPackage ../games/path-of-building {};
 +
-   lua-iconv = prev.luaLib.overrideLuarocks prev.lua-iconv (drv: {
-     buildInputs = [
-       libiconv
+   pentobi = libsForQt5.callPackage ../games/pentobi { };
+ 
+   performous = callPackage ../games/performous { };
