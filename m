@@ -1,32 +1,15 @@
-From: "Mika Tammi" <mika.tammi@unikie.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecracker: Fix invalid hash for aarch64-linux package
-Date: Sun, 09 Apr 2023 14:34:47 +0000
-Message-ID: <225432.patch.3ca5f4c54998@nixpkgs.nixlore.dev>
-In-Reply-To: <225432@nixpkgs.nixlore.dev>
-References: <225432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: 111.1 -> 112.0
+Date: Sun, 09 Apr 2023 14:35:08 +0000
+Message-ID: <225417.merged.1681050908@nixpkgs.nixlore.dev>
+In-Reply-To: <225417@nixpkgs.nixlore.dev>
+References: <225417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225432/commits/3ca5f4c549987dfc632b02f281d62901cd7da004
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225417
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mika Tammi <mika.tammi@unikie.com>
----
- pkgs/applications/virtualization/firecracker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index 66932260886d..591e2f4bb559 100644
---- a/pkgs/applications/virtualization/firecracker/default.nix
-+++ b/pkgs/applications/virtualization/firecracker/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-   sourceRoot = ".";
-   src = dlbin {
-     x86_64-linux = "sha256-RkFlc+atTB9zHRAjQSqe4nJ9N7I9FE/RBeEcXoCk0T8=";
--    aarch64-linux = "sha256-AqVFqUbMtjPmOsSgAaJ2AFNc0McC708fAD36qLz0VAc=";
-+    aarch64-linux = "sha256-EVI4AI1wKkJbN/H+8kYi5Xvf1+J1Cp7B1W56Kt6cOAo=";
-   };
- 
-   dontConfigure = true;
+Merged into master as d5da6e90a054e1973c3e8fa9452f15ec82bcd972.
