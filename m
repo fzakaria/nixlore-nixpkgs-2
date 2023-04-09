@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail-riscv-rv32,sail-riscv-rv64: fix build on darwin
-Date: Sun, 09 Apr 2023 22:07:39 +0000
-Message-ID: <225346.c1501223669@nixpkgs.nixlore.dev>
-In-Reply-To: <225346@nixpkgs.nixlore.dev>
-References: <225346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-manjaro: 10.3 -> 17.0
+Date: Sun, 09 Apr 2023 22:11:15 +0000
+Message-ID: <225069.merged.1681078275@nixpkgs.nixlore.dev>
+In-Reply-To: <225069@nixpkgs.nixlore.dev>
+References: <225069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225346#issuecomment-1501223669
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225069
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on `13.2.1 (22D68)`, same error.
+Merged into master as aa31b2fe9c7b810d40fcf277efd59f20058fff97.
