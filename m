@@ -1,65 +1,42 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/34] php: Fix shellcheck string warnings in composer-install-hook
-Date: Sun, 09 Apr 2023 09:56:38 +0000
-Message-ID: <225401.patch.da64d1df8463@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waypipe: 0.8.5 -> 0.8.6
+Date: Sun, 09 Apr 2023 10:06:00 +0000
+Message-ID: <225402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/da64d1df84638ac9e8815c2cfefd0128ecac7108
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225402
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../php/hooks/composer-install-hook.sh           | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Minor error handling fixes.
 
-diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-index 69c9dfadcc17..34bc9bb59900 100644
---- a/pkgs/build-support/php/hooks/composer-install-hook.sh
-+++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
-@@ -16,7 +16,7 @@ composerInstallConfigureHook() {
-     fi
- 
-     if [[ -e "$composerLock" ]]; then
--        cp $composerLock composer.lock
-+        cp "$composerLock" composer.lock
-     fi
- 
-     if [[ ! -f "composer.lock" ]]; then
-@@ -34,12 +34,12 @@ composerInstallBuildHook() {
- 
-     # Since this file cannot be generated in the composer-repository-hook.sh
-     # because the file contains hardcoded nix store paths, we generate it here.
--    composer-local-repo-plugin --no-ansi build-local-repo -p ${composerRepository} > packages.json
-+    composer-local-repo-plugin --no-ansi build-local-repo -p "${composerRepository}" > packages.json
- 
-     # Configure composer to disable packagist and avoid using the network.
-     composer config repo.packagist false
-     # Configure composer to use the local repository.
--    composer config repo.composer composer file://$PWD/packages.json
-+    composer config repo.composer composer file://"$PWD"/packages.json
- 
-     # Since the composer.json file has been modified in the previous step, the
-     # composer.lock file needs to be updated.
-@@ -85,13 +85,13 @@ composerInstallInstallHook() {
-     rm packages.json
- 
-     # Copy the relevant files only in the store.
--    mkdir -p $out/share/php/${pname}
--    cp -r . $out/share/php/${pname}/
-+    mkdir -p "$out"/share/php/"${pname}"
-+    cp -r . "$out"/share/php/"${pname}"/
- 
-     # Create symlinks for the binaries.
--    jq -r -c 'try .bin[]' composer.json | while read bin; do
--        mkdir -p $out/share/php/${pname} $out/bin
--        ln -s $out/share/php/${pname}/$bin $out/bin/$(basename $bin)
-+    jq -r -c 'try .bin[]' composer.json | while read -r bin; do
-+        mkdir -p "$out"/share/php/"${pname}" "$out"/bin
-+        ln -s "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
-     done
- 
-     echo "Finished composerInstallInstallHook"
+Changes: https://gitlab.freedesktop.org/mstoeckl/waypipe/-/compare/v0.8.5...v0.8.6?from_project_id=3237&straight=false
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225402
+base-commit: 11c129c16f4051ad215ea7b0d297a6c7cf5d24d7
