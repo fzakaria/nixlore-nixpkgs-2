@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.srt: 3.5.2 -> 3.5.3
-Date: Sun, 09 Apr 2023 19:59:25 +0000
-Message-ID: <225263.merged.1681070365@nixpkgs.nixlore.dev>
-In-Reply-To: <225263@nixpkgs.nixlore.dev>
-References: <225263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: handle invalid json in disable-breaking-updates
+Date: Sun, 09 Apr 2023 20:00:01 +0000
+Message-ID: <225357.rc1161334113@nixpkgs.nixlore.dev>
+In-Reply-To: <225357.rc1161330091@nixpkgs.nixlore.dev>
+References: <225357@nixpkgs.nixlore.dev> <225357.rc1161330091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225263
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225357#discussion_r1161334113
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 568a67d94e63ed8bf48a88904eef8bfececea5d6.
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+> @@ -25,7 +26,11 @@
+>  
+>  if os.path.exists(settings_path):
+>      with settings_path.open(encoding="utf-8") as settings_file:
+> -        settings = json.load(settings_file)
+> +        try:
+> +            settings = json.load(settings_file)
+> +        except json.JSONDecodeError:
+> +            print("[Nix] settings.json is malformed, letting Discord fix itself")
+
+Oh I see, my mistake.  I assumed this was a wrapper script and that the `sys.exit(0)` meant it wouldn't proceed to launch discord itself.
