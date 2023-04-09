@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hilbish: 2.1.0 -> 2.1.1
-Date: Sun, 09 Apr 2023 20:26:53 +0000
-Message-ID: <225488.patch.9bc50177203f@nixpkgs.nixlore.dev>
-In-Reply-To: <225488@nixpkgs.nixlore.dev>
-References: <225488@nixpkgs.nixlore.dev>
+Subject: There's two "sad" packages, with one being not used at-all + unused nix files + perhaps even more
+Date: Sun, 09 Apr 2023 20:27:23 +0000
+Message-ID: <225489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225488/commits/9bc50177203fe489d83bafad6c711cc690a57a06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225489
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/hilbish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+There's two "sad" packages, with one being not used at-all
 
-diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
-index 20e1331dbcb9..e2a2ac5d14af 100644
---- a/pkgs/shells/hilbish/default.nix
-+++ b/pkgs/shells/hilbish/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hilbish";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Rosettea";
-     repo = "Hilbish";
-     rev = "v${version}";
--    sha256 = "sha256-iXDBo3bcmjsDy+iUREpg+sDTFN2LeF7jA+mg62LKeIs=";
-+    sha256 = "sha256-9G18P9tVQfaCeNKS5k0HaVZCw95aknCropgPSBfXw1A=";
-     fetchSubmodules = true;
-   };
- 
+### Steps To Reproduce
+1. Open top-level/all-packages.nix in a text-editor (as of writing https://github.com/NixOS/nixpkgs/blob/48b2f723f5/pkgs/top-level/all-packages.nix but beware this will lag, so open it locally)
+2. Look at this comment:
+```
+  /*  This package references ghc844, which we no longer have. Unfortunately, I
+      have been unable to mark it as "broken" in a way that the ofBorg bot
+      recognizes. Since I don't want to merge code into master that generates
+      evaluation errors, I have no other idea but to comment it out entirely.
+
+  sad = callPackage ../applications/science/logic/sad { };
+  */
+```
+3. Look at this
+```
+  sad = callPackage ../tools/text/sad { };
+```
+4. Wonder what happened
+
+### Expected behavior
+Should be just one
+
+### Screenshots
+
+### Additional context
+We should just drop the old pkg's nix files after notifying the maintainer of the old package, but I'm opening this issue for discussion, because there might be more left to cleanup.
+
+_Perhaps we should check if we have files in-tree that are no longer being referenced and do a prune of those files (and maybe check it in ci afterwards, or at least occasionally during hydra builds)._
+
+### Notify maintainers
+
+@fkz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225489
