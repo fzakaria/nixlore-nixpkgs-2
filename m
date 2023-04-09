@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita-manjaro: 10.3 -> 17.0
-Date: Sun, 09 Apr 2023 22:11:15 +0000
-Message-ID: <225069.merged.1681078275@nixpkgs.nixlore.dev>
-In-Reply-To: <225069@nixpkgs.nixlore.dev>
-References: <225069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv, mpv: add Accelerate framework on darwin
+Date: Sun, 09 Apr 2023 22:17:25 +0000
+Message-ID: <225378.c1501225104@nixpkgs.nixlore.dev>
+In-Reply-To: <225378@nixpkgs.nixlore.dev>
+References: <225378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225069
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225378#issuecomment-1501225104
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa31b2fe9c7b810d40fcf277efd59f20058fff97.
+(seemed to WFM, macos 10.15)
