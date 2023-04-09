@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 2.2.5 -> 2.2.6
-Date: Sun, 09 Apr 2023 09:27:45 +0000
-Message-ID: <225394.r1376883063@nixpkgs.nixlore.dev>
-In-Reply-To: <225394@nixpkgs.nixlore.dev>
-References: <225394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-04-08 -> 2023-04-09
+Date: Sun, 09 Apr 2023 09:29:48 +0000
+Message-ID: <225392.c1501086056@nixpkgs.nixlore.dev>
+In-Reply-To: <225392@nixpkgs.nixlore.dev>
+References: <225392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225394#pullrequestreview-1376883063
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225392#issuecomment-1501086056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 225392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+  1 package built:
+
+- exploitdb
