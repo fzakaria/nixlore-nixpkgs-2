@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.11.0 -> 3.11.2
-Date: Sun, 09 Apr 2023 09:22:40 +0000
-Message-ID: <225393.c1501084737@nixpkgs.nixlore.dev>
-In-Reply-To: <225393@nixpkgs.nixlore.dev>
-References: <225393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 2.2.5 -> 2.2.6
+Date: Sun, 09 Apr 2023 09:27:45 +0000
+Message-ID: <225394.r1376883063@nixpkgs.nixlore.dev>
+In-Reply-To: <225394@nixpkgs.nixlore.dev>
+References: <225394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225393#issuecomment-1501084737
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225394#pullrequestreview-1376883063
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ugrep
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
