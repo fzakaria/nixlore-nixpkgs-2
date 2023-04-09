@@ -1,39 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/64] material-kwin-decoration: unstable-2022-01-19 -> unstable-2023-01-15
-Date: Sun, 09 Apr 2023 21:36:50 +0000
-Message-ID: <225505.patch.05fc270b48cc@nixpkgs.nixlore.dev>
-In-Reply-To: <225505@nixpkgs.nixlore.dev>
-References: <225505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vaultwarden: 1.28.0 -> 1.28.1
+Date: Sun, 09 Apr 2023 21:44:39 +0000
+Message-ID: <225506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/05fc270b48cc492123ab4855a13377aca4cd5a2e
-X-GitHub-Login: transgirllucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225506
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/material-kwin-decoration/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/dani-garcia/vaultwarden/releases/tag/1.28.1
 
-diff --git a/pkgs/data/themes/material-kwin-decoration/default.nix b/pkgs/data/themes/material-kwin-decoration/default.nix
-index 9cfe5e76d02e..ba81e1f62987 100644
---- a/pkgs/data/themes/material-kwin-decoration/default.nix
-+++ b/pkgs/data/themes/material-kwin-decoration/default.nix
-@@ -17,13 +17,13 @@
- 
- mkDerivation rec {
-   pname = "material-kwin-decoration";
--  version = "unstable-2022-01-19";
-+  version = "unstable-2023-01-15";
- 
-   src = fetchFromGitHub {
-     owner = "Zren";
-     repo = "material-decoration";
--    rev = "973949761f609f9c676c5b2b7c6d9560661d34c3";
--    sha256 = "sha256-n+yUmBUrkS+06qLnzl2P6CTQZZbDtJLy+2mDPCcQz9M=";
-+    rev = "0e989e5b815b64ee5bca989f983da68fa5556644";
-+    sha256 = "sha256-Ncn5jxkuN4ZBWihfycdQwpJ0j4sRpBGMCl6RNiH4mXg=";
-   };
- 
-   # Remove -Werror since it uses deprecated methods
+Still using the same frontend version.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225506
+base-commit: a219ff4cb46cbc08c498a99e869bd7ec84317ca4
