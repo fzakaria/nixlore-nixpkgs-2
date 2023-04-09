@@ -1,38 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] octoprint: test plugins with ofborg, cleanup; octoprint.plugins.octolabse: 0.4.1 -> 0.4.2, mark broken
-Date: Sun, 09 Apr 2023 00:19:34 +0000
-Message-ID: <225355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] octoprint.plugins: use callPackage
+Date: Sun, 09 Apr 2023 00:19:35 +0000
+Message-ID: <225355.patch.f7050cc88c47@nixpkgs.nixlore.dev>
+In-Reply-To: <225355@nixpkgs.nixlore.dev>
+References: <225355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225355/commits/f7050cc88c479dc137f7b5c02f5012488ca02352
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225355
-base-commit: 34aa82f94624c4215a397af30b3d8774adb8f35e
+ pkgs/applications/misc/octoprint/default.nix |  3 ++-
+ pkgs/applications/misc/octoprint/plugins.nix | 10 ++++++----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 4c740852f6af..40bf9884f705 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -1,5 +1,6 @@
+ { pkgs
+ , stdenv
++, callPackage
+ , lib
+ , fetchFromGitHub
+ , python3
+@@ -258,7 +259,7 @@ let
+             };
+           }
+         )
+-        (import ./plugins.nix { inherit pkgs; })
++        (callPackage ./plugins.nix { })
+         packageOverrides
+       ]
+     );
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index 822f2c13cbea..3f994dbe459e 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -1,6 +1,8 @@
+-{ pkgs }:
+-
+-with pkgs;
++{ lib
++, fetchFromGitHub
++, fetchFromGitLab
++, marlin-calc
++}:
+ 
+ self: super:
+ let
+@@ -246,7 +248,7 @@ in
+     preConfigure = ''
+       # PrintTimeGenius ships with marlin-calc binaries for multiple architectures
+       rm */analyzers/marlin-calc*
+-      sed 's@"{}.{}".format(binary_base_name, machine)@"${pkgs.marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
++      sed 's@"{}.{}".format(binary_base_name, machine)@"${marlin-calc}/bin/marlin-calc"@' -i */analyzers/analyze_progress.py
+     '';
+ 
+     meta = with lib; {
