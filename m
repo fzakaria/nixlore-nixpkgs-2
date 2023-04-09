@@ -1,51 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/64] home-assistant: Pin notifications-android-tv at 0.1.5
-Date: Sun, 09 Apr 2023 21:35:55 +0000
-Message-ID: <225505.patch.01208154aa4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/64] comma: 1.5.0 -> 1.6.0
+Date: Sun, 09 Apr 2023 21:35:56 +0000
+Message-ID: <225505.patch.92a764fa389b@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/01208154aa4b287fd0bb76239c32793e28e02f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/92a764fa389bc4e94895039fa9d3ef63c2219075
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/tools/package-management/comma/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 359d7c1d1a47..568c029543bb 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -114,6 +114,28 @@ let
-         doCheck = false;
-       });
+diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
+index 3007a02c3d19..7b0416193891 100644
+--- a/pkgs/tools/package-management/comma/default.nix
++++ b/pkgs/tools/package-management/comma/default.nix
+@@ -10,16 +10,16 @@
  
-+      notifications-android-tv = super.notifications-android-tv.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.1.5";
-+        format = "setuptools";
-+
-+        src = fetchFromGitHub {
-+          owner = "engrbm87";
-+          repo = "notifications_android_tv";
-+          rev = "refs/tags/${version}";
-+          hash = "sha256-adkcUuPl0jdJjkBINCTW4Kmc16C/HzL+jaRZB/Qr09A=";
-+        };
-+
-+        nativeBuildInputs = with super; [
-+          setuptools
-+        ];
-+
-+        propagatedBuildInputs = with super; [
-+          requests
-+        ];
-+
-+        doCheck = false; # no tests
-+      });
-+
-       # Pinned due to API changes in 1.3.0
-       ovoenergy = super.ovoenergy.overridePythonAttrs (oldAttrs: rec {
-         version = "1.2.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "comma";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "comma";
+     rev = "v${version}";
+-    hash = "sha256-OonKO7D6xuNf9S6SvxWYzZXNOfoUw5ZEymfC5UmZT7Y=";
++    hash = "sha256-5HNH/Lqj8OU/piH3tvPRkINXHHkt6bRp0QYYR4xOybE=";
+   };
+ 
+-  cargoHash = "sha256-q6MbaKrGkwvKWSfL7bQjf9+RdcgKpKj3iXJtSz3FnMc=";
++  cargoHash = "sha256-4Epy5ZPyitRVTHEFVlRo66GvxJVBddlOII/7yqjuK9k=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
