@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_heroic_&_heroic-unwrapped_2.6.2_=E2=86=92_2?= =?utf-8?q?.7.0?=
-Date: Sun, 09 Apr 2023 04:43:26 +0000
-Message-ID: <225372.c1501039195@nixpkgs.nixlore.dev>
-In-Reply-To: <225372@nixpkgs.nixlore.dev>
-References: <225372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: fix encryption
+Date: Sun, 09 Apr 2023 04:56:06 +0000
+Message-ID: <225286.c1501040661@nixpkgs.nixlore.dev>
+In-Reply-To: <225286@nixpkgs.nixlore.dev>
+References: <225286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225372#issuecomment-1501039195
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225286#issuecomment-1501040661
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked on #214952 (see [this comment](https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1498713830)).
+ty :)
