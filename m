@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jasonodoom" <jasonodoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rust-crate: point rustc to the correct linker
-Date: Sat, 08 Apr 2023 22:24:56 +0000
-Message-ID: <220429.c1500989132@nixpkgs.nixlore.dev>
-In-Reply-To: <220429@nixpkgs.nixlore.dev>
-References: <220429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] CLOSED shavee: init at 0.5.1
+Date: Sun, 09 Apr 2023 04:30:35 +0000
+Message-ID: <220515.closed.1681014635@nixpkgs.nixlore.dev>
+In-Reply-To: <220515@nixpkgs.nixlore.dev>
+References: <220515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220429#issuecomment-1500989132
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220515
+X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @amjoseph-nixpkgs I thought there was something along these lines already?
-
-Do you mean https://github.com/NixOS/nixpkgs/pull/221413 ?
-
-That is for `buildRustPackage`; this is for `buildRustCrate`.
+Closed without merging.
