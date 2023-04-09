@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Sun, 09 Apr 2023 19:11:47 +0000
-Message-ID: <225401.rc1161329031@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1161320533@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1161320533@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2023 19:12:08 +0000
+Message-ID: <225401.rc1161329055@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1161322517@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1161322517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161329031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161329055
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
 > @@ -0,0 +1,93 @@
-> [...]
-> +            autoloader-suffix = "${builtins.replaceStrings ["-"] [""] pname}";
-> +          };
-> +        };
-> +      in
-> +        writeTextDir "/config.json" (builtins.toJSON content);
-> +    in
-> +      ''
-> +      runHook preBuild
+> +{ stdenvNoCC, lib, writeTextDir, composer, php }@inputs:
+> +
+> +{ pname
+> +, version
+> +, buildInputs ? [ ]
+> +, nativeBuildInputs ? [ ]
+> +, src
+> +, vendorOutputHash
 
-Done.
+So, `vendorOutputHash` or `vendorHash` ? :)
