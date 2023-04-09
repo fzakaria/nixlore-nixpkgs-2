@@ -1,40 +1,61 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luv: 1.43.0-0 -> 1.44.2-1
-Date: Sun, 09 Apr 2023 20:58:54 +0000
-Message-ID: <225499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luv: 1.43.0-0 -> 1.44.2-1
+Date: Sun, 09 Apr 2023 20:58:55 +0000
+Message-ID: <225499.patch.b0c665c6f989@nixpkgs.nixlore.dev>
+In-Reply-To: <225499@nixpkgs.nixlore.dev>
+References: <225499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225499/commits/b0c665c6f9896368e33b3825fac3b14b83540b97
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as requested by neovim https://github.com/NixOS/nixpkgs/pull/225152
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+as requested by neovim
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225499
-base-commit: cf8eb4fd85a126f622b1e4283f7501f1dceb7324
+ maintainers/scripts/luarocks-packages.csv           |  2 +-
+ pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 60389f9abb2d..514a96700956 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -82,7 +82,7 @@ luautf8,,,,,,pstn
+ luazip,,,,,,
+ lua-yajl,,,,,,pstn
+ luuid,,,,,,
+-luv,,,,1.43.0-0,,
++luv,,,,1.44.2-1,,
+ lush.nvim,https://github.com/rktjmp/lush.nvim,,,,,teto
+ lyaml,,,,,,lblasc
+ markdown,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 542c14d751d6..f42987787492 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2346,17 +2346,17 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
+-luv = callPackage({ buildLuarocksPackage, lua, fetchurl, luaOlder }:
++luv = callPackage({ luaOlder, buildLuarocksPackage, fetchurl, lua }:
+ buildLuarocksPackage {
+   pname = "luv";
+-  version = "1.43.0-0";
++  version = "1.44.2-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/luv-1.43.0-0.rockspec";
+-    sha256 = "0z5a7yp20xbb3f9w73skm9fj89gxxqv72nrxjq3kycsc6c2v3m8f";
++    url    = "mirror://luarocks/luv-1.44.2-1.rockspec";
++    sha256 = "07jwi50i16rv7sj914k1q3l9dy9wldbw2skmsdrzlkc57mqvg348";
+   }).outPath;
+   src = fetchurl {
+-    url    = "https://github.com/luvit/luv/releases/download/1.43.0-0/luv-1.43.0-0.tar.gz";
+-    sha256 = "1qlx1r79sfn8r20yx19bhdr0v58ykpwgwzy5vma9p2ngrlynyyjn";
++    url    = "https://github.com/luvit/luv/releases/download/1.44.2-1/luv-1.44.2-1.tar.gz";
++    sha256 = "0c2wkszxw6gwa4l6g1d2zzh660j13lif6c7a910vq7zn8jycgd9y";
+   };
+ 
+   disabled = (luaOlder "5.1");
