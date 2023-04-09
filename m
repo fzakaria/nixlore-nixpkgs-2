@@ -1,83 +1,180 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/34] drush: removed, standalone installation are no more supported
-Date: Sun, 09 Apr 2023 09:56:34 +0000
-Message-ID: <225401.patch.22cb649decc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/34] php: update documentation
+Date: Sun, 09 Apr 2023 09:56:35 +0000
+Message-ID: <225401.patch.5221747daa83@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/22cb649decc0aa286ba0caafafffa1ddac73b15e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/5221747daa839bdfb72c474247921fc2e87d4fe0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/drush/default.nix | 31 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 2 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/drush/default.nix
+ doc/languages-frameworks/php.section.md | 140 +++++++++++++++++++++++-
+ 1 file changed, 139 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
-deleted file mode 100644
-index bd1c71109963..000000000000
---- a/pkgs/development/tools/misc/drush/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, php, which, makeWrapper, bash, coreutils, ncurses }:
--
--stdenv.mkDerivation rec {
--  pname = "drush";
--  version = "8.4.12";
--
--  src = fetchurl {
--    url = "https://github.com/drush-ops/drush/releases/download/${version}/drush.phar";
--    sha256 = "sha256-YtD9lD621LJJAM/ieL4KWvY4o4Uqo3+FWgjGYGdQQaw=";
--  };
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    install -D $src $out/libexec/drush/drush.phar
--    makeWrapper ${php}/bin/php $out/bin/drush \
--      --add-flags "$out/libexec/drush/drush.phar" \
--      --prefix PATH : "${lib.makeBinPath [ which php bash coreutils ncurses ]}"
--  '';
--
--  meta = with lib; {
--    description = "Command-line shell and Unix scripting interface for Drupal";
--    homepage = "https://github.com/drush-ops/drush";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 580a578731c5..b8f1d6632743 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -420,6 +420,7 @@ mapAliases ({
-   double_conversion = throw "'double_conversion' has been renamed to/replaced by 'double-conversion'"; # Converted to throw 2022-02-22
-   draftsight = throw "draftsight has been removed, no longer available as freeware"; # Added 2020-08-14
-   dragon-drop = throw "'dragon-drop' has been removed in favor of 'xdragon'"; # Added 2022-04-10;
-+  drush = throw "drush as a standalone package has been removed because it's no longer maintained as such and has been replaced by `drush-launcher`.";
-   dtv-scan-tables_linuxtv = dtv-scan-tables;  # Added 2023-03-03
-   dtv-scan-tables_tvheadend = dtv-scan-tables;  # Added 2023-03-03
-   dust = throw "dust has been removed: abandoned by upstream"; # Added 2022-04-21
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d13e4d69d13f..c40f94526ce2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19005,7 +19005,7 @@ with pkgs;
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+index 6c4315f5c487..7832ba3f35f1 100644
+--- a/doc/languages-frameworks/php.section.md
++++ b/doc/languages-frameworks/php.section.md
+@@ -130,6 +130,7 @@ package: a project may depend on certain extensions and `composer`
+ won't work with that project unless those extensions are loaded.
  
-   drm_info = callPackage ../development/tools/drm_info { };
+ Example of building `composer` with additional extensions:
++
+ ```nix
+ (php.withExtensions ({ all, enabled }:
+   enabled ++ (with all; [ imagick redis ]))
+@@ -138,7 +139,9 @@ Example of building `composer` with additional extensions:
  
--  drush = callPackage ../development/tools/misc/drush { };
-+  drush-launcher = callPackage ../development/tools/misc/drush-launcher { };
+ ### Overriding PHP packages {#ssec-php-user-guide-overriding-packages}
  
-   dura = callPackage ../development/tools/misc/dura {
-     inherit (darwin.apple_sdk.frameworks) Security;
+-`php-packages.nix` form a scope, allowing us to override the packages defined within. For example, to apply a patch to a `mysqlnd` extension, you can simply pass an overlay-style function to `php`’s `packageOverrides` argument:
++`php-packages.nix` form a scope, allowing us to override the packages defined
++within. For example, to apply a patch to a `mysqlnd` extension, you can simply
++pass an overlay-style function to `php`’s `packageOverrides` argument:
+ 
+ ```nix
+ php.override {
+@@ -153,3 +156,138 @@ php.override {
+   };
+ }
+ ```
++
++### Building PHP projects {#ssec-building-php-projects}
++
++With [Composer](https://getcomposer.org/), you can effectively build PHP
++projects by streamlining dependency management. As the de-facto standard
++dependency manager for PHP, Composer enables you to declare and manage the
++libraries your project relies on, ensuring a more organized and efficient
++development process.
++
++Composer is not a package manager in the same sense as `Yum` or `Apt` are. Yes,
++it deals with "packages" or libraries, but it manages them on a per-project
++basis, installing them in a directory (e.g. `vendor`) inside your project. By
++default, it does not install anything globally. This idea is not new and
++Composer is strongly inspired by node's `npm` and ruby's `bundler`.
++
++Currently, there is no other PHP tool that offers the same functionality as
++Composer. Consequently, incorporating a helper in Nix to facilitate building
++such applications is a logical choice.
++
++In a Composer project, dependencies are defined in a `composer.json` file,
++while their specific versions are locked in a `composer.lock` file. Some
++Composer-based projects opt to include this `composer.lock` file in their source
++code, while others choose not to.
++
++In Nix, there are multiple approaches to building a Composer-based project.
++
++One such method is the `php.buildComposerProject` helper function, which serves
++as a wrapper around `mkDerivation`.
++
++Using this function, you can build a PHP project that includes both a
++`composer.json` and `composer.lock` file. If the project specifies binaries
++using the `bin` attribute in `composer.json`, these binaries will be
++automatically linked and made accessible in the derivation. In this context,
++"binaries" refer to PHP scripts that are intended to be executable.
++
++To use the helper effectively, simply add the `vendorHash` attribute, which
++enables the wrapper to handle the heavy lifting.
++
++Internally, the helper operates in three stages:
++
++1. It constructs a `composerRepository` attribute derivation by creating a
++   composer repository on the filesystem containing dependencies specified in
++   `composer.json`. This process uses the function
++   `php.mkComposerRepository` which in turn uses the
++   `php.composerHooks.composerRepositoryHook` hook. Internaly this function uses
++   a custom
++   [Composer plugin](https://github.com/drupol/composer-local-repo-plugin) to
++   generate the repository.
++2. The resulting `composerRepository` derivation is then used by the
++   `php.composerHooks.composerInstallHook` hook, which is responsible for
++   creating the final `vendor` directory.
++3. Any "binary" specified in the `composer.json` are linked and made accessible
++   in the derivation.
++
++As the autoloader optimization can be activated directly within the
++`composer.json` file, we do not enable any autoloader optimization flags.
++
++To customize the PHP version, you can specify the `php` attribute. Similarly, if
++you wish to modify the Composer version, use the `composer` attribute. It is
++important to note that both attributes should be of the `derivation` type.
++
++Here's an example of working code example using `php.buildComposerProject`:
++
++```nix
++{ php, fetchFromGitHub }:
++
++php.buildComposerProject (finalAttrs: {
++  pname = "php-app";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "git-owner";
++    repo = "git-repo";
++    rev = finalAttrs.version;
++    hash = "sha256-VcQRSss2dssfkJ+iUb5qT+FJ10GHiFDzySigcmuVI+8=";
++  };
++
++  # PHP version containing the `ast` extension enabled
++  php = php.buildEnv {
++    extensions = ({ enabled, all }: enabled ++ (with all; [
++      ast
++    ]));
++  };
++
++  # The composer vendor hash
++  vendorHash = "sha256-86s/F+/5cBAwBqZ2yaGRM5rTGLmou5//aLRK5SA0WiQ=";
++
++  # If the composer.lock file is missing from the repository, add it:
++  # composerLock = ./path/to/composer.lock;
++})
++```
++
++In case the file `composer.lock` is missing from the repository, it is possible
++to specify it using the `composerLock` attribute.
++
++The other method is to use all these methods and hooks individually. This has
++the advantage of building a PHP library within another derivation very easily
++when necessary.
++
++Here's a working code example to build a PHP library using `mkDerivation` and
++separate functions and hooks:
++
++```nix
++{ stdenvNoCC, fetchFromGitHub, php }:
++
++stdenvNoCC.mkDerivation (finalAttrs:
++let
++  src = fetchFromGitHub {
++    owner = "git-owner";
++    repo = "git-repo";
++    rev = finalAttrs.version;
++    hash = "sha256-VcQRSss2dssfkJ+iUb5qT+FJ10GHiFDzySigcmuVI+8=";
++  };
++in {
++  inherit src;
++  pname = "php-app";
++  version = "1.0.0";
++
++  buildInputs = [ php ];
++
++  nativeBuildInputs = [
++    php.packages.composer
++    # This hook will use the attribute `composerRepository`
++    php.composerHooks.composerInstallHook
++  ];
++
++  composerRepository = php.mkComposerRepository {
++    inherit (finalAttrs) src;
++    # Specifying a custom composer.lock since it is not present in the sources.
++    composerLock = ./composer.lock;
++    # The composer vendor hash
++    vendorHash = "sha256-86s/F+/5cBAwBqZ2yaGRM5rTGLmou5//aLRK5SA0WiQ=";
++  };
++})
++```
