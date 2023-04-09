@@ -1,15 +1,15 @@
-From: "budimanjojo" <budimanjojo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: fix assertions leaking into YAML
-Date: Sun, 09 Apr 2023 14:22:51 +0000
-Message-ID: <224891.c1501140729@nixpkgs.nixlore.dev>
-In-Reply-To: <224891@nixpkgs.nixlore.dev>
-References: <224891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 7.2.0 -> 7.2.1
+Date: Sun, 09 Apr 2023 14:36:34 +0000
+Message-ID: <224976.merged.1681050994@nixpkgs.nixlore.dev>
+In-Reply-To: <224976@nixpkgs.nixlore.dev>
+References: <224976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224891#issuecomment-1501140729
-X-GitHub-Login: budimanjojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224976
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Want to add that the leakage of assertion into the yaml file doesn't cause any problem with the behavior of `grafana` itself.
+Merged into master as 3c384353a64ee069240af601aa6781bb556351cf.
