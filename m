@@ -1,48 +1,40 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: programs.hyprland.nvidiaPatches
-Date: Sun, 09 Apr 2023 15:23:18 +0000
-Message-ID: <225444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] techmino: init at 0.17.16
+Date: Sun, 09 Apr 2023 15:32:58 +0000
+Message-ID: <225445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225444
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225445
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-Enable [programs.hyprland.nvidiaPatches](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/hyprland.nix)
+https://github.com/26F-Studio/Techmino (a Love2D Tetris clone). It uses a custom [native Lua module](https://github.com/26F-Studio/cold_clear_ai_love2d_wrapper) for its AI, and that module is a C library that links to [a Rust library](https://github.com/26F-Studio/cold-clear/tree/lua-api)
 
-### Build log
-```
-error: hash mismatch in fixed-output derivation '/nix/store/qgf481lsadz4mm5mxh7wbh3gml87gng1-nvidia.patch?h=hyprland-nvidia-git-id=757614af7729352fda534abe9eb1a88fe77dfe04.drv':
-         specified: sha256-A9f1p5EW++mGCaNq8w7ZJfeWmvTfUm4iO+1KDcnqYX8=
-            got:    sha256-RuZ6IoXL6tc31v7AVLrZA2/gCwykKuN0bVOqzXeQsVQ=
-```
-### Additional context
+###### Things done
 
-Broken nix config [here](https://gitlab.com/Fuzen-py/configsreborn/-/commit/15e820c1b0d33784f3b725d210ed7ac1b3807b7d):
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-melody in nixos🔒 on  hyprland-nvidia-npkgs-unstable [?] 
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.9-zen1, NixOS, 23.05 (Stoat), 23.05.20230405.da7761c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - channels(aizuzu): `""`
- - channels(melody): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225444
+GitHub: https://github.com/NixOS/nixpkgs/pull/225445
+base-commit: 455cabf21c6cc3fc866b2d73090666eea0a00025
