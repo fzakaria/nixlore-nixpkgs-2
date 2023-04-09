@@ -1,32 +1,29 @@
-From: "iopq" <iop_jr@yahoo.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xray: fix GUI compatibility
-Date: Sun, 09 Apr 2023 08:21:23 +0000
-Message-ID: <225390.patch.bfb7a581c85a@nixpkgs.nixlore.dev>
-In-Reply-To: <225390@nixpkgs.nixlore.dev>
-References: <225390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocstrings: 0.20.0 -> 0.21.2
+Date: Sun, 09 Apr 2023 08:24:57 +0000
+Message-ID: <225389.c1501074565@nixpkgs.nixlore.dev>
+In-Reply-To: <225389@nixpkgs.nixlore.dev>
+References: <225389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225390/commits/bfb7a581c85a74bffca2f459e698a07fa8a3c987
-X-GitHub-Login: iopq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225389#issuecomment-1501074565
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the package itself will look for assets in both folders, ./xray and ./v2ray the GUIs don't always support this, so since we use the v2ray-assets we should also set the V2RAY_LOCATION_ASSET variable to hint them to look at the ./v2ray folder
----
- pkgs/tools/networking/xray/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 225389` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/xray/default.nix b/pkgs/tools/networking/xray/default.nix
-index 621de22e4c00..7b6282907dcc 100644
---- a/pkgs/tools/networking/xray/default.nix
-+++ b/pkgs/tools/networking/xray/default.nix
-@@ -51,7 +51,7 @@ buildGoModule rec {
- 
-   postFixup = ''
-     wrapProgram $out/bin/xray \
--      --suffix XRAY_LOCATION_ASSET : $assetsDrv/share/v2ray
-+      --suffix V2RAY_LOCATION_ASSET : $assetsDrv/share/v2ray
-   '';
- 
-   passthru = {
+  11 packages built:
+
+- copier
+- copier.dist
+- netbox
+- python310Packages.mkdocstrings
+- python310Packages.mkdocstrings-python
+- python310Packages.mkdocstrings-python.dist
+- python310Packages.mkdocstrings.dist
+- python311Packages.mkdocstrings
+- python311Packages.mkdocstrings-python
+- python311Packages.mkdocstrings-python.dist
+- python311Packages.mkdocstrings.dist
