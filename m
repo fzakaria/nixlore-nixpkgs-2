@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 251.13 -> 251.15
-Date: Sun, 09 Apr 2023 00:58:25 +0000
-Message-ID: <225043.r1376820691@nixpkgs.nixlore.dev>
-In-Reply-To: <225043@nixpkgs.nixlore.dev>
-References: <225043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
+Date: Sun, 09 Apr 2023 01:04:14 +0000
+Message-ID: <224927.c1501011035@nixpkgs.nixlore.dev>
+In-Reply-To: <224927@nixpkgs.nixlore.dev>
+References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225043#pullrequestreview-1376820691
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1501011035
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds like an awesome trip!
 
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+Thanks for running another nixpkgs-review. If this PR isn't breaking anything new, I think it's ready for review. Happy to recieve more feedback.
