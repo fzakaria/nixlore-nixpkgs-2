@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_11: 11.3.5 -> 11.3.10
-Date: Sun, 09 Apr 2023 00:10:32 +0000
-Message-ID: <225314.merged.1680999032@nixpkgs.nixlore.dev>
-In-Reply-To: <225314@nixpkgs.nixlore.dev>
-References: <225314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipu6 hardware module
+Date: Sun, 09 Apr 2023 00:15:40 +0000
+Message-ID: <225292.merged.1680999340@nixpkgs.nixlore.dev>
+In-Reply-To: <225292@nixpkgs.nixlore.dev>
+References: <225292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225314
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225292
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b281919b142bb68fa5f473227d04a0b423b18cf.
+Merged into master as cf724150b0d26a924b491424b4dff08d301467d3.
