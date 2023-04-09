@@ -1,71 +1,68 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_44/64]_kotlin{-native}:_1.8.10_=E2=86=92_1.8.20?=
-Date: Sun, 09 Apr 2023 21:36:30 +0000
-Message-ID: <225505.patch.66fa11689fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/64] auto-multiple-choice: create pkgs fixpoint for texlive using mkDerivation
+Date: Sun, 09 Apr 2023 21:36:31 +0000
+Message-ID: <225505.patch.e8772c61fdf9@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/66fa11689fbaecc1b9e2ea0d59c9415a984086dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/e8772c61fdf997faf064aa737c4aa16e320048d8
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- pkgs/development/compilers/kotlin/native.nix  | 9 ++++-----
- 2 files changed, 6 insertions(+), 7 deletions(-)
+ .../misc/auto-multiple-choice/default.nix         | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index a07e724cbd7a..4eb5f64b3333 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kotlin";
--  version = "1.8.10";
-+  version = "1.8.20";
- 
+diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+index 8617e3454239..d811540e5894 100644
+--- a/pkgs/applications/misc/auto-multiple-choice/default.nix
++++ b/pkgs/applications/misc/auto-multiple-choice/default.nix
+@@ -23,14 +23,13 @@
+ , poppler
+ , auto-multiple-choice
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "auto-multiple-choice";
+   version = "1.5.2";
    src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
--    hash = "sha256-TD+nvBu57zBYojGdi8w7cZYHn4jpL9zY0wSkb0trV4c=";
-+    sha256 = "1r0ann14rjr3f1idwhkfk5s1gr6b6wnkawjmg96gvsp2qv1p9pqh";
+     url = "https://download.auto-multiple-choice.net/${pname}_${version}_precomp.tar.gz";
+     sha256 = "sha256-AjonJOooSe53Fww3QU6Dft95ojNqWrTuPul3nkIbctM=";
    };
+-  tlType = "run";
  
-   propagatedBuildInputs = [ jre ] ;
-diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
-index c7de19cd5b49..da779100a664 100644
---- a/pkgs/development/compilers/kotlin/native.nix
-+++ b/pkgs/development/compilers/kotlin/native.nix
-@@ -7,7 +7,7 @@
+   # There's only the Makefile
+   dontConfigure = true;
+@@ -137,6 +136,11 @@ stdenv.mkDerivation rec {
+     XMLWriter
+   ]);
  
- stdenv.mkDerivation rec {
-   pname = "kotlin-native";
--  version = "1.8.10";
-+  version = "1.8.20";
- 
-   src = let
-     getArch = {
-@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
-       "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-native-${arch}-${version}.tar.gz";
- 
-     getHash = arch: {
--      "macos-aarch64" = "119ar6wax0bkp5fmardplhsvaw1jhpfr5xgkpkkv10nmx4agbkh8";
--      "macos-x86_64" = "1nqqzx397k1ifpdymaw39iz5mzpyi7n00kpw03y5iq5avzr7rsjj";
--      "linux-x86_64" = "0hlpda33y07d8dybjn65gzdl0ws0r8vda515pr2rhfisls18lp2c";
-+      "macos-aarch64" = "1lin4yd4wy56m4spkkd0glicphkwfr0gzvs66prm925fcx1hzk5y";
-+      "macos-x86_64" = "0ma0d0kvpbqw8cx8ixmnhk96y5xz6ljy6phbzsl8cbmfp0g817p3";
-+      "linux-x86_64" = "0f24ag9azzjgar3qg1fjh9q5haigj4k0yjpqxfrvjqj8khag5ls3";
-     }.${arch};
-   in
-     fetchurl {
-@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir -p $out
--    rm bin/kotlinc
-     mv * $out
- 
-     runHook postInstall
++  passthru = {
++    tlType = "run";
++    pkgs = [ finalAttrs.finalPackage ];
++  };
++
+   meta = with lib; {
+     description = "Create and manage multiple choice questionnaires with automated marking.";
+     longDescription = ''
+@@ -156,10 +160,7 @@ stdenv.mkDerivation rec {
+         auto-multiple-choice
+         (texlive.combine {
+           inherit (pkgs.texlive) scheme-full;
+-          extra =
+-            {
+-              pkgs = [ auto-multiple-choice ];
+-            };
++          inherit auto-multiple-choice;
+         })
+       ];
+       </screen>
+@@ -172,4 +173,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.thblt ];
+     platforms = platforms.all;
+   };
+-}
++})
