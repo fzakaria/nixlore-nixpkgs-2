@@ -1,42 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/64] talosctl: 1.3.6 -> 1.3.7
-Date: Sun, 09 Apr 2023 21:36:48 +0000
-Message-ID: <225505.patch.82087018b18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/64] cargo-tarpaulin: 0.25.1 -> 0.25.2
+Date: Sun, 09 Apr 2023 21:36:49 +0000
+Message-ID: <225505.patch.77e507202310@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/82087018b18dfbf21f019b08406b54f7e5f50498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/77e507202310303967d567b88f2b6219dcb90912
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
+ pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-index e70f3329d67d..db0cc5615711 100644
---- a/pkgs/applications/networking/cluster/talosctl/default.nix
-+++ b/pkgs/applications/networking/cluster/talosctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
+index 0cc65b004e80..df5dfd8e7c8b 100644
+--- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
++++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "talosctl";
--  version = "1.3.6";
-+  version = "1.3.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-tarpaulin";
+-  version = "0.25.1";
++  version = "0.25.2";
  
    src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     rev = "v${version}";
--    hash = "sha256-UViS9s8si1OuGAiTP2o80A2jw9uh3nc73XjXCtG8Iho=";
-+    hash = "sha256-zJcfx4rHPo8bAN4p0BK0i8Vu1aAaUynj9Aj7bBQoVKU=";
+     owner = "xd009642";
+     repo = "tarpaulin";
+     rev = version;
+-    sha256 = "sha256-JTkVNy2wqPIQ5mVcptI10a3Ghhdygnm9dmwUmiDqYjE=";
++    sha256 = "sha256-EJb9IVQClZwJrIorJ6FM6gDV5oSeXiwbwG9l6+4fMQ8=";
    };
  
--  vendorHash = "sha256-faw2I7cdhWM1ue6Ab2uHZXb9cdelcpoAooynrHeyIgw=";
-+  vendorHash = "sha256-m7w6ItXGAtoT/ZqNOXbDackXV6cHtpAMBi4jfVhQa9A=";
+   nativeBuildInputs = [
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ]
+     ++ lib.optionals stdenv.isDarwin [ curl Security ];
  
-   ldflags = [ "-s" "-w" ];
+-  cargoHash = "sha256-t4L3HSOGk/lAL8mOaVl/pm3kE0CVVzsYpyu0V6zeIFQ=";
++  cargoHash = "sha256-WnvMLi0GeeLsmHDxH0tGAQfX//x9GD2cd/m7Tp/GLGA=";
+   #checkFlags = [ "--test-threads" "1" ];
+   doCheck = false;
  
