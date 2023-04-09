@@ -1,40 +1,91 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] path-of-building: init at 2.28.0-unstable-2023-04-09
-Date: Sun, 09 Apr 2023 08:34:17 +0000
-Message-ID: <225391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.lua-curl: init at 0.3.13
+Date: Sun, 09 Apr 2023 08:34:18 +0000
+Message-ID: <225391.patch.e333259769a4@nixpkgs.nixlore.dev>
+In-Reply-To: <225391@nixpkgs.nixlore.dev>
+References: <225391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391/commits/e333259769a465709c1b36150a908717824d575f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This might be the most crimes per line of code I've written for nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225391
-base-commit: 4496a91077366a019d2c400abaf0c097b31fb3cc
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  7 ++++++
+ 3 files changed, 31 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 514a96700956..e93ceeebc94f 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -40,6 +40,7 @@ lrexlib-pcre,,,,,,vyp
+ lrexlib-posix,,,,,,
+ lua-cjson,,,,,,
+ lua-cmsgpack,,,,,,
++lua-curl,,,,,,
+ lua-iconv,,,,,,
+ lua-lsp,,,,,,
+ lua-messagepack,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index f42987787492..10601dbd7a4a 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1121,6 +1121,29 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++lua-curl = callPackage({ lua, buildLuarocksPackage, fetchzip, luaOlder, luaAtLeast }:
++buildLuarocksPackage {
++  pname = "lua-curl";
++  version = "0.3.13-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/lua-curl-0.3.13-1.rockspec";
++    sha256 = "0lz534sm35hxazf1w71hagiyfplhsvzr94i6qyv5chjfabrgbhjn";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/Lua-cURL/Lua-cURLv3/archive/v0.3.13.zip";
++    sha256 = "0gn59bwrnb2mvl8i0ycr6m3jmlgx86xlr9mwnc85zfhj7zhi5anp";
++  };
++
++  disabled = (luaOlder "5.1") || (luaAtLeast "5.5");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://github.com/Lua-cURL";
++    description = "Lua binding to libcurl";
++    license.fullName = "MIT/X11";
++  };
++}) {};
++
+ lua-iconv = callPackage({ fetchurl, lua, buildLuarocksPackage, luaOlder }:
+ buildLuarocksPackage {
+   pname = "lua-iconv";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 419842a09677..78bb87b66eb4 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -1,6 +1,7 @@
+ # do not add pkgs, it messes up splicing
+ { stdenv
+ , cmake
++, curl
+ , cyrus_sasl
+ , dbus
+ , expat
+@@ -255,6 +256,12 @@ with prev;
+     ];
+   });
+ 
++  lua-curl = prev.luaLib.overrideLuarocks prev.lua-curl (drv: {
++    buildInputs = [
++      curl
++    ];
++  });
++
+   lua-iconv = prev.luaLib.overrideLuarocks prev.lua-iconv (drv: {
+     buildInputs = [
+       libiconv
