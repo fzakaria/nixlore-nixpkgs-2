@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.spyder-kernels: 2.4.2 -> 2.4.3
-Date: Sun, 09 Apr 2023 18:26:17 +0000
-Message-ID: <225473.patch.5359173eab5c@nixpkgs.nixlore.dev>
-In-Reply-To: <225473@nixpkgs.nixlore.dev>
-References: <225473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.et_xmlfile: 1.0.1 -> 1.1
+Date: Sun, 09 Apr 2023 18:33:48 +0000
+Message-ID: <225384.c1501188060@nixpkgs.nixlore.dev>
+In-Reply-To: <225384@nixpkgs.nixlore.dev>
+References: <225384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225473/commits/5359173eab5cd98ed24f3af990bb7c18bfcf88e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225384#issuecomment-1501188060
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 34806520073f..5ad7575c247c 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "2.4.2";
-+  version = "2.4.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-l1huq9ofcUwmA1tbAe18Lj9Tmw3na9R5r1AD9fGbPrc=";
-+    hash = "sha256-0aNkq4nacW2RZxup2J748ZZgaLug5HB5ekiWU4KcqvM=";
-   };
- 
-   propagatedBuildInputs = [
+`nixpkgs-review` reveals no new failures, macos 10.15
