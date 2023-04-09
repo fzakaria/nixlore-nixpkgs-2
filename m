@@ -1,15 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juicefs: 1.0.3 -> 1.0.4
-Date: Sun, 09 Apr 2023 16:37:41 +0000
-Message-ID: <225435.merged.1681058261@nixpkgs.nixlore.dev>
-In-Reply-To: <225435@nixpkgs.nixlore.dev>
-References: <225435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] o: 2.58.0 -> 2.60.5
+Date: Sun, 09 Apr 2023 16:41:43 +0000
+Message-ID: <225427.rc1161311813@nixpkgs.nixlore.dev>
+In-Reply-To: <225427.rc1161310583@nixpkgs.nixlore.dev>
+References: <225427@nixpkgs.nixlore.dev> <225427.rc1161310583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225435
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225427#discussion_r1161311813
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1ad820020ce72dd9a580cfe37c293244143eefe.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29678,7 +29678,7 @@ with pkgs;
+>  
+>    edlin = callPackage ../applications/editors/edlin { };
+>  
+> -  o = callPackage ../applications/editors/o {
+> +  orbiton = callPackage ../applications/editors/orbiton {
+>      buildGoModule = buildGo119Module; # go 1.20 build failure
+>    };
+
+Can you add an alias in https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix as well? :)
