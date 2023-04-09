@@ -1,105 +1,103 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] aws-sdk-cpp: 1.9.294 -> 1.11.37
-Date: Sun, 09 Apr 2023 22:56:54 +0000
-Message-ID: <225512.patch.4a398303318f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nix: use old aws-sdk-cpp for old nix
+Date: Sun, 09 Apr 2023 22:56:55 +0000
+Message-ID: <225512.patch.f221a6628600@nixpkgs.nixlore.dev>
 In-Reply-To: <225512@nixpkgs.nixlore.dev>
 References: <225512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225512/commits/4a398303318f3be670f78832f3bc05f57356c400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225512/commits/f221a6628600d258156a22b51da41cf976e47012
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following warning should be looked in to
-
-```
-CMake Warning at CMakeLists.txt:9 (message):
-  In 1.11 releases, we are releasing experimental alternative building
-  mode.By setting -DLEGACY_MODE=OFF you can test our advances in modern CMake
-  building and provide early feedback.  The legacy support is set by default
-  in 1.11, when you complete build updating scripts please update the build
-  flags as mentioned in README.md and set -DLEGACY_BUILD=OFF.  The legacy
-  support will be removed at 1.12.0 release.
-```
-
-Co-authored-by: Tobias Mayer <tobim@fastmail.fm>
+old nix fails to build and the patch doesn't apply on new aws-sdk-cpp
+and the patch may not be needed anymore because the flake.nix in the nix
+repo has never mentioned it
 ---
- .../libraries/aws-sdk-cpp/default.nix         | 34 ++++---------------
- 1 file changed, 6 insertions(+), 28 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 57 ++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index bb7989a2cbf5..e1711d4cd59e 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -1,18 +1,11 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , cmake
- , curl
- , openssl
--, s2n-tls
- , zlib
- , aws-crt-cpp
--, aws-c-cal
--, aws-c-common
--, aws-c-event-stream
--, aws-c-io
--, aws-checksums
- , CoreAudio
- , AudioToolbox
- , # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
-@@ -31,13 +24,13 @@ in
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index bdfe03b9408d..3ffcf426fcaa 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -20,23 +20,74 @@ let
+     patches = (drv.patches or [ ]) ++ [ ./patches/boehmgc-coroutine-sp-fallback.patch ];
+   });
  
- stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
--  version = "1.9.294";
-+  version = "1.11.37";
+-  aws-sdk-cpp-nix = (aws-sdk-cpp.override {
++  # old nix fails to build with newer aws-sdk-cpp and the patch doesn't apply
++  aws-sdk-cpp-old-nix = (aws-sdk-cpp.override {
+     apis = [ "s3" "transfer" ];
+     customMemoryManagement = false;
+-  }).overrideDerivation (args: {
++  }).overrideAttrs (args: rec {
++    # intentionally overriding postPatch
++    version = "1.9.294";
++
++    src = fetchFromGitHub {
++      owner = "aws";
++      repo = "aws-sdk-cpp";
++      rev = version;
++      sha256 = "sha256-Z1eRKW+8nVD53GkNyYlZjCcT74MqFqqRMeMc33eIQ9g=";
++    };
++    postPatch = ''
++      # Avoid blanket -Werror to evade build failures on less
++      # tested compilers.
++      substituteInPlace cmake/compiler_settings.cmake \
++        --replace '"-Werror"' ' '
++
++      # Missing includes for GCC11
++      sed '5i#include <thread>' -i \
++        aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp \
++        aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp \
++        aws-cpp-sdk-dynamodb-integration-tests/TableOperationTest.cpp \
++        aws-cpp-sdk-elasticfilesystem-integration-tests/ElasticFileSystemTest.cpp \
++        aws-cpp-sdk-lambda-integration-tests/FunctionTest.cpp \
++        aws-cpp-sdk-mediastore-data-integration-tests/MediaStoreDataTest.cpp \
++        aws-cpp-sdk-queues/source/sqs/SQSQueue.cpp \
++        aws-cpp-sdk-redshift-integration-tests/RedshiftClientTest.cpp \
++        aws-cpp-sdk-s3-crt-integration-tests/BucketAndObjectOperationTest.cpp \
++        aws-cpp-sdk-s3-integration-tests/BucketAndObjectOperationTest.cpp \
++        aws-cpp-sdk-s3control-integration-tests/S3ControlTest.cpp \
++        aws-cpp-sdk-sqs-integration-tests/QueueOperationTest.cpp \
++        aws-cpp-sdk-transfer-tests/TransferTests.cpp
++      # Flaky on Hydra
++      rm aws-cpp-sdk-core-tests/aws/auth/AWSCredentialsProviderTest.cpp
++      # Includes aws-c-auth private headers, so only works with submodule build
++      rm aws-cpp-sdk-core-tests/aws/auth/AWSAuthSignerTest.cpp
++      # TestRandomURLMultiThreaded fails
++      rm aws-cpp-sdk-core-tests/http/HttpClientTest.cpp
++    '' + lib.optionalString aws-sdk-cpp.stdenv.isi686 ''
++      # EPSILON is exceeded
++      rm aws-cpp-sdk-core-tests/aws/client/AdaptiveRetryStrategyTest.cpp
++    '';
++
+     patches = (args.patches or [ ]) ++ [ ./patches/aws-sdk-cpp-TransferManager-ContentEncoding.patch ];
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-cpp";
-     rev = version;
--    sha256 = "sha256-Z1eRKW+8nVD53GkNyYlZjCcT74MqFqqRMeMc33eIQ9g=";
-+    sha256 = "sha256-C1PdLNagoIMk9/AAV2Pp7kWcspasJtN9Tx679FnEprc=";
-   };
+     # only a stripped down version is build which takes a lot less resources to build
+     requiredSystemFeatures = null;
+   });
  
-   patches = [
-@@ -50,30 +43,15 @@ stdenv.mkDerivation rec {
-     substituteInPlace cmake/compiler_settings.cmake \
-       --replace '"-Werror"' ' '
++  aws-sdk-cpp-nix = (aws-sdk-cpp.override {
++    apis = [ "s3" "transfer" ];
++    customMemoryManagement = false;
++  }).overrideAttrs (args: {
++    # only a stripped down version is build which takes a lot less resources to build
++    requiredSystemFeatures = null;
++  });
++
++
+   common = args:
+     callPackage
+       (import ./common.nix ({ inherit lib fetchFromGitHub; } // args))
+       {
+         inherit Security storeDir stateDir confDir;
+         boehmgc = boehmgc-nix;
+-        aws-sdk-cpp = aws-sdk-cpp-nix;
++        aws-sdk-cpp = if lib.versionAtLeast args.version "2.12pre" then aws-sdk-cpp-nix else aws-sdk-cpp-old-nix;
+       };
  
--    # Missing includes for GCC11
--    sed '5i#include <thread>' -i \
--      aws-cpp-sdk-cloudfront-integration-tests/CloudfrontOperationTest.cpp \
--      aws-cpp-sdk-cognitoidentity-integration-tests/IdentityPoolOperationTest.cpp \
--      aws-cpp-sdk-dynamodb-integration-tests/TableOperationTest.cpp \
--      aws-cpp-sdk-elasticfilesystem-integration-tests/ElasticFileSystemTest.cpp \
--      aws-cpp-sdk-lambda-integration-tests/FunctionTest.cpp \
--      aws-cpp-sdk-mediastore-data-integration-tests/MediaStoreDataTest.cpp \
--      aws-cpp-sdk-queues/source/sqs/SQSQueue.cpp \
--      aws-cpp-sdk-redshift-integration-tests/RedshiftClientTest.cpp \
--      aws-cpp-sdk-s3-crt-integration-tests/BucketAndObjectOperationTest.cpp \
--      aws-cpp-sdk-s3-integration-tests/BucketAndObjectOperationTest.cpp \
--      aws-cpp-sdk-s3control-integration-tests/S3ControlTest.cpp \
--      aws-cpp-sdk-sqs-integration-tests/QueueOperationTest.cpp \
--      aws-cpp-sdk-transfer-tests/TransferTests.cpp
-     # Flaky on Hydra
--    rm aws-cpp-sdk-core-tests/aws/auth/AWSCredentialsProviderTest.cpp
-+    rm tests/aws-cpp-sdk-core-tests/aws/auth/AWSCredentialsProviderTest.cpp
-     # Includes aws-c-auth private headers, so only works with submodule build
--    rm aws-cpp-sdk-core-tests/aws/auth/AWSAuthSignerTest.cpp
-+    rm tests/aws-cpp-sdk-core-tests/aws/auth/AWSAuthSignerTest.cpp
-     # TestRandomURLMultiThreaded fails
--    rm aws-cpp-sdk-core-tests/http/HttpClientTest.cpp
-+    rm tests/aws-cpp-sdk-core-tests/http/HttpClientTest.cpp
-   '' + lib.optionalString stdenv.isi686 ''
-     # EPSILON is exceeded
--    rm aws-cpp-sdk-core-tests/aws/client/AdaptiveRetryStrategyTest.cpp
-+    rm tests/aws-cpp-sdk-core-tests/aws/client/AdaptiveRetryStrategyTest.cpp
-   '';
- 
-   # FIXME: might be nice to put different APIs in different outputs
+   # https://github.com/NixOS/nix/pull/7585
