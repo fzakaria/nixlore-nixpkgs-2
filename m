@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeorion: 0.4.10.2 -> 0.5
-Date: Sun, 09 Apr 2023 21:09:43 +0000
-Message-ID: <225501.patch.b784229e14d4@nixpkgs.nixlore.dev>
-In-Reply-To: <225501@nixpkgs.nixlore.dev>
-References: <225501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.14.2 -> 1.14.4
+Date: Sun, 09 Apr 2023 21:15:22 +0000
+Message-ID: <225487.c1501215552@nixpkgs.nixlore.dev>
+In-Reply-To: <225487@nixpkgs.nixlore.dev>
+References: <225487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225501/commits/b784229e14d4378cb1afe3b09b77cd9da5074d2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225487#issuecomment-1501215552
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/freeorion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
-index 9f9075d75a4d..9a3cce9ef812 100644
---- a/pkgs/games/freeorion/default.nix
-+++ b/pkgs/games/freeorion/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freeorion";
--  version = "0.4.10.2";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "freeorion";
-     repo = "freeorion";
-     rev = "v${version}";
--    sha256 = "sha256-k/YwTg0N2b70igfqRuFl/zwxMQhD2QjbapsazYbi0Ik=";
-+    sha256 = "sha256-uJRDU0Xd+sHL2IDvMiElUSOhvchVMW9wYMSLSN7pYtQ=";
-   };
- 
-   buildInputs = [
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     makeWrapper
-   ];
- 
--  # as of 0.4.10.2 FreeOrion doesn't work with "-DOpenGL_GL_PREFERENCE=GLVND"
-+  # as of 0.5 FreeOrion doesn't work with "-DOpenGL_GL_PREFERENCE=GLVND"
-   cmakeFlags = [ "-DOpenGL_GL_PREFERENCE=LEGACY" ];
- 
-   postInstall = ''
+likewise (this sadly took 3 hours)
+```
+SUMMARY: total=50; passed=38; skipped=0; failed=12; user=3372.2s; system=3963.6s; maxrss=439628
+FAIL: flatpak/test-prune.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system-norevokefs,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-history.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-run@user,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-seccomp.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system-norevokefs,nodeltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@user,nodeltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-bundle@system.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-bundle@user.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-bundle@system-norevokefs.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system,nodeltas.wrap.test (Child process exited with code 1)
+```
