@@ -1,47 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stern: use can execute to generate files if possible even when cross compiling
-Date: Sun, 09 Apr 2023 01:19:28 +0000
-Message-ID: <225363.patch.a23440e1ab8b@nixpkgs.nixlore.dev>
-In-Reply-To: <225363@nixpkgs.nixlore.dev>
-References: <225363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-mysqld-exporter: cleanup rev variable
+Date: Sun, 09 Apr 2023 01:21:25 +0000
+Message-ID: <225364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225363/commits/a23440e1ab8bd2315fa2bda994d8192a8fb33718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225364
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/stern/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
-index ca92df03fdad..544d8264ec6c 100644
---- a/pkgs/applications/networking/cluster/stern/default.nix
-+++ b/pkgs/applications/networking/cluster/stern/default.nix
-@@ -1,7 +1,5 @@
- { stdenv, lib, buildPackages, buildGoModule, fetchFromGitHub, installShellFiles }:
--let isCrossBuild = stdenv.hostPlatform != stdenv.buildPlatform;
- 
--in
- buildGoModule rec {
-   pname = "stern";
-   version = "1.24.0";
-@@ -19,12 +17,11 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  ldflags =
--    [ "-s" "-w" "-X github.com/stern/stern/cmd.version=${version}" ];
-+  ldflags = [ "-s" "-w" "-X github.com/stern/stern/cmd.version=${version}" ];
- 
--  postInstall =
--    let stern = if isCrossBuild then buildPackages.stern else "$out";
--    in
-+  postInstall = let
-+    stern = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else buildPackages.stern;
-+  in
-     ''
-       for shell in bash zsh; do
-         ${stern}/bin/stern --completion $shell > stern.$shell
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225364
+base-commit: 431bf1e6cdd494e5230fbb72884afb4ca612c578
