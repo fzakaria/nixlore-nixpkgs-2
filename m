@@ -1,94 +1,102 @@
 From: "Mykola Orliuk" <virkony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.generators.toLua: tune comment for noogle use
-Date: Sun, 09 Apr 2023 20:55:59 +0000
-Message-ID: <225496.patch.a48fd10c8699@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib.generators.toLua: allow disabling multiline
+Date: Sun, 09 Apr 2023 20:56:00 +0000
+Message-ID: <225496.patch.e9b416168a8d@nixpkgs.nixlore.dev>
 In-Reply-To: <225496@nixpkgs.nixlore.dev>
 References: <225496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225496/commits/a48fd10c8699c4ae3cd6b4565cf1ebf1d9b38333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225496/commits/e9b416168a8dc4ce8d9ebdd571e83b5162d18df5
 X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/nix-community/noogle
 ---
- lib/generators.nix | 58 ++++++++++++++++++++++++++++------------------
- 1 file changed, 36 insertions(+), 22 deletions(-)
+ lib/generators.nix | 24 ++++++++++++++++--------
+ lib/tests/misc.nix |  9 +++++++--
+ 2 files changed, 23 insertions(+), 10 deletions(-)
 
 diff --git a/lib/generators.nix b/lib/generators.nix
-index 41c2862973f1..9e663abbd57b 100644
+index 9e663abbd57b..4ecbdac3c125 100644
 --- a/lib/generators.nix
 +++ b/lib/generators.nix
-@@ -428,26 +428,37 @@ ${expr "" v}
-       builtins.toJSON v;
+@@ -432,6 +432,7 @@ ${expr "" v}
+    Lua-inlines that can be construted by mkLuaInline function.
  
-   /*
--   * Translate a simple Nix expression to Lua representation with occasional
--   * Lua-inlines that can be construted by mkLuaInline function.
--   *
--   * generators.toLua {} {
--   *   cmd = [ "typescript-language-server" "--stdio" ];
--   *   settings.workspace.library = mkLuaInline ''vim.api.nvim_get_runtime_file("", true)'';
--   * }
--   *
--   *> {
--   *>   ["cmd"] = {
--   *>     "typescript-language-server",
--   *>     "--stdio"
--   *>   },
--   *>   ["settings"] = {
--   *>     ["workspace"] = {
--   *>       ["library"] = (vim.api.nvim_get_runtime_file("", true))
--   *>     }
--   *>   }
--   *> }
--   */
-+   Translate a simple Nix expression to Lua representation with occasional
-+   Lua-inlines that can be construted by mkLuaInline function.
-+
-+   Configuration:
-+     * indent - initial indent.
-+
-+   Attention:
-+     Regardless of multiline parameter there is no trailing newline.
-+
-+   Example:
-+     generators.toLua {}
-+       {
-+         cmd = [ "typescript-language-server" "--stdio" ];
-+         settings.workspace.library = mkLuaInline ''vim.api.nvim_get_runtime_file("", true)'';
-+       }
-+     ->
-+      {
-+        ["cmd"] = {
-+          "typescript-language-server",
-+          "--stdio"
-+        },
-+        ["settings"] = {
-+          ["workspace"] = {
-+            ["library"] = (vim.api.nvim_get_runtime_file("", true))
-+          }
-+        }
-+      }
-+
-+   Type:
-+     toLua :: AttrSet -> Any -> String
-+  */
-   toLua = { indent ? "" }@args: v:
+    Configuration:
++     * multiline - by default is true which results in indented block-like view.
+      * indent - initial indent.
+ 
+    Attention:
+@@ -459,12 +460,19 @@ ${expr "" v}
+    Type:
+      toLua :: AttrSet -> Any -> String
+   */
+-  toLua = { indent ? "" }@args: v:
++  toLua = {
++    /* If this option is true, the output is indented with newlines for attribute sets and lists */
++    multiline ? true,
++    /* Initial indentation level */
++    indent ? ""
++  }@args: v:
      with builtins;
      let
-@@ -478,7 +489,10 @@ ${expr "" v}
+-      indent' = "${indent}  ";
+-      args' = args // { indent = indent'; };
+-      concatItems = concatStringsSep ",\n";
++      innerIndent = "${indent}  ";
++      introSpace = if multiline then "\n${innerIndent}" else " ";
++      outroSpace = if multiline then "\n${indent}" else " ";
++      innerArgs = args // { indent = innerIndent; };
++      concatItems = concatStringsSep ",${introSpace}";
+       isLuaInline = { _type ? null, ... }: _type == "lua-inline";
+     in
+     if v == null then
+@@ -473,7 +481,7 @@ ${expr "" v}
+       builtins.toJSON v
+     else if isList v then
+       (if v == [ ] then "{}" else
+-      "{\n${concatItems (map (value: "${indent'}${toLua args' value}") v)}\n${indent}}")
++      "{${introSpace}${concatItems (map (value: "${toLua innerArgs value}") v)}${outroSpace}}")
+     else if isAttrs v then
+       (
+         if isLuaInline v then
+@@ -481,9 +489,9 @@ ${expr "" v}
+         else if v == { } then
+           "{}"
+         else
+-          "{\n${concatItems (
+-            lib.attrsets.mapAttrsToList (key: value: "${indent'}[${builtins.toJSON key}] = ${toLua args' value}") v
+-            )}\n${indent}}"
++          "{${introSpace}${concatItems (
++            lib.attrsets.mapAttrsToList (key: value: "[${builtins.toJSON key}] = ${toLua innerArgs value}") v
++            )}${outroSpace}}"
+       )
+     else
        abort "generators.toLua: type ${typeOf v} is unsupported";
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 682b1a379fc3..49336b8b9630 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -950,13 +950,18 @@ runTests {
+   };
  
-   /*
--   * Mark string as Lua expression to be inlined when processed by toLua.
--   */
-+   Mark string as Lua expression to be inlined when processed by toLua.
+   testToLuaAttrsetWithSpaceInKey = {
+-    expr = generators.toLua {} { "some space and double-quote (\")" = generators.mkLuaInline ''"abc" .. "def"''; };
++    expr = generators.toLua {} { "some space and double-quote (\")" = 42; };
+     expected = ''
+       {
+-        ["some space and double-quote (\")"] = ("abc" .. "def")
++        ["some space and double-quote (\")"] = 42
+       }'';
+   };
+ 
++  testToLuaWithoutMultiline = {
++    expr = generators.toLua { multiline = false; } [ 41 43 ];
++    expected = ''{ 41, 43 }'';
++  };
 +
-+   Type:
-+     mkLuaInline :: String -> AttrSet
-+  */
-   mkLuaInline = expr: { _type = "lua-inline"; inherit expr; };
- }
+   testToLuaBasicExample = {
+     expr = generators.toLua {} {
+       cmd = [ "typescript-language-server" "--stdio" ];
