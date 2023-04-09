@@ -1,19 +1,15 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.11] wireshark: 4.0.3 -> 4.0.4
-Date: Sun, 09 Apr 2023 21:03:14 +0000
-Message-ID: <225446.r1376955955@nixpkgs.nixlore.dev>
-In-Reply-To: <225446@nixpkgs.nixlore.dev>
-References: <225446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] freshrss: add patch for CVE-2023-22481
+Date: Sun, 09 Apr 2023 21:06:24 +0000
+Message-ID: <225416.merged.1681074384@nixpkgs.nixlore.dev>
+In-Reply-To: <225416@nixpkgs.nixlore.dev>
+References: <225416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225446#pullrequestreview-1376955955
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225416
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff lgtm
-
-Reviewed-by: GabrielDougherty <GabrielDougherty@users.noreply.github.com>
+Merged into release-22.11 as 3079baffea86d39727f653cc517d627b23a67f30.
