@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.25.1 -> 0.25.2
-Date: Sun, 09 Apr 2023 14:22:40 +0000
-Message-ID: <225430.patch.af3f488bace4@nixpkgs.nixlore.dev>
-In-Reply-To: <225430@nixpkgs.nixlore.dev>
-References: <225430@nixpkgs.nixlore.dev>
+Subject: Re: Suggestions for improvements to the network-interfaces.nix implementation of networking
+Date: Sun, 09 Apr 2023 14:22:41 +0000
+Message-ID: <225353.c1501140697@nixpkgs.nixlore.dev>
+In-Reply-To: <225353@nixpkgs.nixlore.dev>
+References: <225353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225430/commits/af3f488bace4890f82cab5345641fac7813985f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225353#issuecomment-1501140697
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index 0cc65b004e80..df5dfd8e7c8b 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.25.1";
-+  version = "0.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    sha256 = "sha256-JTkVNy2wqPIQ5mVcptI10a3Ghhdygnm9dmwUmiDqYjE=";
-+    sha256 = "sha256-EJb9IVQClZwJrIorJ6FM6gDV5oSeXiwbwG9l6+4fMQ8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ curl Security ];
- 
--  cargoHash = "sha256-t4L3HSOGk/lAL8mOaVl/pm3kE0CVVzsYpyu0V6zeIFQ=";
-+  cargoHash = "sha256-WnvMLi0GeeLsmHDxH0tGAQfX//x9GD2cd/m7Tp/GLGA=";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+Related to issue 3: https://github.com/systemd/systemd/issues/650
