@@ -1,37 +1,785 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/34] phpPackages.phpcs: use `builbComposerProject` builder
-Date: Sun, 09 Apr 2023 09:56:29 +0000
-Message-ID: <225401.patch.93e91d59dac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/34] phpPackages.phpmd: use `builbComposerProject` builder
+Date: Sun, 09 Apr 2023 09:56:30 +0000
+Message-ID: <225401.patch.8c23df9778b4@nixpkgs.nixlore.dev>
 In-Reply-To: <225401@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/93e91d59dac64c9e0b5a5c206a2a82dd31f34070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401/commits/8c23df9778b43df8cd69bc3cc71646013f3766e0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/phpcs/composer.lock          | 1351 +++++++++++++++++
- .../php-packages/phpcs/default.nix            |   37 +-
- 2 files changed, 1365 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/php-packages/phpcs/composer.lock
+ .../php-packages/phpmd/composer.lock          | 2143 +++++++++++++++++
+ .../php-packages/phpmd/default.nix            |   41 +-
+ 2 files changed, 2159 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/php-packages/phpmd/composer.lock
 
-diff --git a/pkgs/development/php-packages/phpcs/composer.lock b/pkgs/development/php-packages/phpcs/composer.lock
+diff --git a/pkgs/development/php-packages/phpmd/composer.lock b/pkgs/development/php-packages/phpmd/composer.lock
 new file mode 100644
-index 000000000000..e67d0006f66e
+index 000000000000..b895e2057e32
 --- /dev/null
-+++ b/pkgs/development/php-packages/phpcs/composer.lock
-@@ -0,0 +1,1351 @@
++++ b/pkgs/development/php-packages/phpmd/composer.lock
+@@ -0,0 +1,2143 @@
 +{
 +    "_readme": [
 +        "This file locks the dependencies of your project to a known state",
 +        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
 +        "This file is @generated automatically"
 +    ],
-+    "content-hash": "380ff734679ff67031369af47d3378cd",
-+    "packages": [],
++    "content-hash": "4be23deefaa13fa192546aea0e6dd860",
++    "packages": [
++        {
++            "name": "composer/pcre",
++            "version": "3.1.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/composer/pcre.git",
++                "reference": "4bff79ddd77851fe3cdd11616ed3f92841ba5bd2"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/composer/pcre/zipball/4bff79ddd77851fe3cdd11616ed3f92841ba5bd2",
++                "reference": "4bff79ddd77851fe3cdd11616ed3f92841ba5bd2",
++                "shasum": ""
++            },
++            "require": {
++                "php": "^7.4 || ^8.0"
++            },
++            "require-dev": {
++                "phpstan/phpstan": "^1.3",
++                "phpstan/phpstan-strict-rules": "^1.1",
++                "symfony/phpunit-bridge": "^5"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-main": "3.x-dev"
++                }
++            },
++            "autoload": {
++                "psr-4": {
++                    "Composer\\Pcre\\": "src"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Jordi Boggiano",
++                    "email": "j.boggiano@seld.be",
++                    "homepage": "http://seld.be"
++                }
++            ],
++            "description": "PCRE wrapping library that offers type-safe preg_* replacements.",
++            "keywords": [
++                "PCRE",
++                "preg",
++                "regex",
++                "regular expression"
++            ],
++            "support": {
++                "issues": "https://github.com/composer/pcre/issues",
++                "source": "https://github.com/composer/pcre/tree/3.1.0"
++            },
++            "funding": [
++                {
++                    "url": "https://packagist.com",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/composer",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2022-11-17T09:50:14+00:00"
++        },
++        {
++            "name": "composer/xdebug-handler",
++            "version": "3.0.3",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/composer/xdebug-handler.git",
++                "reference": "ced299686f41dce890debac69273b47ffe98a40c"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/ced299686f41dce890debac69273b47ffe98a40c",
++                "reference": "ced299686f41dce890debac69273b47ffe98a40c",
++                "shasum": ""
++            },
++            "require": {
++                "composer/pcre": "^1 || ^2 || ^3",
++                "php": "^7.2.5 || ^8.0",
++                "psr/log": "^1 || ^2 || ^3"
++            },
++            "require-dev": {
++                "phpstan/phpstan": "^1.0",
++                "phpstan/phpstan-strict-rules": "^1.1",
++                "symfony/phpunit-bridge": "^6.0"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Composer\\XdebugHandler\\": "src"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "John Stevenson",
++                    "email": "john-stevenson@blueyonder.co.uk"
++                }
++            ],
++            "description": "Restarts a process without Xdebug.",
++            "keywords": [
++                "Xdebug",
++                "performance"
++            ],
++            "support": {
++                "irc": "irc://irc.freenode.org/composer",
++                "issues": "https://github.com/composer/xdebug-handler/issues",
++                "source": "https://github.com/composer/xdebug-handler/tree/3.0.3"
++            },
++            "funding": [
++                {
++                    "url": "https://packagist.com",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/composer",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2022-02-25T21:32:43+00:00"
++        },
++        {
++            "name": "pdepend/pdepend",
++            "version": "2.13.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/pdepend/pdepend.git",
++                "reference": "31be7cd4f305f3f7b52af99c1cb13fc938d1cfad"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/pdepend/pdepend/zipball/31be7cd4f305f3f7b52af99c1cb13fc938d1cfad",
++                "reference": "31be7cd4f305f3f7b52af99c1cb13fc938d1cfad",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=5.3.7",
++                "symfony/config": "^2.3.0|^3|^4|^5|^6.0",
++                "symfony/dependency-injection": "^2.3.0|^3|^4|^5|^6.0",
++                "symfony/filesystem": "^2.3.0|^3|^4|^5|^6.0"
++            },
++            "require-dev": {
++                "easy-doc/easy-doc": "0.0.0|^1.2.3",
++                "gregwar/rst": "^1.0",
++                "phpunit/phpunit": "^4.8.36|^5.7.27",
++                "squizlabs/php_codesniffer": "^2.0.0"
++            },
++            "bin": [
++                "src/bin/pdepend"
++            ],
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-master": "2.x-dev"
++                }
++            },
++            "autoload": {
++                "psr-4": {
++                    "PDepend\\": "src/main/php/PDepend"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "BSD-3-Clause"
++            ],
++            "description": "Official version of pdepend to be handled with Composer",
++            "support": {
++                "issues": "https://github.com/pdepend/pdepend/issues",
++                "source": "https://github.com/pdepend/pdepend/tree/2.13.0"
++            },
++            "funding": [
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/pdepend/pdepend",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2023-02-28T20:56:15+00:00"
++        },
++        {
++            "name": "psr/container",
++            "version": "1.1.2",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/php-fig/container.git",
++                "reference": "513e0666f7216c7459170d56df27dfcefe1689ea"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/php-fig/container/zipball/513e0666f7216c7459170d56df27dfcefe1689ea",
++                "reference": "513e0666f7216c7459170d56df27dfcefe1689ea",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=7.4.0"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Psr\\Container\\": "src/"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "PHP-FIG",
++                    "homepage": "https://www.php-fig.org/"
++                }
++            ],
++            "description": "Common Container Interface (PHP FIG PSR-11)",
++            "homepage": "https://github.com/php-fig/container",
++            "keywords": [
++                "PSR-11",
++                "container",
++                "container-interface",
++                "container-interop",
++                "psr"
++            ],
++            "support": {
++                "issues": "https://github.com/php-fig/container/issues",
++                "source": "https://github.com/php-fig/container/tree/1.1.2"
++            },
++            "time": "2021-11-05T16:50:12+00:00"
++        },
++        {
++            "name": "psr/log",
++            "version": "3.0.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/php-fig/log.git",
++                "reference": "fe5ea303b0887d5caefd3d431c3e61ad47037001"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/php-fig/log/zipball/fe5ea303b0887d5caefd3d431c3e61ad47037001",
++                "reference": "fe5ea303b0887d5caefd3d431c3e61ad47037001",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=8.0.0"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-master": "3.x-dev"
++                }
++            },
++            "autoload": {
++                "psr-4": {
++                    "Psr\\Log\\": "src"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "PHP-FIG",
++                    "homepage": "https://www.php-fig.org/"
++                }
++            ],
++            "description": "Common interface for logging libraries",
++            "homepage": "https://github.com/php-fig/log",
++            "keywords": [
++                "log",
++                "psr",
++                "psr-3"
++            ],
++            "support": {
++                "source": "https://github.com/php-fig/log/tree/3.0.0"
++            },
++            "time": "2021-07-14T16:46:02+00:00"
++        },
++        {
++            "name": "symfony/config",
++            "version": "v6.2.7",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/config.git",
++                "reference": "249271da6f545d6579e0663374f8249a80be2893"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/config/zipball/249271da6f545d6579e0663374f8249a80be2893",
++                "reference": "249271da6f545d6579e0663374f8249a80be2893",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=8.1",
++                "symfony/deprecation-contracts": "^2.1|^3",
++                "symfony/filesystem": "^5.4|^6.0",
++                "symfony/polyfill-ctype": "~1.8"
++            },
++            "conflict": {
++                "symfony/finder": "<5.4"
++            },
++            "require-dev": {
++                "symfony/event-dispatcher": "^5.4|^6.0",
++                "symfony/finder": "^5.4|^6.0",
++                "symfony/messenger": "^5.4|^6.0",
++                "symfony/service-contracts": "^1.1|^2|^3",
++                "symfony/yaml": "^5.4|^6.0"
++            },
++            "suggest": {
++                "symfony/yaml": "To use the yaml reference dumper"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Symfony\\Component\\Config\\": ""
++                },
++                "exclude-from-classmap": [
++                    "/Tests/"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Fabien Potencier",
++                    "email": "fabien@symfony.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "Helps you find, load, combine, autofill and validate configuration values of any kind",
++            "homepage": "https://symfony.com",
++            "support": {
++                "source": "https://github.com/symfony/config/tree/v6.2.7"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2023-02-14T08:44:56+00:00"
++        },
++        {
++            "name": "symfony/dependency-injection",
++            "version": "v3.4.47",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/dependency-injection.git",
++                "reference": "51d2a2708c6ceadad84393f8581df1dcf9e5e84b"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/51d2a2708c6ceadad84393f8581df1dcf9e5e84b",
++                "reference": "51d2a2708c6ceadad84393f8581df1dcf9e5e84b",
++                "shasum": ""
++            },
++            "require": {
++                "php": "^5.5.9|>=7.0.8",
++                "psr/container": "^1.0"
++            },
++            "conflict": {
++                "symfony/config": "<3.3.7",
++                "symfony/finder": "<3.3",
++                "symfony/proxy-manager-bridge": "<3.4",
++                "symfony/yaml": "<3.4"
++            },
++            "provide": {
++                "psr/container-implementation": "1.0"
++            },
++            "require-dev": {
++                "symfony/config": "~3.3|~4.0",
++                "symfony/expression-language": "~2.8|~3.0|~4.0",
++                "symfony/yaml": "~3.4|~4.0"
++            },
++            "suggest": {
++                "symfony/config": "",
++                "symfony/expression-language": "For using expressions in service container configuration",
++                "symfony/finder": "For using double-star glob patterns or when GLOB_BRACE portability is required",
++                "symfony/proxy-manager-bridge": "Generate service proxies to lazy load them",
++                "symfony/yaml": ""
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Symfony\\Component\\DependencyInjection\\": ""
++                },
++                "exclude-from-classmap": [
++                    "/Tests/"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Fabien Potencier",
++                    "email": "fabien@symfony.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "Symfony DependencyInjection Component",
++            "homepage": "https://symfony.com",
++            "support": {
++                "source": "https://github.com/symfony/dependency-injection/tree/v3.4.47"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2020-10-24T10:57:07+00:00"
++        },
++        {
++            "name": "symfony/deprecation-contracts",
++            "version": "v3.2.1",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/deprecation-contracts.git",
++                "reference": "e2d1534420bd723d0ef5aec58a22c5fe60ce6f5e"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/e2d1534420bd723d0ef5aec58a22c5fe60ce6f5e",
++                "reference": "e2d1534420bd723d0ef5aec58a22c5fe60ce6f5e",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=8.1"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-main": "3.3-dev"
++                },
++                "thanks": {
++                    "name": "symfony/contracts",
++                    "url": "https://github.com/symfony/contracts"
++                }
++            },
++            "autoload": {
++                "files": [
++                    "function.php"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Nicolas Grekas",
++                    "email": "p@tchwork.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "A generic function and convention to trigger deprecation notices",
++            "homepage": "https://symfony.com",
++            "support": {
++                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.2.1"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2023-03-01T10:25:55+00:00"
++        },
++        {
++            "name": "symfony/filesystem",
++            "version": "v6.2.7",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/filesystem.git",
++                "reference": "82b6c62b959f642d000456f08c6d219d749215b3"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/filesystem/zipball/82b6c62b959f642d000456f08c6d219d749215b3",
++                "reference": "82b6c62b959f642d000456f08c6d219d749215b3",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=8.1",
++                "symfony/polyfill-ctype": "~1.8",
++                "symfony/polyfill-mbstring": "~1.8"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-4": {
++                    "Symfony\\Component\\Filesystem\\": ""
++                },
++                "exclude-from-classmap": [
++                    "/Tests/"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Fabien Potencier",
++                    "email": "fabien@symfony.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "Provides basic utilities for the filesystem",
++            "homepage": "https://symfony.com",
++            "support": {
++                "source": "https://github.com/symfony/filesystem/tree/v6.2.7"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2023-02-14T08:44:56+00:00"
++        },
++        {
++            "name": "symfony/polyfill-ctype",
++            "version": "v1.27.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/polyfill-ctype.git",
++                "reference": "5bbc823adecdae860bb64756d639ecfec17b050a"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/5bbc823adecdae860bb64756d639ecfec17b050a",
++                "reference": "5bbc823adecdae860bb64756d639ecfec17b050a",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=7.1"
++            },
++            "provide": {
++                "ext-ctype": "*"
++            },
++            "suggest": {
++                "ext-ctype": "For best performance"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-main": "1.27-dev"
++                },
++                "thanks": {
++                    "name": "symfony/polyfill",
++                    "url": "https://github.com/symfony/polyfill"
++                }
++            },
++            "autoload": {
++                "files": [
++                    "bootstrap.php"
++                ],
++                "psr-4": {
++                    "Symfony\\Polyfill\\Ctype\\": ""
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Gert de Pagter",
++                    "email": "BackEndTea@gmail.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "Symfony polyfill for ctype functions",
++            "homepage": "https://symfony.com",
++            "keywords": [
++                "compatibility",
++                "ctype",
++                "polyfill",
++                "portable"
++            ],
++            "support": {
++                "source": "https://github.com/symfony/polyfill-ctype/tree/v1.27.0"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2022-11-03T14:55:06+00:00"
++        },
++        {
++            "name": "symfony/polyfill-mbstring",
++            "version": "v1.27.0",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/symfony/polyfill-mbstring.git",
++                "reference": "8ad114f6b39e2c98a8b0e3bd907732c207c2b534"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/8ad114f6b39e2c98a8b0e3bd907732c207c2b534",
++                "reference": "8ad114f6b39e2c98a8b0e3bd907732c207c2b534",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=7.1"
++            },
++            "provide": {
++                "ext-mbstring": "*"
++            },
++            "suggest": {
++                "ext-mbstring": "For best performance"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-main": "1.27-dev"
++                },
++                "thanks": {
++                    "name": "symfony/polyfill",
++                    "url": "https://github.com/symfony/polyfill"
++                }
++            },
++            "autoload": {
++                "files": [
++                    "bootstrap.php"
++                ],
++                "psr-4": {
++                    "Symfony\\Polyfill\\Mbstring\\": ""
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Nicolas Grekas",
++                    "email": "p@tchwork.com"
++                },
++                {
++                    "name": "Symfony Community",
++                    "homepage": "https://symfony.com/contributors"
++                }
++            ],
++            "description": "Symfony polyfill for the Mbstring extension",
++            "homepage": "https://symfony.com",
++            "keywords": [
++                "compatibility",
++                "mbstring",
++                "polyfill",
++                "portable",
++                "shim"
++            ],
++            "support": {
++                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.27.0"
++            },
++            "funding": [
++                {
++                    "url": "https://symfony.com/sponsor",
++                    "type": "custom"
++                },
++                {
++                    "url": "https://github.com/fabpot",
++                    "type": "github"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "type": "tidelift"
++                }
++            ],
++            "time": "2022-11-03T14:55:06+00:00"
++        }
++    ],
 +    "packages-dev": [
 +        {
 +            "name": "doctrine/instantiator",
@@ -104,63 +852,170 @@ index 000000000000..e67d0006f66e
 +            "time": "2022-12-30T00:15:36+00:00"
 +        },
 +        {
-+            "name": "myclabs/deep-copy",
-+            "version": "1.11.1",
++            "name": "easy-doc/easy-doc",
++            "version": "1.4.1",
 +            "source": {
 +                "type": "git",
-+                "url": "https://github.com/myclabs/DeepCopy.git",
-+                "reference": "7284c22080590fb39f2ffa3e9057f10a4ddd0e0c"
++                "url": "https://github.com/kylekatarnls/php-easy-doc.git",
++                "reference": "194433f262ca2ba65089e095b574b7b81891f27b"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/7284c22080590fb39f2ffa3e9057f10a4ddd0e0c",
-+                "reference": "7284c22080590fb39f2ffa3e9057f10a4ddd0e0c",
++                "url": "https://api.github.com/repos/kylekatarnls/php-easy-doc/zipball/194433f262ca2ba65089e095b574b7b81891f27b",
++                "reference": "194433f262ca2ba65089e095b574b7b81891f27b",
 +                "shasum": ""
 +            },
 +            "require": {
-+                "php": "^7.1 || ^8.0"
-+            },
-+            "conflict": {
-+                "doctrine/collections": "<1.6.8",
-+                "doctrine/common": "<2.13.3 || >=3,<3.2.2"
++                "php": "^7.1 || ^8.0",
++                "simple-cli/simple-cli": "^1.4.1"
 +            },
 +            "require-dev": {
-+                "doctrine/collections": "^1.6.8",
-+                "doctrine/common": "^2.13.3 || ^3.2.2",
-+                "phpunit/phpunit": "^7.5.20 || ^8.5.23 || ^9.5.13"
++                "erusev/parsedown": "^1.7",
++                "phpunit/phpunit": "^7.5.18",
++                "symfony/process": "^4.4 || ^5.0"
 +            },
++            "bin": [
++                "bin/easy-doc"
++            ],
 +            "type": "library",
 +            "autoload": {
-+                "files": [
-+                    "src/DeepCopy/deep_copy.php"
-+                ],
 +                "psr-4": {
-+                    "DeepCopy\\": "src/DeepCopy/"
++                    "EasyDoc\\": "src/EasyDoc/"
 +                }
 +            },
 +            "notification-url": "https://packagist.org/downloads/",
 +            "license": [
 +                "MIT"
 +            ],
-+            "description": "Create deep copies (clones) of your objects",
-+            "keywords": [
-+                "clone",
-+                "copy",
-+                "duplicate",
-+                "object",
-+                "object graph"
++            "authors": [
++                {
++                    "name": "KyleK",
++                    "email": "kylekatarnls@gmail.com"
++                }
 +            ],
++            "description": "An easy way to generate a static website from HTML/Markdown/RST/Pug/anything sources",
 +            "support": {
-+                "issues": "https://github.com/myclabs/DeepCopy/issues",
-+                "source": "https://github.com/myclabs/DeepCopy/tree/1.11.1"
++                "issues": "https://github.com/kylekatarnls/php-easy-doc/issues",
++                "source": "https://github.com/kylekatarnls/php-easy-doc/tree/master"
 +            },
 +            "funding": [
 +                {
-+                    "url": "https://tidelift.com/funding/github/packagist/myclabs/deep-copy",
++                    "url": "https://github.com/kylekatarnls",
++                    "type": "github"
++                },
++                {
++                    "url": "https://opencollective.com/Carbon",
++                    "type": "open_collective"
++                },
++                {
++                    "url": "https://tidelift.com/funding/github/packagist/nesbot/carbon",
 +                    "type": "tidelift"
 +                }
 +            ],
-+            "time": "2023-03-08T13:26:56+00:00"
++            "time": "2020-05-24T10:15:11+00:00"
++        },
++        {
++            "name": "gregwar/rst",
++            "version": "v1.0.6",
++            "target-dir": "Gregwar/RST",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/Gregwar/RST.git",
++                "reference": "93c630ae18c47d8f7503230fa6ca39a79ad3c598"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/Gregwar/RST/zipball/93c630ae18c47d8f7503230fa6ca39a79ad3c598",
++                "reference": "93c630ae18c47d8f7503230fa6ca39a79ad3c598",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=5.3.0",
++                "symfony/polyfill-mbstring": "^1.12"
++            },
++            "require-dev": {
++                "phpunit/phpunit": "^6.4"
++            },
++            "type": "library",
++            "autoload": {
++                "psr-0": {
++                    "Gregwar\\RST": ""
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "MIT"
++            ],
++            "authors": [
++                {
++                    "name": "Grégoire Passault",
++                    "email": "g.passault@gmail.com",
++                    "homepage": "http://www.gregwar.com/"
++                }
++            ],
++            "description": "PHP library to parse reStructuredText documents",
++            "homepage": "https://github.com/Gregwar/RST",
++            "keywords": [
++                "markup",
++                "parser",
++                "rst"
++            ],
++            "support": {
++                "issues": "https://github.com/Gregwar/RST/issues",
++                "source": "https://github.com/Gregwar/RST/tree/v1.0.6"
++            },
++            "time": "2020-04-09T08:09:05+00:00"
++        },
++        {
++            "name": "mikey179/vfsstream",
++            "version": "v1.6.11",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/bovigo/vfsStream.git",
++                "reference": "17d16a85e6c26ce1f3e2fa9ceeacdc2855db1e9f"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/bovigo/vfsStream/zipball/17d16a85e6c26ce1f3e2fa9ceeacdc2855db1e9f",
++                "reference": "17d16a85e6c26ce1f3e2fa9ceeacdc2855db1e9f",
++                "shasum": ""
++            },
++            "require": {
++                "php": ">=5.3.0"
++            },
++            "require-dev": {
++                "phpunit/phpunit": "^4.5|^5.0"
++            },
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-master": "1.6.x-dev"
++                }
++            },
++            "autoload": {
++                "psr-0": {
++                    "org\\bovigo\\vfs\\": "src/main/php"
++                }
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "BSD-3-Clause"
++            ],
++            "authors": [
++                {
++                    "name": "Frank Kleine",
++                    "homepage": "http://frankkleine.de/",
++                    "role": "Developer"
++                }
++            ],
++            "description": "Virtual file system to mock the real file system in unit tests.",
++            "homepage": "http://vfs.bovigo.org/",
++            "support": {
++                "issues": "https://github.com/bovigo/vfsStream/issues",
++                "source": "https://github.com/bovigo/vfsStream/tree/master",
++                "wiki": "https://github.com/bovigo/vfsStream/wiki"
++            },
++            "time": "2022-02-23T02:02:42+00:00"
 +        },
 +        {
 +            "name": "phpdocumentor/reflection-docblock",
@@ -281,30 +1136,29 @@ index 000000000000..e67d0006f66e
 +        },
 +        {
 +            "name": "phpunit/php-code-coverage",
-+            "version": "3.2.0",
++            "version": "2.2.4",
 +            "source": {
 +                "type": "git",
 +                "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-+                "reference": "85f5db2d0a0da79ad6a256eb54148ba383059ad9"
++                "reference": "eabf68b476ac7d0f73793aada060f1c1a9bf8979"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/85f5db2d0a0da79ad6a256eb54148ba383059ad9",
-+                "reference": "85f5db2d0a0da79ad6a256eb54148ba383059ad9",
++                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/eabf68b476ac7d0f73793aada060f1c1a9bf8979",
++                "reference": "eabf68b476ac7d0f73793aada060f1c1a9bf8979",
 +                "shasum": ""
 +            },
 +            "require": {
-+                "php": ">=5.6",
++                "php": ">=5.3.3",
 +                "phpunit/php-file-iterator": "~1.3",
 +                "phpunit/php-text-template": "~1.2",
 +                "phpunit/php-token-stream": "~1.3",
-+                "sebastian/code-unit-reverse-lookup": "~1.0",
 +                "sebastian/environment": "^1.3.2",
-+                "sebastian/version": "~1.0|~2.0"
++                "sebastian/version": "~1.0"
 +            },
 +            "require-dev": {
 +                "ext-xdebug": ">=2.1.4",
-+                "phpunit/phpunit": "~5"
++                "phpunit/phpunit": "~4"
 +            },
 +            "suggest": {
 +                "ext-dom": "*",
@@ -314,7 +1168,7 @@ index 000000000000..e67d0006f66e
 +            "type": "library",
 +            "extra": {
 +                "branch-alias": {
-+                    "dev-master": "3.2.x-dev"
++                    "dev-master": "2.2.x-dev"
 +                }
 +            },
 +            "autoload": {
@@ -343,9 +1197,9 @@ index 000000000000..e67d0006f66e
 +            "support": {
 +                "irc": "irc://irc.freenode.net/phpunit",
 +                "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
-+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/3.2.0"
++                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/2.2"
 +            },
-+            "time": "2016-02-13T06:47:56+00:00"
++            "time": "2015-10-06T15:47:00+00:00"
 +        },
 +        {
 +            "name": "phpunit/php-file-iterator",
@@ -446,30 +1300,25 @@ index 000000000000..e67d0006f66e
 +        },
 +        {
 +            "name": "phpunit/php-timer",
-+            "version": "6.0.0",
++            "version": "1.0.8",
 +            "source": {
 +                "type": "git",
 +                "url": "https://github.com/sebastianbergmann/php-timer.git",
-+                "reference": "e2a2d67966e740530f4a3343fe2e030ffdc1161d"
++                "reference": "38e9124049cf1a164f1e4537caf19c99bf1eb260"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/php-timer/zipball/e2a2d67966e740530f4a3343fe2e030ffdc1161d",
-+                "reference": "e2a2d67966e740530f4a3343fe2e030ffdc1161d",
++                "url": "https://api.github.com/repos/sebastianbergmann/php-timer/zipball/38e9124049cf1a164f1e4537caf19c99bf1eb260",
++                "reference": "38e9124049cf1a164f1e4537caf19c99bf1eb260",
 +                "shasum": ""
 +            },
 +            "require": {
-+                "php": ">=8.1"
++                "php": ">=5.3.3"
 +            },
 +            "require-dev": {
-+                "phpunit/phpunit": "^10.0"
++                "phpunit/phpunit": "~4|~5"
 +            },
 +            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-main": "6.0-dev"
-+                }
-+            },
 +            "autoload": {
 +                "classmap": [
 +                    "src/"
@@ -482,7 +1331,7 @@ index 000000000000..e67d0006f66e
 +            "authors": [
 +                {
 +                    "name": "Sebastian Bergmann",
-+                    "email": "sebastian@phpunit.de",
++                    "email": "sb@sebastian-bergmann.de",
 +                    "role": "lead"
 +                }
 +            ],
@@ -492,16 +1341,11 @@ index 000000000000..e67d0006f66e
 +                "timer"
 +            ],
 +            "support": {
++                "irc": "irc://irc.freenode.net/phpunit",
 +                "issues": "https://github.com/sebastianbergmann/php-timer/issues",
-+                "source": "https://github.com/sebastianbergmann/php-timer/tree/6.0.0"
++                "source": "https://github.com/sebastianbergmann/php-timer/tree/master"
 +            },
-+            "funding": [
-+                {
-+                    "url": "https://github.com/sebastianbergmann",
-+                    "type": "github"
-+                }
-+            ],
-+            "time": "2023-02-03T06:57:52+00:00"
++            "time": "2016-05-12T18:03:57+00:00"
 +        },
 +        {
 +            "name": "phpunit/php-token-stream",
@@ -559,16 +1403,16 @@ index 000000000000..e67d0006f66e
 +        },
 +        {
 +            "name": "phpunit/phpunit",
-+            "version": "5.2.7",
++            "version": "4.8.36",
 +            "source": {
 +                "type": "git",
 +                "url": "https://github.com/sebastianbergmann/phpunit.git",
-+                "reference": "073701643835376cb2f15dc005ea8933f8d4edbd"
++                "reference": "46023de9a91eec7dfb06cc56cb4e260017298517"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/073701643835376cb2f15dc005ea8933f8d4edbd",
-+                "reference": "073701643835376cb2f15dc005ea8933f8d4edbd",
++                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/46023de9a91eec7dfb06cc56cb4e260017298517",
++                "reference": "46023de9a91eec7dfb06cc56cb4e260017298517",
 +                "shasum": ""
 +            },
 +            "require": {
@@ -577,21 +1421,19 @@ index 000000000000..e67d0006f66e
 +                "ext-pcre": "*",
 +                "ext-reflection": "*",
 +                "ext-spl": "*",
-+                "myclabs/deep-copy": "~1.3",
-+                "php": ">=5.6",
++                "php": ">=5.3.3",
 +                "phpspec/prophecy": "^1.3.1",
-+                "phpunit/php-code-coverage": "~3.2",
++                "phpunit/php-code-coverage": "~2.1",
 +                "phpunit/php-file-iterator": "~1.4",
 +                "phpunit/php-text-template": "~1.2",
-+                "phpunit/php-timer": ">=1.0.6",
-+                "phpunit/phpunit-mock-objects": ">=3.0.5",
-+                "sebastian/comparator": "~1.1",
++                "phpunit/php-timer": "^1.0.6",
++                "phpunit/phpunit-mock-objects": "~2.3",
++                "sebastian/comparator": "~1.2.2",
 +                "sebastian/diff": "~1.2",
 +                "sebastian/environment": "~1.3",
 +                "sebastian/exporter": "~1.2",
 +                "sebastian/global-state": "~1.0",
-+                "sebastian/resource-operations": "~1.0",
-+                "sebastian/version": "~1.0|~2.0",
++                "sebastian/version": "~1.0",
 +                "symfony/yaml": "~2.1|~3.0"
 +            },
 +            "suggest": {
@@ -603,7 +1445,7 @@ index 000000000000..e67d0006f66e
 +            "type": "library",
 +            "extra": {
 +                "branch-alias": {
-+                    "dev-master": "5.2.x-dev"
++                    "dev-master": "4.8.x-dev"
 +                }
 +            },
 +            "autoload": {
@@ -630,34 +1472,33 @@ index 000000000000..e67d0006f66e
 +                "xunit"
 +            ],
 +            "support": {
-+                "irc": "irc://irc.freenode.net/phpunit",
 +                "issues": "https://github.com/sebastianbergmann/phpunit/issues",
-+                "source": "https://github.com/sebastianbergmann/phpunit/tree/5.2.7"
++                "source": "https://github.com/sebastianbergmann/phpunit/tree/4.8.36"
 +            },
-+            "time": "2016-02-18T06:39:51+00:00"
++            "time": "2017-06-21T08:07:12+00:00"
 +        },
 +        {
 +            "name": "phpunit/phpunit-mock-objects",
-+            "version": "3.1.3",
++            "version": "2.3.8",
 +            "source": {
 +                "type": "git",
 +                "url": "https://github.com/sebastianbergmann/phpunit-mock-objects.git",
-+                "reference": "151c96874bff6fe61a25039df60e776613a61489"
++                "reference": "ac8e7a3db35738d56ee9a76e78a4e03d97628983"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit-mock-objects/zipball/151c96874bff6fe61a25039df60e776613a61489",
-+                "reference": "151c96874bff6fe61a25039df60e776613a61489",
++                "url": "https://api.github.com/repos/sebastianbergmann/phpunit-mock-objects/zipball/ac8e7a3db35738d56ee9a76e78a4e03d97628983",
++                "reference": "ac8e7a3db35738d56ee9a76e78a4e03d97628983",
 +                "shasum": ""
 +            },
 +            "require": {
 +                "doctrine/instantiator": "^1.0.2",
-+                "php": ">=5.6",
++                "php": ">=5.3.3",
 +                "phpunit/php-text-template": "~1.2",
 +                "sebastian/exporter": "~1.2"
 +            },
 +            "require-dev": {
-+                "phpunit/phpunit": "~5"
++                "phpunit/phpunit": "~4.4"
 +            },
 +            "suggest": {
 +                "ext-soap": "*"
@@ -665,7 +1506,7 @@ index 000000000000..e67d0006f66e
 +            "type": "library",
 +            "extra": {
 +                "branch-alias": {
-+                    "dev-master": "3.1.x-dev"
++                    "dev-master": "2.3.x-dev"
 +                }
 +            },
 +            "autoload": {
@@ -693,65 +1534,10 @@ index 000000000000..e67d0006f66e
 +            "support": {
 +                "irc": "irc://irc.freenode.net/phpunit",
 +                "issues": "https://github.com/sebastianbergmann/phpunit-mock-objects/issues",
-+                "source": "https://github.com/sebastianbergmann/phpunit-mock-objects/tree/3.1"
++                "source": "https://github.com/sebastianbergmann/phpunit-mock-objects/tree/2.3"
 +            },
 +            "abandoned": true,
-+            "time": "2016-04-20T14:39:26+00:00"
-+        },
-+        {
-+            "name": "sebastian/code-unit-reverse-lookup",
-+            "version": "1.0.2",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/sebastianbergmann/code-unit-reverse-lookup.git",
-+                "reference": "1de8cd5c010cb153fcd68b8d0f64606f523f7619"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/code-unit-reverse-lookup/zipball/1de8cd5c010cb153fcd68b8d0f64606f523f7619",
-+                "reference": "1de8cd5c010cb153fcd68b8d0f64606f523f7619",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "php": ">=5.6"
-+            },
-+            "require-dev": {
-+                "phpunit/phpunit": "^8.5"
-+            },
-+            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-master": "1.0.x-dev"
-+                }
-+            },
-+            "autoload": {
-+                "classmap": [
-+                    "src/"
-+                ]
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "BSD-3-Clause"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Sebastian Bergmann",
-+                    "email": "sebastian@phpunit.de"
-+                }
-+            ],
-+            "description": "Looks up which function or method a line of code belongs to",
-+            "homepage": "https://github.com/sebastianbergmann/code-unit-reverse-lookup/",
-+            "support": {
-+                "issues": "https://github.com/sebastianbergmann/code-unit-reverse-lookup/issues",
-+                "source": "https://github.com/sebastianbergmann/code-unit-reverse-lookup/tree/1.0.2"
-+            },
-+            "funding": [
-+                {
-+                    "url": "https://github.com/sebastianbergmann",
-+                    "type": "github"
-+                }
-+            ],
-+            "time": "2020-11-30T08:15:22+00:00"
++            "time": "2015-10-02T06:51:40+00:00"
 +        },
 +        {
 +            "name": "sebastian/comparator",
@@ -1115,74 +1901,20 @@ index 000000000000..e67d0006f66e
 +            "time": "2016-10-03T07:41:43+00:00"
 +        },
 +        {
-+            "name": "sebastian/resource-operations",
-+            "version": "1.0.0",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/sebastianbergmann/resource-operations.git",
-+                "reference": "ce990bb21759f94aeafd30209e8cfcdfa8bc3f52"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/resource-operations/zipball/ce990bb21759f94aeafd30209e8cfcdfa8bc3f52",
-+                "reference": "ce990bb21759f94aeafd30209e8cfcdfa8bc3f52",
-+                "shasum": ""
-+            },
-+            "require": {
-+                "php": ">=5.6.0"
-+            },
-+            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-master": "1.0.x-dev"
-+                }
-+            },
-+            "autoload": {
-+                "classmap": [
-+                    "src/"
-+                ]
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "BSD-3-Clause"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Sebastian Bergmann",
-+                    "email": "sebastian@phpunit.de"
-+                }
-+            ],
-+            "description": "Provides a list of PHP built-in functions that operate on resources",
-+            "homepage": "https://www.github.com/sebastianbergmann/resource-operations",
-+            "support": {
-+                "issues": "https://github.com/sebastianbergmann/resource-operations/issues",
-+                "source": "https://github.com/sebastianbergmann/resource-operations/tree/master"
-+            },
-+            "time": "2015-07-28T20:34:47+00:00"
-+        },
-+        {
 +            "name": "sebastian/version",
-+            "version": "2.0.1",
++            "version": "1.0.6",
 +            "source": {
 +                "type": "git",
 +                "url": "https://github.com/sebastianbergmann/version.git",
-+                "reference": "99732be0ddb3361e16ad77b68ba41efc8e979019"
++                "reference": "58b3a85e7999757d6ad81c787a1fbf5ff6c628c6"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/sebastianbergmann/version/zipball/99732be0ddb3361e16ad77b68ba41efc8e979019",
-+                "reference": "99732be0ddb3361e16ad77b68ba41efc8e979019",
++                "url": "https://api.github.com/repos/sebastianbergmann/version/zipball/58b3a85e7999757d6ad81c787a1fbf5ff6c628c6",
++                "reference": "58b3a85e7999757d6ad81c787a1fbf5ff6c628c6",
 +                "shasum": ""
 +            },
-+            "require": {
-+                "php": ">=5.6"
-+            },
 +            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-master": "2.0.x-dev"
-+                }
-+            },
 +            "autoload": {
 +                "classmap": [
 +                    "src/"
@@ -1203,49 +1935,43 @@ index 000000000000..e67d0006f66e
 +            "homepage": "https://github.com/sebastianbergmann/version",
 +            "support": {
 +                "issues": "https://github.com/sebastianbergmann/version/issues",
-+                "source": "https://github.com/sebastianbergmann/version/tree/master"
++                "source": "https://github.com/sebastianbergmann/version/tree/1.0.6"
 +            },
-+            "time": "2016-10-03T07:35:21+00:00"
++            "time": "2015-06-21T13:59:46+00:00"
 +        },
 +        {
-+            "name": "symfony/polyfill-ctype",
-+            "version": "v1.27.0",
++            "name": "simple-cli/simple-cli",
++            "version": "1.6.0",
 +            "source": {
 +                "type": "git",
-+                "url": "https://github.com/symfony/polyfill-ctype.git",
-+                "reference": "5bbc823adecdae860bb64756d639ecfec17b050a"
++                "url": "https://github.com/kylekatarnls/simple-cli.git",
++                "reference": "47055c9a172ab032e33a498001d2978c9800fd59"
 +            },
 +            "dist": {
 +                "type": "zip",
-+                "url": "https://api.github.com/repos/symfony/polyfill-ctype/zipball/5bbc823adecdae860bb64756d639ecfec17b050a",
-+                "reference": "5bbc823adecdae860bb64756d639ecfec17b050a",
++                "url": "https://api.github.com/repos/kylekatarnls/simple-cli/zipball/47055c9a172ab032e33a498001d2978c9800fd59",
++                "reference": "47055c9a172ab032e33a498001d2978c9800fd59",
 +                "shasum": ""
 +            },
 +            "require": {
-+                "php": ">=7.1"
++                "php": "^7.1 || ^8.0"
 +            },
-+            "provide": {
-+                "ext-ctype": "*"
++            "require-dev": {
++                "friendsofphp/php-cs-fixer": "^2.15.0",
++                "phan/phan": "^2.3",
++                "phpmd/phpmd": "dev-master",
++                "phpstan/phpstan": "^0.12",
++                "phpunit/phpunit": "^7",
++                "squizlabs/php_codesniffer": "^3.0",
++                "vimeo/psalm": "^3.6"
 +            },
-+            "suggest": {
-+                "ext-ctype": "For best performance"
-+            },
++            "bin": [
++                "bin/simple-cli"
++            ],
 +            "type": "library",
-+            "extra": {
-+                "branch-alias": {
-+                    "dev-main": "1.27-dev"
-+                },
-+                "thanks": {
-+                    "name": "symfony/polyfill",
-+                    "url": "https://github.com/symfony/polyfill"
-+                }
-+            },
 +            "autoload": {
-+                "files": [
-+                    "bootstrap.php"
-+                ],
 +                "psr-4": {
-+                    "Symfony\\Polyfill\\Ctype\\": ""
++                    "SimpleCli\\": "src/SimpleCli/"
 +                }
 +            },
 +            "notification-url": "https://packagist.org/downloads/",
@@ -1254,40 +1980,105 @@ index 000000000000..e67d0006f66e
 +            ],
 +            "authors": [
 +                {
-+                    "name": "Gert de Pagter",
-+                    "email": "BackEndTea@gmail.com"
-+                },
-+                {
-+                    "name": "Symfony Community",
-+                    "homepage": "https://symfony.com/contributors"
++                    "name": "KyleK",
++                    "email": "kylekatarnls@gmail.com"
 +                }
 +            ],
-+            "description": "Symfony polyfill for ctype functions",
-+            "homepage": "https://symfony.com",
-+            "keywords": [
-+                "compatibility",
-+                "ctype",
-+                "polyfill",
-+                "portable"
-+            ],
++            "description": "A simple command line framework",
 +            "support": {
-+                "source": "https://github.com/symfony/polyfill-ctype/tree/v1.27.0"
++                "issues": "https://github.com/kylekatarnls/simple-cli/issues",
++                "source": "https://github.com/kylekatarnls/simple-cli/tree/1.6.0"
 +            },
 +            "funding": [
 +                {
-+                    "url": "https://symfony.com/sponsor",
-+                    "type": "custom"
-+                },
-+                {
-+                    "url": "https://github.com/fabpot",
-+                    "type": "github"
-+                },
-+                {
-+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
++                    "url": "https://tidelift.com/funding/github/packagist/simple-cli/simple-cli",
 +                    "type": "tidelift"
 +                }
 +            ],
-+            "time": "2022-11-03T14:55:06+00:00"
++            "time": "2020-11-18T22:40:00+00:00"
++        },
++        {
++            "name": "squizlabs/php_codesniffer",
++            "version": "2.9.2",
++            "source": {
++                "type": "git",
++                "url": "https://github.com/squizlabs/PHP_CodeSniffer.git",
++                "reference": "2acf168de78487db620ab4bc524135a13cfe6745"
++            },
++            "dist": {
++                "type": "zip",
++                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/2acf168de78487db620ab4bc524135a13cfe6745",
++                "reference": "2acf168de78487db620ab4bc524135a13cfe6745",
++                "shasum": ""
++            },
++            "require": {
++                "ext-simplexml": "*",
++                "ext-tokenizer": "*",
++                "ext-xmlwriter": "*",
++                "php": ">=5.1.2"
++            },
++            "require-dev": {
++                "phpunit/phpunit": "~4.0"
++            },
++            "bin": [
++                "scripts/phpcs",
++                "scripts/phpcbf"
++            ],
++            "type": "library",
++            "extra": {
++                "branch-alias": {
++                    "dev-master": "2.x-dev"
++                }
++            },
++            "autoload": {
++                "classmap": [
++                    "CodeSniffer.php",
++                    "CodeSniffer/CLI.php",
++                    "CodeSniffer/Exception.php",
++                    "CodeSniffer/File.php",
++                    "CodeSniffer/Fixer.php",
++                    "CodeSniffer/Report.php",
++                    "CodeSniffer/Reporting.php",
++                    "CodeSniffer/Sniff.php",
++                    "CodeSniffer/Tokens.php",
++                    "CodeSniffer/Reports/",
++                    "CodeSniffer/Tokenizers/",
++                    "CodeSniffer/DocGenerators/",
++                    "CodeSniffer/Standards/AbstractPatternSniff.php",
++                    "CodeSniffer/Standards/AbstractScopeSniff.php",
++                    "CodeSniffer/Standards/AbstractVariableSniff.php",
++                    "CodeSniffer/Standards/IncorrectPatternException.php",
++                    "CodeSniffer/Standards/Generic/Sniffs/",
++                    "CodeSniffer/Standards/MySource/Sniffs/",
++                    "CodeSniffer/Standards/PEAR/Sniffs/",
++                    "CodeSniffer/Standards/PSR1/Sniffs/",
++                    "CodeSniffer/Standards/PSR2/Sniffs/",
++                    "CodeSniffer/Standards/Squiz/Sniffs/",
++                    "CodeSniffer/Standards/Zend/Sniffs/"
++                ]
++            },
++            "notification-url": "https://packagist.org/downloads/",
++            "license": [
++                "BSD-3-Clause"
++            ],
++            "authors": [
++                {
++                    "name": "Greg Sherwood",
++                    "role": "lead"
++                }
++            ],
++            "description": "PHP_CodeSniffer tokenizes PHP, JavaScript and CSS files and detects violations of a defined set of coding standards.",
++            "homepage": "http://www.squizlabs.com/php-codesniffer",
++            "keywords": [
++                "phpcs",
++                "standards"
++            ],
++            "support": {
++                "issues": "https://github.com/squizlabs/PHP_CodeSniffer/issues",
++                "source": "https://github.com/squizlabs/PHP_CodeSniffer",
++                "wiki": "https://github.com/squizlabs/PHP_CodeSniffer/wiki"
++            },
++            "time": "2018-11-07T22:31:41+00:00"
 +        },
 +        {
 +            "name": "symfony/yaml",
@@ -1367,65 +2158,68 @@ index 000000000000..e67d0006f66e
 +    "prefer-stable": false,
 +    "prefer-lowest": false,
 +    "platform": {
-+        "php": ">=5.4.0",
-+        "ext-tokenizer": "*",
-+        "ext-xmlwriter": "*",
-+        "ext-simplexml": "*"
++        "php": ">=5.3.9",
++        "ext-xml": "*"
 +    },
-+    "platform-dev": [],
++    "platform-dev": {
++        "ext-simplexml": "*",
++        "ext-json": "*"
++    },
 +    "plugin-api-version": "2.3.0"
 +}
-diff --git a/pkgs/development/php-packages/phpcs/default.nix b/pkgs/development/php-packages/phpcs/default.nix
-index 0e2d886e6d5a..4c4238895bf8 100644
---- a/pkgs/development/php-packages/phpcs/default.nix
-+++ b/pkgs/development/php-packages/phpcs/default.nix
+diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
+index ba8c0c70c837..72829fea7a79 100644
+--- a/pkgs/development/php-packages/phpmd/default.nix
++++ b/pkgs/development/php-packages/phpmd/default.nix
 @@ -1,35 +1,26 @@
 -{ mkDerivation, fetchurl, makeWrapper, lib, php }:
 +{ lib, fetchFromGitHub, php }:
  
 -let
 +php.buildComposerProject (finalAttrs: {
-   pname = "phpcs";
--  version = "3.7.1";
+   pname = "phpmd";
+   version = "2.13.0";
 -in
 -mkDerivation {
 -  inherit pname version;
-+  version = "3.7.2";
  
 -  src = fetchurl {
--    url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--    sha256 = "sha256-ehQyOhSvn1gwLRVEJJLuEHaozXLAGKgWy0SWW/OpsBU=";
+-    url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
+-    sha256 = "LNR7qT3KIhIeq9WPdXVGsnuzzXN4ze/juDMpt1Ke/A0=";
 +  src = fetchFromGitHub {
-+    owner = "squizlabs";
-+    repo = "PHP_CodeSniffer";
++    owner = "phpmd";
++    repo = "phpmd";
 +    rev = finalAttrs.version;
-+    hash = "sha256-EJF9e8gyUy5SZ+lmyWFPAabqnP7Fy5t80gfXWWxLpk8=";
++    hash = "sha256-4ZBtoAJC8nnfwZavIVDt33+yKQ1ZNLBym/UT11ciax8=";
    };
  
 -  dontUnpack = true;
--
++  # TODO: Open a PR against https://github.com/phpmd/phpmd
++  # Missing `composer.lock` from the repository.
++  composerLock = ./composer.lock;
++  vendorHash = "sha256-Y/3zSRUsuRUyV53wQI+vavudx2jVUV8rZv4CThX8DJE=";
+ 
 -  nativeBuildInputs = [ makeWrapper ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -    mkdir -p $out/bin
--    install -D $src $out/libexec/phpcs/phpcs.phar
--    makeWrapper ${php}/bin/php $out/bin/phpcs \
--      --add-flags "$out/libexec/phpcs/phpcs.phar"
+-    install -D $src $out/libexec/phpmd/phpmd.phar
+-    makeWrapper ${php}/bin/php $out/bin/phpmd \
+-      --add-flags "$out/libexec/phpmd/phpmd.phar"
 -    runHook postInstall
 -  '';
-+  # TODO: Open a PR against https://github.com/squizlabs/PHP_CodeSniffer
-+  # Missing `composer.lock` from the repository.
-+  composerLock = ./composer.lock;
-+  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
- 
-   meta = with lib; {
--    changelog = "https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/${version}";
-+    changelog = "https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
-     description = "PHP coding standard tool";
-     license = licenses.bsd3;
-     homepage = "https://squizlabs.github.io/PHP_CodeSniffer/";
-     maintainers = with maintainers; [ javaguirre ] ++ teams.php.members;
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/phpmd/phpmd/releases/tag/${version}";
++  meta = {
++    changelog = "https://github.com/phpmd/phpmd/releases/tag/${finalAttrs.version}";
+     description = "PHP code quality analyzer";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     homepage = "https://phpmd.org/";
+-    maintainers = teams.php.members;
++    maintainers = lib.teams.php.members;
    };
 -}
 +})
