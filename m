@@ -1,78 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rav1e: fix cross
-Date: Sun, 09 Apr 2023 00:56:17 +0000
-Message-ID: <225360.patch.4aa036f15aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <225360@nixpkgs.nixlore.dev>
-References: <225360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onefetch: 2.16.0 -> 2.17.0
+Date: Sun, 09 Apr 2023 00:57:15 +0000
+Message-ID: <225361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225360/commits/4aa036f15aa55e788eda633805d8397274d6c052
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo cbuild` needs to have the `C{C,XX}_FOR_{${platform}}`
-variables set just like `cargo` since it is basically a wrapper
-around cargo.  Without these variables, it will try to use the
-`hostPlatform` C compiler to compile `build.rs` scripts, and will
-pass flags to that compiler which only make sense on the
-`buildPlatform`.  So it's just doomed without the environment
-variables.
+Diff: https://github.com/o2sh/onefetch/compare/2.16.0...2.17.0
 
-Right now it looks like `rav1e` is the only package we have that is
-using `cargo-c`, but if that changes in the future we should factor
-this out as its own hook, like `maturinBuildHook` and the others.
+Changelog: https://github.com/o2sh/onefetch/blob/v2.17.0/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/video/rav1e/default.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
-index 244aed92f813..83b4204d2dc5 100644
---- a/pkgs/tools/video/rav1e/default.nix
-+++ b/pkgs/tools/video/rav1e/default.nix
-@@ -10,10 +10,29 @@
- , zlib
- , libiconv
- , Security
-+, buildPackages
- }:
- 
- let
-   rustTargetPlatformSpec = rust.toRustTargetSpec stdenv.hostPlatform;
-+
-+  # TODO: if another package starts using cargo-c (seems likely),
-+  # factor this out into a makeCargoChook expression in
-+  # pkgs/build-support/rust/hooks/default.nix
-+  ccForBuild = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
-+  cxxForBuild = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++";
-+  ccForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
-+  cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-+  rustBuildPlatform = rust.toRustTarget stdenv.buildPlatform;
-+  rustTargetPlatform = rust.toRustTarget stdenv.hostPlatform;
-+  setEnvVars = ''
-+    env \
-+      "CC_${rustBuildPlatform}"="${ccForBuild}" \
-+      "CXX_${rustBuildPlatform}"="${cxxForBuild}" \
-+      "CC_${rustTargetPlatform}"="${ccForHost}" \
-+      "CXX_${rustTargetPlatform}"="${cxxForHost}" \
-+  '';
-+
- in rustPlatform.buildRustPackage rec {
-   pname = "rav1e";
-   version = "0.6.3";
-@@ -38,11 +57,13 @@ in rustPlatform.buildRustPackage rec {
- 
-   checkType = "debug";
- 
--  postBuild = ''
-+  postBuild =  ''
-+    ${setEnvVars} \
-     cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-   '';
- 
-   postInstall = ''
-+    ${setEnvVars} \
-     cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/225361
+base-commit: 00ae7d13b82ae7a6827eeab42b29589e556181fc
