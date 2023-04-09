@@ -1,24 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv, mpv: add Accelerate framework on darwin
-Date: Sun, 09 Apr 2023 17:09:58 +0000
-Message-ID: <225378.rc1161315160@nixpkgs.nixlore.dev>
-In-Reply-To: <225378.rc1161288030@nixpkgs.nixlore.dev>
-References: <225378@nixpkgs.nixlore.dev> <225378.rc1161288030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] firecracker: 1.1.2 -> 1.1.3
+Date: Sun, 09 Apr 2023 17:10:09 +0000
+Message-ID: <225461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225378#discussion_r1161315160
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225461
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-> @@ -211,7 +211,9 @@ stdenv.mkDerivation {
->      # tesseract & leptonica.
->      ++ lib.optionals enableTesseract [ tesseract leptonica ]
->      ++ lib.optional enableTbb tbb
-> -    ++ lib.optionals stdenv.isDarwin [ bzip2 AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      bzip2 AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox Accelerate
+Bot-based backport to `release-22.11`, triggered by a label in #202979.
 
-(I don't know these expressions, just trying to fix the biggest regressions.)
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225461
+base-commit: 48dcbaf7fa799509cbec85d55b8d62dcf1477d57
