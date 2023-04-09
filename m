@@ -1,15 +1,22 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleek: init at 1.3.1
-Date: Sun, 09 Apr 2023 11:23:36 +0000
-Message-ID: <225175.c1501105918@nixpkgs.nixlore.dev>
-In-Reply-To: <225175@nixpkgs.nixlore.dev>
-References: <225175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Various pypy3Packages fixes
+Date: Sun, 09 Apr 2023 11:24:23 +0000
+Message-ID: <225137.rc1161269179@nixpkgs.nixlore.dev>
+In-Reply-To: <225137.rc1161170333@nixpkgs.nixlore.dev>
+References: <225137@nixpkgs.nixlore.dev> <225137.rc1161170333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225175#issuecomment-1501105918
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225137#discussion_r1161269179
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to using nixpkgs electron every issue but that electron_18 is EOL has been fixed.
+> diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+> @@ -13,6 +14,8 @@ buildPythonPackage rec {
+>      hash = "sha256-o/UIXTfvfj4ATEup+bPkDFT/GQHNER8FFFrjE6fGfRs=";
+>    };
+>  
+> +  doCheck = !isPyPy;
+
+Added.
