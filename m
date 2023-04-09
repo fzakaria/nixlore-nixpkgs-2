@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/64] vals: 0.23.0 -> 0.24.0
-Date: Sun, 09 Apr 2023 21:36:25 +0000
-Message-ID: <225505.patch.c1a6414463ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/64] fend: 1.1.5 -> 1.1.6
+Date: Sun, 09 Apr 2023 21:36:26 +0000
+Message-ID: <225505.patch.1c1b163b93c6@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/c1a6414463ec63b411d5db2db1dd8a641ab5c633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/1c1b163b93c6982a5798c0d9a383c9972a6b4e58
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vals/default.nix | 6 +++---
+ pkgs/tools/misc/fend/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vals/default.nix b/pkgs/tools/security/vals/default.nix
-index c9fad8b068e3..71252414ade0 100644
---- a/pkgs/tools/security/vals/default.nix
-+++ b/pkgs/tools/security/vals/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
+index 6d96c33e5eef..015175156315 100644
+--- a/pkgs/tools/misc/fend/default.nix
++++ b/pkgs/tools/misc/fend/default.nix
+@@ -9,16 +9,16 @@
  
- buildGoModule rec {
-   pname = "vals";
--  version = "0.23.0";
-+  version = "0.24.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "fend";
+-  version = "1.1.5";
++  version = "1.1.6";
  
    src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "variantdev";
+     owner = "printfn";
      repo = pname;
--    sha256 = "sha256-YIzy8WPguIrhkg1HW2X714Xp9b+eL6bej/oXN62kyus=";
-+    sha256 = "sha256-qUcNwpmWoJkrT4ClW8uq2ufFEgmiZQcDG446SSO6mR0=";
+     rev = "v${version}";
+-    sha256 = "sha256-9qvIxKg/fj08wYY2fK5J1nWzojStUb9ArXwvA/cTOcQ=";
++    sha256 = "sha256-PO8QKZwtiNMlEFT2P61oe5kj6PWsP5uouOOTRtvpyxI=";
    };
  
--  vendorHash = "sha256-CzfAUNKskEbxWmVGz/XHItUS9Mp12zjTJ3z9X7YBjR4=";
-+  vendorHash = "sha256-6DJiqDEgEHQbyIt4iShoBnagBvspd3W3vD56/FGjESs=";
+-  cargoHash = "sha256-kVnA8w2YVg6+h1V1O4cvciuB7GM4/LULFsGrzy8xUMQ=";
++  cargoHash = "sha256-og2YoPUKKMBqEjryzSGqwLIm44WfKkerNtG2N7yl1wE=";
  
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [ pandoc installShellFiles ];
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
