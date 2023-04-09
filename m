@@ -1,15 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `mozc_tool` installed with `fcitx5-mozc` immediately closes with return code `255`
-Date: Fri, 07 Apr 2023 22:17:16 +0000
-Message-ID: <221958.closed.1680905836@nixpkgs.nixlore.dev>
-In-Reply-To: <221958@nixpkgs.nixlore.dev>
-References: <221958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Sun, 09 Apr 2023 12:33:12 +0000
+Message-ID: <221974.c1501119536@nixpkgs.nixlore.dev>
+In-Reply-To: <221974@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221958
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1501119536
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 221974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+8 packages built:
+
+- python310Packages.types-pyopenssl
+- python310Packages.types-pyopenssl.dist
+- python310Packages.types-redis
+- python310Packages.types-redis.dist
+- python311Packages.types-pyopenssl
+- python311Packages.types-pyopenssl.dist
+- python311Packages.types-redis
+- python311Packages.types-redis.dist
