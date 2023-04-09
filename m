@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: fix broken pipewire-pulse symlink
-Date: Sun, 09 Apr 2023 05:49:00 +0000
-Message-ID: <225375.merged.1681019340@nixpkgs.nixlore.dev>
-In-Reply-To: <225375@nixpkgs.nixlore.dev>
-References: <225375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/frameworks: 5.104 -> 5.105
+Date: Sun, 09 Apr 2023 05:51:55 +0000
+Message-ID: <225321.merged.1681019515@nixpkgs.nixlore.dev>
+In-Reply-To: <225321@nixpkgs.nixlore.dev>
+References: <225321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225321
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 784711eb6398f36aee36109702d7948168c621c8.
+Merged into master as c5cf2117f838837099d853bd3283ec21972df583.
