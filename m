@@ -1,40 +1,19 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 1.8.13 -> 1.8.14
-Date: Sun, 09 Apr 2023 00:04:25 +0000
-Message-ID: <225354.patch.1dcaa36a11af@nixpkgs.nixlore.dev>
-In-Reply-To: <225354@nixpkgs.nixlore.dev>
-References: <225354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] teleport: 10.3.12 -> 10.3.15
+Date: Sun, 09 Apr 2023 00:09:10 +0000
+Message-ID: <225316.r1376818024@nixpkgs.nixlore.dev>
+In-Reply-To: <225316@nixpkgs.nixlore.dev>
+References: <225316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225354/commits/1dcaa36a11af14d93245d812da7f1781df28a2da
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225316#pullrequestreview-1376818024
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 307b34a8b4ec..2264e212ec67 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -122,7 +122,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "1.8.13";
-+  version = "1.8.14";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -133,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     rev = finalAttrs.version;
--    hash = "sha256-UBKFC/hq4kkrjkuHTqIimbR332Vk/X4VQeYROGeAVi8=";
-+    hash = "sha256-xq9J44yhnF3bTutlkOLIMFM96XHMmoCL8i37tSxgPp0=";
-   };
- 
-   patches = [
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `passthru.tests` passes.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
