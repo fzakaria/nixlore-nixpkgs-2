@@ -1,39 +1,71 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_kotlin{-native}:_1.8.10_=E2=86=92_1.8.20?=
-Date: Sun, 09 Apr 2023 11:52:31 +0000
-Message-ID: <225413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_kotlin{-native}:_1.8.10_=E2=86=92_1.8.20?=
+Date: Sun, 09 Apr 2023 11:52:32 +0000
+Message-ID: <225413.patch.fb3e0d018588@nixpkgs.nixlore.dev>
+In-Reply-To: <225413@nixpkgs.nixlore.dev>
+References: <225413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225413/commits/fb3e0d018588bd559c215a961c5ec61d5b41dc89
 X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/JetBrains/kotlin/releases/tag/v1.8.20
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225413
-base-commit: 568be337df7e4c28960d2f54e66673d89c225f6d
+ pkgs/development/compilers/kotlin/default.nix | 4 ++--
+ pkgs/development/compilers/kotlin/native.nix  | 9 ++++-----
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+index a07e724cbd7a..4eb5f64b3333 100644
+--- a/pkgs/development/compilers/kotlin/default.nix
++++ b/pkgs/development/compilers/kotlin/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kotlin";
+-  version = "1.8.10";
++  version = "1.8.20";
+ 
+   src = fetchurl {
+     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
+-    hash = "sha256-TD+nvBu57zBYojGdi8w7cZYHn4jpL9zY0wSkb0trV4c=";
++    sha256 = "1r0ann14rjr3f1idwhkfk5s1gr6b6wnkawjmg96gvsp2qv1p9pqh";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
+diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
+index c7de19cd5b49..da779100a664 100644
+--- a/pkgs/development/compilers/kotlin/native.nix
++++ b/pkgs/development/compilers/kotlin/native.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kotlin-native";
+-  version = "1.8.10";
++  version = "1.8.20";
+ 
+   src = let
+     getArch = {
+@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
+       "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-native-${arch}-${version}.tar.gz";
+ 
+     getHash = arch: {
+-      "macos-aarch64" = "119ar6wax0bkp5fmardplhsvaw1jhpfr5xgkpkkv10nmx4agbkh8";
+-      "macos-x86_64" = "1nqqzx397k1ifpdymaw39iz5mzpyi7n00kpw03y5iq5avzr7rsjj";
+-      "linux-x86_64" = "0hlpda33y07d8dybjn65gzdl0ws0r8vda515pr2rhfisls18lp2c";
++      "macos-aarch64" = "1lin4yd4wy56m4spkkd0glicphkwfr0gzvs66prm925fcx1hzk5y";
++      "macos-x86_64" = "0ma0d0kvpbqw8cx8ixmnhk96y5xz6ljy6phbzsl8cbmfp0g817p3";
++      "linux-x86_64" = "0f24ag9azzjgar3qg1fjh9q5haigj4k0yjpqxfrvjqj8khag5ls3";
+     }.${arch};
+   in
+     fetchurl {
+@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir -p $out
+-    rm bin/kotlinc
+     mv * $out
+ 
+     runHook postInstall
