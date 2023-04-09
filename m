@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gscan2pdf
-Date: Sun, 09 Apr 2023 11:09:44 +0000
-Message-ID: <223446.c1501103566@nixpkgs.nixlore.dev>
-In-Reply-To: <223446@nixpkgs.nixlore.dev>
-References: <223446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
+Date: Sun, 09 Apr 2023 11:49:15 +0000
+Message-ID: <223164.c1501110009@nixpkgs.nixlore.dev>
+In-Reply-To: <223164@nixpkgs.nixlore.dev>
+References: <223164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223446#issuecomment-1501103566
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#issuecomment-1501110009
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently upstream did update their test according to https://sourceforge.net/p/gscan2pdf/bugs/417, but we need to wait for a new release containing the fix.
+@figsoda this should be fixed. To sum up, the only effective change right now is instead do doing `update.py --add XXX` is that you should now run `update.py add`. The endgame is more ambitious but let's break stuff after the nixos release and not right before. Also I can't help but feel like we are recreating some abstraction over lockfiles. I feel like we should do it differently (more integration with nix-update or flakes or I dunno) but this should be adressed later.
