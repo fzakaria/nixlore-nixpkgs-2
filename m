@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sbcl: cleanup old versions
-Date: Sun, 09 Apr 2023 07:27:19 +0000
-Message-ID: <209024.c1501061965@nixpkgs.nixlore.dev>
-In-Reply-To: <209024@nixpkgs.nixlore.dev>
-References: <209024@nixpkgs.nixlore.dev>
+Subject: Re: haskell.compiler.ghcHEAD: get JS backend to work
+Date: Sun, 09 Apr 2023 13:19:36 +0000
+Message-ID: <208879.c1501128147@nixpkgs.nixlore.dev>
+In-Reply-To: <208879@nixpkgs.nixlore.dev>
+References: <208879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209024#issuecomment-1501061965
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208879#issuecomment-1501128147
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Hmm, to add you to the GitHub team I need you to be in the GitHub NixOS org, and once you are in the maintainer list for SBCL via the team, I hope you get an invite from a periodic automated invite-new-maintainers run)
+@nomeata The JS backend can only build executables at the moment: https://gitlab.haskell.org/ghc/ghc/-/issues/23235#note_491474
