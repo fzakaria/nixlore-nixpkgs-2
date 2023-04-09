@@ -1,48 +1,29 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcft: add zlib license to list
-Date: Sun, 09 Apr 2023 12:58:21 +0000
-Message-ID: <225420.patch.1200d893f8b2@nixpkgs.nixlore.dev>
-In-Reply-To: <225420@nixpkgs.nixlore.dev>
-References: <225420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] path-of-building: init at 2.28.0-unstable-2023-04-09
+Date: Sun, 09 Apr 2023 13:03:51 +0000
+Message-ID: <225391.rc1161283823@nixpkgs.nixlore.dev>
+In-Reply-To: <225391.patch.23f175d977e6@nixpkgs.nixlore.dev>
+References: <225391@nixpkgs.nixlore.dev> <225391.patch.23f175d977e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225420/commits/1200d893f8b22e9d4bbcf38b0ce72bcc23e2889e
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391#discussion_r1161283823
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fcft bundles nanosvg in-tree and by default builds it into the library.
-nanosvg is licensed under the zlib license.
+> diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+> @@ -0,0 +1,67 @@
+> +{ stdenv, lib, fetchFromGitHub, runCommand, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
+> +let
+> +  dataVersion = "2.27.0";
+> +  frontendVersion = "unstable-2023-04-09";
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "path-of-building";
+> +  version = "${dataVersion}-${frontendVersion}";
 
-Following the discussion on fnott [0] (which does the exact same), it
-was decided that the license meta-attr should reflect this situation by
-including the zlib license.
-
-There are other precedents as well, like the NixOS [1] and Debian [2]
-package for fuzzel.
-
-Thus, the same should be applied to fcft as well.
-
-[0] https://github.com/NixOS/nixpkgs/pull/225224
-[1] https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/fuzzel/default.nix
-[2] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=982145#74
-
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- pkgs/development/libraries/fcft/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 7b988a9ad86c..d4a923add791 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-       fionera
-       sternenseemann
-     ];
--    license = licenses.mit;
-+    license = with licenses; [ mit zlib ];
-     platforms = with platforms; linux;
-   };
- }
+```suggestion
+  version = dataVersion;
+```
+that seems to be the relevant version number here
