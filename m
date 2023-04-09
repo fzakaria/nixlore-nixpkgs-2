@@ -1,38 +1,37 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/64] eukleides: move texlive dependencies to tlDeps
-Date: Sun, 09 Apr 2023 21:36:39 +0000
-Message-ID: <225505.patch.a1258afd6f43@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/64] mftrace: move texlive dependencies to tlDeps
+Date: Sun, 09 Apr 2023 21:36:40 +0000
+Message-ID: <225505.patch.341048d89999@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/a1258afd6f43d5edc95bffc60d372a294c1df540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/341048d89999faf59958fd4452fd1146b90910d6
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/eukleides/default.nix | 8 +++++---
+ pkgs/tools/typesetting/tex/mftrace/default.nix | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
-index cdfb3fdddefa..f682a57ec951 100644
---- a/pkgs/applications/science/math/eukleides/default.nix
-+++ b/pkgs/applications/science/math/eukleides/default.nix
-@@ -49,10 +49,12 @@ stdenv.mkDerivation (finalAttrs: rec {
+diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
+index 14e3c2fe7ebe..9f061630e224 100644
+--- a/pkgs/tools/typesetting/tex/mftrace/default.nix
++++ b/pkgs/tools/typesetting/tex/mftrace/default.nix
+@@ -44,9 +44,11 @@ stdenv.mkDerivation (finalAttrs: rec {
  
-   outputs = [ "out" "doc" "tex" ];
- 
--  passthru.tlType = "run";
--  passthru.pkgs = [ finalAttrs.finalPackage.tex ]
+   # experimental texlive.combine support
+   # (note that only the bin/ folder will be combined into texlive)
+-  passthru.tlType = "bin";
+-  passthru.pkgs = [ finalAttrs.finalPackage ] ++
+-    (with texlive; kpathsea.pkgs ++ t1utils.pkgs ++ metafont.pkgs);
 +  passthru = {
-+    tlType = "run";
-     # packages needed by euktoeps, euktopdf and eukleides.sty
--    ++ (with texlive; collection-pstricks.pkgs ++ epstopdf.pkgs ++ iftex.pkgs ++ moreverb.pkgs);
-+    tlDeps = with texlive; [ collection-pstricks epstopdf iftex moreverb ];
-+    pkgs = [ finalAttrs.finalPackage.tex ];
++    tlType = "bin";
++    tlDeps = with texlive; [ kpathsea t1utils metafont ];
++    pkgs = [ finalAttrs.finalPackage ];
 +  };
  
-   meta = {
-     description = "Geometry Drawing Language";
+   meta = with lib; {
+     description = "Scalable PostScript Fonts for MetaFont";
