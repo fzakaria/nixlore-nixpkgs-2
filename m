@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradience: init at 0.4.1
-Date: Sun, 09 Apr 2023 01:23:35 +0000
-Message-ID: <189542.c1501013964@nixpkgs.nixlore.dev>
-In-Reply-To: <189542@nixpkgs.nixlore.dev>
-References: <189542@nixpkgs.nixlore.dev>
+Subject: Re: Stoken causes ostree unusable on non-graphical systems
+Date: Sun, 09 Apr 2023 02:44:45 +0000
+Message-ID: <189550.c1501025006@nixpkgs.nixlore.dev>
+In-Reply-To: <189550@nixpkgs.nixlore.dev>
+References: <189550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#issuecomment-1501013964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189550#issuecomment-1501025006
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Duplicated of #219792
-
-this PR is almost done and can be almost merged while the linked one has many points which where already fixed here
+I'm getting this problem too :(
