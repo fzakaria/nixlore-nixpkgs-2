@@ -1,71 +1,15 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_kotlin{-native}:_1.8.10_=E2=86=92_1.8.20?=
-Date: Sun, 09 Apr 2023 11:52:32 +0000
-Message-ID: <225413.patch.fb3e0d018588@nixpkgs.nixlore.dev>
-In-Reply-To: <225413@nixpkgs.nixlore.dev>
-References: <225413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.13.0 -> 2.14.2
+Date: Sun, 09 Apr 2023 11:53:08 +0000
+Message-ID: <225149.merged.1681041188@nixpkgs.nixlore.dev>
+In-Reply-To: <225149@nixpkgs.nixlore.dev>
+References: <225149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225413/commits/fb3e0d018588bd559c215a961c5ec61d5b41dc89
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225149
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- pkgs/development/compilers/kotlin/native.nix  | 9 ++++-----
- 2 files changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index a07e724cbd7a..4eb5f64b3333 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kotlin";
--  version = "1.8.10";
-+  version = "1.8.20";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
--    hash = "sha256-TD+nvBu57zBYojGdi8w7cZYHn4jpL9zY0wSkb0trV4c=";
-+    sha256 = "1r0ann14rjr3f1idwhkfk5s1gr6b6wnkawjmg96gvsp2qv1p9pqh";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
-diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
-index c7de19cd5b49..da779100a664 100644
---- a/pkgs/development/compilers/kotlin/native.nix
-+++ b/pkgs/development/compilers/kotlin/native.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kotlin-native";
--  version = "1.8.10";
-+  version = "1.8.20";
- 
-   src = let
-     getArch = {
-@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
-       "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-native-${arch}-${version}.tar.gz";
- 
-     getHash = arch: {
--      "macos-aarch64" = "119ar6wax0bkp5fmardplhsvaw1jhpfr5xgkpkkv10nmx4agbkh8";
--      "macos-x86_64" = "1nqqzx397k1ifpdymaw39iz5mzpyi7n00kpw03y5iq5avzr7rsjj";
--      "linux-x86_64" = "0hlpda33y07d8dybjn65gzdl0ws0r8vda515pr2rhfisls18lp2c";
-+      "macos-aarch64" = "1lin4yd4wy56m4spkkd0glicphkwfr0gzvs66prm925fcx1hzk5y";
-+      "macos-x86_64" = "0ma0d0kvpbqw8cx8ixmnhk96y5xz6ljy6phbzsl8cbmfp0g817p3";
-+      "linux-x86_64" = "0f24ag9azzjgar3qg1fjh9q5haigj4k0yjpqxfrvjqj8khag5ls3";
-     }.${arch};
-   in
-     fetchurl {
-@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     mkdir -p $out
--    rm bin/kotlinc
-     mv * $out
- 
-     runHook postInstall
+Merged into master as e4ab427155176a35989628a9f5c0144b5591f466.
