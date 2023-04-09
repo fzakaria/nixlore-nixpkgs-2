@@ -1,38 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-exporter: resolve let in, format
-Date: Sun, 09 Apr 2023 01:36:13 +0000
-Message-ID: <225367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-exporter: resolve let in, format
+Date: Sun, 09 Apr 2023 01:36:14 +0000
+Message-ID: <225367.patch.3c789e134960@nixpkgs.nixlore.dev>
+In-Reply-To: <225367@nixpkgs.nixlore.dev>
+References: <225367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225367/commits/3c789e1349609fe7a0b80341559a5ba1130a0142
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225367
-base-commit: 431bf1e6cdd494e5230fbb72884afb4ca612c578
+ .../prometheus/speedtest-exporter.nix         | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/speedtest-exporter.nix b/pkgs/servers/monitoring/prometheus/speedtest-exporter.nix
+index 04f6581338ca..68af021d4c17 100644
+--- a/pkgs/servers/monitoring/prometheus/speedtest-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/speedtest-exporter.nix
+@@ -1,25 +1,22 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+-let
++
++buildGoModule {
+   pname = "speedtest_exporter";
+   version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+-      owner = "nlamirault";
+-      repo = "speedtest_exporter";
+-      rev = "7364db62b98ab2736405c7cde960698ab5b688bf";
+-      sha256 = "WIMDv63sHyZVw3Ct5LFXCIufj7sU2H81n+hT/NiPMeQ=";
+-    };
+-
+-in buildGoModule rec {
+-  inherit pname version src;
++    owner = "nlamirault";
++    repo = "speedtest_exporter";
++    rev = "7364db62b98ab2736405c7cde960698ab5b688bf";
++    sha256 = "WIMDv63sHyZVw3Ct5LFXCIufj7sU2H81n+hT/NiPMeQ=";
++  };
+ 
+   vendorSha256 = "Lm73pZzdNZv7J+vKrtQXxm4HiAuB9lugKT/oanmD0HM=";
+ 
+   meta = with lib; {
+-      license = licenses.asl20;
+-      homepage = "https://github.com/nlamirault/speedtest_exporter";
+-      description = "Prometheus exporter for Speedtest metrics";
+-      maintainers = with maintainers; [ jonaenz ];
+-      platforms = platforms.unix;
++    license = licenses.asl20;
++    homepage = "https://github.com/nlamirault/speedtest_exporter";
++    description = "Prometheus exporter for Speedtest metrics";
++    maintainers = with maintainers; [ jonaenz ];
+   };
+ }
