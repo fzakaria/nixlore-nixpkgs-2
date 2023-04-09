@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
-Date: Sun, 09 Apr 2023 16:57:16 +0000
-Message-ID: <224248.rc1161313724@nixpkgs.nixlore.dev>
-In-Reply-To: <224248.rc1155147229@nixpkgs.nixlore.dev>
-References: <224248@nixpkgs.nixlore.dev> <224248.rc1155147229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] I2p: 2.1.0 -> 2.2.0
+Date: Sun, 09 Apr 2023 16:57:53 +0000
+Message-ID: <224443.rc1161313783@nixpkgs.nixlore.dev>
+In-Reply-To: <224443@nixpkgs.nixlore.dev>
+References: <224443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1161313724
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224443#discussion_r1161313783
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -99,6 +99,13 @@
 > [...]
-> +     comment = meta.description;
-> +     type = "Application";
-> +     categories = [ "Game" "LogicGame" ];
-> +     startupNotify = false;
-> +   };
-> +
-> +   postFixup = ''
-> +     install -Dm644 ${./hex-a-hop.png} $out/share/icons/${pname}.png
+>    ];
+>  
+> +  # I2P
+> +  i2p = [
+> +    "https://download.i2p2.de/releases/"
+> +    "https://files.i2p-projekt.de/"
+> +    "https://download.i2p2.no/releases/"
+> +  ];
 
-I'm not aware of any policy here. I'd just take the largest.
+If this is just used by one download we can also use urls there instead.
