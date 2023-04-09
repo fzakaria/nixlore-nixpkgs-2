@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
-Date: Sun, 09 Apr 2023 20:20:33 +0000
-Message-ID: <225051.c1501205687@nixpkgs.nixlore.dev>
-In-Reply-To: <225051@nixpkgs.nixlore.dev>
-References: <225051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: set QT_QPA_PLATFORM=xcb
+Date: Sun, 09 Apr 2023 20:32:54 +0000
+Message-ID: <224969.c1501207658@nixpkgs.nixlore.dev>
+In-Reply-To: <224969@nixpkgs.nixlore.dev>
+References: <224969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#issuecomment-1501205687
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224969#issuecomment-1501207658
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go packages built with this buildGoModule implementation seems to take noticable longer to evaluate. Not sure if it also happens to #171586.
-
-How can we benchmark the evaluation time?
+It worked fine here.
