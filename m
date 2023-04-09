@@ -1,40 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/64] python310Packages.quart: 0.18.3 -> 0.18.4
-Date: Sun, 09 Apr 2023 21:36:17 +0000
-Message-ID: <225505.patch.b0136ebc137d@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/64] prometheus-bind-exporter: 0.6.0 -> 0.6.1
+Date: Sun, 09 Apr 2023 21:36:18 +0000
+Message-ID: <225505.patch.c5b91a50826c@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/b0136ebc137deafd16f681210e359727ff8c47dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/c5b91a50826c8026281ff9e50f5faff1319fe69d
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pallets/quart/blob/refs/tags/0.18.4/CHANGES.rst
 ---
- pkgs/development/python-modules/quart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/bind-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
-index a3212e3efc2c..932d972eef76 100644
---- a/pkgs/development/python-modules/quart/default.nix
-+++ b/pkgs/development/python-modules/quart/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/servers/monitoring/prometheus/bind-exporter.nix b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
+index 46c428c59e05..20da4e64c1e4 100644
+--- a/pkgs/servers/monitoring/prometheus/bind-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "quart";
--  version = "0.18.3";
-+  version = "0.18.4";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "bind_exporter";
+-  version = "0.6.0";
++  version = "0.6.1";
  
    src = fetchFromGitHub {
-     owner = "pallets";
-     repo = "quart";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aQM8kEhienBG+/zQQ8C/DKiDIMF3l9rq8HSAvg7wvLM=";
-+    hash = "sha256-iT/pePUtH1hwNIOG8Y/YbqCVseNXVOKC0nrXfB2RTlQ=";
+     rev = "v${version}";
+     owner = "prometheus-community";
+     repo = "bind_exporter";
+-    sha256 = "sha256-MZ+WjEtSTGsi+2iKSZ4Xy6gq+Zf7DZHolBiq3wop22A=";
++    sha256 = "sha256-qyTfo4Pkp07v575p7SePwe/OfCZRVuHKGyaEQQOkYjk=";
    };
  
-   nativeBuildInputs = [
+-  vendorSha256 = "sha256-uTjY4Fx2GR6e/3nXKNcmjsWbDjnOnu/jOShXzMF+b3Q=";
++  vendorHash = "sha256-ZQKQY7budLH6eAusLMwSF5cLJ6QdiXLJc29xJk+XBxI=";
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) bind; };
+ 
