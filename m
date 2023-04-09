@@ -1,39 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.atomix:_44.rc_=E2=86=92_44.0?=
-Date: Sun, 09 Apr 2023 00:55:20 +0000
-Message-ID: <225358.patch.5653c20e9a09@nixpkgs.nixlore.dev>
-In-Reply-To: <225358@nixpkgs.nixlore.dev>
-References: <225358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nrg2iso: compile on Darwin
+Date: Sun, 09 Apr 2023 00:55:30 +0000
+Message-ID: <225359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225358/commits/5653c20e9a099b30c1ba5b7fc772e766efb36909
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225359
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/atomix/-/compare/44.rc...44.0
+###### Description of changes
 
-Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
+nrg2iso's build scripts are hard-coded to use GCC. This prevents nrg2iso from working on Darwin/macOS.
+
+Teach nrg2iso's build scripts to use whatever compiler is installed, not GCC specifically. This allows nrg2iso to build using Clang on macOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome/games/atomix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/games/atomix/default.nix b/pkgs/desktops/gnome/games/atomix/default.nix
-index 54743338bc1f..0d43c8e2ee7d 100644
---- a/pkgs/desktops/gnome/games/atomix/default.nix
-+++ b/pkgs/desktops/gnome/games/atomix/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atomix";
--  version = "44.rc";
-+  version = "44.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/atomix/${lib.versions.major finalAttrs.version}/atomix-${finalAttrs.version}.tar.xz";
--    sha256 = "pujNEnUJNLv+6Grwd/uxnTcuq+GxXeemxecOjLdDJAw=";
-+    sha256 = "yISTF2iNh9pzTJBjA1YxBSAH8qh5m2xsyRUmWIC1X7Q=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/225359
+base-commit: 00ae7d13b82ae7a6827eeab42b29589e556181fc
