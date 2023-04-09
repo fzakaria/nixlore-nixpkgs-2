@@ -1,32 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gradience: init at 0.4.1
-Date: Sun, 09 Apr 2023 00:26:08 +0000
-Message-ID: <219792.rc1161173760@nixpkgs.nixlore.dev>
-In-Reply-To: <219792.patch.2ddd3e3b9f78@nixpkgs.nixlore.dev>
-References: <219792@nixpkgs.nixlore.dev> <219792.patch.2ddd3e3b9f78@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2023 00:26:28 +0000
+Message-ID: <219792.rc1161173782@nixpkgs.nixlore.dev>
+In-Reply-To: <219792.patch.d8a9138b172f@nixpkgs.nixlore.dev>
+References: <219792@nixpkgs.nixlore.dev> <219792.patch.d8a9138b172f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219792#discussion_r1161173760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219792#discussion_r1161173782
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/material-color-utilities/default.nix b/pkgs/development/python-modules/material-color-utilities/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/misc/gradience/default.nix b/pkgs/applications/misc/gradience/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +  src = fetchPypi {
-> +    pname = "${pname}-python";
-> +    inherit version;
-> +    sha256 = "sha256-PG8C585wWViFRHve83z3b9NijHyV+iGY2BdMJpyVH64=";
+> +    repo = "Gradience";
+> +    rev = version;
+> +    sha256 = "sha256-xR3wPU0ax9U4995GckC8UGJqrUErd+jS5z3D/jWCdXQ=";
 > +  };
 > +
-> +  buildInputs = [ poetry-core ];
-> +  propagatedBuildInputs = [ pillow regex ];
+> +  nativeBuildInputs =
+> +    [
+> +      meson
 
 ```suggestion
-  propagatedBuildInputs = [ pillow regex ];
-
-  # no tests
-  doCheck = false;
+  nativeBuildInputs = [
+    meson
 ```
