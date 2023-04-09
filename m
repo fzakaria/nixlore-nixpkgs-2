@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stripe-cli: 1.13.12 -> 1.14.0
-Date: Sun, 09 Apr 2023 20:38:34 +0000
-Message-ID: <225492.patch.40ccdecb472b@nixpkgs.nixlore.dev>
-In-Reply-To: <225492@nixpkgs.nixlore.dev>
-References: <225492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane_backends: disable parallel install
+Date: Sun, 09 Apr 2023 20:40:06 +0000
+Message-ID: <225339.c1501208860@nixpkgs.nixlore.dev>
+In-Reply-To: <225339@nixpkgs.nixlore.dev>
+References: <225339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225492/commits/40ccdecb472bd1fbed47cdb9658b8d967d689e3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225339#issuecomment-1501208860
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/stripe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ah there is actually a difference hidden deep in the diff: the broken sane has one more symlik:
+![image](https://user-images.githubusercontent.com/12595971/230795408-5c254b2a-d62e-4cf0-a9b5-cf43fc7b7a90.png)
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index 6b8cfa4ca115..7ec22ff3ff7f 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.13.12";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "stripe";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Zk7Mt2ffhuVT3RB+ZeBRIBybIfEO9AQ4LNVmWU2FutU=";
-+    hash = "sha256-c7zfovUZMerUMbjrDPTTMuhzVKSA7VT7VYWy6MhSf88=";
-   };
-   vendorHash = "sha256-rjYV69BWkqIkgyeauAo4KEfbB7cxnwn3VSjLrMrCu1c=";
- 
-@@ -29,7 +29,7 @@ buildGoModule rec {
-     rm pkg/cmd/resources_test.go
-     rm pkg/cmd/root_test.go
- 
--    # TODO: no clue why it's broken (1.13.12), remove for now.
-+    # TODO: no clue why it's broken (1.14.0), remove for now.
-     rm pkg/login/client_login_test.go
-     rm pkg/git/editor_test.go
-     rm pkg/rpcservice/sample_create_test.go
+```
+$  ls {broken,fixed}_sane/lib/{sane/,}libsane.so.1 -lah
+ls: impossible d'accéder à 'fixed_sane/lib/sane/libsane.so.1': No such file or directory
+lrwxrwxrwx 31 root root 16  1 janv.  1970 broken_sane/lib/libsane.so.1 -> libsane.so.1.2.1
+lrwxrwxrwx 35 root root 26  1 janv.  1970 broken_sane/lib/sane/libsane.so.1 -> libsane-xerox_mfp.so.1.2.1
+lrwxrwxrwx 31 root root 16  1 janv.  1970 fixed_sane/lib/libsane.so.1 -> libsane.so.1.2.1
+```
+and a symlink from libsane.so to libsane-xerox_mfp.so does not make sense. maybe it breaks everything.
