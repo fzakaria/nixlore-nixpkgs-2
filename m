@@ -1,93 +1,57 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] texlive.combine: add ghostscript to wrappers instead of combining
-Date: Sun, 09 Apr 2023 21:25:22 +0000
-Message-ID: <225503.patch.07e50252e16a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] texlive: document how to review the bin containers
+Date: Sun, 09 Apr 2023 21:25:23 +0000
+Message-ID: <225503.patch.0dfda31778fe@nixpkgs.nixlore.dev>
 In-Reply-To: <225503@nixpkgs.nixlore.dev>
 References: <225503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503/commits/07e50252e16adee7f9aef5be9949c0c2fef21285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503/commits/0dfda31778fe0c1f39a1aac4a297c41bf93a98f1
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/texlive/default.nix                 | 20 ++++++++-----------
- .../tools/typesetting/tex/texlive/combine.nix | 11 +++++-----
- 2 files changed, 14 insertions(+), 17 deletions(-)
+ .../typesetting/tex/texlive/UPGRADING.md      | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index a1a23bc01eda..0691dad661d7 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -246,19 +246,18 @@
-         "kpsewhere" "latex-git-log" "ltxfileinfo" "mendex" "perltex" "pn2pdf" "psbook" "psnup" "psresize" "purifyeps"
-         "simpdftex" "tex2xindy" "texluac" "texluajitc" "urlbst" "yplan" ];
-       shortHelp = [ "adhocfilelist" "authorindex" "bbl2bib" "bibdoiadd" "bibmradd" "biburl2doi" "bibzbladd" "ctanupload"
--        "disdvi" "dvibook" "dviconcat" "getmapdl" "latex2man" "listings-ext.sh" "lprsetup.sh" "pygmentex" ];
-+        "disdvi" "dvibook" "dviconcat" "getmapdl" "latex2man" "listings-ext.sh" "pygmentex" ];
-       # (2) binaries that return non-zero exit code even if correctly asked for help
-       ignoreExitCode = [ "authorindex" "dvibook" "dviconcat" "dvipos" "extractres" "fig4latex" "fragmaster" "latex2man"
--        "latex-git-log" "listings-ext.sh" "lprsetup.sh" "pdf2dsc" "psbook" "psnup" "psresize" "purifyeps" "tex2xindy"
--        "texluac" "texluajitc" ];
-+        "latex-git-log" "listings-ext.sh" "psbook" "psnup" "psresize" "purifyeps" "tex2xindy"  "texluac"
-+        "texluajitc" ];
-       # (2) binaries that print help on no argument, returning non-zero exit code
-       noArg = [ "a2ping" "bg5+latex" "bg5+pdflatex" "bg5latex" "bg5pdflatex" "cef5latex" "cef5pdflatex" "ceflatex"
--        "cefpdflatex" "cefslatex" "cefspdflatex" "chkdvifont" "dvi2fax" "dvipdf" "dvired" "dviselect"
--        "dvitodvi" "eps2eps" "epsffit" "findhyph" "gbklatex" "gbkpdflatex" "komkindex" "kpsepath" "listbib"
--        "listings-ext" "mag" "mathspic" "mf2pt1" "mk4ht" "mkt1font" "mkgrkindex" "musixflx" "pdf2ps" "pdftosrc"
--        "pdfxup" "pedigree" "pfb2pfa" "pfbtopfa" "pk2bm" "pphs" "prepmx" "ps2pk" "ps2pdf*" "ps2ps*" "psselect" "pstops"
--        "rubibtex" "rubikrotation" "sjislatex" "sjispdflatex" "srcredact" "t4ht" "tex4ht" "texdiff" "texdirflatten"
--        "texplate" "tie" "ttf2kotexfont" "ttfdump" "vlna" "vpl2ovp" "vpl2vpl" "yplan" ];
-+        "cefpdflatex" "cefslatex" "cefspdflatex" "chkdvifont" "dvi2fax" "dvired" "dviselect" "dvitodvi" "epsffit"
-+        "findhyph" "gbklatex" "gbkpdflatex" "komkindex" "kpsepath" "listbib" "listings-ext" "mag" "mathspic" "mf2pt1"
-+        "mk4ht" "mkt1font" "mkgrkindex" "musixflx" "pdf2ps" "pdftosrc" "pdfxup" "pedigree" "pfb2pfa" "pk2bm" "prepmx"
-+        "ps2pk" "psselect" "pstops" "rubibtex" "rubikrotation" "sjislatex" "sjispdflatex" "srcredact" "t4ht" "tex4ht"
-+        "texdiff" "texdirflatten" "texplate" "tie" "ttf2kotexfont" "ttfdump" "vlna" "vpl2ovp" "vpl2vpl" "yplan" ];
-       # (3) binaries requiring a .tex file
-       contextTest = [ "htcontext" ];
-       latexTest = [ "de-macro" "e2pall" "htlatex" "htxelatex" "makeindex" "pslatex" "rumakeindex" "tpic2pdftex"
-@@ -271,9 +270,6 @@
-         # compiled binaries
-         "dt2dv" "dv2dt" "dvi2tty" "dvidvi" "dvispc" "otp2ocp" "outocp" "pmxab"
+diff --git a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+index c9d4a81a2c39..302fac3020a6 100644
+--- a/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
++++ b/pkgs/tools/typesetting/tex/texlive/UPGRADING.md
+@@ -98,3 +98,34 @@ a message like
  
--        # ghostscript binaries
--        "gs" "gsx" "printafm"
--
-         # GUI scripts that accept no argument or crash without a graphics server; please test manualy
-         "epspdftk" "texdoctk" "xasy"
- 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 4292f47b7c8f..8d4c2998d6d4 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -13,13 +13,14 @@ let
-     combined = combinePkgs (lib.attrValues pkgSet);
-     all = lib.filter pkgFilter combined;
-     splitBin = builtins.partition (p: p.tlType == "bin") all;
--    bin = splitBin.right
--      ++ lib.optional
--          (lib.any (p: p.tlType == "run" && p.pname == "pdfcrop") splitBin.wrong)
--          (lib.getBin ghostscript);
-+    bin = splitBin.right;
-     nonbin = splitBin.wrong;
-     tlpkg = lib.filter (pkg: pkg.tlType == "tlpkg") combined;
-   };
-+  # list generated by inspecting `grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts`
-+  # and `grep -IR rungs "$TEXMFDIST"`
-+  # and ignoring luatex, perl, and shell scripts (those must be patched using postFixup)
-+  needsGhostscript = lib.any (p: lib.elem p.pname [ "context" "dvipdfmx" "latex-papersize" "lyluatex" ]) pkgList.bin;
- 
-   name = "texlive-${extraName}-${bin.texliveYear}${extraVersion}";
- 
-@@ -128,7 +129,7 @@ in (buildEnv {
-         --inherit-argv0 \
-         --prefix PATH : "${
-           # very common dependencies that are not detected by tests.texlive.binaries
--          lib.makeBinPath [ coreutils gawk gnugrep gnused ]}:$out/bin" \
-+          lib.makeBinPath ([ coreutils gawk gnugrep gnused ] ++ lib.optional needsGhostscript ghostscript)}:$out/bin" \
-         --set-default TEXMFCNF "$TEXMFCNF" \
-         --set-default FONTCONFIG_FILE "${
-           # necessary for XeTeX to find the fonts distributed with texlive
+ Please make sure to follow the [CONTRIBUTING](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+ guidelines.
++
++## Reviewing the bin containers
++
++Most `tlType == "bin"` containers consist of links to scripts distributed in
++`$TEXMFDIST/scripts` with a number of patches applied within `default.nix`.
++
++At each upgrade, please run the tests `tests.texlive.shebangs` to verify that
++all shebangs have been patched and in case add the relevant interpreters, and
++use `tests.texlive.binaries` to check if basic execution of all binaries works.
++
++Please review manually all binaries in the `broken` and `ignored` lists of
++`tests.texlive.binaries` at least once for major TeX Live release.
++
++Since the tests cannot catch all runtime dependencies, you should grep the
++`$TEXMFDIST/scripts` folder for common cases, for instance (where `$scripts`
++points to the relevant folder of `scheme-full`):
++- Calls to `exec $interpreter`
++  ```
++  grep -IRS 'exec ' "$TEXMFDIST/scripts" | cut -d: -f2 | sort -u | less -S
++  ```
++- Calls to Ghostscripts (see `needsGhostscript` in `combine.nix`)
++  ```
++  grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts
++  grep -IR 'rungs' "$TEXMFDIST"
++  ```
++
++As a general rule, if a runtime dependency as above is essential for the core
++functionality of the package, then it should be made available in the bin
++containers (by patching `PATH`), or in `texlive.combine` (as we do for
++Ghostscript). Non-essential runtime dependencies should be ignored if they
++increase the closure substantially.
