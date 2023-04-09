@@ -1,71 +1,157 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "Mykola Orliuk" <virkony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib/generators: add toLua/mkLuaInline
-Date: Sun, 09 Apr 2023 20:55:57 +0000
-Message-ID: <225496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/generators: add toLua/mkLuaInline
+Date: Sun, 09 Apr 2023 20:55:58 +0000
+Message-ID: <225496.patch.4ec4c6fda90c@nixpkgs.nixlore.dev>
+In-Reply-To: <225496@nixpkgs.nixlore.dev>
+References: <225496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225496/commits/4ec4c6fda90cec38b0878bf6e601f5df82ae5a8f
 X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a generator for translating Nix values to Lua values. Not yet used within this repository, but useful for writing Neovim Lua configs that can benefit from settings merges.
-
-`mkLuaInline` - is there for lifting string as a plain Lua code that requires no escapes. E.g. call vim Lua functions.
-
-Main use-case is to write config module for `neovim-lspconfig` and benefit from settings being merged.
-
-Example:
-```nix
-toLua {} {
-  cmd = [
-    "${pkgs.nodePackages.typescript-language-server}/bin/typescript-language-server" "--stdio"
-    "--tsserver-path" "${pkgs.nodePackages.typescript}/lib/node_modules/typescript/lib/"
-  ];
-  settings.workspace.library = mkLuaInline ''vim.api.nvim_get_runtime_file("", true)'';
-}
-```
-```lua
-{
-  cmd = {
-    "/nix/store/gyan9yc62dlqd63vb03ydd4ahnzjamnp-typescript-language-server-2.1.0/bin/typescript-language-server",
-    "--stdio",
-    "--tsserver-path",
-    "/nix/store/dsjnz3gk4imdpby5s7g71schw1jyf207-typescript-4.8.4/lib/node_modules/typescript/lib/"
-  },
-  settings = {
-    workspace = {
-      library = (vim.api.nvim_get_runtime_file("", true))
-    }
-  }
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-P.S. Inspired by `toDhall` 1cd48efa96bc677bfbf7111bd116d092521c3914
-
+Suitable to simplify Lua-based configurations like neovim-lspconfig that
+might need to interpolate Nix package paths.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225496
-base-commit: e78d25df6f1036b3fa76750ed4603dd9d5fe90fc
+ lib/generators.nix | 55 +++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 61 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 116 insertions(+)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 4357a0353398..41c2862973f1 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -426,4 +426,59 @@ ${expr "" v}
+       abort "generators.toDhall: cannot convert a null to Dhall"
+     else
+       builtins.toJSON v;
++
++  /*
++   * Translate a simple Nix expression to Lua representation with occasional
++   * Lua-inlines that can be construted by mkLuaInline function.
++   *
++   * generators.toLua {} {
++   *   cmd = [ "typescript-language-server" "--stdio" ];
++   *   settings.workspace.library = mkLuaInline ''vim.api.nvim_get_runtime_file("", true)'';
++   * }
++   *
++   *> {
++   *>   ["cmd"] = {
++   *>     "typescript-language-server",
++   *>     "--stdio"
++   *>   },
++   *>   ["settings"] = {
++   *>     ["workspace"] = {
++   *>       ["library"] = (vim.api.nvim_get_runtime_file("", true))
++   *>     }
++   *>   }
++   *> }
++   */
++  toLua = { indent ? "" }@args: v:
++    with builtins;
++    let
++      indent' = "${indent}  ";
++      args' = args // { indent = indent'; };
++      concatItems = concatStringsSep ",\n";
++      isLuaInline = { _type ? null, ... }: _type == "lua-inline";
++    in
++    if v == null then
++      "nil"
++    else if isInt v || isFloat v || isString v || isBool v then
++      builtins.toJSON v
++    else if isList v then
++      (if v == [ ] then "{}" else
++      "{\n${concatItems (map (value: "${indent'}${toLua args' value}") v)}\n${indent}}")
++    else if isAttrs v then
++      (
++        if isLuaInline v then
++          "(${v.expr})"
++        else if v == { } then
++          "{}"
++        else
++          "{\n${concatItems (
++            lib.attrsets.mapAttrsToList (key: value: "${indent'}[${builtins.toJSON key}] = ${toLua args' value}") v
++            )}\n${indent}}"
++      )
++    else
++      abort "generators.toLua: type ${typeOf v} is unsupported";
++
++  /*
++   * Mark string as Lua expression to be inlined when processed by toLua.
++   */
++  mkLuaInline = expr: { _type = "lua-inline"; inherit expr; };
+ }
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index baa382f3e589..682b1a379fc3 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -915,6 +915,67 @@ runTests {
+   };
+ 
+ 
++  testToLuaEmptyAttrSet = {
++    expr = generators.toLua {} {};
++    expected = ''{}'';
++  };
++
++  testToLuaEmptyList = {
++    expr = generators.toLua {} [];
++    expected = ''{}'';
++  };
++
++  testToLuaListOfVariousTypes = {
++    expr = generators.toLua {} [ null 43 3.14159 true ];
++    expected = ''
++      {
++        nil,
++        43,
++        3.14159,
++        true
++      }'';
++  };
++
++  testToLuaString = {
++    expr = generators.toLua {} ''double-quote (") and single quotes (')'';
++    expected = ''"double-quote (\") and single quotes (')"'';
++  };
++
++  testToLuaAttrsetWithLuaInline = {
++    expr = generators.toLua {} { x = generators.mkLuaInline ''"abc" .. "def"''; };
++    expected = ''
++      {
++        ["x"] = ("abc" .. "def")
++      }'';
++  };
++
++  testToLuaAttrsetWithSpaceInKey = {
++    expr = generators.toLua {} { "some space and double-quote (\")" = generators.mkLuaInline ''"abc" .. "def"''; };
++    expected = ''
++      {
++        ["some space and double-quote (\")"] = ("abc" .. "def")
++      }'';
++  };
++
++  testToLuaBasicExample = {
++    expr = generators.toLua {} {
++      cmd = [ "typescript-language-server" "--stdio" ];
++      settings.workspace.library = generators.mkLuaInline ''vim.api.nvim_get_runtime_file("", true)'';
++    };
++    expected = ''
++      {
++        ["cmd"] = {
++          "typescript-language-server",
++          "--stdio"
++        },
++        ["settings"] = {
++          ["workspace"] = {
++            ["library"] = (vim.api.nvim_get_runtime_file("", true))
++          }
++        }
++      }'';
++  };
++
+ # CLI
+ 
+   testToGNUCommandLine = {
