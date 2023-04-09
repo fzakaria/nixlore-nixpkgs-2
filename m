@@ -1,40 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] home-assistant: 2023.4.1 -> 2023.4.2
-Date: Sun, 09 Apr 2023 11:15:42 +0000
-Message-ID: <225407@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] python310Packages.aioambient: 2022.10.0 -> 2023.04.0
+Date: Sun, 09 Apr 2023 11:15:43 +0000
+Message-ID: <225407.patch.9b6158e09257@nixpkgs.nixlore.dev>
+In-Reply-To: <225407@nixpkgs.nixlore.dev>
+References: <225407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225407/commits/9b6158e09257dffe2dd85b60c925fe0144bc1c91
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.4.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/bachya/aioambient/releases/tag/2023.04.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225407
-base-commit: 8c7ae65c39a4660529c1c0e4269aece58e4c44b4
+ pkgs/development/python-modules/aioambient/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+index b7fbf9af5dd2..15d3d7ae5617 100644
+--- a/pkgs/development/python-modules/aioambient/default.nix
++++ b/pkgs/development/python-modules/aioambient/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioambient";
+-  version = "2022.10.0";
++  version = "2023.04.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -24,13 +24,12 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Oppi4J0TuLbqwVn1Hpa4xcU9c/I+YDP3E0VXwiP8a/w=";
++    hash = "sha256-ar2UGSlVukMD5EZsEn7TFfIOovaI+B3Ym+UeGo95oks=";
+   };
+ 
+   postPatch = ''
+-    # https://github.com/bachya/aioambient/pull/97
+     substituteInPlace pyproject.toml \
+-      --replace 'websockets = ">=9.1,<11.0"' 'websockets = "*"'
++      --replace 'websockets = ">=11.0.1"' 'websockets = "*"'
+   '';
+ 
+   nativeBuildInputs = [
