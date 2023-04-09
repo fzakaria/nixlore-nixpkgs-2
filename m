@@ -1,33 +1,40 @@
 From: "ChaosAttractor" <lostattractor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnomeExtensions: Update for GNOME 44
-Date: Sun, 09 Apr 2023 07:00:43 +0000
-Message-ID: <225381.patch.c9e56bdab705@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnomeExtensions.screen-autorotate: remove patch
+Date: Sun, 09 Apr 2023 07:00:44 +0000
+Message-ID: <225381.patch.4b53c01e5620@nixpkgs.nixlore.dev>
 In-Reply-To: <225381@nixpkgs.nixlore.dev>
 References: <225381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225381/commits/c9e56bdab7058e5b6342a7303889cd321b1dc4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225381/commits/4b53c01e5620be6156139d4e38d7b0c00634de75
 X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removed patch because the extension only supports up to Gnome 41, which has been deprecated.
 ---
- .../desktops/gnome/extensions/collisions.json |  39 +-
- pkgs/desktops/gnome/extensions/default.nix    |   3 +-
- .../gnome/extensions/extensionRenames.nix     |  18 +-
- .../desktops/gnome/extensions/extensions.json | 488 +++++++++---------
- .../gnome/extensions/update-extensions.py     |   1 +
- pkgs/top-level/all-packages.nix               |   1 +
- 6 files changed, 303 insertions(+), 247 deletions(-)
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-[nixlore: this patch is 3849165 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c9e56bdab7058e5b6342a7303889cd321b1dc4a2.patch
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index d21f994a43af..44004733fafe 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -91,16 +91,6 @@ super: lib.trivial.pipe super [
+     ];
+   }))
+ 
+-  (patchExtension "screen-autorotate@kosmospredanie.yandex.ru" (old: {
+-    # Requires gjs
+-    # https://github.com/NixOS/nixpkgs/issues/164865
+-    postPatch = ''
+-      for file in *.js; do
+-        substituteInPlace $file --replace "gjs" "${gjs}/bin/gjs"
+-      done
+-    '';
+-  }))
+-
+   (patchExtension "shell-volume-mixer@derhofbauer.at" (old: {
+     patches = [
+       (substituteAll {
