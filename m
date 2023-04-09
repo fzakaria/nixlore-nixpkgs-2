@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnott: 1.3.0 -> 1.4.0
-Date: Sun, 09 Apr 2023 01:46:55 +0000
-Message-ID: <225224.c1501016767@nixpkgs.nixlore.dev>
-In-Reply-To: <225224@nixpkgs.nixlore.dev>
-References: <225224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluffychat: fix encryption
+Date: Sun, 09 Apr 2023 01:53:00 +0000
+Message-ID: <225286.r1376823703@nixpkgs.nixlore.dev>
+In-Reply-To: <225286@nixpkgs.nixlore.dev>
+References: <225286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225224#issuecomment-1501016767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225286#pullrequestreview-1376823703
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
