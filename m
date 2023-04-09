@@ -1,39 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_gnome.gnome-sudoku:_44.beta_=E2=86=92_44.0?=
-Date: Sun, 09 Apr 2023 00:55:18 +0000
-Message-ID: <225358.patch.22b0f6b4d320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_gnome.nautilus:_44.rc_=E2=86=92_44.0?=
+Date: Sun, 09 Apr 2023 00:55:19 +0000
+Message-ID: <225358.patch.83c0d6aa8dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <225358@nixpkgs.nixlore.dev>
 References: <225358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225358/commits/22b0f6b4d320bfe77370c01af38c2aae72a21405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225358/commits/83c0d6aa8dbde721c62dbf9e97992240001ca6b8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/44.beta...44.0
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/44.rc...44.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/games/gnome-sudoku/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/nautilus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-index a3222daf63dd..fc26ab94f724 100644
---- a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 835d2f0a7116..11dac0484ba2 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -38,13 +38,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "44.beta";
+   pname = "nautilus";
+-  version = "44.rc";
 +  version = "44.0";
  
+   outputs = [ "out" "dev" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0peQtr/tH8GQvSBfTRGN8hWeGs2Uz0l8lvv0Yd2XEZQ=";
-+    sha256 = "ZRjZIzpG1+E4Bax4dme6RwGUjZ7UGke4h5f826Q7j7o=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "+M5JDZq6REfP+nhrLOwYUgQC6kIZa5dmo5FJOdo0wQ4=";
++    sha256 = "V7meu44rnBUS04HlMJYYjAh7M0ENbFLYeie9YO52rH8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
