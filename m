@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/64] fend: 1.1.5 -> 1.1.6
-Date: Sun, 09 Apr 2023 21:36:26 +0000
-Message-ID: <225505.patch.1c1b163b93c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/64] mongoc: 1.23.2 -> 1.23.3
+Date: Sun, 09 Apr 2023 21:36:27 +0000
+Message-ID: <225505.patch.edc894a2b54c@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/1c1b163b93c6982a5798c0d9a383c9972a6b4e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/edc894a2b54c75f201e7a44615fec941178d4ebe
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/mongoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
-index 6d96c33e5eef..015175156315 100644
---- a/pkgs/tools/misc/fend/default.nix
-+++ b/pkgs/tools/misc/fend/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+index 905d8330fe4d..16e937b22cad 100644
+--- a/pkgs/development/libraries/mongoc/default.nix
++++ b/pkgs/development/libraries/mongoc/default.nix
+@@ -17,11 +17,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mongoc";
+-  version = "1.23.2";
++  version = "1.23.3";
  
- rustPlatform.buildRustPackage rec {
-   pname = "fend";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "printfn";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9qvIxKg/fj08wYY2fK5J1nWzojStUb9ArXwvA/cTOcQ=";
-+    sha256 = "sha256-PO8QKZwtiNMlEFT2P61oe5kj6PWsP5uouOOTRtvpyxI=";
+   src = fetchzip {
+     url = "https://github.com/mongodb/mongo-c-driver/releases/download/${version}/mongo-c-driver-${version}.tar.gz";
+-    sha256 = "08v7xc5m86apd338swd8g83ccvd6ni75xbdhqqwkrjbznljf8fjf";
++    sha256 = "sha256-wxcBnJENL3hMzf7GKLucjw7K08tK35+0sMNWZb2mWIo=";
    };
  
--  cargoHash = "sha256-kVnA8w2YVg6+h1V1O4cvciuB7GM4/LULFsGrzy8xUMQ=";
-+  cargoHash = "sha256-og2YoPUKKMBqEjryzSGqwLIm44WfKkerNtG2N7yl1wE=";
- 
-   nativeBuildInputs = [ pandoc installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+   # https://github.com/NixOS/nixpkgs/issues/25585
