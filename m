@@ -1,43 +1,41 @@
-From: "nicoo" <nicoo@mur.at>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/64] nixos/auto-cpufreq: Avoid touching /etc
-Date: Sun, 09 Apr 2023 21:35:50 +0000
-Message-ID: <225505.patch.03747b6f7786@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/64] python310Packages.aiopyarr: 22.11.0 -> 23.4.0
+Date: Sun, 09 Apr 2023 21:35:51 +0000
+Message-ID: <225505.patch.aaecd6cd7f44@nixpkgs.nixlore.dev>
 In-Reply-To: <225505@nixpkgs.nixlore.dev>
 References: <225505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/03747b6f7786d23f2dbb4ae64842414df955a18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225505/commits/aaecd6cd7f447f297feadb37106f79992a5a5319
 X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/tkdrob/aiopyarr/compare/22.11.0...23.4.0
 ---
- nixos/modules/services/hardware/auto-cpufreq.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiopyarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
-index 5a8b7c8e43c5..df7c01ae54ef 100644
---- a/nixos/modules/services/hardware/auto-cpufreq.nix
-+++ b/nixos/modules/services/hardware/auto-cpufreq.nix
-@@ -27,15 +27,18 @@ in {
+diff --git a/pkgs/development/python-modules/aiopyarr/default.nix b/pkgs/development/python-modules/aiopyarr/default.nix
+index 65ce5e4adbbf..822fe258d593 100644
+--- a/pkgs/development/python-modules/aiopyarr/default.nix
++++ b/pkgs/development/python-modules/aiopyarr/default.nix
+@@ -12,7 +12,7 @@
  
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.auto-cpufreq ];
--    environment.etc.${cfgFilename}.source = cfgFile;
+ buildPythonPackage rec {
+   pname = "aiopyarr";
+-  version = "22.11.0";
++  version = "23.4.0";
+   format = "setuptools";
  
-     systemd = {
-       packages = [ pkgs.auto-cpufreq ];
-       services.auto-cpufreq = {
-         # Workaround for https://github.com/NixOS/nixpkgs/issues/81138
-         wantedBy = [ "multi-user.target" ];
--        restartTriggers = [ cfgFile ];
-         path = with pkgs; [ bash coreutils ];
-+
-+        serviceConfig.ExecStart = [
-+          ""
-+          "${lib.getExe pkgs.auto-cpufreq} --config ${cfgFile}"
-+        ];
-       };
-     };
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "tkdrob";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-8/ixL4ByaBYoPbB4g+Rgx+5OM6vjrFTUEPR42wBKyyg=";
++    hash = "sha256-CzNB6ymvDTktiOGdcdCvWLVQ3mKmbdMpc/vezSXCpG4=";
    };
+ 
+   postPatch = ''
