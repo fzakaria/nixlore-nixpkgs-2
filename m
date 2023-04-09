@@ -1,26 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Sun, 09 Apr 2023 18:13:58 +0000
-Message-ID: <225401.rc1161322517@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.189.0 -> 1.190.1
+Date: Sun, 09 Apr 2023 18:14:06 +0000
+Message-ID: <225453.merged.1681064046@nixpkgs.nixlore.dev>
+In-Reply-To: <225453@nixpkgs.nixlore.dev>
+References: <225453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161322517
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225453
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
-> @@ -0,0 +1,93 @@
-> +{ stdenvNoCC, lib, writeTextDir, composer, php }@inputs:
-> +
-> +{ pname
-> +, version
-> +, buildInputs ? [ ]
-> +, nativeBuildInputs ? [ ]
-> +, src
-> +, vendorOutputHash
-
-maybe rename to `vendorSha256` similar to go build support
+Merged into master as 0363ad90579e8930bf0069a1bd8ed208f5d7d793.
