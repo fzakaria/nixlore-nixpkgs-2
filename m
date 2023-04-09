@@ -1,40 +1,93 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncspot: add extra features
-Date: Sun, 09 Apr 2023 05:09:07 +0000
-Message-ID: <225373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncspot: add extra features
+Date: Sun, 09 Apr 2023 05:09:08 +0000
+Message-ID: <225373.patch.88aded71bb38@nixpkgs.nixlore.dev>
+In-Reply-To: <225373@nixpkgs.nixlore.dev>
+References: <225373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225373/commits/88aded71bb383c2fadcb621d5574ce629fccacb7
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-supersedes #181959
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225373
-base-commit: e4afdab028040a857318c7a6aab986e340404373
+ pkgs/applications/audio/ncspot/default.nix | 31 +++++++++++++++++-----
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+index 23637fc8b410..8609912456b5 100644
+--- a/pkgs/applications/audio/ncspot/default.nix
++++ b/pkgs/applications/audio/ncspot/default.nix
+@@ -1,8 +1,17 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, ncurses, openssl
++{ stdenv
++, lib
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, ncurses
++, openssl
++, Cocoa
+ , withALSA ? true, alsa-lib
++, withClipboard ? true, libxcb, python3
++, withCover ? false, ueberzug
+ , withPulseAudio ? false, libpulseaudio
+ , withPortAudio ? false, portaudio
+-, withMPRIS ? false, dbus
++, withMPRIS ? true, withNotify ? true, dbus
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,23 +27,31 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-tEk7BxAN8jEquJiv89vC0lYrB/sKeZhThBzs09A9NpA=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optional withClipboard python3;
+ 
+   buildInputs = [ ncurses ]
+     ++ lib.optional stdenv.isLinux openssl
+     ++ lib.optional withALSA alsa-lib
++    ++ lib.optional withClipboard libxcb
++    ++ lib.optional withCover ueberzug
+     ++ lib.optional withPulseAudio libpulseaudio
+     ++ lib.optional withPortAudio portaudio
+-    ++ lib.optional withMPRIS dbus;
++    ++ lib.optional (withMPRIS || withNotify) dbus
++    ++ lib.optional stdenv.isDarwin Cocoa;
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-DNCURSES_UNCTRL_H_incl";
+ 
+   buildNoDefaultFeatures = true;
++
+   buildFeatures = [ "cursive/pancurses-backend" ]
+     ++ lib.optional withALSA "alsa_backend"
++    ++ lib.optional withClipboard "share_clipboard"
++    ++ lib.optional withCover "cover"
+     ++ lib.optional withPulseAudio "pulseaudio_backend"
+     ++ lib.optional withPortAudio "portaudio_backend"
+-    ++ lib.optional withMPRIS "mpris";
+-
+-  doCheck = false;
++    ++ lib.optional withMPRIS "mpris"
++    ++ lib.optional withNotify "notify";
+ 
+   meta = with lib; {
+     description = "Cross-platform ncurses Spotify client written in Rust, inspired by ncmpc and the likes";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7dc4ba4785d..d0581e06d475 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32579,6 +32579,8 @@ with pkgs;
+   ncdc = callPackage ../applications/networking/p2p/ncdc { };
+ 
+   ncspot = callPackage ../applications/audio/ncspot {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++
+     withALSA = stdenv.isLinux;
+     withPulseAudio = config.pulseaudio or stdenv.isLinux;
+     withPortAudio = stdenv.isDarwin;
