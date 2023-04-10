@@ -1,27 +1,23 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] texlive: generate bin containers from tlpdb
-Date: Mon, 10 Apr 2023 21:16:53 +0000
-Message-ID: <225503.rc1162095757@nixpkgs.nixlore.dev>
-In-Reply-To: <225503.rc1161995501@nixpkgs.nixlore.dev>
-References: <225503@nixpkgs.nixlore.dev> <225503.rc1161995501@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 21:18:46 +0000
+Message-ID: <225503.rc1162097018@nixpkgs.nixlore.dev>
+In-Reply-To: <225503.rc1161991858@nixpkgs.nixlore.dev>
+References: <225503@nixpkgs.nixlore.dev> <225503.rc1161991858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1162095757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1162097018
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -144,6 +304,59 @@ let
-> [...]
-> +            fi
-> +          done
+> @@ -73,6 +225,11 @@ let
+>            fi
+>          '';
+>        };
 > +
-> +          if [[ -n "$run" ]] ; then
-> +            for script in "$run/scripts/$scriptsFolder/$binname"{,.sh,.lua,.pl,.py,.rb,.sno,.tcl,.texlua,.tlu}; do
-> +              if [[ -e "$script" ]] ; then
-> +                sed -e '1s|^eval '"'"'(exit \$?0)'"'"' && eval '"'"'exec perl -S .*$|#!${perl}/bin/perl|' \
-> +                    -e 's|exec java |exec ${jdk11}/bin/java |g' \
+> +      # tlshell is a GUI for tlmgr, which cannot be used in the Nix store
 
-No, just me not quite knowing how to deal with Java in Nixpkgs, I'll switch to `jdk`.
+Actually we have `tlmgr`, since I have tacked `texlive.infra` a few hours ago. It may be non functional due to it expecting a texlive.tlpdb somewhere, but we can fix it as we go along. tlmgr for local use (say tlcontrib) would be cool.
