@@ -1,27 +1,25 @@
 From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aws-sam-cli: 1.53.0 -> 1.78.0
-Date: Mon, 10 Apr 2023 04:16:32 +0000
-Message-ID: <224039.rc1161418727@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 04:19:32 +0000
+Message-ID: <224039.rc1161419621@nixpkgs.nixlore.dev>
 In-Reply-To: <224039.patch.46d81ea6b632@nixpkgs.nixlore.dev>
 References: <224039@nixpkgs.nixlore.dev> <224039.patch.46d81ea6b632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#discussion_r1161418727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#discussion_r1161419621
 X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-> @@ -37,14 +40,6 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> -    # `shutil.get_terminal_size` instead.
-> -    # (https://github.com/pallets/click/pull/2130)
-> -    ./support-click-8-1.patch
-> -    # Werkzeug >= 2.1.0 breaks the `sam local start-lambda` command because
-> -    # aws-sam-cli uses a "WERKZEUG_RUN_MAIN" hack to suppress flask output.
-> -    # (https://github.com/cs01/gdbgui/issues/425)
-> -    ./use_forward_compatible_log_silencing.patch
->    ];
+> @@ -5,11 +5,11 @@
+>  
+>  python3.pkgs.buildPythonApplication rec {
+>    pname = "aws-sam-cli";
+> -  version = "1.53.0";
+> +  version = "1.78.0";
 
-If these batches aren't used, can we remove the patch files?
+I've pulled in the 4 commits from this branch into a local branch and running `sam --version` outputted `SAM CLI, version 1.53.0`.
+
+Still investigating to see if that's a fault of this PR or not.
