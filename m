@@ -1,21 +1,19 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snobol4: init at 2.3.1
-Date: Mon, 10 Apr 2023 20:19:37 +0000
-Message-ID: <225028.c1502269373@nixpkgs.nixlore.dev>
-In-Reply-To: <225028@nixpkgs.nixlore.dev>
-References: <225028@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.cudatoolkit: use nix-built dependencies to avoid spurious failures
+Date: Mon, 10 Apr 2023 20:55:04 +0000
+Message-ID: <224646.c1502309947@nixpkgs.nixlore.dev>
+In-Reply-To: <224646@nixpkgs.nixlore.dev>
+References: <224646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225028#issuecomment-1502269373
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224646#issuecomment-1502309947
+X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@SomeoneSerge Ahh yeah of course we'd like to help 😊
 
-  3 packages built:
+We're trying to get a solid Nix/Bazel interop to work at this very moment, and also noticed that this is actually fairly hard to get working. Jax is also on the list of libraries we'll want to support well in `rules_ll` at some point, so this is absolutely within our scope. I'll take a look at the issues.
 
-- snobol4
-- snobol4.doc
-- snobol4.man
+cc @jaroeichler @SpamDoodler @JannisFengler
