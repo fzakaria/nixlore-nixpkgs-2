@@ -1,40 +1,110 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [22.11] python3Packages.owslib: 0.27.2 -> 0.28.1
-Date: Mon, 10 Apr 2023 12:25:17 +0000
-Message-ID: <225570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.owslib: 0.27.2 -> 0.28.0
+Date: Mon, 10 Apr 2023 12:25:18 +0000
+Message-ID: <225570.patch.e82bdca8b2be@nixpkgs.nixlore.dev>
+In-Reply-To: <225570@nixpkgs.nixlore.dev>
+References: <225570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570/commits/e82bdca8b2be051a878aa372fb11067fd52b075f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-27476
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+(cherry picked from commit 8ee7baca653f6eb2855d97cc563321dc4de6dbcf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225570
-base-commit: ea96b4af6148114421fda90df33cf236ff5ecf1d
+ .../python-modules/owslib/default.nix         | 72 +++++++++++++++----
+ 1 file changed, 57 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
+index c2783642b514..079b6e47b5e7 100644
+--- a/pkgs/development/python-modules/owslib/default.nix
++++ b/pkgs/development/python-modules/owslib/default.nix
+@@ -1,28 +1,70 @@
+-{ lib, buildPythonPackage, fetchPypi, python-dateutil, requests, pytz, pyproj , pytest, pyyaml } :
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pyproj
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, pytz
++, pyyaml
++, requests
++, python
++}:
++
+ buildPythonPackage rec {
+-  pname = "OWSLib";
+-  version = "0.27.2";
++  pname = "owslib";
++  version = "0.28.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-4QKqJETf4MhDmrHhd2zA+kfOoowJuKKCEsiTxgF8F5s=";
++  src = fetchFromGitHub {
++    owner = "geopython";
++    repo = "OWSLib";
++    rev = "refs/tags/${version}";
++    hash = "sha256-o/sNhnEZ9e0BsftN9AhJKuUjKHAHNRPe0grxdAWRVao=";
+   };
+ 
+-  # as now upstream https://github.com/geopython/OWSLib/pull/824
+   postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace 'pyproj ' 'pyproj #'
++    substituteInPlace tox.ini \
++      --replace " --doctest-modules --doctest-glob 'tests/**/*.txt' --cov-report term-missing --cov owslib" ""
+   '';
+ 
+-  buildInputs = [ pytest ];
+-  propagatedBuildInputs = [ python-dateutil pyproj pytz requests pyyaml ];
++  propagatedBuildInputs = [
++    pyproj
++    python-dateutil
++    pytz
++    pyyaml
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "owslib"
++  ];
+ 
+-  # 'tests' dir not included in pypy distribution archive.
+-  doCheck = false;
++  preCheck = ''
++    # _pytest.pathlib.ImportPathMismatchError: ('owslib.swe.sensor.sml', '/build/source/build/...
++    export PY_IGNORE_IMPORTMISMATCH=1
++  '';
++
++  disabledTests = [
++    # Tests require network access
++    "test_ows_interfaces_wcs"
++    "test_wfs_110_remotemd"
++    "test_wfs_200_remotemd"
++    "test_wms_130_remotemd"
++    "test_wmts_example_informatievlaanderen"
++  ];
+ 
+   meta = with lib; {
+-    description = "client for Open Geospatial Consortium web service interface standards";
+-    license = licenses.bsd3;
++    description = "Client for Open Geospatial Consortium web service interface standards";
+     homepage = "https://www.osgeo.org/projects/owslib/";
++    changelog = "https://github.com/geopython/OWSLib/blob/${version}/CHANGES.rst";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }
