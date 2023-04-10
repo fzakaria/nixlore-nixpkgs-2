@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resvg: 0.30.0 -> 0.31.0
-Date: Mon, 10 Apr 2023 20:14:49 +0000
-Message-ID: <225543.merged.1681157689@nixpkgs.nixlore.dev>
-In-Reply-To: <225543@nixpkgs.nixlore.dev>
-References: <225543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvmtool: unstable-2022-06-09 -> unstable-2023-04-06
+Date: Mon, 10 Apr 2023 20:21:11 +0000
+Message-ID: <225450.c1502271419@nixpkgs.nixlore.dev>
+In-Reply-To: <225450@nixpkgs.nixlore.dev>
+References: <225450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225543
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225450#issuecomment-1502271419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa267b19685e287db4e40279a3a08ef7f9db8f6c.
+I did a quick formatting fix up in #225637 which I couldn't push into this PR because the tick box was not on. Otherwise LGTM.
