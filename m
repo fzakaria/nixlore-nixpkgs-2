@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] discord: 0.0.25 -> 0.0.26
-Date: Mon, 10 Apr 2023 17:38:36 +0000
-Message-ID: <225599.merged.1681148316@nixpkgs.nixlore.dev>
-In-Reply-To: <225599@nixpkgs.nixlore.dev>
-References: <225599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.transmission-rpc: 4.1.4 -> 4.2.0
+Date: Mon, 10 Apr 2023 17:39:03 +0000
+Message-ID: <225603.c1502100326@nixpkgs.nixlore.dev>
+In-Reply-To: <225603@nixpkgs.nixlore.dev>
+References: <225603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225599
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225603#issuecomment-1502100326
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e701056335dce9663caaecf0df4fb0a4cfb54c67.
+Result of `nixpkgs-review pr 225603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.transmission
+- python310Packages.transmission-rpc
+- python311Packages.transmission-rpc
