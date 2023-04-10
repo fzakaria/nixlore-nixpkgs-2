@@ -1,40 +1,74 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipboard-jh: 0.3.2 -> 0.6.0
-Date: Mon, 10 Apr 2023 21:47:54 +0000
-Message-ID: <225642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipboard-jh: 0.3.2 -> 0.6.0
+Date: Mon, 10 Apr 2023 21:47:55 +0000
+Message-ID: <225642.patch.eb374d7bae42@nixpkgs.nixlore.dev>
+In-Reply-To: <225642@nixpkgs.nixlore.dev>
+References: <225642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225642/commits/eb374d7bae42d185422d7f4bbcd4ed0a5f048e10
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #224638.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225642
-base-commit: 49f40c090c6c51071fe066bba3ad465256ee920b
+ pkgs/tools/misc/clipboard-jh/default.nix | 11 +++++++++--
+ pkgs/top-level/all-packages.nix          |  4 +++-
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/clipboard-jh/default.nix b/pkgs/tools/misc/clipboard-jh/default.nix
+index a22043ae84fa..177c0b7a67f3 100644
+--- a/pkgs/tools/misc/clipboard-jh/default.nix
++++ b/pkgs/tools/misc/clipboard-jh/default.nix
+@@ -7,19 +7,24 @@
+ , wayland-protocols
+ , wayland
+ , xorg
++, darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clipboard-jh";
+-  version = "0.3.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Slackadays";
+     repo = "clipboard";
+     rev = version;
+-    sha256 = "sha256-xdogl2WDuQXeLFuBY1u7PSpaoVI9HKScOdxHZ3+whIg=";
++    hash = "sha256-o3yCWAy7hlFKAFW3tVRG+hL0SRWlNY4hvnhUoDK8GkI=";
+   };
+ 
++  postPatch = ''
++    sed -i "/CMAKE_OSX_ARCHITECTURES/d" CMakeLists.txt
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -30,6 +35,8 @@ stdenv.mkDerivation rec {
+     wayland-protocols
+     wayland
+     xorg.libX11
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
+   ];
+ 
+   cmakeFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6abbd13ebc77..06d904336902 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13831,7 +13831,9 @@ with pkgs;
+ 
+   clipnotify = callPackage ../tools/misc/clipnotify { };
+ 
+-  clipboard-jh = callPackage ../tools/misc/clipboard-jh { };
++  clipboard-jh = callPackage ../tools/misc/clipboard-jh {
++    stdenv = if stdenv.isDarwin then llvmPackages_15.stdenv else stdenv;
++  };
+ 
+   clipbuzz = callPackage ../tools/misc/clipbuzz { };
+ 
