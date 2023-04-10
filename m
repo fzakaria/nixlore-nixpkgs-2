@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "puppe" <puppe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-kwin-decoration: unstable-2022-01-19 -> unstable-2023-01-15
-Date: Mon, 10 Apr 2023 06:44:42 +0000
-Message-ID: <225268.merged.1681109082@nixpkgs.nixlore.dev>
-In-Reply-To: <225268@nixpkgs.nixlore.dev>
-References: <225268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yggdrasil: fix yggdrasil local peering test
+Date: Mon, 10 Apr 2023 06:45:23 +0000
+Message-ID: <225225.c1501463658@nixpkgs.nixlore.dev>
+In-Reply-To: <225225@nixpkgs.nixlore.dev>
+References: <225225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225268
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225225#issuecomment-1501463658
+X-GitHub-Login: puppe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27deabf322388758fa95f4d42442ec94474dfe9a.
+cc @marius851000 @RaitoBezarius
+
+(Because I don‘t know if Github notifies you when an issue you are subscribed to merely gets mentioned.)
