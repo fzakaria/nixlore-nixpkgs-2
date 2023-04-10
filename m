@@ -1,38 +1,36 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch: repair for darwin
-Date: Mon, 10 Apr 2023 22:17:15 +0000
-Message-ID: <225646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch: repair for darwin
+Date: Mon, 10 Apr 2023 22:17:16 +0000
+Message-ID: <225646.patch.0da597302cd1@nixpkgs.nixlore.dev>
+In-Reply-To: <225646@nixpkgs.nixlore.dev>
+References: <225646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225646/commits/0da597302cd18b88e9f6f8242a2c9dc6fa9891a5
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225646
-base-commit: 61509ee70fe545babdd1e863cc0e724e0acf05c4
+ pkgs/development/python-modules/torch/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index d9cf4e5760d8..576e6b1bfac9 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -182,6 +182,13 @@ in buildPythonPackage rec {
+     substituteInPlace cmake/public/LoadHIP.cmake \
+       --replace "set(ROCM_PATH \$ENV{ROCM_PATH})" \
+         "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitString "." hip.version))})"
++  ''
++  # error: no member named 'aligned_alloc' in the global namespace; did you mean simply 'aligned_alloc'
++  # This lib overrided aligned_alloc hence the error message. Tltr: his function is linkable but not in header.
++  + lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0") ''
++    substituteInPlace third_party/pocketfft/pocketfft_hdronly.h --replace '#if __cplusplus >= 201703L
++    inline void *aligned_alloc(size_t align, size_t size)' '#if __cplusplus >= 201703L && 0
++    inline void *aligned_alloc(size_t align, size_t size)'
+   '';
+ 
+   preConfigure = lib.optionalString cudaSupport ''
