@@ -1,19 +1,27 @@
-From: "john-shaffer" <john-shaffer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srvc: 0.15.0 -> 0.17.0
-Date: Mon, 10 Apr 2023 18:07:41 +0000
-Message-ID: <225434.r1377913114@nixpkgs.nixlore.dev>
-In-Reply-To: <225434@nixpkgs.nixlore.dev>
-References: <225434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pufferpanel: init
+Date: Mon, 10 Apr 2023 18:07:59 +0000
+Message-ID: <225274.rc1161951357@nixpkgs.nixlore.dev>
+In-Reply-To: <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
+References: <225274@nixpkgs.nixlore.dev> <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225434#pullrequestreview-1377913114
-X-GitHub-Login: john-shaffer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225274#discussion_r1161951357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/pufferpanel.nix b/nixos/modules/services/misc/pufferpanel.nix
+> @@ -0,0 +1,401 @@
+> [...]
+> +      path = cfg.extraPackages;
+> +      environment = cfg.environment // compatEnv // options;
+> +
+> +      script = ''
+> +        ${lib.concatLines (lib.mapAttrsToList (name: _: ''
+> +          read -r ${name} <"$CREDENTIALS_DIRECTORY"/${name}
+> +          export ${name}
+> +        '') secrets)}
 
-Tested on x86_64-linux. Everything works great.
-
-Reviewed-by: john-shaffer <john-shaffer@users.noreply.github.com>
+Why not use systemd's environment and EnvironmentFile?
