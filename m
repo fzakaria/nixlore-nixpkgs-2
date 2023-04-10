@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.advantage-air: 0.4.2 -> 0.4.4
-Date: Mon, 10 Apr 2023 17:21:52 +0000
-Message-ID: <225604.patch.7c24233a0c0f@nixpkgs.nixlore.dev>
-In-Reply-To: <225604@nixpkgs.nixlore.dev>
-References: <225604@nixpkgs.nixlore.dev>
+Subject: plasma on wayland: legacy X11 apps fail to autostart due to missing X11 server but start flawlessly after plasma gets initialized
+Date: Mon, 10 Apr 2023 17:23:25 +0000
+Message-ID: <225605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225604/commits/7c24233a0c0fcee949a2298a75ca1d40eea032d4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225605
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/advantage-air/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sometimes all the legacy X11 apps from my `.desktop` files in the XDG autostart directory fail to start when I log into a plasma wayland session due to missing X11 server:
 
-diff --git a/pkgs/development/python-modules/advantage-air/default.nix b/pkgs/development/python-modules/advantage-air/default.nix
-index 205ea0c0e7f8..ffe66565dc2c 100644
---- a/pkgs/development/python-modules/advantage-air/default.nix
-+++ b/pkgs/development/python-modules/advantage-air/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "advantage-air";
--  version = "0.4.2";
-+  version = "0.4.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "advantage_air";
-     inherit version;
--    hash = "sha256-3t6ujBmhDVghnDSmJWb/7CHKNsvr4QFsfIqd4p8BHlA=";
-+    hash = "sha256-4rRR9IxzH5EiYfWzWYeyCwoLB2LetBVyH7L3nkvp+gA=";
-   };
- 
-   propagatedBuildInputs = [
+```
+Apr 10 18:19:18 pavel-nix systemd[3812]: app-skypeforlinux@autostart.service: Failed with result 'core-dump'.
+Apr 10 18:19:18 pavel-nix element-desktop[152129]: [152129:0410/181918.273372:ERROR:ozone_platform_x11.cc(239)] Missing X server or $DISPLAY
+Apr 10 18:19:18 pavel-nix element-desktop[152129]: [152129:0410/181918.273423:ERROR:env.cc(255)] The platform failed to initialize.  Exiting.
+Apr 10 18:19:18 pavel-nix element-desktop[152129]: The futex facility returned an unexpected error code.
+Apr 10 18:19:18 pavel-nix systemd-coredump[152385]: [🡕] Process 152129 (.electron-wrapp) of user 1000 dumped core.
+```
+
+Though I can flawlessly launch them manually.
+
+Probably either `DISPLAY` environment variable isn't being initialized or there is some kind of a race condition/missing dependency.
+
+Usually everything works well after reboot but doesn't work after I log out of the session and log in back, so I'm inclined to think that that's a race condition.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.23, NixOS, 23.05 (Stoat)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-21.11pre333218.263ef4cc414, home-manager"`
+ - channels(pavel): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225605
