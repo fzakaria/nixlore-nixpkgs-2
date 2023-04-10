@@ -1,19 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "forgondolin" <forgondolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hase: init at unstable-2020-10-06
-Date: Mon, 10 Apr 2023 01:39:24 +0000
-Message-ID: <220664.r1376993424@nixpkgs.nixlore.dev>
-In-Reply-To: <220664@nixpkgs.nixlore.dev>
-References: <220664@nixpkgs.nixlore.dev>
+Subject: Re: cardinal: Communication error with the JACK server
+Date: Mon, 10 Apr 2023 03:27:20 +0000
+Message-ID: <220890.c1501346481@nixpkgs.nixlore.dev>
+In-Reply-To: <220890@nixpkgs.nixlore.dev>
+References: <220890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220664#pullrequestreview-1376993424
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-1501346481
+X-GitHub-Login: forgondolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Even using the 22.11 version I still get the same error:
+Failed to load JACK DLL, reason:
+libjack.so.0: cannot open shared object file: No such file or directory
+Failed to create the JACK client, reason was:
+Communication error with the JACK server.
 
-Besides LGTM
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Weird.. maybe I should stick with VCV
