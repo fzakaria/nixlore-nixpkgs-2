@@ -1,17 +1,27 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmtool: unstable-2022-06-09 -> unstable-2023-04-06
-Date: Mon, 10 Apr 2023 20:22:49 +0000
-Message-ID: <225637.r1378084355@nixpkgs.nixlore.dev>
-In-Reply-To: <225637@nixpkgs.nixlore.dev>
-References: <225637@nixpkgs.nixlore.dev>
+Subject: Re: nextDNS activate
+Date: Mon, 10 Apr 2023 20:25:08 +0000
+Message-ID: <225634.c1502277124@nixpkgs.nixlore.dev>
+In-Reply-To: <225634@nixpkgs.nixlore.dev>
+References: <225634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225637#pullrequestreview-1378084355
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225634#issuecomment-1502277124
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For the sake of completeness, I just run the command via systemd at boot.
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+```console
+systemd.services.nextdns-activate = {
+    script = ''
+      /run/current-system/sw/bin/nextdns activate
+    '';
+    after = [ "nextdns.service" ];
+    wantedBy = [ "multi-user.target" ];
+  };
+```
+
+It has solved the issue for me (so far).
