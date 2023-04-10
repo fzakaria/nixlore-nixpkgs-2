@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: 7.0.2 -> 7.0.3
-Date: Mon, 10 Apr 2023 12:57:56 +0000
-Message-ID: <223293.c1501783309@nixpkgs.nixlore.dev>
-In-Reply-To: <223293@nixpkgs.nixlore.dev>
-References: <223293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanovna-saver: 0.5.4 -> 0.6.0
+Date: Mon, 10 Apr 2023 15:28:33 +0000
+Message-ID: <223068.c1501956605@nixpkgs.nixlore.dev>
+In-Reply-To: <223068@nixpkgs.nixlore.dev>
+References: <223068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223293#issuecomment-1501783309
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223068#issuecomment-1501956605
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, much appreciated! 👍
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/898
