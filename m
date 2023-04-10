@@ -1,40 +1,76 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.espeak-phonemizer: 1.1.0 -> 1.2.0
-Date: Mon, 10 Apr 2023 01:14:12 +0000
-Message-ID: <225528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.espeak-phonemizer: 1.1.0 -> 1.2.0
+Date: Mon, 10 Apr 2023 01:14:13 +0000
+Message-ID: <225528.patch.55d00b7d20f5@nixpkgs.nixlore.dev>
+In-Reply-To: <225528@nixpkgs.nixlore.dev>
+References: <225528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225528/commits/55d00b7d20f5ad644d6afd7eb8f6359e4ccc5b7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/rhasspy/espeak-phonemizer/releases/tag/v1.2.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225528
-base-commit: 619ca2064f709582ef4710be2c18433241adfdd0
+ .../python-modules/espeak-phonemizer/cdll.patch           | 8 ++------
+ .../python-modules/espeak-phonemizer/default.nix          | 6 ++----
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/espeak-phonemizer/cdll.patch b/pkgs/development/python-modules/espeak-phonemizer/cdll.patch
+index 3ce5df122d50..48207c3f95d0 100644
+--- a/pkgs/development/python-modules/espeak-phonemizer/cdll.patch
++++ b/pkgs/development/python-modules/espeak-phonemizer/cdll.patch
+@@ -1,15 +1,11 @@
+ diff --git a/espeak_phonemizer/__init__.py b/espeak_phonemizer/__init__.py
+-index a09472e..730a7f9 100644
++index 44cd943..adeaeba 100644
+ --- a/espeak_phonemizer/__init__.py
+ +++ b/espeak_phonemizer/__init__.py
+-@@ -163,14 +163,10 @@ class Phonemizer:
++@@ -150,11 +150,7 @@ class Phonemizer:
+              # Already initialized
+              return
+  
+--        self.libc = ctypes.cdll.LoadLibrary("libc.so.6")
+-+        self.libc = ctypes.cdll.LoadLibrary("@libc@")
+-         self.libc.open_memstream.restype = ctypes.POINTER(ctypes.c_char)
+- 
+ -        try:
+ -            self.lib_espeak = ctypes.cdll.LoadLibrary("libespeak-ng.so")
+ -        except OSError:
+diff --git a/pkgs/development/python-modules/espeak-phonemizer/default.nix b/pkgs/development/python-modules/espeak-phonemizer/default.nix
+index d8c5ba1bb644..2398f421e0da 100644
+--- a/pkgs/development/python-modules/espeak-phonemizer/default.nix
++++ b/pkgs/development/python-modules/espeak-phonemizer/default.nix
+@@ -2,27 +2,25 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , substituteAll
+-, glibc
+ , espeak-ng
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "espeak-phonemizer";
+-  version = "1.1.0";
++  version = "1.2.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "espeak-phonemizer";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qnJtS5iIARdg+umolzLHT3/nLon9syjxfTnMWHOmYPU=";
++    hash = "sha256-FiajWpxSDRxTiCj8xGHea4e0voqOvaX6oQYB72FkVbw=";
+   };
+ 
+   patches = [
+     (substituteAll {
+       src = ./cdll.patch;
+-      libc = "${lib.getLib glibc}/lib/libc.so.6";
+       libespeak_ng = "${lib.getLib espeak-ng}/lib/libespeak-ng.so";
+     })
+   ];
