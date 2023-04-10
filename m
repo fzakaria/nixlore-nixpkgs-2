@@ -1,49 +1,418 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perl: fix modules for compatibility with miniperl
-Date: Mon, 10 Apr 2023 20:37:56 +0000
-Message-ID: <225640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perl.mini: fix modules for compatibility with miniperl
+Date: Mon, 10 Apr 2023 20:37:57 +0000
+Message-ID: <225640.patch.d75e20c15c5d@nixpkgs.nixlore.dev>
+In-Reply-To: <225640@nixpkgs.nixlore.dev>
+References: <225640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225640/commits/d75e20c15c5d8a416d2bc062b1371493e0f09de9
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When perl modules are cross-compiled, miniperl is used which do not allow dynamic loading.
-This PR adds compatibitly for miniperl to following modules:
+Added compatibility for
 
 - CPAN::Meta
 - JSON::PP
 - Data::Dumper
-
-Additionally, this PR fixes #66741, the cross compilation for Perl module ModuleBuild. Following command will succeed:
-```sh
-nix-build -A pkgsCross.aarch64-multiplatform.perlPackages.ModuleBuild
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225640
-base-commit: 394e69c18634c6b5e06f11bae4d6415d130ece01
+ .../interpreters/perl/MakeMaker-cross.patch   |  17 -
+ .../development/interpreters/perl/cross.patch | 349 ++++++++++++++++++
+ .../interpreters/perl/intepreter.nix          |   2 +-
+ 3 files changed, 350 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/perl/MakeMaker-cross.patch
+ create mode 100644 pkgs/development/interpreters/perl/cross.patch
+
+diff --git a/pkgs/development/interpreters/perl/MakeMaker-cross.patch b/pkgs/development/interpreters/perl/MakeMaker-cross.patch
+deleted file mode 100644
+index 40626c51f9bd..000000000000
+--- a/pkgs/development/interpreters/perl/MakeMaker-cross.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff -Naur a/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm b/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm
+---- a/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm	2017-06-30 17:03:20.000000000 -0400
+-+++ b/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm	2018-02-28 10:06:37.031237946 -0500
+-@@ -1267,7 +1267,12 @@
+-     my $value = shift;
+-     return $value if $UNDER_CORE;
+-     my $tvalue = '';
+--    require B;
+-+    eval {
+-+        require B;
+-+    };
+-+    if ($@) {
+-+        return $tvalue;
+-+    }
+-     my $sv = B::svref_2object(\$value);
+-     my $magic = ref($sv) eq 'B::PVMG' ? $sv->MAGIC : undef;
+-     while ( $magic ) {
+diff --git a/pkgs/development/interpreters/perl/cross.patch b/pkgs/development/interpreters/perl/cross.patch
+new file mode 100644
+index 000000000000..b94e61b50886
+--- /dev/null
++++ b/pkgs/development/interpreters/perl/cross.patch
+@@ -0,0 +1,349 @@
++From af2b98bae98f95845f758e7b0b7b01e29c53adbc Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Christian=20K=C3=B6gler?= <ck3d@gmx.de>
++Date: Mon, 10 Apr 2023 22:12:24 +0200
++Subject: [PATCH] miniperl compatible modules
++
++CPAN::Meta
++ExtUtils::MakeMaker
++JSON::PP
++Data::Dumper
++---
++ .../lib/CPAN/Meta/Requirements.pm             | 16 +----
++ cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm     | 61 ++++++-------------
++ cpan/CPAN-Meta/lib/CPAN/Meta/Merge.pm         |  3 +-
++ cpan/CPAN-Meta/lib/CPAN/Meta/Prereqs.pm       |  9 ++-
++ .../lib/ExtUtils/MakeMaker.pm                 | 16 +----
++ cpan/JSON-PP/lib/JSON/PP.pm                   | 57 ++---------------
++ dist/Data-Dumper/Dumper.pm                    | 11 ++--
++ 7 files changed, 37 insertions(+), 136 deletions(-)
++
++diff --git a/cpan/CPAN-Meta-Requirements/lib/CPAN/Meta/Requirements.pm b/cpan/CPAN-Meta-Requirements/lib/CPAN/Meta/Requirements.pm
++index b0e83b0d2d..dab4907704 100644
++--- a/cpan/CPAN-Meta-Requirements/lib/CPAN/Meta/Requirements.pm
+++++ b/cpan/CPAN-Meta-Requirements/lib/CPAN/Meta/Requirements.pm
++@@ -86,21 +86,7 @@ sub new {
++ # from version::vpp
++ sub _find_magic_vstring {
++   my $value = shift;
++-  my $tvalue = '';
++-  require B;
++-  my $sv = B::svref_2object(\$value);
++-  my $magic = ref($sv) eq 'B::PVMG' ? $sv->MAGIC : undef;
++-  while ( $magic ) {
++-    if ( $magic->TYPE eq 'V' ) {
++-      $tvalue = $magic->PTR;
++-      $tvalue =~ s/^v?(.+)$/v$1/;
++-      last;
++-    }
++-    else {
++-      $magic = $magic->MOREMAGIC;
++-    }
++-  }
++-  return $tvalue;
+++  return version::->parse($value)->stringify;
++ }
++ 
++ # safe if given an unblessed reference
++diff --git a/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm b/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
++index 746abd63bc..c55d7cd2d0 100644
++--- a/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
+++++ b/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
++@@ -1,6 +1,7 @@
++ use 5.008001; # sane UTF-8 support
++ use strict;
++ use warnings;
+++no warnings 'experimental::builtin';
++ package CPAN::Meta::YAML; # git description: v1.68-2-gcc5324e
++ # XXX-INGY is 5.8.1 too old/broken for utf8?
++ # XXX-XDG Lancaster consensus was that it was sufficient until
++@@ -650,27 +651,29 @@ sub _dump_string {
++     join '', map { "$_\n" } @lines;
++ }
++ 
++-sub _has_internal_string_value {
+++# taken from cpan/JSON-PP/lib/JSON/PP.pm
+++sub _looks_like_number {
++     my $value = shift;
++-    my $b_obj = B::svref_2object(\$value);  # for round trip problem
++-    return $b_obj->FLAGS & B::SVf_POK();
+++    no warnings 'numeric';
+++    # if the utf8 flag is on, it almost certainly started as a string
+++    return if utf8::is_utf8($value);
+++    # detect numbers
+++    # string & "" -> ""
+++    # number & "" -> 0 (with warning)
+++    # nan and inf can detect as numbers, so check with * 0
+++    return unless length((my $dummy = "") & $value);
+++    return unless 0 + $value eq $value;
+++    return 1 if $value * 0 == 0;
+++    return -1; # inf/nan
++ }
++ 
++ sub _dump_scalar {
++     my $string = $_[1];
++     my $is_key = $_[2];
++-    # Check this before checking length or it winds up looking like a string!
++-    my $has_string_flag = _has_internal_string_value($string);
++     return '~'  unless defined $string;
++     return "''" unless length  $string;
++-    if (Scalar::Util::looks_like_number($string)) {
++-        # keys and values that have been used as strings get quoted
++-        if ( $is_key || $has_string_flag ) {
++-            return qq['$string'];
++-        }
++-        else {
++-            return $string;
++-        }
+++    if (_looks_like_number($string)) {
+++        return qq['$string'];
++     }
++     if ( $string =~ /[\x00-\x09\x0b-\x0d\x0e-\x1f\x7f-\x9f\'\n]/ ) {
++         $string =~ s/\\/\\\\/g;
++@@ -800,9 +803,6 @@ sub errstr {
++ # Helper functions. Possibly not needed.
++ 
++ 
++-# Use to detect nv or iv
++-use B;
++-
++ # XXX-INGY Is flock CPAN::Meta::YAML's responsibility?
++ # Some platforms can't flock :-(
++ # XXX-XDG I think it is.  When reading and writing files, we ought
++@@ -822,35 +822,8 @@ sub _can_flock {
++     }
++ }
++ 
++-
++-# XXX-INGY Is this core in 5.8.1? Can we remove this?
++-# XXX-XDG Scalar::Util 1.18 didn't land until 5.8.8, so we need this
++-#####################################################################
++-# Use Scalar::Util if possible, otherwise emulate it
++-
++-use Scalar::Util ();
++ BEGIN {
++-    local $@;
++-    if ( eval { Scalar::Util->VERSION(1.18); } ) {
++-        *refaddr = *Scalar::Util::refaddr;
++-    }
++-    else {
++-        eval <<'END_PERL';
++-# Scalar::Util failed to load or too old
++-sub refaddr {
++-    my $pkg = ref($_[0]) or return undef;
++-    if ( !! UNIVERSAL::can($_[0], 'can') ) {
++-        bless $_[0], 'Scalar::Util::Fake';
++-    } else {
++-        $pkg = undef;
++-    }
++-    "$_[0]" =~ /0x(\w+)/;
++-    my $i = do { no warnings 'portable'; hex $1 };
++-    bless $_[0], $pkg if defined $pkg;
++-    $i;
++-}
++-END_PERL
++-    }
+++    *refaddr = *builtin::refaddr;
++ }
++ 
++ delete $CPAN::Meta::YAML::{refaddr};
++diff --git a/cpan/CPAN-Meta/lib/CPAN/Meta/Merge.pm b/cpan/CPAN-Meta/lib/CPAN/Meta/Merge.pm
++index 3604eae402..991f69d275 100644
++--- a/cpan/CPAN-Meta/lib/CPAN/Meta/Merge.pm
+++++ b/cpan/CPAN-Meta/lib/CPAN/Meta/Merge.pm
++@@ -1,12 +1,13 @@
++ use strict;
++ use warnings;
+++no warnings 'experimental::builtin';
++ 
++ package CPAN::Meta::Merge;
++ 
++ our $VERSION = '2.150010';
++ 
++ use Carp qw/croak/;
++-use Scalar::Util qw/blessed/;
+++use builtin qw/blessed/;
++ use CPAN::Meta::Converter 2.141170;
++ 
++ sub _is_identical {
++diff --git a/cpan/CPAN-Meta/lib/CPAN/Meta/Prereqs.pm b/cpan/CPAN-Meta/lib/CPAN/Meta/Prereqs.pm
++index d4e93fd8a5..809da68d02 100644
++--- a/cpan/CPAN-Meta/lib/CPAN/Meta/Prereqs.pm
+++++ b/cpan/CPAN-Meta/lib/CPAN/Meta/Prereqs.pm
++@@ -1,6 +1,7 @@
++ use 5.006;
++ use strict;
++ use warnings;
+++no warnings 'experimental::builtin';
++ package CPAN::Meta::Prereqs;
++ 
++ our $VERSION = '2.150010';
++@@ -14,7 +15,6 @@ our $VERSION = '2.150010';
++ #pod =cut
++ 
++ use Carp qw(confess);
++-use Scalar::Util qw(blessed);
++ use CPAN::Meta::Requirements 2.121;
++ 
++ #pod =method new
++@@ -168,7 +168,12 @@ sub types_in {
++ sub with_merged_prereqs {
++   my ($self, $other) = @_;
++ 
++-  my @other = blessed($other) ? $other : @$other;
+++  eval 'require Scalar::Util';
+++  my @other = unless($@){
+++    Scalar::Util::blessed($other) ? $other : @$other;
+++  }else{
+++    builtin::blessed($other) ? $other : @$other;
+++  }
++ 
++   my @prereq_objs = ($self, @other);
++ 
++diff --git a/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm b/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm
++index 8ee3ca8e2c..9b100a9306 100644
++--- a/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm
+++++ b/cpan/ExtUtils-MakeMaker/lib/ExtUtils/MakeMaker.pm
++@@ -1334,21 +1334,7 @@ sub neatvalue {
++ sub _find_magic_vstring {
++     my $value = shift;
++     return $value if $UNDER_CORE;
++-    my $tvalue = '';
++-    require B;
++-    my $sv = B::svref_2object(\$value);
++-    my $magic = ref($sv) eq 'B::PVMG' ? $sv->MAGIC : undef;
++-    while ( $magic ) {
++-        if ( $magic->TYPE eq 'V' ) {
++-            $tvalue = $magic->PTR;
++-            $tvalue =~ s/^v?(.+)$/v$1/;
++-            last;
++-        }
++-        else {
++-            $magic = $magic->MOREMAGIC;
++-        }
++-    }
++-    return $tvalue;
+++    return version::->parse($value)->stringify;
++ }
++ 
++ sub selfdocument {
++diff --git a/cpan/JSON-PP/lib/JSON/PP.pm b/cpan/JSON-PP/lib/JSON/PP.pm
++index ff23fc7c0f..47b4ade4d5 100644
++--- a/cpan/JSON-PP/lib/JSON/PP.pm
+++++ b/cpan/JSON-PP/lib/JSON/PP.pm
++@@ -4,6 +4,7 @@ package JSON::PP;
++ 
++ use 5.005;
++ use strict;
+++no warnings 'experimental::builtin';
++ 
++ use Exporter ();
++ BEGIN { @JSON::PP::ISA = ('Exporter') }
++@@ -1432,59 +1433,9 @@ BEGIN {
++ #
++ 
++ BEGIN {
++-    eval 'require Scalar::Util';
++-    unless($@){
++-        *JSON::PP::blessed = \&Scalar::Util::blessed;
++-        *JSON::PP::reftype = \&Scalar::Util::reftype;
++-        *JSON::PP::refaddr = \&Scalar::Util::refaddr;
++-    }
++-    else{ # This code is from Scalar::Util.
++-        # warn $@;
++-        eval 'sub UNIVERSAL::a_sub_not_likely_to_be_here { ref($_[0]) }';
++-        *JSON::PP::blessed = sub {
++-            local($@, $SIG{__DIE__}, $SIG{__WARN__});
++-            ref($_[0]) ? eval { $_[0]->a_sub_not_likely_to_be_here } : undef;
++-        };
++-        require B;
++-        my %tmap = qw(
++-            B::NULL   SCALAR
++-            B::HV     HASH
++-            B::AV     ARRAY
++-            B::CV     CODE
++-            B::IO     IO
++-            B::GV     GLOB
++-            B::REGEXP REGEXP
++-        );
++-        *JSON::PP::reftype = sub {
++-            my $r = shift;
++-
++-            return undef unless length(ref($r));
++-
++-            my $t = ref(B::svref_2object($r));
++-
++-            return
++-                exists $tmap{$t} ? $tmap{$t}
++-              : length(ref($$r)) ? 'REF'
++-              :                    'SCALAR';
++-        };
++-        *JSON::PP::refaddr = sub {
++-          return undef unless length(ref($_[0]));
++-
++-          my $addr;
++-          if(defined(my $pkg = blessed($_[0]))) {
++-            $addr .= bless $_[0], 'Scalar::Util::Fake';
++-            bless $_[0], $pkg;
++-          }
++-          else {
++-            $addr .= $_[0]
++-          }
++-
++-          $addr =~ /0x(\w+)/;
++-          local $^W;
++-          #no warnings 'portable';
++-          hex($1);
++-        }
++-    }
+++    *JSON::PP::blessed = \&builtin::blessed;
+++    *JSON::PP::reftype = \&builtin::reftype;
+++    *JSON::PP::refaddr = \&builtin::refaddr;
++ }
++ 
++ 
++diff --git a/dist/Data-Dumper/Dumper.pm b/dist/Data-Dumper/Dumper.pm
++index ba61ffed16..5701db30fd 100644
++--- a/dist/Data-Dumper/Dumper.pm
+++++ b/dist/Data-Dumper/Dumper.pm
++@@ -11,6 +11,7 @@ package Data::Dumper;
++ 
++ use strict;
++ use warnings;
+++no warnings 'experimental::builtin';
++ 
++ #$| = 1;
++ 
++@@ -124,8 +125,7 @@ sub new {
++ # Packed numeric addresses take less memory. Plus pack is faster than sprintf
++ 
++ sub format_refaddr {
++-    require Scalar::Util;
++-    pack "J", Scalar::Util::refaddr(shift);
+++    pack "J", builtin::refaddr(shift);
++ };
++ 
++ #
++@@ -281,9 +281,8 @@ sub _dump {
++       warn "WARNING(Freezer method call failed): $@" if $@;
++     }
++ 
++-    require Scalar::Util;
++-    my $realpack = Scalar::Util::blessed($val);
++-    my $realtype = $realpack ? Scalar::Util::reftype($val) : ref $val;
+++    my $realpack = builtin::blessed($val);
+++    my $realtype = $realpack ? builtin::reftype($val) : ref $val;
++     $id = format_refaddr($val);
++ 
++     # Note: By this point $name is always defined and of non-zero length.
++@@ -569,7 +568,7 @@ sub _dump {
++     # here generates a different result. So there are actually "three" different
++     # implementations of Data::Dumper (kind of sort of) but we only test two.
++     elsif (!defined &_vstring
++-       and ref $ref eq 'VSTRING' || eval{Scalar::Util::isvstring($val)}) {
+++       and ref $ref eq 'VSTRING') {
++       $out .= sprintf "v%vd", $val;
++     }
++     # \d here would treat "1\x{660}" as a safe decimal number
++-- 
++2.38.4
++
+diff --git a/pkgs/development/interpreters/perl/intepreter.nix b/pkgs/development/interpreters/perl/intepreter.nix
+index 70a0914b70a9..4059408f7017 100644
+--- a/pkgs/development/interpreters/perl/intepreter.nix
++++ b/pkgs/development/interpreters/perl/intepreter.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (rec {
+     ]
+     ++ lib.optional stdenv.isSunOS ./ld-shared.patch
+     ++ lib.optionals stdenv.isDarwin [ ./cpp-precomp.patch ./sw_vers.patch ]
+-    ++ lib.optional crossCompiling ./MakeMaker-cross.patch;
++    ++ lib.optional crossCompiling ./cross.patch;
+ 
+   # This is not done for native builds because pwd may need to come from
+   # bootstrap tools when building bootstrap perl.
