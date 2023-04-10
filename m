@@ -1,15 +1,22 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdf5: fix dev output, remove refs to /build from compiler wrappers
-Date: Mon, 10 Apr 2023 11:04:37 +0000
-Message-ID: <221477.c1501683866@nixpkgs.nixlore.dev>
-In-Reply-To: <221477@nixpkgs.nixlore.dev>
-References: <221477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.3.0 -> 2.3.2
+Date: Mon, 10 Apr 2023 11:17:27 +0000
+Message-ID: <221245.r1377410881@nixpkgs.nixlore.dev>
+In-Reply-To: <221245@nixpkgs.nixlore.dev>
+References: <221245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221477#issuecomment-1501683866
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221245#pullrequestreview-1377410881
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was told on matrix that if the issue this fixes is only present on staging it should be targeting staging-next, and otherwise staging.
+Approved.
+
+```
+$ nix run github:NixOS/nixpkgs/pull/221245/head#sbcl -- --version
+SBCL 2.3.2.nixos
+```
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>
