@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flatpak: 1.14.2 -> 1.14.4
-Date: Mon, 10 Apr 2023 08:58:42 +0000
-Message-ID: <225487.merged.1681117122@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 08:58:44 +0000
+Message-ID: <225487.c1501574892@nixpkgs.nixlore.dev>
 In-Reply-To: <225487@nixpkgs.nixlore.dev>
 References: <225487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225487#issuecomment-1501574892
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86c01cce8b13b93a66b140faf35bd68b9dacccda.
+Thanks.
