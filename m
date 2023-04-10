@@ -1,32 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] consul: 1.14.3 -> 1.14.4
-Date: Mon, 10 Apr 2023 14:50:19 +0000
-Message-ID: <225581.patch.5dd928dc0b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] consul: 1.14.4 -> 1.14.5
+Date: Mon, 10 Apr 2023 14:50:20 +0000
+Message-ID: <225581.patch.3083f0a4c9e2@nixpkgs.nixlore.dev>
 In-Reply-To: <225581@nixpkgs.nixlore.dev>
 References: <225581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225581/commits/5dd928dc0b476aa45ef06f7f6482f5145e575291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225581/commits/3083f0a4c9e29157bdc8ad2ca50faf4a0a8f1d37
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a1f956291cbfbb0583c9d74a26099d19de52626)
 ---
  pkgs/servers/consul/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index dab2d0ba45ae..cc2fa4be2745 100644
+index cc2fa4be2745..5235f1b2ad3f 100644
 --- a/pkgs/servers/consul/default.nix
 +++ b/pkgs/servers/consul/default.nix
 @@ -2,7 +2,7 @@
  
  buildGoModule rec {
    pname = "consul";
--  version = "1.14.3";
-+  version = "1.14.4";
+-  version = "1.14.4";
++  version = "1.14.5";
    rev = "v${version}";
  
    # Note: Currently only release tags are supported, because they have the Consul UI
@@ -34,8 +33,8 @@ index dab2d0ba45ae..cc2fa4be2745 100644
      owner = "hashicorp";
      repo = pname;
      inherit rev;
--    sha256 = "sha256-zTsFLBd+7G+8HT8EGLSQaMhFfh/7s1tfu2gZtIMbkDs=";
-+    sha256 = "sha256-aPJcb7nIjNIT5Bt/On+KFHHA2bNBO4y7HDFpsjhh8j0=";
+-    sha256 = "sha256-aPJcb7nIjNIT5Bt/On+KFHHA2bNBO4y7HDFpsjhh8j0=";
++    sha256 = "sha256-4TxBlOEe3vxvtV+EU6FmZE8n2QYWYbU7+44A51yqS/g=";
    };
  
    passthru.tests.consul = nixosTests.consul;
@@ -43,8 +42,8 @@ index dab2d0ba45ae..cc2fa4be2745 100644
    # has a split module structure in one repo
    subPackages = ["." "connect/certgen"];
  
--  vendorSha256 = "sha256-tekrveDmUq6qYafRMm7knxp9+FevaDbu4DZusO6KDtA=";
-+  vendorHash = "sha256-g7Pi/wOjClwcuqeHQjhqBtnORArx1G4Znqvfl0bf3V4=";
+-  vendorHash = "sha256-g7Pi/wOjClwcuqeHQjhqBtnORArx1G4Znqvfl0bf3V4=";
++  vendorHash = "sha256-XmRNEbCd9q+iihSy94TzZicQdmmW/iKxXZEO3C5oBX0=";
  
    doCheck = false;
  
