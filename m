@@ -1,37 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch-ppd-files: use `meta` and `passthru` directly
-Date: Mon, 10 Apr 2023 17:27:30 +0000
-Message-ID: <224178.rc1161919200@nixpkgs.nixlore.dev>
-In-Reply-To: <224178.patch.fcbf9c6415e9@nixpkgs.nixlore.dev>
-References: <224178@nixpkgs.nixlore.dev> <224178.patch.fcbf9c6415e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aenum: 3.1.11 -> 3.1.12
+Date: Mon, 10 Apr 2023 17:29:41 +0000
+Message-ID: <224231.merged.1681147781@nixpkgs.nixlore.dev>
+In-Reply-To: <224231@nixpkgs.nixlore.dev>
+References: <224231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224178#discussion_r1161919200
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-ppd-files/default.nix b/pkgs/build-support/setup-hooks/patch-ppd-files/default.nix
-> @@ -4,22 +4,11 @@
-> [...]
-> -)
-> +makeSetupHook {
-> +  name = "patch-ppd-files";
-> +  substitutions.which = lib.attrsets.getBin which;
-> +  substitutions.awkscript = ./patch-ppd-lines.awk;
-> +  passthru.tests.test = callPackage ./test.nix {};
-> +  meta.description = "setup hook to patch executable paths in ppd files";
-> +  meta.maintainers = [ lib.maintainers.yarny ];
-
-```suggestion
-  substitutions = {
-    which = lib.getBin which;
-    awkscript = ./patch-ppd-lines.awk;
-  };
-  passthru.tests.test = callPackage ./test.nix {};
-  meta = {
-    description = "setup hook to patch executable paths in ppd files";
-    maintainers = [ lib.maintainers.yarny ];
-  };
-```
+Merged into master as ba1ffb7a73fe1e1fb9895d76de3c5a9c538185e4.
