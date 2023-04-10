@@ -1,15 +1,27 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: 0.8.0-unstable-2023-12-27 -> 0.9.3-unstable-2024-11-17
-Date: Sun, 09 Apr 2023 15:09:04 +0000
-Message-ID: <202276.c1501150599@nixpkgs.nixlore.dev>
-In-Reply-To: <202276@nixpkgs.nixlore.dev>
-References: <202276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: gotosocial: init at 0.7.0
+Date: Mon, 10 Apr 2023 00:00:53 +0000
+Message-ID: <202110.rc1161357355@nixpkgs.nixlore.dev>
+In-Reply-To: <202110.rc1124052161@nixpkgs.nixlore.dev>
+References: <202110@nixpkgs.nixlore.dev> <202110.rc1124052161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202276#issuecomment-1501150599
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202110#discussion_r1161357355
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test moonraker
+> diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    longDescription = ''
+> +      ActivityPub social network server, written in Golang.
+> +      You can keep in touch with your friends, post, read, and
+> +      share images and articles. All without being tracked or
+> +      advertised to! A light-weight alternative to Mastodon
+> +      and Pleroma, with support for clients!
+> +    '';
+> +    maintainers = with maintainers; [ pbsds ];
+
+Best wishes!
