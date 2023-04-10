@@ -1,46 +1,76 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sslh: fix default config
-Date: Mon, 10 Apr 2023 17:20:57 +0000
-Message-ID: <225602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sslh: fix default config
+Date: Mon, 10 Apr 2023 17:20:58 +0000
+Message-ID: <225602.patch.8e867969391e@nixpkgs.nixlore.dev>
+In-Reply-To: <225602@nixpkgs.nixlore.dev>
+References: <225602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225602/commits/8e867969391e56b1ca2164ede4408a9db8af3b2c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sslh only warns when a config parameter does not exist or has the wrong type so such mistakes can easily go unnoticed
+sslh only warns when a config parameter does not exist or has the wrong
+type so such mistakes can easily go unnoticed
 
 Fixes https://github.com/NixOS/nixpkgs/issues/225454
-
-@VAWVAW please test
-
-@GrahamcOfBorg  test sslh
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225602
-base-commit: 9d702492827b249daec1bc3d5f2aadf676976979
+ nixos/modules/services/networking/sslh.nix | 16 ++++++++--------
+ nixos/tests/sslh.nix                       |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/networking/sslh.nix b/nixos/modules/services/networking/sslh.nix
+index daf2f2f3668e..1b369b8611a3 100644
+--- a/nixos/modules/services/networking/sslh.nix
++++ b/nixos/modules/services/networking/sslh.nix
+@@ -6,12 +6,12 @@ let
+   cfg = config.services.sslh;
+   user = "sslh";
+   configFile = pkgs.writeText "sslh.conf" ''
+-    verbose: ${boolToString cfg.verbose};
++    ${lib.optionalString cfg.verbose "verbose: 1"}
+     foreground: true;
+     inetd: false;
+     numeric: false;
+     transparent: ${boolToString cfg.transparent};
+-    timeout: "${toString cfg.timeout}";
++    timeout: ${toString cfg.timeout};
+ 
+     listen:
+     (
+@@ -27,12 +27,12 @@ let
+   defaultAppendConfig = ''
+     protocols:
+     (
+-      { name: "ssh"; service: "ssh"; host: "localhost"; port: "22"; probe: "builtin"; },
+-      { name: "openvpn"; host: "localhost"; port: "1194"; probe: "builtin"; },
+-      { name: "xmpp"; host: "localhost"; port: "5222"; probe: "builtin"; },
+-      { name: "http"; host: "localhost"; port: "80"; probe: "builtin"; },
+-      { name: "tls"; host: "localhost"; port: "443"; probe: "builtin"; },
+-      { name: "anyprot"; host: "localhost"; port: "443"; probe: "builtin"; }
++      { name: "ssh"; service: "ssh"; host: "localhost"; port: "22"; },
++      { name: "openvpn"; host: "localhost"; port: "1194"; },
++      { name: "xmpp"; host: "localhost"; port: "5222"; },
++      { name: "http"; host: "localhost"; port: "80"; },
++      { name: "tls"; host: "localhost"; port: "443"; },
++      { name: "anyprot"; host: "localhost"; port: "443"; }
+     );
+   '';
+ in
+diff --git a/nixos/tests/sslh.nix b/nixos/tests/sslh.nix
+index 17094606e8e6..964343a708e1 100644
+--- a/nixos/tests/sslh.nix
++++ b/nixos/tests/sslh.nix
+@@ -21,8 +21,8 @@ import ./make-test-python.nix {
+         appendConfig = ''
+           protocols:
+           (
+-            { name: "ssh"; service: "ssh"; host: "localhost"; port: "22"; probe: "builtin"; },
+-            { name: "http"; host: "localhost"; port: "80"; probe: "builtin"; },
++            { name: "ssh"; service: "ssh"; host: "localhost"; port: "22"; },
++            { name: "http"; host: "localhost"; port: "80"; },
+           );
+         '';
+       };
