@@ -1,29 +1,27 @@
 From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aws-sam-cli: 1.53.0 -> 1.78.0
-Date: Mon, 10 Apr 2023 04:15:00 +0000
-Message-ID: <224039.rc1161418198@nixpkgs.nixlore.dev>
-In-Reply-To: <224039.patch.4c909a762623@nixpkgs.nixlore.dev>
-References: <224039@nixpkgs.nixlore.dev> <224039.patch.4c909a762623@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 04:16:32 +0000
+Message-ID: <224039.rc1161418727@nixpkgs.nixlore.dev>
+In-Reply-To: <224039.patch.46d81ea6b632@nixpkgs.nixlore.dev>
+References: <224039@nixpkgs.nixlore.dev> <224039.patch.46d81ea6b632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#discussion_r1161418198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224039#discussion_r1161418727
 X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-> @@ -19,13 +19,13 @@
+> diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+> @@ -37,14 +40,6 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
-> +  version = "0.76.1";
->  
->    src = fetchFromGitHub {
->      owner = "aws-cloudformation";
->      repo = "cfn-python-lint";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-CNB5LrXllGxy99NjCrbjkUXUpJ72U3pUnWqrqkOiCG8=";
-> +    hash = "sha256-CNB5LrXllGxy99NjCrbjkUXUpJ72U3pUnWqrqkOiCG9=";
+> -    # `shutil.get_terminal_size` instead.
+> -    # (https://github.com/pallets/click/pull/2130)
+> -    ./support-click-8-1.patch
+> -    # Werkzeug >= 2.1.0 breaks the `sam local start-lambda` command because
+> -    # aws-sam-cli uses a "WERKZEUG_RUN_MAIN" hack to suppress flask output.
+> -    # (https://github.com/cs01/gdbgui/issues/425)
+> -    ./use_forward_compatible_log_silencing.patch
+>    ];
 
-The diff here is one character: `9` as second last character.
-
-Will need to confirm this, as this unlikely to be the case.
+If these batches aren't used, can we remove the patch files?
