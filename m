@@ -1,31 +1,35 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] xdg-desktop-portal: add myself as maintainer
-Date: Mon, 10 Apr 2023 21:53:43 +0000
-Message-ID: <225643.patch.34b1b539925b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] maintainers: add getchoo
+Date: Mon, 10 Apr 2023 21:53:44 +0000
+Message-ID: <225643.patch.afd746f8b764@nixpkgs.nixlore.dev>
 In-Reply-To: <225643@nixpkgs.nixlore.dev>
 References: <225643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225643/commits/34b1b539925be06968a816a45407baf6a3ee8b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225643/commits/afd746f8b764700a415b049c26a3f6e3b076674f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index e05834a9e792..0493e9dbec5c 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "Desktop integration portals for sandboxed apps";
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ getchoo ];
-     platforms = platforms.linux;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 85f08f1ecc8b..b63a8ef3cae4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5052,6 +5052,12 @@
+     githubId = 10353047;
+     name = "Tobias Happ";
    };
- })
++  getchoo = {
++    email = "getchoo@tuta.io";
++    github = "getchoo";
++    githubId = 48872998;
++    name = "Seth";
++  };
+   gfrascadorio = {
+     email = "gfrascadorio@tutanota.com";
+     github = "gfrascadorio";
