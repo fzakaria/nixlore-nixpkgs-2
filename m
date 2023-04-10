@@ -1,8 +1,8 @@
 From: "yVieta" <yVieta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] flatpak: 1.14.2 -> 1.14.4
-Date: Mon, 10 Apr 2023 12:48:52 +0000
-Message-ID: <225556.closed.1681130932@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 12:50:44 +0000
+Message-ID: <225556.reopened.1681131044@nixpkgs.nixlore.dev>
 In-Reply-To: <225556@nixpkgs.nixlore.dev>
 References: <225556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
