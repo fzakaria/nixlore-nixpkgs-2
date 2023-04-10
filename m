@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ox-rss: init at version 20230129
-Date: Tue, 04 Apr 2023 10:26:11 +0000
-Message-ID: <213419.c1495721336@nixpkgs.nixlore.dev>
-In-Reply-To: <213419@nixpkgs.nixlore.dev>
-References: <213419@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xdg-desktop-portal-termfilechooser
+Date: Mon, 10 Apr 2023 03:58:36 +0000
+Message-ID: <213438.c1501362185@nixpkgs.nixlore.dev>
+In-Reply-To: <213438@nixpkgs.nixlore.dev>
+References: <213438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213419#issuecomment-1495721336
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213438#issuecomment-1501362185
+X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good. I just hadn't seen this pr yet.
+I'm also interested in this. I wonder if modifying the derivation for XDPW would be enough?
