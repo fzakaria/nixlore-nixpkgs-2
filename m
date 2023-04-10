@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pufferpanel: init
-Date: Mon, 10 Apr 2023 18:19:24 +0000
-Message-ID: <225274.rc1161960257@nixpkgs.nixlore.dev>
-In-Reply-To: <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
-References: <225274@nixpkgs.nixlore.dev> <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.41.2 -> 2.0.0-rc.1
+Date: Mon, 10 Apr 2023 18:20:48 +0000
+Message-ID: <225530.c1502146389@nixpkgs.nixlore.dev>
+In-Reply-To: <225530@nixpkgs.nixlore.dev>
+References: <225530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225274#discussion_r1161960257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225530#issuecomment-1502146389
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pufferpanel.nix b/nixos/modules/services/misc/pufferpanel.nix
-> @@ -0,0 +1,401 @@
-> [...]
-> +    '');
-> +
-> +    package = lib.mkPackageOptionMD pkgs "pufferpanel" { };
-> +
-> +    extraGroups = lib.mkOption {
-> +      type = lib.types.listOf lib.types.str;
-> +      default = [ ];
-> +      example = [ "docker" ];
+> I may be wrong, but I understood that RC part was only for azure things, [...]
 
-This is a bad example as it basically grants the service root access.
+First sentence in the [release notes](https://github.com/fluxcd/flux2/releases/tag/v2.0.0-rc.1):
+
+> This is the first release candidate of Flux v2.0 GA :tada:.
+
+A release candidate isn't stable, it's one stage before stable.
+I just tend to call release candidates "pre-release" :sweat_smile:  
+
+Sorry if that's confusing :)
