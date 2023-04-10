@@ -1,55 +1,39 @@
-From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fzf 0.39.0 missing runtime dependency bc
-Date: Mon, 10 Apr 2023 14:48:02 +0000
-Message-ID: <225579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.owslib: disable two failing tests on darwin
+Date: Mon, 10 Apr 2023 14:48:33 +0000
+Message-ID: <225580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225579
-X-GitHub-Login: DanielSiepmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225580
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Installing and using fzf breaks with the following error message:
+###### Description of changes
+Looks like nobody tested this on darwin when enabling the tests for this. Anyone who wants to _fix_ the tests rather than skip them is completely welcome to, but I need this to backport to #225570 so we don't break this for darwin in stable too.
 
-```
-.nix-profile/bin/fzf-tmux: line 183: bc: command not found
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install fzf with tmux integration, I did it via home manager modules
-2. Call fzf with tmux integration within tmux
-
-### Expected behavior
-The tmux pop up appears with history to filter
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@Br1ght0ne @Ma27 @zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.105, NixOS, 23.05 (Stoat), 23.05pre470969.0e19daa510e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos, nixos-hardware, phps"`
- - channels(daniels): `"home-manager, nixpkgs, phps"`
- - nixpkgs: `/home/daniels/.nix-defexpr/channels/nixpkgs`
-```
-
-Looks like this got introduced with https://github.com/NixOS/nixpkgs/pull/224377. The runtime dependency was added with that new version: https://github.com/junegunn/fzf/compare/0.38.0...0.39.0#diff-29747b0804ea04e1d230bd8651260a6b8687374cc1ae4c2d70ec26f05c4f719bR183 Line 183 of file `bin/fzf-tmux` I wasn't able to find a proper URL to link to that line within the diff.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225579
+GitHub: https://github.com/NixOS/nixpkgs/pull/225580
+base-commit: 474a2c55c8772bb2af9273002d54e861b557f356
