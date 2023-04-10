@@ -1,34 +1,40 @@
 From: "Remy D. Farley" <one-d-wide@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/i2pd: add N4CH723HR3R and one-d-wide as maintainers
-Date: Mon, 10 Apr 2023 17:07:35 +0000
-Message-ID: <225601.patch.42ddd277fbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/i2pd: remove static uid and gid allocations
+Date: Mon, 10 Apr 2023 17:07:36 +0000
+Message-ID: <225601.patch.ae8c3e1f75fd@nixpkgs.nixlore.dev>
 In-Reply-To: <225601@nixpkgs.nixlore.dev>
 References: <225601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601/commits/42ddd277fbe4848bc145d539acbc0caa18c9b46c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601/commits/ae8c3e1f75fd5c981c63eae7ecd1ea80198d7bc4
 X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/i2pd.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/misc/ids.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index 8f327c1952ad..611662fbfb96 100644
---- a/nixos/modules/services/networking/i2pd.nix
-+++ b/nixos/modules/services/networking/i2pd.nix
-@@ -548,4 +548,11 @@ in
-         };
-       };
-     };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      N4CH723HR3R
-+      one-d-wide
-+    ];
-+  };
- }
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 30278aa4fc41..a80947a02063 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -194,7 +194,7 @@ in
+       redmine = 147;
+       #seeks = 148; # removed 2020-06-21
+       prosody = 149;
+-      i2pd = 150;
++      # i2pd = 150; # dynamically allocated as of 2026-08-07
+       systemd-coredump = 151;
+       systemd-network = 152;
+       systemd-resolve = 153;
+@@ -534,7 +534,7 @@ in
+       redmine = 147;
+       #seeks = 148; # removed 2020-06-21
+       prosody = 149;
+-      i2pd = 150;
++      # i2pd = 150; # dynamically allocated as of 2026-08-07
+       systemd-network = 152;
+       systemd-resolve = 153;
+       systemd-timesync = 154;
