@@ -1,15 +1,20 @@
-From: "stepech" <stepech@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: Update IDEs
-Date: Mon, 10 Apr 2023 16:13:37 +0000
-Message-ID: <224528.c1502014127@nixpkgs.nixlore.dev>
-In-Reply-To: <224528@nixpkgs.nixlore.dev>
-References: <224528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmake: 3.25.3 -> 3.26.2
+Date: Mon, 10 Apr 2023 16:40:37 +0000
+Message-ID: <224368.c1502040199@nixpkgs.nixlore.dev>
+In-Reply-To: <224368@nixpkgs.nixlore.dev>
+References: <224368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224528#issuecomment-1502014127
-X-GitHub-Login: stepech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224368#issuecomment-1502040199
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what I thought. The update script seems to correctly notice when there is a new update, but it force pushes without applying it. (Like jetbrains Gateway, which is already on 2023.1, but you still have old one in the PR)
+There are not too much people out there that have suitable machines to test Darwin builds.
+This is the main reason people are cautious to commit this PR, I suppose.
+
+Also this tool generates a lot of potential rebuilds, and not everyone has powerful machines to test such rebuilds. (Indeed I believe no one truly has.)
+
+If you are using Discourse to call people, at least add this context (especially the "we need Darwin testers" part), or else this link will only add noise.
