@@ -1,19 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
-Date: Mon, 10 Apr 2023 00:59:22 +0000
-Message-ID: <224626.r1376981474@nixpkgs.nixlore.dev>
-In-Reply-To: <224626@nixpkgs.nixlore.dev>
-References: <224626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
+Date: Mon, 10 Apr 2023 03:27:33 +0000
+Message-ID: <225051.rc1161405594@nixpkgs.nixlore.dev>
+In-Reply-To: <225051.rc1161168683@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev> <225051.rc1161168683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626#pullrequestreview-1376981474
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#discussion_r1161405594
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -1,182 +1,243 @@
+> [...]
+> -, buildFlags ? ""
+> -, buildFlagsArray ? ""
+> -
+> -, ... }@args':
+> -
+> -with builtins;
+> -
+> -assert goPackagePath != "" -> throw "`goPackagePath` is not needed with `buildGoModule`";
 
-LGTM, thanks!
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+It's reasonable to `warn`, but it seems overkill to `throw` on something that wouldn't even affect the build.
