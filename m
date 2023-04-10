@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sqltrie: 0.1.0 -> 0.3.1
-Date: Mon, 10 Apr 2023 19:36:55 +0000
-Message-ID: <225624.c1502225368@nixpkgs.nixlore.dev>
-In-Reply-To: <225624@nixpkgs.nixlore.dev>
-References: <225624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: 1.14.2 -> 1.14.4
+Date: Mon, 10 Apr 2023 19:38:08 +0000
+Message-ID: <225556.rc1162023139@nixpkgs.nixlore.dev>
+In-Reply-To: <225556.patch.b2cfae920766@nixpkgs.nixlore.dev>
+References: <225556@nixpkgs.nixlore.dev> <225556.patch.b2cfae920766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225624#issuecomment-1502225368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225556#discussion_r1162023139
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+> @@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    src = fetchurl {
+>      url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+> -    sha256 = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k="; # Taken from https://github.com/flatpak/flatpak/releases/
+> +    hash = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k=";
 
-  2 packages marked as broken and skipped:
-
-- dvc
-- dvc-with-remotes
-
-  4 packages built:
-
-- python310Packages.dvc-data
-- python310Packages.sqltrie
-- python311Packages.dvc-data
-- python311Packages.sqltrie
+what is this change for exactly?
