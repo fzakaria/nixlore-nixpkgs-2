@@ -1,31 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "heyimnova" <heyimnova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] `__cleanAttrs`: Clean packages that don't expose all internals
-Date: Tue, 04 Apr 2023 23:39:27 +0000
-Message-ID: <217243.rc1157865094@nixpkgs.nixlore.dev>
-In-Reply-To: <217243.patch.56a414180fdd@nixpkgs.nixlore.dev>
-References: <217243@nixpkgs.nixlore.dev> <217243.patch.56a414180fdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revolt-desktop: init at 1.0.6
+Date: Mon, 10 Apr 2023 16:44:52 +0000
+Message-ID: <217352.rc1161885566@nixpkgs.nixlore.dev>
+In-Reply-To: <217352.rc1125666506@nixpkgs.nixlore.dev>
+References: <217352@nixpkgs.nixlore.dev> <217352.rc1125666506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217243#discussion_r1157865094
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217352#discussion_r1161885566
+X-GitHub-Login: heyimnova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -362,6 +364,42 @@ Unless set to `false`, some build systems with good support for parallel buildin
+> diff --git a/pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix b/pkgs/applications/networking/instant-messengers/revolt-desktop/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> + - Users don't have to sift through unnecessary attributes when exploring a package in the `nix repl`.
-> + - Users can confidently use non-standard attributes that a package provides.
-> + - Package authors know which variables are intended for use by the builder. They can change the builder environment with confidence that they don't break consumers of their package.
-> + - It is a little bit more efficient in terms of CPU cycles and memory use.
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +  ];
 > +
-> +##### What to do when warned {#warning-package-attr-impl-detail}
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +If you encounter the warning `The attribute ... of package ... is an implementation detail`, you are invited to help us explicitly support ways in which a package attribute set may used, so that Nixpkgs contributors and users will be aware of your use case.
+> +    mkdir -p $out/bin $out/share/{applications,${pname}}
 
-This could be phrased to be more immediately actionable.
-
-```suggestion
-If you encounter the warning `The attribute ... of package ... is an implementation detail`, please make Nixpkgs contributors and users aware of your particular use case, and help providing explicit ways to use package attribute sets, by opening an [issue](https://github.com/NixOS/nixpkgs/issues) or (https://github.com/NixOS/nixpkgs/pulls).
-```
+I have fixed this and resolved the conflict with master, sorry for the delay
