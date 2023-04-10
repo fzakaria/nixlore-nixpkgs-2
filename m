@@ -1,19 +1,21 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.2.0 -> 0.2.1
-Date: Mon, 10 Apr 2023 07:51:30 +0000
-Message-ID: <225517.r1377209458@nixpkgs.nixlore.dev>
-In-Reply-To: <225517@nixpkgs.nixlore.dev>
-References: <225517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.41.2 -> 2.0.0-rc.1
+Date: Mon, 10 Apr 2023 07:57:04 +0000
+Message-ID: <225530.r1377214542@nixpkgs.nixlore.dev>
+In-Reply-To: <225530@nixpkgs.nixlore.dev>
+References: <225530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225517#pullrequestreview-1377209458
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225530#pullrequestreview-1377214542
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-updated version working correctly
+Diff and Ofborg LGTM.
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+Thanks bot :D
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
