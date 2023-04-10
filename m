@@ -1,63 +1,40 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: autorandr: `autorandr-kde.desktop` refers to `/usr/bin/autorandr`
-Date: Mon, 10 Apr 2023 17:35:19 +0000
-Message-ID: <225607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.google-cloud-compute: 1.10.1 -> 1.11.0
+Date: Mon, 10 Apr 2023 17:36:39 +0000
+Message-ID: <225608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225607
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-autorandr installs two desktop files, in order to work around some xdg-autostart-generator wart: https://github.com/phillipberndt/autorandr/blob/06b341adf31f97e523e114dad2523b9be1b03209/Makefile#L69-L70
+Changelog: https://github.com/googleapis/python-compute/blob/v1.11.0/CHANGELOG.md
 
-but the `-kde` file somehow does not get fixed up to refer to the store path:
+###### Description of changes
 
-```console
-$ cat /run/current-system/sw/etc/xdg/autostart/autorandr-kde.desktop
-[Desktop Entry]
-Name=Autorandr
-Comment=Automatically select a display configuration based on connected devices
-Type=Application
-Exec=/usr/bin/autorandr -c --default default
-X-Desktop-File-Install-Version=0.26
-OnlyShowIn=KDE;
-$ cat /run/current-system/sw/etc/xdg/autostart/autorandr.desktop
-[Desktop Entry]
-Name=Autorandr
-Comment=Automatically select a display configuration based on connected devices
-Type=Application
-Exec=/nix/store/wq1lbln3y35b2fg9pslvj7iwkm0wjjjv-autorandr-1.13.3/bin/autorandr -c --default default
-X-GNOME-Autostart-Phase=Initialization
-```
+###### Things done
 
-This causes warnings from xdg-autostart-generator on startup (and I _suspect_ prevents autorandr running automatically, though that might also be stopped by the `OnlyShowIn=KDE`, I can't remember how much of that xdg-autostart-generator implements):
-
-```
-Apr 10 17:47:59 perihelion systemd-xdg-autostart-generator[1880]: Exec binary '/usr/bin/autorandr' does not exist: No such file or directory
-Apr 10 17:47:59 perihelion systemd-xdg-autostart-generator[1880]: /run/current-system/sw/etc/xdg/autostart/autorandr-kde.desktop: not generating unit, error parsing Exec= line: No such file or directory
-```
-
-### Expected behavior
-Since autorandr includes an autostart file, I would like it to autostart without intervention from me.
-
-### Notify maintainers
-
-@coroa @globin @alexnortung
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05.20230326.5f9d1bb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225607
+GitHub: https://github.com/NixOS/nixpkgs/pull/225608
+base-commit: 6a8140257c09dd6393e7a84a89285766cbba0289
