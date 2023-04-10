@@ -1,17 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ppp: 2.4.9 -> 2.5.0
-Date: Sat, 08 Apr 2023 14:57:20 +0000
-Message-ID: <217132.c1500907802@nixpkgs.nixlore.dev>
-In-Reply-To: <217132@nixpkgs.nixlore.dev>
-References: <217132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gnome-feeds: 0.16.2 -> 2.2.0
+Date: Mon, 10 Apr 2023 08:31:30 +0000
+Message-ID: <217060.c1501552103@nixpkgs.nixlore.dev>
+In-Reply-To: <217060@nixpkgs.nixlore.dev>
+References: <217060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217132#issuecomment-1500907802
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217060#issuecomment-1501552103
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ppp 2.5.0 has been released, however there is no patch yet for networkmanager to build with it and the meson build system
+Just updated to 2.1.0, couldn't go up to 2.2.0 because they updated WebKit and `webkitgtk_6_0` isn't packaged.
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/1558/
+EDIT: `webkitgtk_6_0` is now packaged and I was able to package 2.2.0 which also required a syndom update
