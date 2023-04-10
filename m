@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sslh: invalid configuration options
-Date: Mon, 10 Apr 2023 17:21:49 +0000
-Message-ID: <225454.c1502084207@nixpkgs.nixlore.dev>
-In-Reply-To: <225454@nixpkgs.nixlore.dev>
-References: <225454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-sesame: 1.7 -> 3.1
+Date: Mon, 10 Apr 2023 17:26:51 +0000
+Message-ID: <225511.merged.1681147611@nixpkgs.nixlore.dev>
+In-Reply-To: <225511@nixpkgs.nixlore.dev>
+References: <225511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225454#issuecomment-1502084207
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test https://github.com/NixOS/nixpkgs/pull/225602
+Merged into master as a9a909139f21c687d856fd3b19d7fb70439c7863.
