@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.16.2 -> 1.17.0
-Date: Mon, 10 Apr 2023 22:21:56 +0000
-Message-ID: <225629.r1378202877@nixpkgs.nixlore.dev>
-In-Reply-To: <225629@nixpkgs.nixlore.dev>
-References: <225629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvmtool: unstable-2022-06-09 -> unstable-2023-04-06
+Date: Mon, 10 Apr 2023 22:25:32 +0000
+Message-ID: <225637.merged.1681165532@nixpkgs.nixlore.dev>
+In-Reply-To: <225637@nixpkgs.nixlore.dev>
+References: <225637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225629#pullrequestreview-1378202877
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225637
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+Merged into master as cbcbefbcedb58a1174bc97ce8da272206bd95199.
