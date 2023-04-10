@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_django-sesame_1.7_=E2=86=92_3.1?=
-Date: Mon, 10 Apr 2023 17:26:53 +0000
-Message-ID: <225189.closed.1681147613@nixpkgs.nixlore.dev>
-In-Reply-To: <225189@nixpkgs.nixlore.dev>
-References: <225189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.41.2 -> 2.0.0-rc.1
+Date: Mon, 10 Apr 2023 17:45:15 +0000
+Message-ID: <225530.c1502106004@nixpkgs.nixlore.dev>
+In-Reply-To: <225530@nixpkgs.nixlore.dev>
+References: <225530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225530#issuecomment-1502106004
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+That's a pre-release, so we probably don't want to merge that.
+
+https://github.com/fluxcd/flux2/releases does not flag pre-releases as, well, pre-releases, which @r-ryantm relies on :/
