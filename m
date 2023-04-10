@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.owslib: 0.28.0 -> 0.28.1
-Date: Mon, 10 Apr 2023 12:25:19 +0000
-Message-ID: <225570.patch.3b2eb385e24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.owslib: Propagate lxml
+Date: Mon, 10 Apr 2023 12:25:20 +0000
+Message-ID: <225570.patch.b314f2edd218@nixpkgs.nixlore.dev>
 In-Reply-To: <225570@nixpkgs.nixlore.dev>
 References: <225570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570/commits/3b2eb385e24e9f4c0da0acda4ae8a4fd93e239a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570/commits/b314f2edd218f6e68eb38e3aa0717770e0af1e09
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b1ebc563fee7a460069ac5e20d2ac2617823a3b)
+Missing dependency made the build fail.
+
+(cherry picked from commit fe2aa695b5e0be6246b227bee75f0736d3e9a523)
 ---
- pkgs/development/python-modules/owslib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/owslib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
-index 079b6e47b5e7..45efb9a401a5 100644
+index 45efb9a401a5..beecdb867c69 100644
 --- a/pkgs/development/python-modules/owslib/default.nix
 +++ b/pkgs/development/python-modules/owslib/default.nix
-@@ -13,7 +13,7 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, lxml
+ , pyproj
+ , pytestCheckHook
+ , python-dateutil
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+   '';
  
- buildPythonPackage rec {
-   pname = "owslib";
--  version = "0.28.0";
-+  version = "0.28.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "geopython";
-     repo = "OWSLib";
-     rev = "refs/tags/${version}";
--    hash = "sha256-o/sNhnEZ9e0BsftN9AhJKuUjKHAHNRPe0grxdAWRVao=";
-+    hash = "sha256-qiH6teCJ/4oftSRyBTtiJdlmJn02VwacU72dWi6OXdc=";
-   };
- 
-   postPatch = ''
+   propagatedBuildInputs = [
++    lxml
+     pyproj
+     python-dateutil
+     pytz
