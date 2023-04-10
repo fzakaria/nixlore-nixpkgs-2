@@ -1,43 +1,23 @@
-From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 1.16.2 -> 1.17.0
-Date: Mon, 10 Apr 2023 19:43:43 +0000
-Message-ID: <225629.patch.c7d390eaed41@nixpkgs.nixlore.dev>
-In-Reply-To: <225629@nixpkgs.nixlore.dev>
-References: <225629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: 1.14.2 -> 1.14.4
+Date: Mon, 10 Apr 2023 19:47:57 +0000
+Message-ID: <225556.rc1162030534@nixpkgs.nixlore.dev>
+In-Reply-To: <225556.rc1162023139@nixpkgs.nixlore.dev>
+References: <225556@nixpkgs.nixlore.dev> <225556.rc1162023139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225629/commits/c7d390eaed41864fa7051e87b5a384207a9fe11e
-X-GitHub-Login: developer-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225556#discussion_r1162030534
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+> @@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    src = fetchurl {
+>      url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+> -    sha256 = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k="; # Taken from https://github.com/flatpak/flatpak/releases/
+> +    hash = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k=";
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index 5fa4b236981d..cc7735235397 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "1.16.2";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BHx44ux+g642aTaV0Wlw/uz/3Vy4MJfuNffgqGDsb6I=";
-+    sha256 = "sha256-OaTt6pFIfPYbonl2M1NBL6ET1XOt1Xe94zOCsEtJuGI=";
-   };
- 
--  vendorHash = "sha256-eVuEyQCO2/gufMJp8eUpC82wdJbbJsMKR1ZGv96C9mI=";
-+  vendorHash = "sha256-KNHi8lSsya/vbpsWbr7un3bKsb6GcyhkrTurRhczxns=";
- 
-   ldflags =
-     [ "-s" "-w" "-X main.version=${version}" "-X main.builtBy=nixpkgs" ];
+The comment is outdated.
