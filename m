@@ -1,40 +1,249 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "gilice" <104317939+gilice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter: move mkFlutterDeps out of build-support's default.nix
-Date: Mon, 10 Apr 2023 19:15:31 +0000
-Message-ID: <225627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter: move mkFlutterDeps out of build-support's default.nix
+Date: Mon, 10 Apr 2023 19:15:32 +0000
+Message-ID: <225627.patch.e4d06f6caf35@nixpkgs.nixlore.dev>
+In-Reply-To: <225627@nixpkgs.nixlore.dev>
+References: <225627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225627/commits/e4d06f6caf35196b5069dec33fbedb606d8d28bd
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A hopefully uncontroversial change, which will make it easier to improve and maintain the codebase in the long run.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A hopefully uncontroversial change, which will make it easier to improve
+and maintain the codebase in the long run.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225627
-base-commit: a1663fbdf63c3c5e3c067f6403eaf97afe9ef070
+ pkgs/build-support/flutter/default.nix       |  91 +---------------
+ pkgs/build-support/flutter/mkFlutterDeps.nix | 103 +++++++++++++++++++
+ 2 files changed, 108 insertions(+), 86 deletions(-)
+ create mode 100644 pkgs/build-support/flutter/mkFlutterDeps.nix
+
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index a4b4942ef595..f35a550eeed6 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -31,6 +31,7 @@
+ , unzip
+ , which
+ , xz
++, callPackage
+ }:
+ 
+ # absolutely no mac support for now
+@@ -53,93 +54,12 @@ let
+     which
+     xz
+   ];
++  mkFlutterDeps = callPackage ./mkFlutterDeps.nix {};
+   self =
+ (self: llvmPackages_13.stdenv.mkDerivation (args // {
+-  deps = stdenvNoCC.mkDerivation (lib.recursiveUpdate (getAttrsOrNull fetchAttrs args) {
+-    name = "${self.name}-deps-flutter-v${flutter.unwrapped.version}-${stdenvNoCC.targetPlatform.system}.tar.gz";
+-
+-    nativeBuildInputs = flutterDeps ++ [
+-      nukeReferences
+-    ];
+-
+-    # avoid pub phase
+-    dontBuild = true;
+-
+-    installPhase = ''
+-      . ${../fetchgit/deterministic-git}
+-
+-      TMP=$(mktemp -d)
+-
+-      export HOME="$TMP"
+-      export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+-      export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
+-
+-      flutter config --no-analytics &>/dev/null # mute first-run
+-      flutter config --enable-linux-desktop
+-      flutter packages get
+-      flutter build linux || true # so it downloads tools
+-      ${lib.optionalString (args ? flutterExtraFetchCommands) args.flutterExtraFetchCommands}
+-
+-      RES="$TMP"
+-
+-      mkdir -p "$RES/f"
+-
+-      # so we can use lock, diff yaml
+-      cp "pubspec.yaml" "$RES"
+-      cp "pubspec.lock" "$RES"
+-      [[ -e .packages ]] && mv .packages "$RES/f"
+-      mv .dart_tool .flutter-plugins .flutter-plugins-dependencies "$RES/f"
+-
+-      # replace paths with placeholders
+-      find "$RES" -type f -exec sed -i \
+-        -e s,$TMP,${placeholder_deps},g \
+-        -e s,${flutter.unwrapped},${placeholder_flutter},g \
+-        {} +
+-
+-      remove_line_matching() {
+-        replace_line_matching "$1" "$2" ""
+-      }
+-
+-      replace_line_matching() {
+-        sed "s|.*$2.*|$3|g" -r -i "$1"
+-      }
+-
+-      # nuke nondeterminism
+-
+-      # clientId is random
+-      remove_line_matching "$RES/.flutter" clientId
+-
+-      # deterministic git repos
+-      find "$RES" -iname .git -type d | while read -r repoGit; do
+-        make_deterministic_repo "$(dirname "$repoGit")"
+-      done
+-
+-      # dart _fetchedAt, etc
+-      DART_DATE=$(date --date="@$SOURCE_DATE_EPOCH" -In | sed "s|,|.|g" | sed "s|+.*||g")
+-      find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
+-      replace_line_matching "$RES/f/.dart_tool/package_config.json" '"generated"' '"generated": "'"$DART_DATE"'",'
+-      replace_line_matching "$RES/f/.flutter-plugins-dependencies" '"date_created"' '"date_created": "'"$DART_DATE"'",'
+-      [[ -e "$RES/f/.packages" ]] && remove_line_matching "$RES/f/.packages" "Generated by pub"
+-
+-      # nuke refs
+-      find "$RES" -type f -exec nuke-refs {} +
+-
+-      # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
+-      tar --owner=0 --group=0 --numeric-owner --format=gnu \
+-          --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+-          -czf "$out" -C "$RES" .
+-    '';
+-
+-    GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-
+-    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+-      "GIT_PROXY_COMMAND" "NIX_GIT_SSL_CAINFO" "SOCKS_SERVER"
+-    ];
+-
+-    # unnecesarry
+-    dontFixup = true;
+-
++  deps = mkFlutterDeps (lib.recursiveUpdate (getAttrsOrNull fetchAttrs args) {
++    inherit placeholder_deps placeholder_flutter flutterDeps;
++    appName = self.name;
+     outputHashAlgo = if self ? vendorHash then null else "sha256";
+     # outputHashMode = "recursive";
+     outputHash = if self ? vendorHash then
+@@ -148,7 +68,6 @@ let
+       self.vendorSha256
+     else
+       lib.fakeSha256;
+-
+   });
+ 
+   nativeBuildInputs = flutterDeps ++ [
+diff --git a/pkgs/build-support/flutter/mkFlutterDeps.nix b/pkgs/build-support/flutter/mkFlutterDeps.nix
+new file mode 100644
+index 000000000000..95bd73eb80d3
+--- /dev/null
++++ b/pkgs/build-support/flutter/mkFlutterDeps.nix
+@@ -0,0 +1,103 @@
++{ flutter
++, stdenvNoCC
++, lib
++, nukeReferences
++, cacert
++}:
++args@{ appName
++, flutterDeps
++, placeholder_deps
++, placeholder_flutter
++, outputHashAlgo
++, outputHash
++, ...
++}:
++
++stdenvNoCC.mkDerivation (args // {
++  name = "${appName}-deps-flutter-v${flutter.unwrapped.version}-${stdenvNoCC.targetPlatform.system}.tar.gz";
++
++  nativeBuildInputs = flutterDeps ++ [
++    nukeReferences
++  ];
++
++  # avoid pub phase
++  dontBuild = true;
++
++  installPhase = ''
++    . ${../fetchgit/deterministic-git}
++
++    TMP=$(mktemp -d)
++
++    export HOME="$TMP"
++    export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
++    export ANDROID_EMULATOR_USE_SYSTEM_LIBS=1
++
++    flutter config --no-analytics &>/dev/null # mute first-run
++    flutter config --enable-linux-desktop
++    flutter packages get
++    flutter build linux || true # so it downloads tools
++    ${lib.optionalString (args ? flutterExtraFetchCommands) args.flutterExtraFetchCommands}
++
++    RES="$TMP"
++
++    mkdir -p "$RES/f"
++
++    # so we can use lock, diff yaml
++    cp "pubspec.yaml" "$RES"
++    cp "pubspec.lock" "$RES"
++    [[ -e .packages ]] && mv .packages "$RES/f"
++    mv .dart_tool .flutter-plugins .flutter-plugins-dependencies "$RES/f"
++
++    # replace paths with placeholders
++    find "$RES" -type f -exec sed -i \
++      -e s,$TMP,${placeholder_deps},g \
++      -e s,${flutter.unwrapped},${placeholder_flutter},g \
++      {} +
++
++    remove_line_matching() {
++      replace_line_matching "$1" "$2" ""
++    }
++
++    replace_line_matching() {
++      sed "s|.*$2.*|$3|g" -r -i "$1"
++    }
++
++    # nuke nondeterminism
++
++    # clientId is random
++    remove_line_matching "$RES/.flutter" clientId
++
++    # deterministic git repos
++    find "$RES" -iname .git -type d | while read -r repoGit; do
++      make_deterministic_repo "$(dirname "$repoGit")"
++    done
++
++    # dart _fetchedAt, etc
++    DART_DATE=$(date --date="@$SOURCE_DATE_EPOCH" -In | sed "s|,|.|g" | sed "s|+.*||g")
++    find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
++    replace_line_matching "$RES/f/.dart_tool/package_config.json" '"generated"' '"generated": "'"$DART_DATE"'",'
++    replace_line_matching "$RES/f/.flutter-plugins-dependencies" '"date_created"' '"date_created": "'"$DART_DATE"'",'
++    [[ -e "$RES/f/.packages" ]] && remove_line_matching "$RES/f/.packages" "Generated by pub"
++
++    # nuke refs
++    find "$RES" -type f -exec nuke-refs {} +
++
++    # Build a reproducible tar, per instructions at https://reproducible-builds.org/docs/archives/
++    tar --owner=0 --group=0 --numeric-owner --format=gnu \
++        --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
++        -czf "$out" -C "$RES" .
++  '';
++
++  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++  impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++    "GIT_PROXY_COMMAND"
++    "NIX_GIT_SSL_CAINFO"
++    "SOCKS_SERVER"
++  ];
++
++  # unnecesarry
++  dontFixup = true;
++
++})
