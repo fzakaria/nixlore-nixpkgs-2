@@ -1,54 +1,38 @@
-From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextDNS activate
-Date: Mon, 10 Apr 2023 20:14:19 +0000
-Message-ID: <225634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerdctl: 1.2.0 -> 1.3.0
+Date: Mon, 10 Apr 2023 20:14:49 +0000
+Message-ID: <225635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225634
-X-GitHub-Login: bashfulrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225635
+X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
 
-I suspect there might be more configuration to use the nextdns package. Currently you need to run `sudo nextdns activate` on boot for it to work.
+###### Things done
 
-### Steps to reproduce
-
-- install the package at the system level
-- add to `configuration.nix`
-
-```console
-services.nextdns = {
-    enable = true;
-    arguments = [ "-profile" "xxxxxx" "-cache-size" "10MB" ];
-  };
-```
-
-- log into nextdns setup page to see if it detects a proper config
-- when it does not, run `sudo nextdns activate` then refresh the web page.
-- It now shows it as working.
-
-So I suspect it may need to be added to the docs with the recommended method. 
-
-Thank you.
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.20, NixOS, 23.05 (Stoat), 23.05.20230321.19cf008`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-
-@pnelson
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225634
+GitHub: https://github.com/NixOS/nixpkgs/pull/225635
+base-commit: 83f219e9e2e3bb6c52d767c3a988b2a04b42c879
