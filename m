@@ -1,17 +1,22 @@
-From: "calavera" <calavera@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: from 0.13.0 to 0.18.1
-Date: Mon, 10 Apr 2023 00:51:40 +0000
-Message-ID: <224814.r1376979550@nixpkgs.nixlore.dev>
-In-Reply-To: <224814@nixpkgs.nixlore.dev>
-References: <224814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oca-port: init at 0.13
+Date: Mon, 10 Apr 2023 00:53:44 +0000
+Message-ID: <224626.c1501260379@nixpkgs.nixlore.dev>
+In-Reply-To: <224626@nixpkgs.nixlore.dev>
+References: <224626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224814#pullrequestreview-1376979550
-X-GitHub-Login: calavera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224626#issuecomment-1501260379
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 224626` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: calavera <calavera@users.noreply.github.com>
+  4 packages built:
+
+- python310Packages.oca-port
+- python310Packages.oca-port.dist
+- python311Packages.oca-port
+- python311Packages.oca-port.dist
