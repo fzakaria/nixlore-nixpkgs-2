@@ -1,15 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minipro: add to module list
-Date: Mon, 10 Apr 2023 20:15:31 +0000
-Message-ID: <225620.merged.1681157731@nixpkgs.nixlore.dev>
-In-Reply-To: <225620@nixpkgs.nixlore.dev>
-References: <225620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-homewizard-energy: 1.8.0 -> 2.0.1
+Date: Mon, 10 Apr 2023 20:15:58 +0000
+Message-ID: <225630.c1502265759@nixpkgs.nixlore.dev>
+In-Reply-To: <225630@nixpkgs.nixlore.dev>
+References: <225630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225620
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225630#issuecomment-1502265759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a9855eceb801d8f2db4ab116fe557b5c28cf34.
+Result of `nixpkgs-review pr 225630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.homewizard
+
+  2 packages built:
+
+- python310Packages.python-homewizard-energy
+- python311Packages.python-homewizard-energy
