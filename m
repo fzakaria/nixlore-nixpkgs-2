@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.3723 -> 0.20.3846
-Date: Mon, 10 Apr 2023 21:23:41 +0000
-Message-ID: <224764.merged.1681161821@nixpkgs.nixlore.dev>
-In-Reply-To: <224764@nixpkgs.nixlore.dev>
-References: <224764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 2.4.12 -> 2.5.5
+Date: Mon, 10 Apr 2023 21:37:09 +0000
+Message-ID: <224766.c1502360444@nixpkgs.nixlore.dev>
+In-Reply-To: <224766@nixpkgs.nixlore.dev>
+References: <224766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224766#issuecomment-1502360444
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49f40c090c6c51071fe066bba3ad465256ee920b.
+@ofborg build jami
