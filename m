@@ -1,70 +1,44 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laurel: init at 0.5.2
-Date: Mon, 10 Apr 2023 18:39:30 +0000
-Message-ID: <225615.patch.d9389772d2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <225615@nixpkgs.nixlore.dev>
-References: <225615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Use Memtest86+ on NixOS systems with UEFI
+Date: Mon, 10 Apr 2023 18:47:28 +0000
+Message-ID: <225616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225615/commits/d9389772d2c255ce937f70b20c973c5ed56c5122
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225616
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/laurel/default.nix | 31 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/monitoring/laurel/default.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/monitoring/laurel/default.nix b/pkgs/servers/monitoring/laurel/default.nix
-new file mode 100644
-index 000000000000..8342915dffb1
---- /dev/null
-+++ b/pkgs/servers/monitoring/laurel/default.nix
-@@ -0,0 +1,31 @@
-+{ acl
-+, fetchFromGitHub
-+, lib
-+, rustPlatform
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "laurel";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "threathunters-io";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-MT3Zcuztb2QUwWR3HFViJQtygI0oIUE3TlMu+vWzbMI=";
-+  };
-+
-+  cargoHash = "sha256-hX2nSBgXctAHGqvP/ZmMjGJf7C/wPJ/gL+gV7uI8gco=";
-+
-+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+  buildInputs = [ acl ];
-+
-+  meta = with lib; {
-+    description = "Transform Linux Audit logs for SIEM usage";
-+    homepage = "https://github.com/threathunters-io/laurel";
-+    changelog = "https://github.com/threathunters-io/laurel/releases/tag/v${version}";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ indeednotjames ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c475a781e22d..de8f3599b3d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20942,6 +20942,8 @@ with pkgs;
-   LASzip = callPackage ../development/libraries/LASzip { };
-   LASzip2 = callPackage ../development/libraries/LASzip/LASzip2.nix { };
- 
-+  laurel = callPackage ../servers/monitoring/laurel/default.nix { };
-+
-   lcm = callPackage ../development/libraries/lcm { };
- 
-   lcms = lcms2;
+Now that Memtest86+ can be built as an UEFI executable, we can make the NixOS modules for systemd-boot and GRUB always use it instead of falling back to unfree MemTest86.
+
+The systemd-boot changes pass tests and work on actual hardware. **The GRUB changes are untested.** If anyone interested (@wedens?) could check if they work or suggest how I can quickly (i.e. without writing out a complete NixOS config) build a VM to do so, it would be great; otherwise, perhaps only the systemd-boot commit should be merged.
+
+I haven’t added a relnotes entry, but perhaps this warrants one, for those who keep track of unfree packages on their systems?
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225616
+base-commit: 953b44aaeabf59aaa113db862f82db346f540c02
