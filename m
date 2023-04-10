@@ -1,44 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-packages.nix: expose arm-trusted-firmware
-Date: Mon, 10 Apr 2023 03:21:43 +0000
-Message-ID: <225537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-packages.nix: expose arm-trusted-firmware
+Date: Mon, 10 Apr 2023 03:21:44 +0000
+Message-ID: <225537.patch.6deb86f61382@nixpkgs.nixlore.dev>
+In-Reply-To: <225537@nixpkgs.nixlore.dev>
+References: <225537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225537/commits/6deb86f6138265a715dd005c310ad33a2e2865ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This commit exposes
+
 ```
-arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { }
+  arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { }
 ```
-at the top level.  Without this it is impossible for downstream users like [ownerboot](https://git.sr.ht/~amjoseph/ownerboot) to override options like `unfreeIncludeHDCPBlob` and dependencies like `openssl` (remind me again why people think openssl in their bootloader is a good idea?  i've been overriding this to `null` for ages and nothing breaks....)
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+at the top level.  Without this it is impossible for downstream
+users like [ownerboot](https://git.sr.ht/~amjoseph/ownerboot) to
+override options like `unfreeIncludeHDCPBlob` and dependencies like
+`openssl`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225537
-base-commit: 83ca2cd74539fb8e79d46e233f6bb1d978c36f32
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20b0c0fe12b0..374aee27f24d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26148,7 +26148,8 @@ with pkgs;
+     alsa-ucm-conf
+     alsa-utils;
+ 
+-  inherit (callPackage ../misc/arm-trusted-firmware {})
++  arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { };
++  inherit (arm-trusted-firmware)
+     buildArmTrustedFirmware
+     armTrustedFirmwareTools
+     armTrustedFirmwareAllwinner
