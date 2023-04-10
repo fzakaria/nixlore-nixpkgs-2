@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: Add support for PostgreSQL in database.createLocally
-Date: Mon, 10 Apr 2023 21:26:58 +0000
-Message-ID: <225196.r1378156446@nixpkgs.nixlore.dev>
-In-Reply-To: <225196@nixpkgs.nixlore.dev>
-References: <225196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] authy: 2.2.2 -> 2.2.3
+Date: Mon, 10 Apr 2023 21:28:30 +0000
+Message-ID: <225550.rc1162103526@nixpkgs.nixlore.dev>
+In-Reply-To: <225550.rc1161772876@nixpkgs.nixlore.dev>
+References: <225550@nixpkgs.nixlore.dev> <225550.rc1161772876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225196#pullrequestreview-1378156446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225550#discussion_r1162103526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1,60 +1,60 @@
+> [...]
+> -         nix-build lib/tests/maintainers.nix
+> +  When editing this file:
+> +  * keep the list alphabetically sorted
+> +  * test the validity of the format with:
+> +  nix-build lib/tests/maintainers.nix
+> 
+> -    See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+> +  See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+You forgot to push this change
