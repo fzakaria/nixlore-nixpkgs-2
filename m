@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openai-whisper: 20230124 -> 20230314
-Date: Mon, 10 Apr 2023 15:11:47 +0000
-Message-ID: <225507.merged.1681139507@nixpkgs.nixlore.dev>
-In-Reply-To: <225507@nixpkgs.nixlore.dev>
-References: <225507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] nixos/atuin
+Date: Mon, 10 Apr 2023 15:25:45 +0000
+Message-ID: <225303.c1501953855@nixpkgs.nixlore.dev>
+In-Reply-To: <225303@nixpkgs.nixlore.dev>
+References: <225303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225507
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225303#issuecomment-1501953855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4daee5b6ed750069a124721ca13230985fbf9c1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2054
