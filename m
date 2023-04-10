@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "transgirllucy" <transgirllucy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authy: 2.2.2 -> 2.2.3
-Date: Mon, 10 Apr 2023 21:28:30 +0000
-Message-ID: <225550.rc1162103526@nixpkgs.nixlore.dev>
-In-Reply-To: <225550.rc1161772876@nixpkgs.nixlore.dev>
-References: <225550@nixpkgs.nixlore.dev> <225550.rc1161772876@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 21:49:25 +0000
+Message-ID: <225550.c1502372283@nixpkgs.nixlore.dev>
+In-Reply-To: <225550@nixpkgs.nixlore.dev>
+References: <225550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225550#discussion_r1162103526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225550#issuecomment-1502372283
+X-GitHub-Login: transgirllucy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1,60 +1,60 @@
-> [...]
-> -         nix-build lib/tests/maintainers.nix
-> +  When editing this file:
-> +  * keep the list alphabetically sorted
-> +  * test the validity of the format with:
-> +  nix-build lib/tests/maintainers.nix
-> 
-> -    See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
-> +  See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
-
-You forgot to push this change
+i will reopen it because i struggle with git
