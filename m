@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pufferpanel: init
-Date: Mon, 10 Apr 2023 18:21:13 +0000
-Message-ID: <225274.rc1161961597@nixpkgs.nixlore.dev>
-In-Reply-To: <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
-References: <225274@nixpkgs.nixlore.dev> <225274.patch.4bbe09068aef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
+Date: Mon, 10 Apr 2023 18:21:42 +0000
+Message-ID: <225220.c1502147320@nixpkgs.nixlore.dev>
+In-Reply-To: <225220@nixpkgs.nixlore.dev>
+References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225274#discussion_r1161961597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1502147320
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pufferpanel.nix b/nixos/modules/services/misc/pufferpanel.nix
-> @@ -0,0 +1,401 @@
-> [...]
-> +  };
-> +
-> +  compatLayer = lib.optionals (cfg.compat.enable) (
-> +    let bind = path: "-${compatPath}${path}:${path}"; in
-> +    map bind compatPath.pathsToLink
-> +  );
-> +
-> +  stdenvDynamicLinker = pkgs.runCommand "pufferpanel-linker" { } ''
-
-```suggestion
-  stdenvDynamicLinker = pkgs.runCommandLocal "pufferpanel-linker" { } ''
-```
+Needs rebase
