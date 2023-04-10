@@ -1,35 +1,22 @@
-From: "Christopher Crouse" <mail@amz-x.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add amz-x
-Date: Mon, 10 Apr 2023 15:05:34 +0000
-Message-ID: <225583.patch.ad3bc85ddb7b@nixpkgs.nixlore.dev>
-In-Reply-To: <225583@nixpkgs.nixlore.dev>
-References: <225583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asyncua: 1.0.1 -> 1.0.2
+Date: Mon, 10 Apr 2023 15:10:04 +0000
+Message-ID: <225558.c1501935631@nixpkgs.nixlore.dev>
+In-Reply-To: <225558@nixpkgs.nixlore.dev>
+References: <225558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225583/commits/ad3bc85ddb7b228670f79934e59bc6d654eabaa7
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225558#issuecomment-1501935631
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 225558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 256d0a2c92f4..92173831978d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -850,6 +850,12 @@
-     githubId = 858965;
-     name = "Andrew Morsillo";
-   };
-+  amz-x = {
-+    email = "mail@amz-x.com";
-+    github = "amz-x";
-+    githubId = 18249234;
-+    name = "Christopher Crouse";
-+  };
-   AnatolyPopov = {
-     email = "aipopov@live.ru";
-     github = "AnatolyPopov";
+  4 packages built:
+
+- python310Packages.asyncua
+- python310Packages.asyncua.dist
+- python311Packages.asyncua
+- python311Packages.asyncua.dist
