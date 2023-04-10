@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.equinusocio.vsc-material-theme: init 33.8.0
-Date: Mon, 10 Apr 2023 15:39:59 +0000
-Message-ID: <225034.merged.1681141199@nixpkgs.nixlore.dev>
-In-Reply-To: <225034@nixpkgs.nixlore.dev>
-References: <225034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsm-client: use `libxcrypt-legacy`, drop `openssl_1_1`, use `concatLines` in module
+Date: Mon, 10 Apr 2023 16:39:02 +0000
+Message-ID: <224859.c1502038543@nixpkgs.nixlore.dev>
+In-Reply-To: <224859@nixpkgs.nixlore.dev>
+References: <224859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225034
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224859#issuecomment-1502038543
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc6da83c94885b34a2691809d0afedf0711c19be.
+> Personally, I wouldn't vouch for the security of the libraries bundled with this, but I've already said that it's proprietary, so that's probably a given.
+
+I wouldn't either, but there are likely many more libraries bundled with `tsm-client`, and IBM regularly publishes updates with security fixes in one of those libraries (e.g. there have been a couple of updates due to `log4j`).  We just have to hope/assume that IBM patches vulnerabilities in all bundled libraries (hopefully even in OpenSSL 1.0) in a timely manner.
+
+It would be good to have this merged before the NixOS 23.05 branch-off to have a working `tsm-client` in the next stable release.
