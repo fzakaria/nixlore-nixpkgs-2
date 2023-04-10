@@ -1,19 +1,108 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygltf: 2.8.3 -> 2.8.8
-Date: Mon, 10 Apr 2023 21:01:20 +0000
-Message-ID: <221168.r1378130251@nixpkgs.nixlore.dev>
-In-Reply-To: <221168@nixpkgs.nixlore.dev>
-References: <221168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib-build: share fetch derivation between different build derivations
+Date: Mon, 10 Apr 2023 21:47:02 +0000
+Message-ID: <221390.c1502370337@nixpkgs.nixlore.dev>
+In-Reply-To: <221390@nixpkgs.nixlore.dev>
+References: <221390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221168#pullrequestreview-1378130251
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221390#issuecomment-1502370337
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 221390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff LGTM now, but can't verify that the build result is fine since my Nix box is defunct.
+  18 packages marked as broken and skipped:
 
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.distrax
+- python310Packages.distrax.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.elegy
+- python310Packages.elegy.dist
+- python310Packages.flax
+- python310Packages.flax.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.treex
+- python310Packages.treex.dist
+- python310Packages.vqgan-jax
+- python310Packages.vqgan-jax.dist
+
+  25 packages failed to build:
+
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.blackjax
+- python310Packages.blackjax.dist
+- python310Packages.jaxopt
+- python310Packages.jaxopt.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.dm-haiku.testsout
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.jmp
+- python311Packages.jmp.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+
+  41 packages built:
+
+- python310Packages.aeppl
+- python310Packages.aeppl.dist
+- python310Packages.aesara
+- python310Packages.aesara.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.chex
+- python310Packages.chex.dist
+- python310Packages.dm-haiku
+- python310Packages.dm-haiku.dist
+- python310Packages.dm-haiku.testsout
+- python310Packages.jax
+- python310Packages.jax.dist
+- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithoutCuda)
+- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithoutCuda.dist)
+- python310Packages.jaxlibWithCuda
+- python310Packages.jaxlibWithCuda.dist
+- python310Packages.jmp
+- python310Packages.jmp.dist
+- python310Packages.objax
+- python310Packages.objax.dist
+- python310Packages.optax
+- python310Packages.optax.dist
+- python310Packages.optax.testsout
+- python310Packages.treeo
+- python310Packages.treeo.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.chex
+- python311Packages.chex.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
+- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python311Packages.treeo
+- python311Packages.treeo.dist
