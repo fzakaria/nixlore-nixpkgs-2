@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jazz2: init at 1.8.0
-Date: Sun, 09 Apr 2023 09:41:03 +0000
-Message-ID: <212426.c1501088036@nixpkgs.nixlore.dev>
-In-Reply-To: <212426@nixpkgs.nixlore.dev>
-References: <212426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Mon, 10 Apr 2023 01:54:14 +0000
+Message-ID: <212328.c1501293374@nixpkgs.nixlore.dev>
+In-Reply-To: <212328@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426#issuecomment-1501088036
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#issuecomment-1501293374
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's so cool, I'll apply and update later because of easter (:
+Ok, I have finished rewriting it to use FHS and it builds correctly on my setup. Just need to verify with ofborg. Would be neat to see this merged soon.
