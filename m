@@ -1,38 +1,57 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Tim Kleinschmidt" <tim.kleinschmidt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gex: 0.3.3 -> 0.3.8
-Date: Mon, 10 Apr 2023 07:46:17 +0000
-Message-ID: <225549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gex: 0.3.3 -> 0.3.8
+Date: Mon, 10 Apr 2023 07:46:18 +0000
+Message-ID: <225549.patch.801edaba2064@nixpkgs.nixlore.dev>
+In-Reply-To: <225549@nixpkgs.nixlore.dev>
+References: <225549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225549/commits/801edaba206460847a719fe8e3772e234eef26a2
 X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Add missing inputs for
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+error: failed to run custom build command for `openssl-sys v0.9.75`
+error: failed to run custom build command for `libgit2-sys v0.14.0+1.5.0`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225549
-base-commit: 15fded2696f08d5550b00de4661b352d41e2374a
+ .../applications/version-management/gex/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+index dbcc63419b75..53ec1f060970 100644
+--- a/pkgs/applications/version-management/gex/default.nix
++++ b/pkgs/applications/version-management/gex/default.nix
+@@ -2,20 +2,27 @@
+ , stdenv
+ , rustPlatform
+ , fetchFromGitHub
++, pkg-config
++, openssl
++# waiting on gex to update to libgit2-sys >= 0.15
++, libgit2_1_5
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gex";
+-  version = "0.3.3";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Piturnah";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-oUcQKpZqqb8wZDpdFfpxLpwdfQlokJE5bsoPwxh+JMM=";
++    hash = "sha256-pjyS0H25wdcexpzZ2vVzGTwDPzyvA9PDgzz81yLGTOY=";
+   };
+ 
+-  cargoHash = "sha256-ZFrIlNysjlXI8n78N2Hkff6gAplipxSQXUWG8HJq8fs=";
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl libgit2_1_5 ];
++
++  cargoHash = "sha256-+FwXm3QN9bt//dWqzkBzsGigyl1SSY4/P29QtV75V6M=";
+ 
+   meta = with lib; {
+     description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
