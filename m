@@ -1,45 +1,46 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/7]_[release-22.11]_xdg-desktop-portal:_1.15.0_?= =?utf-8?q?=E2=86=92_1.16.0,_flatpak:_1.14.0_=E2=86=92_1.14.1,_flatpak:_1.?= =?utf-8?q?14.1_=E2=86=92_1.14.2,_flatpak:_1.14.2_->_1.14.4?=
-Date: Mon, 10 Apr 2023 21:53:41 +0000
-Message-ID: <225643@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_xdg-desktop-portal:_1.15.0_=E2=86=92_1.16.0?=
+Date: Mon, 10 Apr 2023 21:53:42 +0000
+Message-ID: <225643.patch.e4231dd192cc@nixpkgs.nixlore.dev>
+In-Reply-To: <225643@nixpkgs.nixlore.dev>
+References: <225643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225643/commits/e4231dd192cc7d9adbf1837d7550169b828c9f93
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/flatpak/xdg-desktop-portal/releases/tag/1.16.0
 
-this backports multiple commits from flatpak and xdg-desktop portal:
-[d70098e/94cc90f](https://github.com/NixOS/nixpkgs/pull/206248)
-[2dd58d6](https://github.com/NixOS/nixpkgs/pull/215958)
-[db9b566](https://github.com/NixOS/nixpkgs/pull/225487)
-
-this fixes bugs in both, along with two cves for flatpak mentioned in #225487. i have also added myself as maintainer for the release-22.11 packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+SUMMARY: total=6; passed=4; skipped=0; failed=2; user=1.1s; system=0.9s; maxrss=26012
+FAIL: xdg-desktop-portal/test-portals.test (Child process killed by signal 6)
+FAIL: xdg-desktop-portal/test-document-fuse.sh.test (Child process killed by signal 9)
+(cherry picked from commit 94cc90f0d15a2d0bd7c2af20689c082df5d5b963)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225643
-base-commit: 115a96e2ac1e92937cd47c30e073e16dcaaf6247
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 62c4d42b24b8..e05834a9e792 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -27,7 +27,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+   outputs = [ "out" "installedTests" ];
+ 
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "flatpak";
+     repo = "xdg-desktop-portal";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-Kw3zJeGwPfw1fDo8HsgYmrpgCk/PUvWZPRloKJNAJVc=";
++    sha256 = "sha256-5VNauinTvZrSaQzyP/quL/3p2RPcTJUDLscEQMJpvYA=";
+   };
+ 
+   patches = [
