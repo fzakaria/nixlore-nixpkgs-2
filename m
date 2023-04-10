@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.8.2 -> 1.9.0
-Date: Mon, 10 Apr 2023 13:50:49 +0000
-Message-ID: <225422.merged.1681134649@nixpkgs.nixlore.dev>
-In-Reply-To: <225422@nixpkgs.nixlore.dev>
-References: <225422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openai-whisper: 20230124 -> 20230314
+Date: Mon, 10 Apr 2023 13:55:09 +0000
+Message-ID: <225507.r1377558844@nixpkgs.nixlore.dev>
+In-Reply-To: <225507@nixpkgs.nixlore.dev>
+References: <225507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225422
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225507#pullrequestreview-1377558844
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de5b62c767c6ef756919a6d5ea0fcadd514fc3b.
+Yeah, feel free to maintain this package.
