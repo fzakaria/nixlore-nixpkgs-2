@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.2.2.2699 -> 1.3.2.3006
-Date: Mon, 10 Apr 2023 02:30:46 +0000
-Message-ID: <225536.patch.d02b6446416e@nixpkgs.nixlore.dev>
-In-Reply-To: <225536@nixpkgs.nixlore.dev>
-References: <225536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.8 -> 4.6.0
+Date: Mon, 10 Apr 2023 02:49:21 +0000
+Message-ID: <225326.c1501322780@nixpkgs.nixlore.dev>
+In-Reply-To: <225326@nixpkgs.nixlore.dev>
+References: <225326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225536/commits/d02b6446416ebf4f5560e81c0af3c5b1783e224c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225326#issuecomment-1501322780
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/prowlarr/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+As far as I can tell, this works. But it currently has an extra patch to be able to use `buildRustPackage` and then call `make install-data` with `prefix=$out`.
 
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index 0e3626228a49..fedd8b0b4955 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -21,15 +21,15 @@ let
-   }.${stdenv.hostPlatform.system} or unsupported;
- 
-   hash = {
--    aarch64-darwin = "sha256-S9CrYDCwIssAtcP4pI1csbOOFKaZgM6UKEDNBp2VwVo=";
--    aarch64-linux = "sha256-UkoTWD4ljSfx/FzH5kQBpp/Bg+xwvc7n9KLBrqNNSR0=";
--    x86_64-darwin = "sha256-Wru+pwISVgjnSVe8HbiwU4M1aIIK5AGzml/2yqMGIlo=";
--    x86_64-linux = "sha256-eJRJ1LvQsmlMeWoUmGrAyLfoebG8g/Kl2lBQxMjIyTY=";
-+    aarch64-darwin = "sha256-pBhAWR0+UKUKDkXsSIyR+VAV5Kl1vhuoDUVpUqXojg8=";
-+    aarch64-linux = "sha256-gNq2Cial4oSVNlPnFu7U7LSMpAhK5skdbYazob7kQuI=";
-+    x86_64-darwin = "sha256-6QTBJacl/1/NAmbu0kBLung2KPfR/cuICHeIVpTmu6Y=";
-+    x86_64-linux = "sha256-T7WQmKuvKB9B61Ku7vZ/fV+DlzA5KVlOOPmZzRpUvgY=";
-   }.${stdenv.hostPlatform.system} or unsupported;
- 
- in stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.2.2.2699";
-+  version = "1.3.2.3006";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+This enables us to not replicate all of the data install commands in the derivation.
+
+I'm going to wait and see if upstream accepts the patch.
