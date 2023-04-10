@@ -1,27 +1,34 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.41.2 -> 2.0.0-rc.1
-Date: Mon, 10 Apr 2023 18:43:49 +0000
-Message-ID: <225530.c1502168237@nixpkgs.nixlore.dev>
-In-Reply-To: <225530@nixpkgs.nixlore.dev>
-References: <225530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] texlive: generate bin containers from tlpdb
+Date: Mon, 10 Apr 2023 18:56:50 +0000
+Message-ID: <225503.rc1161989889@nixpkgs.nixlore.dev>
+In-Reply-To: <225503.patch.9822bbfc3395@nixpkgs.nixlore.dev>
+References: <225503@nixpkgs.nixlore.dev> <225503.patch.9822bbfc3395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225530#issuecomment-1502168237
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#discussion_r1161989889
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I may be wrong, but I understood that RC part was only for azure things, [...]
-> 
-> First sentence in the [release notes](https://github.com/fluxcd/flux2/releases/tag/v2.0.0-rc.1):
-> 
-> > This is the first release candidate of Flux v2.0 GA tada.
-> 
-> A release candidate isn't stable, it's one stage before stable. I just tend to call release candidates "pre-release" sweat_smile
-> 
-> Sorry if that's confusing :)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -39,6 +50,147 @@ let
+> [...]
+> +        postFixup = ''
+> +          ln -t "$out"/bin -s '${bin.metapost}/bin/'{r-upmpost,updvitomp,upmpost}
+> +        '';
+> +      };
+> +
+> +      # xindy is broken on some platforms unfortunately
+> +      xindy = if (bin ? xindy)
+> +        then orig.xindy
 
-This is "I just wanted to update my clusters syndrome"  :P
-
-So, which is the best way to handle it to bot? If I remember correctly, closing this PR only makes the bot create another.
+```suggestion
+        then orig.xindy // {
+          # we don't have xindy.run (we use the regular clisp somewhere in the nix store instead)
+          # and xindy.mem is in lib/ (where it arguably belongs)
+          binfiles = lib.subtractLists [ "xindy.mem" "xindy.run" ] orig.xindy.binfiles;
+        }
+        else removeAttrs orig.xindy [ "binfiles" ];
+```
