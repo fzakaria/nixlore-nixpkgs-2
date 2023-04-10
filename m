@@ -1,41 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: drop include-fixed/bits/statx.h
-Date: Mon, 10 Apr 2023 18:17:35 +0000
-Message-ID: <225595.c1502143135@nixpkgs.nixlore.dev>
-In-Reply-To: <225595@nixpkgs.nixlore.dev>
-References: <225595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] namaka: init at 0.1.0
+Date: Mon, 10 Apr 2023 18:22:16 +0000
+Message-ID: <225614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225595#issuecomment-1502143135
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225614
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's a bit tricky. Here is now I understand it:
+###### Description of changes
 
-## What is fixincludes
+https://github.com/nix-community/namaka
 
-In a steady state to build basic software you need a compiler (say, `gcc`) and libc (headers and libraries, say `glibc`).
+###### Things done
 
-In the best case `gcc` can parse and use `glibc` as is. In practice libc can come from the vendor and might be tailored to vendor's proprietary compiler. libc can use some fancy extensions that `gcc` does not understand for various reasons.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-To work around that fact `gcc` generates so called "fixed includes" to be able to work on top of such mildly incompatible libcs. `gcc` uses `fixincludes` script with a bunch of heuristics. It's idea is to copy libc's header to `gcc`'s own include path and slightly mangle it there.
-
-## How fixincludes breaks
-
-On `glibc` there is very small amount of mangling happening. Usually `glibc` Just Works. But there are rare cases where it does not: when `glibc` is very old and `gcc` is very new. Or the other way around.
-
-What is worse `fixincludes` is not very robust: it happily generates invalid headers (as in this case).
-
-What is even worse is that `nixpkgs` swaps libc from under `gcc` during bootstrap:
-
-1. `gcc` is built against `glibc` from `bootstrap` seed archive (usually ancient `glibc`). `fixincludes` are generated against ancient `glibc`.
-2. `glibc` is built against `gcc` from `[1.]`, then `glibc` is swapped in` stdenv` without `gcc` rebuild`. This makes `fixincludes` stale.
-3. `gcc` is rebuilt against new `glibc`, `fixincludes` are generated against new `glibc`
-
-`[1.]` and `[2.]` are the most fragile parts: they depend on `glibc` version both in `bootstrapTools` and in `nipkgs`. Those are different for different architectures in `nixpkgs` (it's a major pain).
-
-Our breakage happens around `[1.]`: new `gcc` generates invalid `fixincludes` against ancient `glibc`. As a result we can't built a bunch of programs that try to use `<statx.h>` header.
-
-The fix effectively throws away some of the invalid `fixincludes` and uses unmodified headers as is.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225614
+base-commit: 8bb2f17ac999a5f500245ebf8b84cbff4e81170c
