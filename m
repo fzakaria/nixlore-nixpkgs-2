@@ -1,65 +1,58 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] qt6: use callPackage in all-packages.nix
-Date: Mon, 10 Apr 2023 09:37:22 +0000
-Message-ID: <225555.patch.9604890e7228@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] qt6.qtModules: use callPackage
+Date: Mon, 10 Apr 2023 09:37:23 +0000
+Message-ID: <225555.patch.845e49120529@nixpkgs.nixlore.dev>
 In-Reply-To: <225555@nixpkgs.nixlore.dev>
 References: <225555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225555/commits/9604890e7228b5e389e28a53cbbb31a9b4a27bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225555/commits/845e491205297c02d3cf25702f2762ced9b30c55
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/default.nix | 8 ++------
- pkgs/top-level/all-packages.nix             | 9 ++-------
- 2 files changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/qt-6/default.nix  | 11 ++++-------
+ pkgs/development/libraries/qt-6/qtModule.nix |  4 +---
+ 2 files changed, 5 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index f0cfc91ac014..20fd5e70c20f 100644
+index 20fd5e70c20f..4fcca3fd7b9f 100644
 --- a/pkgs/development/libraries/qt-6/default.nix
 +++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -15,11 +15,7 @@
- , cmake
- , ninja
- , writeText
--, gstreamer
--, gst-plugins-base
--, gst-plugins-good
--, gst-libav
--, gst-vaapi
-+, gst_all_1
- , gtk3
- , dconf
- , libglvnd
-@@ -111,7 +107,7 @@ let
-       qtlanguageserver = callPackage ./modules/qtlanguageserver.nix { };
-       qtlottie = callPackage ./modules/qtlottie.nix { };
-       qtmultimedia = callPackage ./modules/qtmultimedia.nix {
--        inherit gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi;
-+        inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi;
-         inherit (darwin.apple_sdk_11_0.frameworks) VideoToolbox;
-       };
-       qtnetworkauth = callPackage ./modules/qtnetworkauth.nix { };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f0487330181..033486a28c6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23216,13 +23216,8 @@ with pkgs;
-   qtEnv = qt5.env;
-   qt5Full = qt5.full;
+@@ -33,18 +33,15 @@ let
+     mirror = "mirror://qt";
+   };
  
--  qt6 = recurseIntoAttrs (makeOverridable
--    (import ../development/libraries/qt-6) {
--      inherit newScope;
--      inherit lib fetchurl fetchpatch fetchgit fetchFromGitHub makeSetupHook makeWrapper writeText;
--      inherit bison cups dconf harfbuzz libGL perl gtk3 ninja;
--      inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi;
--      inherit darwin buildPackages libglvnd;
-+  qt6 = recurseIntoAttrs
-+    (callPackage ../development/libraries/qt-6 {
-       stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-       cmake = cmake.overrideAttrs (attrs: {
-         patches = attrs.patches ++ [
+-  qtModule =
+-    import ./qtModule.nix
+-      { inherit stdenv lib perl cmake ninja writeText; }
+-      { inherit self srcs; };
+-
+   addPackages = self: with self;
+     let
+-      callPackage = self.newScope ({ inherit qtModule stdenv srcs; });
++      callPackage = self.newScope ({ inherit qtModule stdenv srcs cmake; });
+     in
+     {
+ 
+-      inherit callPackage qtModule srcs;
++      inherit callPackage srcs;
++
++      qtModule = callPackage ./qtModule.nix { inherit self; };
+ 
+       qtbase = callPackage ./modules/qtbase.nix {
+         withGtk3 = true;
+diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
+index 28180d3b0ca3..896455cbb27a 100644
+--- a/pkgs/development/libraries/qt-6/qtModule.nix
++++ b/pkgs/development/libraries/qt-6/qtModule.nix
+@@ -1,6 +1,4 @@
+-{ stdenv, lib, perl, cmake, ninja, writeText }:
+-
+-{ self, srcs, patches ? [ ] }:
++{ stdenv, lib, perl, cmake, ninja, writeText, self, srcs, patches ? [ ] }:
+ 
+ args:
+ 
