@@ -1,23 +1,47 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kotlin{-native}:_1.8.10_=E2=86=92_1.8.20?=
-Date: Mon, 10 Apr 2023 01:16:41 +0000
-Message-ID: <225413.r1376986695@nixpkgs.nixlore.dev>
-In-Reply-To: <225413@nixpkgs.nixlore.dev>
-References: <225413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-yubikey: 0.3.3 -> 0.4.0
+Date: Mon, 10 Apr 2023 01:17:48 +0000
+Message-ID: <225421.r1376987063@nixpkgs.nixlore.dev>
+In-Reply-To: <225421@nixpkgs.nixlore.dev>
+References: <225421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225413#pullrequestreview-1376986695
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225421#pullrequestreview-1376987063
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-```
-2 packages built:
-kotlin kotlin-native
-```
-with nixpkgs-review
+Result of `nixpkgs-review pr 225421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+  1 package built:
+
+- age-plugin-yubikey
+
+---
+
+Result of `nixpkgs-review pr 225421` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- age-plugin-yubikey
+
+---
+
+Result of `nixpkgs-review pr 225421` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- age-plugin-yubikey
+
+---
+
+Result of `nixpkgs-review pr 225421` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- age-plugin-yubikey
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
