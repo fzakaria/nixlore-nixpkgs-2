@@ -1,31 +1,15 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] seafile-client: 8.0.7 -> 9.0.2
-Date: Mon, 10 Apr 2023 16:09:44 +0000
-Message-ID: <223575.r1377742299@nixpkgs.nixlore.dev>
-In-Reply-To: <223575@nixpkgs.nixlore.dev>
-References: <223575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: bootctl: clean up handling of files with no version information
+Date: Mon, 10 Apr 2023 16:36:23 +0000
+Message-ID: <223998.c1502035935@nixpkgs.nixlore.dev>
+In-Reply-To: <223998@nixpkgs.nixlore.dev>
+References: <223998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223575#pullrequestreview-1377742299
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223998#issuecomment-1502035935
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 223575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- libsearpc (python310Packages.pysearpc)
-- seafile-server (python310Packages.seaserv)
-- python311Packages.pysearpc
-- python311Packages.seaserv
-- seafile-client
-- seafile-shared
-- seahub
-
-Seafile tests passed :white_check_mark:
-
-Reviewed-by: greizgh <greizgh@users.noreply.github.com>
+Please poke upstream to cherry-pick this into systemd-stable.
