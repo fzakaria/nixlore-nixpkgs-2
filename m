@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulldown-cmark: init at 0.9.2
-Date: Mon, 10 Apr 2023 22:42:22 +0000
-Message-ID: <217765.rc1162144839@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 23:14:54 +0000
+Message-ID: <217765.rc1162159621@nixpkgs.nixlore.dev>
 In-Reply-To: <217765.rc1162098615@nixpkgs.nixlore.dev>
 References: <217765@nixpkgs.nixlore.dev> <217765.rc1162098615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217765#discussion_r1162144839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217765#discussion_r1162159621
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A pull parser for CommonMark written in Rust";
 > +    homepage = "https://github.com/${owner}/${pname}";
 
-Clickable links are highly preferred
+I wasn't aware of this, I just assumed deduplication was preferred. Thanks! This is fixed now.
