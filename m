@@ -1,110 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.owslib: 0.27.2 -> 0.28.0
-Date: Mon, 10 Apr 2023 12:25:18 +0000
-Message-ID: <225570.patch.e82bdca8b2be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.owslib: 0.28.0 -> 0.28.1
+Date: Mon, 10 Apr 2023 12:25:19 +0000
+Message-ID: <225570.patch.3b2eb385e24e@nixpkgs.nixlore.dev>
 In-Reply-To: <225570@nixpkgs.nixlore.dev>
 References: <225570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570/commits/e82bdca8b2be051a878aa372fb11067fd52b075f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225570/commits/3b2eb385e24e9f4c0da0acda4ae8a4fd93e239a8
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
-(cherry picked from commit 8ee7baca653f6eb2855d97cc563321dc4de6dbcf)
+(cherry picked from commit 4b1ebc563fee7a460069ac5e20d2ac2617823a3b)
 ---
- .../python-modules/owslib/default.nix         | 72 +++++++++++++++----
- 1 file changed, 57 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/owslib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
-index c2783642b514..079b6e47b5e7 100644
+index 079b6e47b5e7..45efb9a401a5 100644
 --- a/pkgs/development/python-modules/owslib/default.nix
 +++ b/pkgs/development/python-modules/owslib/default.nix
-@@ -1,28 +1,70 @@
--{ lib, buildPythonPackage, fetchPypi, python-dateutil, requests, pytz, pyproj , pytest, pyyaml } :
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pyproj
-+, pytestCheckHook
-+, python-dateutil
-+, pythonOlder
-+, pytz
-+, pyyaml
-+, requests
-+, python
-+}:
-+
+@@ -13,7 +13,7 @@
+ 
  buildPythonPackage rec {
--  pname = "OWSLib";
--  version = "0.27.2";
-+  pname = "owslib";
-+  version = "0.28.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "owslib";
+-  version = "0.28.0";
++  version = "0.28.1";
+   format = "setuptools";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-4QKqJETf4MhDmrHhd2zA+kfOoowJuKKCEsiTxgF8F5s=";
-+  src = fetchFromGitHub {
-+    owner = "geopython";
-+    repo = "OWSLib";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-o/sNhnEZ9e0BsftN9AhJKuUjKHAHNRPe0grxdAWRVao=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "geopython";
+     repo = "OWSLib";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-o/sNhnEZ9e0BsftN9AhJKuUjKHAHNRPe0grxdAWRVao=";
++    hash = "sha256-qiH6teCJ/4oftSRyBTtiJdlmJn02VwacU72dWi6OXdc=";
    };
  
--  # as now upstream https://github.com/geopython/OWSLib/pull/824
    postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace 'pyproj ' 'pyproj #'
-+    substituteInPlace tox.ini \
-+      --replace " --doctest-modules --doctest-glob 'tests/**/*.txt' --cov-report term-missing --cov owslib" ""
-   '';
- 
--  buildInputs = [ pytest ];
--  propagatedBuildInputs = [ python-dateutil pyproj pytz requests pyyaml ];
-+  propagatedBuildInputs = [
-+    pyproj
-+    python-dateutil
-+    pytz
-+    pyyaml
-+    requests
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "owslib"
-+  ];
- 
--  # 'tests' dir not included in pypy distribution archive.
--  doCheck = false;
-+  preCheck = ''
-+    # _pytest.pathlib.ImportPathMismatchError: ('owslib.swe.sensor.sml', '/build/source/build/...
-+    export PY_IGNORE_IMPORTMISMATCH=1
-+  '';
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_ows_interfaces_wcs"
-+    "test_wfs_110_remotemd"
-+    "test_wfs_200_remotemd"
-+    "test_wms_130_remotemd"
-+    "test_wmts_example_informatievlaanderen"
-+  ];
- 
-   meta = with lib; {
--    description = "client for Open Geospatial Consortium web service interface standards";
--    license = licenses.bsd3;
-+    description = "Client for Open Geospatial Consortium web service interface standards";
-     homepage = "https://www.osgeo.org/projects/owslib/";
-+    changelog = "https://github.com/geopython/OWSLib/blob/${version}/CHANGES.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
