@@ -1,17 +1,17 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "calavera" <calavera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: Introduce overrides
-Date: Sun, 09 Apr 2023 23:36:18 +0000
-Message-ID: <224845.r1376967315@nixpkgs.nixlore.dev>
-In-Reply-To: <224845@nixpkgs.nixlore.dev>
-References: <224845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: from 0.13.0 to 0.18.1
+Date: Mon, 10 Apr 2023 00:51:40 +0000
+Message-ID: <224814.r1376979550@nixpkgs.nixlore.dev>
+In-Reply-To: <224814@nixpkgs.nixlore.dev>
+References: <224814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224845#pullrequestreview-1376967315
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224814#pullrequestreview-1376979550
+X-GitHub-Login: calavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>
+Reviewed-by: calavera <calavera@users.noreply.github.com>
