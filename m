@@ -1,42 +1,77 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "punkeel" <punkeel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_24: 1.24.10+k3s1 -> 1.24.12+k3s1
-Date: Mon, 10 Apr 2023 13:16:11 +0000
-Message-ID: <225562.c1501804651@nixpkgs.nixlore.dev>
-In-Reply-To: <225562@nixpkgs.nixlore.dev>
-References: <225562@nixpkgs.nixlore.dev>
+Subject: Build failure: LLVM 15.0.7 on macOS
+Date: Mon, 10 Apr 2023 13:20:50 +0000
+Message-ID: <225573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225562#issuecomment-1501804651
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225573
+X-GitHub-Login: punkeel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's a shared binary cache for ofborg on PRs: https://github.com/NixOS/ofborg/issues/68
+### Steps To Reproduce
 
-I'm able to get it to build locally, but I run into a test failure for this change.
+Steps to reproduce the behavior:
+1. MacOS M1
+2. Install `llvm`
 
-On master, tests pass, but on this PR, I get a failure:
+### Build log
+
+https://gist.github.com/punkeel/b3419e2635d4429131b0b1b5489eb3b0
 ```
-$ nix build '.#k3s_1_24.tests.single-node'
-error: builder for '/nix/store/zqy2a9c1jf1n28vjsja7vvyx346zmqpf-vm-test-run-k3s-1.24.12+k3s1-single-node.drv' failed with exit code 1;
-       last 10 log lines:
-       >     driver.run_tests()
-       >   File "/nix/store/lm0dq5j8wa6dr8db5y8cpn1kfz0iiwqr-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/driver.py", line 142, in run_tests
-       >     self.test_script()
-       >   File "/nix/store/lm0dq5j8wa6dr8db5y8cpn1kfz0iiwqr-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/driver.py", line 138, in test_script
-       >     exec(self.tests, symbols, None)
-       >   File "<string>", line 14, in <module>
-       >   File "/nix/store/lm0dq5j8wa6dr8db5y8cpn1kfz0iiwqr-nixos-test-driver-1.1/lib/python3.10/site-packages/test_driver/machine.py", line 598, in succeed
-       >     raise Exception(f"command `{command}` failed (exit code {status})")
-       > Exception: command `k3s kubectl wait --for 'condition=Ready' pod/test` failed (exit code 1)
-       > kill vlan (pid 7)
-       For full logs, run 'nix log /nix/store/zqy2a9c1jf1n28vjsja7vvyx346zmqpf-vm-test-run-k3s-1.24.12+k3s1-single-node.drv'.
+[4029/4029] Linking CXX executable unittests/tools/llvm-exegesis/LLVMExegesisTests
+buildPhase completed in 13 minutes 47 seconds
+@nix { "action": "setPhase", "phase": "checkPhase" }
+running tests
+check flags: -j10 check-all
+[1/2] Preparing lit tests
+[1/2] Running all regression tests
+llvm-lit: /private/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/utils/lit/lit/TestingConfig.py:136: fatal: unable to parse config file '/private/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/test/lit.cfg.py', traceback: Traceback (most recent call last):
+  File "/private/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/utils/lit/lit/TestingConfig.py", line 125, in load_from_path
+    exec(compile(data, path, 'exec'), cfg_globals, None)
+  File "/private/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/test/lit.cfg.py", line 447, in <module>
+    sysctl_cmd = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+  File "/nix/store/cc705zcw6dly3zghdhd0m3cf1cn9a4r4-python3-3.10.9/lib/python3.10/subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/cc705zcw6dly3zghdhd0m3cf1cn9a4r4-python3-3.10.9/lib/python3.10/subprocess.py", line 1847, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'sysctl'
+
+FAILED: CMakeFiles/check-all /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/CMakeFiles/check-all 
+cd /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build && /nix/store/2k748c8555bj2s4l4c2zan6rbshiqdpq-python3-3.10.9-env/bin/python3.10 /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/./bin/llvm-lit -svj10 --no-progress-bar --param polly_site_config=/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/tools/polly/test/lit.site.cfg --param polly_unit_site_config=/tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/tools/polly/test/Unit/lit.site.cfg /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/tools/polly/test /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/utils/lit /tmp/nix-build-llvm-15.0.7.drv-0/llvm-src-15.0.7/llvm/build/test
+ninja: build stopped: subcommand failed.
 ```
-Looking at the logs, it seems to be waiting for the node to show up. The failure is it waiting on the pod to run with the below being repeated:
+### Additional context
+
+It seems to build properly, but fails when running tests.
+
+I encounter this error when upgrading from LLVM 14.0.6 to LLVM 15.0.7.
+I first encountered this issue when using the `22.11` channel. I am using the `unstable` channel, still broken.
+
+### Notify maintainers
+
+@dtzWill
+@ericson2314
+@lovek323
+@primeos
+@qyliss
+@raitobezarius
+@rrbutani
+@sternenseemann
+
+### Metadata
+```console
+~ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(maxime): `"stable-22.11-darwin, unstable"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
-machine # [   59.570226] k3s[920]: time="2023-04-10T13:10:24Z" level=info msg="Waiting for containerd startup: rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService"
-machine # [   59.705364] k3s[920]: time="2023-04-10T13:10:24Z" level=info msg="Waiting for control-plane node machine startup: nodes \"machine\" not found"
-machine # error: timed out waiting for the condition on pods/test
-```
-I can investigate the failure more later this week hopefully
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225573
