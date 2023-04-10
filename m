@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc2538-bsl: init at unstable-2022-08-03
-Date: Mon, 10 Apr 2023 19:47:31 +0000
-Message-ID: <221394.rc1162030226@nixpkgs.nixlore.dev>
-In-Reply-To: <221394.patch.7d93691caeeb@nixpkgs.nixlore.dev>
-References: <221394@nixpkgs.nixlore.dev> <221394.patch.7d93691caeeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygltf: 2.8.3 -> 2.8.8
+Date: Mon, 10 Apr 2023 21:01:20 +0000
+Message-ID: <221168.r1378130251@nixpkgs.nixlore.dev>
+In-Reply-To: <221168@nixpkgs.nixlore.dev>
+References: <221168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221394#discussion_r1162030226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221168#pullrequestreview-1378130251
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cc2538-bsl/default.nix b/pkgs/tools/misc/cc2538-bsl/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib, fetchFromGitHub, python3Packages }:
-> +
-> +python3Packages.buildPythonPackage rec {
-> +  pname = "cc2538-bsl";
-> +  version = "unstable-2022-08-03";
-> +  setuptoolsVersion = "0.1.dev0+g${lib.substring 0 7 src.rev}";
+Approved.
 
-```suggestion
-```
+Diff LGTM now, but can't verify that the build result is fine since my Nix box is defunct.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
