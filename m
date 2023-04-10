@@ -1,23 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Mon, 10 Apr 2023 05:57:25 +0000
-Message-ID: <225401.rc1161456614@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1161323907@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1161323907@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 06:01:52 +0000
+Message-ID: <225401.rc1161458537@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1161323768@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1161323768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161456614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1161458537
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-> @@ -1,32 +1,27 @@
-> -{ mkDerivation, fetchurl, makeWrapper, lib, php }:
-> +{ buildPHPproject, fetchFromGitHub, lib }:
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -49,12 +49,19 @@
+> [...]
+> +  buildPecl = import ../build-support/php/build-pecl.nix {
+>      php = php.unwrapped;
+>      inherit lib;
+>      inherit (pkgs) stdenv autoreconfHook fetchurl re2c nix-update-script;
+>    };
 >  
-> -mkDerivation (finalAttrs: {
-> +buildPHPproject rec {
+> +  buildPHPproject = import ../build-support/php/build-php.nix {
+> +    php = php.unwrapped;
 
-This is now done.
+I removed it and used `php` only.
