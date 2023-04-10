@@ -1,13 +1,13 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] flatpak: 1.14.2 -> 1.14.4
-Date: Mon, 10 Apr 2023 20:08:20 +0000
-Message-ID: <225556.rc1162045494@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2023 20:10:19 +0000
+Message-ID: <225556.rc1162047486@nixpkgs.nixlore.dev>
 In-Reply-To: <225556.rc1162023139@nixpkgs.nixlore.dev>
 References: <225556@nixpkgs.nixlore.dev> <225556.rc1162023139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225556#discussion_r1162045494
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225556#discussion_r1162047486
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k="; # Taken from https://github.com/flatpak/flatpak/releases/
 > +    hash = "sha256-ijTb0LZ8Q051mLmOxpCVPQRvDbJuSArq+0bXKuxxZ5k=";
 
-but why the change to `hash`?
+That change's indeed unneeded.
