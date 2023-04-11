@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.22.6 -> 3.22.10
-Date: Tue, 11 Apr 2023 17:25:26 +0000
-Message-ID: <222910.closed.1681233926@nixpkgs.nixlore.dev>
-In-Reply-To: <222910@nixpkgs.nixlore.dev>
-References: <222910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etlegacy: init at 2.81.1
+Date: Tue, 11 Apr 2023 21:54:23 +0000
+Message-ID: <222633.c1504158014@nixpkgs.nixlore.dev>
+In-Reply-To: <222633@nixpkgs.nixlore.dev>
+References: <222633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222910
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222633#issuecomment-1504158014
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Big thanks to @teto for all his guidance with getting the derivation into a better state.
