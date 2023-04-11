@@ -1,35 +1,40 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] prusa-slicer: Remove compiler warning override
-Date: Tue, 11 Apr 2023 22:34:54 +0000
-Message-ID: <225817.patch.c0cc81868ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] super-slicer: Fix libexpat linking issue
+Date: Tue, 11 Apr 2023 22:34:55 +0000
+Message-ID: <225817.patch.ac9ee4185b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <225817@nixpkgs.nixlore.dev>
 References: <225817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817/commits/c0cc81868ed64076720c166bbe8b547e03746e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817/commits/ac9ee4185b1deef05040a795c11bb8e1cb3ab270
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eigen disables -Wignored-attributes on its own now.
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/misc/prusa-slicer/super-slicer.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index c397bfca2b5b..0c9907764f22 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -114,11 +114,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # additionally need to set the path via the NLOPT environment variable.
-   NLOPT = nlopt;
+diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index 368180d8b24c..308c0949f134 100644
+--- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
++++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+@@ -47,10 +47,15 @@ let
+       fetchSubmodules = true;
+     };
  
--  # Disable compiler warnings that clutter the build log.
--  # It seems to be a known issue for Eigen:
--  # http://eigen.tuxfamily.org/bz/show_bug.cgi?id=1221
--  env.NIX_CFLAGS_COMPILE = "-Wno-ignored-attributes";
--
-   # prusa-slicer uses dlopen on `libudev.so` at runtime
-   NIX_LDFLAGS = lib.optionalString withSystemd "-ludev";
+-    # wxScintilla is not used on macOS
++    # - wxScintilla is not used on macOS
++    # - Partially applied upstream changes cause a bug when trying to link against a nonexistent libexpat
+     prePatch = super.prePatch + ''
+       substituteInPlace src/CMakeLists.txt \
+-        --replace "scintilla" ""
++        --replace "scintilla" "" \
++        --replace "list(APPEND wxWidgets_LIBRARIES libexpat)" "list(APPEND wxWidgets_LIBRARIES EXPAT::EXPAT)"
++
++      substituteInPlace src/libslic3r/CMakeLists.txt \
++        --replace "libexpat" "EXPAT::EXPAT"
+     '';
  
+     # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
