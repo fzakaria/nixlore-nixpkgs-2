@@ -1,17 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `scribus --version` crashes
-Date: Tue, 11 Apr 2023 16:04:13 +0000
-Message-ID: <225751.c1503681074@nixpkgs.nixlore.dev>
-In-Reply-To: <225751@nixpkgs.nixlore.dev>
-References: <225751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkmake: 0.2.1 -> 0.2.2
+Date: Tue, 11 Apr 2023 16:08:48 +0000
+Message-ID: <225738.r1379641795@nixpkgs.nixlore.dev>
+In-Reply-To: <225738@nixpkgs.nixlore.dev>
+References: <225738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225751#issuecomment-1503681074
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225738#pullrequestreview-1379641795
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mh, that's bad. Unfortunately I'm out of ideas here, but I suppose that some combination of env variables should trick Scribus?
+Approved.
 
-Hacks aside this looks like a Scribus bug to me tbh, Scribus should handle being run headless.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
