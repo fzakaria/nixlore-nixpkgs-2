@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Tue, 11 Apr 2023 20:24:26 +0000
-Message-ID: <169116.rc1163287923@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 20:27:32 +0000
+Message-ID: <169116.rc1163291609@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc1163241251@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc1163241251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163287923
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163291609
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        enable = systemdStage1;
 > +        initrdBin = [ pkgs.iproute ];
 
-@0x4A6F I've tried it both ways and I get the exact same derivation, and it builds successfully. There must be something one of us is missing?
+`iproute` worked fine for me, too. But I've seen that sometimes iproute2 is used in the module, so maybe just change it for consistency reasons?
