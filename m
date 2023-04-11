@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.galois: fix broken dep constraints
-Date: Tue, 11 Apr 2023 06:44:20 +0000
-Message-ID: <225676.c1502765831@nixpkgs.nixlore.dev>
-In-Reply-To: <225676@nixpkgs.nixlore.dev>
-References: <225676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 3.1.1 -> 3.2.1
+Date: Tue, 11 Apr 2023 06:50:28 +0000
+Message-ID: <225611.c1502771404@nixpkgs.nixlore.dev>
+In-Reply-To: <225611@nixpkgs.nixlore.dev>
+References: <225611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225676#issuecomment-1502765831
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225611#issuecomment-1502771404
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.galois
-- python310Packages.galois.dist
+`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+1 package updated:
+github-desktop (3.1.1 → 3.2.1)
