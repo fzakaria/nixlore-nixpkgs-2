@@ -1,21 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Tue, 11 Apr 2023 13:38:38 +0000
-Message-ID: <223056.r1379281360@nixpkgs.nixlore.dev>
-In-Reply-To: <223056@nixpkgs.nixlore.dev>
-References: <223056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
+Date: Tue, 11 Apr 2023 13:42:04 +0000
+Message-ID: <223553.rc1162839081@nixpkgs.nixlore.dev>
+In-Reply-To: <223553.patch.f674237d9fea@nixpkgs.nixlore.dev>
+References: <223553@nixpkgs.nixlore.dev> <223553.patch.f674237d9fea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#pullrequestreview-1379281360
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1162839081
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/kickoff/default.nix b/pkgs/applications/misc/kickoff/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, stdenv
 
-It's working perfectly.
-
-I removed the runtime dir my previous version was using, then applied this patch, and it's all working nice. LSP, warnings and so on.
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+```suggestion
+```
