@@ -1,27 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pufferpanel: init
-Date: Tue, 11 Apr 2023 08:40:01 +0000
-Message-ID: <225274.rc1162485807@nixpkgs.nixlore.dev>
-In-Reply-To: <225274.rc1161959328@nixpkgs.nixlore.dev>
-References: <225274@nixpkgs.nixlore.dev> <225274.rc1161959328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin.dde-file-manager: init at 6.0.13
+Date: Tue, 11 Apr 2023 08:47:02 +0000
+Message-ID: <225534.rc1162493953@nixpkgs.nixlore.dev>
+In-Reply-To: <225534.rc1161892907@nixpkgs.nixlore.dev>
+References: <225534@nixpkgs.nixlore.dev> <225534.rc1161892907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225274#discussion_r1162485807
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225534#discussion_r1162493953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pufferpanel.nix b/nixos/modules/services/misc/pufferpanel.nix
-> @@ -0,0 +1,401 @@
+> diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+> @@ -0,0 +1,178 @@
 > [...]
-> +          It is otherwise recommended to configure required packages via
-> +          {option}`extraPackages` with this option disabled.
+> +    "-DVERSION=${version}"
+> +    "-DDEEPIN_OS_VERSION=20"
+> +  ];
 > +
-> +          [templates]: https://github.com/PufferPanel/templates
-> +        '';
-> +      };
+> +  enableParallelBuilding = true;
 > +
-> +      dynamicLinker = lib.mkOption {
+> +  qtWrapperArgs = [
+> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ mpv ffmpeg ffmpegthumbnailer gst_all_1.gstreamer gst_all_1.gst-plugins-base ]}"
 
-Actually, no, it’s possible to set FHS-compatible PufferPanel wrapper (i.e. `buildFHSUserEnv`) using `package` option. I’ll document that and remove `compat` block. Requires loosening `RestrictNamespaces` to allow `mnt` and `user` (mount and user namespaces), but that shouldn’t be an issue.
+We can't use patchelf/autopatchelfHook? Those methods would not have the mentioned problem.
