@@ -1,40 +1,48 @@
-From: "markbeep" <markbeep@users.noreply.github.com>
+From: "Mark" <mrkswrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ramfetch: 1.1.0 -> 1.1.0a
-Date: Tue, 11 Apr 2023 15:04:22 +0000
-Message-ID: <225754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ramfetch: 1.1.0 -> 1.1.0a
+Date: Tue, 11 Apr 2023 15:04:23 +0000
+Message-ID: <225754.patch.aa4692d56635@nixpkgs.nixlore.dev>
+In-Reply-To: <225754@nixpkgs.nixlore.dev>
+References: <225754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225754/commits/aa4692d56635eb254c76620c7a1fd337fae1d065
 X-GitHub-Login: markbeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The old repository owner deleted their account and the repository was deleted. This change updates the repository to a copy.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225754
-base-commit: bc8ebd6a1249ea537fc229ff0108e8e3101f6f38
+ pkgs/tools/misc/ramfetch/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/ramfetch/default.nix b/pkgs/tools/misc/ramfetch/default.nix
+index a5708866d9fa..a60315eaa58c 100644
+--- a/pkgs/tools/misc/ramfetch/default.nix
++++ b/pkgs/tools/misc/ramfetch/default.nix
+@@ -5,12 +5,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ramfetch";
+-  version = "1.1.0";
++  version = "1.1.0a";
+ 
+   src = fetchgit {
+-    url = "https://codeberg.org/o69mar/ramfetch.git";
+-    rev = "v${version}";
+-    hash = "sha256-XUph+rTbw5LXWRq+OSKl0EjFac+MQAx3NBu4rWdWR3w=";
++    url = "https://codeberg.org/jahway603/ramfetch.git";
++    rev = version;
++    hash = "sha256-sUreZ6zm+a1N77OZszjnpS4mmo5wL1dhNGVldJCGoag=";
+   };
+ 
+   dontBuild = true;
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A tool which displays memory information";
+-    homepage = "https://codeberg.org/o69mar/ramfetch";
++    homepage = "https://codeberg.org/jahway603/ramfetch";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.markbeep ];
