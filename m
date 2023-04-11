@@ -1,15 +1,18 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/10]_texlive.combine:_move_dependencies_to_attribu?= =?utf-8?q?te_tlDeps,_resolve_them_=E2=80=A6?=
-Date: Mon, 10 Apr 2023 12:09:21 +0000
-Message-ID: <218331.c1501746679@nixpkgs.nixlore.dev>
-In-Reply-To: <218331@nixpkgs.nixlore.dev>
-References: <218331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
+Date: Tue, 11 Apr 2023 06:05:43 +0000
+Message-ID: <218143.c1502734567@nixpkgs.nixlore.dev>
+In-Reply-To: <218143@nixpkgs.nixlore.dev>
+References: <218143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218331#issuecomment-1501746679
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1502734567
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry @K900, I was waiting on #224806 (which will cut down the TeX Live reverse dependencies to around 500-550) and I didn't want this to miss the 23.05 release, so I have been working on master. @veprbl I'll put the other PRs is draft until #224806 is merged.
+`newsflash` [can't cope](https://hydra.nixos.org/build/215454641#tabs-summary) with the webkitgtk upgrade.  Maintainers: @kira-bruneau, @Stunkymonkey
+
+Edit(bobby285271): More info & fix -> https://gitlab.com/news-flash/news_flash_gtk/-/issues/416
+Edit 2: 599626814d9fcc4bb8cfc66e57bf33e49f618056
