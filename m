@@ -1,15 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dinoscore: init at 0.4.0
-Date: Tue, 11 Apr 2023 15:23:55 +0000
-Message-ID: <223416.c1503605975@nixpkgs.nixlore.dev>
-In-Reply-To: <223416@nixpkgs.nixlore.dev>
-References: <223416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
+Date: Tue, 11 Apr 2023 16:28:00 +0000
+Message-ID: <223553.rc1163066705@nixpkgs.nixlore.dev>
+In-Reply-To: <223553.rc1159232181@nixpkgs.nixlore.dev>
+References: <223553@nixpkgs.nixlore.dev> <223553.rc1159232181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223416#issuecomment-1503605975
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1163066705
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, it works now. I grepped for PYTHONPATH and found a lot of ways of how to set it, but among the results was `totem` which is a Gtk application too and it uses `wrapPrefixVariables = [ "PYTHONPATH" ];` which also worked for me.
+> diff --git a/pkgs/applications/misc/kickoff/default.nix b/pkgs/applications/misc/kickoff/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, wayland
+> +, libxkbcommon
+> +, makeWrapper
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "kickoff";
+> +  version = "v0.7.0";
+
+This change seems to have been missed.
