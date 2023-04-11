@@ -1,46 +1,98 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checkmake: fix version information and date of the man page, refactor
-Date: Tue, 11 Apr 2023 16:22:52 +0000
-Message-ID: <225768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checkmake: fix version information and date of the man page, refactor
+Date: Tue, 11 Apr 2023 16:22:53 +0000
+Message-ID: <225768.patch.76010e75e6f8@nixpkgs.nixlore.dev>
+In-Reply-To: <225768@nixpkgs.nixlore.dev>
+References: <225768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225768/commits/76010e75e6f81d0e09aceb675b842514e211cbf1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-before
-```console
-checkmake  built at  by  with 
-```
-after
-```console
-checkmake 0.2.2 built at 1970-01-01T00:00:00Z by nixpkgs with go1.20.2
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225768
-base-commit: 2dfbb7c8891da0429caa8c0d198570bd58d0f9be
+ pkgs/development/tools/checkmake/default.nix | 55 ++++++++++++--------
+ 1 file changed, 33 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/checkmake/default.nix b/pkgs/development/tools/checkmake/default.nix
+index 25da89281d77..f25a825e37d9 100644
+--- a/pkgs/development/tools/checkmake/default.nix
++++ b/pkgs/development/tools/checkmake/default.nix
+@@ -1,4 +1,10 @@
+-{ buildGoModule, fetchFromGitHub, pandoc, lib }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, pandoc
++, go
++}:
+ 
+ buildGoModule rec {
+   pname = "checkmake";
+@@ -8,37 +14,42 @@ buildGoModule rec {
+     owner = "mrtazz";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Ql8XSQA/w7wT9GbmYOM2vG15GVqj9LxOGIu8Wqp9Wao=";
++    hash = "sha256-Ql8XSQA/w7wT9GbmYOM2vG15GVqj9LxOGIu8Wqp9Wao=";
+   };
+ 
+-  vendorSha256 = null;
+-
+-  nativeBuildInputs = [ pandoc ];
+-
+-  preBuild =
+-    let
+-      buildVars = {
+-        version = version;
+-        buildTime = "N/A";
+-        builder = "nix";
+-        goversion = "$(go version | egrep -o 'go[0-9]+[.][^ ]*')";
+-      };
+-      buildVarsFlags = lib.concatStringsSep " " (lib.mapAttrsToList (k: v: "-X main.${k}=${v}") buildVars);
+-    in
+-    ''
+-      buildFlagsArray+=("-ldflags=${buildVarsFlags}")
+-    '';
++  vendorHash = null;
++
++  nativeBuildInputs = [
++    installShellFiles
++    pandoc
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++    "-X=main.buildTime=1970-01-01T00:00:00Z"
++    "-X=main.builder=nixpkgs"
++    "-X=main.goversion=go${go.version}"
++  ];
++
++  postPatch = ''
++    substituteInPlace man/man1/checkmake.1.md \
++      --replace REPLACE_DATE 1970-01-01T00:00:00Z
++  '';
+ 
+-  ldflags = [ "-s" "-w" ];
++  postBuild = ''
++    pandoc man/man1/checkmake.1.md -st man -o man/man1/checkmake.1
++  '';
+ 
+   postInstall = ''
+-    mkdir -p $out/share/man/man1
+-    pandoc -s -t man -o $out/share/man/man1/checkmake.1 man/man1/checkmake.1.md
++    installManPage man/man1/checkmake.1
+   '';
+ 
+   meta = with lib; {
+     description = "Experimental tool for linting and checking Makefiles";
+     homepage = "https://github.com/mrtazz/checkmake";
++    changelog = "https://github.com/mrtazz/checkmake/releases/tag/${src.rev}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ vidbina ];
+     longDescription = ''
