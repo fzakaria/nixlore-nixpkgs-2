@@ -1,38 +1,69 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] ocamlPackages.jsonaf: use Dune 3
-Date: Tue, 11 Apr 2023 05:00:31 +0000
-Message-ID: <225681.patch.9db7b70800c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] ocamlPackages.faraday: use Dune 3
+Date: Tue, 11 Apr 2023 05:00:32 +0000
+Message-ID: <225681.patch.248265cdc34c@nixpkgs.nixlore.dev>
 In-Reply-To: <225681@nixpkgs.nixlore.dev>
 References: <225681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225681/commits/9db7b70800c071bffbf39de384d5af0b523cc621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225681/commits/248265cdc34c9d3aa6c009e3bfc012c9b2aea412
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ocaml-modules/faraday/async.nix    | 1 +
+ pkgs/development/ocaml-modules/faraday/default.nix  | 1 +
+ pkgs/development/ocaml-modules/faraday/lwt-unix.nix | 1 +
+ pkgs/development/ocaml-modules/faraday/lwt.nix      | 1 +
+ 4 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index 59f146542e12..03ade70ffd5d 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -451,6 +451,7 @@ with self;
+diff --git a/pkgs/development/ocaml-modules/faraday/async.nix b/pkgs/development/ocaml-modules/faraday/async.nix
+index f24866a815c1..18d1b76f043f 100644
+--- a/pkgs/development/ocaml-modules/faraday/async.nix
++++ b/pkgs/development/ocaml-modules/faraday/async.nix
+@@ -5,6 +5,7 @@ buildDunePackage rec {
+   inherit (faraday) version src;
  
-   jsonaf = janePackage {
-     pname = "jsonaf";
-+    duneVersion = "3";
-     hash = "1j9rn8vsvfpgmdpmdqb5qhvss5171j8n3ii1bcgnavqinchbvqa6";
-     meta.description = "A library for parsing, manipulating, and serializing data structured as JSON";
-     propagatedBuildInputs = [ base ppx_jane angstrom faraday ];
-@@ -690,6 +691,7 @@ with self;
+   minimalOCamlVersion = "4.08";
++  duneVersion = "3";
  
-   ppx_jsonaf_conv = janePackage {
-     pname = "ppx_jsonaf_conv";
-+    duneVersion = "3";
-     version = "0.15.1";
-     hash = "0wprs7qmscklyskj4famhaqqisi6jypy414aqba14qdyi43w0cv3";
-     minimumOCamlVersion = "4.08";
+   propagatedBuildInputs = [ faraday core_unix async ];
+ 
+diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
+index 0dcfd5ec02de..38ef4bb475a6 100644
+--- a/pkgs/development/ocaml-modules/faraday/default.nix
++++ b/pkgs/development/ocaml-modules/faraday/default.nix
+@@ -5,6 +5,7 @@ buildDunePackage rec {
+   version = "0.8.2";
+ 
+   minimalOCamlVersion = "4.08";
++  duneVersion = "3";
+ 
+   src = fetchFromGitHub {
+     owner = "inhabitedtype";
+diff --git a/pkgs/development/ocaml-modules/faraday/lwt-unix.nix b/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
+index a184011e9137..1919de47169d 100644
+--- a/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
++++ b/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
+@@ -3,6 +3,7 @@
+ buildDunePackage rec {
+   pname = "faraday-lwt-unix";
+   inherit (faraday) version src;
++  duneVersion = "3";
+ 
+   propagatedBuildInputs = [ lwt faraday-lwt ];
+ 
+diff --git a/pkgs/development/ocaml-modules/faraday/lwt.nix b/pkgs/development/ocaml-modules/faraday/lwt.nix
+index 2db306254f3f..011074f2fba1 100644
+--- a/pkgs/development/ocaml-modules/faraday/lwt.nix
++++ b/pkgs/development/ocaml-modules/faraday/lwt.nix
+@@ -5,6 +5,7 @@ buildDunePackage rec {
+   inherit (faraday) version src;
+ 
+   propagatedBuildInputs = [ faraday lwt ];
++  duneVersion = "3";
+ 
+   meta = faraday.meta // {
+     description = "Lwt support for Faraday";
