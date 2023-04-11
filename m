@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.1.2 -> 1.1.3
-Date: Sun, 09 Apr 2023 17:10:10 +0000
-Message-ID: <202979.c1501172676@nixpkgs.nixlore.dev>
-In-Reply-To: <202979@nixpkgs.nixlore.dev>
-References: <202979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: fix also .so names in darwin
+Date: Tue, 11 Apr 2023 21:47:49 +0000
+Message-ID: <202575.c1504143878@nixpkgs.nixlore.dev>
+In-Reply-To: <202575@nixpkgs.nixlore.dev>
+References: <202575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202979#issuecomment-1501172676
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202575#issuecomment-1504143878
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #225461
+> At least in bemenu I use them https://github.com/Cloudef/bemenu/blob/master/darwin.nix#L23-L30
+
+This snippet could then be removed ?
