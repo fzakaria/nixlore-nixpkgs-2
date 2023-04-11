@@ -1,32 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.dde-file-manager: init at 6.0.13
-Date: Tue, 11 Apr 2023 09:53:38 +0000
-Message-ID: <225534.rc1162575334@nixpkgs.nixlore.dev>
-In-Reply-To: <225534.rc1161892907@nixpkgs.nixlore.dev>
-References: <225534@nixpkgs.nixlore.dev> <225534.rc1161892907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] path-of-building: init at 2.28.0-unstable-2023-04-09
+Date: Tue, 11 Apr 2023 10:02:49 +0000
+Message-ID: <225391.rc1162585957@nixpkgs.nixlore.dev>
+In-Reply-To: <225391.rc1162506567@nixpkgs.nixlore.dev>
+References: <225391@nixpkgs.nixlore.dev> <225391.rc1162506567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225534#discussion_r1162575334
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225391#discussion_r1162585957
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-> @@ -0,0 +1,178 @@
+> diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    "-DVERSION=${version}"
-> +    "-DDEEPIN_OS_VERSION=20"
-> +  ];
+> +  '';
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  qtWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ mpv ffmpeg ffmpegthumbnailer gst_all_1.gstreamer gst_all_1.gst-plugins-base ]}"
+> +  meta = {
+> +    description = "Offline build planner for Path of Exile";
+> +    homepage = "https://pathofbuilding.community/";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.k900 ];
+> +    mainProgram = "pobfrontend";
 
-There is a function with poor generality in deepin-movie: libPath, 
-https://github.com/linuxdeepin/deepin-movie-reborn/blob/6b3b48b3be7e122a477f24c8da0e11382e0db06d/src/libdmr/filefilter.cpp#L73-L89
-
-A workaround is patch libPath("libavcodec.so") to "/nix/store/....../libavcodec.so"
-
-Another way is just use QLibrary，this should work with `rpath/runpath`
+I guess. I don't think upstream cares about Darwin either.
