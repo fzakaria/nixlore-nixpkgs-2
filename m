@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xcbutil{,errors,image,keysyms,renderutil,wm}: update to 2023 April
-Date: Tue, 11 Apr 2023 18:32:03 +0000
-Message-ID: <224961.merged.1681237923@nixpkgs.nixlore.dev>
-In-Reply-To: <224961@nixpkgs.nixlore.dev>
-References: <224961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osrm-backend: support for mac
+Date: Tue, 11 Apr 2023 19:09:59 +0000
+Message-ID: <225008.rc1163222393@nixpkgs.nixlore.dev>
+In-Reply-To: <225008.patch.8ca6b762bf60@nixpkgs.nixlore.dev>
+References: <225008@nixpkgs.nixlore.dev> <225008.patch.8ca6b762bf60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224961
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225008#discussion_r1163222393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6bd147a0855c6875598f48a804bf1ae3c123d5eb.
+> diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
+> @@ -1,25 +1,23 @@
+> [...]
+>    buildInputs = [ boost-build lua boost ];
+>  
+>    propagatedBuildInputs = [ lua ];
+>  
+> -  buildPhase = "LUA_PATH=${lua} bjam release";
+> -
+> -  installPhase = "LUA_PATH=${lua} bjam --prefix=$out release install";
+> +  buildPhase = "cmake .";
+
+I think the cmake setup-hook should also do this.
