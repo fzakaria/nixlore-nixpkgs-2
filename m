@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "olivia-fl" <olivia-fl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zstd:_1.5.4_=E2=86=92_1.5.5?=
-Date: Tue, 11 Apr 2023 16:46:01 +0000
-Message-ID: <224738.merged.1681231561@nixpkgs.nixlore.dev>
-In-Reply-To: <224738@nixpkgs.nixlore.dev>
-References: <224738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] promexplorer: init at 0.0.3
+Date: Tue, 11 Apr 2023 17:20:58 +0000
+Message-ID: <224854.c1503804833@nixpkgs.nixlore.dev>
+In-Reply-To: <224854@nixpkgs.nixlore.dev>
+References: <224854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224738
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224854#issuecomment-1503804833
+X-GitHub-Login: olivia-fl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 116d2af31297097dcf1d2e7a8f6909e042870248.
+The `Security` dependency comes from nim's standard library rng, and so any nim app that uses the rng currently needs it explicitly declared. Because of this, most nim apps in nixpkgs are currently broken on darwin.
+
+It seems like how this would work ideally is that the nim standard library should have `propagatedBuildInputs = optional isDarwin Security`, but I haven't figured out a good way to do this, because the standard library is bundled with the `nim` derivation. `nim` is always a `nativeBuildInput`, and so it's propagated inputs don't get passed through.
