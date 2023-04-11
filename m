@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmt: 2.4.3 -> 2.5.0
-Date: Tue, 11 Apr 2023 10:30:19 +0000
-Message-ID: <225723.patch.84dbda044fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <225723@nixpkgs.nixlore.dev>
-References: <225723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_24: 1.24.10+k3s1 -> 1.24.12+k3s1
+Date: Tue, 11 Apr 2023 10:39:21 +0000
+Message-ID: <225562.c1503089653@nixpkgs.nixlore.dev>
+In-Reply-To: <225562@nixpkgs.nixlore.dev>
+References: <225562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225723/commits/84dbda044fb88d8b113a1401f4946bab8ce56900
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225562#issuecomment-1503089653
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/opensmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I finally managed to build it by following [these instructions](https://stackoverflow.com/a/72935939/1468388).
 
-diff --git a/pkgs/applications/science/logic/opensmt/default.nix b/pkgs/applications/science/logic/opensmt/default.nix
-index ade194cc6cb8..4bc98d5cacdf 100644
---- a/pkgs/applications/science/logic/opensmt/default.nix
-+++ b/pkgs/applications/science/logic/opensmt/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensmt";
--  version = "2.4.3";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "usi-verification-and-security";
-     repo = "opensmt";
-     rev = "v${version}";
--    sha256 = "sha256-v0CyVMi7Hb4Kdw8v/ZcKXpVHabq4m2cOhsNGXXVI4dw=";
-+    sha256 = "sha256-+u0Go+QU56mmV1G+m+sDOhi3QaWveZILS9fWv8THoWc=";
-   };
- 
-   nativeBuildInputs = [ cmake bison flex ];
+I get these failure logs too: [error.log](https://github.com/NixOS/nixpkgs/files/11199428/error.log)
+
+The important part seems to be indeed:
+
+    Waiting for containerd startup: rpc error: code = Unimplemented desc = unknown service runtime.v1.RuntimeService
+
+Any clues on what's happening here? 🤔 
+
+BTW why the bot failed the builds, but still left the CI as ✅ ? 👀
