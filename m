@@ -1,12 +1,12 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vimPlugins.ltex_extra-nvim: init at 2023-01-29
-Date: Tue, 11 Apr 2023 16:19:47 +0000
-Message-ID: <225767.patch.0a961e6b2af0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vimPlugins.whitespace-nvim: init at 2023-02-13
+Date: Tue, 11 Apr 2023 16:19:48 +0000
+Message-ID: <225767.patch.3a0d22f13033@nixpkgs.nixlore.dev>
 In-Reply-To: <225767@nixpkgs.nixlore.dev>
 References: <225767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225767/commits/0a961e6b2af09bd9404e252c276e502a1c2e6751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225767/commits/3a0d22f1303368b8d7c5273813eb22b06b44d0ed
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d7e7be9a3150..89980bb88e17 100644
+index 89980bb88e17..63146479eb0e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4760,6 +4760,18 @@ final: prev:
-     meta.homepage = "https://github.com/kkharji/lspsaga.nvim/";
+@@ -14243,6 +14243,18 @@ final: prev:
+     meta.homepage = "https://github.com/folke/which-key.nvim/";
    };
  
-+  ltex_extra-nvim = buildVimPluginFrom2Nix {
-+    pname = "ltex_extra.nvim";
-+    version = "2023-01-29";
++  whitespace-nvim = buildVimPluginFrom2Nix {
++    pname = "whitespace.nvim";
++    version = "2023-02-13";
 +    src = fetchFromGitHub {
-+      owner = "barreiroleo";
-+      repo = "ltex_extra.nvim";
-+      rev = "1d2f288ceedc70d5a9c00f55c0d0cc788b5164f2";
-+      sha256 = "1vknp3y3s1pavk9f4n4kb6nnymvcs7pbrnb8ckw18jyk02mfnjfs";
++      owner = "johnfrankmorgan";
++      repo = "whitespace.nvim";
++      rev = "525f67b3f01910c73f07f0848839aab0b7ab9f42";
++      sha256 = "0kv2b099jc9592g0b381rdgzv5wvryy3v95bfk1sdjr9bmzdyjn9";
 +    };
-+    meta.homepage = "https://github.com/barreiroleo/ltex_extra.nvim/";
++    meta.homepage = "https://github.com/johnfrankmorgan/whitespace.nvim/";
 +  };
 +
-   lualine-lsp-progress = buildVimPluginFrom2Nix {
-     pname = "lualine-lsp-progress";
-     version = "2021-10-23";
+   wilder-nvim = buildVimPluginFrom2Nix {
+     pname = "wilder.nvim";
+     version = "2022-08-13";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index d4da228ac450..e7c31f9219a8 100644
+index e7c31f9219a8..82d5760973fd 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -399,6 +399,7 @@ https://github.com/lspcontainers/lspcontainers.nvim/,,
- https://github.com/onsails/lspkind-nvim/,,
- https://github.com/tami5/lspsaga.nvim/,,
- https://github.com/glepnir/lspsaga.nvim/,main,lspsaga-nvim-original
-+https://github.com/barreiroleo/ltex_extra.nvim/,HEAD,
- https://github.com/arkav/lualine-lsp-progress/,,
- https://github.com/nvim-lualine/lualine.nvim/,,
- https://github.com/l3mon4d3/luasnip/,,
+@@ -1196,6 +1196,7 @@ https://github.com/liuchengxu/vista.vim/,,
+ https://github.com/dylanaraps/wal.vim/,,
+ https://github.com/mattn/webapi-vim/,,
+ https://github.com/folke/which-key.nvim/,,
++https://github.com/johnfrankmorgan/whitespace.nvim/,HEAD,
+ https://github.com/gelguy/wilder.nvim/,,
+ https://github.com/gcmt/wildfire.vim/,,
+ https://github.com/fgheng/winbar.nvim/,main,
