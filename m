@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathgl: init at 8.0.1
-Date: Tue, 11 Apr 2023 15:15:05 +0000
-Message-ID: <219573.rc1162975918@nixpkgs.nixlore.dev>
-In-Reply-To: <219573.patch.e733063e6d17@nixpkgs.nixlore.dev>
-References: <219573@nixpkgs.nixlore.dev> <219573.patch.e733063e6d17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Tue, 11 Apr 2023 23:05:13 +0000
+Message-ID: <219815.rc1163411007@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1161168673@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1161168673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219573#discussion_r1162975918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1163411007
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mathgl/default.nix b/pkgs/development/libraries/mathgl/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,127 @@
 > [...]
+> +    export CC=${backendStdenv.cc}/bin/cc
+> +    export CXX=${backendStdenv.cc}/bin/c++
+> +    export TORCH_CUDA_ARCH_LIST="${lib.concatStringsSep ";" cudaCapabilities}"
+> +    export FORCE_CUDA=1
+> +  '';
 > +
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/mathgl/mathgl-${version}.tar.gz";
-> +    sha256 = "sha256-yoS/lIDDntMRLpIMFs49jyiYaY9iiW86V3FBKGIqVao=";
-> +  };
 > +
-> +  buildInputs = [
-> +    cmake
+> +  postPatch = ''
 
-```suggestion
-  nativeBuildInputs = [
-    cmake
-  ];
-    
-  buildInputs = [
-```
+fixed
