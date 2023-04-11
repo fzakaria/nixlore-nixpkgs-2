@@ -1,40 +1,37 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adv_cmds: fix build on aarch64-darwin
-Date: Tue, 11 Apr 2023 03:22:28 +0000
-Message-ID: <225672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adv_cmds: fix build on aarch64-darwin
+Date: Tue, 11 Apr 2023 03:22:29 +0000
+Message-ID: <225672.patch.85f94a09a8fb@nixpkgs.nixlore.dev>
+In-Reply-To: <225672@nixpkgs.nixlore.dev>
+References: <225672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225672/commits/85f94a09a8fbb77ae348c5a47b8b8e5df1f86eac
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`adv_cmds` requires `msgcat.h`, which is in `darwin.Libc` on aarch64-darwin in nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225672
-base-commit: d9b7d64f19e7624edafe15d4de9abe353b333993
+ .../darwin/apple-source-releases/adv_cmds/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
+index 6e659df4d620..9c7d4f7702fb 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, appleDerivation, xcbuild, ncurses, libutil }:
++{ lib, appleDerivation, xcbuild, ncurses, libutil, Libc }:
+ 
+ appleDerivation {
+   # We can't just run the root build, because https://github.com/facebook/xcbuild/issues/264
+@@ -42,7 +42,7 @@ appleDerivation {
+   '';
+ 
+   nativeBuildInputs = [ xcbuild ];
+-  buildInputs = [ ncurses libutil ];
++  buildInputs = [ ncurses libutil Libc ];
+ 
+   meta = {
+     platforms = lib.platforms.darwin;
