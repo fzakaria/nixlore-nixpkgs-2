@@ -1,60 +1,32 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pdfstudio2022, pdfstudioviewer: mark broken
-Date: Tue, 11 Apr 2023 14:14:01 +0000
-Message-ID: <225748.patch.756c5ea52573@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] quartus-prime: use libxcrypt-legacy
+Date: Tue, 11 Apr 2023 14:14:02 +0000
+Message-ID: <225748.patch.7e689a7dd809@nixpkgs.nixlore.dev>
 In-Reply-To: <225748@nixpkgs.nixlore.dev>
 References: <225748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748/commits/756c5ea52573f6ce302daf23f4428e92e539a702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748/commits/7e689a7dd80975205bfb7290396daae0eaf4824c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needs libxcrypt.so.1
 ---
- pkgs/applications/misc/pdfstudio/common.nix  | 2 ++
- pkgs/applications/misc/pdfstudio/default.nix | 4 ++++
- 2 files changed, 6 insertions(+)
+ pkgs/applications/editors/quartus-prime/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/pdfstudio/common.nix b/pkgs/applications/misc/pdfstudio/common.nix
-index f6ee41786950..17bbd6dfc889 100644
---- a/pkgs/applications/misc/pdfstudio/common.nix
-+++ b/pkgs/applications/misc/pdfstudio/common.nix
-@@ -5,6 +5,7 @@
- , version
- , desktopName
- , longDescription
-+, broken ? false
- , buildFHSEnv
- , extraBuildInputs ? [ ]
- , jdk
-@@ -94,6 +95,7 @@ buildFHSEnv {
-     ];
-     license = licenses.unfree;
-     platforms = platforms.linux;
-+    inherit broken;
-     mainProgram = pname;
-     maintainers = [ maintainers.pwoelfel ];
-   };
-diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index b5d49aa90212..cc7f0cb90667 100644
---- a/pkgs/applications/misc/pdfstudio/default.nix
-+++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -40,6 +40,8 @@ in
-       sha256 = "sha256-cc8YjrMsYZqgmwp5+AA+HsqzjxzFcTT/ga31NQz/OWc=";
-     };
-     jdk = jdk11;
-+
-+    broken = true; # Bad hash, probably unstable
-   };
+diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+index fdfb7663135b..d4d269e3fc5c 100644
+--- a/pkgs/applications/editors/quartus-prime/default.nix
++++ b/pkgs/applications/editors/quartus-prime/default.nix
+@@ -44,7 +44,7 @@ in buildFHSEnv rec {
+     xorg.libXext
+     xorg.libXrender
+     libudev0-shim
+-    libxcrypt
++    libxcrypt-legacy
+   ];
  
-   pdfstudio2021 = callPackage ./common.nix rec {
-@@ -66,5 +68,7 @@ in
-       (lib.getLib stdenv.cc.cc)  # for libstdc++.so.6 and libgomp.so.1
-     ];
-     jdk = jdk17;
-+
-+    broken = true; # URL 404s, probably unstable
-   };
- }.${pname}
+   passthru = { inherit unwrapped; };
