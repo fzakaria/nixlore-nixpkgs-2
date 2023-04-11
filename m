@@ -1,43 +1,92 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ghostscript: 9.56.1 -> 10.01.1
-Date: Tue, 11 Apr 2023 21:59:28 +0000
-Message-ID: <225815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ghostscript: 9.56.1 -> 10.01.1
+Date: Tue, 11 Apr 2023 21:59:29 +0000
+Message-ID: <225815.patch.0afc44be9a2b@nixpkgs.nixlore.dev>
+In-Reply-To: <225815@nixpkgs.nixlore.dev>
+References: <225815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225815/commits/0afc44be9a2b6d712f6a4e0f5381403cc8c10ffc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-28879
-https://artifex.com/news/critical-security-vulnerability-fixed-in-ghostscript
-
-Hoping I'll be able to patch stable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225815
-base-commit: ca908f0b3f6d7c55c15f28d23e78788935aa5488
+ pkgs/misc/ghostscript/default.nix | 49 +++++++++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 922941c55e8d..65f19cfc6024 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -1,8 +1,31 @@
+-{ config, stdenv, lib, fetchurl, pkg-config, zlib, expat, openssl, autoconf
+-, libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
+-, libiconv, ijs, lcms2, callPackage, bash, buildPackages, openjpeg
+-, cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups
+-, x11Support ? cupsSupport, xorg # with CUPS, X11 only adds very little
++{ config
++, stdenv
++, lib
++, fetchurl
++, pkg-config
++, zlib
++, expat
++, openssl
++, autoconf
++, libjpeg
++, libpng
++, libtiff
++, freetype
++, fontconfig
++, libpaper
++, jbig2dec
++, libiconv
++, ijs
++, lcms2
++, callPackage
++, bash
++, buildPackages
++, openjpeg
++, cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin)
++, cups
++, x11Support ? cupsSupport
++, xorg # with CUPS, X11 only adds very little
++, dynamicDrivers ? true
+ }:
+ 
+ let
+@@ -30,11 +53,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ghostscript${lib.optionalString (x11Support) "-with-X"}";
+-  version = "9.56.1";
++  version = "10.01.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9${lib.versions.minor version}${lib.versions.patch version}/ghostscript-${version}.tar.xz";
+-    sha512 = "22ysgdprh960rxmxyk2fy2my47cdrhfhbrwar1955hvad54iw79l916drp92wh3qzbxw6z40i70wk00vz8bn2ryig7qgpc1q01m2npy";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${lib.replaceStrings ["."] [""] version}/ghostscript-${version}.tar.xz";
++    hash = "sha512-2US+norvaNEXbWTEDbb6htVdDJ4wBH8hR8AoBqthz+msLLANTlshj/PFHMbtR87/4brE3Z1MwXYLeXTzDGwnNQ==";
+   };
+ 
+   patches = [
+@@ -77,11 +100,13 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-system-libtiff"
+-    "--enable-dynamic"
+     "--without-tesseract"
+-  ]
+-  ++ lib.optional x11Support "--with-x"
+-  ++ lib.optionals cupsSupport [
++  ] ++ lib.optionals dynamicDrivers [
++    "--enable-dynamic"
++    "--disable-hidden-visibility"
++  ] ++ lib.optional x11Support [
++    "--with-x"
++  ] ++ lib.optionals cupsSupport [
+     "--enable-cups"
+   ];
+ 
