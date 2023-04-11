@@ -1,12 +1,12 @@
 From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sbcl: cleanup old versions
-Date: Tue, 11 Apr 2023 05:27:06 +0000
-Message-ID: <209024.rc1162316159@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 17:59:04 +0000
+Message-ID: <209024.rc1163158416@nixpkgs.nixlore.dev>
 In-Reply-To: <209024.rc1162065123@nixpkgs.nixlore.dev>
 References: <209024@nixpkgs.nixlore.dev> <209024.rc1162065123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209024#discussion_r1162316159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209024#discussion_r1163158416
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +# references to sbcl 2.1.9 from nixpkgs, including from sbcl/2.x.nix.
 > +, _sbcl_2_1_9
 
-I like the idea but it would need to somehow reuse the sbcl/2.x.nix builder probably. This solution just replaces the source, but doesn't override the `version` which is used to determine special flags to build SBCL 2.1.9: an envvar and compresion flag. We're lucky because 2.1.9 didn't need any patches, so maybe we can hard-code those flags, but it does get quite hairy. If there is a way of reusing the builder function directly it'd be a lot nicer, though when all is said and done, I feel like this might be more work and spaghetti than just including _2_1_9 this way for a while.
-
-I checked it to be sure and it doesn't work this way (the lack of those custom flags breaks it).
-
-Any further ideas welcome.
+How about this (a3cb302b8a51ad35bf79ab4086d9e2d73278270d)? Because the `wrapLisp` function itself doesn't provide an .override, you can directly access the `.override` provided by callpackage on the underlying sbcl call to 2.x.nix. Long story short: you can just import 2.1.9 directly in clpm, from 2.x.nix, without going through all-packages. This gets us half-way there.
