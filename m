@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdm-backend: 2.0.5 -> 2.0.6
-Date: Tue, 11 Apr 2023 17:39:59 +0000
-Message-ID: <225636.merged.1681234799@nixpkgs.nixlore.dev>
-In-Reply-To: <225636@nixpkgs.nixlore.dev>
-References: <225636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-two-factor-auth: init at 1.15.1
+Date: Tue, 11 Apr 2023 17:41:40 +0000
+Message-ID: <225770.c1503830903@nixpkgs.nixlore.dev>
+In-Reply-To: <225770@nixpkgs.nixlore.dev>
+References: <225770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225636
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225770#issuecomment-1503830903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0662bd2b6945308a525180e01cad328648e6c928.
+Mismatch between commit message and change.
+
+Update of `google-cloud-asset` was done with #225609.
