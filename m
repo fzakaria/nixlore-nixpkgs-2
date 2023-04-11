@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_19: 1.19.6 -> 1.19.8
-Date: Tue, 11 Apr 2023 12:36:00 +0000
-Message-ID: <225733.merged.1681216560@nixpkgs.nixlore.dev>
-In-Reply-To: <225733@nixpkgs.nixlore.dev>
-References: <225733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-packages: add jekyll-archives, jekyll-spaceship
+Date: Tue, 11 Apr 2023 12:36:47 +0000
+Message-ID: <225719.closed.1681216607@nixpkgs.nixlore.dev>
+In-Reply-To: <225719@nixpkgs.nixlore.dev>
+References: <225719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225733
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225719
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 64b4f643c3be37a589de0478d91cb5cb17c856dd.
+Closed without merging.
