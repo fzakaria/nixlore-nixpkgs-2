@@ -1,54 +1,22 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Cardinal: 22.12 -> 23.02
-Date: Tue, 11 Apr 2023 14:58:31 +0000
-Message-ID: <225753.patch.6ccf79442106@nixpkgs.nixlore.dev>
-In-Reply-To: <225753@nixpkgs.nixlore.dev>
-References: <225753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
+Date: Tue, 11 Apr 2023 15:01:59 +0000
+Message-ID: <225741.rc1162957579@nixpkgs.nixlore.dev>
+In-Reply-To: <225741.rc1162897599@nixpkgs.nixlore.dev>
+References: <225741@nixpkgs.nixlore.dev> <225741.rc1162897599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225753/commits/6ccf7944210698b57371819148c4fbc64f9188e1
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1162957579
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cardinal/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/open.nix b/pkgs/os-specific/linux/nvidia-x11/open.nix
+> @@ -24,6 +24,11 @@ stdenv.mkDerivation {
+>      "SYSSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
+>      "SYSOUT=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+>      "MODLIB=$(out)/lib/modules/${kernel.modDirVersion}"
+> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-diff --git a/pkgs/applications/audio/cardinal/default.nix b/pkgs/applications/audio/cardinal/default.nix
-index 358c1f0e7900..1d218f1f11c8 100644
---- a/pkgs/applications/audio/cardinal/default.nix
-+++ b/pkgs/applications/audio/cardinal/default.nix
-@@ -4,6 +4,7 @@
- , fetchurl
- , cmake
- , dbus
-+, fftwFloat
- , file
- , freetype
- , jansson
-@@ -27,12 +28,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cardinal";
--  version = "22.12";
-+  version = "23.02";
- 
-   src = fetchurl {
-     url =
--      "https://github.com/DISTRHO/Cardinal/releases/download/${version}/cardinal+deps-${version}.tar.xz";
--    sha256 = "sha256-fyko5cWjBNNaw8qL9uyyRxW5MFXKmOsBoR5u05AWxWY=";
-+      "https://github.com/DISTRHO/Cardinal/releases/download/${version}/cardinal-${version}+deps.tar.xz";
-+    sha256 = "sha256-5vEWTkEXIMG/re7Ex+YKh+ETLDuc2nihTPpYSg5LdRo=";
-   };
- 
-   prePatch = ''
-@@ -52,6 +53,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     dbus
-+    fftwFloat
-     freetype
-     jansson
-     libGL
+It might be a good idea to set this variable during native builds as well, since the makefile otherwise tries to do runtime detection using `uname`: https://github.com/NVIDIA/open-gpu-kernel-modules/blob/6dd092ddb7c165fb1ec48b937fa6b33daa37f9c1/utils.mk#L138
