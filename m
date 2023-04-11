@@ -1,31 +1,45 @@
-From: "figsoda" <figsoda@pm.me>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbang: fix meta.homepage
-Date: Tue, 11 Apr 2023 03:51:09 +0000
-Message-ID: <225677.patch.f017b32eefef@nixpkgs.nixlore.dev>
-In-Reply-To: <225677@nixpkgs.nixlore.dev>
-References: <225677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: fix build on darwin
+Date: Tue, 11 Apr 2023 03:54:26 +0000
+Message-ID: <225632.r1378410911@nixpkgs.nixlore.dev>
+In-Reply-To: <225632@nixpkgs.nixlore.dev>
+References: <225632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225677/commits/f017b32eefefc38a1a76aa0a7eabe48e2b49e9e8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225632#pullrequestreview-1378410911
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jbang/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/jbang/default.nix b/pkgs/development/tools/jbang/default.nix
-index bf91279406b7..7c191cbdf747 100644
---- a/pkgs/development/tools/jbang/default.nix
-+++ b/pkgs/development/tools/jbang/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-       jbang uses the java language to build scripts similar to groovy scripts. Dependencies are automatically
-       downloaded and the java code runs.
-     '';
--    homepage = "https://https://www.jbang.dev/";
-+    homepage = "https://www.jbang.dev";
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ moaxcp ];
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- mpc-qt
+
+  19 packages built:
+
+- ani-cli
+- anki
+- cplay-ng
+- curseradio
+- dmlive
+- ff2mpv
+- hydrus
+- mnemosyne
+- mpv
+- mpv-unwrapped
+- mujs
+- plex-media-player
+- python310Packages.mpv
+- python311Packages.mpv
+- sioyek
+- somafm-cli
+- subtitleedit
+- wtwitch
+- ytfzf
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
