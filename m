@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grafana-loki,promtail: 2.7.4 -> 2.8.0, remove buildGoModule pin, add myself as maintainer
-Date: Tue, 11 Apr 2023 17:57:51 +0000
-Message-ID: <223757.merged.1681235871@nixpkgs.nixlore.dev>
-In-Reply-To: <223757@nixpkgs.nixlore.dev>
-References: <223757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] librewolf-unwrapped: 111.0-3 -> 111.0.1-1
+Date: Tue, 11 Apr 2023 19:12:30 +0000
+Message-ID: <223656.r1379917145@nixpkgs.nixlore.dev>
+In-Reply-To: <223656@nixpkgs.nixlore.dev>
+References: <223656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223757
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223656#pullrequestreview-1379917145
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5e8bcc15fd27055b3a74d8e179d737fa9607e3.
+Approved.
+
+Reviewed-by: squalus <squalus@users.noreply.github.com>
