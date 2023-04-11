@@ -1,23 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_sunlight: init at 6.1.21
-Date: Tue, 11 Apr 2023 11:59:27 +0000
-Message-ID: <221129.c1503197704@nixpkgs.nixlore.dev>
-In-Reply-To: <221129@nixpkgs.nixlore.dev>
-References: <221129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf5: fix dev output, remove refs to /build from compiler wrappers
+Date: Tue, 11 Apr 2023 16:41:36 +0000
+Message-ID: <221477.c1503753778@nixpkgs.nixlore.dev>
+In-Reply-To: <221477@nixpkgs.nixlore.dev>
+References: <221477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221129#issuecomment-1503197704
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221477#issuecomment-1503753778
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, from the technical side, I have no further objections.
-
-I am however unsure whether we want this kernel in Nixpkgs. I appreciate OSS projects getting themselves packaged but I do not yet see a "real" project here. There is no project page, no community around the project (AFAICT), no reputation, the sunlight kernel is packaged in no other repository I know of and I haven't heard of it before either. Those facts alone don't disqualify it from being a project but they do make me question whether it should be included in an "official" repository such as Nixpkgs.
-
-I personally think the sunlight kernel would be better fit in a user repo such as the AUR or our [NUR](https://github.com/nix-community/NUR) until it has matured a bit. 
-
-Do not get me wrong, I am not opposed to its inclusion and there is no policy against it that I know of, I just don't feel like it really belongs to an official repo just yet.
-
-If someone else makes the call to include it, I will not object but I do not approve either.
+@symphorien My understanding was, that direct fixes for problems on master do not need to go through staging first.
+EDIT: It would also mean that it takes ~3 more weeks until the fix actually reaches nixpkgs-unstable.
