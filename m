@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] pipewire: 0.3.67 -> 0.3.68
-Date: Tue, 11 Apr 2023 06:43:45 +0000
-Message-ID: <225022.c1502765368@nixpkgs.nixlore.dev>
-In-Reply-To: <225022@nixpkgs.nixlore.dev>
-References: <225022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: rename elixir_ls to elixir-ls
+Date: Tue, 11 Apr 2023 07:03:15 +0000
+Message-ID: <224802.c1502784388@nixpkgs.nixlore.dev>
+In-Reply-To: <224802@nixpkgs.nixlore.dev>
+References: <224802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225022#issuecomment-1502765368
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224802#issuecomment-1502784388
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did check upstream and there have been no changes since November, so not sure how alive it is.
+@superherointj Thanks for this hint. The fix was also backported (see #222687).
