@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutar: make reproducible by default
-Date: Mon, 20 Mar 2023 22:13:42 +0000
-Message-ID: <107251.c1477009663@nixpkgs.nixlore.dev>
-In-Reply-To: <107251@nixpkgs.nixlore.dev>
-References: <107251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ydotool: init module
+Date: Tue, 11 Apr 2023 15:27:26 +0000
+Message-ID: <107210.c1503612632@nixpkgs.nixlore.dev>
+In-Reply-To: <107210@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107251#issuecomment-1477009663
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#issuecomment-1503612632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyone wants to take over this PR and rewrite it the way #209371 + #211948 are done?
-
-I updated the PR to use the changes suggested to gzip in #209371 + #211948
-
-I don't have time to test this though, so it would be great if someone else did test this.
+Closing because author did not react in the last year.
