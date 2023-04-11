@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.social-auth-core: 4.3.0 -> 4.4.1
-Date: Mon, 10 Apr 2023 09:34:42 +0000
-Message-ID: <222027.merged.1681119282@nixpkgs.nixlore.dev>
-In-Reply-To: <222027@nixpkgs.nixlore.dev>
-References: <222027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
+Date: Tue, 11 Apr 2023 21:12:01 +0000
+Message-ID: <221974.c1504099148@nixpkgs.nixlore.dev>
+In-Reply-To: <221974@nixpkgs.nixlore.dev>
+References: <221974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222027
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974#issuecomment-1504099148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19502db2c3c2864a6a5b8bca0f41c0be092a00c5.
+@ofborg build python310Packages.types-redis python310Packages.types-pyopenssl
