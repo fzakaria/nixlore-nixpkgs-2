@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: mark more as broken
-Date: Tue, 11 Apr 2023 16:56:55 +0000
-Message-ID: <225775.c1503774454@nixpkgs.nixlore.dev>
-In-Reply-To: <225775@nixpkgs.nixlore.dev>
-References: <225775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: session support can be disabled if needed
+Date: Tue, 11 Apr 2023 17:06:47 +0000
+Message-ID: <225709.c1503788169@nixpkgs.nixlore.dev>
+In-Reply-To: <225709@nixpkgs.nixlore.dev>
+References: <225709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225775#issuecomment-1503774454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225709#issuecomment-1503788169
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225775` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Yes, we can do that for sure. I was introducing the flag since there were already some other existing flags.
 
-  1 package failed to build:
-
-- chickenPackages_5.chickenEggs.git
+IMHO, in the best world we should have all the `configureFlags` available as attributes, don't you think?
