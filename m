@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.11] zoneminder: 1.36.28 -> 1.36.33
-Date: Tue, 11 Apr 2023 17:20:15 +0000
-Message-ID: <225185.merged.1681233615@nixpkgs.nixlore.dev>
-In-Reply-To: <225185@nixpkgs.nixlore.dev>
-References: <225185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc-wrapper: deunify clang/gcc treatment of -isystem
+Date: Tue, 11 Apr 2023 17:22:14 +0000
+Message-ID: <225220.c1503806275@nixpkgs.nixlore.dev>
+In-Reply-To: <225220@nixpkgs.nixlore.dev>
+References: <225220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225185
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225220#issuecomment-1503806275
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as c25534d830761fba069cfadde6f7c4c70ac1a400.
+added another revert
