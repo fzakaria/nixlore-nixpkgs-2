@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.simpleitk: init at 2.2.1
-Date: Tue, 11 Apr 2023 15:20:47 +0000
-Message-ID: <222582.merged.1681226447@nixpkgs.nixlore.dev>
-In-Reply-To: <222582@nixpkgs.nixlore.dev>
-References: <222582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.22.6 -> 3.22.10
+Date: Tue, 11 Apr 2023 17:25:26 +0000
+Message-ID: <222910.c1503810036@nixpkgs.nixlore.dev>
+In-Reply-To: <222910@nixpkgs.nixlore.dev>
+References: <222910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222910#issuecomment-1503810036
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8dd50d295f2a6aa1bbec4716ff34515e134e666.
+Superseded by #225318
