@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.claripy: 9.2.45 -> 9.2.46
-Date: Tue, 11 Apr 2023 19:26:01 +0000
-Message-ID: <225798.patch.311b10412bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python310Packages.cle: 9.2.45 -> 9.2.46
+Date: Tue, 11 Apr 2023 19:26:02 +0000
+Message-ID: <225798.patch.74a4dd20ec51@nixpkgs.nixlore.dev>
 In-Reply-To: <225798@nixpkgs.nixlore.dev>
 References: <225798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225798/commits/311b10412bf480f3fc35819575b0c26f4b1e5a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225798/commits/74a4dd20ec51f2b14a8c81998db9a6524204fb46
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/cle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 8a8733b30743..76989d550120 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 924d03cdbce5..f4597fe8d54a 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -16,7 +16,7 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.45";
 +  version = "9.2.46";
-   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
      owner = "angr";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-L+XokobPBHUeaIkWCIZ4cXWMHEZMCqZoRvWDqrWRlvY=";
-+    hash = "sha256-UT0bquiUy1CUnH8+5YRvUUtmxmriZqfoTc2kEuLlqlo=";
+-    hash = "sha256-J612keZr91sqrTxE5evYWp3cb8idq/iHfPn95caWEh0=";
++    hash = "sha256-KLnw6SJ8r3Ost0x7jlLa9iiqGHrAkyWiR/GsshCm/Yk=";
    };
  
    nativeBuildInputs = [
