@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
-Date: Tue, 11 Apr 2023 21:40:14 +0000
-Message-ID: <224927.c1504128732@nixpkgs.nixlore.dev>
-In-Reply-To: <224927@nixpkgs.nixlore.dev>
-References: <224927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add assertion for only allowing one sidekiq scheduler queue
+Date: Tue, 11 Apr 2023 21:44:23 +0000
+Message-ID: <225005.r1380127617@nixpkgs.nixlore.dev>
+In-Reply-To: <225005@nixpkgs.nixlore.dev>
+References: <225005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1504128732
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225005#pullrequestreview-1380127617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cudaPackages.nvidia_driver`, `truecrack` are marked as broken, so that explains that failure. `mathematica-cuda` doesn't build without downloading something into nix store manually, so that one always fails nixpkgs-review. I'm attempting to build the remaining failures from https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1500902143 now.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
