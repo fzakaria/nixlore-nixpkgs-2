@@ -1,21 +1,22 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 39.4 -> 39.5
-Date: Tue, 11 Apr 2023 02:23:53 +0000
-Message-ID: <225654.r1378359888@nixpkgs.nixlore.dev>
-In-Reply-To: <225654@nixpkgs.nixlore.dev>
-References: <225654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
+Date: Tue, 11 Apr 2023 02:32:49 +0000
+Message-ID: <225661.c1502605230@nixpkgs.nixlore.dev>
+In-Reply-To: <225661@nixpkgs.nixlore.dev>
+References: <225661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225654#pullrequestreview-1378359888
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#issuecomment-1502605230
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 225661 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff and ofborg LGTM.
+  4 packages built:
 
-Thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+- python310Packages.jaxlibWithCuda
+- python310Packages.jaxlibWithCuda.dist
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
