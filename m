@@ -1,17 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: mark more as broken
-Date: Tue, 11 Apr 2023 18:52:53 +0000
-Message-ID: <225775.r1379888489@nixpkgs.nixlore.dev>
-In-Reply-To: <225775@nixpkgs.nixlore.dev>
-References: <225775@nixpkgs.nixlore.dev>
+Subject: Package request: numpy-quaternion
+Date: Tue, 11 Apr 2023 18:53:18 +0000
+Message-ID: <225790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225775#pullrequestreview-1379888489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225790
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+This package creates a quaternion type in python, and further enables numpy to create and manipulate arrays of quaternions. The usual algebraic operations (addition and multiplication) are available, along with numerous properties like norm and various types of distance measures between two quaternions. There are also additional functions like “squad” and “slerp” interpolation, and conversions to and from axis-angle, matrix, and Euler-angle representations of rotations. The core of the code is written in C for speed.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/numpy-quaternion/
+* source URL: https://github.com/moble/quaternion
+* license: mit,
+* platforms: unix, linux, darwin, python
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225790
