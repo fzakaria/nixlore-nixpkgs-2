@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation
-Date: Tue, 11 Apr 2023 14:03:26 +0000
-Message-ID: <221723.rc1162871362@nixpkgs.nixlore.dev>
-In-Reply-To: <221723.patch.be06a2b91ce3@nixpkgs.nixlore.dev>
-References: <221723@nixpkgs.nixlore.dev> <221723.patch.be06a2b91ce3@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 14:29:23 +0000
+Message-ID: <221723.rc1162907031@nixpkgs.nixlore.dev>
+In-Reply-To: <221723.rc1162871362@nixpkgs.nixlore.dev>
+References: <221723@nixpkgs.nixlore.dev> <221723.rc1162871362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1162871362
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1162907031
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ meson ninja pkg-config ];
 > +  nativeBuildInputs = [ meson ninja pkg-config wayland  ];
 
-```suggestion
-  nativeBuildInputs = [ meson ninja pkg-config wayland ];
-```
-
-Why wayland as native?
+Because the build system builds some tooling that links with it, see the original error I posted.
