@@ -1,27 +1,15 @@
-From: "Pyxels" <Pyxels@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
-Date: Tue, 11 Apr 2023 15:23:24 +0000
-Message-ID: <223553.rc1162986521@nixpkgs.nixlore.dev>
-In-Reply-To: <223553.rc1162959375@nixpkgs.nixlore.dev>
-References: <223553@nixpkgs.nixlore.dev> <223553.rc1162959375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinoscore: init at 0.4.0
+Date: Tue, 11 Apr 2023 15:23:55 +0000
+Message-ID: <223416.c1503605975@nixpkgs.nixlore.dev>
+In-Reply-To: <223416@nixpkgs.nixlore.dev>
+References: <223416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1162986521
-X-GitHub-Login: Pyxels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223416#issuecomment-1503605975
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kickoff/default.nix b/pkgs/applications/misc/kickoff/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    wrapProgram "$out/bin/kickoff" --prefix LD_LIBRARY_PATH : "${libPath}"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Minimalistic program launcher";
-> +    homepage = "https://github.com/j0ru/kickoff";
-> +    license = licenses.gpl3Plus;
-> +    mainProgram = "kickoff";
-
-Ok I removed it. No worries. Thanks for taking the time!
+Thanks, it works now. I grepped for PYTHONPATH and found a lot of ways of how to set it, but among the results was `totem` which is a Gtk application too and it uses `wrapPrefixVariables = [ "PYTHONPATH" ];` which also worked for me.
