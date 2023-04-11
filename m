@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy: rename from ventoy-bin, fix formatting
-Date: Tue, 11 Apr 2023 18:05:11 +0000
-Message-ID: <223273.c1503858699@nixpkgs.nixlore.dev>
-In-Reply-To: <223273@nixpkgs.nixlore.dev>
-References: <223273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
+Date: Tue, 11 Apr 2023 20:45:23 +0000
+Message-ID: <223056.rc1163312292@nixpkgs.nixlore.dev>
+In-Reply-To: <223056.rc1162889324@nixpkgs.nixlore.dev>
+References: <223056@nixpkgs.nixlore.dev> <223056.rc1162889324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223273#issuecomment-1503858699
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1163312292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Venoty?
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -313,6 +313,78 @@ self: super: {
+> [...]
+> +      substituteInPlace coq/consts.py \
+> +        --replace "VARS = TOP_LEVEL / \".vars\"" "VARS = Path.home() / \".cache/coq_nvim/vars\"";
+> +      substituteInPlace coq/__main__.py \
+> +        --replace "_IN_VENV = _RT_PY == _EXEC_PATH" "_IN_VENV = True"
+> +      substituteInPlace coq/__main__.py \
+> +        --replace "elif lock != _REQ:" "elif False:"
+> +    '';
+> +  });
+
+Done !
