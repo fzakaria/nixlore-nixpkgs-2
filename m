@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation
-Date: Tue, 11 Apr 2023 15:41:18 +0000
-Message-ID: <221723.rc1163009549@nixpkgs.nixlore.dev>
-In-Reply-To: <221723.rc1162871362@nixpkgs.nixlore.dev>
-References: <221723@nixpkgs.nixlore.dev> <221723.rc1162871362@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 15:42:13 +0000
+Message-ID: <221723.rc1163010660@nixpkgs.nixlore.dev>
+In-Reply-To: <221723.patch.be06a2b91ce3@nixpkgs.nixlore.dev>
+References: <221723@nixpkgs.nixlore.dev> <221723.patch.be06a2b91ce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1163009549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1163010660
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,10 @@ Content-Transfer-Encoding: 8bit
 >      wayland-protocols
 >    ] ++ lib.optional (mesa ? osmesa) mesa.osmesa ;
 > -  nativeBuildInputs = [ meson ninja pkg-config ];
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland  ];
+> +  nativeBuildInputs = [ meson ninja pkg-config wayland ];
+> +  depsBuildBuild = [ pkg-config ];
 
-Indeed the `wayland` package includes `wayland-scanner` (executable) in addition to `wayland-client` and `wayland-egl` (libs).
+```suggestion
+```
+
+Not necessary. Finding pkg-config was never the issue.
