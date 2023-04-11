@@ -1,38 +1,40 @@
-From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
+From: "avh4" <avh4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-musicfox: 4.0.0 -> 4.0.1
-Date: Tue, 11 Apr 2023 23:20:12 +0000
-Message-ID: <225821.patch.c581a52a41b0@nixpkgs.nixlore.dev>
-In-Reply-To: <225821@nixpkgs.nixlore.dev>
-References: <225821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elm-format: 0.8.6 -> 0.8.7
+Date: Tue, 11 Apr 2023 23:30:39 +0000
+Message-ID: <225822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225821/commits/c581a52a41b028bf9c994f2e1ad719c643ce8965
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225822
+X-GitHub-Login: avh4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/go-musicfox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/go-musicfox/default.nix b/pkgs/applications/audio/go-musicfox/default.nix
-index 1faba8f80e51..e6d409db40d3 100644
---- a/pkgs/applications/audio/go-musicfox/default.nix
-+++ b/pkgs/applications/audio/go-musicfox/default.nix
-@@ -10,13 +10,13 @@
- # gcc only supports objc on darwin
- buildGoModule.override { stdenv = clangStdenv; } rec {
-   pname = "go-musicfox";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "anhoder";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-nhUsudytVSY/wbaP8ZuXurU2rxQPPblgPGdEyGjVpG4=";
-+    hash = "sha256-eOcQWw5wXU59/EzDLk028mV/Ro6Ii0DYcp4wdDedhrA=";
-   };
- 
-   deleteVendor = true;
+https://github.com/avh4/elm-format/releases/tag/0.8.7
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225822
+base-commit: bca7aaf8ea4c99c16c257a0e4f2e8384f28fb2cf
