@@ -1,27 +1,17 @@
-From: "Pyxels" <Pyxels@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
-Date: Tue, 11 Apr 2023 16:39:57 +0000
-Message-ID: <223553.rc1163079244@nixpkgs.nixlore.dev>
-In-Reply-To: <223553.rc1159232181@nixpkgs.nixlore.dev>
-References: <223553@nixpkgs.nixlore.dev> <223553.rc1159232181@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 16:43:58 +0000
+Message-ID: <223553.r1379698916@nixpkgs.nixlore.dev>
+In-Reply-To: <223553@nixpkgs.nixlore.dev>
+References: <223553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1163079244
-X-GitHub-Login: Pyxels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#pullrequestreview-1379698916
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kickoff/default.nix b/pkgs/applications/misc/kickoff/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, wayland
-> +, libxkbcommon
-> +, makeWrapper
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "kickoff";
-> +  version = "v0.7.0";
+Approved.
 
-You are totally right, now fixed.
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>
