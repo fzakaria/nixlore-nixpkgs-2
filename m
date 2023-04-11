@@ -1,17 +1,19 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulsar: binary not found
-Date: Tue, 11 Apr 2023 15:28:55 +0000
-Message-ID: <225755.c1503615718@nixpkgs.nixlore.dev>
-In-Reply-To: <225755@nixpkgs.nixlore.dev>
-References: <225755@nixpkgs.nixlore.dev>
+Subject: Re: `scribus --version` crashes
+Date: Tue, 11 Apr 2023 15:29:24 +0000
+Message-ID: <225751.c1503616745@nixpkgs.nixlore.dev>
+In-Reply-To: <225751@nixpkgs.nixlore.dev>
+References: <225751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225755#issuecomment-1503615718
-X-GitHub-Login: COLAMAroro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225751#issuecomment-1503616745
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, nice catch. I will make a small PR to fix the issue.
+I can't reproduce this error, but in an unexpected way. It seems to depend on the display manager/environment. On Sway (Wayland) the command exits fine. On a new TTY without any graphical interface, the command coredumps even sooner than in your example.
 
-(I'll take the opportunity to clean up a bit more the update script)
+It looks like tricking Scribus might work? Running `DISPLAY=:0 scribus --version` on my TTY shell worked out fine. Could you try wether that hack works for you too?
+
+Any fix that is more elaborate than this should probably be addressed upstream.
