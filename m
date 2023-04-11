@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: use `libxcrypt-legacy`, drop `openssl_1_1`, use `concatLines` in module
-Date: Tue, 11 Apr 2023 09:17:29 +0000
-Message-ID: <224859.merged.1681204649@nixpkgs.nixlore.dev>
-In-Reply-To: <224859@nixpkgs.nixlore.dev>
-References: <224859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
+Date: Tue, 11 Apr 2023 09:41:55 +0000
+Message-ID: <225051.c1503005026@nixpkgs.nixlore.dev>
+In-Reply-To: <225051@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224859
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#issuecomment-1503005026
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7245e9e4ebcc7d2d534f8df2e1ce2e31a7b60f2.
+(Just to add some documentation and correct the commit message. Sorry for another force-push.)
