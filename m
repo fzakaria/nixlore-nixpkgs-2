@@ -1,38 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs: 10.3 -> 11
-Date: Tue, 11 Apr 2023 20:18:31 +0000
-Message-ID: <225803.patch.d3ddefde9baf@nixpkgs.nixlore.dev>
-In-Reply-To: <225803@nixpkgs.nixlore.dev>
-References: <225803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpd: warn of pending removal
+Date: Tue, 11 Apr 2023 20:20:31 +0000
+Message-ID: <225785.rc1163283338@nixpkgs.nixlore.dev>
+In-Reply-To: <225785.patch.e3702c078896@nixpkgs.nixlore.dev>
+References: <225785@nixpkgs.nixlore.dev> <225785.patch.e3702c078896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225803/commits/d3ddefde9baf4c7d34b7d3ba2ee918b9c8b0691f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225785#discussion_r1163283338
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/glusterfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/dhcpd.nix b/nixos/modules/services/networking/dhcpd.nix
+> @@ -218,6 +218,13 @@ in
+>  
+>      systemd.services = dhcpdService "4" cfg4 // dhcpdService "6" cfg6;
+>  
+> +    warnings = [
+> +      ''
+> +        The dhcpd4 and dhcpd6 modules will be removed from NixOS 23.11, because ISC DHCP reached its end of life.
+> +        See https://www.isc.org/blogs/isc-dhcp-eol/ for details.
+> +        Please switch to a different implementation like kea or dnsmasq.
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index ccaabf5f2841..1328f5468ed7 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -55,13 +55,13 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "glusterfs";
--  version = "10.3";
-+  version = "11.0";
- 
-   src = fetchFromGitHub {
-     owner = "gluster";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2+zdEbvXwfjAyeWpy0TAWRE0kvqSUqebmRyuhdfzYd0=";
-+    sha256 = "sha256-K2w8YqpoLzkzUuoOuI7itfC81sJPUf6elOL8LCrxKAI=";
-   };
-   inherit buildInputs propagatedBuildInputs;
- 
+```suggestion
+        Please switch to a different implementation like kea, systemd-networkd or dnsmasq.
+```
+
+Not sure if their dhcp implementation is viable?
