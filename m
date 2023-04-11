@@ -1,15 +1,27 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
-Date: Fri, 07 Apr 2023 00:43:32 +0000
-Message-ID: <207308.c1499796002@nixpkgs.nixlore.dev>
-In-Reply-To: <207308@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gonic: init
+Date: Tue, 11 Apr 2023 15:07:48 +0000
+Message-ID: <207106.rc1162965931@nixpkgs.nixlore.dev>
+In-Reply-To: <207106.rc1057346049@nixpkgs.nixlore.dev>
+References: <207106@nixpkgs.nixlore.dev> <207106.rc1057346049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1499796002
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207106#discussion_r1162965931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You owe no apology. Thanks for staying current! :)
+> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +        WorkingDirectory = "/var/lib/gonic";
+> +        RuntimeDirectory = "gonic";
+> +        RootDirectory = "/run/gonic";
+> +        ReadWritePaths = "";
+> +        BindReadOnlyPaths = [
+> +          # gonic can access scrobbling services
+> +          "${config.environment.etc."ssl/certs/ca-certificates.crt".source}:/etc/ssl/certs/ca-certificates.crt"
+> +          builtins.storeDir
+
+You could add them to passthru of the package to access them here.
