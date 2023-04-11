@@ -1,36 +1,38 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Tue, 11 Apr 2023 19:55:15 +0000
-Message-ID: <225741.rc1163261303@nixpkgs.nixlore.dev>
-In-Reply-To: <225741.rc1162869315@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev> <225741.rc1162869315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixVersions.unstable: 2.14.1 -> 2.15.0
+Date: Tue, 11 Apr 2023 20:04:29 +0000
+Message-ID: <225800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1163261303
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225800
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-> @@ -67,6 +68,11 @@ let
->            url = args.url or "https://download.nvidia.com/XFree86/Linux-x86/${version}/NVIDIA-Linux-x86-${version}${pkgSuffix}.run";
->            sha256 = sha256_32bit;
->          }
-> +      else if stdenv.hostPlatform.system == "aarch64-linux" && sha256_aarch64 != null then
-> +        fetchurl {
-> +          url = args.url or "https://us.download.nvidia.com/XFree86/aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run";
+###### Description of changes
 
-Actually it should be possible to do both:
-```nix
-{
-  urls = if args ? url then [ args.url ] else [
-    "https://us.download.nvidia.com/XFree86/aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run"
-    "https://download.nvidia.com/XFree86/Linux-aarch64/${version}/NVIDIA-Linux-aarch64-${version}${pkgSuffix}.run"
-  ];
-}
-```
+https://github.com/NixOS/nix/blob/master/doc/manual/src/release-notes/rl-2.15.md
 
-repeat for each of the sources, that should make it download from the US cdn if available, otherwise fall back to the international one.
+###### Things done
 
-I do seem to remember that the urls appear to vary by architecture, so you'd need to double-check what the right directory structure is.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This could definitely benefit from some more testing, but opening this already to get the discussion started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225800
+base-commit: 6c203eab0160e774fd015d47bef48d7783cdf2fc
