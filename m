@@ -1,51 +1,39 @@
-From: "Chris Pattison" <chpattison@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.galois: fix broken dep constraints
-Date: Tue, 11 Apr 2023 03:44:56 +0000
-Message-ID: <225676.patch.6cc0b5f0a64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.galois: update meta
+Date: Tue, 11 Apr 2023 03:44:57 +0000
+Message-ID: <225676.patch.b63db43781eb@nixpkgs.nixlore.dev>
 In-Reply-To: <225676@nixpkgs.nixlore.dev>
 References: <225676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225676/commits/6cc0b5f0a64fa83c162f4aaf900ec39e418f9e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225676/commits/b63db43781eb744c8fa87ccbfbbb9fe7b8bc20f4
 X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/galois/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/galois/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-index 1e3b5e0fd915..bb22de1597b3 100644
+index bb22de1597b3..1f5ef06ea1c4 100644
 --- a/pkgs/development/python-modules/galois/default.nix
 +++ b/pkgs/development/python-modules/galois/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , setuptools-scm
- , pythonOlder
-+, pythonRelaxDepsHook
- , fetchFromGitHub
- , pytestCheckHook
- , pytest-xdist
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     setuptools-scm
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = [
-@@ -41,11 +43,7 @@ buildPythonPackage rec {
-     pytest-xdist
-   ];
- 
--  postPatch = ''
--     substituteInPlace pyproject.toml \
--       --replace "numpy >= 1.18.4, < 1.24" "numpy >= 1.18.4" \
--       --replace "numba >= 0.53, < 0.57" "numba >= 0.53" \
--    '';
-+  pythonRelaxDeps = [ "numpy" "numba" ];
+@@ -47,11 +47,11 @@ buildPythonPackage rec {
  
    pythonImportsCheck = [ "galois" ];
  
+-  meta = {
+-    description = "A Python 3 package that extends NumPy arrays to operate over finite fields";
++  meta = with lib; {
++    description = "Python package that extends NumPy arrays to operate over finite fields";
+     homepage = "https://github.com/mhostetter/galois";
+-    downloadPage = "https://github.com/mhostetter/galois/releases";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ chrispattison ];
++    downloadPage = "https://github.com/mhostetter/galois/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chrispattison ];
+   };
+ }
