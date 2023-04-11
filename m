@@ -1,13 +1,13 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "Pyxels" <Pyxels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kickoff: init at v0.7.0
-Date: Tue, 11 Apr 2023 16:28:00 +0000
-Message-ID: <223553.rc1163066705@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 16:39:57 +0000
+Message-ID: <223553.rc1163079244@nixpkgs.nixlore.dev>
 In-Reply-To: <223553.rc1159232181@nixpkgs.nixlore.dev>
 References: <223553@nixpkgs.nixlore.dev> <223553.rc1159232181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1163066705
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223553#discussion_r1163079244
+X-GitHub-Login: Pyxels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "kickoff";
 > +  version = "v0.7.0";
 
-This change seems to have been missed.
+You are totally right, now fixed.
