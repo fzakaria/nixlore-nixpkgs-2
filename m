@@ -1,17 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: mark broken on x86_64-darwin
-Date: Tue, 11 Apr 2023 17:08:17 +0000
-Message-ID: <225308.c1503790001@nixpkgs.nixlore.dev>
-In-Reply-To: <225308@nixpkgs.nixlore.dev>
-References: <225308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: 2.2.15 -> 2.2.18
+Date: Tue, 11 Apr 2023 17:10:57 +0000
+Message-ID: <225296.c1503793063@nixpkgs.nixlore.dev>
+In-Reply-To: <225296@nixpkgs.nixlore.dev>
+References: <225296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225308#issuecomment-1503790001
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225296#issuecomment-1503793063
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't know about the details. I saw the build was broken in Hydra and decided to mark as broken.
+Result of `nixpkgs-review pr 225296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT 1: BTW I don't use Darwin, just saw a failing build and wanted to make hydra stop retrying to build it.
+  2 packages built:
+
+- audiobookshelf
+- tone
