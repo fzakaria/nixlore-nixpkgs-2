@@ -1,12 +1,12 @@
 From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elm-spa: init at 6.0.4
-Date: Tue, 11 Apr 2023 08:12:19 +0000
-Message-ID: <225696.rc1162453878@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 08:14:07 +0000
+Message-ID: <225696.rc1162455850@nixpkgs.nixlore.dev>
 In-Reply-To: <225696.rc1162437024@nixpkgs.nixlore.dev>
 References: <225696@nixpkgs.nixlore.dev> <225696.rc1162437024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225696#discussion_r1162453878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225696#discussion_r1162455850
 X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            license = licenses.bsd3;
 > +            maintainers = [ maintainers.ilyakooo0 ];
 
-I would gladly add you as a maintainer (:
+Oh, you merged it already
