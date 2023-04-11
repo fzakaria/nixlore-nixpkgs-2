@@ -1,13 +1,13 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Tue, 11 Apr 2023 20:27:32 +0000
-Message-ID: <169116.rc1163291609@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 21:01:13 +0000
+Message-ID: <169116.rc1163330504@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc1163241251@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc1163241251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163291609
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163330504
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        enable = systemdStage1;
 > +        initrdBin = [ pkgs.iproute ];
 
-`iproute` worked fine for me, too. But I've seen that sometimes iproute2 is used in the module, so maybe just change it for consistency reasons?
+I think it's because they have `allowAliases = false;` in this `nixpkgs.config`. (I think this because I hit issues like this too sometimes with that option set, and the is a corresponding line in `pkgs/top-level/aliases.nix`.
