@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: enable dconf by default
-Date: Thu, 06 Apr 2023 19:06:57 +0000
-Message-ID: <196017.closed.1680808017@nixpkgs.nixlore.dev>
-In-Reply-To: <196017@nixpkgs.nixlore.dev>
-References: <196017@nixpkgs.nixlore.dev>
+Subject: Re: Borg Backup does not auto-compact prunes anymore.
+Date: Tue, 11 Apr 2023 19:14:41 +0000
+Message-ID: <195679.closed.1681240481@nixpkgs.nixlore.dev>
+In-Reply-To: <195679@nixpkgs.nixlore.dev>
+References: <195679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196017
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195679
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
