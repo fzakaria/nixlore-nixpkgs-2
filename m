@@ -1,17 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: update and add new ones
-Date: Tue, 11 Apr 2023 16:51:23 +0000
-Message-ID: <225767.r1379711374@nixpkgs.nixlore.dev>
-In-Reply-To: <225767@nixpkgs.nixlore.dev>
-References: <225767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: mark more as broken
+Date: Tue, 11 Apr 2023 16:56:55 +0000
+Message-ID: <225775.c1503774454@nixpkgs.nixlore.dev>
+In-Reply-To: <225775@nixpkgs.nixlore.dev>
+References: <225775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225767#pullrequestreview-1379711374
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225775#issuecomment-1503774454
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 225775` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+  1 package failed to build:
+
+- chickenPackages_5.chickenEggs.git
