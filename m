@@ -1,98 +1,139 @@
-From: "figsoda" <figsoda@pm.me>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkmake: fix version information and date of the man page, refactor
-Date: Tue, 11 Apr 2023 16:22:53 +0000
-Message-ID: <225768.patch.76010e75e6f8@nixpkgs.nixlore.dev>
-In-Reply-To: <225768@nixpkgs.nixlore.dev>
-References: <225768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: update and add new ones
+Date: Tue, 11 Apr 2023 16:23:50 +0000
+Message-ID: <225767.c1503715022@nixpkgs.nixlore.dev>
+In-Reply-To: <225767@nixpkgs.nixlore.dev>
+References: <225767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225768/commits/76010e75e6f81d0e09aceb675b842514e211cbf1
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225767#issuecomment-1503715022
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/checkmake/default.nix | 55 ++++++++++++--------
- 1 file changed, 33 insertions(+), 22 deletions(-)
+Result of `nixpkgs-review pr 225767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/checkmake/default.nix b/pkgs/development/tools/checkmake/default.nix
-index 25da89281d77..f25a825e37d9 100644
---- a/pkgs/development/tools/checkmake/default.nix
-+++ b/pkgs/development/tools/checkmake/default.nix
-@@ -1,4 +1,10 @@
--{ buildGoModule, fetchFromGitHub, pandoc, lib }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, pandoc
-+, go
-+}:
- 
- buildGoModule rec {
-   pname = "checkmake";
-@@ -8,37 +14,42 @@ buildGoModule rec {
-     owner = "mrtazz";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Ql8XSQA/w7wT9GbmYOM2vG15GVqj9LxOGIu8Wqp9Wao=";
-+    hash = "sha256-Ql8XSQA/w7wT9GbmYOM2vG15GVqj9LxOGIu8Wqp9Wao=";
-   };
- 
--  vendorSha256 = null;
--
--  nativeBuildInputs = [ pandoc ];
--
--  preBuild =
--    let
--      buildVars = {
--        version = version;
--        buildTime = "N/A";
--        builder = "nix";
--        goversion = "$(go version | egrep -o 'go[0-9]+[.][^ ]*')";
--      };
--      buildVarsFlags = lib.concatStringsSep " " (lib.mapAttrsToList (k: v: "-X main.${k}=${v}") buildVars);
--    in
--    ''
--      buildFlagsArray+=("-ldflags=${buildVarsFlags}")
--    '';
-+  vendorHash = null;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pandoc
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+    "-X=main.buildTime=1970-01-01T00:00:00Z"
-+    "-X=main.builder=nixpkgs"
-+    "-X=main.goversion=go${go.version}"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace man/man1/checkmake.1.md \
-+      --replace REPLACE_DATE 1970-01-01T00:00:00Z
-+  '';
- 
--  ldflags = [ "-s" "-w" ];
-+  postBuild = ''
-+    pandoc man/man1/checkmake.1.md -st man -o man/man1/checkmake.1
-+  '';
- 
-   postInstall = ''
--    mkdir -p $out/share/man/man1
--    pandoc -s -t man -o $out/share/man/man1/checkmake.1 man/man1/checkmake.1.md
-+    installManPage man/man1/checkmake.1
-   '';
- 
-   meta = with lib; {
-     description = "Experimental tool for linting and checking Makefiles";
-     homepage = "https://github.com/mrtazz/checkmake";
-+    changelog = "https://github.com/mrtazz/checkmake/releases/tag/${src.rev}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ vidbina ];
-     longDescription = ''
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  1 package failed to build:
+
+- vimPlugins.vim-clap
+
+  113 packages built:
+
+- lua51Packages.sqlite
+- lua52Packages.sqlite
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.asyncomplete-vim
+- vimPlugins.auto-session
+- vimPlugins.autosave-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.comment-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.copilot-lua
+- vimPlugins.crates-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.dial-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.edge
+- vimPlugins.everforest
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.formatter-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.harpoon
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.heirline-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-overloads-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.ltex_extra-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-rspec
+- vimPlugins.neovim-ayu
+- vimPlugins.nightfox-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nord-vim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-pyfold
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-autotag
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.sg-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.sonokai
+- vimPlugins.ssr
+- vimPlugins.tabby-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.tmux-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.unison
+- vimPlugins.urlview-nvim
+- vimPlugins.vim-abolish
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-test
+- vimPlugins.whitespace-nvim
