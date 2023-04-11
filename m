@@ -1,26 +1,27 @@
-From: "yamashitax" <yamashitax@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitx-bin: init at 0.23
-Date: Tue, 11 Apr 2023 22:33:36 +0000
-Message-ID: <225130.c1504213122@nixpkgs.nixlore.dev>
-In-Reply-To: <225130@nixpkgs.nixlore.dev>
-References: <225130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
+Date: Tue, 11 Apr 2023 22:36:33 +0000
+Message-ID: <225401.rc1163396854@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1163369287@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1163369287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130#issuecomment-1504213122
-X-GitHub-Login: yamashitax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1163396854
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is `GitX` open source software? 
+> diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +      mkdir -p $out
+> +      cp -ar ${vendorDir} $out/
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    outputHashMode = "recursive";
 
-Yes.
-> What's the motivation for not building from source?
-
-Lack of research on my part.
-
-Do you think you could point me in the right direction for building an obj-c package?
-
-> (FYI you can ping nixos/darwin-maintainers instead, that should get eyes on your work quicker : ) )
-
-Thanks!
+Hmm, I guess we would have to remove the autoloader part. But I guess at that point it would be simpler to go the repo route like [composition-c4 does](https://github.com/fossar/composition-c4/blob/493ddc4a8279cde3bee0db1d04fd7d4838d51ab9/src/composer-setup-hook.sh#L20).
