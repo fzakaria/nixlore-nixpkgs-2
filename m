@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: fixup, older npm + disable stripDebug
-Date: Mon, 10 Apr 2023 10:20:43 +0000
-Message-ID: <220246.c1501650139@nixpkgs.nixlore.dev>
-In-Reply-To: <220246@nixpkgs.nixlore.dev>
-References: <220246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
+Date: Tue, 11 Apr 2023 07:19:21 +0000
+Message-ID: <220373.c1502802069@nixpkgs.nixlore.dev>
+In-Reply-To: <220373@nixpkgs.nixlore.dev>
+References: <220373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220246#issuecomment-1501650139
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1502802069
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured out an other issue that was preventing plausible from starting, its related to https://github.com/NixOS/nixpkgs/pull/191237
-
-nixosTest.plausible passes now
+Reproducible ICE is interesting?  https://hydra.nixos.org/build/214913529
