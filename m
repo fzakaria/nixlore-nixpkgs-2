@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-Boot: add Orange Pi 3 support
-Date: Tue, 11 Apr 2023 09:57:43 +0000
-Message-ID: <224950.merged.1681207063@nixpkgs.nixlore.dev>
-In-Reply-To: <224950@nixpkgs.nixlore.dev>
-References: <224950@nixpkgs.nixlore.dev>
+Subject: Re: Update `nixdoc` in Nixpkgs
+Date: Tue, 11 Apr 2023 10:19:32 +0000
+Message-ID: <225006.c1503060319@nixpkgs.nixlore.dev>
+In-Reply-To: <225006@nixpkgs.nixlore.dev>
+References: <225006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224950
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225006#issuecomment-1503060319
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37128ea68d59d54a40d9c5bc17d1a05a0e3626ce.
+@pennae do you want to take ownership of this? IIUC you're reworking the way the nixpkgs manual is produced, so it makes no sense for me right now to integrate nixdoc 2 into the current Makefile-based workflow.
