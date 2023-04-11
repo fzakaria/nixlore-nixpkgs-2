@@ -1,15 +1,21 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-22.11] notmuch-mailmover: init at 0.1.0
-Date: Fri, 07 Apr 2023 08:44:43 +0000
-Message-ID: <204485.c1500079466@nixpkgs.nixlore.dev>
-In-Reply-To: <204485@nixpkgs.nixlore.dev>
-References: <204485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: allow versions higher than specified
+Date: Tue, 11 Apr 2023 15:09:35 +0000
+Message-ID: <204278.r1379513199@nixpkgs.nixlore.dev>
+In-Reply-To: <204278@nixpkgs.nixlore.dev>
+References: <204278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204485#issuecomment-1500079466
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204278#pullrequestreview-1379513199
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+Looks OK to me.
+
+Is there a reason the current version of this is so strict about XCode version?
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
