@@ -1,53 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [22.11] cmark-gfm: 0.29.0.gfm.8 -> 0.29.0.gfm.10
-Date: Tue, 11 Apr 2023 20:04:51 +0000
-Message-ID: <225801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmark-gfm: 0.29.0.gfm.8 -> 0.29.0.gfm.9
+Date: Tue, 11 Apr 2023 20:04:52 +0000
+Message-ID: <225801.patch.20e44954c78e@nixpkgs.nixlore.dev>
+In-Reply-To: <225801@nixpkgs.nixlore.dev>
+References: <225801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225801/commits/20e44954c78eb05f85a7c01c395b3ac69f9be717
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes CVE-2023-26485 / GHSA-r8vr-c48j-fcc5 and CVE-2023-24824 / GHSA-66g8-4hjf-77xh.
-
-Changelogs:
-https://github.com/github/cmark-gfm/releases/tag/0.29.0.gfm.9
-https://github.com/github/cmark-gfm/releases/tag/0.29.0.gfm.10
-https://github.com/github/cmark-gfm/releases/tag/0.29.0.gfm.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 225801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- cmark-gfm
-- mindforger
-- mmdoc
-
+(cherry picked from commit e51ca96d642b2ba27eec6f9621c6d40112615b37)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225801
-base-commit: 274b640fe0724562fe9c17e17066ae53755c1d39
+ pkgs/development/libraries/cmark-gfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
+index 30f018bc0dfa..b88766952ee1 100644
+--- a/pkgs/development/libraries/cmark-gfm/default.nix
++++ b/pkgs/development/libraries/cmark-gfm/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, cmake }:
+ stdenv.mkDerivation rec {
+   pname = "cmark-gfm";
+-  version = "0.29.0.gfm.8";
++  version = "0.29.0.gfm.9";
+ 
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "cmark-gfm";
+     rev = version;
+-    sha256 = "sha256-i+y1VORza6pn8a/AfbBKpov/n0ChR9++RC7E8P9p3MY=";
++    sha256 = "sha256-goQtLaiLCyEqVItPfH3e/pFroQWZuVT5oxLs1/GwdoU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
