@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.coq_nvim: add python dependencies
-Date: Tue, 11 Apr 2023 20:51:11 +0000
-Message-ID: <223056.rc1163317588@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 20:52:03 +0000
+Message-ID: <223056.rc1163318755@nixpkgs.nixlore.dev>
 In-Reply-To: <223056.rc1148436088@nixpkgs.nixlore.dev>
 References: <223056@nixpkgs.nixlore.dev> <223056.rc1148436088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1163317588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223056#discussion_r1163318755
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      ps.pyyaml
 > +      (ps.buildPythonPackage {
 
-> @lucasew what do you think ?
-
-I'm with Thiago. I didn't realize in that time that we can't package inline python libraries.
+Maybe, to avoid name conflicts we can add a prefix in the package name like coq_std2 but I am not sure if it's a good practice in this case.
