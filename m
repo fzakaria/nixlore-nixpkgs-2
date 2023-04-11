@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] figma-agent: init at 0.2.7
-Date: Tue, 11 Apr 2023 21:22:52 +0000
-Message-ID: <225419.rc1163348093@nixpkgs.nixlore.dev>
-In-Reply-To: <225419.patch.a3fecefff9aa@nixpkgs.nixlore.dev>
-References: <225419@nixpkgs.nixlore.dev> <225419.patch.a3fecefff9aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
+Date: Tue, 11 Apr 2023 21:31:29 +0000
+Message-ID: <225152.c1504117450@nixpkgs.nixlore.dev>
+In-Reply-To: <225152@nixpkgs.nixlore.dev>
+References: <225152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225419#discussion_r1163348093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1504117450
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/figma-agent/default.nix b/pkgs/applications/graphics/figma-agent/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  LIBCLANG_PATH = "${libclang.lib}/lib";
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/neetly/figma-agent-linux";
-> +    description = "Figma Agent for Linux (a.k.a. Font Helper)";
-> +    license = licenses.mit;
-
-missing meta.maintainers
+(for anyone interested, track progress of this pr to the main unstable (cached) branches: https://nixpk.gs/pr-tracker.html?pr=225152)
