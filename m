@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
-Date: Tue, 11 Apr 2023 17:55:34 +0000
-Message-ID: <220373.c1503847135@nixpkgs.nixlore.dev>
-In-Reply-To: <220373@nixpkgs.nixlore.dev>
-References: <220373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: fixup, older npm + disable stripDebug
+Date: Tue, 11 Apr 2023 21:51:26 +0000
+Message-ID: <220246.merged.1681249886@nixpkgs.nixlore.dev>
+In-Reply-To: <220246@nixpkgs.nixlore.dev>
+References: <220246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1503847135
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, sorry for that.
+Merged into master as 17bbb9939c0643f639575d31ed6e6cfee80fd8e5.
