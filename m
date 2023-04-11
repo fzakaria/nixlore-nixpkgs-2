@@ -1,13 +1,13 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulldown-cmark: init at 0.9.2
-Date: Mon, 10 Apr 2023 23:19:41 +0000
-Message-ID: <217765.rc1162161647@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 08:41:07 +0000
+Message-ID: <217765.rc1162487118@nixpkgs.nixlore.dev>
 In-Reply-To: <217765.rc1162144661@nixpkgs.nixlore.dev>
 References: <217765@nixpkgs.nixlore.dev> <217765.rc1162144661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217765#discussion_r1162161647
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217765#discussion_r1162487118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-AAb+dSJ1oSRuvWu47VvzCeB6pQE6/+u69io2FsZoZHM=";
 > +  };
 
-`rec` is preferred over `let ... in`? I assumed `rec` was to be avoided to prevent accidental infinite recursion.
+I was thinking if I remove the owner variable I might as well condense the other part a bit. rec vs let in does not really matter here and the infinite recursion part applies more to bigger files and functions.
