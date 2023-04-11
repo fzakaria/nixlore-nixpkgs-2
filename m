@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gaphas: 3.9.2 -> 3.10.3
-Date: Tue, 11 Apr 2023 15:11:25 +0000
-Message-ID: <225544.r1379517797@nixpkgs.nixlore.dev>
-In-Reply-To: <225544@nixpkgs.nixlore.dev>
-References: <225544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitx-bin: init at 0.23
+Date: Tue, 11 Apr 2023 15:15:08 +0000
+Message-ID: <225130.r1379526554@nixpkgs.nixlore.dev>
+In-Reply-To: <225130@nixpkgs.nixlore.dev>
+References: <225130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225544#pullrequestreview-1379517797
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130#pullrequestreview-1379526554
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Is `GitX` open source software? What's the motivation for not building from source?
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+(FYI you can ping nixos/darwin-maintainers instead, that should get eyes on your work quicker : ) )
