@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.0.10 -> 1.0.11
-Date: Tue, 11 Apr 2023 18:06:23 +0000
-Message-ID: <225752.merged.1681236383@nixpkgs.nixlore.dev>
-In-Reply-To: <225752@nixpkgs.nixlore.dev>
-References: <225752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdecrypt: add darwin to supported platforms
+Date: Tue, 11 Apr 2023 18:07:19 +0000
+Message-ID: <225776.r1379827619@nixpkgs.nixlore.dev>
+In-Reply-To: <225776@nixpkgs.nixlore.dev>
+References: <225776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225752
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225776#pullrequestreview-1379827619
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17014b0886a2eb420c74f62fb6bb7fcc75f188f3.
+Approved.
+
+Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
