@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Sat, 08 Apr 2023 15:42:46 +0000
-Message-ID: <210423.rc1161126489@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 14:23:11 +0000
+Message-ID: <210423.rc1162897589@nixpkgs.nixlore.dev>
 In-Reply-To: <210423.rc1159091016@nixpkgs.nixlore.dev>
 References: <210423@nixpkgs.nixlore.dev> <210423.rc1159091016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1161126489
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1162897589
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,42 @@ Content-Transfer-Encoding: 8bit
 > +              second argument: "${toString path2}" (root "${toString deconPath2.root}")'';
 > +        f deconPath1 deconPath2;
 
-I agree.
+I don't necessarily agree that this function is a big problem, it removes the need for duplication between `hasPrefix` and `removePrefix` and strips these functions down to effectively do, which is kind of what functions are for, compare
 
-> generic type assertions
+```nix
+{
+  hasPrefix = withTwoDeconstructedPaths "lib.path.hasPrefix" (prefix: path:
+    take (length prefix.components) path.components == prefix.components
+  );
+}
+```
 
-This would perhaps be nice to have in the language, although we'd have to choose between having a static type system or slow evaluation or more infinite recursions. I won't go into more detail here.
+to
 
-To move this forward, I suggest removing this function, which is a non-abstraction, and use more general checks at the call sites.
+```nix
+{
+  hasPrefix =
+    path1:
+    assert assertMsg
+      (isPath path1)
+      "lib.path.hasPrefix: First argument is of type ${typeOf path1}, but a path was expected";
+    let
+      path1Deconstructed = deconstructPath path1;
+    in
+      path2:
+      assert assertMsg
+        (isPath path2)
+        "lib.path.hasPrefix: Second argument is of type ${typeOf path2}, but a path was expected";
+      let
+        path2Deconstructed = deconstructPath path2;
+      in
+        assert assertMsg
+        (path1Deconstructed.root == path2Deconstructed.root) ''
+          lib.path.hasPrefix: Filesystem roots must be the same for both paths, but paths with different roots were given:
+              first argument: "${toString path1}" (root "${toString path1Deconstructed.root}")
+              second argument: "${toString path2}" (root "${toString path2Deconstructed.root}")'';
+        take (length path1Deconstructed.components) path2Deconstructed.components == path1Deconstructed.components;
+}
+```
+
+But I don't think this needs to be discussed at length, it's just an internal detail. I removed the function now, inlining it at both use sites.
