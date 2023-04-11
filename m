@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-04-05
-Date: Tue, 11 Apr 2023 06:01:37 +0000
-Message-ID: <224806.c1502731073@nixpkgs.nixlore.dev>
-In-Reply-To: <224806@nixpkgs.nixlore.dev>
-References: <224806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: Fix overriding with overlay-style stdenv
+Date: Tue, 11 Apr 2023 06:28:55 +0000
+Message-ID: <225051.rc1162354583@nixpkgs.nixlore.dev>
+In-Reply-To: <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
+References: <225051@nixpkgs.nixlore.dev> <225051.patch.eed069a5bc40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806#issuecomment-1502731073
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225051#discussion_r1162354583
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a mass regression, but `mysql80` fails now and it's unclear to me why.  Maintainer: @orivej   https://hydra.nixos.org/build/214934341
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -1,182 +1,261 @@
+> -{ go, cacert, git, lib, stdenv }:
+> +{ lib
+> +, stdenv
+> +, cacert
+> +, git
+
+This is a formatting change that can be moved to the previous commit.
