@@ -1,76 +1,42 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: global use of stdenv adapter withCFlags is broken
-Date: Tue, 11 Apr 2023 13:04:52 +0000
-Message-ID: <225740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
+Date: Tue, 11 Apr 2023 13:08:01 +0000
+Message-ID: <225741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225740
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As context: I am trying to build my machines with x86-64-v3 compiler flags. There is  a open PR which introduces that feature. (but its not really related to the error).
-Nevertheless in addition i try to compile all my packages with `-mpclmul` flag.
+###### Description of changes
 
-I was "activating" that feature via the stdenv adapter `withCFlags` that is present in https://github.com/NixOS/nixpkgs/blob/3fb8eedc450286d5092e4953118212fa21091b3b/pkgs/stdenv/adapters.nix#L244 and setting that via doing
-```nix
-  nixpkgs.overlays = [
-    (self: super: {
-      stdenv = super.withCFlags ["-mpclmul"] super.stdenv;
-    })
-  ];
-```
-or
-```nix
-  nixpkgs.config.replaceStdenv = {pkgs}: pkgs.withCFlags ["-mpclmul"] pkgs.stdenv;
-```
-The build fails with
-```console
-error: attribute 'libc_bin' missing
+NVIDIA seems to have provided closed source (and the new open source) aarch64-linux drivers for some time, alongside the x86_64 package. Adding it
 
-       at /nix/store/fldvk3c519c6qq304ha4cwikmj8ravv0-source/pkgs/build-support/cc-wrapper/default.nix:129:20:
+###### Things done
 
-          128| # Ensure bintools matches
-          129| assert libc_bin == bintools.libc_bin;
-             |                    ^
+I used NVIDIA Jetson AGX Orin developer kit as a test platform. It had (already quite outdated) NVIDIA Quadro P1000 GPU connected to the PCI Express slot. Tested X11 with i3, and Wayland with Weston. Basic 3D acceleration at least seems to be working
 
-```
-In addition i have also checked `impureUseNativeOptimizations`, which fails with the same error.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get any nixos configuration
-2. add `nixpkgs.config.replaceStdenv = {pkgs}: pkgs.withCFlags ["-mpclmul"] pkgs.stdenv;`
-
-### Expected behavior
-nix is doing a full rebuild of the system with the desired CFLAGS
-
-### Additional context
-Possibly it got broken by https://github.com/NixOS/nixpkgs/pull/217206 . I did find that by some uneducated bisect attempts.
-In addition if i change back the line to the previous line (without `env.` at the beginning) it evaluates successfully.
-
-Sadly i honestly don't get how that got exactly broken so i can not provide a PR by myself.
-
-### Notify maintainers
-
-@Artturin (sorry to ping you, but you are the only person i can relate to here and you did the treewide change in the mentioned PR)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.22-xanmod1, NixOS, 23.05 (Stoat), 23.05.20230405.b9737bc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - channels(shawn): `""`
- - nixpkgs: `/nix/store/izd1kzpf37zysl17nga1gcw9c7x1mzxq-source`
-
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225740
+GitHub: https://github.com/NixOS/nixpkgs/pull/225741
+base-commit: 10a29e158d5550d760fe31fa2e44819f4c3ef4de
