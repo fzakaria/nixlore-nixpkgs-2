@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.transmission-rpc: 4.1.4 -> 4.2.0
-Date: Tue, 11 Apr 2023 03:32:39 +0000
-Message-ID: <225525.c1502637842@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2023 03:32:40 +0000
+Message-ID: <225525.closed.1681183960@nixpkgs.nixlore.dev>
 In-Reply-To: <225525@nixpkgs.nixlore.dev>
 References: <225525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225525#issuecomment-1502637842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225525
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed by https://github.com/NixOS/nixpkgs/pull/225603
+Closed without merging.
