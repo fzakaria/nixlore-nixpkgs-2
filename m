@@ -1,44 +1,30 @@
-From: "dklyons81" <dklyons81@users.noreply.github.com>
+From: "Daniel K Lyons" <dlyons@nrao.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.distributed: unmark broken on aarch64
-Date: Tue, 11 Apr 2023 21:49:29 +0000
-Message-ID: <225813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.distributed: unmark broken on aarch64
+Date: Tue, 11 Apr 2023 21:49:30 +0000
+Message-ID: <225813.patch.5d51efc13985@nixpkgs.nixlore.dev>
+In-Reply-To: <225813@nixpkgs.nixlore.dev>
+References: <225813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225813/commits/5d51efc13985608c48723c2270630b7c852ba1ae
 X-GitHub-Login: dklyons81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unmasked python3Packages.distributed on arm64.
-
-Note that this has already been done in 22.11, per commit [75e0a51](https://github.com/NixOS/nixpkgs/commit/75e0a511d0e6edaff6e3f5de0815102d3c640d08).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Testing all dependent packages successfully built all except for datashader, which failed during testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225813
-base-commit: 0754f14961f4f72ff2483589bfd808006fbfb768
+ pkgs/development/python-modules/distributed/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 17aec987d953..78d6d87832f6 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -65,7 +65,6 @@ buildPythonPackage rec {
+     description = "Distributed computation in Python";
+     homepage = "https://distributed.readthedocs.io/";
+     license = licenses.bsd3;
+-    platforms = platforms.x86; # fails on aarch64
+     maintainers = with maintainers; [ teh costrouc ];
+   };
+ }
