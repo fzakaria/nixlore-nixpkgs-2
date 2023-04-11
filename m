@@ -1,51 +1,29 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking Issue: Intel MIPI/IPU6 webcam-support
-Date: Tue, 11 Apr 2023 13:31:40 +0000
-Message-ID: <225743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.4.0_=E2=86=92_4.5.0?=
+Date: Tue, 11 Apr 2023 13:32:32 +0000
+Message-ID: <225735.rc1162824744@nixpkgs.nixlore.dev>
+In-Reply-To: <225735.rc1162811070@nixpkgs.nixlore.dev>
+References: <225735@nixpkgs.nixlore.dev> <225735.rc1162811070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225735#discussion_r1162824744
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently a couple of PRs introduced support for Intel MIPI/IPU6 based webcams. (#212799, #225160, #225292)
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -22,19 +21,30 @@ ocamlPackages.buildDunePackage {
+> [...]
+> +      buildInputs = (old.buildInputs or [ ]) ++ (with ocamlPackages; [
+> +        camlp-streams
+> +      ]);
+> +      src = builtins.fetchTarball {
+> +        url = "https://github.com/aantron/lambdasoup/archive/refs/tags/${version}.tar.gz";
+> +        sha256 = "04jd0rjjqcrzm0w490v2bg0bsyps9qgaw63q0fybp474kcvj369x";
+> +      };
+> +    }))
 
-As the upstream situation for these devices currently is a mess, this does not work on all devices.
+https://github.com/NixOS/nixpkgs/pull/225735#issuecomment-1503225063
 
-This tracking issue should serve two purposes:
-- success-reports which help us collect a list of known-good configurations
-- failure-reports which help us improve the nixos-module 
-
-# reporting success
-
-please provide the following information:
-- device (eg. `Lenovo X1 Carbon Gen 10 21CB00B9GE`)
-- `uname -a`
-- `nixos-version`
-
-# reporting failure
-
-please provide the following information:
-- device (eg. `Lenovo X1 Carbon Gen 10 21CB00B9GE`)
-- `uname -a`
-- `nixos-version`
-- `lsmod | grep -Ei "int3472|ipu"`
-- `dmesg | grep -Ei "int3472|ipu"`
-- ```
-    nix shell nixpkgs#acpica-tools
-    sudo cat /sys/firmware/acpi/tables/DSDT > dsdt.dat
-    iasl -tc dsdt.dat
-    grep -A4 '(CAM' dsdt.dsl # output of this please
-    ```
-
-
-# Known-good devices
-- Lenovo X1 Carbon Gen 10 (21CB00B9GE)
-  -  1x FHD RGB+IR Camera with ThinkShutter
-- Lenovo X1 Yoga Gen 7 (21CD0073GE)
-  - 1x 1080P FHD IR+RGB with ThinkShutter and Dual Array Microphone
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225743
+I don't know how to maintain the large OCaml eco in Nixpkgs and it'll need to slowly get updated to be 5.x-compatible, but I need to do this to unblock this package specifically. I can't compile though with the 5.x compiler because other transitive dependencies require 5.x-compatible packages as well. This `overrideAttr` makes the `dune` builder leave me alone.
