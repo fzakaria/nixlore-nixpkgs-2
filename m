@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.versioneer: Expose toml extra, update homepage
-Date: Tue, 11 Apr 2023 11:21:12 +0000
-Message-ID: <225663.merged.1681212072@nixpkgs.nixlore.dev>
-In-Reply-To: <225663@nixpkgs.nixlore.dev>
-References: <225663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.87.0.406 -> 8.96.0.207
+Date: Tue, 11 Apr 2023 11:23:26 +0000
+Message-ID: <225726.r1379021050@nixpkgs.nixlore.dev>
+In-Reply-To: <225726@nixpkgs.nixlore.dev>
+References: <225726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225663
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225726#pullrequestreview-1379021050
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e9444a744b0a91a00c50bdc63e380d53581ca08.
+Approved.
+
+Builds fine and works (at least the new Bing chat does work).
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
