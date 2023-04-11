@@ -1,21 +1,23 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Tue, 11 Apr 2023 19:14:55 +0000
-Message-ID: <225513.c1503965599@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
+Date: Tue, 11 Apr 2023 19:27:14 +0000
+Message-ID: <225401.rc1163236817@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1161323907@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1161323907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1503965599
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1163236817
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benneti it should work now in the latest branch! I had forgotten to pass Python to Julia in the earlier parts of the process. I also added a mapping where we can keep common Julia packages and the Python packages they depend on, so `SymPy` will work out of the box.
+> diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
+> @@ -1,32 +1,27 @@
+> -{ mkDerivation, fetchurl, makeWrapper, lib, php }:
+> +{ buildPHPproject, fetchFromGitHub, lib }:
+>  
+> -mkDerivation (finalAttrs: {
+> +buildPHPproject rec {
 
-In general, you can pass a custom Python with extra packages installed via override:
-
-```
-nix run --impure --expr 'with import ./. {}; ((juliaWithPackages.override { python3 = python3.withPackages (ps: [ps.foo]); }) ["Foo"])'
-```
+Does not look like that is the case.
