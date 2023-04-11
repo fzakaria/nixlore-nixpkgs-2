@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_organicmaps_2023.03.05-5_=E2=86=92_2023.04.?= =?utf-8?q?02-7?=
-Date: Tue, 11 Apr 2023 07:25:19 +0000
-Message-ID: <224678.closed.1681197919@nixpkgs.nixlore.dev>
-In-Reply-To: <224678@nixpkgs.nixlore.dev>
-References: <224678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk15: fix eval
+Date: Tue, 11 Apr 2023 08:38:09 +0000
+Message-ID: <224673.merged.1681202289@nixpkgs.nixlore.dev>
+In-Reply-To: <224673@nixpkgs.nixlore.dev>
+References: <224673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224678
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 92c5308ed3986d49e13e014bb48fc25f496e7df9.
