@@ -1,43 +1,47 @@
-From: "Mathias Sven" <mathiassven2@hotmail.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qnotero: fix desktop file
-Date: Tue, 11 Apr 2023 15:59:25 +0000
-Message-ID: <225761.patch.214850d75e70@nixpkgs.nixlore.dev>
-In-Reply-To: <225761@nixpkgs.nixlore.dev>
-References: <225761@nixpkgs.nixlore.dev>
+Subject: openrgb module: creates `OpenRGB.json` and `logs/` in root of filesystem
+Date: Tue, 11 Apr 2023 16:03:43 +0000
+Message-ID: <225762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225761/commits/214850d75e70d88809a6e5c610f61227848617ce
-X-GitHub-Login: MathiasSven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225762
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mathias Sven <mathiassven2@hotmail.com>
-Co-authored-by: Johannes Jöns <34899572+jopejoe1@users.noreply.github.com>
----
- pkgs/applications/office/qnotero/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### Describe the bug
+The OpenRGB module (`services.hardware.openrgb`) puts an `OpenRGB.json` configuration file and `logs` directory in the root of the filesystem.
 
-diff --git a/pkgs/applications/office/qnotero/default.nix b/pkgs/applications/office/qnotero/default.nix
-index fbfe11a2c947..e90184b52212 100644
---- a/pkgs/applications/office/qnotero/default.nix
-+++ b/pkgs/applications/office/qnotero/default.nix
-@@ -26,6 +26,18 @@ python3Packages.buildPythonPackage rec {
-     wrapQtApp "$out"/bin/qnotero
-   '';
- 
-+  postInstall = ''
-+    mkdir $out/share
-+    mv $out/usr/share/applications $out/share/applications
-+
-+    substituteInPlace $out/share/applications/qnotero.desktop \
-+      --replace "Icon=/usr/share/qnotero/resources/light/qnotero.png" "Icon=qnotero"
-+
-+    mkdir -p $out/share/icons/hicolor/64x64/apps
-+    ln -s $out/usr/share/qnotero/resources/light/qnotero.png \
-+      $out/share/icons/hicolor/64x64/apps/qnotero.png
-+  '';
-+
-   # no tests executed
-   doCheck = false;
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `services.hardware.openrgb.enable`
+2. Start the `openrgb` service
+3. `ls /`
+
+### Expected behavior
+I would expect the configuration to go into `/var/lib/openrgb` or something, and logs into `/var/log`. The current behaviour is surprising and works poorly with root-as-tmpfs configurations.
+
+### Additional context
+This is the code responsible for working out where to put the OpenRGB config: https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/c7b417ed8a387bec07c731027976a05c2e5a1b7e/ResourceManager.cpp#L511 (see also https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/c7b417ed8a387bec07c731027976a05c2e5a1b7e/ResourceManager.cpp#L73)
+
+I suspect setting $HOME or $XDG_CONFIG_HOME or even just putting $PWD as `/var/lib/openrgb` would go some way towards fixing this.
+
+### Notify maintainers
+
+@jonringer
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.8, NixOS, 23.05 (Stoat), 23.05.20230326.5f9d1bb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225762
