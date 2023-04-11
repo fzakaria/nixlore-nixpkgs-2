@@ -1,28 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.3.8 -> 3.7.9
-Date: Tue, 11 Apr 2023 07:05:14 +0000
-Message-ID: <224090.c1502786753@nixpkgs.nixlore.dev>
-In-Reply-To: <224090@nixpkgs.nixlore.dev>
-References: <224090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: fix testsuite failure caused by unsupported weak hashes
+Date: Tue, 11 Apr 2023 10:25:45 +0000
+Message-ID: <224196.c1503071614@nixpkgs.nixlore.dev>
+In-Reply-To: <224196@nixpkgs.nixlore.dev>
+References: <224196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224090#issuecomment-1502786753
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224196#issuecomment-1503071614
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages failed to build:
-
-- firmware-updater
-- yubioath-flutter
-
-  3 packages built:
-
-- flutter (flutterPackages.stable)
-- flutter2 (flutterPackages.v2)
-- hover
-
-Failures are due to hash mismatch.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2058
