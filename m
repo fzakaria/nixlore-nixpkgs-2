@@ -1,19 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bring gnat6 back
-Date: Wed, 12 Apr 2023 13:10:03 +0000
-Message-ID: <225191.c1505252190@nixpkgs.nixlore.dev>
-In-Reply-To: <225191@nixpkgs.nixlore.dev>
-References: <225191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray: fix GUI compatibility
+Date: Wed, 12 Apr 2023 13:22:40 +0000
+Message-ID: <225390.c1505270554@nixpkgs.nixlore.dev>
+In-Reply-To: <225390@nixpkgs.nixlore.dev>
+References: <225390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1505252190
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225390#issuecomment-1505270554
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect it would be very welcome by anyone wanting to build coreboot for their platform
+> > This change seems to break direct use of the `xray` package (`service.xray.enable = true; service.xray.settingsFile = ...;`) on NixOS. Maybe we should include both environment variables?
+> 
+> could you file a bug? I just tested it locally and it's working for me
 
-You mean for platforms that have been removed in the latest coreboot version
-
-Can you send me the nix expression you are using to build coreboot 4.11? I would be happy to help with making it build with a more recent gnat
+never mind, I just tested the geosite stuff in config and it is not working
