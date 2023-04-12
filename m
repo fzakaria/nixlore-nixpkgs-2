@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rtsp-simple-server: 0.21.6 -> 0.22.0
-Date: Wed, 12 Apr 2023 09:20:44 +0000
-Message-ID: <225750.c1504946236@nixpkgs.nixlore.dev>
-In-Reply-To: <225750@nixpkgs.nixlore.dev>
-References: <225750@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.14.8_=E2=86=92_0.14.9?=
+Date: Wed, 12 Apr 2023 09:21:07 +0000
+Message-ID: <225868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225750#issuecomment-1504946236
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225868
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing. Edited the relevant module files, and added a release notes entry.
+Upstream release is a rollup of small features and bugfixes has no build changes relevant to Nix. See [upstream release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.14.9)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225868
+base-commit: 07ab967e1c3e1e8a4f2fb08fcff1fecf585ebe69
