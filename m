@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prometheus-podman-exporter: init at version 1.1.0
-Date: Tue, 11 Apr 2023 15:25:46 +0000
-Message-ID: <200087.r1379549333@nixpkgs.nixlore.dev>
-In-Reply-To: <200087@nixpkgs.nixlore.dev>
-References: <200087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flycast: fix vulkan
+Date: Wed, 12 Apr 2023 00:22:43 +0000
+Message-ID: <200243.c1504322470@nixpkgs.nixlore.dev>
+In-Reply-To: <200243@nixpkgs.nixlore.dev>
+References: <200243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200087#pullrequestreview-1379549333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200243#issuecomment-1504322470
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-for this PR this means mostly squashing it into two commits.
+https://discourse.nixos.org/t/program-compiled-with-rust-cannot-find-libssl-so-3-at-runtime/27196/1
