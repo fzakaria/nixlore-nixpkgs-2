@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda: 23.1.3 -> 23.1.6
-Date: Wed, 12 Apr 2023 19:14:39 +0000
-Message-ID: <225837.merged.1681326879@nixpkgs.nixlore.dev>
-In-Reply-To: <225837@nixpkgs.nixlore.dev>
-References: <225837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.mediapipe: init at 0.9.2.1
+Date: Wed, 12 Apr 2023 19:21:35 +0000
+Message-ID: <225901.r1381959065@nixpkgs.nixlore.dev>
+In-Reply-To: <225901@nixpkgs.nixlore.dev>
+References: <225901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225837
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225901#pullrequestreview-1381959065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9384373d3ca32b8fb27d1037475a6a714c714e.
+The empty file https://github.com/NixOS/nixpkgs/pull/225901/files should be removed.
