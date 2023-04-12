@@ -1,28 +1,27 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wine-nine-standalone: init at 0.9
-Date: Wed, 12 Apr 2023 06:10:10 +0000
-Message-ID: <220853.rc1163664826@nixpkgs.nixlore.dev>
-In-Reply-To: <220853.rc1163406924@nixpkgs.nixlore.dev>
-References: <220853@nixpkgs.nixlore.dev> <220853.rc1163406924@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 15:26:23 +0000
+Message-ID: <220853.rc1164299155@nixpkgs.nixlore.dev>
+In-Reply-To: <220853.rc1163407572@nixpkgs.nixlore.dev>
+References: <220853@nixpkgs.nixlore.dev> <220853.rc1163407572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#discussion_r1163664826
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#discussion_r1164299155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine-nine-standalone/nine.nix b/pkgs/applications/emulators/wine-nine-standalone/nine.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/applications/emulators/wine-nine-standalone/default.nix b/pkgs/applications/emulators/wine-nine-standalone/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    meson
-> +    ninja
-> +    (if stdenv.is32bit then wine else wine64)
-> +  ];
-> +  buildInputs = [ libGL libdrm mesa.driversdev xorg.libX11 ];
+> +  postBuild = ''
+> +    [[ -x "$out"/bin/wine ]] && wrapProgram "$out"/bin/wine \
+> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine32}/lib/wine"} \
+> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine64}/lib/wine"}
 > +
-> +  preConfigure = ''
-> +    ./bootstrap.sh --distro nixos
+> +    [[ -x "$out"/bin/wine64 ]] && wrapProgram "$out"/bin/wine64 \
+> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine32}/lib/wine"} \
+> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine64}/lib/wine"}
 
-The upstream bootstrap sources /etc/os-release to extract the ID string. This is where that value comes from. Since /etc/os-release isn't available in a build environment I sent a patch upstream to take a command line argument instead, so it could have been anything really.
-https://github.com/iXit/wine-nine-standalone/pull/153
+So we can replace ``[[ -x "$out"/bin/wine ]]`` and ``[[ -x "$out"/bin/wine64 ]]`` with stdenv.is32Bit and stdenv.is64Bit?
