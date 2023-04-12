@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsStatic.cachix` fails to build
-Date: Tue, 11 Apr 2023 16:38:20 +0000
-Message-ID: <188401.closed.1681231100@nixpkgs.nixlore.dev>
-In-Reply-To: <188401@nixpkgs.nixlore.dev>
-References: <188401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] glibc: 2.35-224 -> 2.37-8
+Date: Wed, 12 Apr 2023 09:15:15 +0000
+Message-ID: <188492.c1504938676@nixpkgs.nixlore.dev>
+In-Reply-To: <188492@nixpkgs.nixlore.dev>
+References: <188492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188401
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188492#issuecomment-1504938676
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> TSCUtility/Triple.swift:209: Fatal error: Failed to parse target info (malformed).
+
+FYI, this regression will most likely very soon get to master+unstable (and 23.05).
