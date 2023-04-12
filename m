@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pacup: init at 1.1.0
-Date: Wed, 12 Apr 2023 09:04:05 +0000
-Message-ID: <224420.rc1163840970@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 09:04:11 +0000
+Message-ID: <224420.rc1163841087@nixpkgs.nixlore.dev>
 In-Reply-To: <224420@nixpkgs.nixlore.dev>
 References: <224420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224420#discussion_r1163840970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224420#discussion_r1163841087
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pacup/default.nix b/pkgs/development/python-modules/pacup/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "pacstall";
-> +    repo = pname;
-> +    rev = version;
-> +    hash = "sha256-Hl/Gq/cZz4RGYKTuyDlrhATAUYEzKEuYIm0JdToN/ZY=";
-> +  };
 > +
-> +  projectDir = src;
+> +  meta = with lib; {
+> +    description = "Help maintainers update pacscripts";
+> +    longDescription = "Pacup (Pacscript Updater) is a maintainer helper tool to help maintainers update their pacscripts. It semi-automates the tedious task of updating pacscripts, and aims to make it a fun process for the maintainer!";
+> +    homepage = "https://github.com/pacstall/pacup";
+> +    license = licenses.gpl3Plus;
+> +    inherit (python.meta) platforms;
+> +    maintainers = with maintainers; [zahrun];
 
-I think this is triggering IFD which is not allowed in nixpkgs
+```suggestion
+    maintainers = with maintainers; [ zahrun ];
+```
