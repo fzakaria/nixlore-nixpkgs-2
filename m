@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.headache: init at 1.06
-Date: Wed, 12 Apr 2023 08:56:10 +0000
-Message-ID: <225714.merged.1681289770@nixpkgs.nixlore.dev>
-In-Reply-To: <225714@nixpkgs.nixlore.dev>
-References: <225714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.7.8 -> 2.7.9
+Date: Wed, 12 Apr 2023 09:00:25 +0000
+Message-ID: <225848.r1380855753@nixpkgs.nixlore.dev>
+In-Reply-To: <225848@nixpkgs.nixlore.dev>
+References: <225848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225714
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225848#pullrequestreview-1380855753
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9973e55944acaa60cdaed97b02d459cfdcfadf0e.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
