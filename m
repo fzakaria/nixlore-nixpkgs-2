@@ -1,24 +1,24 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 21:31:28 +0000
-Message-ID: <225661.rc1164673264@nixpkgs.nixlore.dev>
-In-Reply-To: <225661.rc1163347824@nixpkgs.nixlore.dev>
-References: <225661@nixpkgs.nixlore.dev> <225661.rc1163347824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: various fixes
+Date: Wed, 12 Apr 2023 21:32:48 +0000
+Message-ID: <225860.rc1164674130@nixpkgs.nixlore.dev>
+In-Reply-To: <225860.rc1164667862@nixpkgs.nixlore.dev>
+References: <225860@nixpkgs.nixlore.dev> <225860.rc1164667862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164673264
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860#discussion_r1164674130
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-> @@ -18,8 +18,8 @@ final: prev: let
->    # E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
->    # Cf. https://github.com/NixOS/nixpkgs/pull/218265 for context
->    backendStdenv = final.callPackage ./stdenv.nix {
-> -    nixpkgsStdenv = prev.pkgs.stdenv;
-> -    nvccCompatibleStdenv = prev.pkgs.buildPackages."${finalVersion.gcc}Stdenv";
-> +    nixpkgsCompatibleLibstdcxx = prev.pkgs.buildPackages.gcc.cc.lib; # Or is it targetPackages?
+> diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+> @@ -16,7 +16,11 @@ let
+>      (addPkgConfig old) // (addToPropagatedBuildInputs pkg old);
+>    broken = old: { meta = old.meta // { broken = true; }; };
+>    brokenOnDarwin = old: { meta = old.meta // { broken = stdenv.isDarwin; }; };
+> -in {
+> +  addToCscOptions = opt: old: {
+> +    CSC_OPTIONS = lib.concatStringsSep " " ([ old.CSC_OPTIONS or "" ] ++ lib.toList opt);
 
-In practice, I don't know of any attempts of cross-compiling CUDA packages in nixpkgs. Personally, I haven't even a reason to try until we'd addressed https://github.com/NixOS/nixpkgs/issues/225915
+You can define as env.CSC_OPTION and call `lib.concatStringsSep` only once in eggDerivation.nix
