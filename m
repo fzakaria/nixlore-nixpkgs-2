@@ -1,15 +1,17 @@
-From: "hiddeco" <hiddeco@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.41.2 -> 2.0.0-rc.1
-Date: Wed, 12 Apr 2023 10:16:16 +0000
-Message-ID: <225530.c1505023829@nixpkgs.nixlore.dev>
-In-Reply-To: <225530@nixpkgs.nixlore.dev>
-References: <225530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Wed, 12 Apr 2023 10:19:42 +0000
+Message-ID: <225191.c1505028023@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225530#issuecomment-1505023829
-X-GitHub-Login: hiddeco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1505028023
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flux maintainer here: we are moving away from the `0.x.y` range, as we are reaching `v2.0.0`. Given this, the `-rc.*` range is as stable (or more stable) than the previous `0.x.y` ranges, and merging this is the right way to go.
+This is an awesome PR as I use coreboot on my X230 with NixOS and I have been looking into adding a coreboot NixOS module to manage end-to-end everything in NixOS. :)
+
+Some classical points: please read the CONTRIBUTING guide, rename your commits accordingly `gnat6: init`, etc.
