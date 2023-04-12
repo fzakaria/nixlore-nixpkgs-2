@@ -1,17 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: deunify clang/gcc handling of `-B` flag
-Date: Wed, 12 Apr 2023 08:03:41 +0000
-Message-ID: <225846.c1504839921@nixpkgs.nixlore.dev>
-In-Reply-To: <225846@nixpkgs.nixlore.dev>
-References: <225846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.duckduckgo-search: init 2.8.5
+Date: Wed, 12 Apr 2023 08:08:23 +0000
+Message-ID: <225842.c1504846848@nixpkgs.nixlore.dev>
+In-Reply-To: <225842@nixpkgs.nixlore.dev>
+References: <225842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225846#issuecomment-1504839921
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225842#issuecomment-1504846848
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's unfortunate. I think `nixpkgs` uses `-Blib/gcc/${target}/${version}` only to redirect the lookup of `crt*.o` files. `include/` change was unexpected. The rest is handled by `-I/-isystem/-idirafter` and `-L` flags.
+Result of `nixpkgs-review pr 225842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Longer term we might need to avoid aliasing `*.o / include` by storing them in different directories. Or by tweaking `gcc` not to use `-isystem` injection for this case. Or by changing the order of how `cc-wrapper` injects `-I/-isystem/-idirafter` to play nicer with `-B` option (rare external firmware packages likely use it as well).
+  4 packages built:
+
+- python310Packages.duckduckgo-search
+- python310Packages.duckduckgo-search.dist
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
