@@ -1,12 +1,12 @@
 From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Wed, 12 Apr 2023 09:17:18 +0000
-Message-ID: <225741.rc1163856434@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 09:19:29 +0000
+Message-ID: <225741.rc1163858884@nixpkgs.nixlore.dev>
 In-Reply-To: <225741.rc1162879039@nixpkgs.nixlore.dev>
 References: <225741@nixpkgs.nixlore.dev> <225741.rc1162879039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1163856434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1163858884
 X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        ++ optionals (!i686bundled) [ "i686-linux" ]
 > +        ++ optionals (sha256_aarch64 != null) [ "aarch64-linux" ];
 
-Would you like me to change the i686bundled to sha256_32bit in this pull request?
+Yeah I see the problem now, the package which has i686 bundled libraries, does not mean that the whole package would work on 32-bit x86
