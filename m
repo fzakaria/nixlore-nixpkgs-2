@@ -1,16 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk* reverse dep fix
-Date: Wed, 12 Apr 2023 12:53:07 +0000
-Message-ID: <225892.c1505224612@nixpkgs.nixlore.dev>
-In-Reply-To: <225892@nixpkgs.nixlore.dev>
-References: <225892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: reduce brokenOnDarwin
+Date: Wed, 12 Apr 2023 12:53:50 +0000
+Message-ID: <225889.rc1164094103@nixpkgs.nixlore.dev>
+In-Reply-To: <225889.rc1164091528@nixpkgs.nixlore.dev>
+References: <225889@nixpkgs.nixlore.dev> <225889.rc1164091528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225892#issuecomment-1505224612
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225889#discussion_r1164094103
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build newsflash
-@ofborg build webkit2-sharp
+> diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+> @@ -35,33 +35,46 @@ in {
+> [...]
+>    glfw3 = addToBuildInputsWithPkgConfig pkgs.glfw3;
+> +  glls = addPkgConfig;
+> +  iconv = addToBuildInputs (lib.optional stdenv.isDarwin pkgs.libiconv);
+>    icu = addToBuildInputsWithPkgConfig pkgs.icu;
+>    imlib2 = addToBuildInputsWithPkgConfig pkgs.imlib2;
+> -  lazy-ffi = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.libffi old);
+> +  lazy-ffi = old:
+> +    # fatal error: 'ffi/ffi.h' file not found
+
+libffi only provides `ffi.h` directly in the include folder without the `ffi/`  subfolder. The path would need to be patched.
