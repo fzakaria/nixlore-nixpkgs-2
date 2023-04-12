@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Wed, 12 Apr 2023 11:57:09 +0000
-Message-ID: <225741.r1381151740@nixpkgs.nixlore.dev>
-In-Reply-To: <225741@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ement: remove manually packaged ement.el
+Date: Wed, 12 Apr 2023 12:02:11 +0000
+Message-ID: <225885.r1381162177@nixpkgs.nixlore.dev>
+In-Reply-To: <225885@nixpkgs.nixlore.dev>
+References: <225885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#pullrequestreview-1381151740
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225885#pullrequestreview-1381162177
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
