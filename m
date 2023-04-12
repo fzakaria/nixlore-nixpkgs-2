@@ -1,16 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages: aarch64 (jetson) support
-Date: Wed, 12 Apr 2023 16:52:30 +0000
-Message-ID: <225915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 6.3-rc5 -> 6.3-rc6
+Date: Wed, 12 Apr 2023 17:02:11 +0000
+Message-ID: <225891.merged.1681318931@nixpkgs.nixlore.dev>
+In-Reply-To: <225891@nixpkgs.nixlore.dev>
+References: <225891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225915
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225891
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVIDIA has been publishing redist packages for aarch64 since cuda 11.8, cf. the initial packaging attempts in https://github.com/NixOS/nixpkgs/pull/194791
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225915
+Merged into master as 0ee82f8ab448cb53e5cfbb43c9ea9262ca4506a9.
