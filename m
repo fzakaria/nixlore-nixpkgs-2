@@ -1,35 +1,42 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 22:37:20 +0000
-Message-ID: <225661.rc1164724795@nixpkgs.nixlore.dev>
-In-Reply-To: <225661.rc1164589041@nixpkgs.nixlore.dev>
-References: <225661@nixpkgs.nixlore.dev> <225661.rc1164589041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnomeExtensions.argos:_20220930_=E2=86=92_20230404?=
+Date: Wed, 12 Apr 2023 22:38:17 +0000
+Message-ID: <225948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164724795
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225948
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
-> @@ -1,17 +1,27 @@
-> [...]
-> +
-> +      # This option is for clang's libcxx, but we (ab)use it for gcc's libstdc++.
-> +      # Note that libstdc++ maintains forward-compatibility: if we load a newer
-> +      # libstdc++ into the process, we can still use libraries built against an
-> +      # older libstdc++. This, in practice, means that we should use libstdc++ from
-> +      # the same stdenv that the rest of nixpkgs uses.
-> +      # We currently do not try to support anything other than gcc and linux.
-> +      libcxx = nixpkgsCompatibleLibstdcxx;
+###### Description of changes
 
-> Thankfully, `backendStdenv.cc.cc` does not really link to its `.lib` and happily picks up any libstdc++ we put in downstream package's `buildInputs`... unless they are built with Bazel
+Update argos from Git for GNOME 44 support.
 
-Oh, interesting...
+https://github.com/p-e-w/argos/compare/f5f6f5bf6ab33dd2d65a490efe8faac5a0c07dc6...e2d68ea23eed081fccaec06c384e2c5d2acb5b6b
 
-In general I'd think that your propagated deps would make their way into the linkopts that Bazel uses (propagatedDeps should [get picked up by the `bintools` stdenv hooks](https://github.com/NixOS/nixpkgs/blob/82fa717f858db423d0275dfe028352424b29fce4/pkgs/stdenv/generic/setup.sh#L491-L606) and [added to `NIX_LDFLAGS`](https://github.com/NixOS/nixpkgs/blob/f224a4f1b32b3e813783d22de54e231cd8ea2448/pkgs/build-support/bintools-wrapper/setup-hook.sh#L11-L30) which `buildBazelPackage` [should map to `linkopts`](https://github.com/NixOS/nixpkgs/blob/fc6da83c94885b34a2691809d0afedf0711c19be/pkgs/build-support/build-bazel-package/default.nix#L232-L249)).
+###### Things done
 
-Maybe it's an ordering thing? I think normally things specified in the `NIX_LDFLAGS` env var [would have precedence over flags in `libc-ldflags`](https://github.com/NixOS/nixpkgs/blob/86a387351acf96b7137f5f385d978bf3681c7239/pkgs/build-support/bintools-wrapper/add-flags.sh#L18-L27); with Bazel's `linkopts` this wouldn't be the case.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Easiest way to test would be to add `NIX_LDFLAGS` as an `action_env` in the Bazel options I think.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225948
+base-commit: 0b572401112cee6cb959692944ed2062e2d71fa8
