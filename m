@@ -1,27 +1,18 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-nine-standalone: init at 0.9
-Date: Wed, 12 Apr 2023 15:28:28 +0000
-Message-ID: <220853.rc1164301922@nixpkgs.nixlore.dev>
-In-Reply-To: <220853.rc1163407572@nixpkgs.nixlore.dev>
-References: <220853@nixpkgs.nixlore.dev> <220853.rc1163407572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] promscale: 0.10.0 -> 0.17.0
+Date: Wed, 12 Apr 2023 20:58:23 +0000
+Message-ID: <220812.c1505931561@nixpkgs.nixlore.dev>
+In-Reply-To: <220812@nixpkgs.nixlore.dev>
+References: <220812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#discussion_r1164301922
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812#issuecomment-1505931561
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine-nine-standalone/default.nix b/pkgs/applications/emulators/wine-nine-standalone/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  postBuild = ''
-> +    [[ -x "$out"/bin/wine ]] && wrapProgram "$out"/bin/wine \
-> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine32}/lib/wine"} \
-> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine64}/lib/wine"}
-> +
-> +    [[ -x "$out"/bin/wine64 ]] && wrapProgram "$out"/bin/wine64 \
-> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine32}/lib/wine"} \
-> +      --prefix WINEDLLPATH ':' ${lib.escapeShellArg "${nine64}/lib/wine"}
+> LGTM, but remember to remove unsupported software from nixpkgs.
+> A warning should also be thrown, might be implemented with `lib.warn`:
 
-The intent here is to do the right thing whether the input wine is 32 bit, wine64, or WoW.
+This needs to be reverted because it does not go well with ofborg
