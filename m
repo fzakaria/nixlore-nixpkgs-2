@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Wed, 12 Apr 2023 19:04:39 +0000
-Message-ID: <225741.c1505783797@nixpkgs.nixlore.dev>
-In-Reply-To: <225741@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.zipstream-ng: 1.3.4 -> 1.5.0
+Date: Wed, 12 Apr 2023 19:11:26 +0000
+Message-ID: <225870.r1381945236@nixpkgs.nixlore.dev>
+In-Reply-To: <225870@nixpkgs.nixlore.dev>
+References: <225870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#issuecomment-1505783797
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225870#pullrequestreview-1381945236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase again, https://github.com/NixOS/nixpkgs/commit/fe2ecaf706a5907b5e54d979fbde4924d84b65fc fixed the eval issue
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
