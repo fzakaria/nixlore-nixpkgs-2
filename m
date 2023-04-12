@@ -1,85 +1,29 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 12:27:49 +0000
-Message-ID: <225661.c1505189340@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 12:28:01 +0000
+Message-ID: <225661.c1505189585@nixpkgs.nixlore.dev>
 In-Reply-To: <225661@nixpkgs.nixlore.dev>
 References: <225661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#issuecomment-1505189340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#issuecomment-1505189585
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225661 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; cudaSupport = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  25 packages failed to build:
+###### Failed derivations
 
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.blackjax
-- python310Packages.blackjax.dist
-- python310Packages.jaxopt
-- python310Packages.jaxopt.dist
-- python310Packages.numpyro
-- python310Packages.numpyro.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pytensor
-- python310Packages.pytensor.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.dm-haiku.testsout
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.jmp
-- python311Packages.jmp.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-
-  39 packages built:
-
-- python310Packages.aeppl
-- python310Packages.aeppl.dist
-- python310Packages.aesara
-- python310Packages.aesara.dist
-- python310Packages.augmax
-- python310Packages.augmax.dist
-- python310Packages.chex
-- python310Packages.chex.dist
-- python310Packages.dm-haiku
-- python310Packages.dm-haiku.dist
-- python310Packages.dm-haiku.testsout
-- python310Packages.jax
-- python310Packages.jax.dist
-- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithCuda)
-- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithCuda.dist)
-- python310Packages.jmp
-- python310Packages.jmp.dist
-- python310Packages.objax
-- python310Packages.objax.dist
-- python310Packages.optax
-- python310Packages.optax.dist
-- python310Packages.optax.testsout
-- python310Packages.tensorflow-bin
-- python310Packages.tensorflow-bin.dist
-- python310Packages.treeo
-- python310Packages.treeo.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithCuda)
-- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithCuda.dist)
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.treeo
-- python311Packages.treeo.dist
+- [ ] python3.11-numpyro-0.11.0.drv (derivation hash: aw38ifj78awdgdlgzj2ayjchcninvkhv)
+  - https://gist.github.com/SomeoneSerge/389555756e6d5c0b3a3198418b07c5e9
+- [ ] python3.10-numpyro-0.11.0.drv (derivation hash: 3npmdp03yrwcm9djj3l2j3q5bm3bzigc)
+  - https://gist.github.com/SomeoneSerge/946a825aa911a82d10e94ebd6f8e8646
+- [ ] python3.11-jmp-unstable-2021-10-03.drv (derivation hash: mina2g3fl40z9h95zwd0wmkr8fvjmwng)
+  - https://gist.github.com/SomeoneSerge/e57b9e4a4bf97b64add70189a4833cda
+- [ ] python3.10-pytensor-2.10.1.drv (derivation hash: jwm983qwgxbc2vkr98xpxqpp3silkzw5)
+  - https://gist.github.com/SomeoneSerge/773c4cc83eec1f4b1b0889e6d2f223b4
+- [ ] python3.10-cvxpy-1.3.0.drv (derivation hash: d9sphr454bjs30b015r8pkpbldpdj9cp)
+  - https://gist.github.com/SomeoneSerge/245ae7815393bccc49080664f4317b74
+- [ ] python3.11-cvxpy-1.3.0.drv (derivation hash: p22wcrlz7v9dp0vmsvki3gra6sz1fyjg)
+  - https://gist.github.com/SomeoneSerge/59d0b778a37ffb3d678c7e6c0e5e8fef
