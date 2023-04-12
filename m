@@ -1,32 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chickenPackages_5.chickenEggs.taglib: unbreak on darwin
-Date: Wed, 12 Apr 2023 08:23:46 +0000
-Message-ID: <225859.patch.d51f7d4ef773@nixpkgs.nixlore.dev>
-In-Reply-To: <225859@nixpkgs.nixlore.dev>
-References: <225859@nixpkgs.nixlore.dev>
+Subject: Re: v4l2loopback: incompatible with kernel 6.2.10 (boot hangs)
+Date: Wed, 12 Apr 2023 08:28:45 +0000
+Message-ID: <225855.c1504873153@nixpkgs.nixlore.dev>
+In-Reply-To: <225855@nixpkgs.nixlore.dev>
+References: <225855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225859/commits/d51f7d4ef773ef57cb064c192eba1433c673ba19
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225855#issuecomment-1504873153
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/chicken/5/overrides.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+OOT modules are usually what breaks in newer kernels ;)
 
-diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
-index e81d17b9df63..4466b116d113 100644
---- a/pkgs/development/compilers/chicken/5/overrides.nix
-+++ b/pkgs/development/compilers/chicken/5/overrides.nix
-@@ -64,8 +64,7 @@ in {
-   stemmer = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.libstemmer old);
-   stfl = old:
-     (brokenOnDarwin old) // (addToBuildInputs [ pkgs.ncurses pkgs.stfl ] old);
--  taglib = old:
--    (brokenOnDarwin old) // (addToBuildInputs [ pkgs.zlib pkgs.taglib ] old);
-+  taglib = addToBuildInputs [ pkgs.zlib pkgs.taglib ];
-   uuid-lib = addToBuildInputs pkgs.libuuid;
-   ws-client = addToBuildInputs pkgs.zlib;
-   xlib = addToPropagatedBuildInputs pkgs.xorg.libX11;
+Is that module packaged in Nixpkgs? If so, it should be marked as broken with 6.2.
