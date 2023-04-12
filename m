@@ -1,19 +1,19 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages: various fixes
-Date: Wed, 12 Apr 2023 21:08:33 +0000
-Message-ID: <225860.r1382122177@nixpkgs.nixlore.dev>
-In-Reply-To: <225860@nixpkgs.nixlore.dev>
-References: <225860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-decoder: 0.3.1 -> 0.3.3
+Date: Wed, 12 Apr 2023 21:10:13 +0000
+Message-ID: <225908.r1382124101@nixpkgs.nixlore.dev>
+In-Reply-To: <225908@nixpkgs.nixlore.dev>
+References: <225908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860#pullrequestreview-1382122177
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225908#pullrequestreview-1382124101
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did fix it in https://github.com/Et7f3/nixpkgs/tree/fix_some_more_chickenPackages_5.chickenEggs (my commit message are dumb)
+Approved.
 
-One unrelated commit but can be good: https://github.com/Et7f3/nixpkgs/commit/5bcf49e610670ee7c1777c8c0174d978fa27ab49
+Builds and runs.
 
-(GitHub was down so it double posted)
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
