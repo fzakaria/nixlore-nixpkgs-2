@@ -1,24 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: inkcut
-Date: Wed, 12 Apr 2023 15:55:33 +0000
-Message-ID: <225907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: deunify clang/gcc handling of `-B` flag
+Date: Wed, 12 Apr 2023 15:56:08 +0000
+Message-ID: <225846.c1505528108@nixpkgs.nixlore.dev>
+In-Reply-To: <225846@nixpkgs.nixlore.dev>
+References: <225846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225907
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225846#issuecomment-1505528108
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Added a revert of d0bb9ed674a258ef8bd6a787d8d1ad0f2164cfdd.
 
-Steps to reproduce the behavior:
-1. `nix-build '<nixpkgs>' -A inkcut`
-
-### Additional context
-
-Depends on:
-* [x] #225896
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225907
+@vcunat would you please check that this PR reverts all the temporary fixes in `staging-next`?
