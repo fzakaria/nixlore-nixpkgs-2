@@ -1,15 +1,22 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 8.2.1 -> 8.2.4
-Date: Wed, 12 Apr 2023 18:55:12 +0000
-Message-ID: <225862.c1505771222@nixpkgs.nixlore.dev>
-In-Reply-To: <225862@nixpkgs.nixlore.dev>
-References: <225862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-config: 2.2.3 -> 2.2.7
+Date: Wed, 12 Apr 2023 19:00:27 +0000
+Message-ID: <225930.c1505778112@nixpkgs.nixlore.dev>
+In-Reply-To: <225930@nixpkgs.nixlore.dev>
+References: <225930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225862#issuecomment-1505771222
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225930#issuecomment-1505778112
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have requested a new snapshot to wayback machine but they are overloaded and is currently scheduled. When there is a permalink I will open a new PR that supersedes this one. I will keep this PR open in the meantime.
+Result of `nixpkgs-review pr 225930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.aliyun-python-sdk-config
+- python310Packages.aliyun-python-sdk-config.dist
+- python311Packages.aliyun-python-sdk-config
+- python311Packages.aliyun-python-sdk-config.dist
