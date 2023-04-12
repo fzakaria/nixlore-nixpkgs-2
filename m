@@ -1,18 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] promscale: 0.10.0 -> 0.17.0
-Date: Wed, 12 Apr 2023 20:58:23 +0000
-Message-ID: <220812.c1505931561@nixpkgs.nixlore.dev>
-In-Reply-To: <220812@nixpkgs.nixlore.dev>
-References: <220812@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_supercolliderPlugins.sc3-plugins:_3.11.1_?= =?utf-8?q?=E2=86=92_3.13.0?=
+Date: Wed, 12 Apr 2023 21:56:30 +0000
+Message-ID: <220766.c1506011998@nixpkgs.nixlore.dev>
+In-Reply-To: <220766@nixpkgs.nixlore.dev>
+References: <220766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220812#issuecomment-1505931561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220766#issuecomment-1506011998
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but remember to remove unsupported software from nixpkgs.
-> A warning should also be thrown, might be implemented with `lib.warn`:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This needs to be reverted because it does not go well with ofborg
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2068
