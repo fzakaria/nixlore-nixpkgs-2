@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_supercolliderPlugins.sc3-plugins:_3.11.1_?= =?utf-8?q?=E2=86=92_3.13.0?=
-Date: Wed, 12 Apr 2023 21:56:30 +0000
-Message-ID: <220766.c1506011998@nixpkgs.nixlore.dev>
-In-Reply-To: <220766@nixpkgs.nixlore.dev>
-References: <220766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picosnitch: init at 0.12.0
+Date: Wed, 12 Apr 2023 23:34:01 +0000
+Message-ID: <220761.rc1164760894@nixpkgs.nixlore.dev>
+In-Reply-To: <220761.patch.acfed6422498@nixpkgs.nixlore.dev>
+References: <220761@nixpkgs.nixlore.dev> <220761.patch.acfed6422498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220766#issuecomment-1506011998
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220761#discussion_r1164760894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/picosnitch.nix b/nixos/modules/services/networking/picosnitch.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +      description = "picosnitch";
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        Restart = "always";
+> +        RestartSec = 5;
+> +        ExecStart = "${pkgs.picosnitch}/bin/picosnitch start-no-daemon";
+> +        PIDFile = "/run/picosnitch.pid";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2068
+```suggestion
+        PIDFile = "/run/picosnitch/picosnitch.pid";
+```
+nixos usually puts them into their own directory
