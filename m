@@ -1,46 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [staging-22.11] python310: 3.10.9 -> 3.10.11; python311: 3.11.1 -> 3.11.3
-Date: Wed, 12 Apr 2023 15:52:46 +0000
-Message-ID: <225906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python310: 3.10.9 -> 3.10.10
+Date: Wed, 12 Apr 2023 15:52:47 +0000
+Message-ID: <225906.patch.684619a5cb42@nixpkgs.nixlore.dev>
+In-Reply-To: <225906@nixpkgs.nixlore.dev>
+References: <225906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225906/commits/684619a5cb42c4e19bc0de318abc2981e8cd847e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://docs.python.org/release/3.10.10/whatsnew/changelog.html
-https://docs.python.org/release/3.10.11/whatsnew/changelog.html
-
-https://docs.python.org/release/3.11.2/whatsnew/changelog.html
-https://docs.python.org/release/3.11.3/whatsnew/changelog.html
-
-Backport #224913, #215401
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s) `python{310,311}.tests`
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f228b9368b4c65775eb25dbb866fd5bba2ad3800)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225906
-base-commit: 8843b062fc92a085e86c3ae6c0f56de8385204a5
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index cd64e65d29ec..d760ebf567d2 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -130,10 +130,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "10";
+-        patch = "9";
++        patch = "10";
+         suffix = "";
+       };
+-      sha256 = "sha256-WuA+MIJgFkuro5kh/bTb+ObQPYI1qTnUWCsz8LXkaoM=";
++      sha256 = "sha256-BBnpCFv1G3pnIAmz9Q2/GFms3xi6cl0OwZqlyFA/DqM=";
+     };
+   };
+ 
