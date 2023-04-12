@@ -1,10 +1,12 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "Jappie Klooster" <jappieklooster@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
-Date: Wed, 12 Apr 2023 10:25:34 +0000
-Message-ID: <225877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/keter: 2.0 -> 2.1
+Date: Wed, 12 Apr 2023 10:25:35 +0000
+Message-ID: <225877.patch.3f2f5bea9696@nixpkgs.nixlore.dev>
+In-Reply-To: <225877@nixpkgs.nixlore.dev>
+References: <225877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877/commits/3f2f5bea96961fd0337f7fd3c523ad338155b078
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +19,238 @@ These changes support that.
 Announcement:
 https://discourse.haskell.org/t/keter-2-1-0-released/6134
 
-###### Description of changes
+fix test by disabling log rotation
 
-###### Things done
+run nixpkgs fmt
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant **TODO**, this should pass
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+move comment right before L37
 
+run nixpkgs format on test
+
+Add overridable default configuration
+
+depracate keterRoot and use root, same for package
+
+split doc lines
+
+use lib.getExe to get keter binary
+
+put mkRenamedOptionModule on one line
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225877
-base-commit: ad394839cae4c574fed34b058ff38b2d04f906e4
+ .../services/web-servers/keter/default.nix    | 79 +++++++++++++------
+ nixos/tests/keter.nix                         | 65 +++++++--------
+ 2 files changed, 87 insertions(+), 57 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/keter/default.nix b/nixos/modules/services/web-servers/keter/default.nix
+index 9adbe65de69f..1da0ceec1f3e 100644
+--- a/nixos/modules/services/web-servers/keter/default.nix
++++ b/nixos/modules/services/web-servers/keter/default.nix
+@@ -1,53 +1,82 @@
+ { config, pkgs, lib, ... }:
+ let
+   cfg = config.services.keter;
++  yaml = pkgs.formats.yaml {};
+ in
+ {
+   meta = {
+     maintainers = with lib.maintainers; [ jappie ];
+   };
+ 
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "keter" "keterRoot" ] [ "services" "keter" "root" ])
++    (lib.mkRenamedOptionModule [ "services" "keter" "keterPackage" ] [ "services" "keter" "package" ])
++  ];
++
+   options.services.keter = {
+     enable = lib.mkEnableOption (lib.mdDoc ''keter, a web app deployment manager.
+ Note that this module only support loading of webapps:
+ Keep an old app running and swap the ports when the new one is booted.
+ '');
+ 
+-    keterRoot = lib.mkOption {
++    root = lib.mkOption {
+       type = lib.types.str;
+       default = "/var/lib/keter";
+       description = lib.mdDoc "Mutable state folder for keter";
+     };
+ 
+-    keterPackage = lib.mkOption {
++    package = lib.mkOption {
+       type = lib.types.package;
+       default = pkgs.haskellPackages.keter;
+       defaultText = lib.literalExpression "pkgs.haskellPackages.keter";
+       description = lib.mdDoc "The keter package to be used";
+     };
+ 
++
+     globalKeterConfig = lib.mkOption {
+-      type = lib.types.attrs;
+-      default = {
+-        ip-from-header = true;
+-        listeners = [{
+-          host = "*4";
+-          port = 6981;
+-        }];
++      type = lib.types.submodule {
++        freeformType = yaml.type;
++        options = {
++          ip-from-header = lib.mkOption {
++            default = true;
++            type = lib.types.bool;
++            description = lib.mdDoc "You want that ip-from-header in the nginx setup case. It allows nginx setting the original ip address rather then it being localhost (due to reverse proxying)";
++          };
++          listeners = lib.mkOption {
++            default = [{ host = "*"; port = 6981; }];
++            type = lib.types.listOf (lib.types.submodule {
++              options = {
++                host = lib.mkOption {
++                  type = lib.types.str;
++                  description = lib.mdDoc "host";
++                };
++                port = lib.mkOption {
++                  type = lib.types.int;
++                  description =  lib.mdDoc "port";
++                };
++              };
++            });
++            description = lib.mdDoc ''
++              You want that ip-from-header in
++              the nginx setup case.
++              It allows nginx setting the original ip address rather
++              then it being localhost (due to reverse proxying).
++              However if you configure keter to accept connections
++              directly you may want to set this to false.'';
++          };
++          rotate-logs = lib.mkOption {
++            default = false;
++            type = lib.types.bool;
++            description = lib.mdDoc ''
++              emits keter logs and it's applications to stderr.
++              which allows journald to capture them.
++              Set to true to let keter put the logs in files
++              (useful on non systemd systems, this is the old approach
++              where keter handled log management)'';
++          };
++        };
+       };
+-      # You want that ip-from-header in the nginx setup case
+-      # so it's not set to 127.0.0.1.
+-      # using a port above 1024 allows you to avoid needing CAP_NET_BIND_SERVICE
+-      defaultText = lib.literalExpression ''
+-        {
+-          ip-from-header = true;
+-          listeners = [{
+-            host = "*4";
+-            port = 6981;
+-          }];
+-        }
+-      '';
+-      description = lib.mdDoc "Global config for keter";
++      description = lib.mdDoc "Global config for keter, see <https://github.com/snoyberg/keter/blob/master/etc/keter-config.yaml> for reference";
+     };
+ 
+     bundle = {
+@@ -90,12 +119,12 @@ Keep an old app running and swap the ports when the new one is booted.
+ 
+   config = lib.mkIf cfg.enable (
+     let
+-      incoming = "${cfg.keterRoot}/incoming";
++      incoming = "${cfg.root}/incoming";
+ 
+ 
+       globalKeterConfigFile = pkgs.writeTextFile {
+         name = "keter-config.yml";
+-        text = (lib.generators.toYAML { } (cfg.globalKeterConfig // { root = cfg.keterRoot; }));
++        text = (lib.generators.toYAML { } (cfg.globalKeterConfig // { root = cfg.root; }));
+       };
+ 
+       # If things are expected to change often, put it in the bundle!
+@@ -122,7 +151,7 @@ Keep an old app running and swap the ports when the new one is booted.
+         script = ''
+           set -xe
+           mkdir -p ${incoming}
+-          { tail -F ${cfg.keterRoot}/log/keter/current.log -n 0 & ${cfg.keterPackage}/bin/keter ${globalKeterConfigFile}; }
++          ${lib.getExe cfg.package} ${globalKeterConfigFile};
+         '';
+         wantedBy = [ "multi-user.target" "nginx.service" ];
+ 
+diff --git a/nixos/tests/keter.nix b/nixos/tests/keter.nix
+index 0bfb96e1c324..1cc2ffbde0a0 100644
+--- a/nixos/tests/keter.nix
++++ b/nixos/tests/keter.nix
+@@ -1,42 +1,43 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
+-let
+-  port = 81;
+-in
+-{
+-  name = "keter";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ jappie ];
+-  };
++  let
++    port = 81;
++  in
++  {
++    name = "keter";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ jappie ];
++    };
+ 
+ 
+-  nodes.machine = { config, pkgs, ... }: {
+-    services.keter = {
+-      enable = true;
++    nodes.machine = { config, pkgs, ... }: {
++      services.keter = {
++        enable = true;
+ 
+-      globalKeterConfig = {
+-        listeners = [{
+-          host = "*4";
+-          inherit port;
+-        }];
+-      };
+-      bundle = {
+-        appName = "test-bundle";
+-        domain = "localhost";
+-        executable = pkgs.writeShellScript "run" ''
+-          ${pkgs.python3}/bin/python -m http.server $PORT
+-        '';
++        globalKeterConfig = {
++          cli-port = 123; # just adding this to test the freeform
++          listeners = [{
++            host = "*4";
++            inherit port;
++          }];
++        };
++        bundle = {
++          appName = "test-bundle";
++          domain = "localhost";
++          executable = pkgs.writeShellScript "run" ''
++            ${pkgs.python3}/bin/python -m http.server $PORT
++          '';
++        };
+       };
+     };
+-  };
+ 
+-  testScript =
+-    ''
+-      machine.wait_for_unit("keter.service")
++    testScript =
++      ''
++        machine.wait_for_unit("keter.service")
+ 
+-      machine.wait_for_open_port(${toString port})
+-      machine.wait_for_console_text("Activating app test-bundle with hosts: localhost")
++        machine.wait_for_open_port(${toString port})
++        machine.wait_for_console_text("Activating app test-bundle with hosts: localhost")
+ 
+ 
+-      machine.succeed("curl --fail http://localhost:${toString port}/")
+-    '';
+-})
++        machine.succeed("curl --fail http://localhost:${toString port}/")
++      '';
++  })
