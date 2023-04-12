@@ -1,38 +1,93 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3.pkgs.invoicegenerator: init at 1.1.0
-Date: Wed, 12 Apr 2023 09:41:56 +0000
-Message-ID: <225872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.django-two-factor-auth: init at 1.15.1
+Date: Wed, 12 Apr 2023 09:41:57 +0000
+Message-ID: <225872.patch.16f3b3c4eee6@nixpkgs.nixlore.dev>
+In-Reply-To: <225872@nixpkgs.nixlore.dev>
+References: <225872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872/commits/16f3b3c4eee6fdacd1a3548860391c0e57437d65
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225872
-base-commit: 41c97bd32b1697f4dca118034dac1f8fde295ae9
+ .../django-two-factor-auth/default.nix        | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-two-factor-auth/default.nix
+
+diff --git a/pkgs/development/python-modules/django-two-factor-auth/default.nix b/pkgs/development/python-modules/django-two-factor-auth/default.nix
+new file mode 100644
+index 000000000000..7e978e10cd94
+--- /dev/null
++++ b/pkgs/development/python-modules/django-two-factor-auth/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildPythonPackage
++, django
++, django-formtools
++, django-otp
++, django-phonenumber-field
++, fetchFromGitHub
++, pythonOlder
++, qrcode
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "django-payments";
++  version = "1.15.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = "django-two-factor-auth";
++    rev = "refs/tags/${version}";
++    hash = "sha256-+E6kSD00ChPiRLT2i43dNlVkbvuR1vKkbSZfD1Bf3qc=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "django-phonenumber-field>=1.1.0,<7" "django-phonenumber-field"
++  '';
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    django
++    django-formtools
++    django-otp
++    django-phonenumber-field
++    qrcode
++  ];
++
++  # require internet connection
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Complete Two-Factor Authentication for Django.";
++    homepage = "https://github.com/jazzband/django-two-factor-auth/";
++    changelog = "https://github.com/jazzband/django-two-factor-auth/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ derdennisop ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c62e970ac92a..f51845dafd4c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2767,6 +2767,8 @@ self: super: with self; {
+ 
+   django_treebeard = callPackage ../development/python-modules/django_treebeard { };
+ 
++  django-two-factor-auth = callPackage ../development/python-modules/django-two-factor-auth { };
++
+   django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield { };
+ 
+   django-vite = callPackage ../development/python-modules/django-vite { };
