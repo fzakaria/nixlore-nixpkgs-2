@@ -1,40 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcc: 0.115.0 -> 0.116.0
-Date: Wed, 12 Apr 2023 18:04:45 +0000
-Message-ID: <225926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcc: 0.115.0 -> 0.116.0
+Date: Wed, 12 Apr 2023 18:04:46 +0000
+Message-ID: <225926.patch.0ab01c8aa656@nixpkgs.nixlore.dev>
+In-Reply-To: <225926@nixpkgs.nixlore.dev>
+References: <225926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225926/commits/0ab01c8aa656a9c2427073746b6c74cb6801da4e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/andig/evcc/releases/tag/0.116.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225926
-base-commit: 8a9a811398bd6164648b48de639430f5e55d767d
+ pkgs/servers/home-automation/evcc/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+index a6d5f1b3744e..d824e3d2870e 100644
+--- a/pkgs/servers/home-automation/evcc/default.nix
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -16,20 +16,20 @@
+ 
+ buildGo120Module rec {
+   pname = "evcc";
+-  version = "0.115.0";
++  version = "0.116.0";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-vA2HpkzNuHulUUZKL6Wm2Y052v4JdC5V8hADq78rK5c=";
++    hash = "sha256-YM6E1g6lrgDTMrfSRacbPM0yXPAgBzGvLHdyaqncuWc=";
+   };
+ 
+-  vendorHash = "sha256-/TqA2WTNJ3cSrqLgEly1KHGvMA/MQ+p364G0ne0ezfQ=";
++  vendorHash = "sha256-O13m6yQvPha1AToK3Y2naeA70BUx+WBv6D8YniMSk7s=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-LGlM+itulqtlwyVKfVGiZtTpcCmx+lVvE3JOFkYRHXk=";
++    hash = "sha256-OqY1pAkr/0uRzD2/wLwNYCV6XQLRsG+Jc5ST+04NFuE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,6 +53,7 @@ buildGo120Module rec {
+ 
+   tags = [
+     "release"
++    "test"
+   ];
+ 
+   ldflags = [
+@@ -72,9 +73,6 @@ buildGo120Module rec {
+     # requires network access
+     rm meter/template_test.go
+     rm charger/template_test.go
+-    rm vehicle/template_test.go
+-    # times out (since 0.115.0, bisected to 31ab90e6381b30278731bd01effa62bdfb884ebc)
+-    rm util/templates/render_testing.go
+   '';
+ 
+   passthru = {
