@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: Adds workarounds for building extensions on Darwin
-Date: Wed, 12 Apr 2023 20:08:39 +0000
-Message-ID: <225937.c1505859232@nixpkgs.nixlore.dev>
-In-Reply-To: <225937@nixpkgs.nixlore.dev>
-References: <225937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
+Date: Wed, 12 Apr 2023 20:11:43 +0000
+Message-ID: <225661.rc1164599658@nixpkgs.nixlore.dev>
+In-Reply-To: <225661.patch.8fd02ce2c20b@nixpkgs.nixlore.dev>
+References: <225661@nixpkgs.nixlore.dev> <225661.patch.8fd02ce2c20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225937#issuecomment-1505859232
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164599658
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -81,7 +81,7 @@ let
+>    cudatoolkit_cc_joined = symlinkJoin {
+>      name = "${cudatoolkit.cc.name}-merged";
+>      paths = [
+> -      cudatoolkit.cc
+> +      backendStdenv.cc
+>        binutils.bintools # for ar, dwp, nm, objcopy, objdump, strip
+>      ];
+>    };
 
-https://discourse.nixos.org/t/nix-shells-and-python-packages-with-c-extensions/26326/5
+Please forgive my ignorance: is there a reason a second cc is included in the package when `cudaSupport` is enabled instead of overriding the `stdenv` `buildBazelPackage`'s `bazel` uses to _be_ `backendStdenv`?
+
+Do both the regular `stdenv` and `backendStdenv` need to be present when building with CUDA support?
