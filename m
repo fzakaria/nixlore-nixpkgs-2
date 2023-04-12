@@ -1,56 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.8.3 -> 0.9.0
-Date: Wed, 12 Apr 2023 14:06:24 +0000
-Message-ID: <225152.c1505341431@nixpkgs.nixlore.dev>
-In-Reply-To: <225152@nixpkgs.nixlore.dev>
-References: <225152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_stern:_use_can_execute_to_generate_files_if_pos?= =?utf-8?q?sible_even_when_cross_=E2=80=A6?=
+Date: Wed, 12 Apr 2023 14:19:39 +0000
+Message-ID: <225363.rc1164209691@nixpkgs.nixlore.dev>
+In-Reply-To: <225363.rc1161263401@nixpkgs.nixlore.dev>
+References: <225363@nixpkgs.nixlore.dev> <225363.rc1161263401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1505341431
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225363#discussion_r1164209691
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is still lacking the parsers in https://github.com/neovim/neovim/blob/56e4d79b280b2da1c8d9705d2f300cd93e955f53/cmake.deps/CMakeLists.txt#L135 otherwise you dont get this feature for instance https://youtu.be/3TRouzuWOuQ?t=25 so please dont report this to upstream. 
-```
-    postInstall = let
-      runtimeFolder = symlinkJoin {
-        name = "runtime-grammars";
-        paths = [
-          nvim-treesitter.builtGrammars.vimdoc
-          nvim-treesitter.builtGrammars.lua
-        ];
+> diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
+> @@ -19,12 +17,11 @@ buildGoModule rec {
+> [...]
+> -    [ "-s" "-w" "-X github.com/stern/stern/cmd.version=${version}" ];
+> +  ldflags = [ "-s" "-w" "-X github.com/stern/stern/cmd.version=${version}" ];
+>  
+> -  postInstall =
+> -    let stern = if isCrossBuild then buildPackages.stern else "$out";
+> -    in
+> +  postInstall = let
+> +    stern = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then buildPackages.stern else "$out";
 
-      };
-      # this does not work, stow refuses to create absolute path symlinks 
-      # ${stow}/bin/stow -d ${runtimeFolder} -t $out/share/nvim/runtime parser queries
-    in ''
-      echo "RUNTIME FOLDER: ${runtimeFolder}"
-      cp -r ${runtimeFolder}/* $out/share/nvim/runtime
-    '';
-```
-with this modification to pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix 
-```
-  vimdoc = (buildGrammar {
-    language = "vimdoc";
-    version = "0.0.0+rev=15c2fdc";
-    src = fetchFromGitHub {
-      owner = "neovim";
-      repo = "tree-sitter-vimdoc";
-      rev = "15c2fdcc57f51f1caef82fe75e1ffb733626dcae";
-      hash = "sha256-pke1yxPfZt4hykmT76sHpk/LOQHfcH/oII7oZyU8m6U=";
-    };
-    meta.homepage = "https://github.com/neovim/tree-sitter-vimdoc";
-  }).overrideAttrs(oa: {
-
-    postInstall = ''
-
-      ls -l $out
-      mv $out/parser $out/tmp
-      mkdir -p $out/parser
-      mv $out/tmp $out/parser/vimdoc.so
-      '';
-  });
-```
-@figsoda is there a way to get nvim-treesitter.builtGrammars.vimdoc as a derivation with a format directly usable by neovim as done in my last snippet ? ie., a derivation with "parser/vimdoc.so" as output instead of "parser".
+I didn't mean invert it like that, I meant !canExecute then buildPackages
