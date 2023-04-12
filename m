@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_6.0 6.0.407 -> 6.0.408
-Date: Wed, 12 Apr 2023 03:32:27 +0000
-Message-ID: <225835.c1504528970@nixpkgs.nixlore.dev>
-In-Reply-To: <225835@nixpkgs.nixlore.dev>
-References: <225835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_7.0: 7.0.202 -> 7.0.203
+Date: Wed, 12 Apr 2023 03:32:28 +0000
+Message-ID: <225836.c1504528996@nixpkgs.nixlore.dev>
+In-Reply-To: <225836@nixpkgs.nixlore.dev>
+References: <225836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225835#issuecomment-1504528970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225836#issuecomment-1504528996
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
