@@ -1,13 +1,13 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support `finalAttrs` style
-Date: Wed, 12 Apr 2023 16:34:27 +0000
-Message-ID: <194475.rc1164380283@nixpkgs.nixlore.dev>
-In-Reply-To: <194475.patch.72d0ef4f203e@nixpkgs.nixlore.dev>
-References: <194475@nixpkgs.nixlore.dev> <194475.patch.72d0ef4f203e@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 16:49:13 +0000
+Message-ID: <194475.rc1164396365@nixpkgs.nixlore.dev>
+In-Reply-To: <194475.rc1164380283@nixpkgs.nixlore.dev>
+References: <194475@nixpkgs.nixlore.dev> <194475.rc1164380283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#discussion_r1164380283
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#discussion_r1164396365
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # FOD fetcher users as finalAttrs.postUnpack is prefixed below.
 > +      postUnpack = previousAttrs.postUnpack or null;
 
-Side effect of #221093. This is not ideal; I guess one solution would be to accept the rebuilds, but maybe there is a different approach here.
+Attributes with `null` values are completely removed from the `.drv`, so this doesn't look like a mass rebuild to me.
