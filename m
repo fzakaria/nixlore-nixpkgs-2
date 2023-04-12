@@ -1,27 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.invoicegenerator: init at 1.1.0
-Date: Wed, 12 Apr 2023 15:38:24 +0000
-Message-ID: <225872.rc1164314644@nixpkgs.nixlore.dev>
-In-Reply-To: <225872.rc1164251173@nixpkgs.nixlore.dev>
-References: <225872@nixpkgs.nixlore.dev> <225872.rc1164251173@nixpkgs.nixlore.dev>
+Subject: Re: upgrading 22.11 -> 23.05 removes everything from `/sys/class/backlight`
+Date: Wed, 12 Apr 2023 15:39:43 +0000
+Message-ID: <225902.c1505493440@nixpkgs.nixlore.dev>
+In-Reply-To: <225902@nixpkgs.nixlore.dev>
+References: <225902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872#discussion_r1164314644
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225902#issuecomment-1505493440
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/invoicegenerator/default.nix b/pkgs/development/python-modules/invoicegenerator/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    hash = "sha256-NrsDeABxaKaEF7RdPH3Kj0eyzgm087qgv0otiyGkYgQ=";
-> +  };
-> +
-> +  # Remove dependency: qrplatba
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "\"qrplatba>=0.3.3\"," ""
-> +  '';
-
-The feature is not nessesary fro the package, it is also missing in the current master branch. Same with (xml unittest)
+looks like `/sys/class/backlight/` is completely empty
