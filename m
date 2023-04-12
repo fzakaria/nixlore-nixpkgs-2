@@ -1,19 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Magellol" <Magellol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-format: 0.8.6 -> 0.8.7
-Date: Wed, 12 Apr 2023 18:47:52 +0000
-Message-ID: <225822.r1381912802@nixpkgs.nixlore.dev>
-In-Reply-To: <225822@nixpkgs.nixlore.dev>
-References: <225822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell_gpt: 0.7.3 -> 0.8.8
+Date: Wed, 12 Apr 2023 18:47:56 +0000
+Message-ID: <225840.c1505762968@nixpkgs.nixlore.dev>
+In-Reply-To: <225840@nixpkgs.nixlore.dev>
+References: <225840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225822#pullrequestreview-1381912802
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225840#issuecomment-1505762968
+X-GitHub-Login: Magellol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:heart:
-
-Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
+@MGlolenstine I've got it to work now! Looks good to me — I was able to test and it built on `aarch64-darwin` 👍
