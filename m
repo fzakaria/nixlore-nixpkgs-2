@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
-Date: Tue, 11 Apr 2023 23:00:24 +0000
-Message-ID: <208023.merged.1681254024@nixpkgs.nixlore.dev>
-In-Reply-To: <208023@nixpkgs.nixlore.dev>
-References: <208023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix expose forAllSystems
+Date: Wed, 12 Apr 2023 16:32:23 +0000
+Message-ID: <208020.c1505581676@nixpkgs.nixlore.dev>
+In-Reply-To: <208020@nixpkgs.nixlore.dev>
+References: <208020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208020#issuecomment-1505581676
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bca7aaf8ea4c99c16c257a0e4f2e8384f28fb2cf.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-systems-externally-extensible-flake-systems/27110/8
