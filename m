@@ -1,39 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] terraform-providers.random: 3.4.3 -> 3.5.0
-Date: Wed, 12 Apr 2023 03:10:40 +0000
-Message-ID: <225834.patch.76da0a9d2d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] terraform-providers.heroku: 5.2.0 -> 5.2.1
+Date: Wed, 12 Apr 2023 03:10:41 +0000
+Message-ID: <225834.patch.f86da4277b63@nixpkgs.nixlore.dev>
 In-Reply-To: <225834@nixpkgs.nixlore.dev>
 References: <225834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225834/commits/76da0a9d2d952c3afc77f608b62afd45e5d3f96c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225834/commits/f86da4277b6383003900bf938c267f28f6d1a414
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 22866a77fa88..690194417199 100644
+index 690194417199..23460dc90429 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -936,13 +936,13 @@
-     "vendorHash": "sha256-Ntq4wxXPUGbu4+6X1pBsmQsqfJ/jccTiHDJeHVpWe8Y="
+@@ -502,11 +502,11 @@
+     "vendorHash": null
    },
-   "random": {
--    "hash": "sha256-oYtvVK0OOHyLUG6amhkvmr6zlbzy0CKoS3DxztoLbdE=",
-+    "hash": "sha256-eZ2K8kmR5QE/ijAzlIbZl5OI7dw1P2GdQBtoXsbGglM=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/random",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-random",
--    "rev": "v3.4.3",
-+    "rev": "v3.5.0",
+   "heroku": {
+-    "hash": "sha256-r7aj1plLIqnESNIbXWqgXX+xyH1+iv9GAeKjtyza5vc=",
++    "hash": "sha256-HVTUd+oR0FBpATuUJs1phY1gfVnKsyHrArpVonHMUnQ=",
+     "homepage": "https://registry.terraform.io/providers/heroku/heroku",
+     "owner": "heroku",
+     "repo": "terraform-provider-heroku",
+-    "rev": "v5.2.0",
++    "rev": "v5.2.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-CGq2ZjyacXmHq7mPxpQj+eYXGyHGPpqR22tzaYM/Grc="
-+    "vendorHash": "sha256-ScY/hAb14SzEGhKLpnJ8HrWOccwc2l0XW6t+f62LyWM="
+     "vendorHash": null
    },
-   "remote": {
-     "hash": "sha256-up4+W2mLii7alqdcBoMBTAWI5Vwfc1QtsDK592sAcDM=",
