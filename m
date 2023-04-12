@@ -1,42 +1,39 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
-Date: Wed, 12 Apr 2023 20:28:17 +0000
-Message-ID: <225938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.cargoSetupHook: allow all lints
+Date: Wed, 12 Apr 2023 20:28:18 +0000
+Message-ID: <225938.patch.da99b06298b7@nixpkgs.nixlore.dev>
+In-Reply-To: <225938@nixpkgs.nixlore.dev>
+References: <225938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938/commits/da99b06298b742ddd56455ee8095d5fc948fc292
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've had multiple occurrences of packages that don't compile after a rustc bump due to new lints. Let's stop this once and for all, by using rustc's lint capping feature [0].
+We've had multiple occurrences of packages that don't compile after a
+rustc bump due to new lints. Let's stop this once and for all, by using
+rustc's lint capping feature [0].
 
 [0]: https://doc.rust-lang.org/rustc/lints/levels.html#capping-lints
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin, `nix-build -A fd`
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225938
-base-commit: 956d034753714c4ca1521c4151b102c2c014d08c
+ pkgs/build-support/rust/hooks/cargo-setup-hook.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+index 693c0b08759e..3c77fca94e96 100644
+--- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+@@ -36,6 +36,11 @@ cargoSetupPostUnpackHook() {
+     @cargoConfig@
+ EOF
+ 
++    # This ignores any and all lints during compilation. Package authors may have opted in to strict lint
++    # levels, and/or a future version of Rust may introduce a deny-by-default lint, requiring patches to
++    # all affected packages.
++    export RUSTFLAGS="$RUSTFLAGS --cap-lints allow"
++
+     echo "Finished cargoSetupPostUnpackHook"
+ }
+ 
