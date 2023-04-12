@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lcnbr" <lcnbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix expose forAllSystems
-Date: Wed, 12 Apr 2023 16:32:23 +0000
-Message-ID: <208020.c1505581676@nixpkgs.nixlore.dev>
-In-Reply-To: <208020@nixpkgs.nixlore.dev>
-References: <208020@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs: GitHub login is broken
+Date: Wed, 12 Apr 2023 19:18:33 +0000
+Message-ID: <207855.c1505799505@nixpkgs.nixlore.dev>
+In-Reply-To: <207855@nixpkgs.nixlore.dev>
+References: <207855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208020#issuecomment-1505581676
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207855#issuecomment-1505799505
+X-GitHub-Login: lcnbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-systems-externally-extensible-flake-systems/27110/8
+I seem to have the exact same problem..
