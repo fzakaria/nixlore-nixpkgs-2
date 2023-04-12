@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Wed, 12 Apr 2023 18:10:07 +0000
-Message-ID: <210423.rc1164481429@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 19:32:29 +0000
+Message-ID: <210423.rc1164558290@nixpkgs.nixlore.dev>
 In-Reply-To: <210423.rc1164135395@nixpkgs.nixlore.dev>
 References: <210423@nixpkgs.nixlore.dev> <210423.rc1164135395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1164481429
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1164558290
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              first argument: "${toString path1}" (root "${toString path1Deconstructed.root}")
 > +              second argument: "${toString path2}" (root "${toString path2Deconstructed.root}")'';
 
-Alright then I guess. ViewPatterns would be nice.
+Subscribed to that issue, though I don't want to get into that rabbit hole myself right now :)
 
-I fell into this rabbit hole by the way, while unaware of the uncached transformation https://github.com/NixOS/nix/issues/8211
-
-It stops just short of ViewPatterns, unless `@=` isn't deduplicated or has a non-deduped variant (though I guess at that point we need keywords instead of operator soup).
+I applied your other suggestion to remove the parenthesis from the error message though
