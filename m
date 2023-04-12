@@ -1,22 +1,19 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Wed, 12 Apr 2023 09:15:27 +0000
-Message-ID: <225741.rc1163854335@nixpkgs.nixlore.dev>
-In-Reply-To: <225741.rc1162897599@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev> <225741.rc1162897599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix chicken packages 5.chicken eggs darwin
+Date: Wed, 12 Apr 2023 09:17:12 +0000
+Message-ID: <225811.c1504941308@nixpkgs.nixlore.dev>
+In-Reply-To: <225811@nixpkgs.nixlore.dev>
+References: <225811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1163854335
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225811#issuecomment-1504941308
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/open.nix b/pkgs/os-specific/linux/nvidia-x11/open.nix
-> @@ -24,6 +24,11 @@ stdenv.mkDerivation {
->      "SYSSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source"
->      "SYSOUT=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
->      "MODLIB=$(out)/lib/modules/${kernel.modDirVersion}"
-> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> Have you pointer how to solve this ? Many package have the same kind of error.
 
-Closed-source driver seems to build just fine without the flag. I didn't test the cross-compiled driver though. But I changed it so now that it is always set
+I have seen this before and I think it is because the package is pinning a specific version of an egg and we are always using the latest version. You could add `-force` to the `chicken-install` call but I have seen other packages break because of this. If you find some packages that build with that flag we could enable it optionally.
+
+Can we rebase this on #225775 once that is merged because there are a lot of darwin mark-as-broken in there.
