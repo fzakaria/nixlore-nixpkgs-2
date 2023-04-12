@@ -1,63 +1,37 @@
-From: "lions-tech" <lions-tech@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/dendrite: private_key must be set and private_key can not be automatically generated
-Date: Wed, 12 Apr 2023 06:14:28 +0000
-Message-ID: <225845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.1.5 -> 1.1.6
+Date: Wed, 12 Apr 2023 06:20:21 +0000
+Message-ID: <225843.c1504725959@nixpkgs.nixlore.dev>
+In-Reply-To: <225843@nixpkgs.nixlore.dev>
+References: <225843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225845
-X-GitHub-Login: lions-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225843#issuecomment-1504725959
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When setting up the dendrite matrix server, one must specify a `settings.global.private_key` otherwise it will not build (`error: The option 'services.dendrite.settings.global.private_key' is used but not defined`). That is because the `private_key` option does not have a default. Additionally the `private_key` must be generated manually after boot, if the service module is not overriden. IMO that is very impractical.
+Result of `nixpkgs-review pr 225843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup a minimal flake with a minimal dendrite config as follows:
-```nix
-services.dendrite = {
-  enable = true;
-  settings.global.server_name = "localhost";
-};
-```
-2. Try to build the flake
+  19 packages built:
 
-### Expected behavior
-Should build without needing to specify a `private_key` explicitely and should generate a `private_key` on startup.
-
-### Additional context
-Here is how I implemented the private_key generation locally:
-```nix
-systemd.services.dendrite.serviceConfig.ExecStartPre = lib.mkForce [
-  ''${pkgs.bash}/bin/bash -c "if [ ! -f ${private_key} ]; then ${pkgs.coreutils}/bin/mkdir -p /etc/dendrite/keys; ${pkgs.dendrite}/bin/generate-keys --private-key ${private_key}; ${pkgs.coreutils}/bin/chmod 666 ${private_key}; fi;"''
-  ''${pkgs.envsubst}/bin/envsubst -i ${configurationYaml} -o ${configPath}''
-];
-```
-Note: `private_key` is defined in a `let` block.
-
-Last tested with https://github.com/NixOS/nixpkgs/blob/2c19718beed29f1b627a3a143653487318d6511c/nixos/modules/services/matrix/dendrite.nix
-
-**Edit:** Above proposal requires `systemd.services.dendrite.serviceConfig.DynamicUser` to be `false`. Otherwise the service can not write to `/etc/dendrite/`.
-
-
-### Notify maintainers
-@ma27 @fadenb @mguentner @ekleog @ralith @dandellion @sumnerevans
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-This the ouptut on the machine on which I want to build:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.103, NixOS, 22.11 (Raccoon), 22.11pre431886.eac7da7b519-esg`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"vas"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/vas/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/225845
+- buildah
+- buildah.man
+- cri-o
+- cri-o.man
+- flintlock
+- hci
+- hercules-ci-agent
+- hercules-ci-agent.data
+- ignite
+- img
+- k3s (k3s_1_26)
+- k3s_1_24
+- k3s_1_25
+- krunvm
+- nvidia-podman
+- podman
+- podman.man
+- runc
+- runc.man
