@@ -1,39 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird-unwrapped: 102.9.1 -> 102.10.0
-Date: Wed, 12 Apr 2023 08:53:00 +0000
-Message-ID: <225863.patch.9e37d6c90b49@nixpkgs.nixlore.dev>
-In-Reply-To: <225863@nixpkgs.nixlore.dev>
-References: <225863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: 1.11.0 -> 1.12.0
+Date: Wed, 12 Apr 2023 08:53:29 +0000
+Message-ID: <225864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225863/commits/9e37d6c90b49df3b65bddef1f055e274afb7f5fa
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225864
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/102.10.0/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index df05b4782e62..8ce49b7f8b8d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -5,13 +5,13 @@ rec {
- 
-   thunderbird-102 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "102.9.1";
-+    version = "102.10.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "0a4aa344387d19ab6e8e70a08f27ea0e47e74f90e8cf47545870b7ef30b08babfae9be229b13bee31b6797c45683859ba54ecbc0d1e31c40f780851ae0c0a84b";
-+      sha512 = "08d7908cbef48cffac2fbab857f8aceb9a7abd7c72d5e9c9dae8d3a3871846b6f0cf562c5b646ad27a0d79ac04b8605b123c5e1929f92afee4501344d1fbc5cf";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+Release notes: https://www.pcloud.com/release-notes/linux.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225864
+base-commit: 9df71c7324f6198817bfe18cf04cd9ef42b2e1fa
