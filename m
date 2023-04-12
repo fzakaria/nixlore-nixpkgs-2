@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peewee-migrate: 1.6.6 -> 1.7.1
-Date: Wed, 12 Apr 2023 10:57:14 +0000
-Message-ID: <225866.merged.1681297034@nixpkgs.nixlore.dev>
-In-Reply-To: <225866@nixpkgs.nixlore.dev>
-References: <225866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chickenPackages: add missing deps
+Date: Wed, 12 Apr 2023 10:59:18 +0000
+Message-ID: <225878.r1381058119@nixpkgs.nixlore.dev>
+In-Reply-To: <225878@nixpkgs.nixlore.dev>
+References: <225878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225878#pullrequestreview-1381058119
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81cc9c0e8f9e1e390a134e37d3898a3dbedb48a1.
+Approved.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>
