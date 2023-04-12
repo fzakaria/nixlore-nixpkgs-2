@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_teams-for-linux:_1.0.53_=E2=86=92_1.0.59,_add_u?= =?utf-8?q?pdateScript?=
-Date: Wed, 12 Apr 2023 21:56:31 +0000
-Message-ID: <222440.c1506012019@nixpkgs.nixlore.dev>
-In-Reply-To: <222440@nixpkgs.nixlore.dev>
-References: <222440@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 22:59:01 +0000
+Message-ID: <222440.rc1164742952@nixpkgs.nixlore.dev>
+In-Reply-To: <222440.patch.5113be658481@nixpkgs.nixlore.dev>
+References: <222440@nixpkgs.nixlore.dev> <222440.patch.5113be658481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222440#issuecomment-1506012019
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222440#discussion_r1164742952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh b/pkgs/applications/networking/instant-messengers/teams-for-linux/update.sh
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +nixeval() {
+> +    nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1" | jq -r .
+> +}
+> +
+> +vendorhash() {
+> +    (nix --extra-experimental-features nix-command build --impure --argstr nixpkgs "$nixpkgs" --argstr attr "$1" --expr '{ nixpkgs, attr }: let pkgs = import nixpkgs {}; in with pkgs.lib; (getAttrFromPath (splitString "." attr) pkgs).overrideAttrs (attrs: { outputHash = fakeHash; })' --no-link 2>&1 >/dev/null | tail -n3 | grep -F got: | cut -d: -f2- | stripwhitespace) 2>/dev/null || true
+> +}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2068
+We should get this into nix-update if not already done
