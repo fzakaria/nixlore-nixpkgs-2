@@ -1,78 +1,38 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrap-qt-apps-hooks leads to very slow wrapper scripts
-Date: Wed, 12 Apr 2023 09:41:47 +0000
-Message-ID: <225871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3.pkgs.invoicegenerator: init at 1.1.0
+Date: Wed, 12 Apr 2023 09:41:56 +0000
+Message-ID: <225872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225871
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Wrapper scripts for plasma apps such as `krunner` or `plasma-emojier` are slow. For example, executing just the wrapper for `plasma-emojier` takes 100ms on my fast machine.
+###### Things done
 
-The reason for slowness is that the wrapper itself repeatedly adds various paths:
-```console
-$ rg -F "QT_PLUGIN_PATH='" $(which plasma-emojier) | wc -l
-44
-```
-This leads to quadratic behavior. Profiling with perf shows that the bulk of the time is spend in string manipulation routines.
-
-The relevant logic is here:
-
-https://github.com/NixOS/nixpkgs/blob/07ab967e1c3e1e8a4f2fb08fcff1fecf585ebe69/pkgs/development/libraries/qt-6/hooks/wrap-qt-apps-hook.sh#L43
-
-Essentially, we are calling
-```bash
-wrapProgram program \
-  --prefix QT_PLUGIN_PATH ...
-  --prefix QT_PLUGIN_PATH ...
-  --prefix QT_PLUGIN_PATH ...
-```
-and `makeWrapper` then faithfully translates each `--prefix`, instead of pre-computing thee concatenation.
-
-### Steps To Reproduce
-```console
-# Strip the `exec` line
-$ <$(which plasma-emojier) head -n -1 > wrapper.sh && chmod a+x ./wrapper.sh
-
-# Time the execution of the wrapper itself
-$ time ./wrapper.sh
-real	0m0.117s  😱
-user	0m0.115s
-sys	0m0.002s
-```
-### Expected behavior
-
-Wrapper itself shouldn't take more than a handful of milliseconds. It seems achievable if I manually replace incremental quadratic addition to environmental variables with setting them once.
-
-Not sure what's the best fix here, some options I see are:
-
-* fix `wrap-qt-apps-hook` to pre-concatenate variables and pass just a single `--prefix` argument per variable to `wrapProgram`
-* make `wrapProgram` itself smarter and teach it to collate identical prefixes
-* fix `wrap-qt-apps-hook` to use `--set` rather then `--prefix`
-
-As I don't know bash, I don't plan on working on the fix myself
-
-### Notify maintainers
-
-cc @ttuegel
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[matklad@Ishmael:~/tmp]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.10, NixOS, 23.05 (Stoat), 23.05.20230411.3fb8eed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(matklad): `""`
- - nixpkgs: `/nix/store/k9vs66va04886gl91m6lpcwaymqiihqx-9lkm36ac7hfl7f9h2z9dj00mdh30mjhi-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225871
+GitHub: https://github.com/NixOS/nixpkgs/pull/225872
+base-commit: 41c97bd32b1697f4dca118034dac1f8fde295ae9
