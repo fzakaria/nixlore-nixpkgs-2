@@ -1,31 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Wed, 12 Apr 2023 06:23:24 +0000
-Message-ID: <169116.rc1163674153@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.rc1163342768@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.rc1163342768@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 07:52:46 +0000
+Message-ID: <169116.rc1163759208@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1162735990@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1162735990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163674153
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163759208
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -3181,6 +3181,29 @@ let
-> [...]
-> +        before = ["shutdown.target" "initrd-switch-root.target"];
-> +        conflicts = ["shutdown.target" "initrd-switch-root.target"];
-> +        unitConfig.DefaultDependencies = false;
-> +        serviceConfig = {
-> +          # This service does nothing when starting, but brings down
-> +          # interfaces when switching root. This is the easiest way to
-> +          # ensure proper ordering while stopping
-> +          Type = "oneshot";
+> diff --git a/nixos/modules/system/boot/initrd-openvpn.nix b/nixos/modules/system/boot/initrd-openvpn.nix
+> @@ -59,6 +59,13 @@ in
+>        cp -pv ${pkgs.glibc}/lib/libnss_dns.so.2 $out/lib
+>      '';
+>  
+> +    boot.initrd.systemd.storePaths = [
+> +      "${pkgs.openvpn}/bin/openvpn"
+> +      "${pkgs.iproute2}/bin/ip"
+> +      "${pkgs.glibc}/lib/libresolv.so.2"
+> +      "${pkgs.glibc}/lib/libnss_dns.so.2"
 
-> Oh, then I'm not sure what you want linked?
+About the first item: Why? I can trivially add it if I need it and it keeps the default size low.
 
-Documentation about why we need to do the manual flushing in first place ;-)
-
-I looked at https://github.com/systemd/systemd/issues/780#issuecomment-166148078, which suggests flushing has been implemented in networkd, and there's even possibilities to have it not touch certain interfaces (`CriticalInterface`)
+About the second item: I see that but why not add it to the sshd module then? Or does ovpn use it as well?
