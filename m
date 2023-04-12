@@ -1,40 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chickenPackages: pass pkg-config to more packages
-Date: Wed, 12 Apr 2023 08:32:51 +0000
-Message-ID: <225861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chickenPackages: pass pkg-config to more packages
+Date: Wed, 12 Apr 2023 08:32:52 +0000
+Message-ID: <225861.patch.72767191ddac@nixpkgs.nixlore.dev>
+In-Reply-To: <225861@nixpkgs.nixlore.dev>
+References: <225861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225861/commits/72767191ddac3de79e458d740ac0bbfc44287724
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Extracted from #225860.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225861
-base-commit: da30065bc8295da77ee414efe9fe0427b8779a62
+ pkgs/development/compilers/chicken/5/overrides.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+index e81d17b9df63..ac0ae5e4bbb9 100644
+--- a/pkgs/development/compilers/chicken/5/overrides.nix
++++ b/pkgs/development/compilers/chicken/5/overrides.nix
+@@ -30,10 +30,10 @@ in {
+   dbus = addToBuildInputsWithPkgConfig pkgs.dbus;
+   epoxy = addToPropagatedBuildInputsWithPkgConfig pkgs.libepoxy;
+   espeak = addToBuildInputsWithPkgConfig pkgs.espeak-ng;
+-  exif = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.libexif old);
+-  expat = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.expat old);
++  exif = addToBuildInputsWithPkgConfig pkgs.libexif;
++  expat = addToBuildInputsWithPkgConfig pkgs.expat;
+   ezxdisp = addToBuildInputsWithPkgConfig pkgs.xorg.libX11;
+-  freetype = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.freetype old);
++  freetype = addToBuildInputsWithPkgConfig pkgs.freetype;
+   fuse = addToBuildInputsWithPkgConfig pkgs.fuse;
+   # git = addToBuildInputsWithPkgConfig pkgs.libgit2;
+   glfw3 = addToBuildInputsWithPkgConfig pkgs.glfw3;
