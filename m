@@ -1,17 +1,40 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: fix GUI compatibility
-Date: Wed, 12 Apr 2023 12:56:10 +0000
-Message-ID: <225390.c1505228711@nixpkgs.nixlore.dev>
-In-Reply-To: <225390@nixpkgs.nixlore.dev>
-References: <225390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Wed, 12 Apr 2023 12:58:00 +0000
+Message-ID: <225191.rc1164099586@nixpkgs.nixlore.dev>
+In-Reply-To: <225191.rc1163849402@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev> <225191.rc1163849402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225390#issuecomment-1505228711
-X-GitHub-Login: iopq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#discussion_r1164099586
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This change seems to break direct use of the `xray` package (`service.xray.enable = true; service.xray.settingsFile = ...;`) on NixOS. Maybe we should include both environment variables?
+> diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+> @@ -38,15 +47,24 @@ let
+> [...]
+> +      fetchurl {
+> +        inherit url hash;
+> +      }
+> +    else
+> +      fetchzip {
+> +        url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-${version}/gnat-${stdenv.hostPlatform.system}-${version}.tar.gz";
+> +        inherit hash;
+> +      };
 
-could you file a bug? I just tested it locally and it's working for me
+Actually that doesn't work either, not sure why. When I tried building with cb798bcae40 nix-build errored with:
+```
+nix-build -A gnat-bootstrap4
+error: undefined variable 'gccVersion'
+
+       at /home/manny/cloned/github.com/NixOS/nixpkgs/pkgs/development/compilers/gnat-bootstrap/default.nix:23:20:
+
+           22|       alireRevision = "4";
+           23|       version = "${gccVersion}-${alireRevision}";
+             |                    ^
+           24|     } // {
+```
+
+So going to go back.
