@@ -1,32 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support `finalAttrs` style
-Date: Wed, 12 Apr 2023 12:55:23 +0000
-Message-ID: <194475.rc1164096035@nixpkgs.nixlore.dev>
-In-Reply-To: <194475.rc1163670441@nixpkgs.nixlore.dev>
-References: <194475@nixpkgs.nixlore.dev> <194475.rc1163670441@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 16:34:27 +0000
+Message-ID: <194475.rc1164380283@nixpkgs.nixlore.dev>
+In-Reply-To: <194475.patch.72d0ef4f203e@nixpkgs.nixlore.dev>
+References: <194475@nixpkgs.nixlore.dev> <194475.patch.72d0ef4f203e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#discussion_r1164096035
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#discussion_r1164380283
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -273,8 +273,10 @@ else let
->         "checkInputs" "installCheckInputs"
->         "__darwinAllowLocalNetworking"
->         "__impureHostDeps" "__propagatedImpureHostDeps"
-> -       "sandboxProfile" "propagatedSandboxProfile"]
-> -       ++ lib.optional (__structuredAttrs || envIsExportable) "env"))
-> +       "sandboxProfile" "propagatedSandboxProfile"
-> +       "removeFromBuilderEnv"]
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -17,66 +17,56 @@
+> [...]
+> +      src = finalAttrs.src or "";
+> +      srcs = finalAttrs.srcs or null;
+> +      sourceRoot = finalAttrs.sourceRoot or null;
+> +      preUnpack = finalAttrs.preUnpack or null;
+> +      unpackPhase = finalAttrs.unpackPhase or null;
+> +      # TODO using previousAttrs here as we otherwise trigger rebuilds for all
+> +      # FOD fetcher users as finalAttrs.postUnpack is prefixed below.
+> +      postUnpack = previousAttrs.postUnpack or null;
 
-They would still become part of the JSON and part of the hash, causing rebuilds.
-For instance, changes to `cargoUpdateHook` were previously masked by the FOD hash, but this reintroduces that value as an unnecessary input dependency that will cause a rebuild even if the FOD hash didn't have to change.
-
-Similarly, you may want to have a "local" variable that only affects the passthru attributes, but isn't a passthru itself; perhaps some configuration for an automatically generated `updateScript`. That could only be expressed by filtering away at least one more attribute.
-
-That said, perhaps the name could be improved by removing the `Env` part; what about `removeFromBuilder`?
-
-It's not a pretty solution, but it's the best we can do when we don't have an alternative place for such attributes. We could have a single attribute like `locals` specifically for this purpose, but that doesn't help with attributes that already exist, and I don't like that it exposes an implementation detail to users. "Local" should be the default behavior of attributes at the root of the argument, but at that point it's not `mkDerivation` anymore.
+Side effect of #221093. This is not ideal; I guess one solution would be to accept the rebuilds, but maybe there is a different approach here.
