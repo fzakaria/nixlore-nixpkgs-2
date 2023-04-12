@@ -1,43 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.1.5 -> 1.1.6
-Date: Wed, 12 Apr 2023 05:17:09 +0000
-Message-ID: <225843.patch.4991db537dda@nixpkgs.nixlore.dev>
-In-Reply-To: <225843@nixpkgs.nixlore.dev>
-References: <225843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deepin: clear up
+Date: Wed, 12 Apr 2023 05:56:39 +0000
+Message-ID: <225838.c1504698663@nixpkgs.nixlore.dev>
+In-Reply-To: <225838@nixpkgs.nixlore.dev>
+References: <225838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225843/commits/4991db537dda68dc5d174a687b9ede29b175d824
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225838#issuecomment-1504698663
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencontainers/runc/compare/v1.1.5...v1.1.6
----
- pkgs/applications/virtualization/runc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 225838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 65d377043822..c1cdf18d856f 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule rec {
-   pname = "runc";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "sha256-r5as3hb0zt+XPfxAPeH+YIc/n6IRlscPOZMGfhVE5C4=";
-+    hash = "sha256-vcOOkpUywDqHW+ZZO0tSsMmJp3gSvyRy/nVrn1deLY0=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
-   outputs = [ "out" "man" ];
- 
-   nativeBuildInputs = [ go-md2man installShellFiles makeWrapper pkg-config which ];
+  4 packages failed to build:
+
+- deepin.dde-api
+- deepin.dde-daemon
+- deepin.deepin-wallpapers
+- deepin.startdde
+
+  18 packages built:
+
+- deepin.dde-calendar
+- deepin.dde-control-center
+- deepin.dde-device-formatter
+- deepin.dde-dock
+- deepin.dde-dock.dev
+- deepin.dde-network-core
+- deepin.dde-session-ui
+- deepin.deepin-album
+- deepin.deepin-camera
+- deepin.deepin-desktop-schemas
+- deepin.deepin-draw
+- deepin.deepin-editor
+- deepin.deepin-image-viewer
+- deepin.deepin-pw-check
+- deepin.deepin-terminal
+- deepin.go-lib
+- deepin.image-editor
+- deepin.util-dfm
