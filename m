@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] SuperSlicer 2.4.58.5 and SuperSlicer 2.5.59.2
-Date: Wed, 12 Apr 2023 14:48:23 +0000
-Message-ID: <225817.c1505411296@nixpkgs.nixlore.dev>
-In-Reply-To: <225817@nixpkgs.nixlore.dev>
-References: <225817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell_gpt: 0.7.3 -> 0.8.8
+Date: Wed, 12 Apr 2023 14:49:06 +0000
+Message-ID: <225840.c1505412427@nixpkgs.nixlore.dev>
+In-Reply-To: <225840@nixpkgs.nixlore.dev>
+References: <225840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817#issuecomment-1505411296
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225840#issuecomment-1505412427
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build super-slicer.latest
+I added an auto-update hook as suggested [here](https://github.com/NixOS/nixpkgs/pull/222240#issuecomment-1487064351).
