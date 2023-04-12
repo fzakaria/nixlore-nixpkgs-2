@@ -1,28 +1,27 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 20:11:43 +0000
-Message-ID: <225661.rc1164599658@nixpkgs.nixlore.dev>
-In-Reply-To: <225661.patch.8fd02ce2c20b@nixpkgs.nixlore.dev>
-References: <225661@nixpkgs.nixlore.dev> <225661.patch.8fd02ce2c20b@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 20:15:02 +0000
+Message-ID: <225661.rc1164603694@nixpkgs.nixlore.dev>
+In-Reply-To: <225661.rc1164567384@nixpkgs.nixlore.dev>
+References: <225661@nixpkgs.nixlore.dev> <225661.rc1164567384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164599658
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164603694
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -81,7 +81,7 @@ let
->    cudatoolkit_cc_joined = symlinkJoin {
->      name = "${cudatoolkit.cc.name}-merged";
->      paths = [
-> -      cudatoolkit.cc
-> +      backendStdenv.cc
->        binutils.bintools # for ar, dwp, nm, objcopy, objdump, strip
->      ];
->    };
+> diff --git a/pkgs/development/compilers/cudatoolkit/stdenv.nix b/pkgs/development/compilers/cudatoolkit/stdenv.nix
+> @@ -1,17 +1,27 @@
+> [...]
+> +      # the same stdenv that the rest of nixpkgs uses.
+> +      # We currently do not try to support anything other than gcc and linux.
+> +      libcxx = nixpkgsCompatibleLibstdcxx;
+> +    };
+> +  cudaStdenv = overrideCC stdenv cc;
+> +in
+> +cudaStdenv // {
+> +  inherit nixpkgsCompatibleLibstdcxx;
 
-Please forgive my ignorance: is there a reason a second cc is included in the package when `cudaSupport` is enabled instead of overriding the `stdenv` `buildBazelPackage`'s `bazel` uses to _be_ `backendStdenv`?
-
-Do both the regular `stdenv` and `backendStdenv` need to be present when building with CUDA support?
+Yes, I tried that first, but stdenv has no overrideAttrs
