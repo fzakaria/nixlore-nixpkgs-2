@@ -1,15 +1,95 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Merge branch 'NixOS:master' into django-two-factor-auth
-Date: Wed, 12 Apr 2023 09:41:58 +0000
-Message-ID: <225872.patch.c0ad548283d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3.pkgs.invoicegenerator: init at 1.1.0
+Date: Wed, 12 Apr 2023 09:41:59 +0000
+Message-ID: <225872.patch.1efd184fa09f@nixpkgs.nixlore.dev>
 In-Reply-To: <225872@nixpkgs.nixlore.dev>
 References: <225872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872/commits/c0ad548283d380e4f53c30f6b374f6b9f7539404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872/commits/1efd184fa09f35a35257210b41162149d41e6289
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c0ad548283d380e4f53c30f6b374f6b9f7539404 is a merge and has no patch of its own.]
+---
+ .../invoicegenerator/default.nix              | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/invoicegenerator/default.nix
+
+diff --git a/pkgs/development/python-modules/invoicegenerator/default.nix b/pkgs/development/python-modules/invoicegenerator/default.nix
+new file mode 100644
+index 000000000000..84de97db37ff
+--- /dev/null
++++ b/pkgs/development/python-modules/invoicegenerator/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, babel
++, buildPythonPackage
++, fetchFromGitHub
++, pillow
++, pythonOlder
++, reportlab
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "invoicegenerator";
++  version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "by-cx";
++    repo = "invoicegenerator";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NrsDeABxaKaEF7RdPH3Kj0eyzgm087qgv0otiyGkYgQ=";
++  };
++
++  # Remove dependency: qrplatba
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "\"qrplatba>=0.3.3\"," ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    babel
++    # addition build input for qrgen: qrplatba
++    pillow
++    reportlab
++  ];
++
++  # missing pkg "xmlunittest"
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "InvoiceGenerator"
++  ];
++
++  meta = with lib; {
++    description = "This is library to generate a simple invoices.";
++    homepage = "https://github.com/by-cx/InvoiceGenerator";
++    changelog = "https://github.com/by-cx/InvoiceGenerator/releases/tag/v${version}";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ derdennisop ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a3500ec5c408..fba7a26ba9da 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4798,6 +4798,8 @@ self: super: with self; {
+ 
+   invocations = callPackage ../development/python-modules/invocations { };
+ 
++  invoicegenerator = callPackage ../development/python-modules/invoicegenerator { };
++
+   invoke = callPackage ../development/python-modules/invoke { };
+ 
+   iodata = callPackage ../development/python-modules/iodata { };
