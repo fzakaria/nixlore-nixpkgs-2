@@ -1,43 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-appservice-irc: 0.37.1 -> 0.38.0
-Date: Wed, 12 Apr 2023 15:30:08 +0000
-Message-ID: <225903.patch.89fe8a638c2a@nixpkgs.nixlore.dev>
-In-Reply-To: <225903@nixpkgs.nixlore.dev>
-References: <225903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
+Date: Wed, 12 Apr 2023 15:30:46 +0000
+Message-ID: <225904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225903/commits/89fe8a638c2a282d67cbe8839425679f76d7b3a3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/matrix-appservice-irc/releases/tag/0.38.0
----
- .../matrix-synapse/matrix-appservice-irc/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-index 8c6e8a1025ce..69696cbf9195 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "matrix-appservice-irc";
--  version = "0.37.1";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "matrix-appservice-irc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d/CA27A0txnVnSCJeS/qeK90gOu1QjQaFBk+gblEdH8=";
-+    hash = "sha256-rV4B9OQl1Ht26X4e7sqCe1PR5RpzIcjj4OvWG6udJWo=";
-   };
- 
--  npmDepsHash = "sha256-s/b/G49HlDbYsSmwRYrm4Bcv/81tHLC8Ac1IMEwGFW8=";
-+  npmDepsHash = "sha256-iZuPr3a1BPtRfkEoxOs4oRL/nCfy3PLx5T9dX49/B0s=";
- 
-   nativeBuildInputs = [
-     python3
+Updates `xtensor`, `python3Packages.xtensor-python`, and re-enables the tests
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225904
+base-commit: 34d8d08fdd2bfa089dc670a6f3e5f0d645370925
