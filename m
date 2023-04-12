@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages: add missing deps
-Date: Wed, 12 Apr 2023 10:59:18 +0000
-Message-ID: <225878.r1381058119@nixpkgs.nixlore.dev>
-In-Reply-To: <225878@nixpkgs.nixlore.dev>
-References: <225878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 102.* -> 102.10.0
+Date: Wed, 12 Apr 2023 11:01:26 +0000
+Message-ID: <225863.merged.1681297286@nixpkgs.nixlore.dev>
+In-Reply-To: <225863@nixpkgs.nixlore.dev>
+References: <225863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225878#pullrequestreview-1381058119
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225863
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Merged into master as 930839445bb9a89c392eb73a0498e896c2ddc01b.
