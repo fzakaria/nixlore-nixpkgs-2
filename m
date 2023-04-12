@@ -1,34 +1,19 @@
-From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-smartctl-exporter: support extraFlags
-Date: Wed, 12 Apr 2023 21:06:19 +0000
-Message-ID: <225943.patch.3c61665b7f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <225943@nixpkgs.nixlore.dev>
-References: <225943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: various fixes
+Date: Wed, 12 Apr 2023 21:07:13 +0000
+Message-ID: <225860.r1382117592@nixpkgs.nixlore.dev>
+In-Reply-To: <225860@nixpkgs.nixlore.dev>
+References: <225860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225943/commits/3c61665b7f5c8520706e445201b1a6509eb09997
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225860#pullrequestreview-1382117592
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be ignored currently. Useful for `-verbose` flag.
+I did fix it in https://github.com/Et7f3/nixpkgs/tree/fix_some_more_chickenPackages_5.chickenEggs (my commit message are dumb)
 
-Signed-off-by: Jakub Sokołowski <jakub@status.im>
----
- .../services/monitoring/prometheus/exporters/smartctl.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+One unrelated commit but can be good: https://github.com/Et7f3/nixpkgs/commit/5bcf49e610670ee7c1777c8c0174d978fa27ab49
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-index 0c5648c14149..f80aeae9c6b7 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -9,7 +9,7 @@ let
-     "--smartctl.path=\"${pkgs.smartmontools}/bin/smartctl\" "
-     "--smartctl.interval=\"${cfg.maxInterval}\" "
-     "${concatMapStringsSep " " (device: "--smartctl.device=${device}") cfg.devices}"
--  ];
-+  ] ++ cfg.extraFlags;
- in {
-   port = 9633;
- 
+I will find another Darwin chunks to fix. Feel free to ignore my commit.
