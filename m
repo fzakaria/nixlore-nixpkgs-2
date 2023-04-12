@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Tue, 11 Apr 2023 22:19:29 +0000
-Message-ID: <169116.rc1163387612@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 06:23:24 +0000
+Message-ID: <169116.rc1163674153@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc1163342768@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc1163342768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163387612
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1163674153
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          # ensure proper ordering while stopping
 > +          Type = "oneshot";
 
-Oh, then I'm not sure what you want linked? The `flushBeforeStage2` option means "I want interfaces brought down before stage 2", so `networkctl down` is how you do that. Not really anything to link to. I can leave a comment mentioning that there's no `--all` argument or anything like that though.
+> Oh, then I'm not sure what you want linked?
+
+Documentation about why we need to do the manual flushing in first place ;-)
+
+I looked at https://github.com/systemd/systemd/issues/780#issuecomment-166148078, which suggests flushing has been implemented in networkd, and there's even possibilities to have it not touch certain interfaces (`CriticalInterface`)
