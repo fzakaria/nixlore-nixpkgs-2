@@ -1,55 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i18n.inputMethod.fcitx5.enableRimeData: nixpkgs breaks older home-manager releases in an obscure manner
-Date: Wed, 12 Apr 2023 19:34:29 +0000
-Message-ID: <225932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 1.0.2 -> 1.0.3
+Date: Wed, 12 Apr 2023 19:35:16 +0000
+Message-ID: <225933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225932
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225933
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Changes: https://github.com/ihhub/fheroes2/releases/tag/1.0.3
 
-Failing to switch a `nixosConfiguration` in a flake that follows `nixos-unstable`.
-Getting a seemingly irrelevant message: `"error: fcitx-engines is deprecated, please use fcitx5 instead"`.
-This is despite:
-```
-❯ nix eval .#nixosConfigurations.cs-338.config.i18n.inputMethod.enabled
-null
-❯ nix eval .#nixosConfigurations.cs-338.config.i18n.inputMethod.package
-null
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. I assume, you just build a `nixosSystem` from the current nixos-unstable channel's nixpgks. I haven't checked yet
+###### Description of changes
 
-### Expected behavior
-Successful build and switch
+###### Things done
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.19, NixOS, 23.05 (Stoat), 23.05.20230314.7067edc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(ss): `"nixgl"`
- - channels(root): `"nixgl, nixos-21.05.2132.733682c3292"`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-❯ nix flake metadata
-...
-Last modified: 2023-04-11 21:49:14
-Inputs:
-...
-├───nixpkgs: github:NixOS/nixpkgs/3fb8eedc450286d5092e4953118212fa21091b3b
-...
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225932
+GitHub: https://github.com/NixOS/nixpkgs/pull/225933
+base-commit: 6152b09a6ac17eabb5e72e2868a392b8aaac4cc7
