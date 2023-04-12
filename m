@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feroxbuster: 2.9.2 -> 2.9.3
-Date: Wed, 12 Apr 2023 15:33:53 +0000
-Message-ID: <225854.r1381588963@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 15:33:54 +0000
+Message-ID: <225854.merged.1681313634@nixpkgs.nixlore.dev>
 In-Reply-To: <225854@nixpkgs.nixlore.dev>
 References: <225854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225854#pullrequestreview-1381588963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225854
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 958cce6246983f2825b5615bf494badd30018664.
