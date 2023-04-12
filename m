@@ -1,19 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 8.2.1 -> 8.2.4
-Date: Wed, 12 Apr 2023 18:48:19 +0000
-Message-ID: <225862.c1505763399@nixpkgs.nixlore.dev>
-In-Reply-To: <225862@nixpkgs.nixlore.dev>
-References: <225862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.18.1 -> 0.18.2
+Date: Wed, 12 Apr 2023 18:48:20 +0000
+Message-ID: <225918.r1381913455@nixpkgs.nixlore.dev>
+In-Reply-To: <225918@nixpkgs.nixlore.dev>
+References: <225918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225862#issuecomment-1505763399
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225918#pullrequestreview-1381913455
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+looks great!
 
-- fastly
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
