@@ -1,51 +1,44 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samtools: 1.13 -> 1.17
-Date: Wed, 12 Apr 2023 10:10:49 +0000
-Message-ID: <225865.c1505013932@nixpkgs.nixlore.dev>
-In-Reply-To: <225865@nixpkgs.nixlore.dev>
-References: <225865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lisp-modules.duckdb: init
+Date: Wed, 12 Apr 2023 10:12:54 +0000
+Message-ID: <225873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225865#issuecomment-1505013932
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225873
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add cl-duckdb, the Common Lisp binding to duckdb.
 
-  1 package marked as broken and skipped:
+This package is not yet included in Quicklisp.
 
-- platypus
+Includes the test and benchmark suites and their modest dependencies. Both execute successfully on sbcl/x86_64-linux.
 
-  10 packages failed to build:
+###### Description of changes
 
-- python310Packages.cnvkit
-- python310Packages.cnvkit.dist
-- python311Packages.cnvkit
-- python311Packages.cnvkit.dist
-- python311Packages.htseq
-- python311Packages.htseq.dist
-- python311Packages.pysam
-- python311Packages.pysam.dist
-- truvari
-- truvari.dist
+###### Things done
 
-  16 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- angsd
-- bcftools
-- deeptools
-- deeptools.dist
-- delly
-- htslib
-- mosdepth
-- nimPackages.hts-nim
-- octopus-caller
-- python310Packages.htseq
-- python310Packages.htseq.dist
-- python310Packages.pysam
-- python310Packages.pysam.dist
-- samtools
-- tebreak
-- tebreak.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225873
+base-commit: 899080fcb0e52452cbdb12e9d18a319696c88cf4
