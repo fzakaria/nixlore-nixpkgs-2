@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doas-sudo-shim: init at 0.1.1
-Date: Wed, 12 Apr 2023 21:01:42 +0000
-Message-ID: <224487.rc1164650504@nixpkgs.nixlore.dev>
-In-Reply-To: <224487.patch.0c48c4a98657@nixpkgs.nixlore.dev>
-References: <224487@nixpkgs.nixlore.dev> <224487.patch.0c48c4a98657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] anylogic-ple: init at 8.8.6
+Date: Wed, 12 Apr 2023 23:05:00 +0000
+Message-ID: <224169.rc1164746077@nixpkgs.nixlore.dev>
+In-Reply-To: <224169.rc1163836518@nixpkgs.nixlore.dev>
+References: <224169@nixpkgs.nixlore.dev> <224169.rc1163836518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224487#discussion_r1164650504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224169#discussion_r1164746077
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/doas-sudo-shim/default.nix b/pkgs/tools/security/doas-sudo-shim/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/applications/science/logic/anylogic/default.nix b/pkgs/applications/science/logic/anylogic/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +  dontBuild = true;
 > +
-> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=\"\"" ];
-> +
-> +  postInstall = ''
-> +      wrapProgram $out/bin/sudo \
-> +        --prefix PATH : ${lib.makeBinPath [ bash coreutils gawk glibc util-linux ]}
-> +    '';
+> +    meta = with lib; {
+> +      homepage = "https://www.anylogic.com/";
+> +      description = "AnyLogic is a cross-platform multimethod simulation modeling tool developed by The AnyLogic Company (former XJ Technologies). It supports agent-based, discrete event, and system dynamics simulation methodologies";
+> +      sourceProvenance = with sourceTypes; [binaryBytecode];
+> +      license = licenses.unfreeRedistributable;
+> +      platforms = ["x86_64-linux" "x86_64-darwin"];
+> +      maintainers = with maintainers; [zahrun];
 
-```suggestion
-    wrapProgram $out/bin/sudo \
-      --prefix PATH : ${lib.makeBinPath [ bash coreutils gawk glibc util-linux ]}
-  '';
-```
+Alejandra has some "interesting" formatting ideas and is inconsistent with itself. I would recommend to just use nixpkgs-fmt which conforms with most common styles used right now.
