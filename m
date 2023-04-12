@@ -1,37 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] webkit2-sharp: Workaround build failure with WebKitGTK 2.40.0
-Date: Wed, 12 Apr 2023 12:52:27 +0000
-Message-ID: <225892.patch.029a32f463f9@nixpkgs.nixlore.dev>
-In-Reply-To: <225892@nixpkgs.nixlore.dev>
-References: <225892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: reduce brokenOnDarwin
+Date: Wed, 12 Apr 2023 12:52:29 +0000
+Message-ID: <225889.rc1164092498@nixpkgs.nixlore.dev>
+In-Reply-To: <225889.rc1164091528@nixpkgs.nixlore.dev>
+References: <225889@nixpkgs.nixlore.dev> <225889.rc1164091528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225892/commits/029a32f463f95b89b59ae6e259cb8e4c9d24e8ee
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225889#discussion_r1164092498
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/webkit2-sharp/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+> @@ -35,33 +35,46 @@ in {
+> [...]
+>    glfw3 = addToBuildInputsWithPkgConfig pkgs.glfw3;
+> +  glls = addPkgConfig;
+> +  iconv = addToBuildInputs (lib.optional stdenv.isDarwin pkgs.libiconv);
+>    icu = addToBuildInputsWithPkgConfig pkgs.icu;
+>    imlib2 = addToBuildInputsWithPkgConfig pkgs.imlib2;
+> -  lazy-ffi = old: (brokenOnDarwin old) // (addToBuildInputs pkgs.libffi old);
+> +  lazy-ffi = old:
+> +    # fatal error: 'ffi/ffi.h' file not found
 
-diff --git a/pkgs/development/libraries/webkit2-sharp/default.nix b/pkgs/development/libraries/webkit2-sharp/default.nix
-index b8a476b3b332..de10fff43da0 100644
---- a/pkgs/development/libraries/webkit2-sharp/default.nix
-+++ b/pkgs/development/libraries/webkit2-sharp/default.nix
-@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
-     webkitgtk
-   ];
- 
-+  postPatch = ''
-+    # Workaround build failure with WebKitGTK 2.40.0
-+    # https://github.com/hbons/webkit2-sharp/issues/6
-+    substituteInPlace sources/webkit2-sharp-api.raw --replace \
-+      '<field cname="parentInstance" access="public" writeable="false" readable="true" name="ParentInstance" type="GtkContainer*"/>' \
-+      '<field cname="parent" access="public" writeable="false" readable="true" name="Parent" type="GtkContainer*"/>'
-+  '';
-+
-   ac_cv_path_MONODOCER = "no";
-   installFlagsArray = ["GAPIXMLDIR=/tmp/gapixml"];
- 
+Ah 🤦🏻‍♂️ I didn't read.
