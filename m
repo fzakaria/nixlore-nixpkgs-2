@@ -1,24 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zipstream-ng: 1.3.4 -> 1.5.0
-Date: Wed, 12 Apr 2023 18:10:30 +0000
-Message-ID: <225870.c1505717692@nixpkgs.nixlore.dev>
-In-Reply-To: <225870@nixpkgs.nixlore.dev>
-References: <225870@nixpkgs.nixlore.dev>
+Subject: Update request: python3.pkgs.ovh 1.0.0 -> 1.1.0
+Date: Wed, 12 Apr 2023 18:13:13 +0000
+Message-ID: <225927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225870#issuecomment-1505717692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225927
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: python3.pkgs.ovh
+- Latest released version: 1.1.0
 
-  6 packages built:
+- Current version on the unstable channel: 1.0.0
+- Current version on the stable/release channel: 1.0.0
 
-- octoprint
-- octoprint.dist
-- python310Packages.zipstream-ng
-- python310Packages.zipstream-ng.dist
-- python311Packages.zipstream-ng
-- python311Packages.zipstream-ng.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@makefu
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225927
