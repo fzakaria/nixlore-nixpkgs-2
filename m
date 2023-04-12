@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notable: add seccomp-fix for AppImage
-Date: Wed, 12 Apr 2023 20:07:18 +0000
-Message-ID: <220154.merged.1681330038@nixpkgs.nixlore.dev>
-In-Reply-To: <220154@nixpkgs.nixlore.dev>
-References: <220154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-bgrt-plymouth: init at unstable-2023-03-10
+Date: Wed, 12 Apr 2023 21:56:28 +0000
+Message-ID: <220505.c1506011975@nixpkgs.nixlore.dev>
+In-Reply-To: <220505@nixpkgs.nixlore.dev>
+References: <220505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220505#issuecomment-1506011975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f466c32a2fbd34566d72fa71df8beca049e9a1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2068
