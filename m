@@ -1,122 +1,149 @@
 From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deepin(go-package): don't use replaceAll
-Date: Wed, 12 Apr 2023 03:46:44 +0000
-Message-ID: <225838.patch.136e1d9aa368@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deepin.dde-api: dont set PATH
+Date: Wed, 12 Apr 2023 03:46:45 +0000
+Message-ID: <225838.patch.03ec4a637aaa@nixpkgs.nixlore.dev>
 In-Reply-To: <225838@nixpkgs.nixlore.dev>
 References: <225838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225838/commits/136e1d9aa368f72bf8390eef3384fbdaf37dea04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225838/commits/03ec4a637aaa89266c1c4139e007cfdd97bb5318
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix              | 13 ++--------
- .../deepin/go-package/dde-api/default.nix     | 26 ++++++++++++++-----
- .../deepin/go-package/go-lib/default.nix      |  3 ---
- 3 files changed, 21 insertions(+), 21 deletions(-)
+ .../dde-api/0001-dont-set-PATH.patch          | 54 +++++++++++++++++++
+ .../dde-api/0001-fix-PATH-for-NixOS.patch     | 39 --------------
+ .../deepin/go-package/dde-api/default.nix     |  4 +-
+ 3 files changed, 56 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/desktops/deepin/go-package/dde-api/0001-dont-set-PATH.patch
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-api/0001-fix-PATH-for-NixOS.patch
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index e48d88f962f3..aa0c50f0a88c 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -3,15 +3,6 @@ let
-   packages = self:
-   let
-     inherit (self) callPackage;
+diff --git a/pkgs/desktops/deepin/go-package/dde-api/0001-dont-set-PATH.patch b/pkgs/desktops/deepin/go-package/dde-api/0001-dont-set-PATH.patch
+new file mode 100644
+index 000000000000..679c343604d7
+--- /dev/null
++++ b/pkgs/desktops/deepin/go-package/dde-api/0001-dont-set-PATH.patch
+@@ -0,0 +1,54 @@
++From 47952eb3dfeea945a070496ef6f77e8446d42f86 Mon Sep 17 00:00:00 2001
++From: rewine <lhongxu@outlook.com>
++Date: Tue, 21 Mar 2023 10:36:20 +0800
++Subject: [PATCH] chore: dont set PATH env
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++Log: dbus 环境缺失环境变量应该由 dbus-update-activation-environment 处理 ,不应该由 dde-api 设置 PATH
++---
++ device/main.go        | 2 --
++ locale-helper/main.go | 2 --
++ 2 files changed, 4 deletions(-)
++
++diff --git a/device/main.go b/device/main.go
++index 6c5404c..261f109 100644
++--- a/device/main.go
+++++ b/device/main.go
++@@ -5,7 +5,6 @@
++ package main
++ 
++ import (
++-	"os"
++ 	"time"
++ 
++ 	"github.com/linuxdeepin/go-lib/dbusutil"
++@@ -15,7 +14,6 @@ import (
++ var logger = log.NewLogger(dbusServiceName)
++ 
++ func main() {
++-	os.Setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
++ 	service, err := dbusutil.NewSystemService()
++ 	if err != nil {
++ 		logger.Fatal("failed to new system service:", err)
++diff --git a/locale-helper/main.go b/locale-helper/main.go
++index 92e1ddb..5e3a2ff 100644
++--- a/locale-helper/main.go
+++++ b/locale-helper/main.go
++@@ -5,7 +5,6 @@
++ package main
++ 
++ import (
++-	"os"
++ 	"os/exec"
++ 	"sync"
++ 	"time"
++@@ -45,7 +44,6 @@ var (
++ )
++ 
++ func main() {
++-	os.Setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
++ 	logger.BeginTracing()
++ 	defer logger.EndTracing()
++ 
+diff --git a/pkgs/desktops/deepin/go-package/dde-api/0001-fix-PATH-for-NixOS.patch b/pkgs/desktops/deepin/go-package/dde-api/0001-fix-PATH-for-NixOS.patch
+deleted file mode 100644
+index c4726982241d..000000000000
+--- a/pkgs/desktops/deepin/go-package/dde-api/0001-fix-PATH-for-NixOS.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-From c8f597bd7286a76e7ce371e4f7982d9d2700868a Mon Sep 17 00:00:00 2001
+-From: rewine <luhongxu@deepin.org>
+-Date: Wed, 28 Dec 2022 23:06:53 +0800
+-Subject: [PATCH] fix PATH for NixOS
 -
--    replaceAll = x: y: ''
--      echo Replacing "${x}" to "${y}":
--      for file in $(grep -rl "${x}"); do
--        echo -- $file
--        substituteInPlace $file \
--          --replace "${x}" "${y}"
--      done
--    '';
-   in {
-     #### LIBRARIES
-     dtkcommon = callPackage ./library/dtkcommon { };
-@@ -62,10 +53,10 @@ let
-     deepin-voice-note = callPackage ./apps/deepin-voice-note { };
- 
-     #### Go Packages
--    go-lib = callPackage ./go-package/go-lib { inherit replaceAll; };
-+    go-lib = callPackage ./go-package/go-lib { };
-     go-gir-generator = callPackage ./go-package/go-gir-generator { };
-     go-dbus-factory = callPackage ./go-package/go-dbus-factory { };
--    dde-api = callPackage ./go-package/dde-api { inherit replaceAll; };
-+    dde-api = callPackage ./go-package/dde-api { };
-     dde-daemon = callPackage ./go-package/dde-daemon { };
-     deepin-pw-check = callPackage ./go-package/deepin-pw-check { };
-     deepin-desktop-schemas = callPackage ./go-package/deepin-desktop-schemas { };
+----
+- device/main.go        | 2 +-
+- locale-helper/main.go | 2 +-
+- 2 files changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/device/main.go b/device/main.go
+-index 6c5404c..f79bcfc 100644
+---- a/device/main.go
+-+++ b/device/main.go
+-@@ -15,7 +15,7 @@ import (
+- var logger = log.NewLogger(dbusServiceName)
+- 
+- func main() {
+--	os.Setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+-+	os.Setenv("PATH", "/run/current-system/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+- 	service, err := dbusutil.NewSystemService()
+- 	if err != nil {
+- 		logger.Fatal("failed to new system service:", err)
+-diff --git a/locale-helper/main.go b/locale-helper/main.go
+-index 0866e48..ef000b5 100644
+---- a/locale-helper/main.go
+-+++ b/locale-helper/main.go
+-@@ -45,7 +45,7 @@ var (
+- )
+- 
+- func main() {
+--	os.Setenv("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+-+	os.Setenv("PATH", "/run/current-system/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
+- 	logger.BeginTracing()
+- 	defer logger.EndTracing()
+- 
+--- 
+-2.38.1
+-
 diff --git a/pkgs/desktops/deepin/go-package/dde-api/default.nix b/pkgs/desktops/deepin/go-package/dde-api/default.nix
-index 3f38a599a25d..9643ee35dc8b 100644
+index 9643ee35dc8b..87038ae5e49b 100644
 --- a/pkgs/desktops/deepin/go-package/dde-api/default.nix
 +++ b/pkgs/desktops/deepin/go-package/dde-api/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , fetchFromGitHub
- , buildGoPackage
--, replaceAll
- , wrapQtAppsHook
- , wrapGAppsHook
- , gtk3
-@@ -38,16 +37,29 @@ buildGoPackage rec {
+@@ -35,7 +35,7 @@ buildGoPackage rec {
+     sha256 = "sha256-F+vEOSpysqVtjs8de5mCmeANuCbYUQ860ZHl5rwNYac=";
+   };
  
-   patches = [ ./0001-fix-PATH-for-NixOS.patch ];
+-  patches = [ ./0001-fix-PATH-for-NixOS.patch ];
++  patches = [ ./0001-dont-set-PATH.patch ];
  
--  postPatch = replaceAll "/usr/lib/deepin-api" "/run/current-system/sw/lib/deepin-api"
--    + replaceAll "/usr/share/i18n/language_info.json" "${deepin-desktop-base}/share/i18n/language_info.json"
--    + replaceAll "/usr/bin/dbus-send" "${dbus}/bin/dbus-send"
--    + replaceAll "/usr/bin/true" "${coreutils}/bin/true"
--    + replaceAll "/usr/sbin/alsactl" "alsactl"
--    + ''
-+  postPatch = ''
-+    substituteInPlace lang_info/lang_info.go \
-+      --replace "/usr/share/i18n/language_info.json" "${deepin-desktop-base}/share/i18n/language_info.json"
-+
-+    substituteInPlace misc/systemd/system/deepin-shutdown-sound.service \
-+      --replace "/usr/bin/true" "${coreutils}/bin/true"
-+
-+    substituteInPlace sound-theme-player/main.go \
-+      --replace "/usr/sbin/alsactl" "alsactl"
-+
-+    substituteInPlace misc/scripts/deepin-boot-sound.sh
-+     --replace "/usr/bin/dbus-send" "${dbus}/bin/dbus-send"
-+
+   postPatch = ''
+     substituteInPlace lang_info/lang_info.go \
+@@ -47,7 +47,7 @@ buildGoPackage rec {
+     substituteInPlace sound-theme-player/main.go \
+       --replace "/usr/sbin/alsactl" "alsactl"
+ 
+-    substituteInPlace misc/scripts/deepin-boot-sound.sh
++    substituteInPlace misc/scripts/deepin-boot-sound.sh \
+      --replace "/usr/bin/dbus-send" "${dbus}/bin/dbus-send"
+ 
      substituteInPlace lunar-calendar/huangli.go adjust-grub-theme/main.go \
-       --replace "/usr/share/dde-api" "$out/share/dde-api"
-+
-     substituteInPlace themes/{theme.go,settings.go} \
-       --replace "/usr/share" "/run/current-system/sw/share"
-+
-+    for file in $(grep "/usr/lib/deepin-api" * -nR |awk -F: '{print $1}')
-+    do
-+      sed -i 's|/usr/lib/deepin-api|/run/current-system/sw/lib/deepin-api|g' $file
-+    done
-   '';
- 
-   goDeps = ./deps.nix;
-diff --git a/pkgs/desktops/deepin/go-package/go-lib/default.nix b/pkgs/desktops/deepin/go-package/go-lib/default.nix
-index 706ff58ebfbe..751cba56ce35 100644
---- a/pkgs/desktops/deepin/go-package/go-lib/default.nix
-+++ b/pkgs/desktops/deepin/go-package/go-lib/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , fetchFromGitHub
- , fetchpatch
--, replaceAll
- , runtimeShell
- }:
- 
-@@ -25,8 +24,6 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  postPatch = replaceAll "/bin/sh" "${runtimeShell}";
--
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/share/gocode/src/github.com/linuxdeepin/go-lib
