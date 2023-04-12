@@ -1,29 +1,26 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gp-saml-gui: init at version 0.1
-Date: Wed, 12 Apr 2023 13:11:46 +0000
-Message-ID: <225888.rc1164116302@nixpkgs.nixlore.dev>
-In-Reply-To: <225888.patch.106fdb05d9d9@nixpkgs.nixlore.dev>
-References: <225888@nixpkgs.nixlore.dev> <225888.patch.106fdb05d9d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: only include Darwin target dependencies when targeting Darwin
+Date: Wed, 12 Apr 2023 13:21:31 +0000
+Message-ID: <225788.c1505268921@nixpkgs.nixlore.dev>
+In-Reply-To: <225788@nixpkgs.nixlore.dev>
+References: <225788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888#discussion_r1164116302
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225788#issuecomment-1505268921
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "dlenski";
-> +    repo = "gp-saml-gui";
-> +    rev = "f1fafba";
-> +    sha256 = "sha256-7gIHShtpRhuYeADGz5EdhUcmnI7nUgtaHFYRS4uFvHI=";
-> +  };
-> +
-> +  buildInputs = with pkgs;
-> +    pkgs.lib.optional pkgs.stdenv.isLinux glib-networking;
+> Same change needs to be applied to 1.18 and 1.19 as well.
 
-```suggestion
-    lib.optional stdenv.isLinux glib-networking;
+Done and tested
+
+```
+$ nix run .#go_1_18
+$ nix run .#go_1_19
+$ nix run .#go_1_20
+$ nix run .#pkgsCross.raspberryPi.buildPackages.go_1_18
+$ nix run .#pkgsCross.raspberryPi.buildPackages.go_1_19
+$ nix run .#pkgsCross.raspberryPi.buildPackages.go_1_20
 ```
