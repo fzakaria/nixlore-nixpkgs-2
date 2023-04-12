@@ -1,40 +1,94 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Wed, 12 Apr 2023 15:30:46 +0000
-Message-ID: <225904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] xtensor: 0.24.6 -> 0.24.7, allow bound checks
+Date: Wed, 12 Apr 2023 15:30:47 +0000
+Message-ID: <225904.patch.2dda9ec8f3c8@nixpkgs.nixlore.dev>
+In-Reply-To: <225904@nixpkgs.nixlore.dev>
+References: <225904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904/commits/2dda9ec8f3c8b82edf558d8896ec4eb8cd5fc86c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates `xtensor`, `python3Packages.xtensor-python`, and re-enables the tests
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/xtensor-stack/xtensor/compare/0.24.6...0.24.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225904
-base-commit: 34d8d08fdd2bfa089dc670a6f3e5f0d645370925
+ .../development/libraries/xtensor/default.nix | 46 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
+index 45c1ce936a6e..347e4ed63166 100644
+--- a/pkgs/development/libraries/xtensor/default.nix
++++ b/pkgs/development/libraries/xtensor/default.nix
+@@ -2,36 +2,48 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, gtest
+-, xsimd
++, doctest
++, enableAssertions ? false
++, enableBoundChecks ? false # Broadcasts don't pass bound checks
++, nlohmann_json
+ , xtl
++# We don't support xsimd yet due to:
++# https://github.com/xtensor-stack/xtensor/issues/2721
+ }:
+-stdenv.mkDerivation rec {
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xtensor";
+-  version = "0.23.10";
++  version = "0.24.7";
+ 
+   src = fetchFromGitHub {
+     owner = "xtensor-stack";
+     repo = "xtensor";
+-    rev = version;
+-    sha256 = "1ayrhyh9x33b87ic01b4jzxc8x27yxpxzya5x54ikazvz8p71n14";
++    rev = finalAttrs.version;
++    hash = "sha256-dVbpcBW+jK9nIl5efk5LdKdBm8CkaJWEZ0ZY7ZuApwk=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-  propagatedBuildInputs = [ xtl xsimd ];
++  nativeBuildInputs = [
++    cmake
++  ];
++  propagatedBuildInputs = [
++    nlohmann_json
++    xtl
++  ];
+ 
+-  cmakeFlags = [ "-DBUILD_TESTS=ON" ];
++  cmakeFlags = let
++    cmakeBool = x: if x then "ON" else "OFF";
++  in [
++    "-DBUILD_TESTS=${cmakeBool finalAttrs.doCheck}"
++    "-DXTENSOR_ENABLE_ASSERT=${cmakeBool enableAssertions}"
++    "-DXTENSOR_CHECK_DIMENSION=${cmakeBool enableBoundChecks}"
++  ];
+ 
+   doCheck = true;
+-  nativeCheckInputs = [ gtest ];
++  nativeCheckInputs = [
++    doctest
++  ];
+   checkTarget = "xtest";
+ 
+-  # https://github.com/xtensor-stack/xtensor/issues/2542
+-  postPatch = ''
+-    substituteInPlace xtensor.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+-  '';
+-
+   meta = with lib; {
+     description = "Multi-dimensional arrays with broadcasting and lazy computing.";
+     homepage = "https://github.com/xtensor-stack/xtensor";
+@@ -39,4 +51,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ cpcloud ];
+     platforms = platforms.all;
+   };
+-}
++})
