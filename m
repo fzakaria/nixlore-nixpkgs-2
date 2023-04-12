@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bring gnat6 back
-Date: Wed, 12 Apr 2023 18:33:29 +0000
-Message-ID: <225191.c1505745453@nixpkgs.nixlore.dev>
-In-Reply-To: <225191@nixpkgs.nixlore.dev>
-References: <225191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.25.0 -> 1.25.4
+Date: Wed, 12 Apr 2023 18:35:29 +0000
+Message-ID: <225247.c1505747565@nixpkgs.nixlore.dev>
+In-Reply-To: <225247@nixpkgs.nixlore.dev>
+References: <225247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1505745453
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225247#issuecomment-1505747565
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd also like to try and use gnat6 as the bootstrap compiler for the other gnats. It would be nice to minimize external dependencies imo.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Agreed that it would be good to bootstrap it.  What does the bootstrap chain for a current gnat look like?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2067
