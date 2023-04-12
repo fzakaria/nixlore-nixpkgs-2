@@ -1,42 +1,100 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: deunify clang/gcc handling of `-B` flag
-Date: Wed, 12 Apr 2023 06:59:31 +0000
-Message-ID: <225846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "cc-wrapper: add optional temporary hack for -B"
+Date: Wed, 12 Apr 2023 06:59:32 +0000
+Message-ID: <225846.patch.15e2a735f817@nixpkgs.nixlore.dev>
+In-Reply-To: <225846@nixpkgs.nixlore.dev>
+References: <225846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225846/commits/15e2a735f817d77f06139cd99ce52b3ec5272ccb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #225779
-Closes #225780 
-
-`NIX_CFLAGS_COMPILE+="v"`-then-`nuke-refs`-then-`diff` gives:
-
-![screenshot-20230411-233347](https://user-images.githubusercontent.com/54836058/231371239-ba75de84-3a6b-4481-93f6-c1404b637dfd.png)
-
-![screenshot-20230412-001109](https://user-images.githubusercontent.com/54836058/231379712-3b26025d-c5b2-4f70-8627-cdd114f29c35.png)
-
-https://github.com/gcc-mirror/gcc/blob/5582ad0afb051a76231b2959487f4ef1746df283/gcc/gcc.cc#L549-L551
-
-Which is implemented as:
-
-![screenshot-20230412-001116](https://user-images.githubusercontent.com/54836058/231379721-8fa1665a-d866-4079-98ba-53024a35f4c8.png)
-
-https://github.com/gcc-mirror/gcc/blob/5582ad0afb051a76231b2959487f4ef1746df283/gcc/gcc.cc#L6423-L6435
-
-Which comes from:
-
-![screenshot-20230412-001121](https://user-images.githubusercontent.com/54836058/231379732-de9f86fb-d691-465d-9184-ab023616b0f7.png)
-
-https://github.com/gcc-mirror/gcc/blob/5582ad0afb051a76231b2959487f4ef1746df283/gcc/gcc.cc#L4505-L4506
-
-So the root problem is the first red-text block in the image above.  Once that `-B` is in there, `gcc` will automatically add the offending `-isystem` flags due to the `specs` file.
-
-So it's just that one extra `-B` that's causing all the trouble.
-
+This reverts commit ac3acd956f730fa9870d4488c91699c8e2892a39.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225846
-base-commit: 40227f0b1df1cdc1c6fdc036d713336fc450b1a5
+ pkgs/build-support/cc-wrapper/default.nix        | 5 +----
+ pkgs/development/compilers/llvm/13/default.nix   | 3 +--
+ pkgs/development/compilers/llvm/rocm/default.nix | 3 ---
+ pkgs/top-level/all-packages.nix                  | 3 ---
+ 4 files changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 25aa558638fb..fdc1457cc469 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -51,7 +51,6 @@
+ 
+ # the derivation at which the `-B` and `-L` flags added by `useCcForLibs` will point
+ , gccForLibs ? if useCcForLibs then cc else null
+-, tmpDropB ? false # temporary hack; see PR #225846
+ }:
+ 
+ with lib;
+@@ -335,11 +334,9 @@ stdenv.mkDerivation {
+     ##
+     ## GCC libs for non-GCC support
+     ##
+-    + optionalString (useGccForLibs && !tmpDropB) ''
++    + optionalString useGccForLibs ''
+ 
+       echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
+-    ''
+-    + optionalString useGccForLibs ''
+       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
+       echo "-L${gccForLibs.lib}/${targetPlatform.config}/lib" >> $out/nix-support/cc-ldflags
+     ''
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index 528bfbe5314a..e7ae839a6e5f 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -1,5 +1,4 @@
+ { lowPrio, newScope, pkgs, lib, stdenv, cmake
+-, stdenv-tmpDropB
+ , gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchFromGitHub, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+@@ -244,7 +243,7 @@ let
+       inherit llvm_meta;
+       stdenv = if stdenv.hostPlatform.useLLVM or false
+                then overrideCC stdenv buildLlvmTools.clangNoCompilerRt
+-               else stdenv-tmpDropB;
++               else stdenv;
+     };
+ 
+     # N.B. condition is safe because without useLLVM both are the same.
+diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+index e47b69c56b87..7c82cc4330b9 100644
+--- a/pkgs/development/compilers/llvm/rocm/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, stdenv-tmpDropB
+ , callPackage
+ , overrideCC
+ , wrapCCWith
+@@ -79,8 +78,6 @@ let
+ 
+   # Runtimes
+   runtimes = callPackage ./llvm.nix {
+-    stdenv = stdenv-tmpDropB;
+-
+     buildDocs = false;
+     buildMan = false;
+     buildTests = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a172ed16314a..34084c54a833 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15545,9 +15545,6 @@ with pkgs;
+ 
+   llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
+ 
+-  # temporary hack; see PR #225846
+-  stdenv-tmpDropB = overrideCC stdenv (wrapCCWith { tmpDropB = true; inherit (stdenv.cc) cc; });
+-
+   lorri = callPackage ../tools/misc/lorri {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
