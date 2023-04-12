@@ -1,24 +1,25 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "deemp" <deemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 21:45:24 +0000
-Message-ID: <225661.rc1164682448@nixpkgs.nixlore.dev>
-In-Reply-To: <225661.rc1163347824@nixpkgs.nixlore.dev>
-References: <225661@nixpkgs.nixlore.dev> <225661.rc1163347824@nixpkgs.nixlore.dev>
+Subject: New functions for pkgs.haskell.lib
+Date: Wed, 12 Apr 2023 21:48:46 +0000
+Message-ID: <225945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164682448
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225945
+X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
-> @@ -18,8 +18,8 @@ final: prev: let
->    # E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
->    # Cf. https://github.com/NixOS/nixpkgs/pull/218265 for context
->    backendStdenv = final.callPackage ./stdenv.nix {
-> -    nixpkgsStdenv = prev.pkgs.stdenv;
-> -    nvccCompatibleStdenv = prev.pkgs.buildPackages."${finalVersion.gcc}Stdenv";
-> +    nixpkgsCompatibleLibstdcxx = prev.pkgs.buildPackages.gcc.cc.lib; # Or is it targetPackages?
+**Project description**
 
-I might also still not be understanding the nix toolchains well enough though. I'm trying to come up with something that makes it easy to swap out LLVM/GGC/libstdc++/libcxx etc without needing all those different crosscompilation targets but also haven't found a good solution yet.
+I'd like to propose a couple of functions that should simplify the setup of Haskell projects.
+I'm not aware if they're already available anywhere.
+
+- [getHaskellPackagesDeps](https://github.com/deemp/telegram-bot-simple/blob/d5f70705c97681f18562b98e629a2e7183875197/flake.nix#L30) - provides a list of all packages from getCabalDeps of packages p1,p2,...pN minus packages p1, p2, ..., pN. This allows for developing local packages with other local packages as dependencies. Only non-local packages will be collected.
+
+- [ghcForPackages](https://github.com/deemp/telegram-bot-simple/blob/d5f70705c97681f18562b98e629a2e7183875197/flake.nix#L42) - uses the previous function to construct a ghc with packages. It's a ghc with dependencies for local packages provided via an override of `haskell.packages`.
+
+- It may be useful to provide a wrapper for `cabal` that puts the ghc with packages on `PATH` of `cabal`. That's a way to avoid conflicts between ghc versions in a devshell like https://github.com/NixOS/nixpkgs/issues/225895
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/225945
