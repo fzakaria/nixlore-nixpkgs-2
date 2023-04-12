@@ -1,35 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: unstable-2023-03-31 -> unstable-2023-04-10
-Date: Wed, 12 Apr 2023 10:22:08 +0000
-Message-ID: <225876.patch.61b7a08ce4c9@nixpkgs.nixlore.dev>
-In-Reply-To: <225876@nixpkgs.nixlore.dev>
-References: <225876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/keter: 2.0 -> 2.1
+Date: Wed, 12 Apr 2023 10:25:34 +0000
+Message-ID: <225877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225876/commits/61b7a08ce4c9c20626b0f5e84fc91877ab2ba0d5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225877
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/invidious/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+keter 2.1 now can log to stderr instead of file rotation.
+Which is faster and more reliable.
+These changes support that.
 
-diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
-index 8e15b979ad6c..812397391667 100644
---- a/pkgs/servers/invidious/versions.json
-+++ b/pkgs/servers/invidious/versions.json
-@@ -4,9 +4,9 @@
-     "sha256": "sha256-EU6T9yQCdOLx98Io8o01rEsgxDFF/Xoy42LgPopD2/A="
-   },
-   "invidious": {
--    "rev": "9e82e6fc1ba161245d1e36bc8422d94ec9b16829",
--    "sha256": "sha256-1GtW9VAImH/iX8Q46oX9rNvnOcYr/0El0baljY47an8=",
--    "version": "unstable-2023-03-31"
-+    "rev": "961cae2b9a1e1dd780e3f92d55bbc7381b39ffe1",
-+    "sha256": "sha256-8nt+N9WmfJQreRhVak5txZh/Rcm6kJPUt9DQgmwOB7g=",
-+    "version": "unstable-2023-04-10"
-   },
-   "lsquic": {
-     "sha256": "sha256-hG8cUvhbCNeMOsKkaJlgGpzUrIx47E/WhmPIdI5F3qM=",
+Announcement:
+https://discourse.haskell.org/t/keter-2-1-0-released/6134
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant **TODO**, this should pass
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225877
+base-commit: ad394839cae4c574fed34b058ff38b2d04f906e4
