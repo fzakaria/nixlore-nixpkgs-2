@@ -1,15 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citra and yuzu-ea conflict
-Date: Wed, 12 Apr 2023 07:46:27 +0000
-Message-ID: <225633.c1504818231@nixpkgs.nixlore.dev>
-In-Reply-To: <225633@nixpkgs.nixlore.dev>
-References: <225633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.44.0 -> 3.45.0
+Date: Wed, 12 Apr 2023 07:53:50 +0000
+Message-ID: <225857.c1504826995@nixpkgs.nixlore.dev>
+In-Reply-To: <225857@nixpkgs.nixlore.dev>
+References: <225857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225633#issuecomment-1504818231
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225857#issuecomment-1504826995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasers I take it this is an upstream issue?
+Result of `nixpkgs-review pr 225857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.adafruit-platformdetect
+- python310Packages.adafruit-platformdetect.dist
+- python311Packages.adafruit-platformdetect
+- python311Packages.adafruit-platformdetect.dist
