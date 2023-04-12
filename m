@@ -1,40 +1,35 @@
-From: "pallix" <pallix@users.noreply.github.com>
+From: "Pierre Allix" <pierre.allix.work@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gp-saml-gui: init at version 0.1
-Date: Wed, 12 Apr 2023 12:15:24 +0000
-Message-ID: <225888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pallix
+Date: Wed, 12 Apr 2023 12:15:25 +0000
+Message-ID: <225888.patch.e4042dedfb96@nixpkgs.nixlore.dev>
+In-Reply-To: <225888@nixpkgs.nixlore.dev>
+References: <225888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888/commits/e4042dedfb966c7f88e032f0c74e26eab30b8043
 X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [gp-saml-gui](https://github.com/lkrms/gp-saml-gui) to the Nix tools.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225888
-base-commit: 90241ecb8fc02f81a5d76e67d52e50dc30460154
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 05bb67937347..bdcc14af2f83 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11652,6 +11652,12 @@
+     githubId = 11016164;
+     name = "Fedor Pakhomov";
+   };
++  pallix = {
++    email = "pierre.allix.work@gmail.com";
++    github = "pallix";
++    githubId = 676838;
++    name = "Pierre Allix";
++  };
+   paluh = {
+     email = "paluho@gmail.com";
+     github = "paluh";
