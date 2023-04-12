@@ -1,27 +1,27 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Wed, 12 Apr 2023 16:21:26 +0000
-Message-ID: <169116.rc1164365999@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.3cb9534df649@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.3cb9534df649@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 16:31:11 +0000
+Message-ID: <169116.rc1164376744@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.patch.748f1329fcee@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.patch.748f1329fcee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1164365999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1164376744
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -3111,8 +3090,38 @@ in
+> diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+> @@ -28,9 +28,160 @@ let
 > [...]
-> +      systemd.services.systemd-networkd = {
-> +        wantedBy = [ "multi-user.target" ];
-> +        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
-> +          config.environment.etc."systemd/networkd.conf".source
-> +        ];
-> +      };
-> +
-> +      systemd.services.systemd-networkd.aliases = [ "dbus-org.freedesktop.network1.service" ];
+>  
+>  {
+> +  imports = [(mkIf config.boot.initrd.network.enable {
+> +    # Note this is if initrd.network.enable, not if
+> +    # initrd.systemd.network.enable. By setting the latter and not the
+> +    # former, the user retains full control over the configuration.
+> +    boot.initrd.systemd.network = mkMerge [(genericDhcpNetworks true) interfaceNetworks];
+> +  })];
 
-Was there a reason this `aliases` was moved out of the attrset right above it? I mean it should work either way I think, but wasn't sure if there was some motivation to do this
+Why is this done as an import?
