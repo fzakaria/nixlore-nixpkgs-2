@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Wed, 12 Apr 2023 21:30:03 +0000
-Message-ID: <225661.rc1164672275@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2023 21:31:28 +0000
+Message-ID: <225661.rc1164673264@nixpkgs.nixlore.dev>
 In-Reply-To: <225661.rc1163347824@nixpkgs.nixlore.dev>
 References: <225661@nixpkgs.nixlore.dev> <225661.rc1163347824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164672275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164673264
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    nvccCompatibleStdenv = prev.pkgs.buildPackages."${finalVersion.gcc}Stdenv";
 > +    nixpkgsCompatibleLibstdcxx = prev.pkgs.buildPackages.gcc.cc.lib; # Or is it targetPackages?
 
-That's interesting, I'll have a look at the issue! All I can say about Bazel's toolchains is that there was some "tutorial: make a toolchain for X" page in their documentation that many a time I started reading, and I have not managed reach the end even once 🤣
+In practice, I don't know of any attempts of cross-compiling CUDA packages in nixpkgs. Personally, I haven't even a reason to try until we'd addressed https://github.com/NixOS/nixpkgs/issues/225915
