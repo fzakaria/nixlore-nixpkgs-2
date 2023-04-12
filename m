@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3.tests.nixenv-virtualenv: Fix on darwin
-Date: Wed, 12 Apr 2023 15:52:54 +0000
-Message-ID: <225906.patch.b3fb0f5f01c4@nixpkgs.nixlore.dev>
-In-Reply-To: <225906@nixpkgs.nixlore.dev>
-References: <225906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] write-qt-apps-hook.sh: use make-binary-wrapper for significant speedups
+Date: Wed, 12 Apr 2023 15:55:23 +0000
+Message-ID: <225881.c1505526497@nixpkgs.nixlore.dev>
+In-Reply-To: <225881@nixpkgs.nixlore.dev>
+References: <225881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225906/commits/b3fb0f5f01c4e10401b0872cf98c26d27cab29ca
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225881#issuecomment-1505526497
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The virtualenv mode is trying to be smart and checks whether it can
-write to $out, which for some reason fails on darwin.
-
-> virtualenv: error: argument dest: the destination . is not write-able at /nix/store
-
-But what does work is creating it in the pwd and moving it to $out,
-because mv just does what it is told.
-
-(cherry picked from commit d704ee72c939d6a30dcd1c92bacca2413dbc90fa)
----
- pkgs/development/interpreters/python/tests.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-index 6282b0f6690e..4ba1b757c3f6 100644
---- a/pkgs/development/interpreters/python/tests.nix
-+++ b/pkgs/development/interpreters/python/tests.nix
-@@ -43,7 +43,8 @@ let
-       # Use virtualenv from a Nix env.
-       nixenv-virtualenv = rec {
-         env = runCommand "${python.name}-virtualenv" {} ''
--          ${pythonVirtualEnv.interpreter} -m virtualenv $out
-+          ${pythonVirtualEnv.interpreter} -m virtualenv venv
-+          mv venv $out
-         '';
-         interpreter = "${env}/bin/${python.executable}";
-         is_venv = "False";
+I'm expecting it to be fine, but will it be "last staging cycle before release" fine? I'm less confident.
