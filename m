@@ -1,36 +1,44 @@
-From: "Benjamin Lee" <benjamin@computer.surgery>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim: propagate Security framework to all nim packages on darwin
-Date: Wed, 12 Apr 2023 00:45:28 +0000
-Message-ID: <225824.patch.127d80faa581@nixpkgs.nixlore.dev>
-In-Reply-To: <225824@nixpkgs.nixlore.dev>
-References: <225824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-clap: move out of batch updates, 2023-04-02 -> 0.42
+Date: Wed, 12 Apr 2023 00:53:29 +0000
+Message-ID: <225825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225824/commits/127d80faa581b6bafe1cb9a29b48b77ce216ef29
-X-GitHub-Login: olivia-fl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225825
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many nim packages regressed on darwin after 31254120db53fe07d9f1f05fa8ff41af8feaac03, which upgrade nim to 1.6.12. The cause of the breakage is that the nim standard library was changed to link against the Security framework when using the system rng on darwin. Notably not *all* nim packages were broken by this, since packages that don't use this part of the standard library don't need the framework to build.
+###### Description of changes
 
-This commit adds the Security framework to the depsTargetTargetPropagated for the compiler wrapper, since the standard library isn't fully functional without it.
+see https://github.com/NixOS/nixpkgs/pull/225767#issuecomment-1503726281, `vimPlugins.vim-clap` kept running into hash mismatches in the past, and now requires vendoring Cargo.lock due to its git dependency.
+
+This changes so it will no longer be updated with the batch updates. It now follows stable releases and can be updated with
+```bash
+nix-update vimPlugins.vim-clap.maple
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/nim/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-index c9cdfc6bdf48..9d099f5c7082 100644
---- a/pkgs/development/compilers/nim/default.nix
-+++ b/pkgs/development/compilers/nim/default.nix
-@@ -203,6 +203,10 @@ in {
- 
-       nativeBuildInputs = [ makeWrapper ];
- 
-+      # Needed for any nim package that uses the standard library's
-+      # 'std/sysrand' module.
-+      depsTargetTargetPropagated = lib.optional stdenv.isDarwin Security;
-+
-       patches = [
-         ./nim.cfg.patch
-         # Remove configurations that clash with ours
+GitHub: https://github.com/NixOS/nixpkgs/pull/225825
+base-commit: bca7aaf8ea4c99c16c257a0e4f2e8384f28fb2cf
