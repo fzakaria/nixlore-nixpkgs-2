@@ -1,15 +1,15 @@
-From: "olivia-fl" <olivia-fl@users.noreply.github.com>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNimPackage: add Security framework to all nim packages on darwin
-Date: Wed, 12 Apr 2023 18:06:07 +0000
-Message-ID: <225824.c1505712125@nixpkgs.nixlore.dev>
-In-Reply-To: <225824@nixpkgs.nixlore.dev>
-References: <225824@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.riscv64.linux_6_2
+Date: Wed, 12 Apr 2023 18:06:35 +0000
+Message-ID: <225756.c1505712690@nixpkgs.nixlore.dev>
+In-Reply-To: <225756@nixpkgs.nixlore.dev>
+References: <225756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225824#issuecomment-1505712125
-X-GitHub-Login: olivia-fl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225756#issuecomment-1505712690
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry how's this? Seems like this the the pattern used by other compilers that have std dependencies (`go` and `ghc`).
+Sry forgot to add the console output. There is a cycle with `dev` and `out`.
