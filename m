@@ -1,16 +1,27 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell_gpt: init at 0.7.3
-Date: Wed, 12 Apr 2023 04:34:08 +0000
-Message-ID: <222240.c1504594653@nixpkgs.nixlore.dev>
-In-Reply-To: <222240@nixpkgs.nixlore.dev>
-References: <222240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 2.8.5 -> 3.1
+Date: Wed, 12 Apr 2023 10:04:01 +0000
+Message-ID: <222197.rc1163914150@nixpkgs.nixlore.dev>
+In-Reply-To: <222197.rc1162146071@nixpkgs.nixlore.dev>
+References: <222197@nixpkgs.nixlore.dev> <222197.rc1162146071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222240#issuecomment-1504594653
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222197#discussion_r1163914150
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Magellol There's an [update PR](https://github.com/NixOS/nixpkgs/pull/225840) currently pending.
-Could you give it a glance-over?
+> diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+> @@ -37,40 +37,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    patches = [
+> -    ./patches/weak-symbols.patch
+> -    (fetchpatch {
+> -      # upstream build fix against -fno-common compilers like >=gcc-10
+> -      url = "https://github.com/linux-audit/audit-userspace/commit/017e6c6ab95df55f34e339d2139def83e5dada1f.patch";
+> -      sha256 = "100xa1rzkv0mvhjbfgpfm72f7c4p68syflvgc3xm6pxgrqqmfq8h";
+> -    })
+> +    ./patches/fix-static.patch
+
+Fixed in: 50c40a8f6ab80600cf095855ecd7aa972cb6eac3
