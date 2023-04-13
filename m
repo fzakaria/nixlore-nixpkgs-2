@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Thu, 13 Apr 2023 19:00:58 +0000
-Message-ID: <225401.rc1165920054@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1163369287@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1163369287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.11.0 -> 7.13.0
+Date: Thu, 13 Apr 2023 19:29:47 +0000
+Message-ID: <225205.merged.1681414187@nixpkgs.nixlore.dev>
+In-Reply-To: <225205@nixpkgs.nixlore.dev>
+References: <225205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1165920054
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +      mkdir -p $out
-> +      cp -ar ${vendorDir} $out/
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    outputHashMode = "recursive";
-
-Job done, it works :)
+Merged into master as f53d20ef81e9d98033ccf34509aace3e99dcfbb7.
