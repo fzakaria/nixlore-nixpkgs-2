@@ -1,65 +1,44 @@
-From: "Benjamin Lee" <benjamin@computer.surgery>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars: add nu
-Date: Thu, 13 Apr 2023 17:32:16 +0000
-Message-ID: <226047.patch.90017f807b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <226047@nixpkgs.nixlore.dev>
-References: <226047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
+Date: Thu, 13 Apr 2023 17:38:28 +0000
+Message-ID: <226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226047/commits/90017f807b1e49fa47b14695b3d5d2b42b6a7cf3
-X-GitHub-Login: olivia-fl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
- .../parsing/tree-sitter/grammars/tree-sitter-nu.json  | 11 +++++++++++
- pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json
+Similar to PR #223861 and the issue #221350, NIX_COREFOUNDATION_RPATH is set unconditionally in the darwin stdenv. This is wrong for cross-compiles and results in `rpaths` depending on the builder platform.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 441734f5edc1..386d90ca5c15 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -57,6 +57,7 @@
-   tree-sitter-nickel = lib.importJSON ./tree-sitter-nickel.json;
-   tree-sitter-nix = lib.importJSON ./tree-sitter-nix.json;
-   tree-sitter-norg = lib.importJSON ./tree-sitter-norg.json;
-+  tree-sitter-nu = lib.importJSON ./tree-sitter-nu.json;
-   tree-sitter-ocaml = lib.importJSON ./tree-sitter-ocaml.json;
-   tree-sitter-org-nvim = lib.importJSON ./tree-sitter-org-nvim.json;
-   tree-sitter-perl = lib.importJSON ./tree-sitter-perl.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json
-new file mode 100644
-index 000000000000..7e8b2d5d9315
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json
-@@ -0,0 +1,11 @@
-+{
-+  "url": "https://github.com/LhKipp/tree-sitter-nu",
-+  "rev": "3133b2f391be10698c4fd6bc3d16f94cf2cb39b2",
-+  "date": "2023-02-18T19:56:18+01:00",
-+  "path": "/nix/store/x4yfa2dvs7gzi62qqs084jx38mhla0ym-tree-sitter-nu",
-+  "sha256": "096jz9bb0dihi1civ8x1milyhdmx5chzwyrg84wj1jv94fkfmjk0",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 92a3f1698f0e..49c0d2866612 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -362,6 +362,10 @@ let
-       orga = "JoranHonig";
-       repo = "tree-sitter-solidity";
-     };
-+    "tree-sitter-nu" = {
-+      orga = "LhKipp";
-+      repo = "tree-sitter-nu";
-+    };
-   };
- 
-   allGrammars =
+This change makes another bold move and deletes the NIX_COREFOUNDATION_RPATH facility completely, in the hope it is no longer needed, or that any breakage is manageable.
+
+As an added bonus we can delete a darwin specific hack in glibc.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226048
+base-commit: fed0618057e5714b2eb0b88bedbe671ce057a41a
