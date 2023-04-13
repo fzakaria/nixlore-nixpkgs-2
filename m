@@ -1,28 +1,19 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Wed, 12 Apr 2023 16:47:00 +0000
-Message-ID: <206179.rc1164394206@nixpkgs.nixlore.dev>
-In-Reply-To: <206179.rc1051490397@nixpkgs.nixlore.dev>
-References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490397@nixpkgs.nixlore.dev>
+Subject: Re: RFC: `ensure`-style options in NixOS modules
+Date: Thu, 13 Apr 2023 07:17:18 +0000
+Message-ID: <206467.c1506471264@nixpkgs.nixlore.dev>
+In-Reply-To: <206467@nixpkgs.nixlore.dev>
+References: <206467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1164394206
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-1506471264
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -303,6 +289,46 @@ in
-> [...]
-> +                type = types.str;
-> +                default = "localhost";
-> +                description = lib.mdDoc "Domain name of your server.";
-> +              };
-> +
-> +              ROOT_URL = mkOption {
-> +                type = types.str;
-> +                default = "http://${cfg.settings.server.DOMAIN}:${toString cfg.settings.server.HTTP_PORT}/";
+> A non-example of this is services.postgresql.ensureUsers, it is possible to manually remove a PostgreSQL user and perform multiple rebuild switch without reviving the user in question, therefore, creating a drift between NixOS expression and the actual PostgreSQL configuration.
 
-Any further comment related to this @SuperSandro2000?  
-This is the last unresolved thread.
+Wow, that's horribly broken. We cannot base the decision on whether we should (not) have `ensure*` options in NixOS based on that broken behaviour. I'd expect `ensure*` to reproducibly configure their little state area upon `nixos-rebuild`, while merging/allowing other state changes on the side. Like `users.mutableUsers = true`.
+
+What's the alternative if we don't have `ensure*` options? Configure that state manually? :scream: (I came here because I was looking for a way to configure minio buckets declaratively -- I won't use it if I have to do manual configuration.)
