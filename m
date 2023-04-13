@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Thu, 13 Apr 2023 08:25:25 +0000
-Message-ID: <197547.rc1165181744@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 08:28:23 +0000
+Message-ID: <197547.rc1165186193@nixpkgs.nixlore.dev>
 In-Reply-To: <197547.patch.eab660d91e5d@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev> <197547.patch.eab660d91e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1165181744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1165186193
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,20 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,69 @@
 > [...]
 > +
-> +This is in contrast to `config._module.args`, which is only available within the module fixpoint, which does not exist before all imports are resolved.
-> +
 > +#### `specialArgs.class` {#module-system-lib-evalModules-param-specialArgs-class}
 > +
 > +If the `class` attribute is set in `specialArgs`, the module system will rejected modules with a different `class`.
 > +
 > +This improves the error message that users will encounter when they import an incompatible module that was designed for a different class of configurations.
+> +
+> +The `class` value should be in camelcase, and, if applicable, it should match the prefix of the attributes used in (experimental) flakes. Some examples are:
 
 ```suggestion
+The `class` value should be in camelcase.
+
+If applicable, it should match the prefix of the attributes used in flakes (experimental). Examples:
 ```
 
+I'm not sure what you mean by prefix though. Is it the attrset name containing the actual module?
 
-Sounds like release notes material.
+Please link to a sensible definition of camel case. Also link to flakes, otherwise this will be another instance where people will be left wondering what those damn flakes are even supposed to be.
