@@ -1,28 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dec-decode: init at unstable-2022-12-24
-Date: Thu, 13 Apr 2023 09:48:25 +0000
-Message-ID: <224426.rc1165289945@nixpkgs.nixlore.dev>
-In-Reply-To: <224426.patch.3b279c6c1871@nixpkgs.nixlore.dev>
-References: <224426@nixpkgs.nixlore.dev> <224426.patch.3b279c6c1871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.jcef: 611 -> 654
+Date: Thu, 13 Apr 2023 12:13:10 +0000
+Message-ID: <224453.c1506860158@nixpkgs.nixlore.dev>
+In-Reply-To: <224453@nixpkgs.nixlore.dev>
+References: <224453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224426#discussion_r1165289945
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224453#issuecomment-1506860158
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dec-decode/default.nix b/pkgs/development/tools/dec-decode/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "dec-decode";
-> +  version = "unstable-2023-04-03";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  version = "unstable-2022-12-24";
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2074
