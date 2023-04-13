@@ -1,44 +1,48 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] qt6.qtdeclarative: drop outdated workarounds
-Date: Thu, 13 Apr 2023 13:25:04 +0000
-Message-ID: <226018.patch.37e3fafb41b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] qt6.qttools: fix embedded path to tools
+Date: Thu, 13 Apr 2023 13:25:05 +0000
+Message-ID: <226018.patch.e5ba8e7113e2@nixpkgs.nixlore.dev>
 In-Reply-To: <226018@nixpkgs.nixlore.dev>
 References: <226018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226018/commits/37e3fafb41b16c8060a1c45cc984d4eefeb87855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226018/commits/e5ba8e7113e24828ee6ea94cad4f3ea89afbfb41
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/modules/qtdeclarative.nix          | 11 -----------
- 1 file changed, 11 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qttools.nix         | 2 +-
+ pkgs/development/libraries/qt-6/patches/qttools-paths.patch | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-index 48855377f2ff..e720abd3d604 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-@@ -10,21 +10,10 @@ qtModule {
-   pname = "qtdeclarative";
-   qtInputs = [ qtbase qtlanguageserver qtshadertools ];
-   propagatedBuildInputs = [ openssl python3 ];
--  preConfigure = ''
--    export LD_LIBRARY_PATH="$PWD/build/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
--  '';
--  cmakeFlags = [
--    "-DQT6_INSTALL_PREFIX=${placeholder "out"}"
--    "-DQT_INSTALL_PREFIX=${placeholder "out"}"
--  ];
-   patches = [
-     # prevent headaches from stale qmlcache data
-     ../patches/qtdeclarative-default-disable-qmlcache.patch
+diff --git a/pkgs/development/libraries/qt-6/modules/qttools.nix b/pkgs/development/libraries/qt-6/modules/qttools.nix
+index e913cee041f4..bce5841521f9 100644
+--- a/pkgs/development/libraries/qt-6/modules/qttools.nix
++++ b/pkgs/development/libraries/qt-6/modules/qttools.nix
+@@ -15,7 +15,7 @@ qtModule {
+     ../patches/qttools-paths.patch
    ];
--  postInstall = ''
--    substituteInPlace "$out/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake" \
--      --replace ''\'''${QT6_INSTALL_PREFIX}' "$dev"
--  '';
+   env.NIX_CFLAGS_COMPILE = toString [
+-    "-DNIX_OUTPUT_DEV=\"${placeholder "dev"}\""
++    "-DNIX_OUTPUT_OUT=\"${placeholder "out"}\""
+   ];
+ 
    devTools = [
-     "bin/qml"
-     "bin/qmlcachegen"
+diff --git a/pkgs/development/libraries/qt-6/patches/qttools-paths.patch b/pkgs/development/libraries/qt-6/patches/qttools-paths.patch
+index 9a0acb70b0f4..6e7b8488fa54 100644
+--- a/pkgs/development/libraries/qt-6/patches/qttools-paths.patch
++++ b/pkgs/development/libraries/qt-6/patches/qttools-paths.patch
+@@ -10,9 +10,9 @@ index d355b9dc..94fef33f 100644
+ +{
+ +  switch (location) {
+ +    case QLibraryInfo::BinariesPath:
+-+      return QLatin1String(NIX_OUTPUT_DEV) + QLatin1String("/bin");
+++      return QLatin1String(NIX_OUTPUT_OUT) + QLatin1String("/bin");
+ +    case QLibraryInfo::LibraryExecutablesPath:
+-+      return QLatin1String(NIX_OUTPUT_DEV) + QLatin1String("/libexec");
+++      return QLatin1String(NIX_OUTPUT_OUT) + QLatin1String("/libexec");
+ +    default:
+ +      return QLibraryInfo::path(location);
+ +  }
