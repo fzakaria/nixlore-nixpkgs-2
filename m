@@ -1,43 +1,87 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.python-homewizard-energy: 1.8.0 -> 2.0.1
-Date: Thu, 13 Apr 2023 21:39:03 +0000
-Message-ID: <226084.patch.61f8e09ed6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] home-assistant: 2023.4.3 -> 2023.4.4
+Date: Thu, 13 Apr 2023 21:39:04 +0000
+Message-ID: <226084.patch.2654955bc42d@nixpkgs.nixlore.dev>
 In-Reply-To: <226084@nixpkgs.nixlore.dev>
 References: <226084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226084/commits/61f8e09ed6bffad4b491c3f79ea6c07f8b561161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226084/commits/2654955bc42d0117f2930171ea8fe7073ac467d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DCSBL/python-homewizard-energy/compare/refs/tags/v1.8.0...v2.0.1
-
-Changelog: https://github.com/DCSBL/python-homewizard-energy/releases/tag/v2.0.1
+https://github.com/home-assistant/core/releases/tag/2023.4.4
 ---
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ pkgs/servers/home-assistant/frontend.nix           | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index b7eaa9f3e6ce..c327257e0a92 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 3c37cf8fc834..4229be461393 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "1.8.0";
-+  version = "2.0.1";
-   format = "pyproject";
+ {
+-  version = "2023.4.3";
++  version = "2023.4.4";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 5bfba55fc56f..c0f1e4c79742 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -310,7 +310,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ab+Fa7Dc2mHGy5C5PfoBfXIb/eugCyGrWjTYlJmTQE0=";
-+    hash = "sha256-s3FNRpMZC/MG3s+ZDHgdsIT2AhvBDmGvJfutUPzY4wE=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.4.3";
++  hassVersion = "2023.4.4";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -326,7 +326,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-L99fwGHjSHaE4ba9zA5wL0Zd7kTZsZLefjLMrvOgymw=";
++    hash = "sha256-96Fjf8FOXxpdt+7QC54Q1UzyhkRFZm11xsNXUkg/D+U=";
    };
  
-   nativeBuildInputs = [
+   # Secondary source is git for tests
+@@ -334,7 +334,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-X7qZfehUSOOlW5d6pZDLnx7Qs+U+kw/6Cs6oiJle5qY=";
++    hash = "sha256-ATchEqxVkzUDdRbVxW5YRS9T8WgIGPcdlsjCXXxeWoU=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index c69997f97dbe..34db1be39d26 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -4,7 +4,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20230411.0";
++  version = "20230411.1";
+   format = "wheel";
+ 
+   src = fetchPypi {
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-OCNOIFB4BmpEviOiXz39wE8cJ/gcVOOCYF5r8ZiG6o0=";
++    hash = "sha256-SV1SglO9XqkxfUD/jUyFgdJIWgKgnPNNQR94MHTYew0=";
+   };
+ 
+   # there is nothing to strip in this package
