@@ -1,15 +1,27 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Thu, 13 Apr 2023 10:28:18 +0000
-Message-ID: <225741.c1506727354@nixpkgs.nixlore.dev>
-In-Reply-To: <225741@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/44] staging-next-22.11 - iteration 7 - 2023-04-13
+Date: Thu, 13 Apr 2023 10:31:05 +0000
+Message-ID: <226003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#issuecomment-1506727354
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After rebase checks seems to be okay
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/223595
+- - - 
+##### Significant breakages
+(will be edited in future)
+- [x] `libreoffice` tests https://hydra.nixos.org/build/215973648
+  ~Probably~ broken by libxml2 update; hopefully a problem in the tests themselves.
+- [x] `python3Packages.anyio` tests on *-linux https://hydra.nixos.org/build/216094585
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226003
+base-commit: 4bbbb536760e6176c4b127a8ef67978f80d06cff
