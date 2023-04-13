@@ -1,43 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupyter-server-fileid: 0.8.0 -> 0.9.0
-Date: Thu, 13 Apr 2023 01:36:53 +0000
-Message-ID: <225957.patch.ac0645a8cac1@nixpkgs.nixlore.dev>
-In-Reply-To: <225957@nixpkgs.nixlore.dev>
-References: <225957@nixpkgs.nixlore.dev>
+Subject: Update request: kwin 5.27.4 -> 5.27.4.1
+Date: Thu, 13 Apr 2023 01:39:05 +0000
+Message-ID: <225958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225957/commits/ac0645a8cac1473a543f75d0c4ef128a55a1fcf7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225958
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter-server/jupyter_server_fileid/compare/refs/tags/v0.8.0...v0.9.0
+From: Jonathan Riddell <jr@jriddell.org>
+To: kde-announce@kde.org, KDE release coordination <release-team@kde.org>, plasma-devel <plasma-devel@kde.org>
+Date: Wed, 12 Apr 2023 12:08:50 +0100
+Subject: Plasma KWin 5.27.4.1 update
 
-Changelog: https://github.com/jupyter-server/jupyter_server_fileid/blob/refs/tags/v0.9.0/CHANGELOG.md
+There has been an update to Plasma 5.27.4
+
+kwin now has kwin-5.27.4.1 tar available to download for packaging
+
+sha256sum: b39f1d3cc528505213dbb72958e80d6cdad75617cb26c215607d6f12bf0e02b1 Git commit: a828fad7514f51d5daf6156d1c684f53e9e9fa1c
+
+https://kde.org/info/plasma-5.27.4/
+
+Cc: @K900
+
 ---
- .../python-modules/jupyter-server-fileid/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jupyter-server-fileid/default.nix b/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-index 2846b00ddb4e..4ef40134152d 100644
---- a/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-server-fileid";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   disables = pythonOlder "3.7";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jupyter-server";
-     repo = "jupyter_server_fileid";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gJ+OM2b4JrdBObPnltqCWGK3e5p3K2XcoUohej3nDIM=";
-+    hash = "sha256-3dwj8GV0FmbhSsC2uWOLcU5ofrvBBGJ/2F/noFh4RCU=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/225958
