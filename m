@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: move gmime==3 constraint into the package
-Date: Thu, 13 Apr 2023 18:21:20 +0000
-Message-ID: <225110.merged.1681410080@nixpkgs.nixlore.dev>
-In-Reply-To: <225110@nixpkgs.nixlore.dev>
-References: <225110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: explicitly disable __contentAddressed
+Date: Thu, 13 Apr 2023 18:51:15 +0000
+Message-ID: <225264.c1507461445@nixpkgs.nixlore.dev>
+In-Reply-To: <225264@nixpkgs.nixlore.dev>
+References: <225264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225110
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225264#issuecomment-1507461445
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cd2bb9162901c658259ba5ab67c9098e2333d24.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ways-to-mark-derivations-as-incompatible-with-content-addressed-format/27259/1
