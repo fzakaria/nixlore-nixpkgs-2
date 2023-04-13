@@ -1,18 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Tue, 11 Apr 2023 08:17:44 +0000
-Message-ID: <215561.c1502889910@nixpkgs.nixlore.dev>
-In-Reply-To: <215561@nixpkgs.nixlore.dev>
-References: <215561@nixpkgs.nixlore.dev>
+Subject: Re: bazel fails to build in clang stdenv
+Date: Thu, 13 Apr 2023 16:29:53 +0000
+Message-ID: <216047.c1507257961@nixpkgs.nixlore.dev>
+In-Reply-To: <216047@nixpkgs.nixlore.dev>
+References: <216047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561#issuecomment-1502889910
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216047#issuecomment-1507257961
+X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GabrielDougherty Thanks, I got most of them working again.
-I marked ``ConstantDetuneChorus`` as broken, since I'm still figuring out what went wrong there.
-I don't understand how ``zrythm`` is related, since there is no faust dependency in it.
-When I build it with ``nix-env -f $NIXPKGS -iA zrythm``, it works just fine, but it errors out when built as part of ``nixpkgs-review pr --print-result 215561``.
+You might be interested in the toolchain we are using in the [rules_ll flake](https://github.com/eomii/rules_ll/blob/main/flake.nix) which wraps Bazel in a Clang/LLVM toolchain.
