@@ -1,43 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samba: 4.17.5 -> 4.17.7
-Date: Thu, 13 Apr 2023 12:38:25 +0000
-Message-ID: <226013.patch.013c3123ee24@nixpkgs.nixlore.dev>
-In-Reply-To: <226013@nixpkgs.nixlore.dev>
-References: <226013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.mediapipe: init at 0.9.2.1
+Date: Thu, 13 Apr 2023 12:39:07 +0000
+Message-ID: <225901.rc1165462666@nixpkgs.nixlore.dev>
+In-Reply-To: <225901.patch.a6255246bef2@nixpkgs.nixlore.dev>
+References: <225901@nixpkgs.nixlore.dev> <225901.patch.a6255246bef2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226013/commits/013c3123ee248b74bf9c36b56a74e7b0b662829d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225901#discussion_r1165462666
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-0225, CVE-2023-0922 and CVE-2023-0614.
+> diff --git a/pkgs/development/python-modules/mediapipe/default.nix b/pkgs/development/python-modules/mediapipe/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  format = "wheel";
+> +
+> +  poseHeavy = fetchurl {
+> +    url = "https://storage.googleapis.com/mediapipe-assets/pose_landmark_heavy.tflite";
+> +    sha256 = "WeQtcbzUTL26vEGfD/dmhllf0mVBlWa9QAnvcD6o4f4=";
+> +  };
+> +
+> +  src =
 
-Release notes:
-https://www.samba.org/samba/history/samba-4.17.7.html
-https://www.samba.org/samba/history/samba-4.17.6.html
-
-(cherry picked from commit 3d87d858cbb06aa9bd153f1404dea2046424bcf2)
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index ba9524d279df..de1439689a87 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -50,11 +50,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.17.5";
-+  version = "4.17.7";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    hash = "sha256-67eIDUdP/AnXO1/He8vWV/YjWRAzczGpwk1/acoRRCs=";
-+    hash = "sha256-lcnBa2VKiM+u/ZWAUt1XPi+F7N8RTk7Owxh1N6CU2Rk=";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+Please take a look at https://github.com/NixOS/nixpkgs/blob/c58e6fbf258df1572b535ac1868ec42faf7675dd/pkgs/development/python-modules/home-assistant-chip-core/default.nix#L32-L51 to make this work with multiple python versions and system
