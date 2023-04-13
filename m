@@ -1,41 +1,40 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dicom2nifti: 2.4.3 -> 2.4.8
-Date: Thu, 13 Apr 2023 15:23:20 +0000
-Message-ID: <226029.patch.6b16ca897368@nixpkgs.nixlore.dev>
-In-Reply-To: <226029@nixpkgs.nixlore.dev>
-References: <226029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager_strongswan: disable -Werror
+Date: Thu, 13 Apr 2023 15:24:21 +0000
+Message-ID: <226030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226029/commits/6b16ca897368d1e3bd846ebef502b6b56f6d3406
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226030
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unbreaks the package after a recent numpy update.
----
- pkgs/development/python-modules/dicom2nifti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/dicom2nifti/default.nix b/pkgs/development/python-modules/dicom2nifti/default.nix
-index 22e7f70b9e6e..dd683b4d1bfd 100644
---- a/pkgs/development/python-modules/dicom2nifti/default.nix
-+++ b/pkgs/development/python-modules/dicom2nifti/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "dicom2nifti";
--  version = "2.4.3";
-+  version = "2.4.8";
-   disabled = pythonOlder "3.6";
- 
-   # no tests in PyPI dist
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "icometrix";
-     repo = pname;
-     rev = version;
--    hash = "sha256-za2+HdnUhPu3+p29JsF4iL1lyPQVmEv3fam0Yf1oeMQ=";
-+    hash = "sha256-2Pspxdeu3pHwXpbjS6bQQnvdeMuITRwYarPuLlmNcv8";
-   };
- 
-   propagatedBuildInputs = [ gdcm nibabel numpy pydicom scipy setuptools ];
+The upstream maintainers of `networkmanager_strongswan` follow the regrettable practice of enabling `-Werror` by default. Due to a new Gtk deprecation, this [breaks](https://hydra.nixos.org/build/215771398) the build with GNOME 44. Pass `--disable-more-warnings` to configure in order to bypass this.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226030
+base-commit: bafeb07d079bc16d15893a59a9725e4fc68b656c
