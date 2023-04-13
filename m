@@ -1,41 +1,118 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "Simone Ruffini" <simone.ruffini@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] savvycan: init at v208
-Date: Thu, 13 Apr 2023 11:28:10 +0000
-Message-ID: <226008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] savvycan: init at 208
+Date: Thu, 13 Apr 2023 11:28:11 +0000
+Message-ID: <226008.patch.feb891893453@nixpkgs.nixlore.dev>
+In-Reply-To: <226008@nixpkgs.nixlore.dev>
+References: <226008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226008/commits/feb8918934531e87891f83bfdfa55e887021d48e
 X-GitHub-Login: simoneruffini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add package [SavvyCAN](https://savvycan.com/) canbus logger/sniffer written in QT.
-In `./applications/networking/sniffer/`
+Apply suggestions from code review
 
-###### Things done
-The package was run but not tested if works with a usb-can dongle. Still it's usable as a dbc editor.
+Co-authored-by: Francesco Gazzetta <fgaz@fgaz.me>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+SavvyCAN: fix typo in default.nix
 
+Update pkgs/applications/networking/sniffers/savvycan/default.nix
+
+Co-authored-by: Francesco Gazzetta <fgaz@fgaz.me>
+
+Apply suggestions from code review
+
+Co-authored-by: Francesco Gazzetta <fgaz@fgaz.me>
+
+fix: style
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226008
-base-commit: 0afeb09b6363451de86be9ad37eca1cbf47ac756
+ .../networking/sniffers/savvycan/default.nix  | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/networking/sniffers/savvycan/default.nix
+
+diff --git a/pkgs/applications/networking/sniffers/savvycan/default.nix b/pkgs/applications/networking/sniffers/savvycan/default.nix
+new file mode 100644
+index 000000000000..b9d791603fce
+--- /dev/null
++++ b/pkgs/applications/networking/sniffers/savvycan/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, qtbase
++, qttools
++, qmake
++, qtserialbus
++, qtserialport
++, qtdeclarative
++, wrapQtAppsHook
++}:
++
++stdenv.mkDerivation rec {
++
++  pname = "savvycan";
++  version = "208";
++
++  src = fetchFromGitHub {
++    owner = "collin80";
++    repo = "SavvyCAN";
++    rev = "V${version}";
++    hash = "sha256-agvCl8c7LqGyIKe0K3PdzuBUqTJZtUr434134olbUMw=";
++  };
++
++  buildInputs = [ qtbase qttools qtserialbus qtserialport qtdeclarative ];
++
++  nativeBuildInputs = [ qmake wrapQtAppsHook ];
++
++  meta = with lib; {
++    description = "QT based cross platform canbus tool";
++    homepage = "https://savvycan.com/";
++    changelog = "https://github.com/collin80/SavvyCAN/releases/tag/${version}";
++    maintainers = with maintainers; [ simoneruffini ];
++    platforms = platforms.all;
++    license = licenses.mit;
++    mainProgram = "SavvyCAN";
++    longDescription = ''
++      SavvyCAN is a cross platform QT based C++ program. It is a CAN bus reverse
++      engineering and capture tool. It was originally written to utilize EVTV
++      hardware such as the EVTVDue and CANDue hardware. It has since expanded to be
++      able to use any socketCAN compatible device as well as the Macchina M2 and
++      Teensy 3.x boards. SavvyCAN can use any CAN interface supported by QT's
++      SerialBus system (PeakCAN, Vector, SocketCAN, J2534, etc) It can capture and
++      send to multiple buses and CAN capture devices at once. It has many functions
++      specifically meant for reverse engineering data found on the CAN bus:
++      - Ability to capture even very highly loaded buses
++      - Ability to connect to many dongles simultaneously
++      - Scan captured traffic for data that looks coherent
++      - Show ASCII of captured data to find things like VIN numbers and traffic to
++        and from the radio
++      - Graph data found on the bus
++      - Load and Save many different file formats common to CAN capture tools (Vector
++        captures, Microchip, CANDo, PCAN, and many more)
++      - Load and Save DBC files. DBC files are used to store definitions for how data
++        are formatted on the bus. You can turn the raw data into things like a RPM,
++        odometer readings, and more.
++      - UDS scanning and decoding
++      - Scripting interface to be able to expand the scope of the software
++      - Best of all, it's free and open source. Don't like something about it? Change
++        it!
++    '';
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 189bbc677e86..48b9a5defd28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33453,6 +33453,8 @@ with pkgs;
+ 
+   sacc = callPackage ../applications/networking/gopher/sacc { };
+ 
++  savvycan = libsForQt5.callPackage ../applications/networking/sniffers/savvycan {};
++
+   sayonara = libsForQt5.callPackage ../applications/audio/sayonara { };
+ 
+   sbagen = callPackage ../applications/misc/sbagen { };
