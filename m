@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hcloud: v1.38.0 -> v1.38.1
-Date: Thu, 13 Apr 2023 12:18:55 +0000
-Message-ID: <226005.c1506867175@nixpkgs.nixlore.dev>
-In-Reply-To: <226005@nixpkgs.nixlore.dev>
-References: <226005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.14.1 -> 1.14.2
+Date: Thu, 13 Apr 2023 12:19:16 +0000
+Message-ID: <225994.merged.1681388356@nixpkgs.nixlore.dev>
+In-Reply-To: <225994@nixpkgs.nixlore.dev>
+References: <225994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226005#issuecomment-1506867175
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as fe474c414406507056914be5529bdd92c2a073a4.
