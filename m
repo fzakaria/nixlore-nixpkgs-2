@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiocsv: 1.2.3 -> 1.2.4
-Date: Thu, 13 Apr 2023 22:48:06 +0000
-Message-ID: <226065.c1507698564@nixpkgs.nixlore.dev>
-In-Reply-To: <226065@nixpkgs.nixlore.dev>
-References: <226065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: fix cross
+Date: Thu, 13 Apr 2023 22:50:29 +0000
+Message-ID: <226081.c1507699948@nixpkgs.nixlore.dev>
+In-Reply-To: <226081@nixpkgs.nixlore.dev>
+References: <226081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226065#issuecomment-1507698564
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226081#issuecomment-1507699948
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+not working for me locally, when cherry-picked onto master. fails building the `pkgsCross.aarch64-multiplatform.rav1e` dep:
 
-  4 packages built:
+```
+cargo:warning=cargo:warning=aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
+```
 
-- python310Packages.aiocsv
-- python310Packages.aiocsv.dist
-- python311Packages.aiocsv
-- python311Packages.aiocsv.dist
+possibly caused by a rust bump in the last staging-next -> master merge?
+
+**edit:** oh, i see: this PR is implicitly dependent on https://github.com/NixOS/nixpkgs/pull/225360
