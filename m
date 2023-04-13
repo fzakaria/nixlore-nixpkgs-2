@@ -1,95 +1,68 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnupg: Remove patch for code that is disabled upstream
-Date: Thu, 13 Apr 2023 10:48:04 +0000
-Message-ID: <226006.patch.f92d7c3a205d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Apply suggestions from code review
+Date: Thu, 13 Apr 2023 10:48:05 +0000
+Message-ID: <226006.patch.f35c2b0b921b@nixpkgs.nixlore.dev>
 In-Reply-To: <226006@nixpkgs.nixlore.dev>
 References: <226006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006/commits/f92d7c3a205d2674f65d0afade55513f9aeabd7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006/commits/f35c2b0b921bf53a51d1531df82dfb1690c2a50d
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- ...gr-Only-use-SKS-pool-CA-for-SKS-pool.patch | 34 -------------------
- pkgs/tools/security/gnupg/22.nix              |  5 ---
- pkgs/tools/security/gnupg/24.nix              |  6 ----
- 3 files changed, 45 deletions(-)
- delete mode 100644 pkgs/tools/security/gnupg/0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
+ pkgs/tools/security/gnupg/22.nix | 6 +-----
+ pkgs/tools/security/gnupg/24.nix | 6 +-----
+ 2 files changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/gnupg/0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch b/pkgs/tools/security/gnupg/0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
-deleted file mode 100644
-index 061fb0e8de9c..000000000000
---- a/pkgs/tools/security/gnupg/0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--From 1c9cc97e9d47d73763810dcb4a36b6cdf31a2254 Mon Sep 17 00:00:00 2001
--From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
--Date: Sun, 30 Jun 2019 11:54:35 -0400
--Subject: [PATCH] dirmngr: Only use SKS pool CA for SKS pool
--
--* dirmngr/http.c (http_session_new): when checking whether the
--keyserver is the HKPS pool, check specifically against the pool name,
--as ./configure might have been used to select a different default
--keyserver.  It makes no sense to apply Kristian's certificate
--authority to anything other than the literal host
--hkps.pool.sks-keyservers.net.
--
--Signed-off-by: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
--GnuPG-Bug-Id: 4593
-----
-- dirmngr/http.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/dirmngr/http.c b/dirmngr/http.c
--index 384f2569d..8e5d53939 100644
----- a/dirmngr/http.c
--+++ b/dirmngr/http.c
--@@ -767,7 +767,7 @@ http_session_new (http_session_t *r_session,
-- 
--     is_hkps_pool = (intended_hostname
--                     && !ascii_strcasecmp (intended_hostname,
---                                          get_default_keyserver (1)));
--+                                          "hkps.pool.sks-keyservers.net"));
-- 
--     /* If the user has not specified a CA list, and they are looking
--      * for the hkps pool from sks-keyservers.net, then default to
---- 
--2.22.0
--
 diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 7c93e1c70f2c..37887989c8fc 100644
+index 37887989c8fc..8a2cfeae06e5 100644
 --- a/pkgs/tools/security/gnupg/22.nix
 +++ b/pkgs/tools/security/gnupg/22.nix
-@@ -34,11 +34,6 @@ stdenv.mkDerivation rec {
-     ./fix-libusb-include-path.patch
-     ./tests-add-test-cases-for-import-without-uid.patch
-     ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
--
--    # The following patch has no effect as the code is
--    # "[d]isabled for 2.2.19 to due problems with the standard hkps pool."
--    #./0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
--
-     ./22-allow-import-of-previously-known-keys-even-without-UI.patch
-   ];
+@@ -7,10 +7,6 @@
+ , guiSupport ? stdenv.isDarwin, pinentry
+ }:
  
+-let
+-  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
+-in
+-
+ assert guiSupport -> enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+@@ -53,7 +49,7 @@ stdenv.mkDerivation rec {
+     "--with-ksba-prefix=${libksba.dev}"
+     "--with-npth-prefix=${npth}"
+   ]
+-  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
++  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentry.binaryPath or "bin/pinentry"}"
+   ++ lib.optional stdenv.isDarwin "--disable-ccid-driver";
+ 
+   postInstall = if enableMinimal
 diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index a6815e1d0679..827a19c3340d 100644
+index 827a19c3340d..ee4e5d277b73 100644
 --- a/pkgs/tools/security/gnupg/24.nix
 +++ b/pkgs/tools/security/gnupg/24.nix
-@@ -35,13 +35,7 @@ stdenv.mkDerivation rec {
-     ./fix-libusb-include-path.patch
-     ./tests-add-test-cases-for-import-without-uid.patch
-     ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
+@@ -8,10 +8,6 @@
+ , withTpm2Tss ? !stdenv.isDarwin && !enableMinimal, tpm2-tss
+ }:
+ 
+-let
+-  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
+-in
 -
--    # The following patch has no effect as the code is
--    # "[d]isabled for 2.3.2 to due problems with the standard hkps pool."
--    #./0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
--
-     ./24-allow-import-of-previously-known-keys-even-without-UI.patch
--
-     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
-     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
-   ];
+ assert guiSupport -> enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+@@ -54,7 +50,7 @@ stdenv.mkDerivation rec {
+     "--with-ksba-prefix=${libksba.dev}"
+     "--with-npth-prefix=${npth}"
+   ]
+-  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
++  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentry.binaryPath or "bin/pinentry"}"
+   ++ lib.optional withTpm2Tss "--with-tss=intel"
+   ++ lib.optional stdenv.isDarwin "--disable-ccid-driver";
+ 
