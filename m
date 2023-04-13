@@ -1,80 +1,50 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.4 -> 6.4.1
-Date: Thu, 13 Apr 2023 12:56:04 +0000
-Message-ID: <226015.patch.d981e4c87652@nixpkgs.nixlore.dev>
-In-Reply-To: <226015@nixpkgs.nixlore.dev>
-References: <226015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 1.17.0 -> 1.18.0
+Date: Thu, 13 Apr 2023 12:56:34 +0000
+Message-ID: <226016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226015/commits/d981e4c876526d99c8cc729f530adeeabeda1809
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226016
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.mercurial-scm.org/wiki/Release6.4
----
- .../version-management/mercurial/default.nix  | 26 +++----------------
- 1 file changed, 3 insertions(+), 23 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index f28427420325..7e38dc24622c 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -21,11 +21,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.4";
-+    version = "6.4.1";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-6Iv7y5kR52kEoxuXLlf4bajmzliSuYw53VHTuVmcE0c=";
-+      sha256 = "sha256-BbBZoMx/TnJhm+Vz56yunU15YU1HID0geNIXCsBH8K4=";
-     };
- 
-     format = "other";
-@@ -35,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-jgB9UMuZ9v+euGN2LPzg0vNK0KeEa8GpQxLJYgQzzbw=";
-+      sha256 = "sha256-1enrXgQbf2aoBmM8WeAZg1259pR0OhdZnEB4Ax5k2K8=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
-@@ -110,22 +110,6 @@ let
-       gnupg
-     ];
- 
--    patches = [
--      # remove dependency over packaging for test runner
--      # https://bz.mercurial-scm.org/show_bug.cgi?id=6805
--      (fetchpatch {
--        url = "https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/5e5e3733082a25856038f0fde66d4e08d8881539.patch";
--        hash = "sha256-JNxESWpWZW3AENz57tNJTV/ALnJjkmG1ZnTWSvTr4qY=";
--      })
--
--      # sligthly different test output matching
--      # https://bz.mercurial-scm.org/show_bug.cgi?id=6807
--      (fetchpatch {
--        url = "https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/2231f7d8a60266bb6907b1708400c970ed799017.patch";
--        hash = "sha256-Lm5qXvM9nbmTpuMuvDoWhY4cQQQN7PFZtmu5e7mQVw4=";
--      })
--    ];
--
-     postPatch = ''
-       patchShebangs .
- 
-@@ -168,10 +152,6 @@ let
-     # Python 3.10-3.12 deprecation warning: asyncore
-     # https://bz.mercurial-scm.org/show_bug.cgi?id=6727
-     test-patchbomb-tls.t
--
--    # Test wanting TLS 1.0 and 1.1, not available with OpenSSL v3.
--    # https://bz.mercurial-scm.org/show_bug.cgi?id=6760
--    test-https.t
-     EOF
- 
-     export HGTEST_REAL_HG="${mercurial}/bin/hg"
+https://gitlab.com/valos/Komikku/-/releases/v1.18.0
+
+- [Reader] RTL/LTR/Vertical pager: Fixed touchpad 2-fingers swipe gesture (Wayland only)
+- [Updater] Slightly improves notifications
+- [Servers] Added Little Garden [FR]
+- [Servers] Desu: Update
+- [Servers] Rawkuma: Update
+- [Servers] View Comics: Update
+- [Servers] Read Manga: Update
+- [L10n] Added Portuguese and Ukrainian translations
+- [L10n] Updated French, German, Portuguese (Brazil) and Spanish translations
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226016
+base-commit: dd3eded9880ec00d930b7f03a0f532416e2752c0
