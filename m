@@ -1,29 +1,42 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: kwin 5.27.4 -> 5.27.4.1
-Date: Thu, 13 Apr 2023 01:39:05 +0000
-Message-ID: <225958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.siobrultech-protocols: 0.7.0 -> 0.9.0
+Date: Thu, 13 Apr 2023 01:48:51 +0000
+Message-ID: <225959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225958
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225959
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jonathan Riddell <jr@jriddell.org>
-To: kde-announce@kde.org, KDE release coordination <release-team@kde.org>, plasma-devel <plasma-devel@kde.org>
-Date: Wed, 12 Apr 2023 12:08:50 +0100
-Subject: Plasma KWin 5.27.4.1 update
+###### Description of changes
+Diff: https://github.com/sdwilsh/siobrultech-protocols/compare/refs/tags/v0.7.0...v0.9.0
 
-There has been an update to Plasma 5.27.4
+Changelog: https://github.com/sdwilsh/siobrultech-protocols/releases/tag/v0.8.0
+           https://github.com/sdwilsh/siobrultech-protocols/releases/tag/v0.9.0
 
-kwin now has kwin-5.27.4.1 tar available to download for packaging
+###### Things done
 
-sha256sum: b39f1d3cc528505213dbb72958e80d6cdad75617cb26c215607d6f12bf0e02b1 Git commit: a828fad7514f51d5daf6156d1c684f53e9e9fa1c
-
-https://kde.org/info/plasma-5.27.4/
-
-Cc: @K900
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/225958
+GitHub: https://github.com/NixOS/nixpkgs/pull/225959
+base-commit: 703fd26f1f0fdd26a37157c316147b3bfd0a9071
