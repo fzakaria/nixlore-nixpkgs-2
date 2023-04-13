@@ -1,44 +1,48 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cross compilation fixes
-Date: Thu, 13 Apr 2023 07:47:06 +0000
-Message-ID: <225977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libqmi: don't build manuals when cross compiling
+Date: Thu, 13 Apr 2023 07:47:07 +0000
+Message-ID: <225977.patch.edcec44cc191@nixpkgs.nixlore.dev>
+In-Reply-To: <225977@nixpkgs.nixlore.dev>
+References: <225977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225977/commits/edcec44cc191fb6281e12538abe34534be88c056
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-enables `nix build '.#pkgsCross.aarch64-multiplatform.<package>'` for the following packages:
-- `libqmi`
-- `pam_mount`
-- `serf`
-- `subversion`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225977
-base-commit: 8939c1042dcd7a6191dd0b7e75e1869bc30f648a
+ pkgs/development/libraries/libqmi/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 05a44980f83c..1a314563d4b8 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -22,7 +22,8 @@ stdenv.mkDerivation rec {
+   pname = "libqmi";
+   version = "1.32.2";
+ 
+-  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "dev" ]
++    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gobject-introspection
+     python3
++  ] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+@@ -68,6 +70,7 @@ stdenv.mkDerivation rec {
+     "-Dudevdir=${placeholder "out"}/lib/udev"
+     (lib.mesonBool "gtk_doc" (stdenv.buildPlatform == stdenv.hostPlatform))
+     (lib.mesonBool "introspection" (stdenv.buildPlatform == stdenv.hostPlatform))
++    (lib.mesonBool "man" (stdenv.buildPlatform == stdenv.hostPlatform))
+   ];
+ 
+   doCheck = true;
