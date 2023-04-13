@@ -1,31 +1,25 @@
-From: "maralorn" <mail@maralorn.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] haskellPackages: Remove trailing whitespace
-Date: Thu, 13 Apr 2023 10:20:52 +0000
-Message-ID: <226000.patch.f7eee9453835@nixpkgs.nixlore.dev>
-In-Reply-To: <226000@nixpkgs.nixlore.dev>
-References: <226000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] canonicaljson: 1.6.5 -> 2.0.0, matrix-synapse: 1.80.0 -> 1.81.0
+Date: Thu, 13 Apr 2023 10:20:53 +0000
+Message-ID: <225763.c1506718610@nixpkgs.nixlore.dev>
+In-Reply-To: <225763@nixpkgs.nixlore.dev>
+References: <225763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226000/commits/f7eee9453835e5effc4fb02a31a2b89b677198e3
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225763#issuecomment-1506718610
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 180fd5f4f40a..1c220525ef7c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1437,7 +1437,7 @@ self: super: {
-           sed -i 's/bytestring.*0.11/bytestring/' jsaddle-webkit2gtk.cabal
-         '';
-       }))
--    ]; 
-+    ];
- 
-   # 2022-03-16: lens bound can be loosened https://github.com/ghcjs/jsaddle-dom/issues/19
-   jsaddle-dom = overrideCabal (old: {
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-225763-to-release-22.11 origin/release-22.11
+cd .worktree/backport-225763-to-release-22.11
+git checkout -b backport-225763-to-release-22.11
+ancref=$(git merge-base 2dfbb7c8891da0429caa8c0d198570bd58d0f9be 1291a568f27da22c635c6316752bc747c594fe67)
+git cherry-pick -x $ancref..1291a568f27da22c635c6316752bc747c594fe67
+```
