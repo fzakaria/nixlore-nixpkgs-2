@@ -1,69 +1,38 @@
-From: "adrianord" <adrianord@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `cargo-watch` on `aarch64-darwin`
-Date: Thu, 13 Apr 2023 15:27:21 +0000
-Message-ID: <226031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectl-ktop: init at 0.3.5
+Date: Thu, 13 Apr 2023 15:28:00 +0000
+Message-ID: <226032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226031
-X-GitHub-Login: adrianord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226032
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. use `nixos-unstable`
-2. add `cargo-watch` to `home.packages`
-3. `darwin-rebuild build`
+###### Things done
 
-### Build log
-
-```
-building the system configuration...
-error: builder for '/nix/store/6yshhabmdrvwsd32kvbxs2byg1r02qlp-cargo-watch-8.4.0.drv' failed with exit code 101;
-       last 10 log lines:
-       > Validating consistency between /private/tmp/nix-build-cargo-watch-8.4.0.drv-0/source/Cargo.lock and /private/tmp/nix-build-cargo-watch-8.4.0.drv-0/cargo-watch-8.4.0-vendor.tar.gz/Cargo.lock
-       > Finished cargoSetupPostPatchHook
-       > updateAutotoolsGnuConfigScriptsPhase
-       > configuring
-       > building
-       > Executing cargoBuildHook
-       > ++ env CC_aarch64-apple-darwin=/nix/store/1mq693ljrcnrdzmkfiywbzxk9pz2c3m8-clang-wrapper-11.1.0/bin/cc CXX_aarch64-apple-darwin=/nix/store/1mq693ljrcnrdzmkfiywbzxk9pz2c3m8-clang-wrapper-11.1.0/bin/c++ CC_aarch64-apple-darwin=/nix/store/1mq693ljrcnrdzmkfiywbzxk9pz2c3m8-clang-wrapper-11.1.0/bin/cc CXX_aarch64-apple-darwin=/nix/store/1mq693ljrcnrdzmkfiywbzxk9pz2c3m8-clang-wrapper-11.1.0/bin/c++ cargo build -j 8 --target aarch64-apple-darwin --frozen --release
-       > error: no such command: `auditable`
-       >
-       >        View all installed commands with `cargo --list`
-       For full logs, run 'nix log /nix/store/6yshhabmdrvwsd32kvbxs2byg1r02qlp-cargo-watch-8.4.0.drv'.
-error: 1 dependencies of derivation '/nix/store/8hxr13qbpy6dagahifnskq17dbyqd3m9-home-manager-applications.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/frh68ynkqfyqs7fk0ik0hd8z70vpjb2g-home-manager-fonts.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/yas4gz1mq0kw90j7h5zas06wyasfwrm5-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mv00f4phj5rv37ygiasjc5ylp3bxlg6r-home-manager-generation.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/0d6mq62bj7n4rl39yv294h50hf3qcpaf-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/drzb9vycbz748ykgbrn6pgr8psqv5zrx-activation-aordonez.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nrmh97rcjbf3sk0y7dfnplpiasd8gx31-darwin-system-23.05.20230412.fe2ecaf+darwin4.0259125.drv' failed to build
-```
-
-### Notify maintainers
-
-@xrelkd 
-@ivan 
-@tjni (Fixed the build last time it broke, ty)
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.4.0, macOS 13.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixpkgs"`
- - channels(aordonez): `"darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226031
+GitHub: https://github.com/NixOS/nixpkgs/pull/226032
+base-commit: 372e0f8efc5ee4d73ab7197c0312e7ee9d13d997
