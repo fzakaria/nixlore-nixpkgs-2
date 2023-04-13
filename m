@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pikepdf: 7.1.2 -> 7.2.0
-Date: Thu, 13 Apr 2023 20:55:14 +0000
-Message-ID: <226079.patch.a8c3ee36620c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.ocrmypdf: 14.0.4 -> 14.1.0
+Date: Thu, 13 Apr 2023 20:55:15 +0000
+Message-ID: <226079.patch.fc9ebeae7cb4@nixpkgs.nixlore.dev>
 In-Reply-To: <226079@nixpkgs.nixlore.dev>
 References: <226079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226079/commits/a8c3ee36620c08c79bbe90f074cd30a3198870f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226079/commits/fc9ebeae7cb4bbf9864694a5137170dbe1988ddf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v7.1.2...v7.2.0
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v14.0.4...v14.1.0
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v7.2.0/docs/releasenotes/version7.rst
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v14.1.0/docs/release_notes.rst
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 0ba80b1dc47c..5c2fd2314659 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 92d906407ce1..c6be1be6b3c3 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -29,7 +29,7 @@
  
  buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "7.1.2";
-+  version = "7.2.0";
-   format = "pyproject";
+   pname = "ocrmypdf";
+-  version = "14.0.4";
++  version = "14.1.0";
  
    disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
+ 
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
      postFetch = ''
        rm "$out/.git_archival.txt"
      '';
--    hash = "sha256-Lm05lqqZM1zucdIDgSnYsCcfo7wCDLcY02vv7CyHTGo=";
-+    hash = "sha256-acGIhIWC1nUQiN0iwb1kLKxz+ytIqYIW4VXF45Tx50g=";
+-    hash = "sha256-SLWpMkXq5DlmVgDfRAHtYfEUAVpVKgtnJKO2ffyH5cU=";
++    hash = "sha256-Jyx9FPXNjcA04s+l2wY/LVX83RqExt78/EAHsL1VNMU=";
    };
  
-   patches = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
