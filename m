@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Thu, 13 Apr 2023 18:03:39 +0000
-Message-ID: <225401.rc1165867222@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1163369287@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1163369287@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 18:09:28 +0000
+Message-ID: <225401.rc1165872633@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1163680090@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1163680090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1165867222
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1165872633
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
-> @@ -0,0 +1,106 @@
+> @@ -0,0 +1,102 @@
 > [...]
+> +        writeTextDir "/config.json" (builtins.toJSON content);
+> +    in ''
+> +      runHook preBuild
 > +
-> +      mkdir -p $out
-> +      cp -ar ${vendorDir} $out/
+> +      COMPOSER_HOME=${composerHome} \
+> +      COMPOSER_VENDOR_DIR=${vendorDir} \
 > +
-> +      runHook postInstall
-> +    '';
-> +
-> +    outputHashMode = "recursive";
+> +      if [ ! -f "${src}/composer.lock" ] && [ ! -z "${composerLock}" ] && [ -f "${composerLock}" ]
 
-The second install should be in the non-FOD.
+oooh I see. Will do the change.
