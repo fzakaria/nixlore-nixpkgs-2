@@ -1,15 +1,15 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing Nux
-Date: Thu, 13 Apr 2023 10:44:30 +0000
-Message-ID: <225591.closed.1681382670@nixpkgs.nixlore.dev>
-In-Reply-To: <225591@nixpkgs.nixlore.dev>
-References: <225591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] canonicaljson: 1.6.5 -> 2.0.0, matrix-synapse: 1.80.0 -> 1.81.0
+Date: Thu, 13 Apr 2023 10:46:19 +0000
+Message-ID: <225763.c1506748446@nixpkgs.nixlore.dev>
+In-Reply-To: <225763@nixpkgs.nixlore.dev>
+References: <225763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225591
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225763#issuecomment-1506748446
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Taking care of this...
