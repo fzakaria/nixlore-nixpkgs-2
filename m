@@ -1,26 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "cbergqvist" <cbergqvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dec-decode: init at unstable-2022-12-24
-Date: Thu, 13 Apr 2023 13:53:57 +0000
-Message-ID: <224426.rc1165559131@nixpkgs.nixlore.dev>
-In-Reply-To: <224426.rc1165289945@nixpkgs.nixlore.dev>
-References: <224426@nixpkgs.nixlore.dev> <224426.rc1165289945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid deprecated GNOME Bugzilla server
+Date: Thu, 13 Apr 2023 18:30:26 +0000
+Message-ID: <224329.c1507439007@nixpkgs.nixlore.dev>
+In-Reply-To: <224329@nixpkgs.nixlore.dev>
+References: <224329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224426#discussion_r1165559131
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224329#issuecomment-1507439007
+X-GitHub-Login: cbergqvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dec-decode/default.nix b/pkgs/development/tools/dec-decode/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "dec-decode";
-> +  version = "unstable-2023-04-03";
-
-included in forced push. thank you!
+Oops, refreshed the branch using GitHub but realized it was creating an extra merge-commit, so force-pushed a rebased version instead. No manual changes to the commits.
