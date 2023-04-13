@@ -1,17 +1,41 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
-Date: Thu, 13 Apr 2023 01:27:29 +0000
-Message-ID: <225661.c1506183894@nixpkgs.nixlore.dev>
-In-Reply-To: <225661@nixpkgs.nixlore.dev>
-References: <225661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.jupyter-server-fileid: 0.8.0 -> 0.9.0
+Date: Thu, 13 Apr 2023 01:36:52 +0000
+Message-ID: <225957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#issuecomment-1506183894
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225957
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela I think we can merge this now then!
+###### Description of changes
+Diff: https://github.com/jupyter-server/jupyter_server_fileid/compare/refs/tags/v0.8.0...v0.9.0
 
-_By the way, I don't know if you noticed (it's been mostly discussed on matrix), but we've been maintaining tickets at https://github.com/orgs/NixOS/projects/27/views/1 (thanks @ConnorBaker for the idea)_
+Changelog: https://github.com/jupyter-server/jupyter_server_fileid/blob/refs/tags/v0.9.0/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/225957
+base-commit: 792a2a41cd4e3f65df0a5a91249d6e2fb0bcee7f
