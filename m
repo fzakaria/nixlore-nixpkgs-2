@@ -1,19 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
-Date: Thu, 13 Apr 2023 15:46:58 +0000
-Message-ID: <225938.c1507199612@nixpkgs.nixlore.dev>
-In-Reply-To: <225938@nixpkgs.nixlore.dev>
-References: <225938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioswitcher: 3.2.2 -> 3.3.0
+Date: Thu, 13 Apr 2023 15:47:48 +0000
+Message-ID: <225982.c1507200665@nixpkgs.nixlore.dev>
+In-Reply-To: <225982@nixpkgs.nixlore.dev>
+References: <225982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938#issuecomment-1507199612
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225982#issuecomment-1507200665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no I think the assumption is good, I thought you were worried that having this in `cargoSetupHook` will allow all lints even when not compiling
+Result of `nixpkgs-review pr 225982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, I was just talking about the commit message, hence the quotes.
+  5 packages built:
 
-cc @alyssais for the TOML stuff -- should we be setting this somewhere else?
+- home-assistant-component-tests.switcher_kis
+- python310Packages.aioswitcher
+- python310Packages.aioswitcher.dist
+- python311Packages.aioswitcher
+- python311Packages.aioswitcher.dist
