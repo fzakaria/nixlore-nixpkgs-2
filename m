@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Thu, 13 Apr 2023 08:36:33 +0000
-Message-ID: <197547.rc1165196349@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 08:38:58 +0000
+Message-ID: <197547.rc1165199421@nixpkgs.nixlore.dev>
 In-Reply-To: <197547.patch.eab660d91e5d@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev> <197547.patch.eab660d91e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1165196349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1165199421
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,69 @@
 > [...]
 > +
-> +A list of strings representing the location at or below which all options are evaluated. This is used by `types.submodule` to improve error reporting and find the implicit `name` module argument.
+> +#### `config` {#module-system-lib-evalModules-return-value-config}
 > +
-> +### Return value {#module-system-lib-evalModules-return-value}
+> +The nested set of all option values.
 > +
-> +#### `options` {#module-system-lib-evalModules-return-value-options}
+> +#### `type` {#module-system-lib-evalModules-return-value-type}
 > +
-> +The nested set of all option declarations.
+> +A module system type representing the module set as a submodule, to be extended by configuration from the containing module set.
 
-```suggestion
-The nested attribute set of all option declarations.
-```
+I... don't really understand what that's supposed to mean. Can you provide an example or link to definitions of terms? There seem to be at least three different concepts at play:
+1. Types in the module system
+2. Submodules
+3. Extending one of these
