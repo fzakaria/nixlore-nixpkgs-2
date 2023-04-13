@@ -1,17 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Thu, 13 Apr 2023 06:10:02 +0000
-Message-ID: <225513.c1506401679@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrg2iso: compile on Darwin
+Date: Thu, 13 Apr 2023 07:15:53 +0000
+Message-ID: <225359.merged.1681370153@nixpkgs.nixlore.dev>
+In-Reply-To: <225359@nixpkgs.nixlore.dev>
+References: <225359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1506401679
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not off the top of my head @sbh69840. It would be great if you could figure out what's happening with multiprocessing on macOS.
-
-I will have a look at this, if this works we can support Darwin as well.
+Merged into master as 1c5f066f1217877aa057d084fb0d4abc9a590a49.
