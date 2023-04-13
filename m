@@ -1,24 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/default.nix: make the manual build on more than one core
-Date: Thu, 13 Apr 2023 16:21:07 +0000
-Message-ID: <225921.c1507247047@nixpkgs.nixlore.dev>
-In-Reply-To: <225921@nixpkgs.nixlore.dev>
-References: <225921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2023-04-11 -> 2023-04-13
+Date: Thu, 13 Apr 2023 16:22:25 +0000
+Message-ID: <226039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225921#issuecomment-1507247047
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226039
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't test
+###### Description of changes
+update to 2023-04-13
+commit tagged as 2023-04-13: https://gitlab.com/exploit-database/exploitdb/-/commit/551d56f6ca3fbeaa21c8fcfbea1aa45e00a6bf18
 
-(before and after this pr)
+###### Things done
 
-`nix build ".#htmlDocs.nixpkgsManual"`
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-nixpkgs-manual> cp -r doc-support/result/highlightjs/highlight.pack.js highlightjs/
-nixpkgs-manual> cp: cannot stat 'doc-support/result/highlightjs/highlight.pack.js': No such file or directory
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226039
+base-commit: 0fac11230d4caae20645fadce1ae09e15e6d5e96
