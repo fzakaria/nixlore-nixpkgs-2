@@ -1,30 +1,17 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] grafana-agent: add indeednotjames as maintainer
-Date: Thu, 13 Apr 2023 06:59:58 +0000
-Message-ID: <225973.patch.7275cfa79b37@nixpkgs.nixlore.dev>
-In-Reply-To: <225973@nixpkgs.nixlore.dev>
-References: <225973@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server provides its own GHC in a devshell
+Date: Thu, 13 Apr 2023 07:01:27 +0000
+Message-ID: <225895.c1506453195@nixpkgs.nixlore.dev>
+In-Reply-To: <225895@nixpkgs.nixlore.dev>
+References: <225895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225973/commits/7275cfa79b375d7d05346fece5953e650a5dc3fd
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225895#issuecomment-1506453195
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana-agent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Interesting. I believe this is a general property of our builder, one would have to look into that to figure out if and how it could be avoided.
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 3f52dec41ff2..ccd7aaa91124 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -56,6 +56,6 @@ buildGoModule rec {
-     description = "A lightweight subset of Prometheus and more, optimized for Grafana Cloud";
-     license = licenses.asl20;
-     homepage = "https://grafana.com/products/cloud";
--    maintainers = with maintainers; [ flokli ];
-+    maintainers = with maintainers; [ flokli indeednotjames ];
-   };
- }
+The recommended way to circumvent this problem is to install hls via the packages list of ghc with packages set. The toplevel hls package only has a very narrow use case.
