@@ -1,19 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kchibisov" <kchibisov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Alacritty does not include glibc in rpath
-Date: Thu, 13 Apr 2023 22:29:46 +0000
-Message-ID: <219213.c1507687170@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 22:37:09 +0000
+Message-ID: <219213.c1507691822@nixpkgs.nixlore.dev>
 In-Reply-To: <219213@nixpkgs.nixlore.dev>
 References: <219213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219213#issuecomment-1507687170
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219213#issuecomment-1507691822
+X-GitHub-Login: kchibisov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `--set-rpath` in alacritty.nix removes all default searching and break. Using `libglvnd` variables is not really a solution to it, given that `OpenGL` is not the only thing `dlopened` by alacritty, it also `dlopens` `libwayland` and `libX11`. Similar thing is done by other windowing libs, like `glfw` and `SDL`.
+But I think it's sort of expected given that you `purge` `rpath`, so you load from whatever you can find?
 
-I think `alacritty` derivation already passes `x11` and `wayland` to `--set-rpath`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/terminal-emulators/alacritty/default.nix#L34-L49 . My suggestion to use `GL*` variables (as a workaround on non-NixOS) was only for mesa drivers. `alacritty` should still embed needed `RPATH`s to make the rest of libraries work.
+I might be not experienced here, but if you `cross` alacritty for `aarch64-linux` to `x86_64-linux`, it won't ever find a `libc`, `libgcc_s.so`  and similar. The only way to make it find is to allow `patchElf` and then, on a `fixup` phase, do
+```
+postFixup = ''
+    patchelf --add-rpath "${libGL}/lib" $out/bin/alacritty
+  '';
+```
 
-Initial report claims `libc` and `libm` are loaded from the wrong location. I don't believe it's true.
+With all the libs alacritty wants. Be aware, it's `--add-rpath`, not `--set-rpath`, I don't even understand what is the motivation for `--set-rpath`, other derivation like `wezterm`(similar situation), are `adding` stuff, not `setting`.
+
+>Initial report claims libc and libm are loaded from the wrong location. I don't believe it's true.
+
+@blucoat  Could you `strace` alacritty in your setup? I think that should be enough to verify that, @trofi ?
