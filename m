@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioswitcher: 3.2.2 -> 3.3.0
-Date: Thu, 13 Apr 2023 13:51:31 +0000
-Message-ID: <225982.c1507001557@nixpkgs.nixlore.dev>
-In-Reply-To: <225982@nixpkgs.nixlore.dev>
-References: <225982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: Refactor to allow version override
+Date: Thu, 13 Apr 2023 13:52:04 +0000
+Message-ID: <225894.rc1165556574@nixpkgs.nixlore.dev>
+In-Reply-To: <225894.patch.5cd888159a20@nixpkgs.nixlore.dev>
+References: <225894@nixpkgs.nixlore.dev> <225894.patch.5cd888159a20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225982#issuecomment-1507001557
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225894#discussion_r1165556574
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+> @@ -25,51 +25,54 @@
+> [...]
+> +, objects-version ? "1.3.8"
+> +, objects-sha256 ? "sha256-7fKv2dSsWJ/YIneyVeuPMjdNI/kgJ7zkMoAgV/s240w="
+> +, openmsx-version ? "1.1.0"
+> +, openmsx-sha256 ? "sha256-SqTYJSst1tgVot/c4seuPQVoxnqWiM2Jb/pP3mHtkKs="
+> +, opensfx-version ? "1.0.2"
+> +, opensfx-sha256 ? "sha256-AMuCpq1Hszi2Vikto/cX9g81LwBDskaRMTLxNzU0/Gk="
+> +, title-sequences-version ? "0.4.0"
+> +, title-sequences-sha256 ? "sha256-anqCZkhYoaxPu3MYCYSsFFngOmPp2wnx2MGb0hj6W5U="
+
+This is not that nice, could we use srcs instead? Or do you have another idea how we could use override on the sources rather?
