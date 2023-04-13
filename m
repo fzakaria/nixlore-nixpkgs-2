@@ -1,32 +1,29 @@
-From: "Brian McKenna" <brian@brianmckenna.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dtrx: define postPatch instead of patchPhase
-Date: Thu, 13 Apr 2023 00:27:56 +0000
-Message-ID: <225953.patch.6c011046e48c@nixpkgs.nixlore.dev>
-In-Reply-To: <225953@nixpkgs.nixlore.dev>
-References: <225953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
+Date: Thu, 13 Apr 2023 00:28:59 +0000
+Message-ID: <225904.rc1164800254@nixpkgs.nixlore.dev>
+In-Reply-To: <225904.patch.68c60efed21c@nixpkgs.nixlore.dev>
+References: <225904@nixpkgs.nixlore.dev> <225904.patch.68c60efed21c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225953/commits/6c011046e48c11a212f2546cb0bad681326bf609
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1164800254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/compression/dtrx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/xtensor-python/default.nix b/pkgs/development/python-modules/xtensor-python/default.nix
+> @@ -10,26 +10,36 @@
+> [...]
+>    dontUseSetuptoolsBuild = true;
+>    dontUsePipInstall = true;
+>    dontUseSetuptoolsCheck = true;
+>  
+> -  nativeCheckInputs = [
+> -    gtest
+> -  ];
+> +  # NOTE: buildPythonPackage resets doCheck and ignores preCheck
 
-diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
-index 5506bc766c88..5a32db7c050e 100644
---- a/pkgs/tools/compression/dtrx/default.nix
-+++ b/pkgs/tools/compression/dtrx/default.nix
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication rec {
-   };
- 
-   # https://github.com/dtrx-py/dtrx/issues/45
--  patchPhase = ''
-+  postPatch = ''
-     sed -i "s/platform==unsupported/# platform==unsupported/" setup.cfg
-   '';
- 
+```suggestion
+  # NOTE: buildPythonPackage overwrites installCheckPhase
+```
