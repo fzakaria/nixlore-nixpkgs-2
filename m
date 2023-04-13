@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.25.0 -> 1.25.4
-Date: Thu, 13 Apr 2023 00:40:00 +0000
-Message-ID: <225247.rc1164806035@nixpkgs.nixlore.dev>
-In-Reply-To: <225247.patch.36bd410b8f90@nixpkgs.nixlore.dev>
-References: <225247@nixpkgs.nixlore.dev> <225247.patch.36bd410b8f90@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 00:40:14 +0000
+Message-ID: <225247.merged.1681346414@nixpkgs.nixlore.dev>
+In-Reply-To: <225247@nixpkgs.nixlore.dev>
+References: <225247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225247#discussion_r1164806035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
-> @@ -89,6 +89,11 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
->        -E -e 's/(this\._pipePath=[a-zA-Z0-9_]+\.join\()([a-zA-Z0-9_]+\.getExtensionPath\(\)[^,]*,)/\1require("os").tmpdir(), "'"$ext_unique_id"'"\+/g' \
->        "$PWD/dist/extension.js"
->  
-> +    # Fix reference to uname
-> +    sed -i \
-> +      -E -e 's_uname -m_${coreutils}/bin/uname -m_g' \
-> +      "$PWD/dist/extension.js"
-
-```suggestion
-      dist/extension.js
-```
-This would be the same
+Merged into master as aba0cdaf607c3416906bb0ccbf20df55c2fcb3e0.
