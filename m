@@ -1,42 +1,58 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastly: 8.2.1 -> 8.2.4
-Date: Thu, 13 Apr 2023 21:39:20 +0000
-Message-ID: <226085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastly: 8.2.1 -> 8.2.4
+Date: Thu, 13 Apr 2023 21:39:21 +0000
+Message-ID: <226085.patch.a9dc0f01a5bb@nixpkgs.nixlore.dev>
+In-Reply-To: <226085@nixpkgs.nixlore.dev>
+References: <226085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226085/commits/a9dc0f01a5bb499650a54e4f9e24d7e787275de0
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/225862 due to the update of cli-config
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-/cc @shyim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226085
-base-commit: 6c4023fb1ad258c53c2b82a068aa4197542cd0c4
+ pkgs/misc/fastly/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index 9a94849082c1..926bf4514510 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "8.2.1";
++  version = "8.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-QJNXmSM8xIw8gN3rB1mGT7GRf1nx0Y0Z+8yf0gjddBo=";
++    hash = "sha256-31lXYqve1vYRwfNJWT1auWti8vHUqsqEtMr2dgPokLU=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     "cmd/fastly"
+   ];
+ 
+-  vendorHash = "sha256-lNb/RPL+MM2NeAVzGWfkrYJz+z8Lb9jPRmQP9Ht5Meo=";
++  vendorHash = "sha256-FxG9AQNVBS2T43VB5u8GG2GgGwjf2pGLH9jsBMOK2Fw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -52,8 +52,8 @@ buildGoModule rec {
+   ];
+   preBuild = let
+     cliConfigToml = fetchurl {
+-      url = "https://web.archive.org/web/20230308181550/https://developer.fastly.com/api/internal/cli-config";
+-      hash = "sha256-Y2KBTiUQlugKjfhOY+8W7/IUSjgeRVc2NgmL+nhb6aQ=";
++      url = "https://web.archive.org/web/20230412222811/https://developer.fastly.com/api/internal/cli-config";
++      hash = "sha256-NACjeBGOvBL6kUBZtSx4ChZgn7V69f4K2yyDCwTZsbU=";
+     };
+   in ''
+     cp ${cliConfigToml} ./pkg/config/config.toml
