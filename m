@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: init at 12.0.4
-Date: Thu, 13 Apr 2023 00:38:26 +0000
-Message-ID: <225322.rc1164805165@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 00:38:46 +0000
+Message-ID: <225322.rc1164805285@nixpkgs.nixlore.dev>
 In-Reply-To: <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
 References: <225322@nixpkgs.nixlore.dev> <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#discussion_r1164805165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#discussion_r1164805285
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
 > @@ -0,0 +1,224 @@
-> [...]
-> +, libXext
-> +, libXrender
-> +, libXt
-> +, libXtst
-> +, pango
-> +
-> +, libnotifySupport ? stdenv.isLinux
-> +, libnotify ? libnotifySupport
+> +{ lib, stdenv
 
-This looks duplicated
+```suggestion
+{ lib
+, stdenv
+```
+This is only an artefact of a tree wife change
