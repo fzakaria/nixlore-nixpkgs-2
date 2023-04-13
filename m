@@ -1,15 +1,15 @@
-From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
+From: "htngr" <htngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Quickgui
-Date: Wed, 12 Apr 2023 17:43:20 +0000
-Message-ID: <214489.closed.1681321400@nixpkgs.nixlore.dev>
-In-Reply-To: <214489@nixpkgs.nixlore.dev>
-References: <214489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefem: init at unstable-2023-02-27
+Date: Thu, 13 Apr 2023 07:50:37 +0000
+Message-ID: <214155.c1506510049@nixpkgs.nixlore.dev>
+In-Reply-To: <214155@nixpkgs.nixlore.dev>
+References: <214155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214489
-X-GitHub-Login: saikatdas0790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#issuecomment-1506510049
+X-GitHub-Login: htngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Until this is merged freefem is available in the NUR at `nur.repos.jj.freefem`
