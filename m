@@ -1,38 +1,81 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmk: 1.1.1 -> 1.1.2
-Date: Thu, 13 Apr 2023 09:47:51 +0000
-Message-ID: <225997.patch.4c09e1ce7f62@nixpkgs.nixlore.dev>
-In-Reply-To: <225997@nixpkgs.nixlore.dev>
-References: <225997@nixpkgs.nixlore.dev>
+Subject: Re: `upgrading 'solaar-1.1.5' to 'solaar-1.1.8'` breaks user profile `error: this derivation has bad 'meta.outputsToInstall' `
+Date: Thu, 13 Apr 2023 09:55:03 +0000
+Message-ID: <225900.c1506682681@nixpkgs.nixlore.dev>
+In-Reply-To: <225900@nixpkgs.nixlore.dev>
+References: <225900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225997/commits/4c09e1ce7f62bb37eb2c0b8e3797383abc47bcd0
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225900#issuecomment-1506682681
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
----
- pkgs/tools/misc/qmk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+What I did is iterate trough all my packages with:
+```bash
+for package in $(nix-env -q  | sed -nE "s/(.*)-([0-9].*)/\1/p"); do
+    echo "Testing $package ..."
+    nix-env -u "$package"
+    if [[ $? != 0 ]]; then
+        echo "$package is broken"
+    fi
+done
+```
+![image](https://user-images.githubusercontent.com/204514/231722528-8b721100-01c5-4640-829f-b1b731ebad5b.png)
 
-diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-index 2c5403d4a144..6c87609e5e2a 100644
---- a/pkgs/tools/misc/qmk/default.nix
-+++ b/pkgs/tools/misc/qmk/default.nix
-@@ -11,12 +11,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "qmk";
--  version = "1.1.1";
-+  version = "1.1.2";
-   format = "pyproject";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    hash = "sha256-3QKOCevNYfi9+MuCkp36/A4AfZelo4A7RYGbRkF3Mmk=";
-+    hash = "sha256-+HH4jxoMoxujGgCdcWQX5GvFOKT4347eaoAckHbCKZg=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+I have reverted to a working profile `255` and isolated the problem:
+```console
+brodul:scripts/ $ nix-env -u sops                                                                                                                                                
+these 10 paths will be fetched (10.76 MiB download, 57.41 MiB unpacked):
+  /nix/store/66hc282zl28zfr8727i681vz23bqwp16-coreutils-8.31
+  /nix/store/ainx5scr4w8j3kys185pmlrci44yfgpj-acl-2.2.53
+  /nix/store/c27slxiaq4q2gbyzscph45p29b5v227c-ncurses-6.2
+  /nix/store/ci7lqy2gfjips0f8l24rdl0nvwmrzf1c-libxml2-2.9.10-py
+  /nix/store/dj8z763b819vavwl6pl0ns6cfdxfp700-readline-6.3p08
+  /nix/store/hin844q7qbzlml9fv9am4n9jrk702kmi-solaar-1.1.5-udev
+  /nix/store/l7qqqls96q6x7wgvii6p0chin5ni74yz-python-2.7.18
+  /nix/store/n0k4c4jm4ippmz462z5sr8xvzwvlk7fj-attr-2.4.48
+  /nix/store/q62slkpdgs7m70hywlpwd8i6lc9g1wr5-gdbm-1.18.1
+  /nix/store/ss938m64zp5xacp50hxi8g9vlh864b0b-db-5.3.28
+brodul:scripts/ $ nix-env -u poetry                                                                                                                                              
+these 10 paths will be fetched (10.76 MiB download, 57.41 MiB unpacked):
+  /nix/store/66hc282zl28zfr8727i681vz23bqwp16-coreutils-8.31
+  /nix/store/ainx5scr4w8j3kys185pmlrci44yfgpj-acl-2.2.53
+  /nix/store/c27slxiaq4q2gbyzscph45p29b5v227c-ncurses-6.2
+  /nix/store/ci7lqy2gfjips0f8l24rdl0nvwmrzf1c-libxml2-2.9.10-py
+  /nix/store/dj8z763b819vavwl6pl0ns6cfdxfp700-readline-6.3p08
+  /nix/store/hin844q7qbzlml9fv9am4n9jrk702kmi-solaar-1.1.5-udev
+  /nix/store/l7qqqls96q6x7wgvii6p0chin5ni74yz-python-2.7.18
+  /nix/store/n0k4c4jm4ippmz462z5sr8xvzwvlk7fj-attr-2.4.48
+  /nix/store/q62slkpdgs7m70hywlpwd8i6lc9g1wr5-gdbm-1.18.1
+  /nix/store/ss938m64zp5xacp50hxi8g9vlh864b0b-db-5.3.28
+brodul:scripts/ $ nix-env -u solaar                                                                                                                                              
+upgrading 'solaar-1.1.5' to 'solaar-1.1.8'
+these 9 paths will be fetched (10.76 MiB download, 57.41 MiB unpacked):
+  /nix/store/66hc282zl28zfr8727i681vz23bqwp16-coreutils-8.31
+  /nix/store/ainx5scr4w8j3kys185pmlrci44yfgpj-acl-2.2.53
+  /nix/store/c27slxiaq4q2gbyzscph45p29b5v227c-ncurses-6.2
+  /nix/store/ci7lqy2gfjips0f8l24rdl0nvwmrzf1c-libxml2-2.9.10-py
+  /nix/store/dj8z763b819vavwl6pl0ns6cfdxfp700-readline-6.3p08
+  /nix/store/l7qqqls96q6x7wgvii6p0chin5ni74yz-python-2.7.18
+  /nix/store/n0k4c4jm4ippmz462z5sr8xvzwvlk7fj-attr-2.4.48
+  /nix/store/q62slkpdgs7m70hywlpwd8i6lc9g1wr5-gdbm-1.18.1
+  /nix/store/ss938m64zp5xacp50hxi8g9vlh864b0b-db-5.3.28
+building '/nix/store/bjfjw1qskamqzd49rkybpb1y2hsjylbn-user-environment.drv'...
+brodul:scripts/ $ nix-env -u poetry                                                                                                                                              these 9 paths will be fetched (10.76 MiB download, 57.41 MiB unpacked):
+  /nix/store/66hc282zl28zfr8727i681vz23bqwp16-coreutils-8.31
+  /nix/store/ainx5scr4w8j3kys185pmlrci44yfgpj-acl-2.2.53
+  /nix/store/c27slxiaq4q2gbyzscph45p29b5v227c-ncurses-6.2
+  /nix/store/ci7lqy2gfjips0f8l24rdl0nvwmrzf1c-libxml2-2.9.10-py
+  /nix/store/dj8z763b819vavwl6pl0ns6cfdxfp700-readline-6.3p08
+  /nix/store/l7qqqls96q6x7wgvii6p0chin5ni74yz-python-2.7.18
+  /nix/store/n0k4c4jm4ippmz462z5sr8xvzwvlk7fj-attr-2.4.48
+  /nix/store/q62slkpdgs7m70hywlpwd8i6lc9g1wr5-gdbm-1.18.1
+  /nix/store/ss938m64zp5xacp50hxi8g9vlh864b0b-db-5.3.28
+error: this derivation has bad 'meta.outputsToInstall'
+```
+
+I would conclude that `upgrading 'solaar-1.1.5' to 'solaar-1.1.8'` breaks my users profile. 
+
+**UPDATE: I have updated issue description.**
