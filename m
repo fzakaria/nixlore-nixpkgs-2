@@ -1,23 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: init at 12.0.4
-Date: Thu, 13 Apr 2023 00:38:46 +0000
-Message-ID: <225322.rc1164805285@nixpkgs.nixlore.dev>
-In-Reply-To: <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
-References: <225322@nixpkgs.nixlore.dev> <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 1.25.0 -> 1.25.4
+Date: Thu, 13 Apr 2023 00:40:00 +0000
+Message-ID: <225247.rc1164806035@nixpkgs.nixlore.dev>
+In-Reply-To: <225247.patch.36bd410b8f90@nixpkgs.nixlore.dev>
+References: <225247@nixpkgs.nixlore.dev> <225247.patch.36bd410b8f90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#discussion_r1164805285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225247#discussion_r1164806035
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -0,0 +1,224 @@
-> +{ lib, stdenv
+> diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+> @@ -89,6 +89,11 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+>        -E -e 's/(this\._pipePath=[a-zA-Z0-9_]+\.join\()([a-zA-Z0-9_]+\.getExtensionPath\(\)[^,]*,)/\1require("os").tmpdir(), "'"$ext_unique_id"'"\+/g' \
+>        "$PWD/dist/extension.js"
+>  
+> +    # Fix reference to uname
+> +    sed -i \
+> +      -E -e 's_uname -m_${coreutils}/bin/uname -m_g' \
+> +      "$PWD/dist/extension.js"
 
 ```suggestion
-{ lib
-, stdenv
+      dist/extension.js
 ```
-This is only an artefact of a tree wife change
+This would be the same
