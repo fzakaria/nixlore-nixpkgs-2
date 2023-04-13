@@ -1,15 +1,17 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: upgrading 22.11 -> 23.05 removes everything from `/sys/class/backlight`
-Date: Thu, 13 Apr 2023 10:12:23 +0000
-Message-ID: <225902.closed.1681380743@nixpkgs.nixlore.dev>
-In-Reply-To: <225902@nixpkgs.nixlore.dev>
-References: <225902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.19.0 -> 1.19.1
+Date: Thu, 13 Apr 2023 10:12:47 +0000
+Message-ID: <225988.r1383097324@nixpkgs.nixlore.dev>
+In-Reply-To: <225988@nixpkgs.nixlore.dev>
+References: <225988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225902
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225988#pullrequestreview-1383097324
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
