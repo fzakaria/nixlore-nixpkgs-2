@@ -1,17 +1,20 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: 2.0-28 -> 2.0-32
-Date: Thu, 13 Apr 2023 15:56:55 +0000
-Message-ID: <225784.r1383749279@nixpkgs.nixlore.dev>
-In-Reply-To: <225784@nixpkgs.nixlore.dev>
-References: <225784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] juicefs: 1.0.3 -> 1.0.4
+Date: Thu, 13 Apr 2023 15:57:17 +0000
+Message-ID: <226035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225784#pullrequestreview-1383749279
-X-GitHub-Login: baduhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226035
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #225435.
 
-Reviewed-by: baduhai <baduhai@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226035
+base-commit: 180b462e8c347030c5f3c726f19859ae8afc0702
