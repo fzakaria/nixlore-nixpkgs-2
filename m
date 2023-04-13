@@ -1,40 +1,102 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangohud: use vendored vulkan-headers to fix build
-Date: Thu, 13 Apr 2023 08:35:33 +0000
-Message-ID: <225985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangohud: use vendored vulkan-headers to fix build
+Date: Thu, 13 Apr 2023 08:35:34 +0000
+Message-ID: <225985.patch.04be1e4a9f62@nixpkgs.nixlore.dev>
+In-Reply-To: <225985@nixpkgs.nixlore.dev>
+References: <225985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225985/commits/04be1e4a9f62c6a595d999e7793e2eea295b00a0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This isn't great but what can you do.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/225985
-base-commit: 73de7b0703e8a79ce13dd0ad0333fce0522ddc50
+ pkgs/tools/graphics/mangohud/default.nix | 25 ++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index 8bdf4938ed58..d4aaa79a7c76 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -13,7 +13,6 @@
+ , hwdata
+ , libX11
+ , mangohud32
+-, vulkan-headers
+ , appstream
+ , glslang
+ , makeWrapper
+@@ -22,7 +21,6 @@
+ , ninja
+ , pkg-config
+ , unzip
+-, vulkan-loader
+ , libXNVCtrl
+ , wayland
+ , glew
+@@ -69,6 +67,21 @@ let
+       sha256 = "sha256-PDjyddV5KxKGORECWUMp6YsXc3kks0T5gxKrCZKbdL4=";
+     };
+   };
++
++  # Derived from subprojects/vulkan-headers.wrap
++  vulkan-headers = rec {
++    version = "1.2.158";
++    src = fetchFromGitHub {
++      owner = "KhronosGroup";
++      repo = "Vulkan-Headers";
++      rev = "v${version}";
++      hash = "sha256-5uyk2nMwV1MjXoa3hK/WUeGLwpINJJEvY16kc5DEaks=";
++    };
++    patch = fetchurl {
++      url = "https://wrapdb.mesonbuild.com/v2/vulkan-headers_${version}-2/get_patch";
++      hash = "sha256-hgNYz15z9FjNHoj4w4EW0SOrQh1c4uQSnsOOrt2CDhc=";
++    };
++  };
+ in stdenv.mkDerivation rec {
+   pname = "mangohud";
+   version = "0.6.8";
+@@ -88,8 +101,11 @@ in stdenv.mkDerivation rec {
+     cd "$sourceRoot/subprojects"
+     cp -R --no-preserve=mode,ownership ${imgui.src} imgui-${imgui.version}
+     cp -R --no-preserve=mode,ownership ${spdlog.src} spdlog-${spdlog.version}
++    cp -R --no-preserve=mode,ownership ${vulkan-headers.src} Vulkan-Headers-${vulkan-headers.version}
+   )'';
+ 
++  env.NIX_CFLAGS_COMPILE = "-I${vulkan-headers.src}/include";
++
+   patches = [
+     # Hard code dependencies. Can't use makeWrapper since the Vulkan
+     # layer can be used without the mangohud executable by setting MANGOHUD=1.
+@@ -126,11 +142,10 @@ in stdenv.mkDerivation rec {
+     cd subprojects
+     unzip ${imgui.patch}
+     unzip ${spdlog.patch}
++    unzip ${vulkan-headers.patch}
+   )'';
+ 
+   mesonFlags = [
+-    "-Duse_system_vulkan=enabled"
+-    "-Dvulkan_datadir=${vulkan-headers}/share"
+     "-Dwith_wayland=enabled"
+   ] ++ lib.optionals gamescopeSupport [
+     "-Dmangoapp_layer=true"
+@@ -147,7 +162,6 @@ in stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     unzip
+-    vulkan-loader
+   ];
+ 
+   buildInputs = [
+@@ -159,7 +173,6 @@ in stdenv.mkDerivation rec {
+     glew
+     glfw
+     nlohmann_json
+-    vulkan-headers
+     xorg.libXrandr
+   ];
+ 
