@@ -1,39 +1,70 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.11] matrix-synapse: 1.80.0 -> 1.81.0, canonicaljson: 1.6.5 -> 2.0.0
-Date: Thu, 13 Apr 2023 10:59:37 +0000
-Message-ID: <226007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] canonicaljson: 1.6.5 -> 2.0.0
+Date: Thu, 13 Apr 2023 10:59:38 +0000
+Message-ID: <226007.patch.3b414345ea70@nixpkgs.nixlore.dev>
+In-Reply-To: <226007@nixpkgs.nixlore.dev>
+References: <226007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226007/commits/3b414345ea70473cee9f8f04fc3b552de271d6ea
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backports #225763, cc @sumnerevans
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+(cherry picked from commit 5da4f0f877bf4ad89d772435b4eac29c8c475d1a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226007
-base-commit: 2b1bba76a13ed39c7abc0a6e8f74f9e168cf3c7c
+ .../python-modules/canonicaljson/default.nix      | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
+index 3e88db6c915b..add996833205 100644
+--- a/pkgs/development/python-modules/canonicaljson/default.nix
++++ b/pkgs/development/python-modules/canonicaljson/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, frozendict
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
+@@ -10,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "canonicaljson";
+-  version = "1.6.4";
++  version = "2.0.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-bAmyEZUR8w6xEmz82XOhCCTiDxz9JQOc3j0SGN2cjY8=";
++    hash = "sha256-4v2u8df63F2ctZvT0NQbBk3dppeAmsQyXc7XIdEvET8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,20 +27,10 @@ buildPythonPackage rec {
+     simplejson
+   ];
+ 
+-  passthru.optional-dependencies = {
+-    frozendict = [
+-      frozendict
+-    ];
+-  };
+-
+   checkInputs = [
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    "test_frozen_dict"
+-  ];
+-
+   pythonImportsCheck = [
+     "canonicaljson"
+   ];
