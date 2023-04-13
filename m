@@ -1,40 +1,38 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <appleprincess@appleprincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exploitdb: 2023-04-11 -> 2023-04-13
-Date: Thu, 13 Apr 2023 16:22:25 +0000
-Message-ID: <226039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exploitdb: 2023-04-11 -> 2023-04-13
+Date: Thu, 13 Apr 2023 16:22:26 +0000
+Message-ID: <226039.patch.342e173470d7@nixpkgs.nixlore.dev>
+In-Reply-To: <226039@nixpkgs.nixlore.dev>
+References: <226039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226039/commits/342e173470d7e3624fd76f5cfa52e3516f642b33
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-update to 2023-04-13
-commit tagged as 2023-04-13: https://gitlab.com/exploit-database/exploitdb/-/commit/551d56f6ca3fbeaa21c8fcfbea1aa45e00a6bf18
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226039
-base-commit: 0fac11230d4caae20645fadce1ae09e15e6d5e96
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 232fd259e411..01abf3efa11d 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2023-04-11";
++  version = "2023-04-13";
+ 
+   src = fetchFromGitLab {
+     owner = "exploit-database";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-LGC8AK6e0zhl7jOTSirwv7ZSfVveqNRhM/+afcMmnHU=";
++    hash = "sha256-TjBU2yQNKS2AknCAAaBgyvRqKQ2N1tjBK1uyzchZoP4=";
+   };
+ 
+   nativeBuildInputs = [
