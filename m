@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Strum355" <Strum355@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtconnectivity: fix build on darwin
-Date: Thu, 13 Apr 2023 20:20:08 +0000
-Message-ID: <226067.c1507564751@nixpkgs.nixlore.dev>
-In-Reply-To: <226067@nixpkgs.nixlore.dev>
-References: <226067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: 1.2 -> 1.4
+Date: Thu, 13 Apr 2023 20:26:45 +0000
+Message-ID: <226071.c1507571577@nixpkgs.nixlore.dev>
+In-Reply-To: <226071@nixpkgs.nixlore.dev>
+References: <226071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226067#issuecomment-1507564751
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226071#issuecomment-1507571577
+X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qt6.qtconnectivity
+Closing as inlined in https://github.com/NixOS/nixpkgs/pull/226072
