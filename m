@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/default.nix: make the manual build on more than one core
-Date: Thu, 13 Apr 2023 19:40:29 +0000
-Message-ID: <225921.c1507517116@nixpkgs.nixlore.dev>
-In-Reply-To: <225921@nixpkgs.nixlore.dev>
-References: <225921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2023.3.0 -> 2023.4.0
+Date: Thu, 13 Apr 2023 19:42:26 +0000
+Message-ID: <225710.r1384101956@nixpkgs.nixlore.dev>
+In-Reply-To: <225710@nixpkgs.nixlore.dev>
+References: <225710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225921#issuecomment-1507517116
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225710#pullrequestreview-1384101956
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But yeah we should give the manual an entry in `pkgs/top-level/all-packages.nix`
+Approved.
 
-- https://github.com/NixOS/nixpkgs/pull/226064
+LGTM
+
+Reviewed-by: piperswe <piperswe@users.noreply.github.com>
