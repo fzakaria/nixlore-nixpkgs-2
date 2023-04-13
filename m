@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Thu, 13 Apr 2023 18:09:28 +0000
-Message-ID: <225401.rc1165872633@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 18:10:40 +0000
+Message-ID: <225401.rc1165873708@nixpkgs.nixlore.dev>
 In-Reply-To: <225401.rc1163680090@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev> <225401.rc1163680090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1165872633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1165873708
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      if [ ! -f "${src}/composer.lock" ] && [ ! -z "${composerLock}" ] && [ -f "${composerLock}" ]
 
-oooh I see. Will do the change.
+Done.
