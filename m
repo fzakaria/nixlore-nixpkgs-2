@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.10.3_=E2=86=92_2.10.4?=
-Date: Thu, 13 Apr 2023 10:22:56 +0000
-Message-ID: <225964.merged.1681381376@nixpkgs.nixlore.dev>
-In-Reply-To: <225964@nixpkgs.nixlore.dev>
-References: <225964@nixpkgs.nixlore.dev>
+Subject: Re: `upgrading 'solaar-1.1.5' to 'solaar-1.1.8'` breaks user profile `error: this derivation has bad 'meta.outputsToInstall' `
+Date: Thu, 13 Apr 2023 10:23:00 +0000
+Message-ID: <225900.c1506721202@nixpkgs.nixlore.dev>
+In-Reply-To: <225900@nixpkgs.nixlore.dev>
+References: <225900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225964
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225900#issuecomment-1506721202
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f459ff4c0ece04d663119beb8de0c18960e9b75e.
+Removing and installing also breaks my profile/
+![image](https://user-images.githubusercontent.com/204514/231730565-b828d31e-e506-40f6-9999-a615dd05c3f5.png)
