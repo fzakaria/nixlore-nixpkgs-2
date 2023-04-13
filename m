@@ -1,50 +1,114 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libde265: add patches for CVE-2023-27102 & CVE-2023-27103
-Date: Thu, 13 Apr 2023 23:29:59 +0000
-Message-ID: <226091.patch.99910f07fb67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libde265: add tests.test-corpus-decode
+Date: Thu, 13 Apr 2023 23:30:00 +0000
+Message-ID: <226091.patch.95e44ea66827@nixpkgs.nixlore.dev>
 In-Reply-To: <226091@nixpkgs.nixlore.dev>
 References: <226091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226091/commits/99910f07fb677c46823258eb38168409095f8910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226091/commits/95e44ea66827853dae277e6974e17842869d0288
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+based on libde265's own test files
 ---
- pkgs/development/libraries/libde265/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../libraries/libde265/default.nix            | 10 +++-
+ .../libraries/libde265/test-corpus-decode.nix | 48 +++++++++++++++++++
+ 2 files changed, 56 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/libde265/test-corpus-decode.nix
 
 diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index c24209e4ab6c..e75393fd919f 100644
+index e75393fd919f..c7a5a85ae6b6 100644
 --- a/pkgs/development/libraries/libde265/default.nix
 +++ b/pkgs/development/libraries/libde265/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
+@@ -5,6 +5,8 @@
  , autoreconfHook
  , pkg-config
  
-@@ -22,6 +23,19 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-0aRUh5h49fnjBjy42A5fWYHnhnQ4CFoeSIXZilZewW8=";
++, callPackage
++
+ # for passthru.tests
+ , imagemagick
+ , libheif
+@@ -12,7 +14,7 @@
+ , gst_all_1
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   version = "1.0.11";
+   pname = "libde265";
+ 
+@@ -43,6 +45,10 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     inherit imagemagick libheif imlib2Full;
+     inherit (gst_all_1) gst-plugins-bad;
++
++    test-corpus-decode = callPackage ./test-corpus-decode.nix {
++      libde265 = finalAttrs.finalPackage;
++    };
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-27102.patch";
-+      url = "https://github.com/strukturag/libde265/commit/0b1752abff97cb542941d317a0d18aa50cb199b1.patch";
-+      sha256 = "sha256-q0NKuk2r5RQT9MJpRO3CTPj6VqYRBnffs9yZ+GM+lNc=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-27103.patch";
-+      url = "https://github.com/strukturag/libde265/commit/d6bf73e765b7a23627bfd7a8645c143fd9097995.patch";
-+      sha256 = "sha256-vxciVzSuVCVDpdz+TKg2tMWp2ArubYji5GLaR9VP4F0=";
-+    })
-+  ];
+   meta = {
+@@ -52,4 +58,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ gebner ];
+   };
+-}
++})
+diff --git a/pkgs/development/libraries/libde265/test-corpus-decode.nix b/pkgs/development/libraries/libde265/test-corpus-decode.nix
+new file mode 100644
+index 000000000000..763c93e6a993
+--- /dev/null
++++ b/pkgs/development/libraries/libde265/test-corpus-decode.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libde265
++}:
 +
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   enableParallelBuilding = true;
++stdenv.mkDerivation {
++  pname = "libde265-test-corpus-decode";
++  version = "unstable-2020-02-19";
++
++  src = fetchFromGitHub {
++    owner = "strukturag";
++    repo = "libde265-data";
++    rev = "bdfdfdbe682f514c5185c270c74eac42731a7fa8";
++    sha256 = "sha256-fOgu7vMoyH30Zzbkfm4a6JVDZtYLO/0R2syC2Wux+Z8=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  doCheck = true;
++  nativeCheckInputs = [ libde265 ];
++  # based on invocations in https://github.com/strukturag/libde265/blob/0b1752abff97cb542941d317a0d18aa50cb199b1/scripts/ci-run.sh
++  checkPhase = ''
++    echo "Single-threaded:"
++    find . -name '*.bin' | while read f; do
++      echo "Decoding $f"
++      dec265 -q -c $f
++      dec265 -0 -q -c $f
++      dec265 -q --disable-deblocking --disable-sao $f
++    done
++    echo "Multi-threaded:"
++    find RandomAccess/ -name '*.bin' | while read f; do
++      echo "Decoding $f"
++      dec265 -t 4 -q -c $f
++      dec265 -t 4 -0 -q -c $f
++      dec265 -t 4 -q --disable-deblocking --disable-sao $f
++    done
++  '';
++  # a larger corpus of files can be found
++  # as an ubuntu package libde265-teststreams @
++  # https://launchpad.net/~strukturag/+archive/ubuntu/libde265/+packages
++  # but it is *much* larger
++
++  installPhase = ''
++    touch $out
++  '';
++}
