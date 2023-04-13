@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-redis: fix build and add pyopenssl
-Date: Tue, 11 Apr 2023 22:47:45 +0000
-Message-ID: <221974.merged.1681253265@nixpkgs.nixlore.dev>
-In-Reply-To: <221974@nixpkgs.nixlore.dev>
-References: <221974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dssp: 4.0.5 -> 4.2.2.1
+Date: Thu, 13 Apr 2023 08:04:38 +0000
+Message-ID: <221957.c1506528682@nixpkgs.nixlore.dev>
+In-Reply-To: <221957@nixpkgs.nixlore.dev>
+References: <221957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221957#issuecomment-1506528682
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b5572363b4e53e5c23f167f14a825156fd14e1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2072
