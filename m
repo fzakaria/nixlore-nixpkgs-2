@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [WIP] File set combinators
-Date: Thu, 13 Apr 2023 00:21:36 +0000
-Message-ID: <222981.r1382282463@nixpkgs.nixlore.dev>
-In-Reply-To: <222981@nixpkgs.nixlore.dev>
-References: <222981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hh-suite: init at 3.3.0
+Date: Thu, 13 Apr 2023 08:04:39 +0000
+Message-ID: <222660.c1506528705@nixpkgs.nixlore.dev>
+In-Reply-To: <222660@nixpkgs.nixlore.dev>
+References: <222660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#pullrequestreview-1382282463
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222660#issuecomment-1506528705
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already got some quick preliminary (generally positive) feedback by @roberth in PMs and meetings.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-To move this forward I decided to start writing documentation, even if it's not fully implemented, to get a sense of what the interface should look like. I'm creating comments to highlight some key parts of that interface, but it would be great to get some rough feedback on the other parts of the interface documentation too.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2072
