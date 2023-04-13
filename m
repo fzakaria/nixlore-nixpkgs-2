@@ -1,16 +1,20 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `upgrading 'solaar-1.1.5' to 'solaar-1.1.8'` breaks user profile `error: this derivation has bad 'meta.outputsToInstall' `
-Date: Thu, 13 Apr 2023 10:23:00 +0000
-Message-ID: <225900.c1506721202@nixpkgs.nixlore.dev>
-In-Reply-To: <225900@nixpkgs.nixlore.dev>
-References: <225900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_staging-22.11]_libxml2:_2.10.3_=E2=86=92_?= =?utf-8?q?2.10.4?=
+Date: Thu, 13 Apr 2023 10:23:34 +0000
+Message-ID: <226002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225900#issuecomment-1506721202
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226002
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing and installing also breaks my profile/
-![image](https://user-images.githubusercontent.com/204514/231730565-b828d31e-e506-40f6-9999-a615dd05c3f5.png)
+Bot-based backport to `staging-22.11`, triggered by a label in #225964.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226002
+base-commit: bd6dd726793d88a8562a167568bcf4d11b002498
