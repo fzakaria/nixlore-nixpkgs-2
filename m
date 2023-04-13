@@ -1,43 +1,29 @@
-From: "ajs124" <git@ajs124.de>
+From: "koenw" <koenw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-smartctl-exporter: fix evaluation after adding cfg.extraFlags
-Date: Thu, 13 Apr 2023 14:51:49 +0000
-Message-ID: <226026.patch.42d977458933@nixpkgs.nixlore.dev>
-In-Reply-To: <226026@nixpkgs.nixlore.dev>
-References: <226026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: Refactor to allow version override
+Date: Thu, 13 Apr 2023 14:58:26 +0000
+Message-ID: <225894.rc1165664564@nixpkgs.nixlore.dev>
+In-Reply-To: <225894.rc1165556574@nixpkgs.nixlore.dev>
+References: <225894@nixpkgs.nixlore.dev> <225894.rc1165556574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226026/commits/42d977458933c70d669a260af2f68d7e9985d214
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225894#discussion_r1165664564
+X-GitHub-Login: koenw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was done in 3c61665b7f5c8520706e445201b1a6509eb09997 but does not evaluate
-error: value is a string with context while a list was expected
----
- .../monitoring/prometheus/exporters/smartctl.nix     | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+> @@ -25,51 +25,54 @@
+> [...]
+> +, objects-version ? "1.3.8"
+> +, objects-sha256 ? "sha256-7fKv2dSsWJ/YIneyVeuPMjdNI/kgJ7zkMoAgV/s240w="
+> +, openmsx-version ? "1.1.0"
+> +, openmsx-sha256 ? "sha256-SqTYJSst1tgVot/c4seuPQVoxnqWiM2Jb/pP3mHtkKs="
+> +, opensfx-version ? "1.0.2"
+> +, opensfx-sha256 ? "sha256-AMuCpq1Hszi2Vikto/cX9g81LwBDskaRMTLxNzU0/Gk="
+> +, title-sequences-version ? "0.4.0"
+> +, title-sequences-sha256 ? "sha256-anqCZkhYoaxPu3MYCYSsFFngOmPp2wnx2MGb0hj6W5U="
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-index f80aeae9c6b7..50e1321a1e9c 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -4,12 +4,12 @@ with lib;
- 
- let
-   cfg = config.services.prometheus.exporters.smartctl;
--  args = concatStrings [
--    "--web.listen-address=\"${cfg.listenAddress}:${toString cfg.port}\" "
--    "--smartctl.path=\"${pkgs.smartmontools}/bin/smartctl\" "
--    "--smartctl.interval=\"${cfg.maxInterval}\" "
--    "${concatMapStringsSep " " (device: "--smartctl.device=${device}") cfg.devices}"
--  ] ++ cfg.extraFlags;
-+  args = lib.escapeShellArgs ([
-+    "--web.listen-address=${cfg.listenAddress}:${toString cfg.port}"
-+    "--smartctl.path=${pkgs.smartmontools}/bin/smartctl"
-+    "--smartctl.interval=${cfg.maxInterval}"
-+  ] ++ map (device: "--smartctl.device=${device}") cfg.devices
-+  ++ cfg.extraFlags);
- in {
-   port = 9633;
- 
+Hmm, I think I spoke to soon. The version numbers are used separately too, to check if the specified version of the dependency is correct; so using srcs here would still require separate version numbers unless we refactor that check too.
+
+What would be your preferred way of doing this?
