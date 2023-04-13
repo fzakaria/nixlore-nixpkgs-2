@@ -1,41 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skopeo: 1.11.2 -> 1.12.0
-Date: Thu, 13 Apr 2023 23:44:24 +0000
-Message-ID: <226092.patch.09eb5d27f4c2@nixpkgs.nixlore.dev>
-In-Reply-To: <226092@nixpkgs.nixlore.dev>
-References: <226092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 1.8.3 -> 1.8.4
+Date: Thu, 13 Apr 2023 23:44:25 +0000
+Message-ID: <226093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226092/commits/09eb5d27f4c20aa512f5b91b8fdd87972ca87825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226093
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containers/skopeo/compare/v1.11.2...v1.12.0
+Diff: https://github.com/containers/crun/compare/1.8.3...1.8.4
 
-Changelog: https://github.com/containers/skopeo/releases/tag/v1.12.0
+Changelog: https://github.com/containers/crun/releases/tag/1.8.4
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/skopeo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 357a236f782c..f2fbf6447326 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "skopeo";
--  version = "1.11.2";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "containers";
-     repo = "skopeo";
--    hash = "sha256-+FYq6Far8zFlIsaPtt/1mvfjMHb0gc4rat+M+aK+XW4=";
-+    hash = "sha256-a4uM2WjDhjz4zTiM2HWoDHQQ9aT38HV9GNUJAJmZR+w=";
-   };
- 
-   outputs = [ "out" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/226093
+base-commit: 94ffd78dc429da9a2a523cb456cecc73a9ebe759
