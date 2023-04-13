@@ -1,35 +1,24 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages: append $ORIGIN to runtime paths
-Date: Thu, 13 Apr 2023 16:14:22 +0000
-Message-ID: <226038.patch.97870fb60c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <226038@nixpkgs.nixlore.dev>
-References: <226038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/default.nix: make the manual build on more than one core
+Date: Thu, 13 Apr 2023 16:21:07 +0000
+Message-ID: <225921.c1507247047@nixpkgs.nixlore.dev>
+In-Reply-To: <225921@nixpkgs.nixlore.dev>
+References: <225921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226038/commits/97870fb60c2d045d8e92df3f5afd74d6ea0c2f5c
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225921#issuecomment-1507247047
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cudatoolkit/redist/build-cuda-redist-package.nix        | 6 ++++++
- 1 file changed, 6 insertions(+)
+Can't test
 
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-index a0242a91a03b..e750cca5973c 100644
---- a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-+++ b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-@@ -38,6 +38,12 @@ backendStdenv.mkDerivation {
-     stdenv.cc.cc.lib
-   ];
- 
-+  # Picked up by autoPatchelf
-+  # Needed e.g. for libnvrtc to locate (dlopen) libnvrtc-builtins
-+  appendRunpaths = [
-+    "$ORIGIN"
-+  ];
-+
-   dontBuild = true;
- 
-   # TODO: choose whether to install static/dynamic libs
+(before and after this pr)
+
+`nix build ".#htmlDocs.nixpkgsManual"`
+
+```
+nixpkgs-manual> cp -r doc-support/result/highlightjs/highlight.pack.js highlightjs/
+nixpkgs-manual> cp: cannot stat 'doc-support/result/highlightjs/highlight.pack.js': No such file or directory
+```
