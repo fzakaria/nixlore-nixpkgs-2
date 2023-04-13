@@ -1,35 +1,23 @@
-From: "Utkarsh Gupta" <utkarshgupta137@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add utkarshgupta137
-Date: Thu, 13 Apr 2023 18:22:25 +0000
-Message-ID: <226056.patch.1dbdadc26a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <226056@nixpkgs.nixlore.dev>
-References: <226056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Fix the function locations always pointing to master
+Date: Thu, 13 Apr 2023 18:37:26 +0000
+Message-ID: <226057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226056/commits/1dbdadc26a1eba87194cd88c3bbb38ce51969c90
-X-GitHub-Login: utkarshgupta137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Instead of revisions as they should. This is (most-likely) caused by a simple typo, because Hydra is where the revision should come from, but it doesn't set `.revision` as the attribute, but rather `.rev`! This comes from https://github.com/NixOS/hydra/blob/082495e34e094cae1eb49dbfc5648938e23c6355/src/script/hydra-eval-jobset#L300-L301
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2d1903458b40..fa904c626bab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15909,6 +15909,12 @@
-     githubId = 15697697;
-     name = "Kasper Gałkowski";
-   };
-+  utkarshgupta137 = {
-+    email = "utkarshgupta137@gmail.com";
-+    github = "utkarshgupta137";
-+    githubId = 5155100;
-+    name = "Utkarsh Gupta";
-+  };
-   uvnikita = {
-     email = "uv.nikita@gmail.com";
-     github = "uvNikita";
+Fixes https://github.com/NixOS/nixpkgs/issues/223404
+
+I can't actually verify this, but everything points to this being the problem, we'll have to check whether this worked when Hydra completes the next manual build.
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226057
+base-commit: 8eb3c6044a3f737c085ae7696c5a68f9c57c2d75
