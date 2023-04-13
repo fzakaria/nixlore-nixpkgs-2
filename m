@@ -1,73 +1,66 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ucg: cosmetical rewrite
-Date: Thu, 13 Apr 2023 03:21:35 +0000
-Message-ID: <225962.patch.00d4a29f4bae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ucg: 2019-02-25 -> 2022-09-03
+Date: Thu, 13 Apr 2023 03:21:36 +0000
+Message-ID: <225962.patch.d1e914430cad@nixpkgs.nixlore.dev>
 In-Reply-To: <225962@nixpkgs.nixlore.dev>
 References: <225962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225962/commits/00d4a29f4baeecb04d0b3ac673afab68a33ed20b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225962/commits/d1e914430cad0f6b4773b3e5c6399a191b21cb4b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ucg/default.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/tools/text/ucg/default.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix |  2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/text/ucg/default.nix b/pkgs/tools/text/ucg/default.nix
-index d19379477d6c..a509fc629742 100644
+index a509fc629742..b9fa7912b39d 100644
 --- a/pkgs/tools/text/ucg/default.nix
 +++ b/pkgs/tools/text/ucg/default.nix
-@@ -1,19 +1,20 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
--, pkg-config
- , autoreconfHook
-+, pkg-config
- , pcre
- }:
+@@ -8,15 +8,17 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "ucg";
--  version = "0.3.3+date=2019-02-25";
-+  version = "unstable-2019-02-25";
+-  version = "unstable-2019-02-25";
++  version = "unstable-2022-09-03";
  
    src = fetchFromGitHub {
      owner = "gvansickle";
--    repo = pname;
-+    repo = "ucg";
-     rev = "c3a67632f1e3f332bfb102f0db167f34a2e42da7";
--    sha256 = "sha256-/wU1PmI4ejlv7gZzZNasgROYXFiDiIxE9BFoCo6+G5Y=";
-+    hash = "sha256-/wU1PmI4ejlv7gZzZNasgROYXFiDiIxE9BFoCo6+G5Y=";
+     repo = "ucg";
+-    rev = "c3a67632f1e3f332bfb102f0db167f34a2e42da7";
+-    hash = "sha256-/wU1PmI4ejlv7gZzZNasgROYXFiDiIxE9BFoCo6+G5Y=";
++    rev = "cbb185e8adad6546b7e1c5e9ca59a81f98dca49f";
++    hash = "sha256-Osdyxp8DoEjcr2wQLCPqOQ2zQf/0JWYxaDpZB02ACWo=";
    };
  
++  outputs = [ "out" "man" ];
++
    nativeBuildInputs = [
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-     runHook postInstallCheck
+     autoreconfHook
+     pkg-config
+@@ -42,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
--  meta = with lib; {
-+  meta =  {
-     homepage = "https://github.com/gvansickle/ucg/";
+   meta =  {
+-    homepage = "https://github.com/gvansickle/ucg/";
++    homepage = "https://gvansickle.github.io/ucg/";
      description = "Grep-like tool for searching large bodies of source code";
      longDescription = ''
-@@ -49,10 +50,10 @@ stdenv.mkDerivation rec {
-       command-line compatible with Ack, to some extent with ag, and where
-       appropriate with grep. Search patterns are specified as PCRE regexes.
-     '';
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = with platforms; unix;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.unix;
-     broken = stdenv.isAarch64; # cpuid.h: no such file or directory
-   };
--}
-+})
- # TODO: report upstream
+       UniversalCodeGrep (ucg) is an extremely fast grep-like tool specialized
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c72b87290063..c4c9490a2209 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8074,7 +8074,7 @@ with pkgs;
+ 
+   robodoc = callPackage ../tools/text/robodoc { };
+ 
+-  ucg = callPackage ../tools/text/ucg { stdenv = gcc10StdenvCompat; };
++  ucg = callPackage ../tools/text/ucg { };
+ 
+   grive2 = callPackage ../tools/filesystems/grive2 { };
+ 
