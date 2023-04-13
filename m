@@ -1,28 +1,15 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ruby - gems are incompatible with other patch-level versions of ruby
-Date: Thu, 13 Apr 2023 15:48:35 +0000
-Message-ID: <225012.c1507201687@nixpkgs.nixlore.dev>
-In-Reply-To: <225012@nixpkgs.nixlore.dev>
-References: <225012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wv: set enableParallelBuilding=true
+Date: Thu, 13 Apr 2023 18:05:50 +0000
+Message-ID: <224932.c1507404155@nixpkgs.nixlore.dev>
+In-Reply-To: <224932@nixpkgs.nixlore.dev>
+References: <224932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225012#issuecomment-1507201687
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224932#issuecomment-1507404155
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been mitigating it by overriding GEM_HOME to include nix's derivation hash, so my gems get installed to, eg, 
-`~/.gem/ruby/ppaf93qzk1dx2zal81js8m91snfz48z8-ruby-3.1.4/` -
-
-```nix
-let gemHome = "$HOME/.gem/ruby/${builtins.baseNameOf ruby}"; in {
-
-# ...
-
-  shellHook = ''
-    export GEM_HOME="${gemHome}";
-    export GEM_PATH="${gemHome}";
-  '';
-}
-```
+27s -> 7s
