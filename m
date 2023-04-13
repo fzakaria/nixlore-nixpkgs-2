@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Thu, 13 Apr 2023 08:51:04 +0000
-Message-ID: <197547.r1382783284@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 21:32:21 +0000
+Message-ID: <197547.c1507636000@nixpkgs.nixlore.dev>
 In-Reply-To: <197547@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#pullrequestreview-1382783284
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#issuecomment-1507636000
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Docs could be slightly clarified, but overall a great addition of information that's direly missing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2023-04-13-documentation-team-meeting-notes-41/27264/1
