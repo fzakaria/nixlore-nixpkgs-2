@@ -1,30 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mautrix: 0.19.7 -> 0.19.9
-Date: Thu, 13 Apr 2023 13:30:00 +0000
-Message-ID: <225267.c1506968346@nixpkgs.nixlore.dev>
-In-Reply-To: <225267@nixpkgs.nixlore.dev>
-References: <225267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.11.0 -> 7.13.0
+Date: Thu, 13 Apr 2023 13:51:22 +0000
+Message-ID: <225205.c1507001074@nixpkgs.nixlore.dev>
+In-Reply-To: <225205@nixpkgs.nixlore.dev>
+References: <225205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225267#issuecomment-1506968346
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225205#issuecomment-1507001074
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  12 packages built:
-
-- mautrix-facebook
-- mautrix-facebook.dist
-- mautrix-googlechat
-- mautrix-googlechat.dist
-- mautrix-signal
-- mautrix-signal.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- python310Packages.mautrix (python310Packages.mautrix-appservice)
-- python310Packages.mautrix.dist (python310Packages.mautrix-appservice.dist)
-- python311Packages.mautrix (python311Packages.mautrix-appservice)
-- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2077
