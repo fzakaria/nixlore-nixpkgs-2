@@ -1,68 +1,39 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Apply suggestions from code review
-Date: Thu, 13 Apr 2023 10:48:05 +0000
-Message-ID: <226006.patch.f35c2b0b921b@nixpkgs.nixlore.dev>
-In-Reply-To: <226006@nixpkgs.nixlore.dev>
-References: <226006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [22.11] matrix-synapse: 1.80.0 -> 1.81.0, canonicaljson: 1.6.5 -> 2.0.0
+Date: Thu, 13 Apr 2023 10:59:37 +0000
+Message-ID: <226007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006/commits/f35c2b0b921bf53a51d1531df82dfb1690c2a50d
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226007
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/security/gnupg/22.nix | 6 +-----
- pkgs/tools/security/gnupg/24.nix | 6 +-----
- 2 files changed, 2 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 37887989c8fc..8a2cfeae06e5 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -7,10 +7,6 @@
- , guiSupport ? stdenv.isDarwin, pinentry
- }:
- 
--let
--  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
--in
--
- assert guiSupport -> enableMinimal == false;
- 
- stdenv.mkDerivation rec {
-@@ -53,7 +49,7 @@ stdenv.mkDerivation rec {
-     "--with-ksba-prefix=${libksba.dev}"
-     "--with-npth-prefix=${npth}"
-   ]
--  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
-+  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentry.binaryPath or "bin/pinentry"}"
-   ++ lib.optional stdenv.isDarwin "--disable-ccid-driver";
- 
-   postInstall = if enableMinimal
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 827a19c3340d..ee4e5d277b73 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -8,10 +8,6 @@
- , withTpm2Tss ? !stdenv.isDarwin && !enableMinimal, tpm2-tss
- }:
- 
--let
--  pinentryBinaryPath = pinentry.binaryPath or "bin/pinentry";
--in
--
- assert guiSupport -> enableMinimal == false;
- 
- stdenv.mkDerivation rec {
-@@ -54,7 +50,7 @@ stdenv.mkDerivation rec {
-     "--with-ksba-prefix=${libksba.dev}"
-     "--with-npth-prefix=${npth}"
-   ]
--  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentryBinaryPath}"
-+  ++ lib.optional guiSupport "--with-pinentry-pgm=${pinentry}/${pinentry.binaryPath or "bin/pinentry"}"
-   ++ lib.optional withTpm2Tss "--with-tss=intel"
-   ++ lib.optional stdenv.isDarwin "--disable-ccid-driver";
- 
+Backports #225763, cc @sumnerevans
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226007
+base-commit: 2b1bba76a13ed39c7abc0a6e8f74f9e168cf3c7c
