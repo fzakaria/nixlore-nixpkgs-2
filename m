@@ -1,23 +1,29 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.28.0 -> 0.30.1
-Date: Thu, 13 Apr 2023 15:33:15 +0000
-Message-ID: <226024.rc1165709797@nixpkgs.nixlore.dev>
-In-Reply-To: <226024.patch.944697a24d99@nixpkgs.nixlore.dev>
-References: <226024@nixpkgs.nixlore.dev> <226024.patch.944697a24d99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter.grammarToPlugin: init
+Date: Thu, 13 Apr 2023 15:42:55 +0000
+Message-ID: <225952.rc1165721841@nixpkgs.nixlore.dev>
+In-Reply-To: <225952.rc1165174852@nixpkgs.nixlore.dev>
+References: <225952@nixpkgs.nixlore.dev> <225952.rc1165174852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226024#discussion_r1165709797
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225952#discussion_r1165721841
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -2,13 +2,13 @@
->  
->  buildGoModule rec {
->    pname = "tektoncd-cli";
-> -  version = "0.28.0";
-> +  version = "0.31.1";
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -27,6 +27,25 @@ let
+> [...]
+> +        (lib.removePrefix "tree-sitter-")
+> +        (lib.replaceStrings [ "-" ] [ "_" ])
+> +      ];
+> +    in
+> +
+> +    runCommand "nvim-treesitter-${name}-grammar" { } ''
+> +      mkdir -p $out/parser
+> +      ln -s ${grammar}/parser $out/parser/${name}.so
 
-Well.. can't do anything correct today.. it's 0.30.1...
+I asked on the nvim-treesitter channel and they answered `.so` is a valid extension on darwin, which looks true:  
+https://stackoverflow.com/questions/2339679/what-are-the-differences-between-so-and-dylib-on-macos
+it doesn't use .so on windows though but we can ignore that platform I guess. Forget about this advice :)
