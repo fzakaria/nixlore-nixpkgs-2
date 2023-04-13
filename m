@@ -1,71 +1,137 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.lion-pytorch: init at 0.0.7
-Date: Thu, 13 Apr 2023 21:25:50 +0000
-Message-ID: <226082.patch.758f1e9b8334@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.bitsandbytes: init at 0.38.0
+Date: Thu, 13 Apr 2023 21:25:51 +0000
+Message-ID: <226082.patch.5f445d9dbddf@nixpkgs.nixlore.dev>
 In-Reply-To: <226082@nixpkgs.nixlore.dev>
 References: <226082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226082/commits/758f1e9b833426c3aaebc482fd21b549e0506fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226082/commits/5f445d9dbddf41be2f75297d292c25782faa1af1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lion-pytorch/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/lion-pytorch/default.nix
+ .../python-modules/bitsandbytes/default.nix   | 98 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 100 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitsandbytes/default.nix
 
-diff --git a/pkgs/development/python-modules/lion-pytorch/default.nix b/pkgs/development/python-modules/lion-pytorch/default.nix
+diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
 new file mode 100644
-index 000000000000..a5a554c1980b
+index 000000000000..d63b79a1e20b
 --- /dev/null
-+++ b/pkgs/development/python-modules/lion-pytorch/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/bitsandbytes/default.nix
+@@ -0,0 +1,98 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
++, python
++, pythonOlder
++, pytestCheckHook
++, setuptools
 +, torch
++, einops
++, lion-pytorch
++, scipy
++, symlinkJoin
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lion-pytorch";
-+  version = "0.0.7";
-+  format = "setuptools";
-+  disabled = pythonOlder "3.6";
++let
++  pname = "bitsandbytes";
++  version = "0.38.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "lucidrains";
-+    repo = "lion-pytorch";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-CSb0s3DKv/KpEmCkCR+Y8iwrLdCL9w9Pl6W46cPB420";
++  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
++  inherit (cudaPackages) backendStdenv cudaVersion;
++
++  # NOTE: torchvision doesn't use cudnn; torch does!
++  #   For this reason it is not included.
++  cuda-common-redist = with cudaPackages; [
++    cuda_cccl # <thrust/*>
++    libcublas # cublas_v2.h
++    libcurand
++    libcusolver # cusolverDn.h
++    libcusparse # cusparse.h
++  ];
++
++  cuda-native-redist = symlinkJoin {
++    name = "cuda-native-redist-${cudaVersion}";
++    paths = with cudaPackages; [
++      cuda_cudart # cuda_runtime.h cuda_runtime_api.h
++      cuda_nvcc
++    ] ++ cuda-common-redist;
 +  };
 +
-+  propagatedBuildInputs = [ torch ];
++  cuda-redist = symlinkJoin {
++    name = "cuda-redist-${cudaVersion}";
++    paths = cuda-common-redist;
++  };
 +
-+  pythonImportsCheck = [ "lion_pytorch" ];
-+  doCheck = false;  # no tests currently
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "TimDettmers";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-gGlbzTDvZNo4MhcYzLvWuB2ec7q+Qt5/LtTbJ0Rc+Kk=";
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile --replace "/usr/bin/g++" "g++" --replace "lib64" "lib"
++    substituteInPlace bitsandbytes/cuda_setup/main.py  \
++      --replace "binary_path = package_dir / binary_name"  \
++                "binary_path = Path('$out/${python.sitePackages}/${pname}')/binary_name"
++  '' + lib.optionalString torch.cudaSupport ''
++    substituteInPlace bitsandbytes/cuda_setup/main.py  \
++      --replace "/usr/local/cuda/lib64" "${cuda-native-redist}/lib"
++  '';
++
++  CUDA_HOME = "${cuda-native-redist}";
++
++  preBuild = if torch.cudaSupport then
++    with torch.cudaPackages;
++    let cudaVersion = lib.concatStrings (lib.splitVersion torch.cudaPackages.cudaMajorMinorVersion); in
++    ''make CUDA_VERSION=${cudaVersion} cuda${cudaMajorVersion}x''
++  else
++    ''make CUDA_VERSION=CPU cpuonly'';
++
++  nativeBuildInputs = [ setuptools ] ++ lib.optionals torch.cudaSupport [ cuda-native-redist ];
++  buildInputs = lib.optionals torch.cudaSupport [ cuda-redist ];
++
++  propagatedBuildInputs = [
++    torch
++  ];
++
++  doCheck = false;  # tests require CUDA and also GPU access
++  nativeCheckInputs = [ pytestCheckHook einops lion-pytorch scipy ];
++
++  pythonImportsCheck = [
++    "bitsandbytes"
++  ];
 +
 +  meta = with lib; {
-+    description = "Optimizer tuned by Google Brain using genetic algorithms";
-+    homepage = "https://github.com/lucidrains/lion-pytorch";
++    homepage = "https://github.com/TimDettmers/bitsandbytes";
++    description = "8-bit CUDA functions for PyTorch";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3911f78be3f3..0614168beae3 100644
+index 0614168beae3..7c6bed96b882 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5627,6 +5627,8 @@ self: super: with self; {
+@@ -1312,6 +1312,8 @@ self: super: with self; {
  
-   linuxfd = callPackage ../development/python-modules/linuxfd { };
+   bitmath = callPackage ../development/python-modules/bitmath { };
  
-+  lion-pytorch = callPackage ../development/python-modules/lion-pytorch { };
++  bitsandbytes = callPackage ../development/python-modules/bitsandbytes { };
 +
-   liquidctl = callPackage ../development/python-modules/liquidctl { };
+   bitstring = callPackage ../development/python-modules/bitstring { };
  
-   lirc = toPythonModule (pkgs.lirc.override {
+   bitstruct = callPackage ../development/python-modules/bitstruct { };
