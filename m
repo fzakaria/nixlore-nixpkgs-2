@@ -1,40 +1,75 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openssh: Drop deprecated locations
-Date: Thu, 13 Apr 2023 11:57:28 +0000
-Message-ID: <226010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openssh: Drop deprecated locations
+Date: Thu, 13 Apr 2023 11:57:29 +0000
+Message-ID: <226010.patch.98c3d190b2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <226010@nixpkgs.nixlore.dev>
+References: <226010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226010/commits/98c3d190b2bc732a211fb417a73b3cad7a33c83a
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog entry should give a good indication why I don't think this is necessary anymore.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The changelog entry should give a good indication why I don't think this
+is necessary anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226010
-base-commit: 331e2a1c1075d4c3f2660da9210ee54ba93d7bda
+ nixos/doc/manual/release-notes/rl-2305.section.md | 4 ++++
+ nixos/modules/programs/ssh.nix                    | 7 +++----
+ nixos/modules/services/networking/ssh/sshd.nix    | 2 +-
+ 3 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 8c8a81519659..0b274e3bb5c1 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -123,6 +123,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The `ssh` client tool now disables the `~C` escape sequence by default. This can be re-enabled by setting `EnableEscapeCommandline yes`
+ 
++- The `ssh` module does not read `/etc/ssh/ssh_known_hosts2` anymore since this location is [deprecated since 2001](https://marc.info/?l=openssh-unix-dev&m=100508718416162&w=2).
++
++- The openssh module does not read `~/.ssh/authorized_keys2` anymore since this location is [deprecated since 2001](https://marc.info/?l=openssh-unix-dev&m=100508718416162&w=2).
++
+ - `podman` now uses the `netavark` network stack. Users will need to delete all of their local containers, images, volumes, etc, by running `podman system reset --force` once before upgrading their systems.
+ 
+ - `git-bug` has been updated to at least version 0.8.0, which includes backwards incompatible changes. The `git-bug-migration` package can be used to upgrade existing repositories.
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+index 1ec698820a8b..7c85d1e7c3d5 100644
+--- a/nixos/modules/programs/ssh.nix
++++ b/nixos/modules/programs/ssh.nix
+@@ -26,7 +26,7 @@ let
+       + (if h.publicKey != null then h.publicKey else readFile h.publicKeyFile)
+     )) + "\n";
+ 
+-  knownHostsFiles = [ "/etc/ssh/ssh_known_hosts" "/etc/ssh/ssh_known_hosts2" ]
++  knownHostsFiles = [ "/etc/ssh/ssh_known_hosts" ]
+     ++ map pkgs.copyPathToStore cfg.knownHostsFiles;
+ 
+ in
+@@ -232,9 +232,8 @@ in
+         description = lib.mdDoc ''
+           Files containing SSH host keys to set as global known hosts.
+           `/etc/ssh/ssh_known_hosts` (which is
+-          generated by {option}`programs.ssh.knownHosts`) and
+-          `/etc/ssh/ssh_known_hosts2` are always
+-          included.
++          generated by {option}`programs.ssh.knownHosts`) is
++          always included.
+         '';
+         example = literalExpression ''
+           [
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 5f225682b777..4ec89be82b70 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -536,7 +536,7 @@ in
+     # https://github.com/NixOS/nixpkgs/pull/10155
+     # https://github.com/NixOS/nixpkgs/pull/41745
+     services.openssh.authorizedKeysFiles =
+-      [ "%h/.ssh/authorized_keys" "%h/.ssh/authorized_keys2" "/etc/ssh/authorized_keys.d/%u" ];
++      [ "%h/.ssh/authorized_keys" "/etc/ssh/authorized_keys.d/%u" ];
+ 
+     services.openssh.extraConfig = mkOrder 0
+       ''
