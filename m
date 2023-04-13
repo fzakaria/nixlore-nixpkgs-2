@@ -1,19 +1,36 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.enaml: add missing input
-Date: Thu, 13 Apr 2023 13:20:05 +0000
-Message-ID: <225972.r1383399174@nixpkgs.nixlore.dev>
-In-Reply-To: <225972@nixpkgs.nixlore.dev>
-References: <225972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gp-saml-gui: init at version 0.1
+Date: Thu, 13 Apr 2023 13:24:32 +0000
+Message-ID: <225888.rc1165518078@nixpkgs.nixlore.dev>
+In-Reply-To: <225888.patch.106fdb05d9d9@nixpkgs.nixlore.dev>
+References: <225888@nixpkgs.nixlore.dev> <225888.patch.106fdb05d9d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225972#pullrequestreview-1383399174
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888#discussion_r1165518078
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, fetchFromGitHub
+> +, buildPythonPackage
+> +, webkitgtk
+> +, wrapGAppsHook
+> +, gobject-introspection
+> +, requests
+> +, pygobject3
+> +, lib
 
-OK, tested it with #226017, seems :+1:
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+```suggestion
+{ lib
+, fetchFromGitHub
+, buildPythonPackage
+, webkitgtk
+, wrapGAppsHook
+, gobject-introspection
+, requests
+, pygobject3
+```
