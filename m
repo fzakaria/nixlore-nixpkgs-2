@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp-algebra-tactics 1.0.0 -> 1.1.1
-Date: Thu, 13 Apr 2023 12:22:13 +0000
-Message-ID: <226009.c1506871482@nixpkgs.nixlore.dev>
-In-Reply-To: <226009@nixpkgs.nixlore.dev>
-References: <226009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.17.5 -> 4.17.7, ldb: 2.6.1 -> 2.6.2
+Date: Thu, 13 Apr 2023 12:37:29 +0000
+Message-ID: <225806.r1383318296@nixpkgs.nixlore.dev>
+In-Reply-To: <225806@nixpkgs.nixlore.dev>
+References: <225806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226009#issuecomment-1506871482
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225806#pullrequestreview-1383318296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
