@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub: Explain how `device`/`devices`/"nodev" interact with `mirroredBoots` and which to use when
-Date: Wed, 22 Mar 2023 08:15:05 +0000
-Message-ID: <104641.c1479083016@nixpkgs.nixlore.dev>
-In-Reply-To: <104641@nixpkgs.nixlore.dev>
-References: <104641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
+Date: Thu, 13 Apr 2023 18:29:23 +0000
+Message-ID: <104915.c1507437760@nixpkgs.nixlore.dev>
+In-Reply-To: <104915@nixpkgs.nixlore.dev>
+References: <104915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104641#issuecomment-1479083016
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#issuecomment-1507437760
+X-GitHub-Login: utkarshgupta137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use this [Root on ZFS guide](https://openzfs.github.io/openzfs-docs/Getting%20Started/NixOS/Root%20on%20ZFS.html), it installs both GPT-BIOS and GPT-EFI with GRUB by default.
+I've raised a PR with a separate driver for Goodix 550a by Lenovo: https://github.com/NixOS/nixpkgs/pull/226056. Reviews appreciated.
