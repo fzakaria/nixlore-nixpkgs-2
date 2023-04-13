@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter.grammarToPlugin: init
-Date: Thu, 13 Apr 2023 08:36:20 +0000
-Message-ID: <225952.rc1165196106@nixpkgs.nixlore.dev>
-In-Reply-To: <225952.rc1165174852@nixpkgs.nixlore.dev>
-References: <225952@nixpkgs.nixlore.dev> <225952.rc1165174852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 10.3 -> 11
+Date: Thu, 13 Apr 2023 08:36:58 +0000
+Message-ID: <225803.merged.1681375018@nixpkgs.nixlore.dev>
+In-Reply-To: <225803@nixpkgs.nixlore.dev>
+References: <225803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225952#discussion_r1165196106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225803
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -27,6 +27,25 @@ let
-> [...]
-> +        (lib.removePrefix "tree-sitter-")
-> +        (lib.replaceStrings [ "-" ] [ "_" ])
-> +      ];
-> +    in
-> +
-> +    runCommand "nvim-treesitter-${name}-grammar" { } ''
-> +      mkdir -p $out/parser
-> +      ln -s ${grammar}/parser $out/parser/${name}.so
-
-as a suggestion 
-```suggestion
-      ln -s ${grammar}/parser $out/parser/${name}.${stdenv.hostPlatform.extensions.sharedLibrary}
-```
+Merged into master as fc861d3e06657c4a43c958333f8aaa812b359649.
