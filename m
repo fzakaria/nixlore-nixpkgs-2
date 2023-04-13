@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twm: init at 0.1.1
-Date: Thu, 13 Apr 2023 13:55:04 +0000
-Message-ID: <225980.c1507009448@nixpkgs.nixlore.dev>
-In-Reply-To: <225980@nixpkgs.nixlore.dev>
-References: <225980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop, element-web: 1.11.28 -> 1.11.29
+Date: Thu, 13 Apr 2023 13:55:05 +0000
+Message-ID: <225890.merged.1681394105@nixpkgs.nixlore.dev>
+In-Reply-To: <225890@nixpkgs.nixlore.dev>
+References: <225890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225980#issuecomment-1507009448
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- twm
+Merged into master as 2f34ced3ee54e067814daf93d22db900bbf8891c.
