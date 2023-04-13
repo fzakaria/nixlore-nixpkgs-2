@@ -1,42 +1,53 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt6: avoid building under /tmp on darwin
-Date: Thu, 13 Apr 2023 15:31:29 +0000
-Message-ID: <226033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] moveBuildTree: init
+Date: Thu, 13 Apr 2023 15:31:30 +0000
+Message-ID: <226033.patch.ddd8604a3bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <226033@nixpkgs.nixlore.dev>
+References: <226033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033/commits/ddd8604a3bd33c3a25f56d613d458c26a84d42d2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/224469#issuecomment-1496299746
-
-🤮
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226033
-base-commit: b9096bf89fa43d5d30f48b01b4536c3d5a7b563b
+ pkgs/build-support/setup-hooks/move-build-tree.sh | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix                   |  4 ++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/move-build-tree.sh
+
+diff --git a/pkgs/build-support/setup-hooks/move-build-tree.sh b/pkgs/build-support/setup-hooks/move-build-tree.sh
+new file mode 100644
+index 000000000000..2718070f3933
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/move-build-tree.sh
+@@ -0,0 +1,12 @@
++prePhases+=" moveBuildDir"
++
++moveBuildDir() {
++    mkdir -p $out/.build
++    cd $out/.build
++}
++
++postPhases+=" removeBuildDir"
++
++removeBuildDir() {
++    rm -rf $out/.build
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1373cef64c77..05e237d283b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1173,6 +1173,10 @@ with pkgs;
+     name = "keep-build-tree-hook";
+   } ../build-support/setup-hooks/keep-build-tree.sh;
+ 
++  moveBuildTree = makeSetupHook {
++    name = "move-build-tree-hook";
++  } ../build-support/setup-hooks/move-build-tree.sh;
++
+   enableGCOVInstrumentation = makeSetupHook {
+     name = "enable-gcov-instrumentation-hook";
+   } ../build-support/setup-hooks/enable-coverage-instrumentation.sh;
