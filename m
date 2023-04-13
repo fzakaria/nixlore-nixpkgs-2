@@ -1,50 +1,175 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Thu, 13 Apr 2023 10:48:01 +0000
-Message-ID: <226006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libgcrypt: 1.5.6 -> 1.8.10
+Date: Thu, 13 Apr 2023 10:48:02 +0000
+Message-ID: <226006.patch.6be78e28b446@nixpkgs.nixlore.dev>
+In-Reply-To: <226006@nixpkgs.nixlore.dev>
+References: <226006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006/commits/6be78e28b446703b80e83724b3cf14c44b9bbca7
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a follow-up PR on #215109, which was merged and reverted as the changes should be applied to `staging` instead of `master`.
-
-**In Brief:**
-
-* Add package to install GnuPG 2.2.41 and libgcrypt 1.8.10 both listed as the official Long Term Support (LTS) versions on the GnuPG project's [download page](https://www.gnupg.org/download/index.html)
-* Add `gnupg22` and `libgcrypt_1_8` package names
-* Make `gnupg22 ` depend on `libgcrypt_1_8 `
-
-ℹ️ Updating libgcrypt from 1.5.x to 1.8.x seemed okay to me as I did not quickly find any packages depending on it.
-
-Please further details please see #215109.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226006
-base-commit: 5557fcff78472f808ee254ee3470a85faf594612
+ pkgs/development/libraries/libgcrypt/1.5.nix | 53 --------------
+ pkgs/development/libraries/libgcrypt/1.8.nix | 75 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 3 files changed, 76 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libgcrypt/1.5.nix
+ create mode 100644 pkgs/development/libraries/libgcrypt/1.8.nix
+
+diff --git a/pkgs/development/libraries/libgcrypt/1.5.nix b/pkgs/development/libraries/libgcrypt/1.5.nix
+deleted file mode 100644
+index 918ed20efaaf..000000000000
+--- a/pkgs/development/libraries/libgcrypt/1.5.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib, stdenv, fetchpatch, fetchurl, libgpg-error, enableCapabilities ? false, libcap }:
+-
+-assert enableCapabilities -> stdenv.isLinux;
+-
+-stdenv.mkDerivation rec {
+-  pname = "libgcrypt";
+-  version = "1.5.6";
+-
+-  src = fetchurl {
+-    url = "mirror://gnupg/libgcrypt/libgcrypt-${version}.tar.bz2";
+-    sha256 = "0ydy7bgra5jbq9mxl5x031nif3m6y3balc6ndw2ngj11wnsjc61h";
+-  };
+-
+-  patches = lib.optionals stdenv.isDarwin [
+-    (fetchpatch {
+-      name = "fix-x86_64-apple-darwin.patch";
+-      sha256 = "138sfwl1avpy19320dbd63mskspc1khlc93j1f1zmylxx3w19csi";
+-      url = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=patch;h=71939faa7c54e7b4b28d115e748a85f134876a02";
+-    })
+-  ];
+-
+-  buildInputs =
+-    [ libgpg-error ]
+-    ++ lib.optional enableCapabilities libcap;
+-
+-  # Make sure libraries are correct for .pc and .la files
+-  # Also make sure includes are fixed for callers who don't use libgpgcrypt-config
+-  postInstall = ''
+-    sed -i 's,#include <gpg-error.h>,#include "${libgpg-error.dev}/include/gpg-error.h",g' $out/include/gcrypt.h
+-  '' + lib.optionalString enableCapabilities ''
+-    sed -i 's,\(-lcap\),-L${libcap.lib}/lib \1,' $out/lib/libgcrypt.la
+-  '';
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    homepage = "https://www.gnu.org/software/libgcrypt/";
+-    description = "General-pupose cryptographic library";
+-    license = licenses.lgpl2Plus;
+-    platforms = platforms.all;
+-    knownVulnerabilities = [
+-      "CVE-2014-3591"
+-      "CVE-2015-0837"
+-      "CVE-2015-7511"
+-      "CVE-2017-0379"
+-      "CVE-2017-7526"
+-      "CVE-2017-9526"
+-      "CVE-2018-0495"
+-      "CVE-2018-6829"
+-      "CVE-2018-12437"
+-    ];
+-  };
+-}
+diff --git a/pkgs/development/libraries/libgcrypt/1.8.nix b/pkgs/development/libraries/libgcrypt/1.8.nix
+new file mode 100644
+index 000000000000..cce79780f1cb
+--- /dev/null
++++ b/pkgs/development/libraries/libgcrypt/1.8.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchurl
++, libgpg-error
++, enableCapabilities ? false, libcap
++, buildPackages
++# for passthru.tests
++, gnupg
++, libotr
++, rsyslog
++}:
++
++assert enableCapabilities -> stdenv.isLinux;
++
++stdenv.mkDerivation rec {
++  pname = "libgcrypt";
++  version = "1.8.10";
++
++  src = fetchurl {
++    url = "mirror://gnupg/libgcrypt/libgcrypt-${version}.tar.bz2";
++    sha256 = "sha256-aJaRVQH5UeI9AtywRTRpwswiqk13oAH/c6JkfC0p590=";
++  };
++
++  outputs = [ "out" "dev" "info" ];
++  outputBin = "dev";
++
++  # The CPU Jitter random number generator must not be compiled with
++  # optimizations and the optimize -O0 pragma only works for gcc.
++  # The build enables -O2 by default for everything else.
++  hardeningDisable = lib.optional stdenv.cc.isClang "fortify";
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  buildInputs = [ libgpg-error ]
++    ++ lib.optional enableCapabilities libcap;
++
++  strictDeps = true;
++
++  configureFlags = [ "--with-libgpg-error-prefix=${libgpg-error.dev}" ]
++      ++ lib.optional (stdenv.hostPlatform.isMusl || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--disable-asm"; # for darwin see https://dev.gnupg.org/T5157
++
++  # Necessary to generate correct assembly when compiling for aarch32 on
++  # aarch64
++  configurePlatforms = [ "host" "build" ];
++
++  postConfigure = ''
++    sed -i configure \
++        -e 's/NOEXECSTACK_FLAGS=$/NOEXECSTACK_FLAGS="-Wa,--noexecstack"/'
++  '';
++
++  # Make sure libraries are correct for .pc and .la files
++  # Also make sure includes are fixed for callers who don't use libgpgcrypt-config
++  postFixup = ''
++    sed -i 's,#include <gpg-error.h>,#include "${libgpg-error.dev}/include/gpg-error.h",g' "$dev/include/gcrypt.h"
++  '' + lib.optionalString enableCapabilities ''
++    sed -i 's,\(-lcap\),-L${libcap.lib}/lib \1,' $out/lib/libgcrypt.la
++  '';
++
++  doCheck = true;
++
++  passthru.tests = {
++    inherit gnupg libotr rsyslog;
++  };
++
++  meta = with lib; {
++    homepage = "https://www.gnu.org/software/libgcrypt/";
++    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=blob;f=NEWS;hb=refs/tags/${pname}-${version}";
++    description = "General-purpose cryptographic library";
++    license = licenses.lgpl2Plus;
++    platforms = platforms.all;
++    knownVulnerabilities = [
++      "CVE-2018-12437" # CVE is about LibTomCrypt
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9013115d9530..6e59fa26be57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21519,7 +21519,7 @@ with pkgs;
+ 
+   libgcrypt = callPackage ../development/libraries/libgcrypt { };
+ 
+-  libgcrypt_1_5 = callPackage ../development/libraries/libgcrypt/1.5.nix { };
++  libgcrypt_1_8 = callPackage ../development/libraries/libgcrypt/1.8.nix { };
+ 
+   libgdiplus = callPackage ../development/libraries/libgdiplus {
+       inherit (darwin.apple_sdk.frameworks) Carbon;
