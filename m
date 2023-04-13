@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] thunderbird*: 102.* -> 102.10.0
-Date: Thu, 13 Apr 2023 01:23:22 +0000
-Message-ID: <225880.merged.1681349002@nixpkgs.nixlore.dev>
-In-Reply-To: <225880@nixpkgs.nixlore.dev>
-References: <225880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jax: fix libstdc++ mismatch when built with CUDA
+Date: Thu, 13 Apr 2023 01:27:29 +0000
+Message-ID: <225661.c1506183894@nixpkgs.nixlore.dev>
+In-Reply-To: <225661@nixpkgs.nixlore.dev>
+References: <225661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225880
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225661#issuecomment-1506183894
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 2b1bba76a13ed39c7abc0a6e8f74f9e168cf3c7c.
+@samuela I think we can merge this now then!
+
+_By the way, I don't know if you noticed (it's been mostly discussed on matrix), but we've been maintaining tickets at https://github.com/orgs/NixOS/projects/27/views/1 (thanks @ConnorBaker for the idea)_
