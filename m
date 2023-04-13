@@ -1,49 +1,51 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/44] python3Packages.uvloop: skip test
-Date: Thu, 13 Apr 2023 10:31:46 +0000
-Message-ID: <226003.patch.b097558993b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/44] libde265: add patches for CVE-2023-27102 & CVE-2023-27103
+Date: Thu, 13 Apr 2023 10:31:47 +0000
+Message-ID: <226003.patch.7d5aa64688f3@nixpkgs.nixlore.dev>
 In-Reply-To: <226003@nixpkgs.nixlore.dev>
 References: <226003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003/commits/b097558993b8f99954a36fc2e1b1c1254b0e8908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003/commits/7d5aa64688f3b4c8e8e9f6ad726e14e0bc51a5e6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the skipped test for darwin also fails on linux, so skip it there, too
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-(cherry picked from commit f27f1333b3e513c6170e17b3e1e526366182c841)
-Let's finish syncing test-disablement with nixpkgs master.
-We also had some error on linux, though it was transient:
-https://hydra.nixos.org/build/216095221#tabs-buildsteps
+(cherry picked from commit 99910f07fb677c4682325 from PR #226091)
 ---
- pkgs/development/python-modules/uvloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libde265/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index ea4737a5f084..8cb308ead50e 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -66,6 +66,9 @@ buildPythonPackage rec {
-     # Tries to run "env", but fails to find it
-     "--deselect=tests/test_process.py::Test_UV_Process::test_process_env_2"
-     "--deselect=tests/test_process.py::Test_AIO_Process::test_process_env_2"
-+    # AssertionError: b'' != b'out\n'
-+    "--deselect=tests/test_process.py::Test_UV_Process::test_process_streams_redirect"
-+    "--deselect=tests/test_process.py::Test_AIO_Process::test_process_streams_redirect"
-   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-     # Segmentation fault
-     "--deselect=tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-@@ -74,9 +77,6 @@ buildPythonPackage rec {
-     "--deselect=tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
-     # Segmentation fault
-     "--deselect=tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
--    # AssertionError: b'' != b'out\n'
--    "--deselect=tests/test_process.py::Test_UV_Process::test_process_streams_redirect"
--    "--deselect=tests/test_process.py::Test_AIO_Process::test_process_streams_redirect"
-   ];
+diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
+index c24209e4ab6c..e75393fd919f 100644
+--- a/pkgs/development/libraries/libde265/default.nix
++++ b/pkgs/development/libraries/libde265/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoreconfHook
+ , pkg-config
  
-   disabledTestPaths = [
+@@ -22,6 +23,19 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-0aRUh5h49fnjBjy42A5fWYHnhnQ4CFoeSIXZilZewW8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-27102.patch";
++      url = "https://github.com/strukturag/libde265/commit/0b1752abff97cb542941d317a0d18aa50cb199b1.patch";
++      sha256 = "sha256-q0NKuk2r5RQT9MJpRO3CTPj6VqYRBnffs9yZ+GM+lNc=";
++    })
++    (fetchpatch {
++      name = "CVE-2023-27103.patch";
++      url = "https://github.com/strukturag/libde265/commit/d6bf73e765b7a23627bfd7a8645c143fd9097995.patch";
++      sha256 = "sha256-vxciVzSuVCVDpdz+TKg2tMWp2ArubYji5GLaR9VP4F0=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   enableParallelBuilding = true;
