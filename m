@@ -1,40 +1,63 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "Elias Naur" <mail@eliasnaur.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: remove aligned_alloc hack on Darwin
-Date: Thu, 13 Apr 2023 22:59:31 +0000
-Message-ID: <226089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: remove aligned_alloc hack on Darwin
+Date: Thu, 13 Apr 2023 22:59:32 +0000
+Message-ID: <226089.patch.da67e117875c@nixpkgs.nixlore.dev>
+In-Reply-To: <226089@nixpkgs.nixlore.dev>
+References: <226089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226089/commits/da67e117875c9f30dd30055b7010764a0e23445c
 X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a similar vein as PR #226048 this hack doesn't seem necessary anymore and introduces build differences for cross-compilation depending on build platform.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In a similar vein as PR #226048 this hack doesn't seem necessary anymore
+and introduces build differences across linux/darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226089
-base-commit: 5557fcff78472f808ee254ee3470a85faf594612
+ .../compilers/gcc/common/pre-configure.nix    | 32 -------------------
+ 1 file changed, 32 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index e3b38eb74e95..411b06bf623b 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -49,38 +49,6 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+   export AS_FOR_TARGET=${gnatboot}/bin/gas
+ ''
+ 
+-# NOTE 2020/3/18: This environment variable prevents configure scripts from
+-# detecting the presence of aligned_alloc on Darwin.  There are many facts that
+-# collectively make this fix necessary:
+-#  - Nix uses a fixed set of standard library headers on all MacOS systems,
+-#    regardless of their actual version.  (Nix uses version 10.12 headers.)
+-#  - Nix uses the native standard library binaries for the build system.  That
+-#    means the standard library binaries may not exactly match the standard
+-#    library headers.
+-#  - The aligned_alloc procedure is present in MacOS 10.15 (Catalina), but not
+-#    in earlier versions.  Therefore on Catalina systems, aligned_alloc is
+-#    linkable (i.e. present in the binary libraries) but not present in the
+-#    headers.
+-#  - Configure scripts detect a procedure's existence by checking whether it is
+-#    linkable.  They do not check whether it is present in the headers.
+-#  - GCC throws an error during compilation because aligned_alloc is not
+-#    defined in the headers---even though the linker can see it.
+-#
+-# This fix would not be necessary if ANY of the above were false:
+-#  - If Nix used native headers for each different MacOS version, aligned_alloc
+-#    would be in the headers on Catalina.
+-#  - If Nix used the same libary binaries for each MacOS version, aligned_alloc
+-#    would not be in the library binaries.
+-#  - If Catalina did not include aligned_alloc, this wouldn't be a problem.
+-#  - If the configure scripts looked for header presence as well as
+-#    linkability, they would see that aligned_alloc is missing.
+-#  - If GCC allowed implicit declaration of symbols, it would not fail during
+-#    compilation even if the configure scripts did not check header presence.
+-#
+-+ lib.optionalString (hostPlatform.isDarwin) ''
+-  export ac_cv_func_aligned_alloc=no
+-''
+-
+ # In order to properly install libgccjit on macOS Catalina, strip(1)
+ # upon installation must not remove external symbols, otherwise the
+ # install step errors with "symbols referenced by indirect symbol
