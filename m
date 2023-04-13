@@ -1,15 +1,15 @@
-From: "puppe" <puppe@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dehydrated: add missing dependecy hexdump
-Date: Thu, 13 Apr 2023 07:35:44 +0000
-Message-ID: <219694.c1506492277@nixpkgs.nixlore.dev>
-In-Reply-To: <219694@nixpkgs.nixlore.dev>
-References: <219694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: Fix configuration persistence
+Date: Thu, 13 Apr 2023 22:43:33 +0000
+Message-ID: <219740.merged.1681425813@nixpkgs.nixlore.dev>
+In-Reply-To: <219740@nixpkgs.nixlore.dev>
+References: <219740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219694#issuecomment-1506492277
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219740
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice if this could be merged before 23.05 is released. How can I help to make it happen?
+Merged into master as faf82854bb48490343fade3255c213594310168b.
