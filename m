@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mautrix: 0.19.7 -> 0.19.9
-Date: Thu, 13 Apr 2023 13:56:02 +0000
-Message-ID: <225267.merged.1681394162@nixpkgs.nixlore.dev>
-In-Reply-To: <225267@nixpkgs.nixlore.dev>
-References: <225267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] prometheus: cleanup version
+Date: Thu, 13 Apr 2023 14:44:09 +0000
+Message-ID: <225366.r1383597121@nixpkgs.nixlore.dev>
+In-Reply-To: <225366@nixpkgs.nixlore.dev>
+References: <225366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225366#pullrequestreview-1383597121
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc544c8d62f28df071fb0daeaeb64bf1d50c6a97.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
