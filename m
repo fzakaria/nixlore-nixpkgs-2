@@ -1,17 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ifcfg: init at 0.23
-Date: Thu, 13 Apr 2023 14:01:09 +0000
-Message-ID: <225976.c1507025147@nixpkgs.nixlore.dev>
-In-Reply-To: <225976@nixpkgs.nixlore.dev>
-References: <225976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gp-saml-gui: init at version 0.1
+Date: Thu, 13 Apr 2023 14:03:27 +0000
+Message-ID: <225888.rc1165578575@nixpkgs.nixlore.dev>
+In-Reply-To: <225888.rc1165519551@nixpkgs.nixlore.dev>
+References: <225888@nixpkgs.nixlore.dev> <225888.rc1165519551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225976#issuecomment-1507025147
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888#discussion_r1165578575
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for submitting this new Python module, looks interesting :) Since it is a module we have to rename the commit and PR title to `python3Packages.ifcg: init at 0.23`.
+> diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "gp-saml-gui";
+> +  version = "0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dlenski";
+> +    repo = "gp-saml-gui";
+> +    rev = "f1fafba";
 
-Not sure about this but usully we add `pytestCheckHook` to `checkInputs` to enforce running tests the nixpkgs way.
+Fixed, thank you for the help.
