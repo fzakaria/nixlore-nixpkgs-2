@@ -1,12 +1,12 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
-Date: Thu, 13 Apr 2023 15:08:18 +0000
-Message-ID: <225898.rc1165677411@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 15:09:03 +0000
+Message-ID: <225898.rc1165678426@nixpkgs.nixlore.dev>
 In-Reply-To: <225898.rc1165544838@nixpkgs.nixlore.dev>
 References: <225898@nixpkgs.nixlore.dev> <225898.rc1165544838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225898#discussion_r1165677411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225898#discussion_r1165678426
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # resolved in 1.31.2
 > +    ./CVE-2023-28446_escape_control_chars_backport.patch
 
-there is none. this was a backport of the commit linked in the PR description
-I can put the original commit as a reference comment
-
-(still waiting on some help from people familiar to adapt the POC to work for older deno to test this patch does work)
+cc @levex
