@@ -1,24 +1,44 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Flutter vendorHashes are nondeterministic
-Date: Wed, 12 Apr 2023 19:10:37 +0000
-Message-ID: <211606.c1505790862@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2023 02:50:32 +0000
+Message-ID: <211606.c1506254665@nixpkgs.nixlore.dev>
 In-Reply-To: <211606@nixpkgs.nixlore.dev>
 References: <211606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211606#issuecomment-1505790862
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211606#issuecomment-1506254665
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what you are saying.
+Just a small abstraction over `fetchgit` to make it a little easier for users. E.g.:
 
-How would you tell pub where to find those dependencies?
+```nix
+mkFlutterApp {
+  gitHashes = {
+    my_package = {
+      rev = "...";
+      hash = "...";
+    };
+  };
+}
+```
 
-The issue isn't that pub cannot download git packages, its a FOD, but that 
-- it tries to check out the git repos of dependencies,
-- therefore .git needs to be kept
-- the structure of .git isn't deterministic
+```nix
+{ src, gitHashes, ... }@args:
+{ stdenv, fromYAML, fetchGit }:
+let
+  pubspec = fromYAML (builtins.readFile (src + /pubspec.yaml));
+  gitSrcs = builtins.mapAttrs (name: location: fetchGit {
+      repo = location.url;
+      rev = if gitHashes.${name} ? rev  then gitHashes.${name}.rev else location.rev;
+      hash = gitHashes.${name}.hash;
+  } (pubspec.dependencies // pubspec.dev_dependencies));
+in
+stdenv.mkDerivation {
+  # ...
+} // args
+```
 
-Or do you also mean patching out these deps, just this as a convenience frontend?
+Although it seems that there's no trivial way to actually parse YAML in Nix, so maybe not.
