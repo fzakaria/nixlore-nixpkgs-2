@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yamashitax" <yamashitax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codon: init at 0.15.5
-Date: Thu, 13 Apr 2023 22:56:33 +0000
-Message-ID: <224257.merged.1681426593@nixpkgs.nixlore.dev>
-In-Reply-To: <224257@nixpkgs.nixlore.dev>
-References: <224257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearchPlugins: add analysis-kuromoji plugin
+Date: Thu, 13 Apr 2023 23:43:15 +0000
+Message-ID: <224551.c1507735065@nixpkgs.nixlore.dev>
+In-Reply-To: <224551@nixpkgs.nixlore.dev>
+References: <224551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224551#issuecomment-1507735065
+X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea6869e610cee98896782c43bd4f021f6e02ec3a.
+@thiagokokada Do you think I could get your review on this? @offlinehacker seems to be a bit busy. It is a fairly trivial change.
