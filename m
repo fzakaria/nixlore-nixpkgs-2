@@ -1,28 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zha-quirks: 0.0.96 -> 0.0.97
-Date: Thu, 13 Apr 2023 06:17:50 +0000
-Message-ID: <225966.c1506408692@nixpkgs.nixlore.dev>
-In-Reply-To: <225966@nixpkgs.nixlore.dev>
-References: <225966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.unstable: 2.14.1 -> 2.15.0
+Date: Thu, 13 Apr 2023 06:21:31 +0000
+Message-ID: <225800.rc1165053232@nixpkgs.nixlore.dev>
+In-Reply-To: <225800@nixpkgs.nixlore.dev>
+References: <225800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225966#issuecomment-1506408692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225800#discussion_r1165053232
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 225966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -61,6 +61,7 @@ let
+>  
+>      contentAddressedByDefault = mkMassRebuild {
+>        feature = "set `__contentAddressed` to true by default";
+> +      #default = true;
 
-  10 packages built:
-
-- home-assistant-component-tests.hassio
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- python310Packages.zha-quirks
-- python310Packages.zha-quirks.dist
-- python311Packages.zha-quirks
-- python311Packages.zha-quirks.dist
+Committed by accident?
