@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.griffe: 0.26.0 -> 0.29.0
-Date: Thu, 13 Apr 2023 13:52:29 +0000
-Message-ID: <225849.c1507004347@nixpkgs.nixlore.dev>
-In-Reply-To: <225849@nixpkgs.nixlore.dev>
-References: <225849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.nvim-spider: init at 2023-04-12
+Date: Thu, 13 Apr 2023 13:52:42 +0000
+Message-ID: <225991.r1383468671@nixpkgs.nixlore.dev>
+In-Reply-To: <225991@nixpkgs.nixlore.dev>
+References: <225991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225849#issuecomment-1507004347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225991#pullrequestreview-1383468671
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build netbox
+Approved.
 
-```
-AttributeError: 'ExtraJoinRestriction' object has no attribute 'contains_over_clause'
-```
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
