@@ -1,30 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] More version flag exceptions for cc-wrapper.sh
-Date: Thu, 13 Apr 2023 16:09:37 +0000
-Message-ID: <225229.c1507231321@nixpkgs.nixlore.dev>
-In-Reply-To: <225229@nixpkgs.nixlore.dev>
-References: <225229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: init at unstable-2023-04-06
+Date: Thu, 13 Apr 2023 16:11:28 +0000
+Message-ID: <225058.c1507233810@nixpkgs.nixlore.dev>
+In-Reply-To: <225058@nixpkgs.nixlore.dev>
+References: <225058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225229#issuecomment-1507231321
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225058#issuecomment-1507233810
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to target staging, check CONTRIBUTING.md for how to rebase
-
-editorconfig check fails
-
-i can't repro the failure
-
-```
-$ nix shell "nixpkgs#stdenv.cc" --command gcc --version
-gcc (GCC) 12.2.0
-Copyright (C) 2022 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-$ nix shell "nixpkgs#stdenv.cc" --command gcc -dumpversion
-12.2.0
-```
+JFYI there is [flake.nix](https://github.com/ggerganov/llama.cpp/blob/master/flake.nix) file in the upstream repository. It's much better to use llama as a nix flake, since it is very rapidly evolving. I suggest everyone to try it and report bugs/improvements to the flake.nix file in the upstream repo.
