@@ -1,42 +1,57 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/haskell/upload-package-list: support 3.10 config dir
-Date: Thu, 13 Apr 2023 10:33:02 +0000
-Message-ID: <226004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/haskell/upload-package-list: support 3.10 config dir
+Date: Thu, 13 Apr 2023 10:33:03 +0000
+Message-ID: <226004.patch.1af987d8ebd3@nixpkgs.nixlore.dev>
+In-Reply-To: <226004@nixpkgs.nixlore.dev>
+References: <226004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226004/commits/1af987d8ebd365e668c4378c66f5745180ca86f4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cabal-install 3.10 has some quirky new logic for config, cache, … directory discovery. We reimplement this in this simple bash script, additionally respecting the CABAL_DIR environment variable.
-
-Since I've just *had* to move my cabal dir around, I am now the walking edge case.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cabal-install 3.10 has some quirky new logic for config, cache, …
+directory discovery. We reimplement this in this simple bash script,
+additionally respecting the CABAL_DIR environment variable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226004
-base-commit: be1ad3419a740a71dfa1d540553a4a85e7df7ce6
+ .../upload-nixos-package-list-to-hackage.sh   | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/upload-nixos-package-list-to-hackage.sh b/maintainers/scripts/haskell/upload-nixos-package-list-to-hackage.sh
+index 8c39d289f7aa..86fecbc3d87c 100755
+--- a/maintainers/scripts/haskell/upload-nixos-package-list-to-hackage.sh
++++ b/maintainers/scripts/haskell/upload-nixos-package-list-to-hackage.sh
+@@ -15,8 +15,29 @@
+ #      password-command: pass hackage.haskell.org (this can be any command, but not an arbitrary shell expression. Like cabal we only read the first output line and ignore the rest.)
+ # Those fields are specified under `upload` on the `cabal` man page.
+ 
++if test -z "$CABAL_DIR"; then
++  dirs=(
++    "$HOME/.cabal"
++    "${XDG_CONFIG_HOME:-$HOME/.config}/cabal"
++  )
++  missing=true
++
++  for dir in "${dirs[@]}"; do
++    if test -d "$dir"; then
++      export CABAL_DIR="$dir"
++      missing=false
++      break
++    fi
++  done
++
++  if $missing; then
++    echo "Could not find the cabal configuration directory in any of: ${dirs[@]}" >&2
++    exit 101
++  fi
++fi
++
+ package_list="$(nix-build -A haskell.package-list)/nixos-hackage-packages.csv"
+-username=$(grep "^username:" ~/.cabal/config | sed "s/^username: //")
+-password_command=$(grep "^password-command:" ~/.cabal/config | sed "s/^password-command: //")
++username=$(grep "^username:" "$CABAL_DIR/config" | sed "s/^username: //")
++password_command=$(grep "^password-command:" "$CABAL_DIR/config" | sed "s/^password-command: //")
+ curl -u "$username:$($password_command | head -n1)" --digest -H "Content-type: text/csv" -T "$package_list" http://hackage.haskell.org/distro/NixOS/packages.csv
+ echo
