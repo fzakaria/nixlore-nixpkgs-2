@@ -1,30 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/.gitignore: add media
-Date: Thu, 13 Apr 2023 19:31:52 +0000
-Message-ID: <226062.patch.756e220e1eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <226062@nixpkgs.nixlore.dev>
-References: <226062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aiolifx: 0.8.9 -> 0.8.10
+Date: Thu, 13 Apr 2023 19:35:16 +0000
+Message-ID: <226063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226062/commits/756e220e1eb71ca1bb7210b82ae694ab62c7a9a2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These files are generated when you run `nix-shell --command make`
-and are likely to be committed by accident.  Let's help people avoid
-that.
----
- doc/.gitignore | 1 +
- 1 file changed, 1 insertion(+)
+Changelog: https://github.com/frawau/aiolifx/releases/tag/0.8.10
 
-diff --git a/doc/.gitignore b/doc/.gitignore
-index e532ed0eb9c8..b08285995f66 100644
---- a/doc/.gitignore
-+++ b/doc/.gitignore
-@@ -8,3 +8,4 @@ manual-full.xml
- out
- result
- result-*
-+media
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226063
+base-commit: df4d6e21a1ca5d841b858375844a2f203b260244
