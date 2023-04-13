@@ -1,27 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/44] staging-next-22.11 - iteration 7 - 2023-04-13
-Date: Thu, 13 Apr 2023 10:31:05 +0000
-Message-ID: <226003@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/44] systemd: 251.13 -> 251.15
+Date: Thu, 13 Apr 2023 10:31:06 +0000
+Message-ID: <226003.patch.2c7a87b7f3d4@nixpkgs.nixlore.dev>
+In-Reply-To: <226003@nixpkgs.nixlore.dev>
+References: <226003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003/commits/2c7a87b7f3d49090fd31e7f18335a0817fbb743a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/223595
-- - - 
-##### Significant breakages
-(will be edited in future)
-- [x] `libreoffice` tests https://hydra.nixos.org/build/215973648
-  ~Probably~ broken by libxml2 update; hopefully a problem in the tests themselves.
-- [x] `python3Packages.anyio` tests on *-linux https://hydra.nixos.org/build/216094585
-
+https://github.com/systemd/systemd-stable/compare/v251.13...v251.15
+Commits: 53
+Files changed: 102
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226003
-base-commit: 4bbbb536760e6176c4b127a8ef67978f80d06cff
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 8b456cd80d6e..78e87c251a05 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -122,7 +122,7 @@ assert withHomed -> withCryptsetup;
+ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+-  version = "251.13";
++  version = "251.15";
+ 
+   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
+   # command:
+@@ -139,7 +139,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "sha256-CD/jNRhdMQ5NoJGofJl2FsxU+ubh2GZah/SO0uFasQI=";
++    sha256 = "sha256-/vLu5aNW9qudZJhbisiq7Oteh5IP2hi71OEI2dZi0EA=";
+   };
+ 
+   # On major changes, or when otherwise required, you *must* reformat the patches,
