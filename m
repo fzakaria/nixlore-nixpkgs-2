@@ -1,31 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] promtail: restore journald support
+Subject: [PATCH 1/1] qmk: 1.1.1 -> 1.1.2
 Date: Thu, 13 Apr 2023 09:47:51 +0000
-Message-ID: <225996.patch.b59c4b27f36e@nixpkgs.nixlore.dev>
-In-Reply-To: <225996@nixpkgs.nixlore.dev>
-References: <225996@nixpkgs.nixlore.dev>
+Message-ID: <225997.patch.4c09e1ce7f62@nixpkgs.nixlore.dev>
+In-Reply-To: <225997@nixpkgs.nixlore.dev>
+References: <225997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225996/commits/b59c4b27f36ef20e4b9e14703eeb29aa635f43cf
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225997/commits/4c09e1ce7f62bb37eb2c0b8e3797383abc47bcd0
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
- pkgs/servers/monitoring/loki/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/qmk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index 4249a1e179b5..e02f94d93dec 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -28,6 +28,8 @@ buildGoModule rec {
-     "cmd/logcli"
-   ];
+diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
+index 2c5403d4a144..6c87609e5e2a 100644
+--- a/pkgs/tools/misc/qmk/default.nix
++++ b/pkgs/tools/misc/qmk/default.nix
+@@ -11,12 +11,12 @@
  
-+  tags = ["promtail_journal_enabled"];
-+
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = lib.optionals stdenv.isLinux [ systemd.dev ];
+ python3.pkgs.buildPythonApplication rec {
+   pname = "qmk";
+-  version = "1.1.1";
++  version = "1.1.2";
+   format = "pyproject";
  
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3QKOCevNYfi9+MuCkp36/A4AfZelo4A7RYGbRkF3Mmk=";
++    hash = "sha256-+HH4jxoMoxujGgCdcWQX5GvFOKT4347eaoAckHbCKZg=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
