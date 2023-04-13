@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix CVE-2023-28446
-Date: Thu, 13 Apr 2023 15:09:03 +0000
-Message-ID: <225898.rc1165678426@nixpkgs.nixlore.dev>
-In-Reply-To: <225898.rc1165544838@nixpkgs.nixlore.dev>
-References: <225898@nixpkgs.nixlore.dev> <225898.rc1165544838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.28.0 -> 0.30.1
+Date: Thu, 13 Apr 2023 15:16:35 +0000
+Message-ID: <226024.c1507155231@nixpkgs.nixlore.dev>
+In-Reply-To: <226024@nixpkgs.nixlore.dev>
+References: <226024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225898#discussion_r1165678426
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226024#issuecomment-1507155231
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -25,7 +25,12 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      sha256 = "sha256-Rkzr5Y50Z2A+TeWCrrC6GUvu8/x6IgDxvd8D6mKbIGE=";
->    };
-> -  cargoSha256 = "sha256-n2K0CghobLri69oMrs8nCNSwq/5eH3YlzLtC9JRriQ8=";
-> +  cargoSha256 = "sha256-D6YjBMUBlfSkPcNDSAln0coADFFCMf8ukO7kAbuZp+g=";
-> +
-> +  cargoPatches = [
-> +    # resolved in 1.31.2
-> +    ./CVE-2023-28446_escape_control_chars_backport.patch
-
-cc @levex
+oh that's weird indeed (for indentation).. what did I commit.. 🤔
