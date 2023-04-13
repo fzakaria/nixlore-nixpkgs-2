@@ -1,38 +1,65 @@
 From: "Noah Santschi-Cooney" <noah@santschi-cooney.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvme-cli: 2.2.1 -> 2.4
-Date: Thu, 13 Apr 2023 20:11:40 +0000
-Message-ID: <226072.patch.5fe45ebfeae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libnvme: 1.2 -> 1.4
+Date: Thu, 13 Apr 2023 20:11:41 +0000
+Message-ID: <226072.patch.8a8b88f3da0f@nixpkgs.nixlore.dev>
 In-Reply-To: <226072@nixpkgs.nixlore.dev>
 References: <226072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226072/commits/5fe45ebfeae9ee262771fc17cefdc5edf30f135c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226072/commits/8a8b88f3da0f46ddad6078d9214297d3c5d55d28
 X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvme-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/libnvme/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index 307cc51a0bd8..d267a12266bd 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+index 6e7244ad8b99..17fad5410024 100644
+--- a/pkgs/os-specific/linux/libnvme/default.nix
++++ b/pkgs/os-specific/linux/libnvme/default.nix
+@@ -1,5 +1,6 @@
+ { fetchFromGitHub
+ , json_c
++, keyutils
+ , lib
+ , meson
+ , ninja
+@@ -8,12 +9,13 @@
+ , pkg-config
+ , python3
+ , stdenv
++, swig
+ , systemd
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "nvme-cli";
--  version = "2.2.1";
-+  version = "2.4";
+   pname = "libnvme";
+-  version = "1.2";
++  version = "1.4";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "man" ];
+ 
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
      owner = "linux-nvme";
-     repo = "nvme-cli";
+     repo = "libnvme";
      rev = "v${version}";
--    hash = "sha256-okYtGiKUPNO31ntD9j5iAgdcnS5OQ/g1QAY+svhga4c=";
-+    hash = "sha256-vnhvVVfEDnmEIdIkfTRoiLB7dZ1rJV3U4PmUUoaxTUs=";
+-    sha256 = "sha256-U9Fj3OcBe32C0PKhI05eF/6jikHAvdyvXH16IY0rWxI=";
++    sha256 = "sha256-8DlEQ4LH6UhIHr0znJGqkuCosLHqA6hkJjmiCawNE1k=";
    };
  
-   mesonFlags = [
+   postPatch = ''
+@@ -36,9 +38,11 @@ stdenv.mkDerivation rec {
+     perl # for kernel-doc
+     pkg-config
+     python3
++    swig
+   ];
+ 
+   buildInputs = [
++    keyutils
+     json_c
+     openssl
+     systemd
