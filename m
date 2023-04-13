@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitx-bin: init at 0.23
-Date: Thu, 13 Apr 2023 12:22:19 +0000
-Message-ID: <225130.c1506871599@nixpkgs.nixlore.dev>
-In-Reply-To: <225130@nixpkgs.nixlore.dev>
-References: <225130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: 0.3.0 -> 0.4.0
+Date: Thu, 13 Apr 2023 12:55:59 +0000
+Message-ID: <225426.c1506918912@nixpkgs.nixlore.dev>
+In-Reply-To: <225426@nixpkgs.nixlore.dev>
+References: <225426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130#issuecomment-1506871599
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225426#issuecomment-1506918912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any examples no. Grepping around Nixpkgs it should be possible to find something.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2075
