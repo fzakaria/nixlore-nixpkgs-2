@@ -1,15 +1,15 @@
-From: "dimitarg" <dimitarg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
-Date: Thu, 13 Apr 2023 09:34:29 +0000
-Message-ID: <218143.c1506653699@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.11.0 -> 1.12.4
+Date: Thu, 13 Apr 2023 13:43:27 +0000
+Message-ID: <218157.merged.1681393407@nixpkgs.nixlore.dev>
+In-Reply-To: <218157@nixpkgs.nixlore.dev>
+References: <218157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1506653699
-X-GitHub-Login: dimitarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@buckley310 Same here. I was operating under the impression that feature is (currently) limited to flatpak-installed apps, and that's why I don't see it.
+Merged into master as 16068e09ca0db68a75553ebaf2159bd4d209be4e.
