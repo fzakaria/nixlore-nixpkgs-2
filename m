@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.0.2 -> 1.0.3
-Date: Thu, 13 Apr 2023 13:36:59 +0000
-Message-ID: <225933.r1383433820@nixpkgs.nixlore.dev>
-In-Reply-To: <225933@nixpkgs.nixlore.dev>
-References: <225933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-format: 0.8.6 -> 0.8.7
+Date: Thu, 13 Apr 2023 13:39:20 +0000
+Message-ID: <225822.merged.1681393160@nixpkgs.nixlore.dev>
+In-Reply-To: <225822@nixpkgs.nixlore.dev>
+References: <225822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225933#pullrequestreview-1383433820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225822
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 936e99baffb36c780c80e867edfa2aa264823c46.
