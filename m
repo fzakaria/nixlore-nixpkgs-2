@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] SuperSlicer 2.4.58.5 and SuperSlicer 2.5.59.2
-Date: Thu, 13 Apr 2023 21:50:21 +0000
-Message-ID: <225817.c1507650558@nixpkgs.nixlore.dev>
-In-Reply-To: <225817@nixpkgs.nixlore.dev>
-References: <225817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuttcp: 8.1.4 -> 8.2.2
+Date: Thu, 13 Apr 2023 22:16:50 +0000
+Message-ID: <225749.merged.1681424210@nixpkgs.nixlore.dev>
+In-Reply-To: <225749@nixpkgs.nixlore.dev>
+References: <225749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225817#issuecomment-1507650558
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build super-slicer.stable super-slicer.latest super-slicer.beta
+Merged into master as c56755b71bfe28460b639b50d11f1792516af315.
