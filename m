@@ -1,27 +1,22 @@
-From: "kchibisov" <kchibisov@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty does not include glibc in rpath
-Date: Thu, 13 Apr 2023 07:49:59 +0000
-Message-ID: <219213.c1506509355@nixpkgs.nixlore.dev>
-In-Reply-To: <219213@nixpkgs.nixlore.dev>
-References: <219213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
+Date: Thu, 13 Apr 2023 19:39:04 +0000
+Message-ID: <219498.c1507515619@nixpkgs.nixlore.dev>
+In-Reply-To: <219498@nixpkgs.nixlore.dev>
+References: <219498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219213#issuecomment-1506509355
-X-GitHub-Login: kchibisov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#issuecomment-1507515619
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've seen something like that with `cross`, but I haven't bother sending a fix upstream. What happens is that manual `--rpath` setting purges everything, so if you cross build it simply doesn't work the way alacritty's derivation is doing so.
+@K900 is there anything missing in this pr
+can we merge it if its okay
 
-What I was doing instead, is appending `path` for runtime deps in `postFixup` phase and enable default `patchelf` running.
+like i said i think hardcoding gsettings better than wrapping system settings
+because kcms are shared libraries and other programs interface with them and because of it it will work only on wrapped enviroments (aka enviroments with gsettings schemas) and by patching to wrapped gsettings it will allways run in required enviroment and work
 
-That's an example of what I do **for other package** using the exact same dependencies as alacritty.
-
-```
-  postFixup = ''
-    patchelf --add-rpath "${libGL}/lib" $out/bin/alacritty
-  '';
-```
-
-Which makes it start when `nix copy` to other target.
+but if applying patch is problemetic, wrapping system settings should be good enough too. at least most people can open orca settings
+if wrapping system settings is better please let me know
