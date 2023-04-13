@@ -1,42 +1,49 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.ipywidgets: 8.0.4 -> 8.0.6
-Date: Thu, 13 Apr 2023 16:40:37 +0000
-Message-ID: <226042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.ipywidgets: 8.0.4 -> 8.0.6
+Date: Thu, 13 Apr 2023 16:40:38 +0000
+Message-ID: <226042.patch.b2cee6f4865d@nixpkgs.nixlore.dev>
+In-Reply-To: <226042@nixpkgs.nixlore.dev>
+References: <226042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226042/commits/b2cee6f4865d5d56c03f054968dbc30a356838d8
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Updated python3Packages.jupyterlab-widgets and python3Packages.widgetsnbextension, which are sourced from the same repository
-* Reenabled a test which was fixed upstream.
-* Updated python3Packages.comm to fix ` NotImplementedError: Cannot `  errors (https://github.com/ipython/comm/pull/13)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226042
-base-commit: 08918efa33b35aebdd42e1fa5658dd2e6072448f
+ pkgs/development/python-modules/ipywidgets/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index 2ee67e854896..5432d31c5472 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipywidgets";
+-  version = "8.0.4";
++  version = "8.0.6";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-wABad6R9d4icr+2JK1jjO0oqlnEhVEBMZUjsIicoEeo=";
++    hash = "sha256-3n13nyBF1g3p9sJfZT/a4tuleJjmoShElLO6ILaJO7g=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -33,11 +33,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  disabledTests = [
+-    # https://github.com/jupyter-widgets/ipywidgets/issues/3711
+-    "test_append_display_data"
+-  ];
+-
+   meta = {
+     description = "IPython HTML widgets for Jupyter";
+     homepage = "https://ipython.org/";
