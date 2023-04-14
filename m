@@ -1,27 +1,49 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.morbig: init at 0.11.0
-Date: Fri, 14 Apr 2023 10:28:07 +0000
-Message-ID: <226101.rc1166661131@nixpkgs.nixlore.dev>
-In-Reply-To: <226101.rc1166595187@nixpkgs.nixlore.dev>
-References: <226101@nixpkgs.nixlore.dev> <226101.rc1166595187@nixpkgs.nixlore.dev>
+Subject: Build failure: duckdb
+Date: Fri, 14 Apr 2023 10:29:15 +0000
+Message-ID: <226132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226101#discussion_r1166661131
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226132
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/morbig/default.nix b/pkgs/development/ocaml-modules/morbig/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = with ocamlPackages; [
-> +    menhirLib
-> +    ppx_deriving_yojson
-> +    visitors
-> +    yojson
-> +  ];
+### Steps To Reproduce
 
-cf https://github.com/NixOS/nixpkgs/pull/226131
+duckdb seems to have broken recently on Linux/x86-64. 
+
+To reproduce on Linux/x86-64:
+
+```
+$ nix build nixpkgs/master#duckdb
+error: builder for '/nix/store/nqwkcvab4gyjn7lj0lihgm7l1myv92kx-duckdb-0.7.1.drv' failed with exit code 2;
+       last 10 log lines:
+       >
+       > test/sql/function/timestamp/test_icu_strptime.test:55: FAILED:
+       > explicitly with message:
+       >   0
+       >
+       > [2196/2196] (100%): test/planner/projection_binding.test
+       > ===============================================================================
+       > test cases:   2196 |   2194 passed | 2 failed
+       > assertions: 223395 | 223393 passed | 2 failed
+       >
+       For full logs, run 'nix log /nix/store/nqwkcvab4gyjn7lj0lihgm7l1myv92kx-duckdb-0.7.1.drv'.
+```
+
+Reproduced also by Hydra (see bottom row row):
+![image](https://user-images.githubusercontent.com/13791/232019737-4403b987-6955-4192-8431-d48da228aaf9.png)
+
+
+### Additional context
+
+Maybe related to #219808.
+
+### Notify maintainers
+
+cc @cpcloud @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226132
