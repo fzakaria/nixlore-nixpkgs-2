@@ -1,21 +1,27 @@
-From: "camoles" <camoles@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault running Android emulator provided by androidenv.composeAndroidPackages
-Date: Fri, 14 Apr 2023 09:34:12 +0000
-Message-ID: <219745.c1508230177@nixpkgs.nixlore.dev>
-In-Reply-To: <219745@nixpkgs.nixlore.dev>
-References: <219745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Fri, 14 Apr 2023 12:46:45 +0000
+Message-ID: <219815.rc1166794331@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1159882485@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1159882485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219745#issuecomment-1508230177
-X-GitHub-Login: camoles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1166794331
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem and the workaround I found is to use either:
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +, symlinkJoin
+> +}:
+> +
+> +let
+> +  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+> +  inherit (cudaPackages) backendStdenv cudaVersion;
+> +
+> +  # for cuda support, we are waiting on opencv: misc CUDA-related updates and fixes; add enableLto #221370
 
-```-gpu guest```
-or
-```-gpu swiftshader_indirect```
-
-when calling the emulator
+#221370 has been merged into master. @SuperSandro2000
