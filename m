@@ -1,19 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs stack uses different hpack than upstream binary release
-Date: Thu, 13 Apr 2023 23:15:43 +0000
-Message-ID: <223390.c1507720109@nixpkgs.nixlore.dev>
-In-Reply-To: <223390@nixpkgs.nixlore.dev>
-References: <223390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
+Date: Fri, 14 Apr 2023 01:43:53 +0000
+Message-ID: <223271.rc1166190212@nixpkgs.nixlore.dev>
+In-Reply-To: <223271@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223390#issuecomment-1507720109
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1166190212
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the underlying problem in cbc30e4bbc341.  But we don't have any assurance that the same problem won't crop up again the next time Stack releases a new version.
+> diff --git a/pkgs/development/libraries/qt-6/patches/qtbase-find-tools-in-QTTOOLSPATH.patch b/pkgs/development/libraries/qt-6/patches/qtbase-find-tools-in-QTTOOLSPATH.patch
+> @@ -0,0 +1,46 @@
+> [...]
+> +-    set(qdoc_bin "${doc_tools_bin}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
+> +-    set(qtattributionsscanner_bin "${doc_tools_libexec}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
+> +-    set(qhelpgenerator_bin "${doc_tools_libexec}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
+> ++    set(tool_dependencies_enabled FALSE)
+> ++
+> ++    find_path(qdoc_path name qdoc PATHS ENV QTTOOLSPATH)
+> ++    find_path(qtattributionsscanner_path name qtattributionsscanner PATHS ENV QTTOOLSPATH)
+> ++    find_path(qhelpgenerator_path name qhelpgenerator PATHS ENV QTTOOLSPATH)
 
-I was leaving this issue open so that hopefully someone would send a PR adding some sort of test that the hpack version used by Stack in Nixpkgs is the same as the hpack version used by the upstream Stack release.
-
-Although I don't have a good idea of how to write this test in such a way that we won't have to manually bump a version/URL/hash every time there is a new release of Stack, which is quite annoying.  It is the git-annex problem all over again.
+We should use `find_program`  and then use `HOST` REGISTRY_VIEW ，query the registry matching the architecture of the host
