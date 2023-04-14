@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Fri, 14 Apr 2023 16:47:39 +0000
-Message-ID: <225401.rc1167069648@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Fri, 14 Apr 2023 17:11:08 +0000
+Message-ID: <225191.c1508977412@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167069648
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1508977412
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +  buildPhpProjectOverride = finalAttrs: previousAttrs:
-> +
-> +  let
-> +    composerLock = finalAttrs.composerLock or null;
-> +    vendorDir = finalAttrs.vendorDir or "vendor";
-> +    php = finalAttrs.php or inputs.php;
-> +
-> +    composer = if (finalAttrs.pname == "composer") then
+> When the old GNAT 6 setup was used, it never was able to fully bootstrap for me. It always broke when it tried to bootstrap GCC 8/9.
 
-Might be better to just take `composer` in `finalAttrs` inject the `phar` just in the `composer` expression, rather than matching on name instead of (inversion of control). The phar does not even need to be publicly available.
+Yeah, I remember this too.  It was pretty bad.  Nixpkgs still had gnat6 when I first started using it to build coreboot, but I remember a lot of painful battles fought with it.  Enabling `langAda` (which is off by default) means building two interlocking bootstrap chains (gcc and gnat at each step).
