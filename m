@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alacritty does not include glibc in rpath
-Date: Thu, 13 Apr 2023 23:32:39 +0000
-Message-ID: <219213.c1507729231@nixpkgs.nixlore.dev>
-In-Reply-To: <219213@nixpkgs.nixlore.dev>
-References: <219213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [openssl] remove run-time dependency of perl due to c_rehash
+Date: Fri, 14 Apr 2023 03:57:12 +0000
+Message-ID: <219323.c1507890344@nixpkgs.nixlore.dev>
+In-Reply-To: <219323@nixpkgs.nixlore.dev>
+References: <219323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219213#issuecomment-1507729231
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219323#issuecomment-1507890344
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running it under `LD_DEBUG=files alacritty` might be enough as well.
+Hey, there's about a month until the 23.05 release and it would be awesome to get this merged before then. Are there any blockers remaining?
