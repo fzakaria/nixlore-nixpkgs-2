@@ -1,122 +1,43 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler: allow overriding source with hadrian
-Date: Fri, 14 Apr 2023 22:28:56 +0000
-Message-ID: <226200.patch.c94b71df3605@nixpkgs.nixlore.dev>
-In-Reply-To: <226200@nixpkgs.nixlore.dev>
-References: <226200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: 1.36.1 -> 1.36.2
+Date: Fri, 14 Apr 2023 22:30:05 +0000
+Message-ID: <226201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226200/commits/c94b71df36058183fa5aa66ccfcfea97b4a212e0
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226201
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hadrian (the GHC build tool) is built separately from GHC. This means
-that if `haskell.compiler.ghc961` is overridden to add patches, those
-patches will _only_ be applied to the GHC portion of the build, and not
-the Hadrian build. For example, backporting this patch to GHC 9.6.1
-failed because the changes to `hadrian/` files were not reflected in the
-Nix build:
+###### Description of changes
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.36.1...v1.36.2
 
-https://gitlab.haskell.org/ghc/ghc/-/commit/5ed77deb1b49bff7bae9660487ee4a40a496476d
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.36.2/CHANGELOG.md
 
-By lifting `src` and `hadrian` from variables defined in the function
-body to parameters with default values, the `hadrian/` files can be
-overridden using the `haskell.compiler.ghc961.override` function. For
-example:
+###### Things done
 
-   self.haskell.compiler.ghc961.override {
-     # The GHC 9.6 builder in nixpkgs first builds hadrian with the
-     # source tree provided here and then uses the built hadrian to
-     # build the rest of GHC. We need to make sure our patches get
-     # included in this `src`, then, rather than modifying the tree in
-     # the `patchPhase` or `postPatch` of the outer builder.
-     src = self.applyPatches {
-       src = let
-         version = "9.6.1";
-       in
-         self.fetchurl {
-           url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
-           sha256 = "fe5ac909cb8bb087e235de97fa63aff47a8ae650efaa37a2140f4780e21f34cb";
-         };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       patches = [
-         # Enable response files for linker if supported
-         (self.fetchpatch {
-           url = "https://gitlab.haskell.org/ghc/ghc/-/commit/5ed77deb1b49bff7bae9660487ee4a40a496476d.patch";
-           hash = "sha256-dvenK+EPTZJYXnyfKPdkvLp+zeUmsY9YrWpcGCzYStM=";
-         })
-       ];
-     };
-   }
+cc @Simon-Laux
 
-Note that we do have to re-declare the `src` we want, but I'm not sure
-of a good way to avoid this while also sharing one set of patches
-between the GHC and Hadrian builds.
 ---
- .../compilers/ghc/common-hadrian.nix          | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 77e99ddf0da3..56cc8fc24fdd 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -143,6 +143,20 @@
-         return $ verbosity >= Verbose
-   ''
- 
-+, ghcSrc ? (if rev != null then fetchgit else fetchurl) ({
-+    inherit url sha256;
-+  } // lib.optionalAttrs (rev != null) {
-+    inherit rev;
-+  })
-+
-+  # GHC's build system hadrian built from the GHC-to-build's source tree
-+  # using our bootstrap GHC.
-+, hadrian ? bootPkgs.callPackage ../../tools/haskell/hadrian {
-+    ghcSrc = ghcSrc;
-+    ghcVersion = version;
-+    userSettings = hadrianUserSettings;
-+  }
-+
- , #  Whether to build sphinx documentation.
-   enableDocs ? (
-     # Docs disabled for musl and cross because it's a large task to keep
-@@ -161,12 +175,6 @@
- assert !enableNativeBignum -> gmp != null;
- 
- let
--  src = (if rev != null then fetchgit else fetchurl) ({
--    inherit url sha256;
--  } // lib.optionalAttrs (rev != null) {
--    inherit rev;
--  });
--
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-   inherit (bootPkgs) ghc;
-@@ -188,14 +196,6 @@ let
-       "*.*.ghc.c.opts += -optc-std=gnu99"
-     ];
- 
--  # GHC's build system hadrian built from the GHC-to-build's source tree
--  # using our bootstrap GHC.
--  hadrian = bootPkgs.callPackage ../../tools/haskell/hadrian {
--    ghcSrc = src;
--    ghcVersion = version;
--    userSettings = hadrianUserSettings;
--  };
--
-   # Splicer will pull out correct variations
-   libDeps = platform: lib.optional enableTerminfo ncurses
-     ++ lib.optionals (!targetPlatform.isGhcjs) [libffi]
-@@ -258,7 +258,7 @@ stdenv.mkDerivation ({
-   pname = "${targetPrefix}ghc${variantSuffix}";
-   inherit version;
- 
--  inherit src;
-+  src = ghcSrc;
- 
-   enableParallelBuilding = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/226201
+base-commit: 639d4f17218568afd6494dbd807bebb2beb9d6b3
