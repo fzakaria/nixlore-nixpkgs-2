@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.cage: fix OCR properly
-Date: Fri, 14 Apr 2023 22:33:07 +0000
-Message-ID: <225140.c1509360838@nixpkgs.nixlore.dev>
-In-Reply-To: <225140@nixpkgs.nixlore.dev>
-References: <225140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
+Date: Fri, 14 Apr 2023 23:05:38 +0000
+Message-ID: <225258.rc1167325362@nixpkgs.nixlore.dev>
+In-Reply-To: <225258.rc1161180842@nixpkgs.nixlore.dev>
+References: <225258@nixpkgs.nixlore.dev> <225258.rc1161180842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225140#issuecomment-1509360838
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#discussion_r1167325362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #226202
+> diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +    sourceRoot = ".";
+> +    installPhase = ''
+> +      mkdir -p $out/bin/
+> +      mkdir -p $out/share/completions/
+> +      mkdir -p $out/share/man/
+> +      cp completions/* $out/share/completions/
+> +      cp manpages/* $out/share/man/
+
+I am not sure where duplications should occur here
