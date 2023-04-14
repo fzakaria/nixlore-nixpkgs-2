@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks: backport patch for crash on exit
-Date: Fri, 14 Apr 2023 19:41:25 +0000
-Message-ID: <223455.c1509133034@nixpkgs.nixlore.dev>
-In-Reply-To: <223455@nixpkgs.nixlore.dev>
-References: <223455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] use subcommands in plugin updaters
+Date: Fri, 14 Apr 2023 19:59:26 +0000
+Message-ID: <223164.r1386116286@nixpkgs.nixlore.dev>
+In-Reply-To: <223164@nixpkgs.nixlore.dev>
+References: <223164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223455#issuecomment-1509133034
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223164#pullrequestreview-1386116286
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #226186
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
