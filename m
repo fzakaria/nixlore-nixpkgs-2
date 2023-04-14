@@ -1,23 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Fix the function locations always pointing to master
-Date: Fri, 14 Apr 2023 15:06:11 +0000
-Message-ID: <226057.r1385644092@nixpkgs.nixlore.dev>
-In-Reply-To: <226057@nixpkgs.nixlore.dev>
-References: <226057@nixpkgs.nixlore.dev>
+Subject: cudaPackages: extend cc-wrapper and rewrite cudaStdenv to properly solve libstdc++ issues
+Date: Fri, 14 Apr 2023 15:10:18 +0000
+Message-ID: <226165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057#pullrequestreview-1385644092
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226165
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+NVCC dictates the host C++ compiler version we use to build CUDA programs, and often drifts behind the nixpkgs' stdenv. At the time of writing nixpkgs' default nvcc uses gcc11, but the stdenv on linux is already at gcc12. When we pass gcc11 to NVCC the naive way the builds pick up gcc11's older libstdc++ and we face runtime issues when dynamically linking normal nixpkgs libraries which expect the newer libstdc++: https://github.com/NixOS/nixpkgs/issues/220341. For this reason we want the CUDA programs built with GCC11 (or whichever toolchain is pinned) to link a libstdc++ compatible with the rest of nixpkgs. Apparently this is also what nixpkgs llvm toolchains do, because libraries linked against libc++ could not have co-existed with those linked against libstdc++
 
-> because Hydra is where the revision should come from
+To accommodate that we currently abuse the `libcxx` argument of `wrapCCWith`: https://github.com/SomeoneSerge/nixpkgs/blob/8fd02ce2c20b8c7f6b7be39681cdf71a5b4847e2/pkgs/development/compilers/cudatoolkit/stdenv.nix#L14-L20
 
-Actually, the manual is built directly from the flake (`nixpkgs#htmlDocs.nixpkgsManual`): check out https://github.com/NixOS/nixos-homepage/blob/master/flake.nix#L137 (the inputs are [updated](https://github.com/NixOS/nixos-homepage/blob/master/scripts/update.sh#L5) [hourly](https://github.com/NixOS/nixos-homepage/blob/master/.github/workflows/cron.yml)). But Nix indeed sets `rev`, not `revision`, so this fixes it.
+This actually has worked for a number of packages, cf. https://github.com/NixOS/nixpkgs/pull/223664, but for absolutely accidental reasons: `wrapCCWith` propagates `libcxx` to downstream packages' `buildInputs` and `cc` happily picks it up. Unless it doesn't: https://github.com/NixOS/nixpkgs/pull/225661, https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1508260613
 
-Ideally we should probably point to the stable branch instead of the specific revision, which https://github.com/NixOS/nixpkgs/pull/203994 does, but I've lost all motivation to work on that.
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+The better solution would be to adjust cc-wrapper to our needs, as discussed in https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164589041
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226165
