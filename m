@@ -1,42 +1,64 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbHostCpuOnly: init
-Date: Fri, 14 Apr 2023 10:44:27 +0000
-Message-ID: <226134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbHostCpuOnly: init
+Date: Fri, 14 Apr 2023 10:44:28 +0000
+Message-ID: <226134.patch.7c6a1ac8e8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <226134@nixpkgs.nixlore.dev>
+References: <226134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226134/commits/7c6a1ac8e8bf009501c2f4a42de47b302a97ce36
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Closure size 843.9M -> 212.3M
-
-https://github.com/NixOS/nixpkgs/issues/203962
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226134
-base-commit: bc8ebd6a1249ea537fc229ff0108e8e3101f6f38
+ pkgs/development/tools/misc/gdb/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix             | 2 ++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 29bc6e601e65..1c4d6506b72e 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -9,6 +9,7 @@
+ , pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
+ , enableDebuginfod ? false, elfutils
+ , guile ? null
++, hostCpuOnly ? false
+ , safePaths ? [
+    # $debugdir:$datadir/auto-load are whitelisted by default by GDB
+    "$debugdir" "$datadir/auto-load"
+@@ -27,7 +28,7 @@ in
+ assert pythonSupport -> python3 != null;
+ 
+ stdenv.mkDerivation rec {
+-  pname = targetPrefix + basename;
++  pname = targetPrefix + basename + lib.optionalString hostCpuOnly "-host-cpu-only";
+   version = "13.1";
+ 
+   src = fetchurl {
+@@ -94,7 +95,8 @@ stdenv.mkDerivation rec {
+     "--program-prefix=${targetPrefix}"
+ 
+     "--disable-werror"
+-    "--enable-targets=all" "--enable-64-bit-bfd"
++  ] ++ lib.optional (!hostCpuOnly) "--enable-targets=all" ++ [
++    "--enable-64-bit-bfd"
+     "--disable-install-libbfd"
+     "--disable-shared" "--enable-static"
+     "--with-system-zlib"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fadab0848d8c..abbfc107dbe2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19094,6 +19094,8 @@ with pkgs;
+     guile = null;
+   };
+ 
++  gdbHostCpuOnly = gdb.override { hostCpuOnly = true; };
++
+   gf = callPackage ../development/tools/misc/gf { };
+ 
+   java-language-server = callPackage ../development/tools/java/java-language-server { };
