@@ -1,23 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages: extend cc-wrapper and rewrite cudaStdenv to properly solve libstdc++ issues
-Date: Fri, 14 Apr 2023 15:10:18 +0000
-Message-ID: <226165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Fix the function locations always pointing to master
+Date: Fri, 14 Apr 2023 15:17:41 +0000
+Message-ID: <226057.c1508775276@nixpkgs.nixlore.dev>
+In-Reply-To: <226057@nixpkgs.nixlore.dev>
+References: <226057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226165
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057#issuecomment-1508775276
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVCC dictates the host C++ compiler version we use to build CUDA programs, and often drifts behind the nixpkgs' stdenv. At the time of writing nixpkgs' default nvcc uses gcc11, but the stdenv on linux is already at gcc12. When we pass gcc11 to NVCC the naive way the builds pick up gcc11's older libstdc++ and we face runtime issues when dynamically linking normal nixpkgs libraries which expect the newer libstdc++: https://github.com/NixOS/nixpkgs/issues/220341. For this reason we want the CUDA programs built with GCC11 (or whichever toolchain is pinned) to link a libstdc++ compatible with the rest of nixpkgs. Apparently this is also what nixpkgs llvm toolchains do, because libraries linked against libc++ could not have co-existed with those linked against libstdc++
+Ah nice, thanks for the info! I also subscribed to that PR, though I don't have any time to look at it now.
 
-To accommodate that we currently abuse the `libcxx` argument of `wrapCCWith`: https://github.com/SomeoneSerge/nixpkgs/blob/8fd02ce2c20b8c7f6b7be39681cdf71a5b4847e2/pkgs/development/compilers/cudatoolkit/stdenv.nix#L14-L20
-
-This actually has worked for a number of packages, cf. https://github.com/NixOS/nixpkgs/pull/223664, but for absolutely accidental reasons: `wrapCCWith` propagates `libcxx` to downstream packages' `buildInputs` and `cc` happily picks it up. Unless it doesn't: https://github.com/NixOS/nixpkgs/pull/225661, https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1508260613
-
-
-The better solution would be to adjust cc-wrapper to our needs, as discussed in https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164589041
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226165
+I'll merge this PR
