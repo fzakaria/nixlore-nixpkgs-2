@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-desktop: fix opening orca screen reader settings from kde systemsettings and kcmshell5 in kcm_access kcm
-Date: Fri, 14 Apr 2023 05:57:53 +0000
-Message-ID: <219498.c1507961417@nixpkgs.nixlore.dev>
-In-Reply-To: <219498@nixpkgs.nixlore.dev>
-References: <219498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
+Date: Fri, 14 Apr 2023 06:25:18 +0000
+Message-ID: <219366.rc1166335406@nixpkgs.nixlore.dev>
+In-Reply-To: <219366.rc1164399623@nixpkgs.nixlore.dev>
+References: <219366@nixpkgs.nixlore.dev> <219366.rc1164399623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219498#issuecomment-1507961417
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#discussion_r1166335406
+X-GitHub-Login: MortenSlingsby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reminder. I wanted to verify that this isn't adding new stuff into the closure, and it's not, so we're good to go I think.
+> diff --git a/pkgs/development/python-modules/bytewax/default.nix b/pkgs/development/python-modules/bytewax/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "bytewax" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python Stream Processing";
+> +    homepage = "https://github.com/bytewax/bytewax";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ mslingsby kfollesdal ];
+
+Added this code suggestion
