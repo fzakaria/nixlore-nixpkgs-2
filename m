@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clippy: enable debug info
-Date: Fri, 14 Apr 2023 09:01:29 +0000
-Message-ID: <226021.merged.1681462889@nixpkgs.nixlore.dev>
-In-Reply-To: <226021@nixpkgs.nixlore.dev>
-References: <226021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: don't start until online
+Date: Fri, 14 Apr 2023 09:06:47 +0000
+Message-ID: <225981.r1385011928@nixpkgs.nixlore.dev>
+In-Reply-To: <225981@nixpkgs.nixlore.dev>
+References: <225981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226021
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225981#pullrequestreview-1385011928
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1924ebbbfbf85815714ca18cad596a33cffe25e.
+Approved.
+
+I suggest changing the commit message and the title of this PR to `nixos/multipass: ...`
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
