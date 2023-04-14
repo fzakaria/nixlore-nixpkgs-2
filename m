@@ -1,25 +1,15 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: freeciv21
-Date: Fri, 14 Apr 2023 04:59:23 +0000
-Message-ID: <226109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Linux kernel updates 2023-04-13
+Date: Fri, 14 Apr 2023 05:04:12 +0000
+Message-ID: <226068.merged.1681448652@nixpkgs.nixlore.dev>
+In-Reply-To: <226068@nixpkgs.nixlore.dev>
+References: <226068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226109
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226068
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Freeciv21 is an empire-building strategy game inspired by the history of human civilization. It takes its roots in the well-known FOSS game Freeciv and extends it for more fun, with a revived focus on competitive multiplayer environments.
-
-**Metadata**
-
-* homepage URL: https://longturn.readthedocs.io/
-* source URL: https://github.com/longturn/freeciv21
-* license: gpl3
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226109
+Merged into master as e36b79fe524b6fb9210bce2b58999b5c180476ec.
