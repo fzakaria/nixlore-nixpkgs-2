@@ -1,43 +1,39 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tor-browser-bundle-bin: fix proxy connection & preferences
-Date: Fri, 14 Apr 2023 17:26:30 +0000
-Message-ID: <226177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tor-browser-bundle-bin: fix IPC socket issue
+Date: Fri, 14 Apr 2023 17:26:31 +0000
+Message-ID: <226177.patch.dfc599c71ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <226177@nixpkgs.nixlore.dev>
+References: <226177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226177/commits/dfc599c71ae1a0730dcb37477f257bf882fdc005
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes proxy connection issues and some issues in preferences in Tor Browser.
-For example the "General" preferences page was empty & Downloads folder was empty &  couldn't be changed.
-It seems that these issues only appear with a new installation. For me both of these issues only started after deleting `~/.local/share/tor-browser`.
-
-Resolves #219750
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226177
-base-commit: 9b419c67cfeb210d333fc0c34ae6e8c7a987d443
+ .../networking/browsers/tor-browser-bundle-bin/default.nix     | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index cfb06eba692b..8ab5ab3326be 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -209,7 +209,7 @@ stdenv.mkDerivation rec {
+ 
+     // Insist on using IPC for communicating with Tor
+     //
+-    // Defaults to creating \$TBB_HOME/TorBrowser/Data/Tor/{socks,control}.socket
++    // Defaults to creating \$XDG_RUNTIME_DIR/Tor/{socks,control}.socket
+     lockPref("extensions.torlauncher.control_port_use_ipc", true);
+     lockPref("extensions.torlauncher.socks_port_use_ipc", true);
+ 
+@@ -331,6 +331,7 @@ stdenv.mkDerivation rec {
+       echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
+       echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
+       echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
++      echo "user_pref(\"network.proxy.socks\", \"file://\$XDG_RUNTIME_DIR/Tor/socks.socket\");"
+     } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
+ 
+     # Lift-off
