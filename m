@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bring gnat6 back
-Date: Fri, 14 Apr 2023 17:11:08 +0000
-Message-ID: <225191.c1508977412@nixpkgs.nixlore.dev>
-In-Reply-To: <225191@nixpkgs.nixlore.dev>
-References: <225191@nixpkgs.nixlore.dev>
+Subject: Re: Suggestions for improvements to the network-interfaces.nix implementation of networking
+Date: Fri, 14 Apr 2023 17:19:27 +0000
+Message-ID: <225353.c1508986274@nixpkgs.nixlore.dev>
+In-Reply-To: <225353@nixpkgs.nixlore.dev>
+References: <225353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1508977412
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225353#issuecomment-1508986274
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When the old GNAT 6 setup was used, it never was able to fully bootstrap for me. It always broke when it tried to bootstrap GCC 8/9.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah, I remember this too.  It was pretty bad.  Nixpkgs still had gnat6 when I first started using it to build coreboot, but I remember a lot of painful battles fought with it.  Enabling `langAda` (which is off by default) means building two interlocking bootstrap chains (gcc and gnat at each step).
+https://discourse.nixos.org/t/networking-need-to-configure-networking-a-bit-differently/27292/1
