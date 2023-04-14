@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tts: 0.12.0 -> 0.13.2
-Date: Fri, 14 Apr 2023 20:01:28 +0000
-Message-ID: <226190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tts: 0.12.0 -> 0.13.2
+Date: Fri, 14 Apr 2023 20:01:29 +0000
+Message-ID: <226190.patch.3824e9627c05@nixpkgs.nixlore.dev>
+In-Reply-To: <226190@nixpkgs.nixlore.dev>
+References: <226190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226190/commits/3824e9627c0542a3f9c3988ec68e54178f8a26dc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,76 @@ Content-Transfer-Encoding: 8bit
 https://github.com/coqui-ai/TTS/releases/tag/v0.13.0
 https://github.com/coqui-ai/TTS/releases/tag/v0.13.1
 https://github.com/coqui-ai/TTS/releases/tag/v0.13.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226190
-base-commit: 1cb472891d198a07f81186abc8ebcd7acc85242a
+ pkgs/tools/audio/tts/default.nix | 39 +++++++++++---------------------
+ 1 file changed, 13 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index 5e8d4240e14d..687c214f6b36 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , python3
+ , fetchFromGitHub
++, fetchpatch
+ , espeak-ng
+ , tts
+ }:
+@@ -8,37 +9,12 @@
+ let
+   python = python3.override {
+     packageOverrides = self: super: {
+-      # API breakage with 0.9.0
+-      # TypeError: mel() takes 0 positional arguments but 2 positional arguments (and 3 keyword-only arguments) were given
+-      librosa = super.librosa.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.8.1";
+-        src = super.fetchPypi {
+-          pname = "librosa";
+-          inherit version;
+-          hash = "sha256-xT0F52iuSj5VOuIcLlAVKT5e+/1cEtSX8RBMtRnMprM=";
+-        };
+-        propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ (with super; [
+-          resampy
+-        ]);
+-        doCheck = false;
+-      });
+-
+-      numpy = super.numpy.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.23.5";
+-        src = super.fetchPypi {
+-          pname = "numpy";
+-          inherit version;
+-          extension = "tar.gz";
+-          hash = "sha256-Gxdm1vOXwYFT1AAV3fx53bcVyrrcBNLSKNTlqLxN7Ro=";
+-        };
+-        doCheck = false;
+-      });
+     };
+   };
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.12.0";
++  version = "0.13.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+@@ -48,6 +24,17 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-3t4JYEwQ+puGLhGl3nn93qsL8IeOwlYtHXTrnZ5Cf+w=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # upgrade librosa to 0.10.0
++      url = "https://github.com/coqui-ai/TTS/commit/4c829e74a1399ab083b566a70c1b7e879eda6e1e.patch";
++      hash = "sha256-QP9AnMbdEpGJywiZBreojHUjq29ihqy6HxvUtS5OKvQ=";
++      excludes = [
++        "requirements.txt"
++      ];
++    })
++  ];
++
+   postPatch = let
+     relaxedConstraints = [
+       "cython"
