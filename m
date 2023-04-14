@@ -1,117 +1,45 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cc-wrapper: introduce do not wrap
-Date: Fri, 14 Apr 2023 12:33:20 +0000
-Message-ID: <226145.patch.e7791218dcb0@nixpkgs.nixlore.dev>
-In-Reply-To: <226145@nixpkgs.nixlore.dev>
-References: <226145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open62541: init at 1.3.5
+Date: Fri, 14 Apr 2023 12:42:11 +0000
+Message-ID: <226146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145/commits/e7791218dcb0d4aa3642f9518563510bdf87203b
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226146
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix     | 23 +++++++++++++------
- .../development/compilers/llvm/15/default.nix |  2 ++
- 2 files changed, 18 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index ab7d3b7bbd8c..41d5463fa741 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -18,6 +18,9 @@
- , buildPackages ? {}
- , libcxx ? null
- , grossHackForStagingNext ? false
-+# It is sometimes useful to expose naked binaries in the standard "wrapped" format.
-+# For UEFI for example.
-+, dontWrap ? false
- 
- # Whether or not to add `-B` and `-L` to `nix-support/cc-{c,ld}flags`
- , useCcForLibs ?
-@@ -235,27 +238,31 @@ stdenv.mkDerivation {
-     # We export environment variables pointing to the wrapped nonstandard
-     # cmds, lest some lousy configure script use those to guess compiler
-     # version.
--    + ''
-+    +
-+    (let
-+      conditionalWrap = dst: src: if dontWrap then "ln -s $ccPath/${src} $out/bin/${dst}" else "wrap ${dst} $wrapper $ccPath/${src}";
-+    in
-+    ''
-       export named_cc=${targetPrefix}cc
-       export named_cxx=${targetPrefix}c++
- 
-       if [ -e $ccPath/${targetPrefix}gcc ]; then
--        wrap ${targetPrefix}gcc $wrapper $ccPath/${targetPrefix}gcc
-+        ${conditionalWrap "${targetPrefix}gcc" "${targetPrefix}gcc"}
-         ln -s ${targetPrefix}gcc $out/bin/${targetPrefix}cc
-         export named_cc=${targetPrefix}gcc
-         export named_cxx=${targetPrefix}g++
-       elif [ -e $ccPath/clang ]; then
--        wrap ${targetPrefix}clang $wrapper $ccPath/clang
-+        ${conditionalWrap "${targetPrefix}clang" "clang"}
-         ln -s ${targetPrefix}clang $out/bin/${targetPrefix}cc
-         export named_cc=${targetPrefix}clang
-         export named_cxx=${targetPrefix}clang++
-       fi
- 
-       if [ -e $ccPath/${targetPrefix}g++ ]; then
--        wrap ${targetPrefix}g++ $wrapper $ccPath/${targetPrefix}g++
-+        ${conditionalWrap "${targetPrefix}g++" "${targetPrefix}g++"}
-         ln -s ${targetPrefix}g++ $out/bin/${targetPrefix}c++
-       elif [ -e $ccPath/clang++ ]; then
--        wrap ${targetPrefix}clang++ $wrapper $ccPath/clang++
-+        ${conditionalWrap "${targetPrefix}clang++" "clang++"}
-         ln -s ${targetPrefix}clang++ $out/bin/${targetPrefix}c++
-       fi
- 
-@@ -264,7 +271,7 @@ stdenv.mkDerivation {
-       elif [ -e $ccPath/cpp ]; then
-         wrap ${targetPrefix}cpp $wrapper $ccPath/cpp
-       fi
--    ''
-+    '')
- 
-     # No need to wrap gnat, gnatkr, gnatname or gnatprep; we can just symlink them in
-     + optionalString cc.langAda or false ''
-@@ -474,7 +481,7 @@ stdenv.mkDerivation {
-     ## Hardening support
-     ##
-     + ''
--      export hardening_unsupported_flags="${builtins.concatStringsSep " " ((cc.hardeningUnsupportedFlags or []) ++ lib.optional targetPlatform.isUefi "pic") /* TODO: where should this go? */}"
-+      export hardening_unsupported_flags="${builtins.concatStringsSep " " ((cc.hardeningUnsupportedFlags or []))}"
-     ''
- 
-     # Machine flags. These are necessary to support
-@@ -542,6 +549,8 @@ stdenv.mkDerivation {
-       hardening_unsupported_flags+=" stackprotector fortify pie pic"
-     '' + optionalString targetPlatform.isMicroBlaze ''
-       hardening_unsupported_flags+=" stackprotector"
-+    '' + optionalString targetPlatform.isUefi ''
-+      hardening_unsupported_flags+=" pic"
-     ''
- 
-     + optionalString (libc != null && targetPlatform.isAvr) ''
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index ce06149e62c1..8c6759e636f3 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -232,6 +232,7 @@ in let
-           (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
-           "-lunwind"
-         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
-+      dontWrap = stdenv.targetPlatform.isUefi;
-     };
- 
-     clangNoLibcxx = wrapCCWith rec {
-@@ -261,6 +262,7 @@ in let
-         "-rtlib=compiler-rt"
-         "-B${targetLlvmLibraries.compiler-rt}/lib"
-       ];
-+      dontWrap = stdenv.targetPlatform.isUefi;
-     };
- 
-     clangNoCompilerRt = wrapCCWith rec {
+[open62541](https://www.open62541.org/) is an open source implementation of OPC UA.
+
+I tested the build of `open62451` and `open62541.tests` on x86_64-linux.
+
+
+@harvidsen, you might be interested since you maintain asyncua, another OPC UA library.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226146
+base-commit: 8dd0f0a459b206fc4209570f6b7ce44ae66f264e
