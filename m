@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FeliciousX" <FeliciousX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot coerce null to string (M1 Mac)
-Date: Fri, 14 Apr 2023 09:22:22 +0000
-Message-ID: <217856.closed.1681464142@nixpkgs.nixlore.dev>
-In-Reply-To: <217856@nixpkgs.nixlore.dev>
-References: <217856@nixpkgs.nixlore.dev>
+Subject: Re: Package request: playwright test
+Date: Fri, 14 Apr 2023 12:39:27 +0000
+Message-ID: <217693.c1508445239@nixpkgs.nixlore.dev>
+In-Reply-To: <217693@nixpkgs.nixlore.dev>
+References: <217693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/217693#issuecomment-1508445239
+X-GitHub-Login: FeliciousX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+how'd you go with packaging them? I would love to help test or review them :smile:
