@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bascht" <bascht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openai: 0.27.2 -> 0.27.4
-Date: Fri, 14 Apr 2023 09:16:09 +0000
-Message-ID: <224681.merged.1681463769@nixpkgs.nixlore.dev>
-In-Reply-To: <224681@nixpkgs.nixlore.dev>
-References: <224681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 8.65.0 -> 8.67.1
+Date: Fri, 14 Apr 2023 11:23:23 +0000
+Message-ID: <224618.c1508359991@nixpkgs.nixlore.dev>
+In-Reply-To: <224618@nixpkgs.nixlore.dev>
+References: <224618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224618#issuecomment-1508359991
+X-GitHub-Login: bascht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ed78f017cd0bdc4cb21ffaf77d15a471cf546dc.
+@WolfangAukang @hexchen bumped the version again since we released 8.67.1 this week. 
+
+Also - I chose `assets.alfaview.com` over the old host name since it's the one we officially support and use for the official download / update URL.
+
+Merge away if this looks good to you. :smile_cat:
