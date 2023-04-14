@@ -1,19 +1,15 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: remove run-time dependency of perl due to c_rehash
-Date: Fri, 14 Apr 2023 10:12:19 +0000
-Message-ID: <226108.c1508277632@nixpkgs.nixlore.dev>
-In-Reply-To: <226108@nixpkgs.nixlore.dev>
-References: <226108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripasso-cursive: 0.6.2 -> 0.6.4
+Date: Fri, 14 Apr 2023 10:21:42 +0000
+Message-ID: <226124.merged.1681467702@nixpkgs.nixlore.dev>
+In-Reply-To: <226124@nixpkgs.nixlore.dev>
+References: <226124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226108#issuecomment-1508277632
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226124
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-built the 2 commits on top of master (x86_64-linux):
-
-![image](https://user-images.githubusercontent.com/81654/232016781-c6767c47-7ac1-4eb6-b8ea-5eedbcc21e68.png)
-
-nice work
+Merged into master as bc8ebd6a1249ea537fc229ff0108e8e3101f6f38.
