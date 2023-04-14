@@ -1,27 +1,15 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Fri, 14 Apr 2023 12:46:45 +0000
-Message-ID: <219815.rc1166794331@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1159882485@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1159882485@nixpkgs.nixlore.dev>
+Subject: Re: [tor-browser] Proxy server refusing connections
+Date: Fri, 14 Apr 2023 16:20:18 +0000
+Message-ID: <219750.c1508915032@nixpkgs.nixlore.dev>
+In-Reply-To: <219750@nixpkgs.nixlore.dev>
+References: <219750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1166794331
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750#issuecomment-1508915032
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +, symlinkJoin
-> +}:
-> +
-> +let
-> +  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-> +  inherit (cudaPackages) backendStdenv cudaVersion;
-> +
-> +  # for cuda support, we are waiting on opencv: misc CUDA-related updates and fixes; add enableLto #221370
-
-#221370 has been merged into master. @SuperSandro2000
+This issue only started happening on my machine after deleting `~/.local/share/tor-browser` today.
