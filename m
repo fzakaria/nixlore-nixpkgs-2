@@ -1,23 +1,15 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
-Date: Fri, 14 Apr 2023 10:04:48 +0000
-Message-ID: <225741.rc1166633969@nixpkgs.nixlore.dev>
-In-Reply-To: <225741.rc1165388770@nixpkgs.nixlore.dev>
-References: <225741@nixpkgs.nixlore.dev> <225741.rc1165388770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: put targetPrefix in pname
+Date: Fri, 14 Apr 2023 10:05:27 +0000
+Message-ID: <225936.merged.1681466727@nixpkgs.nixlore.dev>
+In-Reply-To: <225936@nixpkgs.nixlore.dev>
+References: <225936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1166633969
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225936
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-> @@ -28,7 +29,7 @@
->    libsOnly ? false
->  , # don't include the bundled 32-bit libraries on 64-bit platforms,
->    # even if it’s in downloaded binary
-> -  disable32Bit ? false
-> +  disable32Bit ? stdenv.hostPlatform.system == "aarch64-linux"
-
-... which feels a bit counter-intuitive that we set disable32Bit to true if building i686-linux drivers :)
+Merged into staging as ecbbd3104f536083ae52bca1c6e9262b17ed79ff.
