@@ -1,42 +1,40 @@
-From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt-cli: 1.1 -> 1.1.1
-Date: Fri, 14 Apr 2023 10:26:54 +0000
-Message-ID: <226130.patch.b5782c85c73c@nixpkgs.nixlore.dev>
-In-Reply-To: <226130@nixpkgs.nixlore.dev>
-References: <226130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.morbig: take OCaml dependencies individually
+Date: Fri, 14 Apr 2023 10:27:56 +0000
+Message-ID: <226131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226130/commits/b5782c85c73cab9a204cfe9eea79de24a07e6d8e
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226131
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chatgpt-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/chatgpt-cli/default.nix b/pkgs/tools/misc/chatgpt-cli/default.nix
-index a81be70cb1f1..0b444893e5f4 100644
---- a/pkgs/tools/misc/chatgpt-cli/default.nix
-+++ b/pkgs/tools/misc/chatgpt-cli/default.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "chatgpt";
--  version = "1.1";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "j178";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-HhpllMpr9VvtpaFMDPPQpJLyyJhKI4uWQswsFLrMhos=";
-+    hash = "sha256-sGcVtppw1q05ICcYyRcF2gpFCzbBftaxAM4X4/k48as=";
-   };
- 
--  vendorHash = "sha256-QsK2ghfmhqSDCPiQz0/bdGJvxijDGSi4kAG6f8hJyrg=";
-+  vendorHash = "sha256-lD9G8N1BpWda2FAi80qzvdiQXoJIWl529THYMfQmXtg=";
- 
-   subPackages = [ "." ];
- 
+After discussion in https://github.com/NixOS/nixpkgs/pull/226101#discussion_r1166595187, I come back to fix the `ocamlPackages.morbig` package so that it takes input OCaml packages individually instead of just taking `ocamlPackages`.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226131
+base-commit: 0135b7a556ee60144b143b071724fa44348a188e
