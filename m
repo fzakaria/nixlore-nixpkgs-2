@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python-cryptography: fix cross
-Date: Fri, 14 Apr 2023 16:09:02 +0000
-Message-ID: <226120.rc1167028861@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 16:10:30 +0000
+Message-ID: <226120.rc1167031335@nixpkgs.nixlore.dev>
 In-Reply-To: <226120.rc1166493222@nixpkgs.nixlore.dev>
 References: <226120@nixpkgs.nixlore.dev> <226120.rc1166493222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226120#discussion_r1167028861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226120#discussion_r1167031335
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,23 @@ Content-Transfer-Encoding: 8bit
 > +    cargo
 > +    rustc
 
-It would be similar to https://github.com/NixOS/nixpkgs/issues/211340 but it's not the issue here because those attrs are spliced correctly pkgsCross.aarch64-multiplatform.__splicedPackages.rustPlatform.rust.rustc.__spliced (because they're not inside a derivation, read through the issue.)
+```diff
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index ba2407923f3..105a5dd4dfc 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -77,6 +77,8 @@ buildPythonPackage rec {
+     "--disable-pytest-warnings"
+   ];
+ 
++  passthru = { inherit rustPlatform; };
++
+   disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     # aarch64-darwin forbids W+X memory, but this tests depends on it:
+     # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
+```
 
 ```
-nix-repl> pkgsCross.aarch64-multiplatform.python3Packages.cryptography.nativeBuildInputs
-[ ... «derivation /nix/store/7zsx9k68akrnhbznhr2q63fcxv853ksv-cargo-setup-hook.sh.drv» «derivation /nix/store/31rhagc1nqf5d0wdjwvc0hbg3dg71xcl-python3.10-setuptools-rust-1.5.2.drv» «derivation /nix/store/1977acij72524vy0c8ij19ng7nzrf6yv-cargo-1.68.2.drv» «derivation /nix/store/b0lpygng67j4iww09wr9c45gl66vs84d-rustc-1.68.2.drv» ]
+nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.python3Packages.cryptography.rustPlatform.rust.rustc.__spliced
+{ buildBuild = «derivation /nix/store/b0lpygng67j4iww09wr9c45gl66vs84d-rustc-1.68.2.drv»; buildHost = «derivation /nix/store/b0lpygng67j4iww09wr9c45gl66vs84d-rustc-1.68.2.drv»; buildTarget = «derivation /nix/store/b0lpygng67j4iww09wr9c45gl66vs84d-rustc-1.68.2.drv»; hostHost = «derivation /nix/store/g01vq22qlqgpcihqjvg2g79byg04gplv-rustc-1.68.2.drv»; hostTarget = «derivation /nix/store/g01vq22qlqgpcihqjvg2g79byg04gplv-rustc-1.68.2.drv»; }
 ```
-
-no aarch64-unknown-linux-gnu suffix so they should be for build
