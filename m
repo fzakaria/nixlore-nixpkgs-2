@@ -1,95 +1,42 @@
-From: "camoles" <camoles@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: androidenv.emulateApp is bringing very old revisions of android images
-Date: Fri, 14 Apr 2023 10:30:17 +0000
-Message-ID: <226133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbHostCpuOnly: init
+Date: Fri, 14 Apr 2023 10:44:27 +0000
+Message-ID: <226134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226133
-X-GitHub-Login: camoles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226134
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-emulateApp is fetching very old revisions of (at least some) android api levels images.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+Closure size 843.9M -> 212.3M
 
-1. Save the code below as shell.nix
-```
-{ pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/7ecf5641d3e8d77f971238e9ee3a58f5ea8fd6b2.tar.gz") {
-      config.android_sdk.accept_license = true;
-      config.allowUnfree = true;
-   }
-}:
+https://github.com/NixOS/nixpkgs/issues/203962
 
-with pkgs;
+###### Things done
 
-  let
-
-    emulator = androidenv.emulateApp {
-      name = "test-emulator";
-      platformVersion = "26";
-      abiVersion = "x86_64";
-      systemImageType = "google_apis";
-    };
-
-  in
-
-    mkShell {
-      packages = [ emulator ];
-      shellHook = ''
-        export TMPDIR=/tmp;
-        NIX_ANDROID_EMULATOR_FLAGS="-gpu swiftshader_indirect " run-test-emulator
-        exit
-      '';
-    }
-```
-2. Run it with ```nix-shell shell.nix```
-
-3. An android api level 26 (Android version 8.0) emulator should be spawn. In the terminal output it should be possible to find:
-```
-[=======================================] 100% Fetch remote repository...       
-Available Android targets:
-----------
-id: 1 or "android-26"
-     Name: Android API 26
-     Type: Platform
-     API level: 26
-     Revision: 2
-[=======================================] 100% Fetch remote repository...       
-```
-
-Which indicates that this is using Revision 2 of API level 26. If you create an emulator using the gui in android-studio, you can see the revision that is brought as of today is 16.
-
-### Expected behavior
-androidenv.emulateApp should be using revision 16 for API level 26.
-
-### Additional context
-
-In 2017, sdk-tools have been deprecated in favor of the new "command-line-tools"
-https://developer.android.com/tools/releases/sdk-tools
-
-I see [some work](https://github.com/NixOS/nixpkgs/commit/9c4e43ab70c506875684619f30d6d16f093e87d5) has been done by @hadilq to bring ```cmdline-tools``` to androidenv. But, the old ```tools``` is still there and I suspect being used to fetch information about the available releases? I am not sure about this but as you can see, androidenv.emulateApp is bringing revision 2 of api level 26 where it should be revision 16.
-
-### Notify maintainers
-
-I believe @hadilq was the last person to touch this, so maybe it is still fresh in his mind how this works
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.9, NixOS, 22.11 (Raccoon), 22.11.3184.9b8e5abb183`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(user): `""`
- - channels(root): `"nixos-22.11, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226133
+GitHub: https://github.com/NixOS/nixpkgs/pull/226134
+base-commit: bc8ebd6a1249ea537fc229ff0108e8e3101f6f38
