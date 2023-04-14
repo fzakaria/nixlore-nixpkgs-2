@@ -1,79 +1,42 @@
-From: "leon-barrett" <leon-barrett@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Directories in make-disk-image contents end up in a subdirectory of target
-Date: Fri, 14 Apr 2023 22:33:49 +0000
-Message-ID: <226203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicle-cli: fix build by setting `auditable = false`
+Date: Fri, 14 Apr 2023 22:38:31 +0000
+Message-ID: <226204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226203
-X-GitHub-Login: leon-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226204
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`make-disk-image` takes an argument `contents` that copies source paths into the resulting VM image. It seems to work fine when the sources are files or `pkgs.writeText`, but when copying directories, they end up nested inside the target directory named with a nix-store-like path. This is not what I expected, it is hard to use, and I do not think it is the intended behavior.
+###### Description of changes
 
-### Steps To Reproduce
-1. Create these files:
-```
-# demo.nix
-{ nixpkgs ? import <nixpkgs> {  } }:
-let
-  lib = nixpkgs.lib;
-  pkgs = nixpkgs.pkgs;
-  system = "x86_64-linux";
-  makeDiskImage = import "${pkgs.path}/nixos/lib/make-disk-image.nix";
-  evalConfig = import "${pkgs.path}/nixos/lib/eval-config.nix";
-  image = {
-    lib = pkgs.lib;
-    pkgs = pkgs;
-    config = (evalConfig { inherit system; inherit pkgs; modules = [ ./nixos/configuration.nix ]; }).config;
-    name = "test NixOS image";
-    format = "qcow2";
-    contents = [
-      { source = ./directory; target = "/directory"; }
-    ];
-  };
-in {
-  image = makeDiskImage image;
-}
-```
-```
-# directory/file
-contents
-```
-(and additional `configuration.nix`, see attached [demo.tar.gz](https://github.com/NixOS/nixpkgs/files/11237507/demo.tar.gz)).
-2. Build the VM image with `nix-build demo.nix`.
-3. Run the VM image, e.g. with `cp -f --no-preserve=mode result/nixos.qcow2 . && virt-install --name=nixos --vcpus=4 --memory=4096 --import --disk nixos.qcow2 --os-variant=nixos-unstable`.
-4. Log in with credentials literal `user:password`.
-5. Note that `/directory` contains a subdirectory with a Nix-store-like path, e.g. `/directory/frz...-directory` instead of `file`.
+Closes #226183
 
-### Expected behavior
-I expected that the `directory` source would end up at the `/directory` target, as happens with contents objects that are files.
+The build was broken by #223320: the `abigen` macro from `ethers` has some heuristics to detect dependencies to find out where to import from; this does not seem to work with cargo-auditable (maybe that is resolved in a newer `ethers` release; radicle-cli depends on 0.6.2 while the latest release is 2.0.3).
 
-### Screenshots
-![screenshot-2023-04-14_15-25](https://user-images.githubusercontent.com/1879746/232164860-4be5df67-1271-41c6-8f80-26950ef35397.png)
+###### Things done
 
-### Additional context
-I will have a PR with a test and fix up soon.
-
-When changing the behavior of a function that is already widely used, even fixing a bug can cause problems for people. I checked, but I did not find any existing usages of `make-disk-image` with directories in `nixpkgs`. And given how broken the directory support seems, I suspect that it is not actually used in the wild, so I think it is okay to fix this behavior.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.0-38-generic, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixpkgs"`
- - channels(leon): `"home-manager, nixpkgs"`
- - nixpkgs: `/home/leon/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226203
+GitHub: https://github.com/NixOS/nixpkgs/pull/226204
+base-commit: 3a776e1e30bc6d45847c9c7614788417a0a78097
