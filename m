@@ -1,23 +1,17 @@
-From: "yamashitax" <yamashitax@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flamegraph: copy php and python files
-Date: Thu, 13 Apr 2023 23:36:55 +0000
-Message-ID: <225984.rc1166126678@nixpkgs.nixlore.dev>
-In-Reply-To: <225984.rc1165438957@nixpkgs.nixlore.dev>
-References: <225984@nixpkgs.nixlore.dev> <225984.rc1165438957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oomd: monitor some slices by default
+Date: Fri, 14 Apr 2023 00:17:28 +0000
+Message-ID: <225747.c1507759178@nixpkgs.nixlore.dev>
+In-Reply-To: <225747@nixpkgs.nixlore.dev>
+References: <225747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225984#discussion_r1166126678
-X-GitHub-Login: yamashitax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225747#issuecomment-1507759178
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/flamegraph/default.nix b/pkgs/development/tools/flamegraph/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->      runHook preInstall
->  
->      mkdir -p $out/bin
-> -    for x in $src/*.pl $src/*.awk $src/dev/*.pl $src/dev/*.d; do
-> +    for x in $src/*.pl $src/*.awk $src/*.py $src/*.php $src/dev/*.pl $src/dev/*.d; do
+User slices are problematic and depend on a proper launcher and terminals that support launching everything in cgroups. Should likely only be a default, when on KDE and GNOME, but nowhere else.
 
-No, it is up to the user to download the appropriate interpreter.
+cc @jtojnar @K900
