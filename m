@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Fix the function locations always pointing to master
-Date: Fri, 14 Apr 2023 15:17:46 +0000
-Message-ID: <226057.merged.1681485466@nixpkgs.nixlore.dev>
-In-Reply-To: <226057@nixpkgs.nixlore.dev>
-References: <226057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.17.0 -> 1.17.1
+Date: Fri, 14 Apr 2023 15:25:13 +0000
+Message-ID: <226152.c1508789282@nixpkgs.nixlore.dev>
+In-Reply-To: <226152@nixpkgs.nixlore.dev>
+References: <226152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226152#issuecomment-1508789282
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c76b92372d18f49dd3666dd05a052ea83c8870.
+> @caarlos0 thanks for this PR (and for goreleaser as well <3). Could you include a link to the changelog entry in future PRs, or just even a link to the release page for the release, as it helps when reviewing packages.
+
+sure thing, will do! thanks for the feedback @techknowlogick 🙏
