@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: accept gracefully packages without pname or version
-Date: Fri, 14 Apr 2023 12:03:35 +0000
-Message-ID: <226070.merged.1681473815@nixpkgs.nixlore.dev>
-In-Reply-To: <226070@nixpkgs.nixlore.dev>
-References: <226070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/peroxide: correct option doc
+Date: Fri, 14 Apr 2023 12:03:48 +0000
+Message-ID: <226139.r1385334239@nixpkgs.nixlore.dev>
+In-Reply-To: <226139@nixpkgs.nixlore.dev>
+References: <226139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226070
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226139#pullrequestreview-1385334239
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a58da07fc69dd9706c06aace7211108c55faaaef.
+Approved.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
