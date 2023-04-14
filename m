@@ -1,40 +1,106 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dayon: init at 11.0.7
-Date: Fri, 14 Apr 2023 13:44:55 +0000
-Message-ID: <226155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dayon: init at 11.0.7
+Date: Fri, 14 Apr 2023 13:44:56 +0000
+Message-ID: <226155.patch.3b55cf992cb0@nixpkgs.nixlore.dev>
+In-Reply-To: <226155@nixpkgs.nixlore.dev>
+References: <226155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226155/commits/3b55cf992cb06bfb81203b7a9008326ab54c8973
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-An easy to use, cross-platform remote desktop assistance solution
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226155
-base-commit: b6fbd87328f8eabd82d65cc8f75dfb74341b0ace
+ .../networking/remote/dayon/default.nix       | 67 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/applications/networking/remote/dayon/default.nix
+
+diff --git a/pkgs/applications/networking/remote/dayon/default.nix b/pkgs/applications/networking/remote/dayon/default.nix
+new file mode 100644
+index 000000000000..d96ab8713640
+--- /dev/null
++++ b/pkgs/applications/networking/remote/dayon/default.nix
+@@ -0,0 +1,67 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, ant
++, jdk
++, jre
++, makeWrapper
++, copyDesktopItems
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dayon";
++  version = "11.0.7";
++
++  src = fetchFromGitHub {
++    owner = "RetGal";
++    repo = "dayon";
++    rev = "v${version}";
++    hash = "sha256-3TbJVM5po4aUAOsY7JJs/b5tUzH3WGnca/H83IeMQ2s=";
++  };
++
++  # https://github.com/RetGal/Dayon/pull/66
++  postPatch = ''
++    substituteInPlace resources/deb/dayon_assisted.desktop resources/deb/dayon_assistant.desktop \
++      --replace "Exec=/usr/bin/" "Exec="
++  '';
++
++  nativeBuildInputs = [
++    ant
++    jdk
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    ant
++    runHook postBuild
++  '';
++
++  desktopItems = [
++    "resources/deb/dayon_assisted.desktop"
++    "resources/deb/dayon_assistant.desktop"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 build/dayon.jar $out/share/dayon/dayon.jar
++    mkdir -p $out/bin
++    makeWrapper ${jre}/bin/java $out/bin/dayon \
++      --add-flags "-jar $out/share/dayon/dayon.jar"
++    makeWrapper ${jre}/bin/java $out/bin/dayon_assisted \
++      --add-flags "-cp $out/share/dayon/dayon.jar mpo.dayon.assisted.AssistedRunner"
++    makeWrapper ${jre}/bin/java $out/bin/dayon_assistant \
++      --add-flags "-cp $out/share/dayon/dayon.jar mpo.dayon.assistant.AssistantRunner"
++    install -Dm644 resources/dayon.png $out/share/icons/hicolor/128x128/apps/dayon.png
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://retgal.github.io/Dayon/index.html";
++    description = "An easy to use, cross-platform remote desktop assistance solution";
++    license = licenses.gpl3Plus; # https://github.com/RetGal/Dayon/issues/59
++    platforms = platforms.all;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 189bbc677e86..334ab28bd7db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29469,6 +29469,8 @@ with pkgs;
+     extraIntegrations = extras;
+   };
+ 
++  dayon = callPackage ../applications/networking/remote/dayon { };
++
+   ddgr = callPackage ../applications/misc/ddgr { };
+ 
+   deadbeef = callPackage ../applications/audio/deadbeef { };
