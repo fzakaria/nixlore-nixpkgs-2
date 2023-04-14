@@ -1,42 +1,35 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zen-kernels: {6.2.9-zen1,6.2.10-lqx1} -> {6.2.11-zen1,6.2.11-lqx3}
-Date: Fri, 14 Apr 2023 00:44:24 +0000
-Message-ID: <226096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-lqx: 6.2.10-lqx1 -> 6.2.11-lqx3
+Date: Fri, 14 Apr 2023 00:44:25 +0000
+Message-ID: <226096.patch.8ceb20e2244f@nixpkgs.nixlore.dev>
+In-Reply-To: <226096@nixpkgs.nixlore.dev>
+References: <226096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226096/commits/8ceb20e2244f4717080b171674d24966fecb27e1
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Latest cut for latest kernel bumps.
-
-###### Things done
-
-I haven't had time to build this one yet.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226096
-base-commit: 6c203eab0160e774fd015d47bef48d7783cdf2fc
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index cee38c518967..e46bddb6ae00 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -11,9 +11,9 @@ let
+   };
+   # ./update-zen.py lqx
+   lqxVariant = {
+-    version = "6.2.10"; #lqx
+-    suffix = "lqx1"; #lqx
+-    sha256 = "0lrpwn1s0mlh03wlx1gxqy68v84c2yaswd0fxwh28dqiy0sk8zgj"; #lqx
++    version = "6.2.11"; #lqx
++    suffix = "lqx3"; #lqx
++    sha256 = "0lmjjpxxl31g33ynwwfj0s3q4vwgdqlyak80c67m72234w43a5xj"; #lqx
+     isLqx = true;
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
