@@ -1,32 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
-Date: Fri, 14 Apr 2023 06:35:06 +0000
-Message-ID: <225920.rc1166348254@nixpkgs.nixlore.dev>
-In-Reply-To: <225920.patch.b3fa79bb8965@nixpkgs.nixlore.dev>
-References: <225920@nixpkgs.nixlore.dev> <225920.patch.b3fa79bb8965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oomd: monitor some slices by default
+Date: Fri, 14 Apr 2023 06:39:28 +0000
+Message-ID: <225747.c1508002911@nixpkgs.nixlore.dev>
+In-Reply-To: <225747@nixpkgs.nixlore.dev>
+References: <225747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#discussion_r1166348254
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225747#issuecomment-1508002911
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -214,47 +214,87 @@ The last checkbox is fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blo
->  - Hydra builds for master and staging should not be used as testing platform, it’s a build farm for changes that have been already tested.
->  - When changing the bootloader installation process, extra care must be taken. Grub installations cannot be rolled back, hence changes may break people’s installations forever. For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
->  
-> +### Branches
-> +
-> +The nixpkgs repo has three major branches: `master`, `staging`, and
-> +`staging-next`.
+How does it behave on Fedora for these DEs? Do they come with instructions to disable they by-default-being-on behaviour, or do they enable it only when KDE or GNOME are enabled?
 
-```suggestion
-The `nixpkgs` repository has three major branches:
-- `master`
-- `staging`
-- `staging-next`
-```
+If this is an unconditional default in Fedora, these DEs behaving problematic in OOM situations won't be a limited to NixOS problem, and these DEs will eventually support it. It's something they need to fix, and if we can't reliably do this automatically, I'd rather leave changing your system config to accommodate the chosen DE to the user, and mention it in the release notes.
 
-To better distinguish Nixpkgs the project and `nixpkgs` the GitHub repository. I'm a bit annoying here because people constantly confuse different concepts and I think we should use more signaling to help avoid that.
+Edit: that's the change proposal, and it's enabled unconditionally, no matter what DE is used: https://fedoraproject.org/wiki/Changes/EnableSystemdOomd
