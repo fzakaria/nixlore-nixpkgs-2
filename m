@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] nixosTests.cage: fix OCR properly
-Date: Fri, 14 Apr 2023 22:33:06 +0000
-Message-ID: <226202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.cage: fix OCR properly
+Date: Fri, 14 Apr 2023 22:33:07 +0000
+Message-ID: <226202.patch.c46f39151fc5@nixpkgs.nixlore.dev>
+In-Reply-To: <226202@nixpkgs.nixlore.dev>
+References: <226202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226202/commits/c46f39151fc5ae17aae35937165eca08d025d9ec
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #225140.
+The underlying problem with OCR in this test has been that the only
+font installed was DejaVu Sans, a proportional font, which xterm would
+try to render as monospace.  This produced very broken looking text,
+which the OCR understandably had trouble with.  With an actual
+monospace font installed, there are no more problems and we don't need
+the hacks.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 1f6e978e153e6248f20bf504e28c2da394e4c3a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226202
-base-commit: 781df3d2de37ace250ba3c2731606c0b6bee465b
+ nixos/tests/cage.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/cage.nix b/nixos/tests/cage.nix
+index 39c8d0441b6d..db1b7854673d 100644
+--- a/nixos/tests/cage.nix
++++ b/nixos/tests/cage.nix
+@@ -10,11 +10,13 @@ import ./make-test-python.nix ({ pkgs, ...} :
+ 
+   {
+     imports = [ ./common/user-account.nix ];
++
++    fonts.fonts = with pkgs; [ dejavu_fonts ];
++
+     services.cage = {
+       enable = true;
+       user = "alice";
+-      # Disable color and bold and use a larger font to make OCR easier:
+-      program = "${pkgs.xterm}/bin/xterm -cm -pc -fa Monospace -fs 24";
++      program = "${pkgs.xterm}/bin/xterm";
+     };
+ 
+     # Need to switch to a different GPU driver than the default one (-vga std) so that Cage can launch:
