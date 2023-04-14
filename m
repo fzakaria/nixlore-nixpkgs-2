@@ -1,19 +1,29 @@
 From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] gnome-feeds: 0.16.2 -> 2.2.0
-Date: Thu, 13 Apr 2023 18:46:56 +0000
-Message-ID: <217060.c1507456755@nixpkgs.nixlore.dev>
-In-Reply-To: <217060@nixpkgs.nixlore.dev>
-References: <217060@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 02:46:59 +0000
+Message-ID: <217060.rc1166224525@nixpkgs.nixlore.dev>
+In-Reply-To: <217060.rc1165442380@nixpkgs.nixlore.dev>
+References: <217060@nixpkgs.nixlore.dev> <217060.rc1165442380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217060#issuecomment-1507456755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217060#discussion_r1166224525
 X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for reviewing! I'm responding to a couple comments about syndom here.
+> diff --git a/pkgs/development/python-modules/syndom/default.nix b/pkgs/development/python-modules/syndom/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "gabmus";
+> +    repo = "syndication-domination";
+> +    rev = "75920321062d682437f3fb0319dad227d8b18f6c";
+> +    sha256 = "sha256-fOlE9CsNcmGkVBXaqYHxLDWB8voeRp46+dZYIJIwg7o=";
+> +  };
+> +
+> +  # Python 2.x is not supported.
+> +  disabled = !isPy3k;
 
-I forgot to leave a comment before, but I'm not 100% on who should be a maintainer of syndom, I'm still learning Nix packaging and stopped using gnome-feeds as my main RSS reader, so I'm not sure I'd be the best choice. I can add myself to the maintainers list if there *must* be someone.
+You're right pybind11 says it supports Python 3.6+. I based this off of gst-python and other modules with `format = "other"` which have the attribute set after `src`. Moved it to be below `version` and next to format.
 
-Syndom is tailor-made to gnome-feeds, so packaging it where listparser was might make sense especially when the creator of gnome-feeds adds features to it when needed by gnome-feeds without a version bump (see [56259b86](https://gitlab.com/gabmus/gnome-feeds/-/commit/56259b869619431c75aa45df06d537c21532bc69)). I'm also don't know how to convert a package with python bindings to a python package like you suggested.
+[pkgs/development/python-modules/syndom/default.nix](https://github.com/NixOS/nixpkgs/blob/aa087eb3af9621b2a062853d8cb1e36b8e4e611a/pkgs/development/python-modules/gst-python/default.nix)
