@@ -1,31 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lorri: install direnv
-Date: Fri, 14 Apr 2023 13:19:46 +0000
-Message-ID: <226150.patch.1c5ca89f42e6@nixpkgs.nixlore.dev>
-In-Reply-To: <226150@nixpkgs.nixlore.dev>
-References: <226150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add: ldflags to set version of application
+Date: Fri, 14 Apr 2023 13:37:18 +0000
+Message-ID: <226151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226150/commits/1c5ca89f42e6cc17815f8e10585c8f862172158e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226151
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-direnv is required to allow files to be run by lorri, so it should be installed, too.
----
- nixos/modules/services/development/lorri.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/development/lorri.nix b/nixos/modules/services/development/lorri.nix
-index 8c64e3d9a560..74f56f5890fc 100644
---- a/nixos/modules/services/development/lorri.nix
-+++ b/nixos/modules/services/development/lorri.nix
-@@ -50,6 +50,6 @@ in {
-       };
-     };
- 
--    environment.systemPackages = [ cfg.package ];
-+    environment.systemPackages = [ cfg.package pkgs.direnv ];
-   };
- }
+Add ldflags to set version of application.
+`pet version` shows now `pet version 0.4.0` (like it should), instead of `pet version dev`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226151
+base-commit: 87edbd74246ccdfa64503f334ed86fa04010bab9
