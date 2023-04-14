@@ -1,27 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dssp: 4.0.5 -> 4.2.2.1
-Date: Fri, 14 Apr 2023 01:07:47 +0000
-Message-ID: <221957.rc1166172099@nixpkgs.nixlore.dev>
-In-Reply-To: <221957.rc1166088679@nixpkgs.nixlore.dev>
-References: <221957@nixpkgs.nixlore.dev> <221957.rc1166088679@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 01:11:44 +0000
+Message-ID: <221957.c1507792882@nixpkgs.nixlore.dev>
+In-Reply-To: <221957@nixpkgs.nixlore.dev>
+References: <221957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221957#discussion_r1166172099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221957#issuecomment-1507792882
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcifpp/default.nix b/pkgs/development/libraries/libcifpp/default.nix
-> @@ -1,19 +1,23 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "PDB-REDO";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "0mhplcpni4p8lavrq4fz9qq8mbxhvpnlxzy55yrz8y07d76ajg6y";
-> +    sha256 = "sha256-KJGcopGhCWSl+ElG3BPJjBf/kvYJowOHxto6Ci1IMco=";
-> +    fetchSubmodules = true;
-
-I don't remember why this appeared, but thanks for finding it.
+Thank you for your reviewing.
