@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.11] matrix-synapse: 1.80.0 -> 1.81.0, canonicaljson: 1.6.5 -> 2.0.0
-Date: Fri, 14 Apr 2023 14:01:36 +0000
-Message-ID: <226007.merged.1681480896@nixpkgs.nixlore.dev>
-In-Reply-To: <226007@nixpkgs.nixlore.dev>
-References: <226007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
+Date: Fri, 14 Apr 2023 14:04:26 +0000
+Message-ID: <225741.rc1166877445@nixpkgs.nixlore.dev>
+In-Reply-To: <225741.rc1165388770@nixpkgs.nixlore.dev>
+References: <225741@nixpkgs.nixlore.dev> <225741.rc1165388770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226007
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1166877445
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as caa1ab29f27b4c91a2150fb4906d6730be0fae38.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -28,7 +29,7 @@
+>    libsOnly ? false
+>  , # don't include the bundled 32-bit libraries on 64-bit platforms,
+>    # even if it’s in downloaded binary
+> -  disable32Bit ? false
+> +  disable32Bit ? stdenv.hostPlatform.system == "aarch64-linux"
+
+Now I changed it back to `disable32Bit ? stdenv.hostPlatform.system == "aarch64-linux"`
