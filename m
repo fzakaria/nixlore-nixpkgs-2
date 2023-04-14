@@ -1,31 +1,32 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] submitting-changes.chapter.md: explain *why* we have three branches
-Date: Fri, 14 Apr 2023 08:43:19 +0000
-Message-ID: <225920.rc1166505198@nixpkgs.nixlore.dev>
-In-Reply-To: <225920.patch.b3fa79bb8965@nixpkgs.nixlore.dev>
-References: <225920@nixpkgs.nixlore.dev> <225920.patch.b3fa79bb8965@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 08:56:47 +0000
+Message-ID: <225920.r1384701494@nixpkgs.nixlore.dev>
+In-Reply-To: <225920@nixpkgs.nixlore.dev>
+References: <225920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#discussion_r1166505198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225920#pullrequestreview-1384701494
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -214,47 +214,87 @@ The last checkbox is fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blo
-> [...]
-> +manual merge to make sure it is good use of compute power.
-> +
-> +Nixpkgs has two branches so that there is one branch (`staging`)
-> +which accepts mass-rebuilding commits, and one fast-rebuilding
-> +branch which accepts independent PRs (`master`).  The `staging-next`
-> +branch allows the Hydra operators to "batch up" groups of commits to
-> +`staging` to be built.  By keeping the `staging-next` branch
-> +separate from `staging`, this "batching" decision does not block
+Changes requested.
 
-```suggestion
-separate from `staging`, this batching does not block
-```
+That's a very valuable addition, but I think we should restructure it a bit to make more probable that readers build the right mental model of what's going on, and we can do that by constructing a clearer narrative. Therefore I didn't go into detailed review, and while those suggestions apply in general, they may become invalid in their specific form if the text structure changes. (It would be sensible to incorporate them first and then continuing work on the contents.)
 
-Nothing peculiar about batching that seems to warrant putting it in quotes.
+Right now the problem I see is that we're introducing at least three distinct concepts:
+- mass rebuilds
+- the branch structure
+- merge and batch strategies
+
+But the text begins with the branches as if it were the key concept, and otherwise lumps everything together and interleaves subjects without a clear progression. Really what the whole thing is about is an optimization of resource use, and the setup is a particular solution motivated by the phenomenon of mass rebuilds. The text should reflect that and present the information it already contains in the following order:
+1. what mass rebuilds are (caused by change in widely used build inputs) and why it's a problem (extreme resource use and delays in fixing broken builds, whatever, you're the expert on this)
+2. which solution Nixpkgs maintainers came up with (perform mass rebuilds on separate branch, batch them up on intermediate branch)
+3. what these branches are called and how exactly changes progress through that system
+4. illustration and diagram description
+
+It probably makes sense to leave the first paragraph as the top level information one will primarily care about to look up the branch names, as a reminder, and then go into the sequence I proposed.
+
+Also please use one line per sentence, it's much easier to make focused suggestions that way. The diffs become unwieldy quickly if lines are broken at arbitrary points.
