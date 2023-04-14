@@ -1,72 +1,36 @@
-From: "Niols" <niols@niols.fr>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.morbig: init at 0.11.0
-Date: Fri, 14 Apr 2023 02:04:55 +0000
-Message-ID: <226101.patch.695337622b84@nixpkgs.nixlore.dev>
-In-Reply-To: <226101@nixpkgs.nixlore.dev>
-References: <226101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joplin-desktop: Add support for `NIXOS_OZONE_WL`
+Date: Fri, 14 Apr 2023 02:29:24 +0000
+Message-ID: <226102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226101/commits/695337622b84700a1eec3ffe714276ae98a6395c
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226102
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/morbig/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/morbig/default.nix
+###### Things done
 
-diff --git a/pkgs/development/ocaml-modules/morbig/default.nix b/pkgs/development/ocaml-modules/morbig/default.nix
-new file mode 100644
-index 000000000000..951bf8ea00c7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/morbig/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildDunePackage, fetchFromGitHub, ocamlPackages }:
-+
-+buildDunePackage rec {
-+  pname = "morbig";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "colis-anr";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-fOBaJHHP/Imi9UDLflI52OdKDcmMxpl+NH3pfofmv/o=";
-+  };
-+
-+  duneVersion = "3";
-+
-+  nativeBuildInputs = with ocamlPackages; [
-+    menhir
-+  ];
-+
-+  propagatedBuildInputs = with ocamlPackages; [
-+    menhirLib
-+    ppx_deriving_yojson
-+    visitors
-+    yojson
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/colis-anr/${pname}";
-+    description = "A static parser for POSIX Shell";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ niols ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 590da4ef770d..ebf6ba6dc056 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1042,6 +1042,8 @@ let
- 
-     mmap =  callPackage ../development/ocaml-modules/mmap { };
- 
-+    morbig = callPackage ../development/ocaml-modules/morbig { };
-+
-     mparser =  callPackage ../development/ocaml-modules/mparser { };
- 
-     mparser-pcre =  callPackage ../development/ocaml-modules/mparser/pcre.nix { };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226102
+base-commit: 2657fbd90d791e10196de892f24c17b8d2ce8eda
