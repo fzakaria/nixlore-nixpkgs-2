@@ -1,18 +1,38 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-boot rewrites all boot files on every rebuild.
-Date: Fri, 14 Apr 2023 15:36:59 +0000
-Message-ID: <226168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lisp-modules: add polyclot & fix mcclim
+Date: Fri, 14 Apr 2023 15:38:43 +0000
+Message-ID: <226149.r1385698477@nixpkgs.nixlore.dev>
+In-Reply-To: <226149@nixpkgs.nixlore.dev>
+References: <226149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226168
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226149#pullrequestreview-1385698477
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When systemd-boot is enabled, all the files in `/boot/EFI/nixos` are rewritten on every rebuild. The `copy_if_not_exists` function in `systemd-boot-builder.py` is supposed to prevent this, but `remove_old_entries` is removing every file first.  It's supposed to add known files to an array called `known_paths` so that it doesn't delete them, but `@efiSysMountPoint@` is not included in the path when it's added, so the wrong path is added, and the files are deleted anyway.
+Changes requested.
 
-Fixing this isn't so straightforward though, because of `append-initrd-secrets`. If you fix this bug, you will reveal a different bug. The `append-initrd-secrets` script has no way to know if secrets have already been appended or not. When you rebuild and an initrd already has secrets appended from a previous rebuild, that initrd will have secrets appended *again* if it isn't first removed and re-installed cleanly by `systemd-boot-builder.py`. I don't think this is a big deal most of the time, but for people with megabyte sized secret files, each being added again to every generation on every rebuild, the space will add up quickly and fill the fairly small ESP.
+We should also remove `mcclim-bezier` from `+broken-packages+`:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226168
+```diff
+--- a/pkgs/development/lisp-modules/import/database/sqlite.lisp
++++ b/pkgs/development/lisp-modules/import/database/sqlite.lisp
+@@ -90,8 +90,6 @@ in lib.makeScope pkgs.newScope (self: {")
+    "clml.blas.hompack"
+    ;; Fails on SBCL due to heap exhaustion
+    "magicl"
+-   ;; Probably missing dependency in QL data
+-   "mcclim-bezier"
+    ;; Missing dependency on c2ffi cffi extension
+    "hu.dwim.zlib"
+    ;; These require libRmath.so, but I don't know where to get it from
+
+```
+
+(This is where the `broken = true` comes from):
+
+https://github.com/NixOS/nixpkgs/blob/83c76b92372d18f49dd3666dd05a052ea83c8870/pkgs/development/lisp-modules/import/database/sqlite.lisp#L171-L174
+
+Otherwise, your change to `imported.nix` would get written over the next time someone runs the `ql-import.lisp` script (which will re-generate `imported.nix`).
