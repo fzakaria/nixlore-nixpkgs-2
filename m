@@ -1,31 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-cryptography: fix cross
-Date: Fri, 14 Apr 2023 15:30:26 +0000
-Message-ID: <226120.rc1166982534@nixpkgs.nixlore.dev>
-In-Reply-To: <226120.rc1166493222@nixpkgs.nixlore.dev>
-References: <226120@nixpkgs.nixlore.dev> <226120.rc1166493222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper/ld-wrapper: Don't attempt to escape special characters
+Date: Fri, 14 Apr 2023 15:34:36 +0000
+Message-ID: <226166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226120#discussion_r1166982534
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226166
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -46,15 +51,26 @@ buildPythonPackage rec {
-> [...]
->    nativeBuildInputs = lib.optionals (!isPyPy) [
->      cffi
->    ] ++ [
-> -    rustPlatform.cargoSetupHook
-> -    setuptools-rust
-> -  ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
-> +    cargo
-> +    rustc
+###### Description of changes
+The point of `printf %q` is to escape special characters in strings so they can be interpreted correctly by the shell, but in cc-wrapper and ld-wrapper they are directly interpreted the compiler/linker and not the shell so it accomplishes nothing. It normally does not cause any problems(it seems to have gone unnoticed since it was changed [2 years ago](https://github.com/NixOS/nixpkgs/pull/112449)) but it causes strings with special characters to be mangled and interpreted incorrectly by clang.
+Fixes #226034
 
-`rustPlatform` breaks splicing, ~which is why #212795 needs that `CARGO_BUILD_TARGET` hack.~ actually #212795 does the same thing.
+###### Things done
 
-We should stop using `rustPlatform.cargo` and `rustPlatform.rustc`.  The splicing magic only seems to work for arguments that are passed directly rather than by reference through an attrset.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@Artturin can probably explain this better, he actually understands it while I just pretend to.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226166
+base-commit: 6176f16de289b88b0314f1e66ecc68d408f37063
