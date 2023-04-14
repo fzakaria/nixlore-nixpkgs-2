@@ -1,38 +1,112 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledfx: init at 2.0.64
-Date: Fri, 14 Apr 2023 23:11:36 +0000
-Message-ID: <226211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledfx: init at 2.0.64
+Date: Fri, 14 Apr 2023 23:11:37 +0000
+Message-ID: <226211.patch.4d057d14ba76@nixpkgs.nixlore.dev>
+In-Reply-To: <226211@nixpkgs.nixlore.dev>
+References: <226211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226211/commits/4d057d14ba766b516d8f585b66dbfe8c00cd0d53
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226211
-base-commit: 830d948f46bfb971fbb83b52f3dfc3c57baa8d28
+ pkgs/applications/audio/ledfx/default.nix | 73 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/applications/audio/ledfx/default.nix
+
+diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
+new file mode 100644
+index 000000000000..507ce0d9a767
+--- /dev/null
++++ b/pkgs/applications/audio/ledfx/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, fetchpatch
++, python3
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "ledfx";
++  version = "2.0.64";
++  format = "setuptools";
++
++  src = python3.pkgs.fetchPypi {
++    inherit pname version;
++    hash = "sha256-TKRa4PcMd0Jl94XD2WubOhmsxZaUplZeWKsuKz83Rl4=";
++  };
++
++  patches = [
++    # replace tcp-latency which is not packaged with icmplib
++    (fetchpatch {
++      url = "https://github.com/LedFx/LedFx/commit/98cd4256846ae3bdae7094eeacb3b02a4807dc6f.patch";
++      excludes = [
++        # only used in win.spec file which is windows specific
++        "hiddenimports.py"
++      ];
++      hash = "sha256-p9fiLdjZI5fe5Qy2xbJIAtblp/7BwUxAvwjHQy5l9nQ=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"openrgb-python~=0.2.10",' "" \
++      --replace '"pyupdater>=3.1.0",' "" \
++      --replace "'rpi-ws281x>=4.3.0; platform_system == \"Linux\"'," "" \
++      --replace "~=" ">="
++  '';
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    aiohttp-cors
++    aubio
++    certifi
++    cython
++    flux-led
++    icmplib
++    multidict
++    numpy
++    # openrgb-python # not packaged
++    paho-mqtt
++    pillow
++    psutil
++    pyserial
++    pystray
++    # rpi-ws281x # not packaged
++    requests
++    sacn
++    samplerate
++    sentry-sdk
++    sounddevice
++    uvloop
++    voluptuous
++    zeroconf
++  ];
++
++  # has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "LedFx is a network based LED effect controller with support for advanced real-time audio effects";
++    homepage = "https://github.com/LedFx/LedFx";
++    changelog = "https://github.com/LedFx/LedFx/blob/${version}/CHANGELOG.rst";
++    license = licenses.gpl3Only;
++    maintainers = teams.c3d2.members;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 183f5d121b06..ff3ca55800cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1360,6 +1360,8 @@ with pkgs;
+     wine = null;
+   };
+ 
++  ledfx = callPackage ../applications/audio/ledfx { };
++
+   libdislocator = callPackage ../tools/security/afl/libdislocator.nix { };
+ 
+   afpfs-ng = callPackage ../tools/filesystems/afpfs-ng { };
