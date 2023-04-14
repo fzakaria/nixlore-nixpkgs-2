@@ -1,15 +1,17 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: freedownloadmanager
-Date: Fri, 14 Apr 2023 11:33:08 +0000
-Message-ID: <225020.c1508369668@nixpkgs.nixlore.dev>
-In-Reply-To: <225020@nixpkgs.nixlore.dev>
-References: <225020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow arbitrary parameters in upstream servers
+Date: Fri, 14 Apr 2023 12:07:17 +0000
+Message-ID: <224688.r1385339894@nixpkgs.nixlore.dev>
+In-Reply-To: <224688@nixpkgs.nixlore.dev>
+References: <224688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225020#issuecomment-1508369668
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224688#pullrequestreview-1385339894
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's neat. I'm still new to Nix, so I'm not sure about the policy but I think exec should also have `QT_QPA_PLATFORM=xcb` just in case user is on wayland since I recently tested it on Nobara and the window won't show up unless you specify that env var.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
