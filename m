@@ -1,17 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-rs: init at 0.10.7, mopidy-spotify: re-init at unstable-2023-04-21
-Date: Fri, 14 Apr 2023 19:55:13 +0000
-Message-ID: <225143.c1509157081@nixpkgs.nixlore.dev>
-In-Reply-To: <225143@nixpkgs.nixlore.dev>
-References: <225143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Fri, 14 Apr 2023 20:47:15 +0000
+Message-ID: <225191.rc1167262217@nixpkgs.nixlore.dev>
+In-Reply-To: <225191.rc1167132055@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev> <225191.rc1167132055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225143#issuecomment-1509157081
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#discussion_r1167262217
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gst_all_1.gst-plugins-rs
+> diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+> @@ -70,23 +89,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # hardcoded execvp("/usr/bin/sed", ...) call, but /usr/bin/sed isn't
+> +    # available in the Nix Darwin stdenv.  Fortunately, execvp() will search the
+> +    # PATH environment variable for the executable if its first argument does not
+> +    # contain a slash, so we can just change the string to "sed" and zero the
+> +    # other bytes.
+> +    if [[ -f libexec/gcc/${upstreamTriplet}/${gccVersion}/install-tools/fixincl ]]; then
+> +      sed -i "s,/usr/bin/sed,sed\x00\x00\x00\x00\x00\x00\x00\x00\x00," libexec/gcc/${upstreamTriplet}/${gccVersion}/install-tools/fixincl
+> +    fi
 
-Apparently ofborg started failing again on x86_64-linux and while I was hoping to get cole to test stuff on the builder itself, I guess I'll just use this PR again to attempt to get debug logs for upstream (apologies for the noise for anyone still subscribed to this...)
+Thanks this makes a lot of sense, I wasn’t sure why it’s was separated before.
