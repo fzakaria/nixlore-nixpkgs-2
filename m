@@ -1,54 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblouis: add patches for CVE-2023-26767, CVE-2023-26768 & CVE-2023-26769
-Date: Fri, 14 Apr 2023 20:01:09 +0000
-Message-ID: <226189.patch.08a35f8a9c34@nixpkgs.nixlore.dev>
-In-Reply-To: <226189@nixpkgs.nixlore.dev>
-References: <226189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tts: 0.12.0 -> 0.13.2
+Date: Fri, 14 Apr 2023 20:01:28 +0000
+Message-ID: <226190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226189/commits/08a35f8a9c34274fad45c26e91137df5d9c3f0f7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226190
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/liblouis/default.nix            | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+https://github.com/coqui-ai/TTS/releases/tag/v0.13.0
+https://github.com/coqui-ai/TTS/releases/tag/v0.13.1
+https://github.com/coqui-ai/TTS/releases/tag/v0.13.2
 
-diff --git a/pkgs/development/libraries/liblouis/default.nix b/pkgs/development/libraries/liblouis/default.nix
-index 3b6abeb37710..93748e07e93a 100644
---- a/pkgs/development/libraries/liblouis/default.nix
-+++ b/pkgs/development/libraries/liblouis/default.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitHub
-+, fetchpatch
- , lib
- , stdenv
- , autoreconfHook
-@@ -26,6 +27,25 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-jXNhHzydWaMhFbEKoFHyZ77GCvAqxyT3P0xIAgFlTzY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-26767.patch";
-+      url = "https://github.com/liblouis/liblouis/commit/517f6f1f35fc5c57ac2f045caa168191bdeaadde.patch";
-+      excludes = [ "NEWS" ];
-+      sha256 = "sha256-qNFDHIEvSVIkZ3kjHYQtk7+KQ36TnBUJhxEZmZHapoA=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-26768.patch";
-+      url = "https://github.com/liblouis/liblouis/commit/21a2ee76d5de1ab3ce789ef18106343c8e65a175.patch";
-+      sha256 = "sha256-nFt56Mh9ZUxqcOgykgTaq0Va1nq5VWBuwU7O+Fq+dp0=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-26769.patch";
-+      url = "https://github.com/liblouis/liblouis/commit/b2e2995d1600e1d3b2131d4a2c5a57927d795608.patch";
-+      sha256 = "sha256-BSHexbFqed6RYodapEXwOEA0YmzJCByBsRsNJbeM5dY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226190
+base-commit: 1cb472891d198a07f81186abc8ebcd7acc85242a
