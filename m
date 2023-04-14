@@ -1,40 +1,43 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] probe-run: 0.3.7 -> 0.3.8
-Date: Fri, 14 Apr 2023 01:21:49 +0000
-Message-ID: <226098.patch.da3d6939bcf0@nixpkgs.nixlore.dev>
-In-Reply-To: <226098@nixpkgs.nixlore.dev>
-References: <226098@nixpkgs.nixlore.dev>
+Subject: Build failure: mangohud
+Date: Fri, 14 Apr 2023 01:22:45 +0000
+Message-ID: <226099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226098/commits/da3d6939bcf0d0537163187051138cf408cf0a25
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226099
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/probe-run/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
-index ac6e9e5d8535..38ce9e932d4c 100644
---- a/pkgs/development/tools/rust/probe-run/default.nix
-+++ b/pkgs/development/tools/rust/probe-run/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "probe-run";
--  version = "0.3.7";
-+  version = "0.3.8";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-GLJrM5vIGYH5lNvwmpYKE/ISTRUwikCCj2o5h6Y9kW4=";
-+    hash = "sha256-e5HXqqnRnz+6RHOZnZ4VTJhiYKeBSHEjdKBAPKLXf5Q=";
-   };
- 
--  cargoHash = "sha256-YevCel3HqwslwVmEA1vncsYYPMGQPUnwlkxLNQsnKG0=";
-+  cargoHash = "sha256-8Hpjrjd+dCu9eaFxJ3SRHNBuRaNmvt42vkN2ls3hskA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#mangohud`
+
+### Build log
+https://gist.github.com/aidalgol/14dea28338c3d58d0d4e7088a314d0f5
+
+### Notify maintainers
+
+@kira-bruneau @zeratax 
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/pf0xc9gryi9dyp4c6zmynnp3blc547z9-nix-info
+copying path '/nix/store/pf0xc9gryi9dyp4c6zmynnp3blc547z9-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.23, NixOS, 22.11 (Raccoon), 22.11.20230407.0040164`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(aidan): `"nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226099
