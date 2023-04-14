@@ -1,116 +1,267 @@
-From: "Leon Barrett" <Leon.Barrett@sony.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/make-disk-image: fix contents dir paths
-Date: Fri, 14 Apr 2023 23:34:14 +0000
-Message-ID: <226214.patch.15c760d6b8fd@nixpkgs.nixlore.dev>
-In-Reply-To: <226214@nixpkgs.nixlore.dev>
-References: <226214@nixpkgs.nixlore.dev>
+Subject: fetchpatch breaks patches by reoordering hunks
+Date: Fri, 14 Apr 2023 23:34:41 +0000
+Message-ID: <226215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226214/commits/15c760d6b8fd425c4f10cda6f82959dd98ea191c
-X-GitHub-Login: leon-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226215
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`make-disk-image` is a tool for creating VM images. It takes an argument
-`contents` that allows one to specify files and directories that should
-be copied into the VM image. However, directories end up not at the
-specified target, but instead at a subdirectory of the target, with a
-nix-store-like path, e.g.
-`/target/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-source`. See issue
-https://github.com/NixOS/nixpkgs/issues/226203 .
+### Describe the bug
 
-This change adds a test for make-disk-image's contents directory
-handling and adds a fix (appending `/` to rsync input directory names).
+When `fetchpatch` [sorts hunks](https://github.com/NixOS/nixpkgs/blob/4fee94dea6abe5352935ca0543509b32668b74f3/pkgs/build-support/fetchpatch/default.nix#L54), it can move hunks that change a file before the hunk that creates the file. This can cause the patch to fail to apply when `patch` attempts to modify a file that doesn't exist yet.
 
-This closes issue https://github.com/NixOS/nixpkgs/issues/226203 .
+For example, this patch URL:
+
+https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9897.patch
+
+Gets written to the Nix store like this; note the hunks which modify `m4/fp_ld_supports_response_files.m4` have been moved before the hunk that creates it, an issue not present with the original commit ordering.
+
+GHC Merge Request 9897
+```patch
+--- a/compiler/GHC/Settings.hs
++++ b/compiler/GHC/Settings.hs
+@@ -19,6 +19,7 @@
+   , sGlobalPackageDatabasePath
+   , sLdSupportsCompactUnwind
+   , sLdSupportsFilelist
++  , sLdSupportsResponseFiles
+   , sLdIsGnuLd
+   , sGccSupportsNoPie
+   , sUseInplaceMinGW
+@@ -87,6 +88,7 @@
+ data ToolSettings = ToolSettings
+   { toolSettings_ldSupportsCompactUnwind :: Bool
+   , toolSettings_ldSupportsFilelist      :: Bool
++  , toolSettings_ldSupportsResponseFiles :: Bool
+   , toolSettings_ldIsGnuLd               :: Bool
+   , toolSettings_ccSupportsNoPie         :: Bool
+   , toolSettings_useInplaceMinGW         :: Bool
+@@ -189,6 +191,8 @@
+ sLdSupportsCompactUnwind = toolSettings_ldSupportsCompactUnwind . sToolSettings
+ sLdSupportsFilelist :: Settings -> Bool
+ sLdSupportsFilelist = toolSettings_ldSupportsFilelist . sToolSettings
++sLdSupportsResponseFiles :: Settings -> Bool
++sLdSupportsResponseFiles = toolSettings_ldSupportsResponseFiles . sToolSettings
+ sLdIsGnuLd :: Settings -> Bool
+ sLdIsGnuLd = toolSettings_ldIsGnuLd . sToolSettings
+ sGccSupportsNoPie :: Settings -> Bool
+--- a/compiler/GHC/Settings/IO.hs
++++ b/compiler/GHC/Settings/IO.hs
+@@ -95,6 +95,7 @@
+       cxx_args = words cxx_args_str
+   ldSupportsCompactUnwind <- getBooleanSetting "ld supports compact unwind"
+   ldSupportsFilelist      <- getBooleanSetting "ld supports filelist"
++  ldSupportsResponseFiles <- getBooleanSetting "ld supports response files"
+   ldIsGnuLd               <- getBooleanSetting "ld is GNU ld"
+   arSupportsDashL         <- getBooleanSetting "ar supports -L"
+ 
+@@ -163,6 +164,7 @@
+     , sToolSettings = ToolSettings
+       { toolSettings_ldSupportsCompactUnwind = ldSupportsCompactUnwind
+       , toolSettings_ldSupportsFilelist      = ldSupportsFilelist
++      , toolSettings_ldSupportsResponseFiles = ldSupportsResponseFiles
+       , toolSettings_ldIsGnuLd               = ldIsGnuLd
+       , toolSettings_ccSupportsNoPie         = gccSupportsNoPie
+       , toolSettings_useInplaceMinGW         = useInplaceMinGW
+--- a/compiler/GHC/SysTools/Tasks.hs
++++ b/compiler/GHC/SysTools/Tasks.hs
+@@ -29,7 +29,6 @@
+ import GHC.Utils.Misc
+ import GHC.Utils.Logger
+ import GHC.Utils.TmpFs
+-import GHC.Utils.Constants (isWindowsHost)
+ import GHC.Utils.Panic
+ 
+ import Data.List (tails, isPrefixOf)
+@@ -350,9 +349,7 @@
+             , "does not support object merging." ]
+         optl_args = map Option (getOpts dflags opt_lm)
+         args2     = args0 ++ args ++ optl_args
+-    -- N.B. Darwin's ld64 doesn't support response files. Consequently we only
+-    -- use them on Windows where they are truly necessary.
+-    if isWindowsHost
++    if toolSettings_ldSupportsResponseFiles (toolSettings dflags)
+       then do
+         mb_env <- getGccEnv args2
+         runSomethingResponseFile logger tmpfs dflags id "Merge objects" p args2 mb_env
+--- a/configure.ac
++++ b/configure.ac
+@@ -663,6 +663,8 @@
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE1])
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE2])
+ 
++FP_LD_SUPPORTS_RESPONSE_FILES()
++
+ GHC_LLVM_TARGET_SET_VAR
+ # we intend to pass trough --targets to llvm as is.
+ LLVMTarget_CPP=`    echo "$LlvmTarget"`
+--- a/configure.ac
++++ b/configure.ac
+@@ -663,7 +663,7 @@
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE1])
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE2])
+ 
+-FP_LD_SUPPORTS_RESPONSE_FILES()
++FP_LD_SUPPORTS_RESPONSE_FILES
+ 
+ GHC_LLVM_TARGET_SET_VAR
+ # we intend to pass trough --targets to llvm as is.
+--- a/distrib/configure.ac.in
++++ b/distrib/configure.ac.in
+@@ -180,6 +180,8 @@
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE1])
+ FP_LD_NO_FIXUP_CHAINS([target], [CONF_GCC_LINKER_OPTS_STAGE2])
+ 
++FP_LD_SUPPORTS_RESPONSE_FILES
++
+ AC_SUBST(CONF_CC_OPTS_STAGE0)
+ AC_SUBST(CONF_CC_OPTS_STAGE1)
+ AC_SUBST(CONF_CC_OPTS_STAGE2)
+--- a/hadrian/bindist/Makefile
++++ b/hadrian/bindist/Makefile
+@@ -92,6 +92,7 @@
+ 	@echo ',("ld flags", "$(SettingsLdFlags)")' >> $@
+ 	@echo ',("ld supports compact unwind", "$(LdHasNoCompactUnwind)")' >> $@
+ 	@echo ',("ld supports filelist", "$(LdHasFilelist)")' >> $@
++	@echo ',("ld supports response files", "$(LdSupportsResponseFiles)")' >> $@
+ 	@echo ',("ld is GNU ld", "$(LdIsGNULd)")' >> $@
+ 	@echo ',("Merge objects command", "$(SettingsMergeObjectsCommand)")' >> $@
+ 	@echo ',("Merge objects flags", "$(SettingsMergeObjectsFlags)")' >> $@
+--- a/hadrian/bindist/config.mk.in
++++ b/hadrian/bindist/config.mk.in
+@@ -236,6 +236,7 @@
+ 
+ GccExtraViaCOpts = @GccExtraViaCOpts@
+ LdHasFilelist = @LdHasFilelist@
++LdSupportsResponseFiles = @LdSupportsResponseFiles@
+ LdHasBuildId = @LdHasBuildId@
+ LdHasFilelist = @LdHasFilelist@
+ LdIsGNULd = @LdIsGNULd@
+--- a/hadrian/cfg/system.config.in
++++ b/hadrian/cfg/system.config.in
+@@ -140,6 +140,7 @@
+ gcc-extra-via-c-opts = @GccExtraViaCOpts@
+ ld-has-no-compact-unwind = @LdHasNoCompactUnwind@
+ ld-has-filelist = @LdHasFilelist@
++ld-supports-response-files = @LdSupportsResponseFiles@
+ ld-is-gnu-ld = @LdIsGNULd@
+ ar-args = @ArArgs@
+ 
+--- a/hadrian/src/Rules/Generate.hs
++++ b/hadrian/src/Rules/Generate.hs
+@@ -427,6 +427,7 @@
+         , ("ld flags", expr $ settingsFileSetting SettingsFileSetting_LdFlags)
+         , ("ld supports compact unwind", expr $ lookupSystemConfig "ld-has-no-compact-unwind")
+         , ("ld supports filelist", expr $ lookupSystemConfig "ld-has-filelist")
++        , ("ld supports response files", expr $ lookupSystemConfig "ld-supports-response-files")
+         , ("ld is GNU ld", expr $ lookupSystemConfig "ld-is-gnu-ld")
+         , ("Merge objects command", expr $ settingsFileSetting SettingsFileSetting_MergeObjectsCommand)
+         , ("Merge objects flags", expr $ settingsFileSetting SettingsFileSetting_MergeObjectsFlags)
+--- a/m4/fp_ld_supports_response_files.m4
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -1,6 +1,6 @@
+ # FP_LD_SUPPORTS_RESPONSE_FILES
+ # --------------------
+-# See if whether we are using a version of ld64 on darwin platforms which
++# See if whether we are using a version of ld which
+ # supports response files.
+ AC_DEFUN([FP_LD_SUPPORTS_RESPONSE_FILES], [
+     AC_MSG_CHECKING([whether $LD supports response files])
+--- a/m4/fp_ld_supports_response_files.m4
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -6,7 +6,7 @@
+     AC_MSG_CHECKING([whether $LD supports response files])
+     echo 'int main(void) {return 0;}' > conftest.c
+     $CC -c -o conftest.o conftest.c > /dev/null 2>&1
+-    if $LD @<(printf '%q\n' -o conftest conftest.o) > /dev/null 2>&1
++    if $LD @<(printf '%q\n' -shared -o conftest conftest.o) > /dev/null 2>&1 || $LD @<(printf '%q\n' -dylib -o conftest conftest.o) > /dev/null 2>&1
+     then
+         LdSupportsResponseFiles=YES
+         AC_MSG_RESULT([yes])
+--- a/m4/fp_ld_supports_response_files.m4
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -1,12 +1,11 @@
+ # FP_LD_SUPPORTS_RESPONSE_FILES
+ # --------------------
+-# See if whether we are using a version of ld which
+-# supports response files.
++# See if whether we are using a version of ld which supports response files.
+ AC_DEFUN([FP_LD_SUPPORTS_RESPONSE_FILES], [
+     AC_MSG_CHECKING([whether $LD supports response files])
+     echo 'int main(void) {return 0;}' > conftest.c
+-    $CC -c -o conftest.o conftest.c > /dev/null 2>&1
+-    if $LD @<(printf '%q\n' -shared -o conftest conftest.o) > /dev/null 2>&1 || $LD @<(printf '%q\n' -dylib -o conftest conftest.o) > /dev/null 2>&1
++    "$CC" -c -o conftest.o conftest.c > /dev/null 2>&1
++    if "$LD" @<(printf '%q\n' -shared -o conftest conftest.o) > /dev/null 2>&1 || "$LD" @<(printf '%q\n' -dylib -o conftest conftest.o) > /dev/null 2>&1
+     then
+         LdSupportsResponseFiles=YES
+         AC_MSG_RESULT([yes])
+--- a/m4/fp_ld_supports_response_files.m4
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -5,7 +5,8 @@
+     AC_MSG_CHECKING([whether $LD supports response files])
+     echo 'int main(void) {return 0;}' > conftest.c
+     "$CC" -c -o conftest.o conftest.c > /dev/null 2>&1
+-    if "$LD" @<(printf '%q\n' -shared -o conftest conftest.o) > /dev/null 2>&1 || "$LD" @<(printf '%q\n' -dylib -o conftest conftest.o) > /dev/null 2>&1
++    printf '%q\n' -shared -o conftest conftest.o > args.txt
++    if "$LD" -shared @args.txt > /dev/null 2>&1 || "$LD" -dylib @args.txt > /dev/null 2>&1
+     then
+         LdSupportsResponseFiles=YES
+         AC_MSG_RESULT([yes])
+--- a/m4/fp_ld_supports_response_files.m4
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -5,7 +5,7 @@
+     AC_MSG_CHECKING([whether $LD supports response files])
+     echo 'int main(void) {return 0;}' > conftest.c
+     "$CC" -c -o conftest.o conftest.c > /dev/null 2>&1
+-    printf '%q\n' -shared -o conftest conftest.o > args.txt
++    printf '%q\n' -o conftest conftest.o > args.txt
+     if "$LD" -shared @args.txt > /dev/null 2>&1 || "$LD" -dylib @args.txt > /dev/null 2>&1
+     then
+         LdSupportsResponseFiles=YES
+@@ -14,6 +14,6 @@
+         LdSupportsResponseFiles=NO
+         AC_MSG_RESULT([no])
+     fi
+-    rm -f conftest.c conftest
++    rm -f conftest.c conftest args.txt
+     AC_SUBST(LdSupportsResponseFiles)
+ ])
+--- /dev/null
++++ b/m4/fp_ld_supports_response_files.m4
+@@ -0,0 +1,19 @@
++# FP_LD_SUPPORTS_RESPONSE_FILES
++# --------------------
++# See if whether we are using a version of ld64 on darwin platforms which
++# supports response files.
++AC_DEFUN([FP_LD_SUPPORTS_RESPONSE_FILES], [
++    AC_MSG_CHECKING([whether $LD supports response files])
++    echo 'int main(void) {return 0;}' > conftest.c
++    $CC -c -o conftest.o conftest.c > /dev/null 2>&1
++    if $LD @<(printf '%q\n' -o conftest conftest.o) > /dev/null 2>&1
++    then
++        LdSupportsResponseFiles=YES
++        AC_MSG_RESULT([yes])
++    else
++        LdSupportsResponseFiles=NO
++        AC_MSG_RESULT([no])
++    fi
++    rm -f conftest.c conftest
++    AC_SUBST(LdSupportsResponseFiles)
++])
+```
+### Additional Context
+
+This reordering is meant to make fetched patches more robust to changes in the source URL, but in some cases it can break the patches and make them unusable. There is also no mechanism in `nixpkgs` for disabling this behavior. Introducing an option to disable this sorting would be very useful.
+
+### Related Issues
+
+- https://github.com/NixOS/nixpkgs/issues/204320
+- https://github.com/NixOS/nixpkgs/issues/32084
+
 ---
- .../manual/release-notes/rl-2305.section.md   |  2 ++
- nixos/lib/make-disk-image.nix                 | 11 +++++---
- nixos/tests/image-contents.nix                | 25 +++++++++++++------
- 3 files changed, 28 insertions(+), 10 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index d60546fb74f8..713b2556a413 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -415,6 +415,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `bind` module now allows the per-zone `allow-query` setting to be configured (previously it was hard-coded to `any`; it still defaults to `any` to retain compatibility).
- 
-+- `make-disk-image` handles `contents` arguments that are directories better, fixing a bug where it used to put them in a subdirectory of the intended `target`.
-+
- ## Detailed migration information {#sec-release-23.05-migration}
- 
- ### Pipewire configuration overrides {#sec-release-23.05-migration-pipewire}
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index d641d1289fe4..db53bb98ee4e 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -402,11 +402,16 @@ let format' = format; in let
-         done
-       else
-         mkdir -p $root/$(dirname $target)
--        if ! [ -e $root/$target ]; then
--          rsync $rsync_flags $source $root/$target
--        else
-+        if [ -e $root/$target ]; then
-           echo "duplicate entry $target -> $source"
-           exit 1
-+        elif [ -d $source ]; then
-+          # Append a slash to the end of source to get rsync to copy the
-+          # directory _to_ the target instead of _inside_ the target.
-+          # (See `man rsync`'s note on a trailing slash.)
-+          rsync $rsync_flags $source/ $root/$target
-+        else
-+          rsync $rsync_flags $source $root/$target
-         fi
-       fi
-     done
-diff --git a/nixos/tests/image-contents.nix b/nixos/tests/image-contents.nix
-index 90908968a7e2..858f7d8c68f4 100644
---- a/nixos/tests/image-contents.nix
-+++ b/nixos/tests/image-contents.nix
-@@ -27,13 +27,19 @@ let
-     inherit pkgs config;
-     lib = pkgs.lib;
-     format = "qcow2";
--    contents = [{
--      source = pkgs.writeText "testFile" "contents";
--      target = "/testFile";
--      user = "1234";
--      group = "5678";
--      mode = "755";
--    }];
-+    contents = [
-+      {
-+        source = pkgs.writeText "testFile" "contents";
-+        target = "/testFile";
-+        user = "1234";
-+        group = "5678";
-+        mode = "755";
-+      }
-+      {
-+        source = ./.;
-+        target = "/testDir";
-+      }
-+    ];
-   }) + "/nixos.qcow2";
- 
- in makeEc2Test {
-@@ -42,10 +48,15 @@ in makeEc2Test {
-   userData = null;
-   script = ''
-     machine.start()
-+    # Test that if contents includes a file, it is copied to the target.
-     assert "content" in machine.succeed("cat /testFile")
-     fileDetails = machine.succeed("ls -l /testFile")
-     assert "1234" in fileDetails
-     assert "5678" in fileDetails
-     assert "rwxr-xr-x" in fileDetails
-+
-+    # Test that if contents includes a directory, it is copied to the target.
-+    dirList = machine.succeed("ls /testDir")
-+    assert "image-contents.nix" in dirList
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/226215
