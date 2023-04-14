@@ -1,15 +1,15 @@
-From: "htngr" <htngr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefem: init at unstable-2023-02-27
-Date: Thu, 13 Apr 2023 07:50:37 +0000
-Message-ID: <214155.c1506510049@nixpkgs.nixlore.dev>
-In-Reply-To: <214155@nixpkgs.nixlore.dev>
-References: <214155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.qtsystems: init at unstable-2019-01-03
+Date: Fri, 14 Apr 2023 22:42:04 +0000
+Message-ID: <214179.merged.1681512124@nixpkgs.nixlore.dev>
+In-Reply-To: <214179@nixpkgs.nixlore.dev>
+References: <214179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#issuecomment-1506510049
-X-GitHub-Login: htngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until this is merged freefem is available in the NUR at `nur.repos.jj.freefem`
+Merged into master as bfc75c749141bd8272b9c68ca1d678dfe789f3cb.
