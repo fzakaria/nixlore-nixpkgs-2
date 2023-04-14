@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Fri, 14 Apr 2023 21:02:01 +0000
-Message-ID: <225401.rc1167272041@nixpkgs.nixlore.dev>
-In-Reply-To: <225401@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 21:03:25 +0000
+Message-ID: <225401.rc1167272898@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1167272041@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1167272041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167272041
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167272898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      COMPOSER_CACHE_DIR=cache \
 > +      COMPOSER_VENDOR_DIR=${vendorDir} \
 
-Why do we need to set vendor dir?
+To make sure it's not set in `composer.json` by the developer.
