@@ -1,109 +1,30 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arianna: init at 1.0.0
-Date: Fri, 14 Apr 2023 03:39:04 +0000
-Message-ID: <226105.patch.05aecb72098d@nixpkgs.nixlore.dev>
-In-Reply-To: <226105@nixpkgs.nixlore.dev>
-References: <226105@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] terraform-providers: update 2023-04-14
+Date: Fri, 14 Apr 2023 03:50:49 +0000
+Message-ID: <226106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226105/commits/05aecb72098db7157bb2d7eeef9bf16f526b8191
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226106
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/arianna/default.nix | 70 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/applications/office/arianna/default.nix
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/office/arianna/default.nix b/pkgs/applications/office/arianna/default.nix
-new file mode 100644
-index 000000000000..e11ccfa4bbcc
---- /dev/null
-+++ b/pkgs/applications/office/arianna/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, mkDerivation
-+, fetchurl
-+
-+, cmake
-+, extra-cmake-modules
-+, reuse
-+, wrapGAppsHook
-+
-+, baloo
-+, karchive
-+, kconfig
-+, kcoreaddons
-+, kdbusaddons
-+, kfilemetadata
-+, ki18n
-+, kirigami2
-+, kirigami-addons
-+, kquickcharts
-+, kwindowsystem
-+, qqc2-desktop-style
-+, qtbase
-+, qtquickcontrols2
-+, qtwebengine
-+, qtwebsockets
-+}:
-+
-+mkDerivation rec {
-+  pname = "arianna";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/arianna/arianna-${version}.tar.xz";
-+    hash = "sha256-UZnetRo0ozBMCOoIz56qExv92uZ8dyaW5cgI835vARs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    extra-cmake-modules
-+    cmake
-+    reuse
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    baloo
-+    kconfig
-+    kcoreaddons
-+    kdbusaddons
-+    kfilemetadata
-+    ki18n
-+    kirigami2
-+    kirigami-addons
-+    kquickcharts
-+    kwindowsystem
-+    qqc2-desktop-style
-+    qtbase
-+    qtquickcontrols2
-+    qtwebengine
-+    qtwebsockets
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "EPub Reader for mobile devices";
-+    homepage = "https://invent.kde.org/graphics/arianna";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ apfelkuchen6 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5e784b19c14..2793830b9bd3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28854,6 +28854,8 @@ with pkgs;
- 
-   argo-rollouts = callPackage ../applications/networking/cluster/argo-rollouts { };
- 
-+  arianna = libsForQt5.callPackage ../applications/office/arianna { };
-+
-   ario = callPackage ../applications/audio/ario { };
- 
-   arion = callPackage ../applications/virtualization/arion { };
+https://github.com/NixOS/nixpkgs/actions/runs/4695930361
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226106
+base-commit: 2657fbd90d791e10196de892f24c17b8d2ce8eda
