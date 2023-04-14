@@ -1,43 +1,41 @@
 From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/bird-lg: Add support for traceroute-flags
-Date: Fri, 14 Apr 2023 12:55:43 +0000
-Message-ID: <226148.patch.55276517bbca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bird-lg: Pass version and meta
+Date: Fri, 14 Apr 2023 12:55:44 +0000
+Message-ID: <226148.patch.487722f4d2aa@nixpkgs.nixlore.dev>
 In-Reply-To: <226148@nixpkgs.nixlore.dev>
 References: <226148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226148/commits/55276517bbca47e6d9d0d147f09b1c391bd700d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226148/commits/487722f4d2aa7435415a0ecf66fbeec3d7d80de9
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/bird-lg.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/bird-lg/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/bird-lg.nix b/nixos/modules/services/networking/bird-lg.nix
-index 8ef14c93a2ea..dc861dbfd11b 100644
---- a/nixos/modules/services/networking/bird-lg.nix
-+++ b/nixos/modules/services/networking/bird-lg.nix
-@@ -33,6 +33,7 @@ let
-     "--bird" = px.birdSocket;
-     "--listen" = px.listenAddress;
-     "--traceroute_bin" = px.traceroute.binary;
-+    "--traceroute_flags" = concatStringsSep " " px.traceroute.flags;
-     "--traceroute_raw" = px.traceroute.rawOutput;
+diff --git a/pkgs/servers/bird-lg/default.nix b/pkgs/servers/bird-lg/default.nix
+index 4e348ed508bf..3bd0df7072b3 100644
+--- a/pkgs/servers/bird-lg/default.nix
++++ b/pkgs/servers/bird-lg/default.nix
+@@ -24,6 +24,7 @@ let
+       meta = with lib; {
+         description = "Bird Looking Glass";
+         homepage = "https://github.com/xddxdd/bird-lg-go";
++        changelog = "https://github.com/xddxdd/bird-lg-go/releases/tag/v${version}";
+         license = licenses.gpl3Plus;
+         maintainers = with maintainers; [ tchekda ];
+       };
+@@ -39,4 +40,9 @@ let
+     vendorSha256 = "sha256-QHLq4RuQaCMjefs7Vl7zSVgjLMDXvIZcM8d6/B5ECZc=";
    };
- 
-@@ -216,6 +217,12 @@ in
-             description = lib.mdDoc "Traceroute's binary path.";
-           };
- 
-+          flags = mkOption {
-+            type = with types; listOf str;
-+            default = [ ];
-+            description = lib.mdDoc "Flags for traceroute process";
-+          };
-+
-           rawOutput = mkOption {
-             type = types.bool;
-             default = false;
+ in
+-symlinkJoin { name = "bird-lg"; paths = [ bird-lg-frontend bird-lg-proxy ]; }
++symlinkJoin {
++  name = "bird-lg-${bird-lg-frontend.version}";
++  paths = [ bird-lg-frontend bird-lg-proxy ];
++} // {
++  inherit (bird-lg-frontend) version meta;
++}
