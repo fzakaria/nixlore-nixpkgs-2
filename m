@@ -1,120 +1,42 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.diff2html-cli: init at 5.2.9
-Date: Fri, 14 Apr 2023 00:09:01 +0000
-Message-ID: <226095.c1507753737@nixpkgs.nixlore.dev>
-In-Reply-To: <226095@nixpkgs.nixlore.dev>
-References: <226095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zen-kernels: {6.2.9-zen1,6.2.10-lqx1} -> {6.2.11-zen1,6.2.11-lqx3}
+Date: Fri, 14 Apr 2023 00:44:24 +0000
+Message-ID: <226096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226095#issuecomment-1507753737
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226096
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226095` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  32 packages failed to build:
+Latest cut for latest kernel bumps.
 
-- emojione
-- epgstation
-- joplin
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- weylus
+###### Things done
 
-  67 packages built:
+I haven't had time to build this one yet.
 
-- akkoma-frontends.akkoma-fe
-- antennas
-- antora
-- balanceofsatoshis
-- bat-extras.prettybat
-- bibtex-tidy
-- bitwarden-cli
-- castnow
-- commitlint
-- concurrently
-- create-cycle-app
-- emacsPackages.lsp-bridge
-- emanote
-- emanote.data
-- google-clasp
-- graphite-cli
-- gtop
-- image_optim
-- imgbrd-grabber
-- lessc
-- lighthouse
-- lv_img_conv
-- mastodon-bot
-- node2nix
-- openmoji-black
-- openmoji-color
-- pm2
-- postcss-cli
-- pyright
-- redoc-cli
-- reveal-md
-- shepherd
-- sloc
-- styx
-- styx.lib
-- styx.themes
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- thelounge
-- typescript
-- uppy-companion
-- vimPlugins.YouCompleteMe
-- vimPlugins.coc-explorer
-- vimPlugins.coc-flutter
-- vimPlugins.coc-go
-- vimPlugins.coc-markdownlint
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-sh
-- vimPlugins.coc-spell-checker
-- vimPlugins.coc-sqlfluff
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-sumneko-lua
-- vimPlugins.coc-texlab
-- vimPlugins.coc-tslint
-- vimPlugins.coc-vetur
-- vimPlugins.markdown-preview-nvim
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.rust-lang.rust-analyzer
-- wasm-text-gen
-- wrangler
-- yaml-language-server
-- ycmd
-- zx
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226096
+base-commit: 6c203eab0160e774fd015d47bef48d7783cdf2fc
