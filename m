@@ -1,32 +1,48 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dokuwiki: Finally remove extraConfig
-Date: Fri, 14 Apr 2023 13:50:00 +0000
-Message-ID: <226141.rc1166860817@nixpkgs.nixlore.dev>
-In-Reply-To: <226141.patch.e78f08fa2125@nixpkgs.nixlore.dev>
-References: <226141@nixpkgs.nixlore.dev> <226141.patch.e78f08fa2125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] qc: init at 0.0.4
+Date: Fri, 14 Apr 2023 13:52:29 +0000
+Message-ID: <226157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226141#discussion_r1166860817
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -279,9 +279,9 @@ In addition to numerous new and upgraded packages, this release has the followin
-> [...]
->    end of life.
-> 
-> -- The `dokuwiki` service now takes configuration via the `services.dokuwiki.sites.<name>.settings` attribute set, `extraConfig` is deprecated and will be removed.
-> -  The `{aclUse,superUser,disableActions}` attributes have been renamed, `pluginsConfig` now also accepts an attribute set of booleans, passing plain PHP is deprecated.
-> -  Same applies to `acl` which now also accepts structured settings.
-> +- The `dokuwiki` service now takes configuration via the `services.dokuwiki.sites.<name>.settings` attribute set, `extraConfig` has been removed.
-> +  The `{aclUse,superUser,disableActions}` attributes have been renamed accordingly, `pluginsConfig` now only accepts an attribute set of booleans, passing plain PHP is no longer possible.
-> +  Same applies to `acl` which now also only accepts structured settings.
+###### Description of changes
 
-```suggestion
-- The `dokuwiki` service is now configured via `services.dokuwiki.sites.<name>.settings` attribute set; `extraConfig` has been removed.
-  The `{aclUse,superUser,disableActions}` attributes have been renamed accordingly. `pluginsConfig` now only accepts an attribute set of booleans.
-Passing plain PHP is no longer possible.
-  Same applies to `acl` which now also only accepts structured `settings`.
-```
+Adds `qc`, the **QOwnNotes command-line snippet manager**.
+https://github.com/qownnotes/qc
+
+You can use the **QOwnNotes command-line snippet manager** to **execute command snippets** stored
+in **notes** in [QOwnNotes](https://www.qownnotes.org/) from the command line.
+
+This app is a companion to https://github.com/NixOS/nixpkgs/tree/nixos-22.11/pkgs/applications/office/qownnotes.
+
+Note: The build config is almost the same as https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/pet/default.nix.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226157
+base-commit: de4e75a79b0ba8fb0a4365ff4831da093cd91320
