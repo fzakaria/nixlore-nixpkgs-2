@@ -1,57 +1,20 @@
-From: "JamesAtIntegratnIO" <JamesAtIntegratnIO@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.borgmatic.enable does not enable borgmatic.timer
-Date: Fri, 14 Apr 2023 03:32:44 +0000
-Message-ID: <206928.c1507879383@nixpkgs.nixlore.dev>
-In-Reply-To: <206928@nixpkgs.nixlore.dev>
-References: <206928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
+Date: Fri, 14 Apr 2023 12:03:14 +0000
+Message-ID: <207039.c1508400600@nixpkgs.nixlore.dev>
+In-Reply-To: <207039@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206928#issuecomment-1507879383
-X-GitHub-Login: JamesAtIntegratnIO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#issuecomment-1508400600
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up getting it working. I setup my borgmatic config like so:
-```nix
-{
-  pkgs,
-  config,
-  ...
-}: {
-  services.borgmatic = {
-    enable = true;
-    settings = {
-      # omitted
-    };
-  };
-  systemd.timers.borgmatic = {
-    enable = true;
-    wantedBy = ["timers.target"];
-    timerConfig = {
-      Unit = "borgmatic.service";
-      OnCalendar = "daily";
-      Persistent = true;
-      RandomizedDelaySec = "3h";
-    };
-  };
-}
-```
-This creates the `overrides.conf` as @raindev mentions. But I load the `borgmatic.service` as the `Unit` to populate the `Triggers`. The sample that is loaded as the timer doesn't actually include this bit. Wiki explains how to do this here: https://nixos.wiki/wiki/Systemd/Timers
+> cc @pwaller as I am undoing a part of your commit.
 
-In the end I get a running timer 
-```shell
- ╰─λ systemctl status borgmatic.timer       
-● borgmatic.timer - Run borgmatic backup
-     Loaded: loaded (/etc/systemd/system/borgmatic.timer; enabled; preset: enabled)
-    Drop-In: /nix/store/bhjgfxd5bj9xdv522nnm6s7xwfg2zn41-system-units/borgmatic.timer.d
-             └─overrides.conf
-     Active: active (waiting) since Thu 2023-04-13 21:22:15 MDT; 9min ago
-      Until: Thu 2023-04-13 21:22:15 MDT; 9min ago
-    Trigger: Fri 2023-04-14 01:25:06 MDT; 3h 53min left
-   Triggers: ● borgmatic.service
-```
+Thanks for the ping. `persistBootDevice` was only added to support being able to test that changing initrd secrets worked:
+https://github.com/NixOS/nixpkgs/pull/209156/files#diff-f55c5820b08601bdf7bd294c16d34ca5fe2f8cfa304e5a2f8f55787fb6fb5d99
 
-Edit:
-
-In hindsight, you could probably just add the `Unit = "borgmatic.service";` line to the `timerConfig = {};` and be done. That is all the sample that is leveraged by the module is missing so that's the only override you should really need.
+If this test is still passing (it uses `grub-reboot` to select the boot entry, which I presume is persisted somehow in your changes) then I don't see a problem.
