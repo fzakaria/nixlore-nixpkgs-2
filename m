@@ -1,30 +1,43 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnat-bootstrap: add meta.sourceProvenance
-Date: Fri, 14 Apr 2023 18:30:14 +0000
-Message-ID: <226180.patch.614ff9c58337@nixpkgs.nixlore.dev>
-In-Reply-To: <226180@nixpkgs.nixlore.dev>
-References: <226180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
+Date: Fri, 14 Apr 2023 18:30:35 +0000
+Message-ID: <226181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226180/commits/614ff9c583370b6c7f8facd1a928f59c86fd6362
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package downloads binaries for bootstrapping; it should be marked as such.
----
- pkgs/development/compilers/gnat-bootstrap/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
-index bd7bdfd10239..82785bb90a4a 100644
---- a/pkgs/development/compilers/gnat-bootstrap/default.nix
-+++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
-@@ -140,5 +140,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ ethindp ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+Uprade owncloud-client to 3.2.1.10355.
+
+###### Things done
+
+- Include a `libre-graph-api-cpp-qt-client` library package required for the upgrade.
+- Uprade owncloud-client to 3.2.1.10355.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226181
+base-commit: 1c7579605bc7730e7d88539704aa1b467952c9bd
