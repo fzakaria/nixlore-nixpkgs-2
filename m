@@ -1,39 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: rework packaging of qt modules (part 2)
-Date: Fri, 14 Apr 2023 10:25:19 +0000
-Message-ID: <226018.c1508292311@nixpkgs.nixlore.dev>
-In-Reply-To: <226018@nixpkgs.nixlore.dev>
-References: <226018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: append $ORIGIN to Runpaths
+Date: Fri, 14 Apr 2023 10:27:07 +0000
+Message-ID: <226038.c1508294401@nixpkgs.nixlore.dev>
+In-Reply-To: <226038@nixpkgs.nixlore.dev>
+References: <226038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226018#issuecomment-1508292311
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226038#issuecomment-1508294401
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-telegram-desktop: 1.6G -> 1.7G
-calibre: 2.1G -> 2.2G
-```
-nix store diff-closures /nix/store/<before>-calibre-6.15.1 /nix/store/<after>-calibre-6.15.1
-pkg-config: ∅ → 0.29.2, +644.7 KiB
-pkg-config-wrapper: ∅ → 0.29.2, +11.0 KiB
-python3.10-PyQt6: -122.4 KiB
-qtbase: +25939.4 KiB
-qtdeclarative: +7816.0 KiB
-qtlanguageserver: +309.4 KiB
-qtmultimedia: +588.0 KiB
-qtpositioning: +322.2 KiB
-qtquick3d: +1420.1 KiB
-qtserialport: +60.6 KiB
-qtshadertools: +72.4 KiB
-qtsvg: +149.0 KiB
-qtwayland: +2385.4 KiB
-qtwebchannel: +84.9 KiB
-qtwebengine: +4721.0 KiB
-qtwebsockets: +94.2 KiB
-strip.sh: ∅ → ε
-```
-Somewhere close to 100M, I think the tradeoff is worthwhile.
+> I actually came up with a argument for expanding ORIGIN over the night: if we do make a copy of libnvrtc.so and it contains $ORIGIN, we have to remember to copy libnvrtc-builtins.so as well. If we had expanded $ORIGIN into the respective absolute path, the copied .so's runpath would've signaled an explicit dependency on "something in the old directory"
 
-Edit: The majority of the 100M is from python, within the shebang of two seemingly unimportant scripts.
+This is valid, but why would you copy that somewhere else ? And again, this PR only improves the packaging, it does not make it perfect. And that is fine. Thank you for fixing the dependencies, that is already a big improvement.
+
+> Oh, and also I didn't update appendRunpaths to autoPatchelfAppendRunpaths yet. I'll try to quickly open a follow-up when I get to the lab
+
+Oops :-). Ping me on the updated PR. And if you do not find time to do it, it is also fine. It's not like this is worse than `runtimeDependencies` ;-).
