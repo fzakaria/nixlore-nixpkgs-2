@@ -1,23 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beautifulsoup4: fix cross
-Date: Fri, 14 Apr 2023 20:59:46 +0000
-Message-ID: <226121.rc1167270695@nixpkgs.nixlore.dev>
-In-Reply-To: <226121@nixpkgs.nixlore.dev>
-References: <226121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib/systems: add UEFI systems for i686, aarch64, x86_64 as examples
+Date: Fri, 14 Apr 2023 21:00:19 +0000
+Message-ID: <226145.rc1167271015@nixpkgs.nixlore.dev>
+In-Reply-To: <226145.patch.de884df79fdf@nixpkgs.nixlore.dev>
+References: <226145@nixpkgs.nixlore.dev> <226145.patch.de884df79fdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226121#discussion_r1167270695
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145#discussion_r1167271015
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-> @@ -25,7 +25,7 @@ buildPythonPackage rec {
->    };
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -221,6 +221,28 @@ rec {
+> [...]
 >  
->    nativeBuildInputs = [
-> -    sphinxHook
-> +    python.pythonForBuild.pkgs.sphinxHook
+> +  #
+> +  # UEFI
+> +  #
+> +
+> +  i686-uefi = {
+> +    config = "i686-unknown-windows-gnu";
+> +    rust.config = "x86_64-unknown-uefi";
 
-the hook splicing got broken in https://github.com/NixOS/nixpkgs/pull/194205
+Should this be [`i686-unknown-uefi`](https://github.com/rust-lang/rust/blob/master/compiler/rustc_target/src/spec/i686_unknown_uefi.rs)?
+
+```suggestion
+    rust.config = "i686-unknown-uefi";
+```
