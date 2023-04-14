@@ -1,22 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix cross, drop python2
-Date: Fri, 14 Apr 2023 09:32:11 +0000
-Message-ID: <226123.rc1166588874@nixpkgs.nixlore.dev>
-In-Reply-To: <226123.rc1166587087@nixpkgs.nixlore.dev>
-References: <226123@nixpkgs.nixlore.dev> <226123.rc1166587087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.morbig: init at 0.11.0
+Date: Fri, 14 Apr 2023 09:36:28 +0000
+Message-ID: <226101.rc1166595187@nixpkgs.nixlore.dev>
+In-Reply-To: <226101.patch.695337622b84@nixpkgs.nixlore.dev>
+References: <226101@nixpkgs.nixlore.dev> <226101.patch.695337622b84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226123#discussion_r1166588874
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226101#discussion_r1166595187
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -51,12 +50,16 @@ stdenv.mkDerivation rec {
->      pkg-config
->      texinfo
->    ] ++ lib.optionals pythonSupport [
-> +    buildPackages.python3
+> diff --git a/pkgs/development/ocaml-modules/morbig/default.nix b/pkgs/development/ocaml-modules/morbig/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = with ocamlPackages; [
+> +    menhirLib
+> +    ppx_deriving_yojson
+> +    visitors
+> +    yojson
+> +  ];
 
-Oh, it's not spliced :/
+These packages should be taken individually as arguments instead of the `ocamlPackagse` set.
