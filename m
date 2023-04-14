@@ -1,15 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: octavePackages.signal error 404
-Date: Fri, 14 Apr 2023 11:04:40 +0000
-Message-ID: <226014.closed.1681470280@nixpkgs.nixlore.dev>
-In-Reply-To: <226014@nixpkgs.nixlore.dev>
-References: <226014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: avoid building under /tmp on darwin
+Date: Fri, 14 Apr 2023 11:28:11 +0000
+Message-ID: <226033.rc1166718596@nixpkgs.nixlore.dev>
+In-Reply-To: <226033@nixpkgs.nixlore.dev>
+References: <226033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226014
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033#discussion_r1166718596
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/build-support/setup-hooks/drop-build-tree.sh b/pkgs/build-support/setup-hooks/drop-build-tree.sh
+> @@ -0,0 +1,5 @@
+> +postPhases+=" removeBuildDir"
+> +
+> +removeBuildDir() {
+> +    rm -rf $out/.build
+
+It feels that this should be part of `keepBuildTree`.
