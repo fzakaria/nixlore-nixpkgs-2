@@ -1,213 +1,86 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plaso: init at 20230311
-Date: Thu, 13 Apr 2023 22:36:29 +0000
-Message-ID: <224579.c1507691403@nixpkgs.nixlore.dev>
-In-Reply-To: <224579@nixpkgs.nixlore.dev>
-References: <224579@nixpkgs.nixlore.dev>
+Subject: Re: Package request: freedownloadmanager
+Date: Fri, 14 Apr 2023 01:27:01 +0000
+Message-ID: <225020.c1507803405@nixpkgs.nixlore.dev>
+In-Reply-To: <225020@nixpkgs.nixlore.dev>
+References: <225020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224579#issuecomment-1507691403
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225020#issuecomment-1507803405
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224579` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I've done this before.
 
-6 packages marked as broken and skipped:
+```
+{ lib
+, stdenv
+, fetchurl
+, dpkg
+, wrapGAppsHook
+, autoPatchelfHook
+, udev
+, libdrm
+, libpqxx
+, unixODBC
+, gst_all_1
+}:
 
-- libvmi
-- qemu_xen
-- qemu_xen.ga
-- qemu_xen_4_15
-- qemu_xen_4_15.ga
-- qubes-core-vchan-xen
+stdenv.mkDerivation rec {
+  pname = "freedownloadmanager";
+  version = "6.19.0";
 
-10 packages failed to build:
+  src = fetchurl {
+    url = "https://files2.freedownloadmanager.org/6/latest/freedownloadmanager.deb";
+    hash = "sha256-qTc2PIIfW+YuSAb8z3Vpf2bTdhumoZXOATsBUG2EYTY=";
+  };
 
-- git-annex
-- git-annex-metadata-gui
-- git-annex-metadata-gui.dist
-- git-annex.doc
-- python310Packages.git-annex-adapter
-- python310Packages.git-annex-adapter.dist
-- python311Packages.git-annex-adapter
-- python311Packages.git-annex-adapter.dist
-- qemu_full
-- qemu_full.ga
+  unpackPhase = "dpkg-deb -x $src .";
 
-173 packages built:
+  nativeBuildInputs = [
+    dpkg
+    wrapGAppsHook
+    autoPatchelfHook
+  ];
 
-- bup
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- glusterfs
-- python310Packages.acstore
-- python310Packages.acstore.dist
-- python310Packages.artifacts
-- python310Packages.artifacts.dist
-- python310Packages.dfdatetime
-- python310Packages.dfdatetime.dist
-- python310Packages.dfvfs
-- python310Packages.dfvfs.dist
-- python310Packages.dfwinreg
-- python310Packages.dfwinreg.dist
-- python310Packages.dtfabric
-- python310Packages.dtfabric.dist
-- python310Packages.flor
-- python310Packages.flor.dist
-- python310Packages.libbde-python
-- python310Packages.libbde-python.dist
-- python310Packages.libcreg-python
-- python310Packages.libcreg-python.dist
-- python310Packages.libesedb-python
-- python310Packages.libesedb-python.dist
-- python310Packages.libevt-python
-- python310Packages.libevt-python.dist
-- python310Packages.libevtx-python
-- python310Packages.libevtx-python.dist
-- python310Packages.libewf-python
-- python310Packages.libewf-python.dist
-- python310Packages.libfsapfs-python
-- python310Packages.libfsapfs-python.dist
-- python310Packages.libfsext-python
-- python310Packages.libfsext-python.dist
-- python310Packages.libfsfat-python
-- python310Packages.libfsfat-python.dist
-- python310Packages.libfshfs-python
-- python310Packages.libfshfs-python.dist
-- python310Packages.libfsntfs-python
-- python310Packages.libfsntfs-python.dist
-- python310Packages.libfsxfs-python
-- python310Packages.libfsxfs-python.dist
-- python310Packages.libfvde-python
-- python310Packages.libfvde-python.dist
-- python310Packages.libfwnt-python
-- python310Packages.libfwnt-python.dist
-- python310Packages.libfwsi-python
-- python310Packages.libfwsi-python.dist
-- python310Packages.liblnk-python
-- python310Packages.liblnk-python.dist
-- python310Packages.libluksde-python
-- python310Packages.libluksde-python.dist
-- python310Packages.libmodi-python
-- python310Packages.libmodi-python.dist
-- python310Packages.libmsiecf-python
-- python310Packages.libmsiecf-python.dist
-- python310Packages.libolecf-python
-- python310Packages.libolecf-python.dist
-- python310Packages.libphdi-python
-- python310Packages.libphdi-python.dist
-- python310Packages.libqcow-python
-- python310Packages.libqcow-python.dist
-- python310Packages.libregf-python
-- python310Packages.libregf-python.dist
-- python310Packages.libscca-python
-- python310Packages.libscca-python.dist
-- python310Packages.libsigscan-python
-- python310Packages.libsigscan-python.dist
-- python310Packages.libsmdev-python
-- python310Packages.libsmdev-python.dist
-- python310Packages.libsmraw-python
-- python310Packages.libsmraw-python.dist
-- python310Packages.libvhdi-python
-- python310Packages.libvhdi-python.dist
-- python310Packages.libvmdk-python
-- python310Packages.libvmdk-python.dist
-- python310Packages.libvsgpt-python
-- python310Packages.libvsgpt-python.dist
-- python310Packages.libvshadow-python
-- python310Packages.libvshadow-python.dist
-- python310Packages.libvslvm-python
-- python310Packages.libvslvm-python.dist
-- python310Packages.plaso
-- python310Packages.plaso.dist
-- python310Packages.pytsk3
-- python310Packages.pytsk3.dist
-- python310Packages.pyxattr
-- python310Packages.pyxattr.dist
-- python311Packages.acstore
-- python311Packages.acstore.dist
-- python311Packages.artifacts
-- python311Packages.artifacts.dist
-- python311Packages.dfdatetime
-- python311Packages.dfdatetime.dist
-- python311Packages.dfvfs
-- python311Packages.dfvfs.dist
-- python311Packages.dfwinreg
-- python311Packages.dfwinreg.dist
-- python311Packages.dtfabric
-- python311Packages.dtfabric.dist
-- python311Packages.flor
-- python311Packages.flor.dist
-- python311Packages.libbde-python
-- python311Packages.libbde-python.dist
-- python311Packages.libcreg-python
-- python311Packages.libcreg-python.dist
-- python311Packages.libesedb-python
-- python311Packages.libesedb-python.dist
-- python311Packages.libevt-python
-- python311Packages.libevt-python.dist
-- python311Packages.libevtx-python
-- python311Packages.libevtx-python.dist
-- python311Packages.libewf-python
-- python311Packages.libewf-python.dist
-- python311Packages.libfsapfs-python
-- python311Packages.libfsapfs-python.dist
-- python311Packages.libfsext-python
-- python311Packages.libfsext-python.dist
-- python311Packages.libfsfat-python
-- python311Packages.libfsfat-python.dist
-- python311Packages.libfshfs-python
-- python311Packages.libfshfs-python.dist
-- python311Packages.libfsntfs-python
-- python311Packages.libfsntfs-python.dist
-- python311Packages.libfsxfs-python
-- python311Packages.libfsxfs-python.dist
-- python311Packages.libfvde-python
-- python311Packages.libfvde-python.dist
-- python311Packages.libfwnt-python
-- python311Packages.libfwnt-python.dist
-- python311Packages.libfwsi-python
-- python311Packages.libfwsi-python.dist
-- python311Packages.liblnk-python
-- python311Packages.liblnk-python.dist
-- python311Packages.libluksde-python
-- python311Packages.libluksde-python.dist
-- python311Packages.libmodi-python
-- python311Packages.libmodi-python.dist
-- python311Packages.libmsiecf-python
-- python311Packages.libmsiecf-python.dist
-- python311Packages.libolecf-python
-- python311Packages.libolecf-python.dist
-- python311Packages.libphdi-python
-- python311Packages.libphdi-python.dist
-- python311Packages.libqcow-python
-- python311Packages.libqcow-python.dist
-- python311Packages.libregf-python
-- python311Packages.libregf-python.dist
-- python311Packages.libscca-python
-- python311Packages.libscca-python.dist
-- python311Packages.libsigscan-python
-- python311Packages.libsigscan-python.dist
-- python311Packages.libsmdev-python
-- python311Packages.libsmdev-python.dist
-- python311Packages.libsmraw-python
-- python311Packages.libsmraw-python.dist
-- python311Packages.libvhdi-python
-- python311Packages.libvhdi-python.dist
-- python311Packages.libvmdk-python
-- python311Packages.libvmdk-python.dist
-- python311Packages.libvsgpt-python
-- python311Packages.libvsgpt-python.dist
-- python311Packages.libvshadow-python
-- python311Packages.libvshadow-python.dist
-- python311Packages.libvslvm-python
-- python311Packages.libvslvm-python.dist
-- python311Packages.plaso
-- python311Packages.plaso.dist
-- python311Packages.pytsk3
-- python311Packages.pytsk3.dist
-- python311Packages.pyxattr
-- python311Packages.pyxattr.dist
+  buildInputs = [
+    libdrm
+    libpqxx
+    unixODBC
+    stdenv.cc.cc
+  ] ++ (with gst_all_1; [
+    gstreamer
+    gst-libav
+    gst-plugins-base
+    gst-plugins-good
+    gst-plugins-bad
+    gst-plugins-ugly
+  ]);
+
+  runtimeDependencies = [
+    (lib.getLib udev)
+  ];
+
+  installPhase = ''
+    mkdir -p $out/bin
+    cp -r opt/freedownloadmanager $out
+    cp -r usr/share $out
+    ln -s $out/freedownloadmanager/fdm $out/bin/${pname}
+
+    substituteInPlace $out/share/applications/freedownloadmanager.desktop \
+      --replace 'Exec=/opt/freedownloadmanager/fdm' 'Exec=${pname}' \
+      --replace "Icon=/opt/freedownloadmanager/icon.png" "Icon=$out/freedownloadmanager/icon.png"
+  '';
+
+  meta = with lib; {
+    description = "A smart and fast internet download manager";
+    homepage = "https://www.freedownloadmanager.org";
+    license = licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+    maintainers = with maintainers; [  ];
+  };
+}
+```
