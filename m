@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liferea: 1.14.4 -> 1.14.5
-Date: Fri, 14 Apr 2023 19:00:53 +0000
-Message-ID: <226184.patch.0712b966d12f@nixpkgs.nixlore.dev>
-In-Reply-To: <226184@nixpkgs.nixlore.dev>
-References: <226184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: separate linux-only parts
+Date: Fri, 14 Apr 2023 19:12:37 +0000
+Message-ID: <226182.merged.1681499557@nixpkgs.nixlore.dev>
+In-Reply-To: <226182@nixpkgs.nixlore.dev>
+References: <226182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226184/commits/0712b966d12f00e907aec196c955693fa9ad3409
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226182
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index d7966e3fc4e5..70e924295aa2 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.14.4";
-+  version = "1.14.5";
- 
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "MD1Qx+4/y1wdIllHFPuthLZMLiMdox0FFpVE7tcdYu8=";
-+    sha256 = "IkTnjY9rbij0EaNVTWFJagEtX+E5L+G0dZeOz9jGEXc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 4f399bd5c47c267a86ea998e35404f0a2661ee9b.
