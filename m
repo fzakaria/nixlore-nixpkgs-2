@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvidia-system-monitor-qt: init at 1.5
-Date: Thu, 13 Apr 2023 22:42:11 +0000
-Message-ID: <202844.rc1166093796@nixpkgs.nixlore.dev>
-In-Reply-To: <202844.patch.bd98173dbb59@nixpkgs.nixlore.dev>
-References: <202844@nixpkgs.nixlore.dev> <202844.patch.bd98173dbb59@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 01:18:58 +0000
+Message-ID: <202844.rc1166177052@nixpkgs.nixlore.dev>
+In-Reply-To: <202844.rc1166093796@nixpkgs.nixlore.dev>
+References: <202844@nixpkgs.nixlore.dev> <202844.rc1166093796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202844#discussion_r1166093796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202844#discussion_r1166177052
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  };
 
-We can also just copy the desktop file
+None of them are quite right for Nix. The DEB and RPM versions hardcode the binary path, and the Flatpak uses a different icon name.
+
+I figured it would be simpler to recreate the file than worry about patching things like these.
