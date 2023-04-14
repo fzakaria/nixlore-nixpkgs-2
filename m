@@ -1,23 +1,29 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 20230326-111934-3666303c -> 20230408-112425-69ae8472
-Date: Fri, 14 Apr 2023 09:57:42 +0000
-Message-ID: <225428.rc1166623119@nixpkgs.nixlore.dev>
-In-Reply-To: <225428.rc1162549551@nixpkgs.nixlore.dev>
-References: <225428@nixpkgs.nixlore.dev> <225428.rc1162549551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Fri, 14 Apr 2023 12:05:35 +0000
+Message-ID: <225191.c1508403584@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225428#discussion_r1166623119
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1508403584
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -136,6 +135,6 @@ rustPlatform.buildRustPackage rec {
->      description = "GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust";
->      homepage = "https://wezfurlong.org/wezterm";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ SuperSandro2000 ];
-> +    maintainers = with maintainers; [ SuperSandro2000 mimame ];
+> @ethindp
+> 
+> > My fix for this significantly reduced the convoluted mess of that process, though I now see that it broke things.
+> 
+> I'm sorry, getting hands on NixOS here myself. What happened, what broke and why gnat6 got dropped is a mystery to me still today from what I understand of NixOS.
 
-Yes, why?
+FWIW, we have a policy of cleaning up old compilers (https://github.com/NixOS/nixpkgs/projects/18), gnat6 was dropped in 283b4c25f416ecf75d53afa108e9753e57ba3d66 / #210564 with gnat9, gnat10.
+
+The rationale was the following:
+
+> They haven't succeeded for half a year and people don't seem
+> to miss them, so let's reduce the clutter on Hydra, etc.
+> https://hydra.nixos.org/job/nixpkgs/trunk/gnat10.x86_64-linux/all
+
+So it's a maintenance thing.
