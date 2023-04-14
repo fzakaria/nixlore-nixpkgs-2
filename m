@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rodfersou" <rodfersou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zellij stopped working
-Date: Thu, 13 Apr 2023 09:22:09 +0000
-Message-ID: <216961.c1506637033@nixpkgs.nixlore.dev>
-In-Reply-To: <216961@nixpkgs.nixlore.dev>
-References: <216961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {bintools,cc}-wrapper: don't fallback to version = null
+Date: Fri, 14 Apr 2023 07:57:06 +0000
+Message-ID: <216992.r1384858306@nixpkgs.nixlore.dev>
+In-Reply-To: <216992@nixpkgs.nixlore.dev>
+References: <216992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216961#issuecomment-1506637033
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216992#pullrequestreview-1384858306
+X-GitHub-Login: rodfersou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please check whether this issue is resolved with #225990
+Approved.
+
+Reviewed-by: rodfersou <rodfersou@users.noreply.github.com>
