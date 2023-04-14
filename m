@@ -1,200 +1,74 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Skallwar" <Skallwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: init at 1.3.5
-Date: Fri, 14 Apr 2023 12:42:12 +0000
-Message-ID: <226146.patch.53b4a83f8908@nixpkgs.nixlore.dev>
-In-Reply-To: <226146@nixpkgs.nixlore.dev>
-References: <226146@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCross.aarch64-multiplatform.neovim - lpeg issue
+Date: Fri, 14 Apr 2023 12:44:43 +0000
+Message-ID: <226147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226146/commits/53b4a83f89088bfd3a5c62bdd4b0b93d1ef5f0a7
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226147
+X-GitHub-Login: Skallwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/open62541/default.nix           | 161 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 163 insertions(+)
- create mode 100644 pkgs/development/libraries/open62541/default.nix
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/libraries/open62541/default.nix b/pkgs/development/libraries/open62541/default.nix
-new file mode 100644
-index 000000000000..d9c5e7804b88
---- /dev/null
-+++ b/pkgs/development/libraries/open62541/default.nix
-@@ -0,0 +1,161 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, pkg-config
-+, check
-+, subunit
-+, python3Packages
-+
-+, withDoc ? false
-+, graphviz-nox
-+
-+, withExamples ? false
-+
-+, withEncryption ? false # or "openssl" or "mbedtls"
-+, openssl
-+, mbedtls
-+
-+, withPubSub ? false
-+
-+# for passthru.tests only
-+, open62541
-+}:
-+
-+let
-+  encryptionBackend = {
-+    inherit openssl mbedtls;
-+  }."${withEncryption}" or (throw "Unsupported encryption backend: ${withEncryption}");
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "open62541";
-+  version = "1.3.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "open62541";
-+    repo = "open62541";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-X0kdMKSqKAJvmrd1YcYe1mJpFONqPCALA09xwd6o7BQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "Ensure-absolute-paths-in-pkg-config-file.patch";
-+      url = "https://github.com/open62541/open62541/commit/023d4b6b8bdec987f8f3ffee6c09801bbee4fa2d.patch";
-+      sha256 = "sha256-mq4h32js2RjI0Ljown/01SXA3gc+7+zX8meIcvDPvoA=";
-+    })
-+  ];
-+
-+  cmakeFlags = [
-+    "-DOPEN62541_VERSION=v${finalAttrs.version}"
-+
-+    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
-+    "-DUA_NAMESPACE_ZERO=FULL"
-+
-+    "-DUA_BUILD_UNIT_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
-+  ]
-+  ++ lib.optional withExamples "-DUA_BUILD_EXAMPLES=ON"
-+  ++ lib.optional (withEncryption != false)
-+    "-DUA_ENABLE_ENCRYPTION=${lib.toUpper withEncryption}"
-+  ++ lib.optional withPubSub "-DUA_ENABLE_PUBSUB=ON"
-+  ;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    python3Packages.python
-+  ]
-+  ++ lib.optionals withDoc (with python3Packages; [
-+    sphinx
-+    sphinx_rtd_theme
-+    graphviz-nox
-+  ]);
-+
-+  buildInputs = lib.optional (withEncryption != false) encryptionBackend;
-+
-+  buildFlags = [ "all" ] ++ lib.optional withDoc "doc";
-+
-+  doCheck = true;
-+
-+  checkInputs = [
-+    check
-+    subunit
-+  ];
-+
-+  # Tests must run sequentially to avoid port collisions on localhost
-+  enableParallelChecking = false;
-+
-+  preCheck = let
-+    disabledTests =
-+      lib.optionals (withEncryption == "mbedtls") [
-+        "encryption_basic128rsa15"
-+      ]
-+      ++ lib.optionals withPubSub [
-+        # "Cannot set socket option IP_ADD_MEMBERSHIP"
-+        "pubsub_publish"
-+        "check_pubsub_get_state"
-+        "check_pubsub_publish_rt_levels"
-+        "check_pubsub_subscribe_config_freeze"
-+        "check_pubsub_subscribe_rt_levels"
-+        "check_pubsub_multiple_subscribe_rt_levels"
-+      ];
-+    regex = "^(${builtins.concatStringsSep "|" disabledTests})\$";
-+  in lib.optionalString (disabledTests != []) ''
-+    checkFlagsArray+=(ARGS="-E ${lib.escapeRegex regex}")
-+  '';
-+
-+  postInstall = lib.optionalString withDoc ''
-+    # excluded files, see doc/CMakeLists.txt
-+    rm -r doc/{_sources/,CMakeFiles/,cmake_install.cmake}
-+
-+    # doc is not installed automatically
-+    mkdir -p $out/share/doc/open62541
-+    cp -r doc/ $out/share/doc/open62541/html
-+  '' + lib.optionalString withExamples ''
-+    # install sources of examples
-+    mkdir -p $out/share/open62541
-+    cp -r ../examples $out/share/open62541
-+
-+    ${lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-+    # remove .exe suffix
-+    mv -v $out/bin/ua_server_ctt.exe $out/bin/ua_server_ctt
-+    ''}
-+
-+    # remove duplicate libraries in build/bin/, which cause forbidden
-+    # references to /build/ in ua_server_ctt
-+    rm -r bin/libopen62541*
-+  '';
-+
-+  passthru.tests = let
-+    open62541Full = encBackend: open62541.override {
-+      withDoc = true;
-+      # if (withExamples && withPubSub), one of the example currently fails to build
-+      #withExamples = true;
-+      withEncryption = encBackend;
-+      withPubSub = true;
-+    };
-+  in {
-+    open62541Full = open62541Full false;
-+    open62541Full-openssl = open62541Full "openssl";
-+    open62541Full-mbedtls = open62541Full "mbedtls";
-+  };
-+
-+  meta = with lib; {
-+    description = "Open source implementation of OPC UA";
-+    longDescription = ''
-+      open62541 (http://open62541.org) is an open source and free implementation
-+      of OPC UA (OPC Unified Architecture) written in the common subset of the
-+      C99 and C++98 languages.
-+      The library is usable with all major compilers and provides the necessary
-+      tools to implement dedicated OPC UA clients and servers, or to integrate
-+      OPC UA-based communication into existing applications.
-+    '';
-+    homepage = "https://www.open62541.org";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ panicgh ];
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc2cb5a54320..841a4f392da8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22874,6 +22874,8 @@ with pkgs;
- 
-   ookla-speedtest = callPackage ../tools/networking/ookla-speedtest { };
- 
-+  open62541 = callPackage ../development/libraries/open62541 { };
-+
-   openalSoft = callPackage ../development/libraries/openal-soft {
-     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit AudioToolbox;
-   };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build -A pkgsCross.aarch64-multiplatform.neovim`
+
+### Expected behavior
+```
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TEST>
+-- The C compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/v5q3v4pryvf4wd3ysilx6qwv7qg1k15h-aarch64-unknown-linux-gnu-stage-final-gcc-wrapper-12.2.0/bin/aarch64-unknown-linux-gnu-gcc - ski>
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- CMAKE_INSTALL_PREFIX=/nix/store/qp688nvsd5pddnhw0ndy45kl8xvx27j2-neovim-unwrapped-aarch64-unknown-linux-gnu-0.9.0
+-- CMAKE_BUILD_TYPE=Release
+-- Replacing -O3 in CMAKE_C_FLAGS_RELEASE with -O2
+-- Checking Lua interpreter: /nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit: line 1: ^?ELF^B^A^A^B<B7>^A<C0>^H@@x^M^A@8: not found
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit: line 2: ^C^L^G^K^H^A^C^D^B^F^E: not found
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit: line 3: can't open ^R^Q^Rc^A: no such file
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit: line 4: syntax error: unexpected "("
+-- [/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/luajit] The 'lpeg' lua package is required for building Neovim
+-- Checking Lua interpreter: /nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua: line 1: ^?ELF^B^A^A^B<B7>^A<C0>^H@@x^M^A@8: not found
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua: line 2: ^C^L^G^K^H^A^C^D^B^F^E: not found
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua: line 3: can't open ^R^Q^Rc^A: no such file
+/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua: line 4: syntax error: unexpected "("
+-- [/nix/store/mkbpk1rj0z7vz63xcfjswy4k8siv64zh-luajit-aarch64-unknown-linux-gnu-2.1.0-2022-10-04-env/bin/lua] The 'lpeg' lua package is required for building Neovim
+CMake Error at CMakeLists.txt:187 (message):
+  Failed to find a Lua 5.1-compatible interpreter
+
+
+-- Configuring incomplete, errors occurred!
+```
+### Additional context
+This is a cross compilation issue.
+First reported in [#216079](https://github.com/NixOS/nixpkgs/issues/216079#issuecomment-1428688831)
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/8pfc9wfmn73bfz4ha0wmxvggk2wy9mpk-nix-info
+copying path '/nix/store/8pfc9wfmn73bfz4ha0wmxvggk2wy9mpk-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.10, NixOS, 22.11 (Raccoon), 22.11.20230412.87edbd7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(esteban): `"nixos-22.11, nixos-unstable, nixpkgs"`
+ - channels(root): `"nixos-22.11, nixos-hardware"`
+ - nixpkgs: `/home/esteban/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226147
