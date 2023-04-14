@@ -1,40 +1,89 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codon: 0.15.5 -> 0.16.1
-Date: Fri, 14 Apr 2023 07:48:49 +0000
-Message-ID: <226125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codon: 0.15.5 -> 0.16.1
+Date: Fri, 14 Apr 2023 07:48:50 +0000
+Message-ID: <226125.patch.927290d2a65d@nixpkgs.nixlore.dev>
+In-Reply-To: <226125@nixpkgs.nixlore.dev>
+References: <226125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226125/commits/927290d2a65d47d573f287e5297651093a8fda1a
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/exaloop/codon/releases/tag/v0.16.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226125
-base-commit: c0c695544a684a10a08205c6fe7c3c830ebd9819
+ pkgs/development/compilers/codon/default.nix | 22 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/codon/default.nix b/pkgs/development/compilers/codon/default.nix
+index 65c177a7b957..70cd16327299 100644
+--- a/pkgs/development/compilers/codon/default.nix
++++ b/pkgs/development/compilers/codon/default.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "0.15.5";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "exaloop";
+     repo = "codon";
+     rev = "v${version}";
+-    sha256 = "sha256-/IUGX5iSRvZzwyRdkGe0IVHp44D+GXZtbkdtswekwSU=";
++    hash = "sha256-s2GqiFcekXRts8BU5CSmTrkFZ9xLqq4A5MybhB1o1Gg=";
+   };
+ 
+   depsDir = "deps";
+@@ -31,7 +31,7 @@ let
+       owner = "exaloop";
+       repo = "llvm-project";
+       rev = "55b0b8fa1c9f9082b535628fc9fa6313280c0b9a";
+-      sha256 = "sha256-03SPQgNdrpR6/JZ5aR/ntoh/FnZvCjT/6bTAcZaFafw=";
++      hash = "sha256-03SPQgNdrpR6/JZ5aR/ntoh/FnZvCjT/6bTAcZaFafw=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -43,8 +43,6 @@ let
+     ];
+ 
+     cmakeFlags = [
+-      "-DCMAKE_CXX_COMPILER=clang++"
+-      "-DCMAKE_C_COMPILER=clang"
+       "-DLLVM_ENABLE_RTTI=ON"
+       "-DLLVM_ENABLE_TERMINFO=OFF"
+       "-DLLVM_ENABLE_ZLIB=OFF"
+@@ -88,7 +86,12 @@ let
+             _deps/googletest-subbuild/googletest-populate-prefix/src/*.zip
+     '';
+ 
+-    outputHash = "sha256-a1zGSpbMjfQBrcgW/aiIdKX8+uI3p/S9pgZjHe2HtWs=";
++    outputHash =
++      if stdenv.hostPlatform.isDarwin then
++        "sha256-KfemYV42xBAhsPbwTkzdc3GxCVHiWRbyUZORPWxx4vg="
++      else
++        "sha256-a1zGSpbMjfQBrcgW/aiIdKX8+uI3p/S9pgZjHe2HtWs=";
++
+     outputHashAlgo = "sha256";
+   };
+ in
+@@ -117,14 +120,15 @@ stdenv.mkDerivation {
+   '';
+ 
+   cmakeFlags = [
+-    "-DCMAKE_BUILD_TYPE=Release"
+-    "-DCMAKE_CXX_COMPILER=clang++"
+-    "-DCMAKE_C_COMPILER=clang"
+     "-DCPM_SOURCE_CACHE=${depsDir}"
+     "-DLLVM_DIR=${codon-llvm}/lib/cmake/llvm"
+     "-DLLVM_USE_LINKER=lld"
+   ];
+ 
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    ln -s $out/lib/codon/*.dylib $out/lib/
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
