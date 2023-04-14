@@ -1,45 +1,41 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper/ld-wrapper: Don't attempt to escape special characters
-Date: Fri, 14 Apr 2023 15:34:37 +0000
-Message-ID: <226166.patch.7e6ef2d001b4@nixpkgs.nixlore.dev>
-In-Reply-To: <226166@nixpkgs.nixlore.dev>
-References: <226166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zookeeper: 3.6.3 -> 3.7.1
+Date: Fri, 14 Apr 2023 15:36:54 +0000
+Message-ID: <226167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226166/commits/7e6ef2d001b4281b02953e95c95809f48c304f91
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226167
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 2 +-
- pkgs/build-support/cc-wrapper/cc-wrapper.sh       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+3.6 reached EOL in Decemeber 2022.
+Release notes: <https://zookeeper.apache.org/doc/r3.7.1/releasenotes.html>
 
-diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-index 0d832bc4a67a..b8fc16dd95b7 100644
---- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-@@ -255,7 +255,7 @@ PATH="$path_backup"
- # Old bash workaround, see above.
- 
- if (( "${NIX_LD_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    @prog@ @<(printf "%q\n" \
-+    @prog@ @<(echo \
-         ${extraBefore+"${extraBefore[@]}"} \
-         ${params+"${params[@]}"} \
-         ${extraAfter+"${extraAfter[@]}"})
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index e8eb579e15ad..9e89d10b5950 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -228,7 +228,7 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
- fi
- 
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    exec @prog@ @<(printf "%q\n" \
-+    exec @prog@ @<(echo \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
-        ${extraAfter+"${extraAfter[@]}"})
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226167
+base-commit: 83c76b92372d18f49dd3666dd05a052ea83c8870
