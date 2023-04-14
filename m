@@ -1,16 +1,23 @@
-From: "markbeep" <markbeep@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ramfetch: 1.1.0 -> 1.1.0a
-Date: Fri, 14 Apr 2023 10:33:02 +0000
-Message-ID: <225754.c1508301032@nixpkgs.nixlore.dev>
-In-Reply-To: <225754@nixpkgs.nixlore.dev>
-References: <225754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
+Date: Fri, 14 Apr 2023 10:39:23 +0000
+Message-ID: <225741.rc1166671698@nixpkgs.nixlore.dev>
+In-Reply-To: <225741.rc1165388770@nixpkgs.nixlore.dev>
+References: <225741@nixpkgs.nixlore.dev> <225741.rc1165388770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225754#issuecomment-1508301032
-X-GitHub-Login: markbeep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1166671698
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 
-Ah yes I seem to have missed that. Thank you.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -28,7 +29,7 @@
+>    libsOnly ? false
+>  , # don't include the bundled 32-bit libraries on 64-bit platforms,
+>    # even if it’s in downloaded binary
+> -  disable32Bit ? false
+> +  disable32Bit ? stdenv.hostPlatform.system == "aarch64-linux"
+
+I'm pretty sure its broken if you try to enable that on `i686-linux` anyway, since there wouldn't be output for both `lib` and `lib32`
