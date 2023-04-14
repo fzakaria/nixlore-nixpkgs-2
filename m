@@ -1,38 +1,52 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu: add more frameworks
-Date: Fri, 14 Apr 2023 15:02:36 +0000
-Message-ID: <226164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: add more frameworks
+Date: Fri, 14 Apr 2023 15:02:37 +0000
+Message-ID: <226164.patch.9bdc74484105@nixpkgs.nixlore.dev>
+In-Reply-To: <226164@nixpkgs.nixlore.dev>
+References: <226164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226164/commits/9bdc7448410532f5ba90aac1a12128dc9c0889f6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226164
-base-commit: eccf02f84c03b45f829fb3b54280b4c799be77ed
+ pkgs/applications/emulators/dolphin-emu/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
+index 13eec39fefbe..825340beee37 100644
+--- a/pkgs/applications/emulators/dolphin-emu/default.nix
++++ b/pkgs/applications/emulators/dolphin-emu/default.nix
+@@ -46,6 +46,7 @@
+   # Darwin-only dependencies
+ , CoreBluetooth
+ , ForceFeedback
++, IOBluetooth
+ , IOKit
+ , moltenvk
+ , OpenGL
+@@ -106,6 +107,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     CoreBluetooth
+     ForceFeedback
++    IOBluetooth
+     IOKit
+     moltenvk
+     OpenGL
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2aa079d9eb20..614b70d37d57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2369,7 +2369,7 @@ with pkgs;
+   ### APPLICATIONS/EMULATORS/DOLPHIN-EMU
+ 
+   dolphin-emu = qt6Packages.callPackage ../applications/emulators/dolphin-emu {
+-    inherit (darwin.apple_sdk_11_0.frameworks) CoreBluetooth ForceFeedback IOKit OpenGL VideoToolbox;
++    inherit (darwin.apple_sdk_11_0.frameworks) CoreBluetooth ForceFeedback IOBluetooth IOKit OpenGL VideoToolbox;
+     inherit (darwin) moltenvk;
+     stdenv =
+       if stdenv.isDarwin && stdenv.isAarch64 then llvmPackages_14.stdenv
