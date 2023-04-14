@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qt6: avoid building under /tmp on darwin
-Date: Fri, 14 Apr 2023 11:28:11 +0000
-Message-ID: <226033.rc1166718596@nixpkgs.nixlore.dev>
-In-Reply-To: <226033@nixpkgs.nixlore.dev>
-References: <226033@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 11:34:43 +0000
+Message-ID: <226033.rc1166724188@nixpkgs.nixlore.dev>
+In-Reply-To: <226033.rc1166718596@nixpkgs.nixlore.dev>
+References: <226033@nixpkgs.nixlore.dev> <226033.rc1166718596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033#discussion_r1166718596
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033#discussion_r1166724188
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +removeBuildDir() {
 > +    rm -rf $out/.build
 
-It feels that this should be part of `keepBuildTree`.
+I guess it should not...? `dropBuildTree` means to cancel the effect of  `keepBuildTree` on packages not depending on `$NIX_BUILD_TOP`.
