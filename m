@@ -1,25 +1,64 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.cargoSetupHook: allow all lints
-Date: Fri, 14 Apr 2023 00:55:37 +0000
-Message-ID: <225938.c1507778368@nixpkgs.nixlore.dev>
-In-Reply-To: <225938@nixpkgs.nixlore.dev>
-References: <225938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq: default to 8.17
+Date: Fri, 14 Apr 2023 00:59:15 +0000
+Message-ID: <225975.c1507780585@nixpkgs.nixlore.dev>
+In-Reply-To: <225975@nixpkgs.nixlore.dev>
+References: <225975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225938#issuecomment-1507778368
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225975#issuecomment-1507780585
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a fan of this.
+Result of `nixpkgs-review pr 225975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> We've had multiple occurrences of packages that don't compile after a rustc bump due to new lints.
+  46 packages built:
 
-Could you paste some links of them?
-
-To me,
-1. [deny-by-default lints](https://doc.rust-lang.org/rustc/lints/listing/deny-by-default.html) usually mean unexpected or (accidentally stabilized) undefined behavior, which should be seen as alerts for behavior bugs. If this occurs, we need to investigate the particular issue and probably patch related code.
-2. Suppressing them by default loses the chance to catch issues during auto-update build tests.
-3. `RUSTFLAGS`'s priority is too high and can break other project specific setup, as mentioned, #221413
-4. `#![deny(warnings)]` is already an anti-pattern and should be unusual.
+- coq (coqPackages.coq)
+- coqPackages.HoTT
+- coqPackages.ITree
+- coqPackages.LibHyps
+- coqPackages.addition-chains
+- coqPackages.bignums
+- coqPackages.category-theory
+- coqPackages.coq-elpi
+- coqPackages.coq-ext-lib
+- coqPackages.coq-lsp
+- coqPackages.coq-record-update
+- coqPackages.coqeal
+- coqPackages.coqide
+- coqPackages.coquelicot
+- coqPackages.equations
+- coqPackages.flocq
+- coqPackages.fourcolor
+- coqPackages.hierarchy-builder
+- coqPackages.interval
+- coqPackages.mathcomp
+- coqPackages.mathcomp-algebra
+- coqPackages.mathcomp-algebra-tactics
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-bigenough
+- coqPackages.mathcomp-character
+- coqPackages.mathcomp-classical
+- coqPackages.mathcomp-field
+- coqPackages.mathcomp-fingroup
+- coqPackages.mathcomp-finmap
+- coqPackages.mathcomp-real-closed
+- coqPackages.mathcomp-solvable
+- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
+- coqPackages.mathcomp-zify
+- coqPackages.metalib
+- coqPackages.multinomials
+- coqPackages.paco
+- coqPackages.paramcoq
+- coqPackages.pocklington
+- coqPackages.semantics
+- coqPackages.serapi
+- coqPackages.stdpp
+- coqPackages.trakt
+- easycrypt
+- framac
+- satallax
+- why3
