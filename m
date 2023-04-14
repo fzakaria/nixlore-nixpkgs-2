@@ -1,55 +1,23 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorta: 0.8.10 -> 0.8.12, add optional dependency for qtwayland on linux
-Date: Fri, 14 Apr 2023 21:56:28 +0000
-Message-ID: <226198.patch.ec71bbaa0a76@nixpkgs.nixlore.dev>
-In-Reply-To: <226198@nixpkgs.nixlore.dev>
-References: <226198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: remove aligned_alloc hack on Darwin
+Date: Fri, 14 Apr 2023 22:01:04 +0000
+Message-ID: <226089.c1509332535@nixpkgs.nixlore.dev>
+In-Reply-To: <226089@nixpkgs.nixlore.dev>
+References: <226089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226198/commits/ec71bbaa0a769ff717077557c7ae743b30cd501b
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226089#issuecomment-1509332535
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/vorta/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> Really? `aligned_alloc` isn't available on macOS 10.12. Have you tried to build stdenv on **x86_64-darwin**?
 
-diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-index 05d3cc862635..5229786d72fe 100644
---- a/pkgs/applications/backup/vorta/default.nix
-+++ b/pkgs/applications/backup/vorta/default.nix
-@@ -8,19 +8,18 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "vorta";
--  version = "0.8.10";
-+  version = "0.8.12";
- 
-   src = fetchFromGitHub {
-     owner = "borgbase";
-     repo = "vorta";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-okxZ1kALB5l94ShStAJLfzD37MLhob8MCzhbqfVISkw=";
-+    rev = "v${version}";
-+    hash = "sha256-nLdLTh1qSKvOR2cE9HWQrIWQ9L+ynX4qF+lTtKn/Ubs=";
-   };
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
-   propagatedBuildInputs = with python3Packages; [
--    paramiko
-     peewee
-     pyqt5
-     python-dateutil
-@@ -29,6 +28,9 @@ python3Packages.buildPythonApplication rec {
-     secretstorage
-     appdirs
-     setuptools
-+    platformdirs
-+  ] ++ lib.optionals stdenv.isLinux [
-+    qt5.qtwayland
-   ];
- 
-   postPatch = ''
+I built
+
+```sh
+nix build github:eliasnaur/nixpkgs/master#stdenv
+```
+
+successfully. https://github.com/eliasnaur/nixpkgs includes this PR: https://github.com/eliasnaur/nixpkgs/commit/b420b223c82c18986fd68cc3608b956499d4fdb5.
