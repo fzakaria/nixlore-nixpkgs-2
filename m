@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fail2ban: 0.11.2 -> 1.0.2
-Date: Thu, 23 Mar 2023 08:36:14 +0000
-Message-ID: <203236.merged.1679560574@nixpkgs.nixlore.dev>
-In-Reply-To: <203236@nixpkgs.nixlore.dev>
-References: <203236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: add aarch64-darwin support
+Date: Fri, 14 Apr 2023 11:37:08 +0000
+Message-ID: <203310.rc1166725887@nixpkgs.nixlore.dev>
+In-Reply-To: <203310.patch.8c1e81959914@nixpkgs.nixlore.dev>
+References: <203310@nixpkgs.nixlore.dev> <203310.patch.8c1e81959914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203310#discussion_r1166725887
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52ee7a6a9264787154ef8ae0e0c4feb41eb354b6.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+> @@ -94,6 +124,14 @@ qtModule {
+> [...]
+>    hardeningDisable = [ "format" ];
+>  
+> +  patches = [
+> +    # requires macOS 12+
+> +    ../patches/qtwebengine-darwin-no-low-latency.patch
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    # WTF???
+> +    ../patches/qtwebengine-darwin-no-extensions.patch
+
+Could this be dropped by using the hooks in #226033?
