@@ -1,22 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: avoid building under /tmp on darwin
-Date: Fri, 14 Apr 2023 11:38:16 +0000
-Message-ID: <226033.rc1166726821@nixpkgs.nixlore.dev>
-In-Reply-To: <226033.rc1166718596@nixpkgs.nixlore.dev>
-References: <226033@nixpkgs.nixlore.dev> <226033.rc1166718596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: put targetPrefix in pname
+Date: Fri, 14 Apr 2023 11:41:32 +0000
+Message-ID: <225936.c1508377949@nixpkgs.nixlore.dev>
+In-Reply-To: <225936@nixpkgs.nixlore.dev>
+References: <225936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226033#discussion_r1166726821
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225936#issuecomment-1508377949
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/drop-build-tree.sh b/pkgs/build-support/setup-hooks/drop-build-tree.sh
-> @@ -0,0 +1,5 @@
-> +postPhases+=" removeBuildDir"
-> +
-> +removeBuildDir() {
-> +    rm -rf $out/.build
-
-There is an implicit contract on the path `$out/.build` between the two hooks (and there's no reference to `keepBuildTree` treewide), so IMO they'd better be located in the same `.sh`.
+In retrospect this didn't need to go to staging.  Oh well, it's not urgent.
