@@ -1,141 +1,43 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] cudaPackages: bump default cudaPackages_11_7 -> cudaPackages_11_8
-Date: Fri, 14 Apr 2023 05:59:44 +0000
-Message-ID: <224927.c1507962957@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2023 06:00:03 +0000
+Message-ID: <224927.c1507963193@nixpkgs.nixlore.dev>
 In-Reply-To: <224927@nixpkgs.nixlore.dev>
 References: <224927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1507962957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224927#issuecomment-1507963193
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224927 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages failed to build:
+###### Failed derivations
 
-- cudaPackages.cuda-samples
-- cudaPackages.nvidia_driver
-- cudaPackages.tensorrt
-- cudaPackages.tensorrt.dev
-- cudaPackages.tensorrt_8_5_1
-- cudaPackages.tensorrt_8_5_1.dev
-- cudaPackages.tensorrt_8_5_2
-- cudaPackages.tensorrt_8_5_2.dev
-- cudaPackages.tensorrt_8_6_0
-- cudaPackages.tensorrt_8_6_0.dev
-- katagoTensorRT
-- mathematica-cuda
-- python310Packages.jaxlibWithCuda
-- python310Packages.jaxlibWithCuda.dist
-- python310Packages.tensorrt
-- python310Packages.tensorrt.dist
-- python310Packages.theanoWithCuda
-- python310Packages.theanoWithCuda.dist
-- python310Packages.tiny-cuda-nn
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.tensorrt
-- python311Packages.tensorrt.dist
-- python311Packages.theanoWithCuda
-- python311Packages.theanoWithCuda.dist
-- truecrack-cuda
-
-  94 packages built:
-
-- colmapWithCuda
-- cudaPackages.cuda_cccl
-- cudaPackages.cuda_cudart
-- cudaPackages.cuda_cuobjdump
-- cudaPackages.cuda_cupti
-- cudaPackages.cuda_cuxxfilt
-- cudaPackages.cuda_demo_suite
-- cudaPackages.cuda_documentation
-- cudaPackages.cuda_gdb
-- cudaPackages.cuda_memcheck
-- cudaPackages.cuda_nsight
-- cudaPackages.cuda_nvcc
-- cudaPackages.cuda_nvdisasm
-- cudaPackages.cuda_nvml_dev
-- cudaPackages.cuda_nvprof
-- cudaPackages.cuda_nvprune
-- cudaPackages.cuda_nvrtc
-- cudaPackages.cuda_nvtx
-- cudaPackages.cuda_nvvp
-- cudaPackages.cuda_profiler_api
-- cudaPackages.cuda_sanitizer_api
-- cudaPackages.cudatoolkit
-- cudaPackages.cudatoolkit.doc
-- cudaPackages.cudatoolkit.lib
-- cudaPackages.cudnn
-- cudaPackages.cudnn_8_6_0
-- cudaPackages.cudnn_8_7_0
-- cudaPackages.cutensor
-- cudaPackages.cutensor.dev
-- cudaPackages.fabricmanager
-- cudaPackages.libcublas
-- cudaPackages.libcufft
-- cudaPackages.libcufile
-- cudaPackages.libcurand
-- cudaPackages.libcusolver
-- cudaPackages.libcusparse
-- cudaPackages.libnpp
-- cudaPackages.libnvidia_nscq
-- cudaPackages.libnvjpeg
-- cudaPackages.nccl
-- cudaPackages.nccl.dev
-- cudaPackages.nsight_compute
-- cudaPackages.nsight_systems
-- cudaPackages.nvidia_fs
-- faissWithCuda
-- faissWithCuda.demos
-- forge
-- gpu-burn
-- gromacsCudaMpi
-- gwe
-- hip-nvidia
-- hip-nvidia.doc
-- katagoWithCuda
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- magma (magma-cuda ,magma_2_7_1)
-- magma_2_6_2
-- nvidia-thrust-cuda
-- nvtop
-- nvtop-nvidia
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.numbaWithCuda
-- python310Packages.numbaWithCuda.dist
-- python310Packages.openai-triton
-- python310Packages.openai-triton.dist
-- python310Packages.pycuda
-- python310Packages.pycuda.dist
-- python310Packages.pynvml
-- python310Packages.pynvml.dist
-- python310Packages.pyrealsense2WithCuda
-- python310Packages.pyrealsense2WithCuda.dev
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.openai-triton
-- python311Packages.openai-triton.dist
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- tiny-cuda-nn
-- xgboostWithCuda
-- xpraWithNvenc
-- xpraWithNvenc.dist
+- [ ] TensorRT-8.5.1.7.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: nm6rmhd63243cp8ahwbkkdh1v941ky2z)
+  - https://gist.github.com/SomeoneSerge/ba32137271f40ac247c86603eb2bb039
+- [ ] TensorRT-8.5.3.1.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: sdmzknbpb35laxp9aqdzpns7giz5dlid)
+  - https://gist.github.com/SomeoneSerge/b1aa0aafc40c91fc05833187a4580672
+- [ ] TensorRT-8.6.0.12.Linux.x86_64-gnu.cuda-11.8.tar.gz.drv (derivation hash: fqkmia9bhynyf21p5b1vsk3s40vd9p4h)
+  - https://gist.github.com/SomeoneSerge/377db2a72139d8dded53e761c544a5e4
+- [ ] TensorRT-8.5.2.2.Linux.x86_64-gnu.cuda-11.8.cudnn8.6.tar.gz.drv (derivation hash: kbicvmj5b1csqlvbaaj9f3cqg1w8g1n4)
+  - https://gist.github.com/SomeoneSerge/423dd4351faf1e314cac403ed1c290d5
+- [x] Mathematica_13.2.1_BNDL_LINUX.sh.drv (derivation hash: fz2gbfh2jklbkzx7p96304v78li7m2jn)
+  - https://gist.github.com/SomeoneSerge/4113fe61927d4c06b3185a3f0ba5154f
+- [ ] nvidia_driver-520.61.05.drv (derivation hash: y789niw70lg4id8wdjjg82idir6im39v)
+  - https://gist.github.com/SomeoneSerge/42df91b6d91cefef208e01c420688a22
+- [ ] tiny-cuda-nn.drv (derivation hash: xplj590bqqr8agflqd75jcgkl13jk2x1)
+  - https://gist.github.com/SomeoneSerge/dbd6cf04c7f6fe36114d11e75a452cb2
+- [ ] cuda-samples-11.8.drv (derivation hash: yyj28wa9fx20q3m6qvlyd5sqnmh9vmpq)
+  - https://gist.github.com/SomeoneSerge/f671e1d65f9ff35082e3d540cbe148fa
+- [ ] truecrack-3.6.drv (derivation hash: ga8xfn41dag39h83jq34q36hs7w0xhd1)
+  - https://gist.github.com/SomeoneSerge/a5bc7a91fb108156c31729aeaea480eb
+- [ ] python3.10-theano-1.0.5.drv (derivation hash: f71cvqbcpv4pz6nk2fdc0rlc2981pc7b)
+  - https://gist.github.com/SomeoneSerge/c67cfc4a627e1db3c55a9313ab2fd4da
+- [ ] python3.11-theano-1.0.5.drv (derivation hash: d641jq5kn3gy45mp26zcnyq8q55zcfz2)
+  - https://gist.github.com/SomeoneSerge/b399ddd9e0d9a3f7382e62f183bcc727
+- [ ] bazel-build-jaxlib-0.3.22.drv (derivation hash: 1h22sh26vixqym8ym0izknxm4d4k5bhk)
+  - https://gist.github.com/SomeoneSerge/7edd345cb46e28186fb6b0f9a5e436fd
+- [ ] bazel-build-jaxlib-0.3.22.drv (derivation hash: y56383qjsby8n7m3bn149mf78knnwl5i)
+  - https://gist.github.com/SomeoneSerge/efd08087138a8ef7a17a584ebda0acdc
