@@ -1,45 +1,200 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open62541: init at 1.3.5
-Date: Fri, 14 Apr 2023 12:42:11 +0000
-Message-ID: <226146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open62541: init at 1.3.5
+Date: Fri, 14 Apr 2023 12:42:12 +0000
+Message-ID: <226146.patch.53b4a83f8908@nixpkgs.nixlore.dev>
+In-Reply-To: <226146@nixpkgs.nixlore.dev>
+References: <226146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226146/commits/53b4a83f89088bfd3a5c62bdd4b0b93d1ef5f0a7
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[open62541](https://www.open62541.org/) is an open source implementation of OPC UA.
-
-I tested the build of `open62451` and `open62541.tests` on x86_64-linux.
-
-
-@harvidsen, you might be interested since you maintain asyncua, another OPC UA library.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226146
-base-commit: 8dd0f0a459b206fc4209570f6b7ce44ae66f264e
+ .../libraries/open62541/default.nix           | 161 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 163 insertions(+)
+ create mode 100644 pkgs/development/libraries/open62541/default.nix
+
+diff --git a/pkgs/development/libraries/open62541/default.nix b/pkgs/development/libraries/open62541/default.nix
+new file mode 100644
+index 000000000000..d9c5e7804b88
+--- /dev/null
++++ b/pkgs/development/libraries/open62541/default.nix
+@@ -0,0 +1,161 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, pkg-config
++, check
++, subunit
++, python3Packages
++
++, withDoc ? false
++, graphviz-nox
++
++, withExamples ? false
++
++, withEncryption ? false # or "openssl" or "mbedtls"
++, openssl
++, mbedtls
++
++, withPubSub ? false
++
++# for passthru.tests only
++, open62541
++}:
++
++let
++  encryptionBackend = {
++    inherit openssl mbedtls;
++  }."${withEncryption}" or (throw "Unsupported encryption backend: ${withEncryption}");
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "open62541";
++  version = "1.3.5";
++
++  src = fetchFromGitHub {
++    owner = "open62541";
++    repo = "open62541";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-X0kdMKSqKAJvmrd1YcYe1mJpFONqPCALA09xwd6o7BQ=";
++    fetchSubmodules = true;
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "Ensure-absolute-paths-in-pkg-config-file.patch";
++      url = "https://github.com/open62541/open62541/commit/023d4b6b8bdec987f8f3ffee6c09801bbee4fa2d.patch";
++      sha256 = "sha256-mq4h32js2RjI0Ljown/01SXA3gc+7+zX8meIcvDPvoA=";
++    })
++  ];
++
++  cmakeFlags = [
++    "-DOPEN62541_VERSION=v${finalAttrs.version}"
++
++    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
++    "-DUA_NAMESPACE_ZERO=FULL"
++
++    "-DUA_BUILD_UNIT_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
++  ]
++  ++ lib.optional withExamples "-DUA_BUILD_EXAMPLES=ON"
++  ++ lib.optional (withEncryption != false)
++    "-DUA_ENABLE_ENCRYPTION=${lib.toUpper withEncryption}"
++  ++ lib.optional withPubSub "-DUA_ENABLE_PUBSUB=ON"
++  ;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3Packages.python
++  ]
++  ++ lib.optionals withDoc (with python3Packages; [
++    sphinx
++    sphinx_rtd_theme
++    graphviz-nox
++  ]);
++
++  buildInputs = lib.optional (withEncryption != false) encryptionBackend;
++
++  buildFlags = [ "all" ] ++ lib.optional withDoc "doc";
++
++  doCheck = true;
++
++  checkInputs = [
++    check
++    subunit
++  ];
++
++  # Tests must run sequentially to avoid port collisions on localhost
++  enableParallelChecking = false;
++
++  preCheck = let
++    disabledTests =
++      lib.optionals (withEncryption == "mbedtls") [
++        "encryption_basic128rsa15"
++      ]
++      ++ lib.optionals withPubSub [
++        # "Cannot set socket option IP_ADD_MEMBERSHIP"
++        "pubsub_publish"
++        "check_pubsub_get_state"
++        "check_pubsub_publish_rt_levels"
++        "check_pubsub_subscribe_config_freeze"
++        "check_pubsub_subscribe_rt_levels"
++        "check_pubsub_multiple_subscribe_rt_levels"
++      ];
++    regex = "^(${builtins.concatStringsSep "|" disabledTests})\$";
++  in lib.optionalString (disabledTests != []) ''
++    checkFlagsArray+=(ARGS="-E ${lib.escapeRegex regex}")
++  '';
++
++  postInstall = lib.optionalString withDoc ''
++    # excluded files, see doc/CMakeLists.txt
++    rm -r doc/{_sources/,CMakeFiles/,cmake_install.cmake}
++
++    # doc is not installed automatically
++    mkdir -p $out/share/doc/open62541
++    cp -r doc/ $out/share/doc/open62541/html
++  '' + lib.optionalString withExamples ''
++    # install sources of examples
++    mkdir -p $out/share/open62541
++    cp -r ../examples $out/share/open62541
++
++    ${lib.optionalString (!stdenv.hostPlatform.isWindows) ''
++    # remove .exe suffix
++    mv -v $out/bin/ua_server_ctt.exe $out/bin/ua_server_ctt
++    ''}
++
++    # remove duplicate libraries in build/bin/, which cause forbidden
++    # references to /build/ in ua_server_ctt
++    rm -r bin/libopen62541*
++  '';
++
++  passthru.tests = let
++    open62541Full = encBackend: open62541.override {
++      withDoc = true;
++      # if (withExamples && withPubSub), one of the example currently fails to build
++      #withExamples = true;
++      withEncryption = encBackend;
++      withPubSub = true;
++    };
++  in {
++    open62541Full = open62541Full false;
++    open62541Full-openssl = open62541Full "openssl";
++    open62541Full-mbedtls = open62541Full "mbedtls";
++  };
++
++  meta = with lib; {
++    description = "Open source implementation of OPC UA";
++    longDescription = ''
++      open62541 (http://open62541.org) is an open source and free implementation
++      of OPC UA (OPC Unified Architecture) written in the common subset of the
++      C99 and C++98 languages.
++      The library is usable with all major compilers and provides the necessary
++      tools to implement dedicated OPC UA clients and servers, or to integrate
++      OPC UA-based communication into existing applications.
++    '';
++    homepage = "https://www.open62541.org";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ panicgh ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc2cb5a54320..841a4f392da8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22874,6 +22874,8 @@ with pkgs;
+ 
+   ookla-speedtest = callPackage ../tools/networking/ookla-speedtest { };
+ 
++  open62541 = callPackage ../development/libraries/open62541 { };
++
+   openalSoft = callPackage ../development/libraries/openal-soft {
+     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit AudioToolbox;
+   };
