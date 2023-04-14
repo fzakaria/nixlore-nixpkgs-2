@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.accuweather: 0.5.0 -> 0.5.1
-Date: Fri, 14 Apr 2023 20:30:12 +0000
-Message-ID: <226188.c1509218527@nixpkgs.nixlore.dev>
-In-Reply-To: <226188@nixpkgs.nixlore.dev>
-References: <226188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pet: add ldflags to set version of application
+Date: Fri, 14 Apr 2023 20:33:15 +0000
+Message-ID: <226153.rc1167253462@nixpkgs.nixlore.dev>
+In-Reply-To: <226153.patch.2944ade41117@nixpkgs.nixlore.dev>
+References: <226153@nixpkgs.nixlore.dev> <226153.patch.2944ade41117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226188#issuecomment-1509218527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226153#discussion_r1167253462
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/pet/default.nix b/pkgs/development/tools/pet/default.nix
+> @@ -13,6 +13,10 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-dUvp7FEW09V0xMuhewPGw3TuAic/sD7xyXEYviZ2Ivs=";
+>  
+> +  ldflags = [
+> +    "-s -w -X github.com/knqyf263/pet/cmd.version=${version}"
 
-  3 packages built:
-
-- home-assistant-component-tests.accuweather
-- python310Packages.accuweather
-- python311Packages.accuweather
+```suggestion
+    "-s" "-w" "-X=github.com/knqyf263/pet/cmd.version=${version}"
+```
