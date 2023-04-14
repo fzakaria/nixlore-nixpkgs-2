@@ -1,46 +1,91 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Adrian Gierakowski" <agierakowski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl: remove run-time dependency of perl due to c_rehash
-Date: Fri, 14 Apr 2023 04:19:54 +0000
-Message-ID: <226108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: remove run-time dependency of perl due to c_rehash
+Date: Fri, 14 Apr 2023 04:19:55 +0000
+Message-ID: <226108.patch.18f1be707120@nixpkgs.nixlore.dev>
+In-Reply-To: <226108@nixpkgs.nixlore.dev>
+References: <226108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226108/commits/18f1be707120b0bb5e2ddfb5058bc8d3c16f18cb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes by @adrian-gierakowski
 Replaces perl based c_rehash script with shell script wrapping `openssl rehash`
 with the same functionality.
 
 Fixes: #19965
-Supersedes: #156776, #83446 https://github.com/NixOS/nixpkgs/pull/219323
+Supersedes: #156776, #83446
 Possibly related to: #157093, #82924
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226108
-base-commit: 15d0cd57d09669deace88380e8e7e229ade72c13
+ .../development/libraries/openssl/default.nix | 34 ++++++-------------
+ 1 file changed, 11 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 30124d10e798..c36219245a4b 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -1,14 +1,11 @@
+-{ lib, stdenv, fetchurl, buildPackages, perl, coreutils
++{ lib, stdenv, fetchurl, buildPackages, perl, coreutils, writeShellScript
++, makeWrapper
+ , withCryptodev ? false, cryptodev
+ , withZlib ? false, zlib
+ , enableSSL2 ? false
+ , enableSSL3 ? false
+ , enableKTLS ? stdenv.isLinux
+ , static ? stdenv.hostPlatform.isStatic
+-# Used to avoid cross compiling perl, for example, in darwin bootstrap tools.
+-# This will cause c_rehash to refer to perl via the environment, but otherwise
+-# will produce a perfectly functional openssl binary and library.
+-, withPerl ? stdenv.hostPlatform == stdenv.buildPlatform
+ # path to openssl.cnf file. will be placed in $etc/etc/ssl/openssl.cnf to replace the default
+ , conf ? null
+ , removeReferencesTo
+@@ -72,12 +69,9 @@ let
+       !(stdenv.hostPlatform.useLLVM or false) &&
+       stdenv.cc.isGNU;
+ 
+-    nativeBuildInputs = [ perl ]
++    nativeBuildInputs = [ makeWrapper perl ]
+       ++ lib.optionals static [ removeReferencesTo ];
+     buildInputs = lib.optional withCryptodev cryptodev
+-      # perl is included to allow the interpreter path fixup hook to set the
+-      # correct interpreter in c_rehash.
+-      ++ lib.optional withPerl perl
+       ++ lib.optional withZlib zlib;
+ 
+     # TODO(@Ericson2314): Improve with mass rebuild
+@@ -172,23 +166,17 @@ let
+ 
+       # 'etc' is a separate output on static builds only.
+       etc=$out
+-    '') + lib.optionalString (!stdenv.hostPlatform.isWindows)
+-      # Fix bin/c_rehash's perl interpreter line
+-      #
+-      # - openssl 1_0_2: embeds a reference to buildPackages.perl
+-      # - openssl 1_1:   emits "#!/usr/bin/env perl"
+-      #
+-      # In the case of openssl_1_0_2, reset the invalid reference and let the
+-      # interpreter hook take care of it.
+-      #
+-      # In both cases, if withPerl = false, the intepreter line is expected be
+-      # "#!/usr/bin/env perl"
+-    ''
+-      substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
+-    '' + ''
++    '') + ''
+       mkdir -p $bin
+       mv $out/bin $bin/bin
+ 
++      # c_rehash is a legacy perl script with the same functionality
++      # as `openssl rehash`
++      # this wrapper script is created to maintain backwards compatibility without
++      # depending on perl
++      makeWrapper $bin/bin/openssl $bin/bin/c_rehash \
++        --add-flags "rehash"
++
+       mkdir $dev
+       mv $out/include $dev/
+ 
