@@ -1,38 +1,39 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.kirigami-addons: 0.7.2 -> 0.8.0
-Date: Fri, 14 Apr 2023 13:49:28 +0000
-Message-ID: <226156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.kirigami-addons: 0.7.2 -> 0.8.0
+Date: Fri, 14 Apr 2023 13:49:29 +0000
+Message-ID: <226156.patch.b63f424dfa4a@nixpkgs.nixlore.dev>
+In-Reply-To: <226156@nixpkgs.nixlore.dev>
+References: <226156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226156/commits/b63f424dfa4aa6e806777c024c172baa127f1c9c
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226156
-base-commit: 0135b7a556ee60144b143b071724fa44348a188e
+ pkgs/development/libraries/kirigami-addons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/kirigami-addons/default.nix b/pkgs/development/libraries/kirigami-addons/default.nix
+index ec3c19fe31bc..a0da135daad4 100644
+--- a/pkgs/development/libraries/kirigami-addons/default.nix
++++ b/pkgs/development/libraries/kirigami-addons/default.nix
+@@ -12,14 +12,14 @@
+ 
+ mkDerivation rec {
+   pname = "kirigami-addons";
+-  version = "0.7.2";
++  version = "0.8.0";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "libraries";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-2s9ShwYd2hOb18WRA2nLst6Q4UBHvFL+g7Grpjclz9I=";
++    sha256 = "sha256-ObbpM1gVVFhOIHOla5YS8YYe+JoPgdZ8kJ356wLTJq4=";
+   };
+ 
+   nativeBuildInputs = [
