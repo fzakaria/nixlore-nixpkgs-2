@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: add systemd chapter
-Date: Mon, 03 Apr 2023 21:49:16 +0000
-Message-ID: <142282.c1495029585@nixpkgs.nixlore.dev>
-In-Reply-To: <142282@nixpkgs.nixlore.dev>
-References: <142282@nixpkgs.nixlore.dev>
+Subject: Re: python's pip downloads prebuilt binaries that don't work
+Date: Fri, 14 Apr 2023 05:59:23 +0000
+Message-ID: <142383.c1507962579@nixpkgs.nixlore.dev>
+In-Reply-To: <142383@nixpkgs.nixlore.dev>
+References: <142383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#issuecomment-1495029585
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142383#issuecomment-1507962579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was too early in the process its just incomplete. If anyone ever wants to take it up, they are more than welcome to take any part they want
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/is-there-a-bsd-equivalent-of-coretools/27257/6
