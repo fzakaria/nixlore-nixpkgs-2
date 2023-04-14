@@ -1,24 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix cross, drop python2
-Date: Fri, 14 Apr 2023 15:55:15 +0000
-Message-ID: <226123.rc1167010212@nixpkgs.nixlore.dev>
-In-Reply-To: <226123.rc1166941632@nixpkgs.nixlore.dev>
-References: <226123@nixpkgs.nixlore.dev> <226123.rc1166941632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mangohud: 0.6.8 -> 0.6.9
+Date: Fri, 14 Apr 2023 15:58:36 +0000
+Message-ID: <226170.c1508880299@nixpkgs.nixlore.dev>
+In-Reply-To: <226170@nixpkgs.nixlore.dev>
+References: <226170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226123#discussion_r1167010212
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226170#issuecomment-1508880299
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -51,12 +50,16 @@ stdenv.mkDerivation rec {
->      pkg-config
->      texinfo
->    ] ++ lib.optionals pythonSupport [
-> +    buildPackages.python3
+Result of `nixpkgs-review pr 226170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    python3.pythonForBuild
-```
+  6 packages built:
+
+- bottles
+- bottles-unwrapped
+- heroic
+- mangohud
+- mangohud.doc
+- mangohud.man
