@@ -1,29 +1,224 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
-Date: Fri, 14 Apr 2023 23:05:47 +0000
-Message-ID: <225258.rc1167325405@nixpkgs.nixlore.dev>
-In-Reply-To: <225258.patch.a89ddac47116@nixpkgs.nixlore.dev>
-References: <225258@nixpkgs.nixlore.dev> <225258.patch.a89ddac47116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] texlive: generate bin containers from tlpdb
+Date: Fri, 14 Apr 2023 23:46:07 +0000
+Message-ID: <225503.c1509398552@nixpkgs.nixlore.dev>
+In-Reply-To: <225503@nixpkgs.nixlore.dev>
+References: <225503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#discussion_r1167325405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225503#issuecomment-1509398552
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      inherit sha256;
-> +    };
-> +
-> +    sourceRoot = ".";
-> +    installPhase = ''
-> +      mkdir -p $out/bin/
-> +      mkdir -p $out/share/completions/
-> +      mkdir -p $out/share/man/
+Result of `nixpkgs-review pr 225503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      mkdir -p $out/bin/ $out/share/completions/ $out/share/man/
-```
+  21 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- manim
+- manim.dist
+- mitscheme
+- mitschemeX11
+- ne
+- python310Packages.cnvkit
+- python310Packages.cnvkit.dist
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.paranoid-crypto
+- python311Packages.paranoid-crypto.dist
+- rdc
+- rdc.doc
+- rocdbgapi
+- rocdbgapi.doc
+- rocr-debug-agent
+- spring
+- springLobby
+
+  182 packages built:
+
+- R
+- advi
+- apostrophe
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asymptote
+- auctex
+- auctex.tex
+- auto-multiple-choice
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- cddlib
+- clevis
+- clevis.man
+- dblatex
+- dblatexFull
+- denemo
+- digikam
+- disorderfs
+- dot2tex (python310Packages.dot2tex)
+- dot2tex.dist (python310Packages.dot2tex.dist)
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-fortress-packages.dwarf-therapist
+- dwarf-fortress-packages.dwarf-therapist-original
+- eclib
+- enblend-enfuse
+- frescobaldi
+- frescobaldi.dist
+- gap
+- gap-full
+- gap-minimal
+- gfan
+- giac
+- giac-with-xcas
+- giac.doc
+- gnu-cobol
+- gnu-cobol.bin
+- gnu-cobol.dev
+- gnu-cobol.lib
+- golden-cheetah-bin
+- gp2c
+- herwig
+- hugin
+- ipe
+- kakounePlugins.rep
+- latte-integrale
+- lcalc
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- migraphx
+- miopen (miopen-hip)
+- miopen.doc (miopen-hip.doc)
+- miopen-opencl
+- miopen-opencl.doc
+- miopengemm
+- miopengemm.doc
+- nuweb
+- ocamlPackages.ocaml-r
+- openmolcas
+- paperwork
+- paperwork.dist
+- pari
+- polymake
+- postgresql11JitPackages.plr
+- postgresql11Packages.plr
+- postgresql12JitPackages.plr
+- postgresql12Packages.plr
+- postgresql13JitPackages.plr
+- postgresql13Packages.plr
+- postgresqlJitPackages.plr (postgresql14JitPackages.plr)
+- postgresql14Packages.plr
+- postgresql15JitPackages.plr
+- postgresql15Packages.plr
+- pynac
+- python310Packages.cypari2
+- python310Packages.cypari2.dist
+- python310Packages.cysignals
+- python310Packages.cysignals.dist
+- python310Packages.fpylll
+- python310Packages.fpylll.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.paranoid-crypto
+- python310Packages.paranoid-crypto.dist
+- python310Packages.pplpy
+- python310Packages.pplpy.dist
+- python310Packages.pplpy.doc
+- python310Packages.primecountpy
+- python310Packages.primecountpy.dist
+- python310Packages.pypandoc
+- python310Packages.pypandoc.dist
+- python310Packages.radian
+- python310Packages.radian.dist
+- python310Packages.rchitect
+- python310Packages.rchitect.dist
+- rivet (python310Packages.rivet)
+- python310Packages.rpy2
+- python310Packages.rpy2.dist
+- python310Packages.sphinxcontrib-bayesnet
+- python310Packages.sphinxcontrib-bayesnet.dist
+- python310Packages.sphinxcontrib-tikz
+- python310Packages.sphinxcontrib-tikz.dist
+- python310Packages.torchWithRocm
+- python310Packages.torchWithRocm.dev
+- python310Packages.torchWithRocm.dist
+- python310Packages.torchWithRocm.lib
+- python311Packages.cypari2
+- python311Packages.cypari2.dist
+- python311Packages.cysignals
+- python311Packages.cysignals.dist
+- python311Packages.dot2tex
+- python311Packages.dot2tex.dist
+- python311Packages.fpylll
+- python311Packages.fpylll.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.pplpy
+- python311Packages.pplpy.dist
+- python311Packages.pplpy.doc
+- python311Packages.primecountpy
+- python311Packages.primecountpy.dist
+- python311Packages.pypandoc
+- python311Packages.pypandoc.dist
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- python311Packages.rivet
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python311Packages.sphinxcontrib-bayesnet
+- python311Packages.sphinxcontrib-bayesnet.dist
+- python311Packages.sphinxcontrib-tikz
+- python311Packages.sphinxcontrib-tikz.dist
+- quarto
+- rWrapper
+- radianWrapper
+- rocwmma
+- rocwmma.doc
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- sagetex
+- sherpa
+- singular
+- skribilo
+- solfege
+- spark
+- spark_3_1
+- sympow
+- tang
+- tang.man
+- texlive.combined.scheme-basic
+- texlive.combined.scheme-context
+- texlive.combined.scheme-full
+- texlive.combined.scheme-gust
+- texlive.combined.scheme-infraonly
+- texlive.combined.scheme-medium
+- texlive.combined.scheme-minimal
+- texlive.combined.scheme-small
+- texlive.combined.scheme-tetex
+- texlive.tlpdb-nix
+- texmacs
+- thepeg
+- wayback-machine-archiver
+- wayback-machine-archiver.dist
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- yosys-bluespec
+- zettlr
