@@ -1,194 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: rework packaging of qt modules (part 2)
-Date: Fri, 14 Apr 2023 09:50:49 +0000
-Message-ID: <226018.c1508251130@nixpkgs.nixlore.dev>
-In-Reply-To: <226018@nixpkgs.nixlore.dev>
-References: <226018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aarch64-support for NVIDIA closed and open source drivers
+Date: Fri, 14 Apr 2023 10:04:08 +0000
+Message-ID: <225741.rc1166633124@nixpkgs.nixlore.dev>
+In-Reply-To: <225741.rc1165388770@nixpkgs.nixlore.dev>
+References: <225741@nixpkgs.nixlore.dev> <225741.rc1165388770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226018#issuecomment-1508251130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225741#discussion_r1166633124
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -28,7 +29,7 @@
+>    libsOnly ? false
+>  , # don't include the bundled 32-bit libraries on 64-bit platforms,
+>    # even if it’s in downloaded binary
+> -  disable32Bit ? false
+> +  disable32Bit ? stdenv.hostPlatform.system == "aarch64-linux"
 
-  1 package failed to build:
-
-- obs-studio-plugins.obs-ndi
-
-  172 packages built:
-
-- adwaita-qt6
-- adwaita-qt6.dev
-- alice-tools-qt6
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- bambootracker-qt6
-- beamerpresenter
-- beamerpresenter-poppler
-- calcmysky
-- calibre
-- copyq
-- cudaPackages.nsight_compute
-- cutemaze
-- dolphin-emu
-- duckstation
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-unikey
-- fcitx5-with-addons
-- gpxsee-qt6
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- hydrus
-- hydrus.doc
-- jami
-- khoj
-- khoj.dist
-- ladybird
-- libsForQt5.fcitx5-qt
-- maestral-gui
-- maestral-gui.dist
-- mediaelch-qt6
-- mnemosyne
-- mnemosyne.dist
-- mozillavpn
-- nanovna-saver
-- nanovna-saver.dist
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- olive-editor
-- path-of-building
-- pgmodeler
-- pokefinder
-- prismlauncher
-- punes-qt6
-- python310Packages.pyqt6
-- python310Packages.pyqt6-charts
-- python310Packages.pyqt6-charts.dist
-- python310Packages.pyqt6-webengine
-- python310Packages.pyqt6-webengine.dev
-- python310Packages.pyqt6-webengine.dist
-- python310Packages.pyqt6.dev
-- python310Packages.pyqt6.dist
-- python311Packages.pyqt6
-- python311Packages.pyqt6-charts
-- python311Packages.pyqt6-charts.dist
-- python311Packages.pyqt6-webengine
-- python311Packages.pyqt6-webengine.dev
-- python311Packages.pyqt6-webengine.dist
-- python311Packages.pyqt6.dev
-- python311Packages.pyqt6.dist
-- qalculate-qt
-- qgnomeplatform-qt6
-- qmmp
-- qt6.full
-- qt6.qmake
-- qt6.qt3d
-- qt6.qt3d.dev
-- qt6.qt5compat
-- qt6.qt5compat.dev
-- qt6.qtbase
-- qt6.qtbase.dev
-- qt6.qtcharts
-- qt6.qtcharts.dev
-- qt6.qtconnectivity
-- qt6.qtconnectivity.dev
-- qt6.qtdatavis3d
-- qt6.qtdatavis3d.dev
-- qt6.qtdeclarative
-- qt6.qtdeclarative.dev
-- qt6.qtdoc
-- qt6.qthttpserver
-- qt6.qthttpserver.dev
-- qt6.qtimageformats
-- qt6.qtimageformats.dev
-- qt6.qtlanguageserver
-- qt6.qtlanguageserver.dev
-- qt6.qtlottie
-- qt6.qtlottie.dev
-- qt6.qtmultimedia
-- qt6.qtmultimedia.dev
-- qt6.qtnetworkauth
-- qt6.qtnetworkauth.dev
-- qt6.qtpositioning
-- qt6.qtpositioning.dev
-- qt6.qtquick3d
-- qt6.qtquick3d.dev
-- qt6.qtquick3dphysics
-- qt6.qtquick3dphysics.dev
-- qt6.qtquicktimeline
-- qt6.qtquicktimeline.dev
-- qt6.qtremoteobjects
-- qt6.qtremoteobjects.dev
-- qt6.qtscxml
-- qt6.qtscxml.dev
-- qt6.qtsensors
-- qt6.qtsensors.dev
-- qt6.qtserialbus
-- qt6.qtserialbus.dev
-- qt6.qtserialport
-- qt6.qtserialport.dev
-- qt6.qtshadertools
-- qt6.qtshadertools.dev
-- qt6.qtspeech
-- qt6.qtspeech.dev
-- qt6.qtsvg
-- qt6.qtsvg.dev
-- qt6.qttools
-- qt6.qttools.dev
-- qt6.qttranslations
-- qt6.qttranslations.dev
-- qt6.qtvirtualkeyboard
-- qt6.qtvirtualkeyboard.dev
-- qt6.qtwayland
-- qt6.qtwayland.dev
-- qt6.qtwebchannel
-- qt6.qtwebchannel.dev
-- qt6.qtwebengine
-- qt6.qtwebengine.dev
-- qt6.qtwebsockets
-- qt6.qtwebsockets.dev
-- qt6.qtwebview
-- qt6.qtwebview.dev
-- qt6Packages.kcoreaddons
-- qt6Packages.kcoreaddons.bin
-- qt6Packages.kcoreaddons.dev
-- qt6Packages.poppler
-- qt6Packages.poppler.dev
-- qt6Packages.qtpbfimageplugin
-- qt6Packages.quazip
-- qt6Packages.quazip.dev
-- qt6Packages.qxlsx
-- qtcreator-qt6
-- qtwirediff
-- qutebrowser-qt6
-- qutebrowser-qt6.dist
-- retext
-- retext.dist
-- stellarium
-- telegram-desktop
-- texworks
-- zeal-qt6
-- zint
-- zint.dev
+I can do this, but for i686-linux packages, this will be then true in the future by default
