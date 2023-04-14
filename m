@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hh-suite: init at 3.3.0
-Date: Thu, 13 Apr 2023 22:39:30 +0000
-Message-ID: <222660.rc1166092476@nixpkgs.nixlore.dev>
-In-Reply-To: <222660.patch.a272606614d7@nixpkgs.nixlore.dev>
-References: <222660@nixpkgs.nixlore.dev> <222660.patch.a272606614d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.10.1 -> 6.11.0, signal-desktop-beta: 6.11.0-beta.2 -> 6.12.0-beta.1
+Date: Fri, 14 Apr 2023 00:18:30 +0000
+Message-ID: <222980.c1507759758@nixpkgs.nixlore.dev>
+In-Reply-To: <222980@nixpkgs.nixlore.dev>
+References: <222980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222660#discussion_r1166092476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222980#issuecomment-1507759758
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/hh-suite/default.nix b/pkgs/applications/science/biology/hh-suite/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, xxd
-> +, enableAvx2 ? stdenv.hostPlatform.avx2Support
-> +, enableSse4_1 ? stdenv.hostPlatform.sse4_1Support
-
-```suggestion
-```
+6.14 and 6.15 beta are out
