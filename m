@@ -1,27 +1,15 @@
-From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bytewax: init at 0.15.1
-Date: Fri, 14 Apr 2023 06:25:18 +0000
-Message-ID: <219366.rc1166335406@nixpkgs.nixlore.dev>
-In-Reply-To: <219366.rc1164399623@nixpkgs.nixlore.dev>
-References: <219366@nixpkgs.nixlore.dev> <219366.rc1164399623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [openssl] remove run-time dependency of perl due to c_rehash
+Date: Fri, 14 Apr 2023 07:04:33 +0000
+Message-ID: <219323.c1508027132@nixpkgs.nixlore.dev>
+In-Reply-To: <219323@nixpkgs.nixlore.dev>
+References: <219323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219366#discussion_r1166335406
-X-GitHub-Login: MortenSlingsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219323#issuecomment-1508027132
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bytewax/default.nix b/pkgs/development/python-modules/bytewax/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "bytewax" ];
-> +
-> +  meta = with lib; {
-> +    description = "Python Stream Processing";
-> +    homepage = "https://github.com/bytewax/bytewax";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ mslingsby kfollesdal ];
-
-Added this code suggestion
+@Artturin thanks! I didn’t really have time to address your comment so it’s great to took care of it :)
