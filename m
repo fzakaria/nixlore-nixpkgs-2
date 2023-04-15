@@ -1,95 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.deepdiff: 6.2.3 -> 6.3.0
-Date: Sat, 15 Apr 2023 18:48:55 +0000
-Message-ID: <226320.c1509925995@nixpkgs.nixlore.dev>
-In-Reply-To: <226320@nixpkgs.nixlore.dev>
-References: <226320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.31.5 -> 3.31.6
+Date: Sat, 15 Apr 2023 18:49:19 +0000
+Message-ID: <226326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226320#issuecomment-1509925995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226326
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.31.6
 
-  10 packages failed to build:
+###### Description of changes
 
-- python310Packages.pytest-ansible
-- python310Packages.pytest-ansible.dist
-- python310Packages.runway-python
-- python310Packages.runway-python.dist
-- python311Packages.atsim_potentials
-- python311Packages.atsim_potentials.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-- python311Packages.runway-python
-- python311Packages.runway-python.dist
+###### Things done
 
-  64 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- ansible (python310Packages.ansible-core)
-- ansible-later (python310Packages.ansible-later)
-- ansible-later.dist (python310Packages.ansible-later.dist)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible-lint.dist (python310Packages.ansible-lint.dist)
-- ansible.dist (python310Packages.ansible-core.dist)
-- ansible_2_12
-- ansible_2_12.dist
-- ansible_2_13
-- ansible_2_13.dist
-- appdaemon
-- appdaemon.dist
-- deepdiff (python310Packages.deepdiff)
-- deepdiff.dist (python310Packages.deepdiff.dist)
-- home-assistant-component-tests.apple_tv
-- home-assistant-component-tests.litterrobot
-- kargo
-- kargo.dist
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-compat.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.ansible.dist
-- python310Packages.atsim_potentials
-- python310Packages.atsim_potentials.dist
-- python310Packages.pyatv
-- python310Packages.pyatv.dist
-- python310Packages.pylitterbot
-- python310Packages.pylitterbot.dist
-- ttp (python310Packages.ttp)
-- ttp.dist (python310Packages.ttp.dist)
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-core
-- python311Packages.ansible-core.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-later
-- python311Packages.ansible-later.dist
-- python311Packages.ansible-lint
-- python311Packages.ansible-lint.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible.dist
-- python311Packages.deepdiff
-- python311Packages.deepdiff.dist
-- python311Packages.pyatv
-- python311Packages.pyatv.dist
-- python311Packages.pylitterbot
-- python311Packages.pylitterbot.dist
-- python311Packages.ttp
-- python311Packages.ttp.dist
-- sublime-music
-- sublime-music.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226326
+base-commit: 2fee028681cd0caa48a2aeb75f5c42fd50e4f298
