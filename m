@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/aaaaxy: init
-Date: Sat, 15 Apr 2023 14:29:47 +0000
-Message-ID: <225222.c1509853691@nixpkgs.nixlore.dev>
-In-Reply-To: <225222@nixpkgs.nixlore.dev>
-References: <225222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2instanceconnectcli: 1.0.2 -> 1.0.3
+Date: Sat, 15 Apr 2023 14:48:06 +0000
+Message-ID: <225255.c1509860418@nixpkgs.nixlore.dev>
+In-Reply-To: <225255@nixpkgs.nixlore.dev>
+References: <225255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225222#issuecomment-1509853691
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225255#issuecomment-1509860418
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/906
+Thanks, works on my x86_64-linux machine.
