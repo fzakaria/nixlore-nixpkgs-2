@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubo: improve API access
-Date: Sat, 15 Apr 2023 19:07:01 +0000
-Message-ID: <226288.merged.1681585621@nixpkgs.nixlore.dev>
-In-Reply-To: <226288@nixpkgs.nixlore.dev>
-References: <226288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: explicitly specify build platform to avoid WSL autodetection shenanigans
+Date: Sat, 15 Apr 2023 19:14:05 +0000
+Message-ID: <226242.merged.1681586045@nixpkgs.nixlore.dev>
+In-Reply-To: <226242@nixpkgs.nixlore.dev>
+References: <226242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226288
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226242
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0794f40589aa5cdcee2c106a58de1fa80299875e.
+Merged into master as e8757cd84e4fe00d41047fc3700f8044a2d461c8.
