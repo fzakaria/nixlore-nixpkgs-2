@@ -1,31 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mlterm: add doronbehar as maintainer
-Date: Sat, 15 Apr 2023 00:12:37 +0000
-Message-ID: <226218.patch.c5a159637d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mlterm: cleanup `Cocoa` unused input
+Date: Sat, 15 Apr 2023 00:12:38 +0000
+Message-ID: <226218.patch.a4f65246a09e@nixpkgs.nixlore.dev>
 In-Reply-To: <226218@nixpkgs.nixlore.dev>
 References: <226218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218/commits/c5a159637d0c97de30ff490e74bea8d8cea1a27a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218/commits/a4f65246a09e08246d1eee2c1fad7f537cfb4bd0
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/mlterm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/terminal-emulators/mlterm/default.nix | 1 -
+ pkgs/top-level/all-packages.nix                         | 4 +---
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-index 20fe040a76df..66148adde2d2 100644
+index 66148adde2d2..bc93f167e85d 100644
 --- a/pkgs/applications/terminal-emulators/mlterm/default.nix
 +++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
-@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
-     description = "Multi Lingual TERMinal emulator";
-     homepage = "https://mlterm.sourceforge.net/";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ ramkromberg atemu ];
-+    maintainers = with maintainers; [ ramkromberg atemu doronbehar ];
-     platforms = platforms.all;
-   };
- }
+@@ -5,7 +5,6 @@
+ , libssh2 #build-in ssh
+ , fcitx5, fcitx5-gtk, ibus, uim #IME
+ , wrapGAppsHook #color picker in mlconfig
+-, Cocoa #Darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cba86cf44d7f..b89a588ea051 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2571,9 +2571,7 @@ with pkgs;
+ 
+   microcom = callPackage ../applications/terminal-emulators/microcom { };
+ 
+-  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
+-  };
++  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm { };
+ 
+   mrxvt = callPackage ../applications/terminal-emulators/mrxvt { };
+ 
