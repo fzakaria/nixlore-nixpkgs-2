@@ -1,44 +1,114 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] router: init at 1.14.0
-Date: Sat, 15 Apr 2023 15:14:25 +0000
-Message-ID: <226298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] router: init at 1.15.0
+Date: Sat, 15 Apr 2023 15:14:26 +0000
+Message-ID: <226298.patch.2f81686ec826@nixpkgs.nixlore.dev>
+In-Reply-To: <226298@nixpkgs.nixlore.dev>
+References: <226298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226298/commits/2f81686ec826ec91bc19200af30b5494030646c7
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/apollographql/router
-
-I stole the 'librusty_v8' part from pkgs/development/web/deno
-
-Is `licenses.elastic` right for Elastic License 2?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226298
-base-commit: 3af6e7dcda5413ff257e45ef7bb7acfb2d6bb52c
+ pkgs/servers/http/router/default.nix     | 46 ++++++++++++++++++++++++
+ pkgs/servers/http/router/librusty_v8.nix | 20 +++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/servers/http/router/default.nix
+ create mode 100644 pkgs/servers/http/router/librusty_v8.nix
+
+diff --git a/pkgs/servers/http/router/default.nix b/pkgs/servers/http/router/default.nix
+new file mode 100644
+index 000000000000..517174630f8d
+--- /dev/null
++++ b/pkgs/servers/http/router/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, callPackage
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, protobuf
++, elfutils
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "router";
++  version = "1.15.0";
++
++  src = fetchFromGitHub {
++    owner = "apollographql";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-TA0HE5zbSSPTq5Z/NP6/s1yqXyCicDmSAgqulmKbQeM=";
++  };
++
++  cargoSha256 = "sha256-binpEhtq5tQhSDD2mRKYMdwg9VZlBQZR3xZpOeZNYyY=";
++
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
++
++  buildInputs = [
++    elfutils
++  ];
++
++  # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
++  # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
++  RUSTY_V8_ARCHIVE = callPackage ./librusty_v8.nix { };
++
++  cargoTestFlags = [
++    "-- --skip=uplink::test::stream_from_uplink_error_no_retry"
++  ];
++
++  meta = with lib; {
++    description = "A configurable, high-performance routing runtime for Apollo Federation";
++    homepage = "https://www.apollographql.com/docs/router/";
++    license = licenses.elastic;
++    maintainers = [ maintainers.bbigras ];
++  };
++}
+diff --git a/pkgs/servers/http/router/librusty_v8.nix b/pkgs/servers/http/router/librusty_v8.nix
+new file mode 100644
+index 000000000000..60c6b4caef88
+--- /dev/null
++++ b/pkgs/servers/http/router/librusty_v8.nix
+@@ -0,0 +1,20 @@
++{ rust, stdenv, fetchurl }:
++
++let
++  arch = rust.toRustTarget stdenv.hostPlatform;
++  fetch_librusty_v8 = args: fetchurl {
++    name = "librusty_v8-${args.version}";
++    url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_release_${arch}.a";
++    sha256 = args.shas.${stdenv.hostPlatform.system};
++    meta = { inherit (args) version; };
++  };
++in
++fetch_librusty_v8 {
++  version = "0.60.1";
++  shas = {
++    x86_64-linux = "sha256-P8H+XJqrt9jdKM885L1epMldp+stwmEw+0Gtd2x3r4g=";
++    aarch64-linux = "sha256-frHpBP2pL3o4efFLHP2r3zsWJrNT93yYu2Qkxv+7m8Y=";
++    x86_64-darwin = "sha256-taewoYBkyikqWueLSD9dW1EDjzkV68Xplid1UaLZgRM=";
++    aarch64-darwin = "sha256-s2YEVbuYpiT/qrmE37aXk13MetrnJo6l+s1Q2y6b5kU=";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 261872100c73..dbe0d91fda1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23430,6 +23430,8 @@ with pkgs;
+ 
+   ronn = callPackage ../development/tools/ronn { };
+ 
++  router = callPackage ../servers/http/router { };
++
+   rover = callPackage ../development/tools/rover { };
+ 
+   rqlite = callPackage ../servers/sql/rqlite { };
