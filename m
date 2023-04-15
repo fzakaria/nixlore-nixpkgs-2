@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Sat, 15 Apr 2023 00:55:14 +0000
-Message-ID: <225401.rc1167349398@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 09:30:10 +0000
+Message-ID: <225401.rc1167463226@nixpkgs.nixlore.dev>
 In-Reply-To: <225401.rc1167064518@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev> <225401.rc1167064518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167349398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167463226
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    makeWrapper ${php}/bin/php $out/bin/box \
 > -      --add-flags "-d phar.readonly=0 $out/libexec/box/box.phar"
 
-Ok I will double check.
+Fixed now.
