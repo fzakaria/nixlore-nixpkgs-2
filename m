@@ -1,45 +1,30 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymilvus: 2.2.4 -> 2.2.6
-Date: Sat, 15 Apr 2023 19:32:58 +0000
-Message-ID: <226330.patch.614abfc3fde3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chatgpt-retrieval-plugin: loosen redis requirement
+Date: Sat, 15 Apr 2023 19:32:59 +0000
+Message-ID: <226330.patch.bb9392a66318@nixpkgs.nixlore.dev>
 In-Reply-To: <226330@nixpkgs.nixlore.dev>
 References: <226330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226330/commits/614abfc3fde3156100a2795e3081874847b027c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226330/commits/bb9392a66318b27b67c42a17d608126a8ed5e6e3
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymilvus/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/servers/chatgpt-retrieval-plugin/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pymilvus/default.nix b/pkgs/development/python-modules/pymilvus/default.nix
-index d6279281cfcf..ec1095ff69f7 100644
---- a/pkgs/development/python-modules/pymilvus/default.nix
-+++ b/pkgs/development/python-modules/pymilvus/default.nix
-@@ -11,20 +11,13 @@
- }:
- buildPythonPackage rec {
-   pname = "pymilvus";
--  version = "2.2.4";
-+  version = "2.2.6";
+diff --git a/pkgs/servers/chatgpt-retrieval-plugin/default.nix b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+index 5e8f84a4c455..8d9d57a2b2cb 100644
+--- a/pkgs/servers/chatgpt-retrieval-plugin/default.nix
++++ b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication {
+       --replace 'python-dotenv = "^0.21.1"' 'python-dotenv = "*"' \
+       --replace 'python-multipart = "^0.0.6"' 'python-multipart = "^0.0.5"' \
+       --replace 'tiktoken = "^0.2.0"' 'tiktoken = "^0.3.0"' \
++      --replace 'redis = "4.5.1"' 'redis = "^4.5.1"' \
+       --replace 'packages = [{include = "server"}]' 'packages = [{include = "server"}, {include = "models"}, {include = "datastore"}, {include = "services"}]'
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gj+psVoS6vcM4bNWzpwvKJJETTeCmZe6RwlzDkcvWo8=";
-+    hash = "sha256-/i3WObwoY6Ffqw+Guij6+uGbKYKET2AJ+d708efmSx0=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "grpcio-tools>=1.47.0, <=1.48.0" "grpcio-tools>=1.47.0, <=1.52.0" \
--      --replace "grpcio>=1.47.0,<=1.48.0" "grpcio>=1.47.0,<=1.53.0" \
--      --replace "ujson>=2.0.0,<=5.4.0" "ujson>=2.0.0,<=5.7.0"
--    '';
--
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   propagatedBuildInputs = [
+     substituteInPlace server/main.py \
