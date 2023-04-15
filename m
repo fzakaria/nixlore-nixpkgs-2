@@ -1,38 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hilbish: 2.1.0 -> 2.1.2
-Date: Sat, 15 Apr 2023 16:55:32 +0000
-Message-ID: <226308.patch.63c7483850d4@nixpkgs.nixlore.dev>
-In-Reply-To: <226308@nixpkgs.nixlore.dev>
-References: <226308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
+Date: Sat, 15 Apr 2023 16:59:04 +0000
+Message-ID: <226300.c1509892953@nixpkgs.nixlore.dev>
+In-Reply-To: <226300@nixpkgs.nixlore.dev>
+References: <226300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226308/commits/63c7483850d4db8296b2644b2d56f8dc338b4d2a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#issuecomment-1509892953
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/hilbish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> As a test for this PR, we should strive to make `gqrx` compile with GR3.10. I pushed a minimal change doing that, but `gqrx` won't compile. This needs more work...
 
-diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
-index 20e1331dbcb9..e558402543bf 100644
---- a/pkgs/shells/hilbish/default.nix
-+++ b/pkgs/shells/hilbish/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hilbish";
--  version = "2.1.0";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "Rosettea";
-     repo = "Hilbish";
-     rev = "v${version}";
--    sha256 = "sha256-iXDBo3bcmjsDy+iUREpg+sDTFN2LeF7jA+mg62LKeIs=";
-+    hash = "sha256-OEuriFnVDS0POXoPeUk4IcLtV3JAMLDM2apDxmjg5cQ=";
-     fetchSubmodules = true;
-   };
- 
+Just asking, why log4cpp/spdlog needs to be added to everything that uses gnuradio? It seems to be a core component, isn't possible to propagate it from the gnuradio package?
