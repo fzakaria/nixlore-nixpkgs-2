@@ -1,52 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpcap: add some key reverse dependencies to passthru.tests
-Date: Sat, 15 Apr 2023 22:22:20 +0000
-Message-ID: <226361.patch.ea0022cc22d9@nixpkgs.nixlore.dev>
-In-Reply-To: <226361@nixpkgs.nixlore.dev>
-References: <226361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
+Date: Sat, 15 Apr 2023 22:22:54 +0000
+Message-ID: <226290.rc1167644384@nixpkgs.nixlore.dev>
+In-Reply-To: <226290.rc1167562241@nixpkgs.nixlore.dev>
+References: <226290@nixpkgs.nixlore.dev> <226290.rc1167562241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226361/commits/ea0022cc22d9f8d4559eeb22676194ce94c29b41
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290#discussion_r1167644384
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpcap/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+> @@ -77,7 +77,14 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+> [...]
+> +# NOTE 2023/4/15: Unfortunately, making this fix depend on hostPlatform
+> +# makes binaries cross-compiled from Darwin to Linux different from binaries
+> +# built on Linux, cross-compiled or not. Additionally, newer macOS versions
+> +# include aligned_alloc in the standard library headers.
+> +# Depend on targetPlatform instead, keeping non-cross gcc compatible with macOS
+> +# 10.12. Cross-compiling gcc output the same binaries as Linux gcc but
+> +# require macOS 10.15.
+> ++ lib.optionalString (targetPlatform.isDarwin) ''
 
-diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
-index 04c8a0f16ad8..a298ebddea2e 100644
---- a/pkgs/development/libraries/libpcap/default.nix
-+++ b/pkgs/development/libraries/libpcap/default.nix
-@@ -9,6 +9,16 @@
- , pkg-config
- , withBluez ? false
- , withRemote ? false
-+
-+# for passthru.tests
-+, ettercap
-+, nmap
-+, ostinato
-+, tcpreplay
-+, vde2
-+, wireshark
-+, python3
-+, haskellPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -44,6 +54,12 @@ stdenv.mkDerivation rec {
-     fi
-   '';
- 
-+  passthru.tests = {
-+    inherit ettercap nmap ostinato tcpreplay vde2 wireshark;
-+    inherit (python3.pkgs) pcapy-ng scapy;
-+    haskell-pcap = haskellPackages.pcap;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.tcpdump.org";
-     description = "Packet Capture Library";
+My suggestion was based on the following goals:
+- when building on darwin build (either for linux or for darwin target) there should be no references to `aligned_allos)
+- when building for target darwin (either on linux or darwin build) there should be no references to `aligned_allos)
+
+Hence the `||`.
