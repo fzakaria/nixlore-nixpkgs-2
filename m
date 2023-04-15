@@ -1,15 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kylechui" <kylechui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pooch: add optional-dependencies
-Date: Sat, 15 Apr 2023 20:49:46 +0000
-Message-ID: <226259.merged.1681591786@nixpkgs.nixlore.dev>
-In-Reply-To: <226259@nixpkgs.nixlore.dev>
-References: <226259@nixpkgs.nixlore.dev>
+Subject: `keyd` only remaps laptop keyboard
+Date: Sat, 15 Apr 2023 20:53:38 +0000
+Message-ID: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346
+X-GitHub-Login: kylechui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e9ef045b5d5fb693eac4ee8cdd3a11d5e3edc54.
+### Describe the bug
+I'm using the experimental `services.keyd` to try and remap some keys. It remaps the keys properly on my laptop's built-in keyboard, but not an external keyboard that I plugged in.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use the unstable version of `nixpkgs`
+2. Set this in `configuration.nix`
+```nix
+{
+  # ...
+  services.keyd = {
+    enable = true;
+    ids = [ "*" ];
+    settings = {
+      main = {
+        capslock = "overload(meta, esc)";
+        esc = "capslock";
+      };
+    };
+  };
+}
+```
+### Expected behavior
+Since `ids` is set to `[ "*" ]`, *all* keyboards should have their bindings remapped, regardless of whether they are internal or not.
+
+### Screenshots
+N/A
+
+### Additional context
+I am running NixOS 22.11 and am relatively new to Nix, so please let me know if there's anything I'm doing incorrectly.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.23, NixOS, 23.05 (Stoat), 23.05.20230411.3fb8eed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226346
