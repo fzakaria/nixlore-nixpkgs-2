@@ -1,31 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liburcu: move headers to "dev" and docs to "doc"
-Date: Sat, 15 Apr 2023 17:49:29 +0000
-Message-ID: <226318.patch.31390931677a@nixpkgs.nixlore.dev>
-In-Reply-To: <226318@nixpkgs.nixlore.dev>
-References: <226318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib/systems: add UEFI systems for i686, aarch64, x86_64 as examples
+Date: Sat, 15 Apr 2023 17:52:04 +0000
+Message-ID: <226145.rc1167615840@nixpkgs.nixlore.dev>
+In-Reply-To: <226145.rc1167593570@nixpkgs.nixlore.dev>
+References: <226145@nixpkgs.nixlore.dev> <226145.rc1167593570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226318/commits/31390931677a7f8fa69825687bc375da0fb33afc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145#discussion_r1167615840
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liburcu/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -221,6 +223,35 @@ rec {
+> [...]
+>  
+> +  #
+> +  # UEFI
+> +  #
+> +
+> +  # See: https://github.com/rust-lang/rust/pull/56769/files#r241916113
+> +  i686-uefi = {
+> +    # config = "i686-unknown-windows-gnu";
 
-diff --git a/pkgs/development/libraries/liburcu/default.nix b/pkgs/development/libraries/liburcu/default.nix
-index 22e2c2a248a9..722a1534e92c 100644
---- a/pkgs/development/libraries/liburcu/default.nix
-+++ b/pkgs/development/libraries/liburcu/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-ykO/Jh1NOSz/IN+uRAg2YDvwCfziT9ybJpfYN6IjnU8=";
-   };
- 
-+  outputs = [ "out" "dev" "doc" ];
-+
-   nativeCheckInputs = [ perl ];
- 
-   preCheck = "patchShebangs tests/unit";
+Please read https://github.com/NixOS/nixpkgs/issues/226291 first :P
