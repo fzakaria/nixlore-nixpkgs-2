@@ -1,27 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
-Date: Sat, 15 Apr 2023 07:12:18 +0000
-Message-ID: <224248.rc1167413890@nixpkgs.nixlore.dev>
-In-Reply-To: <224248.rc1162666271@nixpkgs.nixlore.dev>
-References: <224248@nixpkgs.nixlore.dev> <224248.rc1162666271@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 07:17:38 +0000
+Message-ID: <224248.c1509605876@nixpkgs.nixlore.dev>
+In-Reply-To: <224248@nixpkgs.nixlore.dev>
+References: <224248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1167413890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#issuecomment-1509605876
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    exec = pname;
-> +    icon = pname;
-> +    desktopName = pname;
-> +    comment = meta.description;
-> +    type = "Application";
-> +    categories = [ "Game" "LogicGame" ];
-> +    startupNotify = false;
-> +  };
-
-Under `data` IIRC.
+Please rebase away the additional unrelated commits.
