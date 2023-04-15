@@ -1,72 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlboiler: refactor
-Date: Sat, 15 Apr 2023 11:40:39 +0000
-Message-ID: <226268.patch.0bac154c969c@nixpkgs.nixlore.dev>
-In-Reply-To: <226268@nixpkgs.nixlore.dev>
-References: <226268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yamlpath: 3.7.0 -> 3.8.0
+Date: Sat, 15 Apr 2023 11:40:55 +0000
+Message-ID: <226269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226268/commits/0bac154c969c7f65434e8106db513f1cc2a5a400
-X-GitHub-Login: mrityunjaygr8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226269
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sqlboiler/default.nix | 30 ++++++++++++++------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/sqlboiler/default.nix b/pkgs/development/tools/sqlboiler/default.nix
-index 491700ab3764..c3026d072498 100644
---- a/pkgs/development/tools/sqlboiler/default.nix
-+++ b/pkgs/development/tools/sqlboiler/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
- buildGoModule rec {
-   pname = "sqlboiler";
-@@ -7,22 +10,33 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "volatiletech";
-     repo = "sqlboiler";
--    rev = "v${version}";
--    sha256 = "sha256-d3SML1cm+daYU5dEuwSXSsKwsJHxGuOEbwCvYfsMcFI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-d3SML1cm+daYU5dEuwSXSsKwsJHxGuOEbwCvYfsMcFI=";
-   };
- 
--  vendorSha256 = "sha256-/z5l+tgQuYBZ0A99A8CoTuqTSfnM52R43ppFrooRgOM=";
-+  vendorHash = "sha256-/z5l+tgQuYBZ0A99A8CoTuqTSfnM52R43ppFrooRgOM=";
- 
--  tags = [ "mysql" "go" "golang" "postgres" "orm" "database" "postgresql" "mssql" "sqlite3" "sqlboiler" ];
-+  tags = [
-+    "mysql"
-+    "go"
-+    "golang"
-+    "postgres"
-+    "orm"
-+    "database"
-+    "postgresql"
-+    "mssql"
-+    "sqlite3"
-+    "sqlboiler"
-+  ];
- 
-   doCheck = false;
- 
--
-   meta = with lib; {
-+    description = "Generate a Go ORM tailored to your database schema";
-     homepage = "https://github.com/volatiletech/sqlboiler";
--    description = "Generate a Go ORM tailored to your database schema.";
--    maintainers = with maintainers; [ mrityunjaygr8 ];
-+    changelog = "https://github.com/volatiletech/sqlboiler/releases/tag/v${version}";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ mrityunjaygr8 ];
-     mainProgram = "sqlboiler";
-   };
- }
+Diff: https://github.com/wwkimball/yamlpath/compare/refs/tags/v3.7.0...v3.8.0
+
+Changelog: https://github.com/wwkimball/yamlpath/releases/tag/v3.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226269
+base-commit: 85b081528b937df4bfcaee80c3541b58f397df8b
