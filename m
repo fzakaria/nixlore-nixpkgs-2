@@ -1,19 +1,15 @@
-From: "tehmatt" <tehmatt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] functiontrace: init at 0.3.7
-Date: Sat, 15 Apr 2023 04:27:32 +0000
-Message-ID: <222970.c1509498066@nixpkgs.nixlore.dev>
-In-Reply-To: <222970@nixpkgs.nixlore.dev>
-References: <222970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: run through dbus
+Date: Sat, 15 Apr 2023 20:02:19 +0000
+Message-ID: <222826.merged.1681588939@nixpkgs.nixlore.dev>
+In-Reply-To: <222826@nixpkgs.nixlore.dev>
+References: <222826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222970#issuecomment-1509498066
-X-GitHub-Login: tehmatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222826
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I didn't realize you'd added this.  I do think it should behave a bit differently, so I want to figure out how to get a follow up PR in.
-
-Maybe adding `functiontrace-server` to the path is sufficient?  It certainly works for the standard `functiontrace foo.py` invocations, and maybe `propagatedBuildInputs` is fine for `import functiontrace` support?
-
-I updated #224570 to do that, but I'm not sure how to test the second piece.
+Merged into master as 096ad89a8c9a6151c7c958a8e5af3c353efdd5fc.
