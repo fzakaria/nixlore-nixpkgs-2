@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-secrets: 4.2.2 -> 4.4.2
-Date: Sat, 15 Apr 2023 15:12:58 +0000
-Message-ID: <225538.merged.1681571578@nixpkgs.nixlore.dev>
-In-Reply-To: <225538@nixpkgs.nixlore.dev>
-References: <225538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-metadata: 1.12.0 -> 1.13.0
+Date: Sat, 15 Apr 2023 16:39:39 +0000
+Message-ID: <225060.c1509889269@nixpkgs.nixlore.dev>
+In-Reply-To: <225060@nixpkgs.nixlore.dev>
+References: <225060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225538
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225060#issuecomment-1509889269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7baae9cf2f46ac91a58362a1211de557ad6b607e.
+@ofborg build python310Packages.tensorflow-metadata
