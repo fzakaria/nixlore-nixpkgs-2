@@ -1,111 +1,124 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/kubo: allow multiple API and Gateway addresses
-Date: Sat, 15 Apr 2023 14:07:03 +0000
-Message-ID: <226288.patch.7ceebbb35bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/kubo: restrict access to the API to users in a group by default
+Date: Sat, 15 Apr 2023 14:07:04 +0000
+Message-ID: <226288.patch.f2be3ae30d96@nixpkgs.nixlore.dev>
 In-Reply-To: <226288@nixpkgs.nixlore.dev>
 References: <226288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226288/commits/7ceebbb35bfebd887f41418588d1ccc32d3a977a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226288/commits/f2be3ae30d960b2f7f1c816d9cab43000556fd0a
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The daemon allows specifying an array of multiaddrs for Addresses.API and Addresses.Gateway, so the NixOS module should allow that as well.
 ---
- .../services/network-filesystems/kubo.nix     | 40 ++++++++++++-------
- nixos/tests/kubo.nix                          |  3 +-
- 2 files changed, 27 insertions(+), 16 deletions(-)
+ .../doc/manual/release-notes/rl-2305.section.md |  2 ++
+ .../services/network-filesystems/kubo.nix       | 17 ++++++++++++-----
+ nixos/tests/kubo.nix                            | 17 ++++++++++++-----
+ 3 files changed, 26 insertions(+), 10 deletions(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index c94eddc1e5f7..0d91e780371e 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -137,6 +137,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The [services.kubo.settings](#opt-services.kubo.settings) option is now no longer stateful. If you changed any of the options in [services.kubo.settings](#opt-services.kubo.settings) in the past and then removed them from your NixOS configuration again, those changes are still in your Kubo configuration file but will now be reset to the default. If you're unsure, you may want to make a backup of your configuration file (probably /var/lib/ipfs/config) and compare after the update.
+ 
++- The Kubo HTTP API will no longer listen on localhost and will instead only listen on a Unix domain socket by default. Read the [services.kubo.settings.Addresses.API](#opt-services.kubo.settings.Addresses.API) option description for more information.
++
+ - The EC2 image module no longer fetches instance metadata in stage-1. This results in a significantly smaller initramfs, since network drivers no longer need to be included, and faster boots, since metadata fetching can happen in parallel with startup of other services.
+   This breaks services which rely on metadata being present by the time stage-2 is entered. Anything which reads EC2 metadata from `/etc/ec2-metadata` should now have an `after` dependency on `fetch-ec2-metadata.service`
+ 
 diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-index 716be4fd59a9..f496cfb4338f 100644
+index f496cfb4338f..2537bb1b8d80 100644
 --- a/nixos/modules/services/network-filesystems/kubo.nix
 +++ b/nixos/modules/services/network-filesystems/kubo.nix
-@@ -50,6 +50,22 @@ let
- 
-   splitMulitaddr = addrRaw: lib.tail (lib.splitString "/" addrRaw);
- 
-+  multiaddrsToListenStreams = addrIn:
-+    let
-+      addrs = if builtins.typeOf addrIn == "list"
-+      then addrIn else [ addrIn ];
-+      unfilteredResult = map multiaddrToListenStream addrs;
-+    in
-+      builtins.filter (addr: addr != null) unfilteredResult;
-+
-+  multiaddrsToListenDatagrams = addrIn:
-+    let
-+      addrs = if builtins.typeOf addrIn == "list"
-+      then addrIn else [ addrIn ];
-+      unfilteredResult = map multiaddrToListenDatagram addrs;
-+    in
-+      builtins.filter (addr: addr != null) unfilteredResult;
-+
-   multiaddrToListenStream = addrRaw:
-     let
-       addr = splitMulitaddr addrRaw;
-@@ -166,13 +182,16 @@ in
- 
+@@ -183,10 +183,12 @@ in
            options = {
              Addresses.API = mkOption {
--              type = types.str;
-+              type = types.oneOf [ types.str (types.listOf types.str) ];
-               default = "/ip4/127.0.0.1/tcp/5001";
--              description = lib.mdDoc "Where Kubo exposes its API to";
-+              description = lib.mdDoc ''
-+                Multiaddr or array of multiaddrs describing the address to serve the local HTTP API on.
-+                In addition to the multiaddrs listed here, the daemon will also listen on a Unix domain socket.
-+              '';
+               type = types.oneOf [ types.str (types.listOf types.str) ];
+-              default = "/ip4/127.0.0.1/tcp/5001";
++              default = [ ];
+               description = lib.mdDoc ''
+                 Multiaddr or array of multiaddrs describing the address to serve the local HTTP API on.
+                 In addition to the multiaddrs listed here, the daemon will also listen on a Unix domain socket.
++                To allow the ipfs CLI tools to communicate with the daemon over that socket,
++                add your user to the correct group, e.g. `users.users.alice.extraGroups = [ config.services.kubo.group ];`
+               '';
              };
  
-             Addresses.Gateway = mkOption {
--              type = types.str;
-+              type = types.oneOf [ types.str (types.listOf types.str) ];
-               default = "/ip4/127.0.0.1/tcp/8080";
-               description = lib.mdDoc "Where the IPFS Gateway can be reached";
-             };
-@@ -350,15 +369,9 @@ in
+@@ -377,10 +379,15 @@ in
+ 
+     systemd.sockets.ipfs-api = {
        wantedBy = [ "sockets.target" ];
-       socketConfig = {
-         ListenStream =
--          let
--            fromCfg = multiaddrToListenStream cfg.settings.Addresses.Gateway;
--          in
--          [ "" ] ++ lib.optional (fromCfg != null) fromCfg;
-+          [ "" ] ++ (multiaddrsToListenStreams cfg.settings.Addresses.Gateway);
-         ListenDatagram =
--          let
--            fromCfg = multiaddrToListenDatagram cfg.settings.Addresses.Gateway;
--          in
--          [ "" ] ++ lib.optional (fromCfg != null) fromCfg;
-+          [ "" ] ++ (multiaddrsToListenDatagrams cfg.settings.Addresses.Gateway);
-       };
-     };
- 
-@@ -367,10 +380,7 @@ in
-       # We also include "%t/ipfs.sock" because there is no way to put the "%t"
-       # in the multiaddr.
-       socketConfig.ListenStream =
--        let
--          fromCfg = multiaddrToListenStream cfg.settings.Addresses.API;
--        in
--        [ "" "%t/ipfs.sock" ] ++ lib.optional (fromCfg != null) fromCfg;
-+        [ "" "%t/ipfs.sock" ] ++ multiaddrsToListenStreams cfg.settings.Addresses.API;
+-      # We also include "%t/ipfs.sock" because there is no way to put the "%t"
+-      # in the multiaddr.
+-      socketConfig.ListenStream =
+-        [ "" "%t/ipfs.sock" ] ++ multiaddrsToListenStreams cfg.settings.Addresses.API;
++      socketConfig = {
++        # We also include "%t/ipfs.sock" because there is no way to put the "%t"
++        # in the multiaddr.
++        ListenStream =
++          [ "" "%t/ipfs.sock" ] ++ (multiaddrsToListenStreams cfg.settings.Addresses.API);
++        SocketMode = "0660";
++        SocketUser = cfg.user;
++        SocketGroup = cfg.group;
++      };
      };
    };
  
 diff --git a/nixos/tests/kubo.nix b/nixos/tests/kubo.nix
-index dfe653b5d271..53642ee3fc8d 100644
+index 53642ee3fc8d..496f409a40a9 100644
 --- a/nixos/tests/kubo.nix
 +++ b/nixos/tests/kubo.nix
-@@ -20,7 +20,8 @@
-   nodes.fuse = { ... }: {
+@@ -4,7 +4,7 @@
+     maintainers = [ mguentner Luflosi ];
+   };
+ 
+-  nodes.machine = { ... }: {
++  nodes.machine = { config, ... }: {
      services.kubo = {
        enable = true;
--      settings.Addresses.API = "/ip4/127.0.0.1/tcp/2324";
-+      # Only allow API access through the Unix domain socket
-+      settings.Addresses.API = [ ];
-       autoMount = true;
+       # Also will add a unix domain socket socket API address, see module.
+@@ -14,16 +14,22 @@
+     };
+     users.users.alice = {
+       isNormalUser = true;
++      extraGroups = [ config.services.kubo.group ];
      };
    };
+ 
+-  nodes.fuse = { ... }: {
++  nodes.fuse = { config, ... }: {
+     services.kubo = {
+       enable = true;
+-      # Only allow API access through the Unix domain socket
+-      settings.Addresses.API = [ ];
+       autoMount = true;
+     };
++    users.users.alice = {
++      isNormalUser = true;
++      extraGroups = [ config.services.kubo.group ];
++    };
++    users.users.bob = {
++      isNormalUser = true;
++    };
+   };
+ 
+   testScript = ''
+@@ -59,11 +65,12 @@
+         machine.succeed("test ! -e /var/lib/ipfs/")
+ 
+     with subtest("FUSE mountpoint"):
++        fuse.fail("echo a | su bob -l -c 'ipfs add --quieter'")
+         # The FUSE mount functionality is broken as of v0.13.0 and v0.17.0.
+         # See https://github.com/ipfs/kubo/issues/9044.
+         # Workaround: using CID Version 1 avoids that.
+         ipfs_hash = fuse.succeed(
+-            "echo fnord3 | ipfs add --quieter --cid-version=1"
++            "echo fnord3 | su alice -l -c 'ipfs add --quieter --cid-version=1'"
+         ).strip()
+ 
+         fuse.succeed(f"cat /ipfs/{ipfs_hash} | grep fnord3")
