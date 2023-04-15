@@ -1,62 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fwupd,power-profiles-daemon: remove pkexec hack
-Date: Sat, 15 Apr 2023 11:08:14 +0000
-Message-ID: <226265.patch.df8f30803486@nixpkgs.nixlore.dev>
-In-Reply-To: <226265@nixpkgs.nixlore.dev>
-References: <226265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.duckdb-engine: 0.6.9 -> 0.7.0
+Date: Sat, 15 Apr 2023 11:13:39 +0000
+Message-ID: <226252.c1509732509@nixpkgs.nixlore.dev>
+In-Reply-To: <226252@nixpkgs.nixlore.dev>
+References: <226252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226265/commits/df8f308034863ef6aa31cc9999d48e686b5677d7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226252#issuecomment-1509732509
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't needed since Meson 1.1.0.
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix      | 10 ----------
- .../linux/power-profiles-daemon/default.nix            | 10 ----------
- 2 files changed, 20 deletions(-)
+@SuperSandro2000 Mind reviewing this one?
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 2264e212ec67..f54ed9816897 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -297,16 +297,6 @@ stdenv.mkDerivation (finalAttrs: {
-     LD_PRELOAD=${libredirect}/lib/libredirect.so
-   '';
- 
--  preInstall = ''
--    # We have pkexec on PATH so Meson will try to use it when installation fails
--    # due to being unable to write to e.g. /etc.
--    # Let’s pretend we already ran pkexec –
--    # the pkexec on PATH would complain it lacks setuid bit,
--    # obscuring the underlying error.
--    # https://github.com/mesonbuild/meson/blob/492cc9bf95d573e037155b588dc5110ded4d9a35/mesonbuild/minstall.py#L558
--    export PKEXEC_UID=-1
--  '';
--
-   postInstall = ''
-     # These files have weird licenses so they are shipped separately.
-     cp --recursive --dereference "${test-firmware}/installed-tests/tests" "$installedTests/libexec/installed-tests/fwupd"
-diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-index 393583e08642..648442ad7578 100644
---- a/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-+++ b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-@@ -104,16 +104,6 @@ stdenv.mkDerivation rec {
-       tests/unittest_inspector.py
-   '';
- 
--  preInstall = ''
--    # We have pkexec on PATH so Meson will try to use it when installation fails
--    # due to being unable to write to e.g. /etc.
--    # Let’s pretend we already ran pkexec –
--    # the pkexec on PATH would complain it lacks setuid bit,
--    # obscuring the underlying error.
--    # https://github.com/mesonbuild/meson/blob/492cc9bf95d573e037155b588dc5110ded4d9a35/mesonbuild/minstall.py#L558
--    export PKEXEC_UID=-1
--  '';
--
-   postCheck = ''
-     # Do not contaminate the wrapper with test dependencies.
-     unset GI_TYPELIB_PATH
+nixpkgs-review will fail until I can update `ibis-framework`. This PR and a number of others (e.g., #226254) are required to do that though.
