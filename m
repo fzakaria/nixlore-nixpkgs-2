@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 22.11] gitlab: 15.10.1 -> 15.10.2
-Date: Sat, 15 Apr 2023 18:23:21 +0000
-Message-ID: <225717.merged.1681583001@nixpkgs.nixlore.dev>
-In-Reply-To: <225717@nixpkgs.nixlore.dev>
-References: <225717@nixpkgs.nixlore.dev>
+Subject: Re: autoPatchelfHook does not understand dlopen()
+Date: Sat, 15 Apr 2023 18:26:18 +0000
+Message-ID: <225963.c1509921874@nixpkgs.nixlore.dev>
+In-Reply-To: <225963@nixpkgs.nixlore.dev>
+References: <225963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225717
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225963#issuecomment-1509921874
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as ddb680b2b78f25dd5858d918542c86e5c0f4639a.
+> Please CC me on stuff like this (after merging if you like).
+
+I... kinda didn't want to distract you _at that moment_ from working on more important regressions.  Just like I haven't so far mentioned that `gccgo` and `fastStdenv` broke, probably also due to that boostrapping change.
