@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron_24-bin: init, electron_23-bin: 23.1.1 -> 23.2.4, electron_22-bin: 22.1.0 -> 22.3.6
-Date: Sat, 15 Apr 2023 15:26:05 +0000
-Message-ID: <226271.c1509871359@nixpkgs.nixlore.dev>
-In-Reply-To: <226271@nixpkgs.nixlore.dev>
-References: <226271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.21.0 -> 1.22.0
+Date: Sat, 15 Apr 2023 15:26:28 +0000
+Message-ID: <226283.c1509871420@nixpkgs.nixlore.dev>
+In-Reply-To: <226283@nixpkgs.nixlore.dev>
+References: <226283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226271#issuecomment-1509871359
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226283#issuecomment-1509871420
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add alias `electron_24 = electron_24-bin;` to `all-packages.nix` (should be in the first commit).
-
-Done, thanks
+Some Arch users say after the bump [Firefox crashes](https://bugzilla.mozilla.org/show_bug.cgi?id=1826583), I wonder if we should backport [related fixes](https://bugzilla.mozilla.org/show_bug.cgi?id=1826583#a303442_580271) for that.
