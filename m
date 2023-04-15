@@ -1,111 +1,40 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman: container dns not resolving
-Date: Sat, 15 Apr 2023 22:45:29 +0000
-Message-ID: <226365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnatboot: rename to gnat-bootstrap
+Date: Sat, 15 Apr 2023 22:53:15 +0000
+Message-ID: <226366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226365
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226366
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-DNS in podman is no longer working?
+###### Description of changes
 
-I use `--hostname` inside my containers to insure it uses the correct hostname for a created podman network.
+Renames gnatboot to gnat-bootstrap to match the pattern used by other bootstrap compiler derivations. Split this out from https://github.com/NixOS/nixpkgs/pull/225191.
 
-I am doing a test of the recent changes in master that relate to my current setup and the only thing that causes issues is podman.
-https://github.com/NixOS/nixpkgs/pull/160410
-https://github.com/NixOS/nixpkgs/pull/199965
+###### Things done
 
-I'm trying to figure out why DNS between container to container and remotes is no longer working. In the Release notes it states:
-`podman` now uses the `netavark` network stack. Users will need to delete all of their local containers, volumes, images, etc, by running `podman system reset --force` once before upgrading their systems.
-
-### Steps To Reproduce
-1. Setup a NixOS 22.11 machine
-2. Update nix-channel to master
-3. Then update podman configuration:
-```
-{ pkgs, ... }:
-
-{
-  # Required by podman for rootless mode.
-  security.unprivilegedUsernsClone = true;
-
-  virtualisation = {
-    podman = {
-      enable = true;
-      enableNvidia = true;
-      dockerSocket.enable = true;
-      dockerCompat = true; # Create a `docker` alias for podman.
-      autoPrune = {
-        enable = true; # Periodically prune Podman Images not in use.
-        dates = "weekly";
-        flags = [ "--all" ];
-      };
-      defaultNetwork.settings = {
-        dns_enabled = true; # Enable DNS resolution in the podman network.
-      };
-
-    };
-  };
-
-}
-```
-As you can see I've removed:
-```
-# Display dns domains container.host.example.com
-      # extraPlugins = [ "domainName": "dns.podman" ];
-```
-Per:
-As this longer works in current master, after reading through the pull requests I have understood it as you only need:
-```
-podman.defaultNetwork.settings = {
-        dns_enabled = true;
-};
-```
-4. Then stop all containers, backup and run `podman system reset --force`
-5. Reboot
-6. No DNS resolving in containers
-
-### Expected behavior
-DNS in containers is working as before.
-
-### Additional context
-Documentation is lacking and confusing. Requires reading through countless Pull requests and commits to understand changes which don't work.
-
-Such as,
-`podman` now uses the `netavark` network stack. Users will need to delete all of their local containers, volumes, images, etc, by running `podman system reset --force` once before upgrading their systems.
-
-Then what?
-This needs to be added?
-```
-defaultNetwork.settings = {
-        dns_enabled = true; # Enable DNS resolution in the podman network.
-      };
-````
-
-Doing this still requires a DNS plugin or backend, if I understood that `netavark` network stack is a replacement for `dnsname` CNI Plugin then how is it setup?
-
-
-### Notify maintainers
-
-@marsam @teutat3s @saschagrunert @adisbladis @vdemeester @zowoq 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.22, NixOS, 23.05 (Stoat), 23.05.git.e3ea54f4914`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - channels(dhancock): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226365
+GitHub: https://github.com/NixOS/nixpkgs/pull/226366
+base-commit: 4ab0cbca7202810afb0e947410ce4b4a6ae42628
