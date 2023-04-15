@@ -1,45 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] minio: add patches for CVE-2023-28432 & CVE-2023-28434
-Date: Sat, 15 Apr 2023 21:27:01 +0000
-Message-ID: <226354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minio: add patches for CVE-2023-28432 & CVE-2023-28434
+Date: Sat, 15 Apr 2023 21:27:02 +0000
+Message-ID: <226354.patch.3bd87b187464@nixpkgs.nixlore.dev>
+In-Reply-To: <226354@nixpkgs.nixlore.dev>
+References: <226354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226354/commits/3bd87b1874641faf163dbedb8d8b1a461871112b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-28434
-https://nvd.nist.gov/vuln/detail/CVE-2023-28432
-
-Quite straightforward patches here.
-
-Haven't included patch for CVE-2023-28433 as it is windows only.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226354
-base-commit: e562ff1a5b373d4396fe70f73056f3813b0a9bbd
+ pkgs/servers/minio/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 0455f9e86aca..dd77ca20f948 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -30,6 +30,16 @@ buildGoModule rec {
+       url = "https://github.com/minio/minio/commit/a7188bc9d0f0a5ae05aaf1b8126bcd3cb3fdc485.patch";
+       sha256 = "sha256-9y7cua6r2hp+cK+rn2b4FMbHbmVXudFTt8ZffUEpkMQ=";
+     })
++    (fetchpatch {
++      name = "CVE-2023-28432.patch";
++      url = "https://github.com/minio/minio/commit/3b5dbf90468b874e99253d241d16d175c2454077.patch";
++      sha256 = "sha256-tYMMyv8fi1Nu8uSVZV2GT8m74FX2DN+7Ljg6GQK2VXY=";
++    })
++    (fetchpatch {
++      name = "CVE-2023-28434.patch";
++      url = "https://github.com/minio/minio/commit/67f4ba154a27a1b06e48bfabda38355a010dfca5.patch";
++      sha256 = "sha256-7XQ4jIUldhIqhN4fV8qhf6NVKh+oC0Rxc98T7GlonmE=";
++    })
+   ];
+ 
+   vendorSha256 = "sha256-wB3UiuptT6D0CIUlHC1d5k0rjIxNeh5yAWOmYpyLGmA=";
