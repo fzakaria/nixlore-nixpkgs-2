@@ -1,17 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.7.4 -> 1.7.5
-Date: Sat, 15 Apr 2023 15:13:51 +0000
-Message-ID: <224150.c1509868505@nixpkgs.nixlore.dev>
-In-Reply-To: <224150@nixpkgs.nixlore.dev>
-References: <224150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: make faust2sc script available
+Date: Sat, 15 Apr 2023 15:41:34 +0000
+Message-ID: <224395.c1509874444@nixpkgs.nixlore.dev>
+In-Reply-To: <224395@nixpkgs.nixlore.dev>
+References: <224395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1509868505
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#issuecomment-1509874444
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, thanks for all your tips @SomeoneSerge. The R library is finally building, and I tested against several versions of CUDA. The libstdc++ interactions with CUDA are something I hadn't seen before, and I really appreciate what you're doing with CUDA. I'll have another look at the build once #226165 is ready for a test.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This PR is ready for merge.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2083
