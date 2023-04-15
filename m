@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Waelwindows" <Waelwindows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron_24-bin: init, electron_23-bin: 23.1.1 -> 23.2.4, electron_22-bin: 22.1.0 -> 22.3.6
-Date: Sat, 15 Apr 2023 13:32:48 +0000
-Message-ID: <226271.c1509829053@nixpkgs.nixlore.dev>
-In-Reply-To: <226271@nixpkgs.nixlore.dev>
-References: <226271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
+Date: Sat, 15 Apr 2023 13:33:10 +0000
+Message-ID: <226213.rc1167543588@nixpkgs.nixlore.dev>
+In-Reply-To: <226213.rc1167342219@nixpkgs.nixlore.dev>
+References: <226213@nixpkgs.nixlore.dev> <226213.rc1167342219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226271#issuecomment-1509829053
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167543588
+X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add alias `electron_24 = electron_24-bin;` to `all-packages.nix` (should be in the first commit).
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>    nativeCheckInputs = [ cppunit ];
+> +  buildInputs = [
+> +    iconv # needed on Darwin
+
+Seems like upstream [is aware of the dependency](https://github.com/Martchus/cpp-utilities/issues/4), at least on Darwin
