@@ -1,80 +1,42 @@
-From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stargazer: init at 1.0.5
-Date: Sat, 15 Apr 2023 01:46:29 +0000
-Message-ID: <226221.patch.f84059f00126@nixpkgs.nixlore.dev>
-In-Reply-To: <226221@nixpkgs.nixlore.dev>
-References: <226221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-release: 0.24.8 -> 0.24.9
+Date: Sat, 15 Apr 2023 02:14:05 +0000
+Message-ID: <226222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226221/commits/f84059f00126223ed0bb2e30e9e66ced51b8bb5f
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226222
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gemini/stargazer/default.nix | 41 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/servers/gemini/stargazer/default.nix
+Diff: https://github.com/crate-ci/cargo-release/compare/refs/tags/v0.24.8...v0.24.9
 
-diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
-new file mode 100644
-index 000000000000..fdcd31777cf0
---- /dev/null
-+++ b/pkgs/servers/gemini/stargazer/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, fetchFromSourcehut
-+, rustPlatform
-+, installShellFiles
-+, scdoc
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "stargazer";
-+  version = "1.0.5";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~zethra";
-+    repo = "stargazer";
-+    rev = version;
-+    hash = "sha256-n88X3RJD7PqOcVRK/bp/gMNLVrbwnJ2iwi2rCpsfp+o=";
-+  };
-+
-+  cargoHash = "sha256-Yqh3AQIOahKz2mLeVNm58Yr6vhjU4aQwN62y3Z5/EJc=";
-+
-+  doCheck = false; # Uses extenal testing framework that requires network
-+
-+  nativeBuildInputs = [ installShellFiles scdoc ];
-+
-+  postInstall = ''
-+    scdoc < doc/stargazer.scd  > stargazer.1
-+    scdoc < doc/stargazer-ini.scd  > stargazer.ini.5
-+    installManPage stargazer.1
-+    installManPage stargazer.ini.5
-+    installShellCompletion completions/stargazer.{bash,zsh,fish}
-+  '';
-+
-+  meta = with lib; {
-+    description = "A fast and easy to use Gemini server";
-+    homepage = "https://sr.ht/~zethra/stargazer/";
-+    license = licenses.agpl3Plus;
-+    changelog = "https://git.sr.ht/~zethra/stargazer/refs/${version}";
-+    maintainers = with maintainers; [ gaykitty ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 611dcca9bb92..c9c2ce7c740b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1605,6 +1605,8 @@ with pkgs;
- 
-   speedtest-rs = callPackage ../tools/networking/speedtest-rs { };
- 
-+  stargazer = callPackage ../servers/gemini/stargazer { };
-+
-   steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch { };
- 
-   supermin = callPackage ../tools/virtualization/supermin { };
+Changelog: https://github.com/crate-ci/cargo-release/blob/v0.24.9/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226222
+base-commit: 9ef0f90c7f7077d1338234c8c912d0881a5a6d98
