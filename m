@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-language-server: 1.3.1 -> 1.3.3
-Date: Sat, 15 Apr 2023 03:13:42 +0000
-Message-ID: <226129.merged.1681528422@nixpkgs.nixlore.dev>
-In-Reply-To: <226129@nixpkgs.nixlore.dev>
-References: <226129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.10.2 -> 2.10.3
+Date: Sat, 15 Apr 2023 03:18:00 +0000
+Message-ID: <226113.r1386299073@nixpkgs.nixlore.dev>
+In-Reply-To: <226113@nixpkgs.nixlore.dev>
+References: <226113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226113#pullrequestreview-1386299073
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfdc545788084c3d3be0e1d988118f16fd29a6dd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
