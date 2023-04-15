@@ -1,32 +1,23 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mlterm-wayland: init
-Date: Sat, 15 Apr 2023 00:12:40 +0000
-Message-ID: <226218.patch.52016d5cf70b@nixpkgs.nixlore.dev>
-In-Reply-To: <226218@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
+Date: Sat, 15 Apr 2023 00:16:30 +0000
+Message-ID: <226213.rc1167342219@nixpkgs.nixlore.dev>
+In-Reply-To: <226213.patch.8e3b74171da0@nixpkgs.nixlore.dev>
+References: <226213@nixpkgs.nixlore.dev> <226213.patch.8e3b74171da0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218/commits/52016d5cf70bdf0950349f64f9176a8113dc8904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167342219
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>    nativeCheckInputs = [ cppunit ];
+> +  buildInputs = [
+> +    iconv # needed on Darwin
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b89a588ea051..daccf835f94d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2572,6 +2572,9 @@ with pkgs;
-   microcom = callPackage ../applications/terminal-emulators/microcom { };
- 
-   mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm { };
-+  mlterm-wayland = mlterm.override {
-+    enableX11 = false;
-+  };
- 
-   mrxvt = callPackage ../applications/terminal-emulators/mrxvt { };
- 
+Then maybe we should add this conditionally? Is upstream aware of this dependency?
