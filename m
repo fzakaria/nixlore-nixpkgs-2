@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/kubo: improve API access
-Date: Sat, 15 Apr 2023 19:06:10 +0000
-Message-ID: <226288.r1386605486@nixpkgs.nixlore.dev>
-In-Reply-To: <226288@nixpkgs.nixlore.dev>
-References: <226288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volatility3: 2.4.0 -> 2.4.1
+Date: Sat, 15 Apr 2023 19:06:44 +0000
+Message-ID: <226327.c1509929262@nixpkgs.nixlore.dev>
+In-Reply-To: <226327@nixpkgs.nixlore.dev>
+References: <226327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226288#pullrequestreview-1386605486
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226327#issuecomment-1509929262
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 226327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+  1 package built:
+
+- volatility3
