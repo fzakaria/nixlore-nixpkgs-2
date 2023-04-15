@@ -1,12 +1,12 @@
 From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] faust: make faust2sc script available
-Date: Sat, 15 Apr 2023 20:30:52 +0000
-Message-ID: <224395.rc1167634399@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 20:53:44 +0000
+Message-ID: <224395.rc1167636682@nixpkgs.nixlore.dev>
 In-Reply-To: <224395.rc1167631930@nixpkgs.nixlore.dev>
 References: <224395@nixpkgs.nixlore.dev> <224395.rc1167631930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#discussion_r1167634399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#discussion_r1167636682
 X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +   '';
 > +})
 
-removing the brackets passes the main attribute set not to mkDerivation
+> meta is missing
+
+I thought it is sufficient to use the meta tags from [faust](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/faust/faust2.nix) like the other files in this folder.
