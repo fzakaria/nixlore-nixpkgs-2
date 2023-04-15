@@ -1,43 +1,73 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
-Date: Sat, 15 Apr 2023 15:35:25 +0000
-Message-ID: <226300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gnuradio: Remove unsused fetchpatch and rec from main expressions
+Date: Sat, 15 Apr 2023 15:35:26 +0000
+Message-ID: <226300.patch.ee6a0a3fd906@nixpkgs.nixlore.dev>
+In-Reply-To: <226300@nixpkgs.nixlore.dev>
+References: <226300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300/commits/ee6a0a3fd90693c44c14ed551edfaf9f7dd2ce71
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the latest gr-osmosdr version, 0.2.4, for use with gnuradio 3.10.
-Add new deps as needed.
-
-Closes https://github.com/NixOS/nixpkgs/issues/226296.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226300
-base-commit: d6fea845512027025810cef221360aab2aadfa18
+ pkgs/applications/radio/gnuradio/3.8.nix     | 2 +-
+ pkgs/applications/radio/gnuradio/3.9.nix     | 3 +--
+ pkgs/applications/radio/gnuradio/default.nix | 3 +--
+ 3 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
+index 1c53482143e6..d8c53d2badfe 100644
+--- a/pkgs/applications/radio/gnuradio/3.8.nix
++++ b/pkgs/applications/radio/gnuradio/3.8.nix
+@@ -225,7 +225,7 @@ let
+   inherit (shared) hasFeature; # function
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   inherit pname;
+   inherit (shared)
+     version
+diff --git a/pkgs/applications/radio/gnuradio/3.9.nix b/pkgs/applications/radio/gnuradio/3.9.nix
+index 170aa554e99d..7658b32be655 100644
+--- a/pkgs/applications/radio/gnuradio/3.9.nix
++++ b/pkgs/applications/radio/gnuradio/3.9.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ # Remove gcc and python references
+ , removeReferencesTo
+@@ -259,7 +258,7 @@ let
+   inherit (shared) hasFeature; # function
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   inherit pname;
+   inherit (shared)
+     version
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+index 4a98fc0ddf8d..3233df7e37c5 100644
+--- a/pkgs/applications/radio/gnuradio/default.nix
++++ b/pkgs/applications/radio/gnuradio/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ # Remove gcc and python references
+ , removeReferencesTo
+@@ -278,7 +277,7 @@ let
+   inherit (shared) hasFeature; # function
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   inherit pname;
+   inherit (shared)
+     version
