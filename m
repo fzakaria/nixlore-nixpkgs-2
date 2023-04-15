@@ -1,50 +1,41 @@
 From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] aptdec: unstable-2022-05-18 -> 1.8.0
-Date: Sat, 15 Apr 2023 16:04:13 +0000
-Message-ID: <226302.patch.53ada2386837@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sgp4: unstable-2021-01-11 -> unstable-2022-11-13
+Date: Sat, 15 Apr 2023 16:04:14 +0000
+Message-ID: <226302.patch.540b961504ca@nixpkgs.nixlore.dev>
 In-Reply-To: <226302@nixpkgs.nixlore.dev>
 References: <226302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226302/commits/53ada2386837aee422ce1bd91550161185929b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226302/commits/540b961504cab72d21a4e34da80c8097f4c6c75f
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aptdec/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/sgp4/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/aptdec/default.nix b/pkgs/development/libraries/aptdec/default.nix
-index 053e9d37c7f9..f969f0d66ada 100644
---- a/pkgs/development/libraries/aptdec/default.nix
-+++ b/pkgs/development/libraries/aptdec/default.nix
-@@ -7,22 +7,18 @@
- , libsndfile
- }:
+diff --git a/pkgs/development/libraries/sgp4/default.nix b/pkgs/development/libraries/sgp4/default.nix
+index 166e3c08fd30..b2095e93aa11 100644
+--- a/pkgs/development/libraries/sgp4/default.nix
++++ b/pkgs/development/libraries/sgp4/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "aptdec";
--  version = "unstable-2022-05-18";
-+  version = "1.8.0";
+ stdenv.mkDerivation {
+   pname = "sgp4";
+-  version = "unstable-2021-01-11";
++  version = "unstable-2022-11-13";
  
    src = fetchFromGitHub {
-     owner = "Xerbo";
-     repo = "aptdec";
--    rev = "b1cc7480732349a7c772124f984b58f4c734c91b";
--    sha256 = "sha256-Fi9IkZcvqxpmHzqucpCr++37bmTtMy18P4LPznoaYIY=";
-+    rev = "v${version}";
-+    hash = "sha256-5Pr2PlCPSEIWnThJXKcQEudmxhLJC2sVa9BfAOEKHB4=";
-+    fetchSubmodules = true;
+     owner = "dnwrnr";
+     repo = "sgp4";
+-    rev = "ca9d4d97af4ee62461de6f13e0c85d1dc6000040";
+-    sha256 = "sha256-56It/71R10U+Hnhw2tC16e5fZdyfQ8DLx6LVq65Rjvc=";
++    rev = "6a448b4850e5fbf8c1ca03bb5f6013a9fdc1fd91";
++    hash = "sha256-gfJQOLhys5wKzZCxFVqbo+5l7jPeGPzrvYsdZKPSCJc=";
    };
  
--  # fixes https://github.com/Xerbo/aptdec/issues/15
--  postPatch = ''
--    substituteInPlace CMakeLists.txt --replace "-Werror" ""
--  '';
--
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ libpng libsndfile ];
- 
+   nativeBuildInputs = [ cmake ];
