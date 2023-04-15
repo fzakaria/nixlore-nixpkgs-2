@@ -1,33 +1,26 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sat, 15 Apr 2023 08:41:35 +0000
-Message-ID: <226218.rc1167441080@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1167428703@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1167428703@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 08:42:49 +0000
+Message-ID: <226218.rc1167441237@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1167371372@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1167371372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167441080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167441237
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -1,14 +1,82 @@
-> [...]
-> +, fribidi
-> +, enableM17n ? !stdenv.isDarwin
-> +, m17n_lib
-> +, enableSsh2 ? true
->  , libssh2 #build-in ssh
-> -, fcitx5, fcitx5-gtk, ibus, uim #IME
-> +, enableFcitx ? !stdenv.isDarwin
-> +, fcitx5, fcitx5-gtk
+> @@ -19,25 +87,44 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-gfs5cdwUUwSBWwJJSaxrQGWJvLkI27RMlk5QvDALEDg=";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config autoconf wrapGAppsHook ];
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    autoconf
+> +  ] ++ addIfHas "mlconfig" toolsChoices [
 
-Also
-
-```suggestion
-, enableFcitx ? !stdenv.isDarwin
-, fcitx5
-, fcitx5-gtk
-```
+Discussion on a third alternative which you already implemented: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167433115
