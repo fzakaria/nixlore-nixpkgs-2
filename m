@@ -1,76 +1,67 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gnuradioPackages.osmosdr: enable for gnuradio 3.9 and 3.10
-Date: Sat, 15 Apr 2023 15:35:30 +0000
-Message-ID: <226300.patch.a1fb8a399cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gqrx: Use latest gnuradio
+Date: Sat, 15 Apr 2023 15:35:31 +0000
+Message-ID: <226300.patch.cf7db74bf4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <226300@nixpkgs.nixlore.dev>
 References: <226300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300/commits/a1fb8a399cf4248828f6f05d064dba0b0dbc80b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300/commits/cf7db74bf4f9bb11137d3639feb3161c1ca173ed
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the latest gr-osmosdr version, 0.2.4, for use with gnuradio 3.9 and
-3.10. Add new deps as needed.
-
-Closes https://github.com/NixOS/nixpkgs/issues/226296.
 ---
- .../development/gnuradio-modules/osmosdr/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/radio/gqrx/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
-index 07a353daa447..18b8229cebcc 100644
---- a/pkgs/development/gnuradio-modules/osmosdr/default.nix
-+++ b/pkgs/development/gnuradio-modules/osmosdr/default.nix
-@@ -7,6 +7,7 @@
- , cmake
- , pkg-config
- , logLib
-+, libsndfile
+diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
+index 3e3c3f6bef95..e6bcffda2651 100644
+--- a/pkgs/applications/radio/gqrx/default.nix
++++ b/pkgs/applications/radio/gqrx/default.nix
+@@ -5,7 +5,7 @@
+ , qtbase
+ , qtsvg
+ , qtwayland
+-, gnuradio3_8Minimal
++, gnuradioMinimal
+ , thrift
  , mpir
- , boost
- , gmp
-@@ -27,6 +28,8 @@ let
-   version = {
-     "3.7" = "0.1.5";
-     "3.8" = "0.2.3";
-+    "3.9" = "0.2.4";
-+    "3.10" = "0.2.4";
-   }.${gnuradio.versionAttr.major};
-   src = fetchgit {
-     url = "git://git.osmocom.org/gr-osmosdr";
-@@ -34,12 +37,14 @@ let
-     sha256 = {
-       "3.7" = "0bf9bnc1c3c4yqqqgmg3nhygj6rcfmyk6pybi27f7461d2cw1drv";
-       "3.8" = "sha256-ZfI8MshhZOdJ1U5FlnZKXsg2Rsvb6oKg943ZVYd/IWo=";
-+      "3.9" = "sha256-d0hbiJ44lEu8V4XX7JpZVSTQwwykwKPUfiqetRBI6uI=";
-+      "3.10" = "sha256-d0hbiJ44lEu8V4XX7JpZVSTQwwykwKPUfiqetRBI6uI=";
-     }.${gnuradio.versionAttr.major};
-   };
- in mkDerivation {
-   pname = "gr-osmosdr";
-   inherit version src;
--  disabledForGRafter = "3.9";
-+  disabledForGRafter = "3.11";
+ , fftwFloat
+@@ -25,7 +25,7 @@ assert portaudioSupport -> portaudio != null;
+ # audio backends are mutually exclusive
+ assert !(pulseaudioSupport && portaudioSupport);
  
-   outputs = [ "out" "dev" ];
+-gnuradio3_8Minimal.pkgs.mkDerivation rec {
++gnuradioMinimal.pkgs.mkDerivation rec {
+   pname = "gqrx";
+   version = "2.15.10";
  
-@@ -55,11 +60,16 @@ in mkDerivation {
-     libbladeRF
+@@ -43,21 +43,21 @@ gnuradio3_8Minimal.pkgs.mkDerivation rec {
+     wrapGAppsHook
+   ];
+   buildInputs = [
+-    gnuradio3_8Minimal.unwrapped.logLib
++    gnuradioMinimal.unwrapped.logLib
+     mpir
+     fftwFloat
+     alsa-lib
+     libjack2
+-    gnuradio3_8Minimal.unwrapped.boost
++    gnuradioMinimal.unwrapped.boost
+     qtbase
+     qtsvg
+     qtwayland
+-    gnuradio3_8Minimal.pkgs.osmosdr
++    gnuradioMinimal.pkgs.osmosdr
      rtl-sdr
-     soapysdr-with-plugins
-+  ] ++ lib.optionals (gnuradio.hasFeature "gr-blocks") [
-+    libsndfile
-   ] ++ lib.optionals (gnuradio.hasFeature "gr-uhd") [
-     uhd
-   ] ++ lib.optionals (gnuradio.hasFeature "gr-ctrlport") [
+     hackrf
+-  ] ++ lib.optionals (gnuradio3_8Minimal.hasFeature "gr-ctrlport") [
++  ] ++ lib.optionals (gnuradioMinimal.hasFeature "gr-ctrlport") [
      thrift
-     python.pkgs.thrift
-+  ] ++ lib.optionals (gnuradio.hasFeature "python-support") [
-+      python.pkgs.numpy
-+      python.pkgs.pybind11
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.IOKit
-     darwin.apple_sdk.frameworks.Security
+-    gnuradio3_8Minimal.unwrapped.python.pkgs.thrift
++    gnuradioMinimal.unwrapped.python.pkgs.thrift
+   ] ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
+     ++ lib.optionals portaudioSupport [ portaudio ];
+ 
