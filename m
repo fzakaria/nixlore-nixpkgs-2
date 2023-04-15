@@ -1,42 +1,21 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyqt6: build QtPrintSupport bindings on darwin
-Date: Sat, 15 Apr 2023 00:08:12 +0000
-Message-ID: <226217.patch.27135d545ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <226217@nixpkgs.nixlore.dev>
-References: <226217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: remove aligned_alloc hack on Darwin
+Date: Sat, 15 Apr 2023 00:08:31 +0000
+Message-ID: <226089.c1509410529@nixpkgs.nixlore.dev>
+In-Reply-To: <226089@nixpkgs.nixlore.dev>
+References: <226089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226217/commits/27135d545ee53d49f90c1c599afe74ff57e1c151
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226089#issuecomment-1509410529
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/6.x.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Yes, this:
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index d98c4c695b6f..efd47df61da1 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -20,6 +20,8 @@
- #, withLocation ? true
- # Not currently part of PyQt6
- #, withConnectivity ? true
-+, withPrintSupport ? true
-+, cups
- }:
- 
- buildPythonPackage rec {
-@@ -102,6 +104,10 @@ buildPythonPackage rec {
-     dbus-python
-     pyqt6-sip
-     setuptools
-+  ]
-+  # ld: library not found for -lcups
-+  ++ lib.optionals (withPrintSupport && stdenv.isDarwin) [
-+    cups
-   ];
- 
-   passthru = {
+```sh
+$ nix build github:eliasnaur/nixpkgs/master#gcc
+```
+
+completed successfully on an x86_64-darwin macbook running macOS 13.2.1.
