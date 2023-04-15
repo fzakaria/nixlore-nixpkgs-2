@@ -1,67 +1,41 @@
-From: "Tungsten842" <886724vf@anonaddy.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sdrangel: fix apt demodulator, satellite tracker and cleanup
-Date: Sat, 15 Apr 2023 16:04:15 +0000
-Message-ID: <226302.patch.a8921b81fe4f@nixpkgs.nixlore.dev>
-In-Reply-To: <226302@nixpkgs.nixlore.dev>
-References: <226302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
+Date: Sat, 15 Apr 2023 16:05:00 +0000
+Message-ID: <226300.rc1167573829@nixpkgs.nixlore.dev>
+In-Reply-To: <226300.rc1167572180@nixpkgs.nixlore.dev>
+References: <226300@nixpkgs.nixlore.dev> <226300.rc1167572180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226302/commits/a8921b81fe4f9793b79b87014427d3fe3f37751f
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#discussion_r1167573829
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/sdrangel/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+> @@ -27,24 +29,30 @@ let
+>    version = {
+>      "3.7" = "0.1.5";
+>      "3.8" = "0.2.3";
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index c8fb7da6f7a3..52cdc4ccd260 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -23,7 +23,6 @@
- , limesuite
- , libbladeRF
- , mbelib
--, mkDerivation
- , ninja
- , ocl-icd
- , opencv3
-@@ -45,10 +44,11 @@
- , sgp4
- , soapysdr-with-plugins
- , uhd
-+, wrapQtAppsHook
- , zlib
- }:
- 
--mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "sdrangel";
-   version = "7.13.0";
- 
-@@ -59,7 +59,7 @@ mkDerivation rec {
-     hash = "sha256-xG41FNlMfqH5MaGVFFENP0UFEkZYiWhtpNSPh2s4Irk=";
-   };
- 
--  nativeBuildInputs = [ cmake ninja pkg-config ];
-+  nativeBuildInputs = [ cmake ninja pkg-config wrapQtAppsHook ];
- 
-   buildInputs = [
-     airspy
-@@ -106,12 +106,10 @@ mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DAPT_DIR=${aptdec}"
--    "-DDAB_INCLUDE_DIR:PATH=${dab_lib}/include/dab_lib"
--    "-DLIBSERIALDV_INCLUDE_DIR:PATH=${serialdv}/include/serialdv"
--    "-DLIMESUITE_INCLUDE_DIR:PATH=${limesuite}/include"
--    "-DLIMESUITE_LIBRARY:FILEPATH=${limesuite}/lib/libLimeSuite${stdenv.hostPlatform.extensions.sharedLibrary}"
-+    "-DDAB_DIR=${dab_lib}"
-     "-DSGP4_DIR=${sgp4}"
-     "-DSOAPYSDR_DIR=${soapysdr-with-plugins}"
-+    "-Wno-dev"
-   ];
- 
-   LD_LIBRARY_PATH = "${ocl-icd}/lib";
+After doing that (and updating the hash on a line below), the build failed:
+
+```
+$ nix-build -A gnuradio3_8Packages.osmosdr
+[...]
+CMake Error at CMakeLists.txt:45 (find_package):
+  Could not find a configuration file for package "Gnuradio" that is
+  compatible with requested version "3.9".
+
+  The following configuration files were considered but not accepted:
+
+    /nix/store/h8aic81cmz7mzfdwzp3xkrrcg2a99fcg-gnuradio-3.8.5.0/lib/cmake/gnuradio/GnuradioConfig.cmake, version: 3.8.5.0
+
+
+
+-- Configuring incomplete, errors occurred!
+See also "/build/gr-osmosdr/build/CMakeFiles/CMakeOutput.log".
+error: build of '/nix/store/r9md502855k6j39lj4314qfhh246fg2i-gr-osmosdr-0.2.4.drv' failed [...]
+```
+
+Btw, you linked to [this](https://gitea.osmocom.org/sdr/gr-osmosdr/src/commit/82d6b6db78c829ddf7511826bd2b64be2bc189d5/CMakeLists.txt#L23), which is the minimum *cmake* version, not gnuradio :-)
