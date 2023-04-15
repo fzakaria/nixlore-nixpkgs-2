@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] act: 0.2.43 -> 0.2.44
-Date: Sat, 15 Apr 2023 04:41:05 +0000
-Message-ID: <226226.patch.73bac9816428@nixpkgs.nixlore.dev>
-In-Reply-To: <226226@nixpkgs.nixlore.dev>
-References: <226226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yalexs: 1.2.8 -> 1.3.0
+Date: Sat, 15 Apr 2023 04:50:22 +0000
+Message-ID: <226224.c1509508139@nixpkgs.nixlore.dev>
+In-Reply-To: <226224@nixpkgs.nixlore.dev>
+References: <226224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226226/commits/73bac9816428a9019f570b5571a179a5719aca4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226224#issuecomment-1509508139
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/act/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 226224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index da9a7f4db6da..9b9e399caa1b 100644
---- a/pkgs/development/tools/misc/act/default.nix
-+++ b/pkgs/development/tools/misc/act/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "act";
--  version = "0.2.43";
-+  version = "0.2.44";
- 
-   src = fetchFromGitHub {
-     owner = "nektos";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Le5jw1ezGNx4lurHucbJ+q9arXldnHjDlAO61w4p61U=";
-+    hash = "sha256-Hy/s7IVkarz/RLTP2ojyrPHkzepKFTxqS7omEYHi570=";
-   };
- 
--  vendorHash = "sha256-yQA84lBe85/NyG6GUa9gueLKw7Ei+3Hc3U9PmqGG8YA=";
-+  vendorHash = "sha256-6Js3k0YZm8t52pT241d8pb71e2bXaF4FIWXZU51wvds=";
- 
-   doCheck = false;
- 
+  3 packages built:
+
+- home-assistant-component-tests.august
+- python310Packages.yalexs
+- python311Packages.yalexs
