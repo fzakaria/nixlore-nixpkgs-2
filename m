@@ -1,37 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: apply patch to fix the `#gsub!` directive
-Date: Sat, 15 Apr 2023 18:00:14 +0000
-Message-ID: <226323.patch.5b3534dd2e43@nixpkgs.nixlore.dev>
-In-Reply-To: <226323@nixpkgs.nixlore.dev>
-References: <226323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pika-backup: 0.5.2 -> 0.6.0
+Date: Sat, 15 Apr 2023 18:02:48 +0000
+Message-ID: <226324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226323/commits/5b3534dd2e437395f2d4ea5fece149316aadd709
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226324
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Description of changes
+Diff: https://gitlab.gnome.org/World/pika-backup/-/compare/v0.5.2...v0.6.0
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index fb850c7ca366..0e424affb043 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -49,6 +49,14 @@ in
-       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
-       # it installs. See https://github.com/neovim/neovim/issues/9413.
-       ./system_rplugin_manifest.patch
-+
-+      # fix bug with the gsub directive
-+      # https://github.com/neovim/neovim/pull/23015
-+      (fetchpatch {
-+        name = "use-the-correct-replacement-args-for-gsub-directive.patch";
-+        url = "https://github.com/neovim/neovim/commit/ccc0980f86c6ef9a86b0e5a3a691f37cea8eb776.patch";
-+        hash = "sha256-sZWM6M8jCL1e72H0bAc51a6FrH0mFFqTV1gGLwKT7Zo=";
-+      })
-     ];
- 
-     dontFixCmake = true;
+Changelog: https://gitlab.gnome.org/World/pika-backup/-/blob/v0.6.0/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226324
+base-commit: 9d4268415becc5f114a562e8e57dae8777e5f8ed
