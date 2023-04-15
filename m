@@ -1,38 +1,17 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.uosc: 4.6.0 -> 4.7.0
-Date: Sat, 15 Apr 2023 17:37:33 +0000
-Message-ID: <226314.patch.312b3856e8dd@nixpkgs.nixlore.dev>
-In-Reply-To: <226314@nixpkgs.nixlore.dev>
-References: <226314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: 1.0.0 -> 1.1.0
+Date: Sat, 15 Apr 2023 17:38:28 +0000
+Message-ID: <226265.c1509903576@nixpkgs.nixlore.dev>
+In-Reply-To: <226265@nixpkgs.nixlore.dev>
+References: <226265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226314/commits/312b3856e8dda36ddbea7d8465f89d01bfaee530
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226265#issuecomment-1509903576
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/uosc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Sounds like](https://mesonbuild.com/Release-notes-for-1-1-0.html#meson-install-now-supports-userpreferred-root-elevation-tools) these hacks might no longer be necessary:
 
-diff --git a/pkgs/applications/video/mpv/scripts/uosc.nix b/pkgs/applications/video/mpv/scripts/uosc.nix
-index 1a486dbf556d..b88cd2c5b968 100644
---- a/pkgs/applications/video/mpv/scripts/uosc.nix
-+++ b/pkgs/applications/video/mpv/scripts/uosc.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "uosc";
--  version = "4.6.0";
-+  version = "4.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "tomasklaen";
-     repo = "uosc";
-     rev = finalAttrs.version;
--    hash = "sha256-AxApKlSaRLPl6VsXsARfaT3kWDK6AB2AAEmIHYiuFaM=";
-+    hash = "sha256-JqlBjhwRgmXl6XfHYTwtNWZj656EDHjcdWOlCgihF5I=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/blob/ea734f4e9a5c3ea7370ab6fe83de3b89f0a93492/pkgs/os-specific/linux/power-profiles-daemon/default.nix#L107-L115
