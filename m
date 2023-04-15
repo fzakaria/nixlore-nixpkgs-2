@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 112.0.5615.49 -> 112.0.5615.121
-Date: Sat, 15 Apr 2023 19:36:57 +0000
-Message-ID: <226305.c1509939994@nixpkgs.nixlore.dev>
-In-Reply-To: <226305@nixpkgs.nixlore.dev>
-References: <226305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ungoogled-chromium: 112.0.5615.50 -> 112.0.5615.121
+Date: Sat, 15 Apr 2023 19:37:01 +0000
+Message-ID: <226307.merged.1681587421@nixpkgs.nixlore.dev>
+In-Reply-To: <226307@nixpkgs.nixlore.dev>
+References: <226307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226305#issuecomment-1509939994
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226307
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #226331
+Merged into master as 0e14793a6bad22c0bad4b2f1fb093018cf0084a5.
