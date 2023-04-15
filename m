@@ -1,23 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: fix FileChooserDialog with language bindings that uses dlopen
-Date: Sat, 15 Apr 2023 15:38:47 +0000
-Message-ID: <226239.rc1167569596@nixpkgs.nixlore.dev>
-In-Reply-To: <226239.patch.02ace9bb9da8@nixpkgs.nixlore.dev>
-References: <226239@nixpkgs.nixlore.dev> <226239.patch.02ace9bb9da8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib/systems: add UEFI systems for i686, aarch64, x86_64 as examples
+Date: Sat, 15 Apr 2023 15:43:15 +0000
+Message-ID: <226145.c1509874707@nixpkgs.nixlore.dev>
+In-Reply-To: <226145@nixpkgs.nixlore.dev>
+References: <226145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226239#discussion_r1167569596
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226145#issuecomment-1509874707
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-> @@ -81,6 +82,10 @@ stdenv.mkDerivation rec {
->    patches = [
->      # https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1501059486
->      ./patches/4.0-fix-darwin-build.patch
-> +    (fetchpatch {
-> +      url = "https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/5696.patch";
+> Since we're not sure yet what the best triple to use is going to be (since GNU is unlikely to ever support UEFI in the standard toolchain, we might want to use the LLVM ones here), I don't think it's useful to add the examples until we can actually prove we can build stuff on them. The examples should come at the end of the bringup process.
 
-Looks like a mutable URL, which may have different content over time.
+I transformed this PR into something that will introduce Lanzaboote's stub as an example.
