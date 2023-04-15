@@ -1,20 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.7.4 -> 1.7.5
-Date: Sat, 15 Apr 2023 07:35:30 +0000
-Message-ID: <224150.c1509613830@nixpkgs.nixlore.dev>
-In-Reply-To: <224150@nixpkgs.nixlore.dev>
-References: <224150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Sat, 15 Apr 2023 07:39:25 +0000
+Message-ID: <224457.c1509615332@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224150#issuecomment-1509613830
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1509615332
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odd, cause I think it helped me at least on master: https://github.com/SomeoneSerge/nixpkgs/commit/bf6728386e93eed758631cec64b4a628034b5b3d
+> I think this would be a good time to un-hide the `boot.initrd.systemd` options from the manual. For one, apparently we haven't been all that good about hiding them so a lot of them are visible anyway. But I also think we've reached the point that it's very nearly feature complete and a lot of people are using it on their systems. It would be good to have it in the documentation for this release so we can potentially start thinking about making it default in the next year or so.
 
-```
-❯ nix-build -E "with (import ./. {config.allowUnfree = true;}); let xgb = xgboost.override{rLibrary = true; cudaSupport = true; cudaPackages = cudaPackages_11_7; doCheck = false;}; in rWrapper.override{ packages = [ xgb ]; }"
-/nix/store/iz07pw24ndhlyvsg48laq0yp6w5g1dag-R-4.2.3-wrapper
-```
+#226237
