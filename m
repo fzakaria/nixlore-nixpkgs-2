@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwimap: fix cross and remove unnecessary conditional
-Date: Sat, 15 Apr 2023 18:35:55 +0000
-Message-ID: <225317.merged.1681583755@nixpkgs.nixlore.dev>
-In-Reply-To: <225317@nixpkgs.nixlore.dev>
-References: <225317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
+Date: Sat, 15 Apr 2023 19:05:16 +0000
+Message-ID: <225401.rc1167626059@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1167617705@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1167617705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225317
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167626059
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fee028681cd0caa48a2aeb75f5c42fd50e4f298.
+> diff --git a/pkgs/development/php-packages/deployer/default.nix b/pkgs/development/php-packages/deployer/default.nix
+> @@ -1,29 +1,21 @@
+> [...]
+> +    owner = "deployphp";
+> +    repo = "deployer";
+> +    rev = "d99377d71ebbc39a586b39486c5a92ef6d3b7074";
+> +    hash = "sha256-bsJcozAVvRXUNdxRdBh5SB6qESUSXkkPeEWF50IiboQ=";
+>    };
+>  
+> -  dontUnpack = true;
+> +  composerLock = ./composer.lock;
+
+Fixed.
