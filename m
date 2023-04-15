@@ -1,19 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-headers: 1.608.2b -> 1.610.0
-Date: Sat, 15 Apr 2023 13:46:10 +0000
-Message-ID: <226281.r1386516361@nixpkgs.nixlore.dev>
-In-Reply-To: <226281@nixpkgs.nixlore.dev>
-References: <226281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mkShell: set preferLocalBuild by default
+Date: Sat, 15 Apr 2023 13:48:03 +0000
+Message-ID: <226282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226281#pullrequestreview-1386516361
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226282
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #217663.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: K900 <K900@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226282
+base-commit: 970905cec63a1c41b06fd750052dfca49d7f9d02
