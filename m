@@ -1,26 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sat, 15 Apr 2023 07:25:33 +0000
-Message-ID: <226218.rc1167417261@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1167371372@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1167371372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onvif-zeep-async: 1.2.3 -> 1.2.5
+Date: Sat, 15 Apr 2023 07:25:45 +0000
+Message-ID: <226225.c1509608825@nixpkgs.nixlore.dev>
+In-Reply-To: <226225@nixpkgs.nixlore.dev>
+References: <226225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167417261
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226225#issuecomment-1509608825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -19,25 +87,44 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-gfs5cdwUUwSBWwJJSaxrQGWJvLkI27RMlk5QvDALEDg=";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config autoconf wrapGAppsHook ];
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoconf
-> +  ] ++ addIfHas "mlconfig" toolsChoices [
+Result of `nixpkgs-review pr 226225` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd prefer individual boolean flags rather than list flags. Lists don't compose very well with overrides.
+  3 packages failed to build:
+
+- home-assistant-component-tests.onvif
+- python311Packages.onvif-zeep-async
+- python311Packages.onvif-zeep-async.dist
+
+  2 packages built:
+
+- python310Packages.onvif-zeep-async
+- python310Packages.onvif-zeep-async.dist
