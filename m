@@ -1,37 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mlterm: desktopItem: update attributes to remove warnings
-Date: Sat, 15 Apr 2023 00:12:36 +0000
-Message-ID: <226218.patch.0f6857d433fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mlterm: add doronbehar as maintainer
+Date: Sat, 15 Apr 2023 00:12:37 +0000
+Message-ID: <226218.patch.c5a159637d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <226218@nixpkgs.nixlore.dev>
 References: <226218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218/commits/0f6857d433fd376d357c2d67afb61072187cecce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218/commits/c5a159637d0c97de30ff490e74bea8d8cea1a27a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove deprecated `Application` category and make `comment` different
-then `name`.
 ---
- pkgs/applications/terminal-emulators/mlterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/terminal-emulators/mlterm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-index cc26d4eea295..20fe040a76df 100644
+index 20fe040a76df..66148adde2d2 100644
 --- a/pkgs/applications/terminal-emulators/mlterm/default.nix
 +++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
-@@ -95,10 +95,10 @@ stdenv.mkDerivation rec {
-     exec = "mlterm %U";
-     icon = "mlterm";
-     type = "Application";
--    comment = "Terminal emulator";
-+    comment = "Multi Lingual TERMinal emulator";
-     desktopName = "mlterm";
-     genericName = "Terminal emulator";
--    categories = [ "Application" "System" "TerminalEmulator" ];
-+    categories = [ "System" "TerminalEmulator" ];
-     startupNotify = false;
+@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
+     description = "Multi Lingual TERMinal emulator";
+     homepage = "https://mlterm.sourceforge.net/";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ramkromberg atemu ];
++    maintainers = with maintainers; [ ramkromberg atemu doronbehar ];
+     platforms = platforms.all;
    };
- 
+ }
