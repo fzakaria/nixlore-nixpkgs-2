@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: wire up new memtest efi binary into bootloaders
-Date: Sun, 09 Apr 2023 08:14:02 +0000
-Message-ID: <199663.c1501072596@nixpkgs.nixlore.dev>
-In-Reply-To: <199663@nixpkgs.nixlore.dev>
-References: <199663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs*: normalise names to better fit other packages
+Date: Sat, 15 Apr 2023 14:22:38 +0000
+Message-ID: <199835.c1509852479@nixpkgs.nixlore.dev>
+In-Reply-To: <199835@nixpkgs.nixlore.dev>
+References: <199835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663#issuecomment-1501072596
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#issuecomment-1509852479
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a separate issue. Memtest doesn't even support aarch64 (https://github.com/memtest86plus/memtest86plus/issues/147), so we shouldn't be allowing that option on non-x86 to begin with.
+is there an RFC for this ? I wonder about doing something similar to the lua ecosystem but I felt the churn would hurt more than the lack of consistency, especially if there is no written down rule about this.
