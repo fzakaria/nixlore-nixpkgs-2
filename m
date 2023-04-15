@@ -1,39 +1,27 @@
-From: "Aaron VonderHaar" <gruen0aermel@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: add zstd support
-Date: Sat, 15 Apr 2023 07:53:44 +0000
-Message-ID: <226240.patch.3108b2603493@nixpkgs.nixlore.dev>
-In-Reply-To: <226240@nixpkgs.nixlore.dev>
-References: <226240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Sat, 15 Apr 2023 08:04:25 +0000
+Message-ID: <226218.rc1167428703@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226240/commits/3108b26034938790785351773e50224e3c7cee6d
-X-GitHub-Login: avh4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167428703
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,82 @@
+> [...]
+> +, fribidi
+> +, enableM17n ? !stdenv.isDarwin
+> +, m17n_lib
+> +, enableSsh2 ? true
+>  , libssh2 #build-in ssh
+> -, fcitx5, fcitx5-gtk, ibus, uim #IME
+> +, enableFcitx ? !stdenv.isDarwin
+> +, fcitx5, fcitx5-gtk
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index 4d83ffe082c4..6f1b267f9615 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -10,6 +10,7 @@
- , qttools
- , qtsvg
- , zlib
-+, zstd
- , libGL
- }:
- 
-@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config qbs wrapQtAppsHook ];
--  buildInputs = [ qtEnv zlib libGL ];
-+  buildInputs = [ qtEnv zlib zstd libGL ];
- 
-   outputs = [ "out" "dev" ];
- 
+Nit: I'd prefer arguments to be grouped by flags and deps rather than mixed like this.
