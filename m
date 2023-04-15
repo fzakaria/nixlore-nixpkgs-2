@@ -1,41 +1,78 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shavee: init at 0.5.1
-Date: Sat, 15 Apr 2023 22:09:17 +0000
-Message-ID: <226359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shavee: init at 0.5.1
+Date: Sat, 15 Apr 2023 22:09:18 +0000
+Message-ID: <226359.patch.35224a6bb63c@nixpkgs.nixlore.dev>
+In-Reply-To: <226359@nixpkgs.nixlore.dev>
+References: <226359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226359/commits/35224a6bb63ccf52b00b81d7d04261511b16428a
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Satisfying a package request (#216172) for Shavee. https://github.com/ashuio/shavee
-
-###### Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226359
-base-commit: 97e02c975d1e3161f77fa68125b7a3d8d1d97a01
+ pkgs/applications/misc/shavee/default.nix | 39 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/misc/shavee/default.nix
+
+diff --git a/pkgs/applications/misc/shavee/default.nix b/pkgs/applications/misc/shavee/default.nix
+new file mode 100644
+index 000000000000..12ba3fbf6c3b
+--- /dev/null
++++ b/pkgs/applications/misc/shavee/default.nix
+@@ -0,0 +1,39 @@
++{ lib, pkgs, rustPlatform, fetchFromGitHub, pkg-config, openssl, zlib,stdenv, pam }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "shavee";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "ashuio";
++    repo = "shavee";
++    rev = "v${version}";
++    sha256 = "sha256-41wJ3QBZdmCl7v/6JetXhzH2zF7tsKYMKZY1cKhByX8=";
++  };
++
++  cargoSha256 = "sha256-iNGn5KknSNgazFSu6Nur7AkKVb6qKMxuFwTdCz5djWU=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++    zlib
++    pam
++  ];
++
++   # these tests require network access
++  checkFlags = [
++    "--skip=filehash::tests::remote_file_hash"
++    "--skip=filehash::tests::get_filehash_unit_test"
++  ];
++
++  meta = with lib; {
++    description = "A Program to automatically decrypt and mount ZFS datasets using Yubikey HMAC as 2FA or any File on USB/SFTP/HTTPS.";
++    homepage = "https://github.com/ashuio/shavee";
++    license = licenses.mit;
++    maintainers = with maintainers; [jasonodoom];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3f8d867218f..988660f9865c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33530,6 +33530,8 @@ with pkgs;
+ 
+   shadowfox = callPackage ../tools/networking/shadowfox { };
+ 
++  shavee = callPackage ../applications/misc/shavee { };
++
+   shell_gpt = callPackage ../tools/misc/shell_gpt { };
+ 
+   shfmt = callPackage ../tools/text/shfmt { };
