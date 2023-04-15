@@ -1,21 +1,27 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3*Packages.BCML
-Date: Sat, 15 Apr 2023 00:45:26 +0000
-Message-ID: <225486.c1509434610@nixpkgs.nixlore.dev>
-In-Reply-To: <225486@nixpkgs.nixlore.dev>
-References: <225486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
+Date: Sat, 15 Apr 2023 00:46:18 +0000
+Message-ID: <225401.rc1167348042@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1167064518@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1167064518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225486#issuecomment-1509434610
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167348042
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `U-King Mod Manager (UKMM)` should be made instead? [Final bugfix](https://github.com/NiceneNerd/BCML/releases/tag/v3.10.8)
+> diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
+> @@ -1,28 +1,20 @@
+> [...]
+> -  nativeBuildInputs = [ makeWrapper ];
+> -
+> -  installPhase = ''
+> -    runHook preInstall
+> -    mkdir -p $out/bin
+> -    install -D $src $out/libexec/box/box.phar
+> -    makeWrapper ${php}/bin/php $out/bin/box \
+> -      --add-flags "-d phar.readonly=0 $out/libexec/box/box.phar"
 
-> _**Setup and Use**_
-> * Unlike BCML, setup is pretty much just download and unzip. For more details consult the Book.
-> 
-> _**Building from Source**_
-> * Unlike BCML, building from source is easy.
+Since we are using the source distribution, I don't think it's needed.
