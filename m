@@ -1,42 +1,137 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: explicitly specify build platform to avoid WSL autodetection shenanigans
-Date: Sat, 15 Apr 2023 08:36:27 +0000
-Message-ID: <226242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: explicitly specify build platform to avoid WSL autodetection shenanigans
+Date: Sat, 15 Apr 2023 08:36:28 +0000
+Message-ID: <226242.patch.2e07e19dbd8c@nixpkgs.nixlore.dev>
+In-Reply-To: <226242@nixpkgs.nixlore.dev>
+References: <226242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226242/commits/2e07e19dbd8c1414803790894e3c5c80560e47b1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #204152
-
-###### Description of changes
-
-This is very stupid. I hate this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226242
-base-commit: ab82a89414ddc48f9eda40bcd9bfd600b1546bae
+ pkgs/development/compilers/openjdk/13.nix | 5 +++++
+ pkgs/development/compilers/openjdk/14.nix | 5 +++++
+ pkgs/development/compilers/openjdk/15.nix | 5 +++++
+ pkgs/development/compilers/openjdk/16.nix | 5 +++++
+ pkgs/development/compilers/openjdk/17.nix | 5 +++++
+ pkgs/development/compilers/openjdk/18.nix | 5 +++++
+ pkgs/development/compilers/openjdk/19.nix | 5 +++++
+ 7 files changed, 35 insertions(+)
+
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+index d25d9cf90853..b012459ba046 100644
+--- a/pkgs/development/compilers/openjdk/13.nix
++++ b/pkgs/development/compilers/openjdk/13.nix
+@@ -61,6 +61,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-pre="
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+index fb6c742fa5a1..0f4f17d078e5 100644
+--- a/pkgs/development/compilers/openjdk/14.nix
++++ b/pkgs/development/compilers/openjdk/14.nix
+@@ -56,6 +56,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-pre="
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+index 35297c902b42..54bce680a188 100644
+--- a/pkgs/development/compilers/openjdk/15.nix
++++ b/pkgs/development/compilers/openjdk/15.nix
+@@ -59,6 +59,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-pre="
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+index ae0cb17dc4bc..802449e4027f 100644
+--- a/pkgs/development/compilers/openjdk/16.nix
++++ b/pkgs/development/compilers/openjdk/16.nix
+@@ -61,6 +61,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-build=${version.build}"
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+index e7d5807b508d..9cb0b811b516 100644
+--- a/pkgs/development/compilers/openjdk/17.nix
++++ b/pkgs/development/compilers/openjdk/17.nix
+@@ -78,6 +78,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-build=${version.build}"
+diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
+index 148d2e74d6a0..48d68f7b071f 100644
+--- a/pkgs/development/compilers/openjdk/18.nix
++++ b/pkgs/development/compilers/openjdk/18.nix
+@@ -68,6 +68,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-build=${version.build}"
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+index 190818e1fece..214831a3d569 100644
+--- a/pkgs/development/compilers/openjdk/19.nix
++++ b/pkgs/development/compilers/openjdk/19.nix
+@@ -80,6 +80,11 @@ let
+       patchShebangs --build configure
+     '';
+ 
++    # JDK's build system attempts to specifically detect
++    # and special-case WSL, and we don't want it to do that,
++    # so pass the correct platform names explicitly
++    configurePlatforms = ["build" "host"];
++
+     configureFlags = [
+       "--with-boot-jdk=${openjdk-bootstrap.home}"
+       "--with-version-build=${version.build}"
