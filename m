@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symengine: 0.9.0 -> 0.10.1
-Date: Sat, 15 Apr 2023 17:30:20 +0000
-Message-ID: <224608.c1509901149@nixpkgs.nixlore.dev>
-In-Reply-To: <224608@nixpkgs.nixlore.dev>
-References: <224608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 86Box: init at 3.11
+Date: Sat, 15 Apr 2023 17:47:50 +0000
+Message-ID: <224564.c1509910607@nixpkgs.nixlore.dev>
+In-Reply-To: <224564@nixpkgs.nixlore.dev>
+References: <224564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224608#issuecomment-1509901149
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224564#issuecomment-1509910607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.symengine
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2084
