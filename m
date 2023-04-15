@@ -1,27 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "avh4" <avh4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbrola: split derivation for bin and data files
-Date: Fri, 14 Apr 2023 16:36:57 +0000
-Message-ID: <219898.rc1167057586@nixpkgs.nixlore.dev>
-In-Reply-To: <219898.rc1162974223@nixpkgs.nixlore.dev>
-References: <219898@nixpkgs.nixlore.dev> <219898.rc1162974223@nixpkgs.nixlore.dev>
+Subject: Re: Add tacentview
+Date: Sat, 15 Apr 2023 09:09:17 +0000
+Message-ID: <219830.c1509672169@nixpkgs.nixlore.dev>
+In-Reply-To: <219830@nixpkgs.nixlore.dev>
+References: <219830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219898#discussion_r1167057586
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219830#issuecomment-1509672169
+X-GitHub-Login: avh4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
-> @@ -1,42 +1,74 @@
-> [...]
-> +
-> +    # required for cross compilation
-> +    makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +      install -D Bin/mbrola $out/bin/mbrola
-> +      rm -rf $out/share/mbrola/voices/*
-
-probably not, but I'm not too familiar with `mbrola`
+I made an attempt at this but was unable to make progress, since tacentview's CMake script seems to need to manually clone other git repositories, which is not allowed by nixpkgs.
