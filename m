@@ -1,28 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sat, 15 Apr 2023 08:40:27 +0000
-Message-ID: <226218.r1386370404@nixpkgs.nixlore.dev>
-In-Reply-To: <226218@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 08:40:52 +0000
+Message-ID: <226218.rc1167441022@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1167437245@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1167437245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#pullrequestreview-1386370404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167441022
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,82 @@
+> [...]
+> +, enableFcitx ? !stdenv.isDarwin
+> +, fcitx5, fcitx5-gtk
+> +, enableIbus ? !stdenv.isDarwin
+> +, ibus
+> +, enableUim ? !stdenv.isDarwin
+> +, uim #IME
+>  , wrapGAppsHook #color picker in mlconfig
+> -, Cocoa #Darwin
 
-Result of `nixpkgs-review pr 226218` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- mlterm
-- mlterm-wayland
-
-For Darwin support, we need to disable Xorg and enable the quartz GUI toolkit.
-
-***
-
-Despite all my nitpickings and change requests, I am absolutely in support of this PR; this is great!
+It was never necessary, whoops.
