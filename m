@@ -1,75 +1,15 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.valent: init at unstable-2023-03-18
-Date: Sat, 15 Apr 2023 20:16:26 +0000
-Message-ID: <226336.patch.e4af1f260b95@nixpkgs.nixlore.dev>
-In-Reply-To: <226336@nixpkgs.nixlore.dev>
-References: <226336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatgpt-retrieval-plugin: fix build
+Date: Sat, 15 Apr 2023 20:19:03 +0000
+Message-ID: <226330.c1509952631@nixpkgs.nixlore.dev>
+In-Reply-To: <226330@nixpkgs.nixlore.dev>
+References: <226330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226336/commits/e4af1f260b95487df2f93187d75874c44eb6fee3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226330#issuecomment-1509952631
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
----
- .../gnome/extensions/manuallyPackaged.nix     |  1 +
- .../gnome/extensions/valent/default.nix       | 37 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/valent/default.nix
-
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index 879eb601fc99..37627846a62c 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -18,5 +18,6 @@
-   "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
-   "tilingnome@rliang.github.com" = callPackage ./tilingnome { };
-   "TopIcons@phocean.net" = callPackage ./topicons-plus { };
-+  "valent@andyholmes.ca" = callPackage ./valent { };
-   "window-corner-preview@fabiomereu.it" = callPackage ./window-corner-preview { };
- }
-diff --git a/pkgs/desktops/gnome/extensions/valent/default.nix b/pkgs/desktops/gnome/extensions/valent/default.nix
-new file mode 100644
-index 000000000000..3813e02ffc03
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/valent/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-shell-extension-valent";
-+  version = "unstable-2023-03-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "andyholmes";
-+    repo = "gnome-shell-extension-valent";
-+    rev = "e7f759047c45833cd211ef18a8554008cb1b8b12";
-+    hash = "sha256-ylCyQbFbzCuSM2YrLuI36eXL2qQjTt1mYewJlCywKvI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  passthru = {
-+    extensionUuid = "valent@andyholmes.ca";
-+    extensionPortalSlug = "valent";
-+  };
-+
-+  meta = with lib; {
-+    description = "GNOME Shell integration for Valent";
-+    homepage = "https://valent.andyholmes.ca/";
-+    changelog = "https://github.com/andyholmes/gnome-shell-extension-valent/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.federicoschonborn ];
-+    platforms = platforms.linux;
-+  };
-+}
+I'm going to merge this as it fixes the build, but more than happy to take feedback later if there is any.
