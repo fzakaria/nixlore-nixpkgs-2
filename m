@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.parsy: add changelog to meta
-Date: Sat, 15 Apr 2023 10:38:29 +0000
-Message-ID: <226254.patch.526e199b565f@nixpkgs.nixlore.dev>
-In-Reply-To: <226254@nixpkgs.nixlore.dev>
-References: <226254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydata-google-auth: init at 1.7.0
+Date: Sat, 15 Apr 2023 10:42:29 +0000
+Message-ID: <226255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226254/commits/526e199b565fc233c040e9909d5ec0da3967573c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226255
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parsy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+- python3Packages.pydata-google-auth: init at 1.7.0
 
-diff --git a/pkgs/development/python-modules/parsy/default.nix b/pkgs/development/python-modules/parsy/default.nix
-index e565efa431d7..07e9bfb2be76 100644
---- a/pkgs/development/python-modules/parsy/default.nix
-+++ b/pkgs/development/python-modules/parsy/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     repo = "parsy";
-     owner = "python-parsy";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-/Bu3xZUpXI4WiYJKKWTJTdSFq8pwC1PFDw0Kr8s3Fe8=";
-   };
- 
-@@ -30,7 +30,8 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/python-parsy/parsy";
-     description = "Easy-to-use parser combinators, for parsing in pure Python";
--    license = [ licenses.mit ];
-+    changelog = "https://github.com/python-parsy/parsy/blob/v${version}/docs/history.rst";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ milibopp ];
-   };
- }
+###### Description of changes
+
+Initialize the `pydata-google-auth` package at version 1.7.0.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226255
+base-commit: c351a1630d06b42d113a3799c9d1241c4832d8a8
