@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Sat, 15 Apr 2023 19:25:00 +0000
-Message-ID: <225401.rc1167628092@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1167626444@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1167626444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa_23: 23.0.1 -> 23.0.2
+Date: Sat, 15 Apr 2023 19:39:33 +0000
+Message-ID: <225192.c1509940751@nixpkgs.nixlore.dev>
+In-Reply-To: <225192@nixpkgs.nixlore.dev>
+References: <225192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1167628092
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225192#issuecomment-1509940751
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17965,7 +17967,12 @@ with pkgs;
->  
->    drm_info = callPackage ../development/tools/drm_info { };
->  
-> -  drush = callPackage ../development/tools/misc/drush { };
-> +  drush = throw (
+> Upstream doesn't allow version mixing, so we're kinda fucked either way.
 
-Throws for removed packages also go there.
+What if we revert https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/20069 ? We've been fixing them for ages now without issues.
+
+What if we add the loaders and glvnd to the impure /run/opengl-drivers too?
