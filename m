@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: move headers out to "dev" output, mans to "man"
-Date: Sat, 15 Apr 2023 10:28:55 +0000
-Message-ID: <226253.patch.22e6b372f22b@nixpkgs.nixlore.dev>
-In-Reply-To: <226253@nixpkgs.nixlore.dev>
-References: <226253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad: 7.0.1 -> 7.0.2
+Date: Sat, 15 Apr 2023 10:32:23 +0000
+Message-ID: <226231.merged.1681554743@nixpkgs.nixlore.dev>
+In-Reply-To: <226231@nixpkgs.nixlore.dev>
+References: <226231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226253/commits/22e6b372f22b3271663e75ae43cd020bcede24cf
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226231
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/fluidsynth/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-index df42258700ca..a972cbf6f053 100644
---- a/pkgs/applications/audio/fluidsynth/default.nix
-+++ b/pkgs/applications/audio/fluidsynth/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-     sha256 = "05lr9f0q4x1kvgfa3xrfmagpwvijv9m1s316aa9figqlkcc5vv4k";
-   };
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   nativeBuildInputs = [ buildPackages.stdenv.cc pkg-config cmake ];
- 
-   buildInputs = [ glib libsndfile libjack2 ]
+Merged into master as cce076bd2437e95c06d3b56f4fa174a2e3c0fcbf.
