@@ -1,86 +1,40 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlalchemy-views: init at 0.3.2
-Date: Sat, 15 Apr 2023 10:45:27 +0000
-Message-ID: <226257.patch.dc15146cbec9@nixpkgs.nixlore.dev>
-In-Reply-To: <226257@nixpkgs.nixlore.dev>
-References: <226257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.trino-python-client: init at 0.322.0
+Date: Sat, 15 Apr 2023 10:46:31 +0000
+Message-ID: <226258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257/commits/dc15146cbec976f735a186fece7dad084de8c3f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226258
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sqlalchemy-views/default.nix              | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy-views/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-views/default.nix b/pkgs/development/python-modules/sqlalchemy-views/default.nix
-new file mode 100644
-index 000000000000..beafdbc2b538
---- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-views/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, sqlalchemy
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sqlalchemy-views";
-+  version = "0.3.2";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = "jklukas";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MJgikWXo3lpMsSYbb5sOSOTbJPOx5gEghW1V9jKvHKU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace tox.ini --replace '--cov=sqlalchemy_views --cov-report=term' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    sqlalchemy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sqlalchemy_views"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Adds CreateView and DropView constructs to SQLAlchemy";
-+    homepage = "https://github.com/jklukas/sqlalchemy-views";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cpcloud ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 329a14efaa8b..239ed095e198 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11262,6 +11262,8 @@ self: super: with self; {
- 
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
- 
-+  sqlalchemy-views = callPackage ../development/python-modules/sqlalchemy-views { };
-+
-   sqlglot = callPackage ../development/python-modules/sqlglot { };
- 
-   sqlitedict = callPackage ../development/python-modules/sqlitedict { };
+Initialize the `trino-python-client` package at version 0.322.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226258
+base-commit: fd10c8f354843bbfdfb75e890b49e86f6b8fe320
