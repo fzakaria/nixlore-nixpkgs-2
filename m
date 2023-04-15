@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Wed, 12 Apr 2023 23:31:03 +0000
-Message-ID: <207194.rc1164759455@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 17:58:47 +0000
+Message-ID: <207194.rc1167616842@nixpkgs.nixlore.dev>
 In-Reply-To: <207194.rc1148684842@nixpkgs.nixlore.dev>
 References: <207194@nixpkgs.nixlore.dev> <207194.rc1148684842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1164759455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1167616842
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        automaticMigrations = mkEnableOption
 > +          (lib.mdDoc "automatic migrations for database schema and data");
 
-Why not? I would want my service to migrate it's DB on an upgrade and not to break.
+Because it is trusting that either the end user has proper backups/snapshots to rollback properly the data in case of failure and that the developers did not fuck up. We have prior art on programs doing migrations and erasing all the data as a result, see Hedgedocs history in nixpkgs.
+
+Auto migration is a conscious choice by administrators that should probably accompanied by measures or explicit risk taking based on the reputation of the software in question.
