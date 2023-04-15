@@ -1,17 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
-Date: Sat, 15 Apr 2023 07:39:25 +0000
-Message-ID: <224457.c1509615332@nixpkgs.nixlore.dev>
-In-Reply-To: <224457@nixpkgs.nixlore.dev>
-References: <224457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
+Date: Sat, 15 Apr 2023 08:15:26 +0000
+Message-ID: <224248.rc1167433483@nixpkgs.nixlore.dev>
+In-Reply-To: <224248.rc1162666271@nixpkgs.nixlore.dev>
+References: <224248@nixpkgs.nixlore.dev> <224248.rc1162666271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1509615332
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1167433483
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this would be a good time to un-hide the `boot.initrd.systemd` options from the manual. For one, apparently we haven't been all that good about hiding them so a lot of them are visible anyway. But I also think we've reached the point that it's very nearly feature complete and a lot of people are using it on their systems. It would be good to have it in the documentation for this release so we can potentially start thinking about making it default in the next year or so.
+> diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    exec = pname;
+> +    icon = pname;
+> +    desktopName = pname;
+> +    comment = meta.description;
+> +    type = "Application";
+> +    categories = [ "Game" "LogicGame" ];
+> +    startupNotify = false;
+> +  };
 
-#226237
+Are you sure you're checking the same source? Find doesn't find any .desktop anywhere inside.
