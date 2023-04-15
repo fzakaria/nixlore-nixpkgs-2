@@ -1,15 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: fix cross, drop python2
-Date: Sat, 15 Apr 2023 01:06:58 +0000
-Message-ID: <226123.merged.1681520818@nixpkgs.nixlore.dev>
-In-Reply-To: <226123@nixpkgs.nixlore.dev>
-References: <226123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] batman-adv: 2022.3 -> 2023.0
+Date: Sat, 15 Apr 2023 01:08:48 +0000
+Message-ID: <226219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226123
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226219
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b564f8038da6a63a140e6aaa922269ff9cee8fef.
+###### Description of changes
+
+Update.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- linuxKernel.packages.linux_5_4_hardened.batman_adv
+
+  21 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_4_14.batman_adv
+- linuxKernel.packages.linux_4_14_hardened.batman_adv
+- linuxKernel.packages.linux_4_19.batman_adv
+- linuxKernel.packages.linux_4_19_hardened.batman_adv
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxKernel.packages.linux_5_10_hardened.batman_adv
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxKernel.packages.linux_5_15_hardened.batman_adv
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxKernel.packages.linux_hardened.batman_adv (linuxKernel.packages.linux_6_1_hardened.batman_adv)
+- linuxKernel.packages.linux_6_2.batman_adv
+- linuxKernel.packages.linux_latest_libre.batman_adv
+- linuxKernel.packages.linux_libre.batman_adv
+- linuxKernel.packages.linux_lqx.batman_adv
+- linuxKernel.packages.linux_testing_bcachefs.batman_adv
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_stable.batman_adv)
+- linuxKernel.packages.linux_zen.batman_adv
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226219
+base-commit: b564f8038da6a63a140e6aaa922269ff9cee8fef
