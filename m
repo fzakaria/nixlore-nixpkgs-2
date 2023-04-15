@@ -1,40 +1,62 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "gilice" <104317939+gilice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/stdenv: don't use name in examples, highlight preferring pname
-Date: Sat, 15 Apr 2023 13:24:44 +0000
-Message-ID: <226280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/stdenv: don't use name in examples, highlight preferring pname
+Date: Sat, 15 Apr 2023 13:24:45 +0000
+Message-ID: <226280.patch.5d20d9ff9fae@nixpkgs.nixlore.dev>
+In-Reply-To: <226280@nixpkgs.nixlore.dev>
+References: <226280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226280/commits/5d20d9ff9fae0aebb43cace7615ce5908b08380c
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-To avoid newbies (and not-so-newbies like me) making footguns
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226280
-base-commit: bb2fcd11f4096ea861e4f613da315c24b0013380
+ doc/stdenv/stdenv.chapter.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 081d1e778fe8..8d125d5b2f33 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -16,7 +16,8 @@ stdenv.mkDerivation {
+ }
+ ```
+ 
+-(`stdenv` needs to be in scope, so if you write this in a separate Nix expression from `pkgs/all-packages.nix`, you need to pass it as a function argument.) Specifying a `name` and a `src` is the absolute minimum Nix requires. For convenience, you can also use `pname` and `version` attributes and `mkDerivation` will automatically set `name` to `"${pname}-${version}"` by default. Since [RFC 0035](https://github.com/NixOS/rfcs/pull/35), this is preferred for packages in Nixpkgs, as it allows us to reuse the version easily:
++(`stdenv` needs to be in scope, so if you write this in a separate Nix expression from `pkgs/all-packages.nix`, you need to pass it as a function argument.) Specifying a `name` and a `src` is the absolute minimum Nix requires. For convenience, you can also use `pname` and `version` attributes and `mkDerivation` will automatically set `name` to `"${pname}-${version}"` by default.
++**Since [RFC 0035](https://github.com/NixOS/rfcs/pull/35), this is preferred for packages in Nixpkgs**, as it allows us to reuse the version easily:
+ 
+ ```nix
+ stdenv.mkDerivation rec {
+@@ -33,7 +34,8 @@ Many packages have dependencies that are not provided in the standard environmen
+ 
+ ```nix
+ stdenv.mkDerivation {
+-  name = "libfoo-1.2.3";
++  pname = "libfoo";
++  version = "1.2.3";
+   ...
+   buildInputs = [libbar perl ncurses];
+ }
+@@ -45,7 +47,8 @@ Often it is necessary to override or modify some aspect of the build. To make th
+ 
+ ```nix
+ stdenv.mkDerivation {
+-  name = "fnord-4.5";
++  pname = "fnord";
++  version = "4.5";
+   ...
+   buildPhase = ''
+     gcc foo.c -o foo
+@@ -65,7 +68,8 @@ While the standard environment provides a generic builder, you can still supply
+ 
+ ```nix
+ stdenv.mkDerivation {
+-  name = "libfoo-1.2.3";
++  pname = "libfoo";
++  version = "1.2.3";
+   ...
+   builder = ./builder.sh;
+ }
