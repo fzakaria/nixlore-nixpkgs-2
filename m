@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_gnome.gucharmap:_15.0.2_=E2=86=92_15.0.3?=
-Date: Sat, 15 Apr 2023 09:01:42 +0000
-Message-ID: <226244.patch.2d219d5cfcd4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_gnome.pomodoro:_0.22.0_=E2=86=92_0.23.1?=
+Date: Sat, 15 Apr 2023 09:01:43 +0000
+Message-ID: <226244.patch.da27ace74efe@nixpkgs.nixlore.dev>
 In-Reply-To: <226244@nixpkgs.nixlore.dev>
 References: <226244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226244/commits/2d219d5cfcd4844913e587162fa96653c53267b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226244/commits/da27ace74efef3dba65acbde9fe13b6cb96aa8fc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gucharmap/-/compare/15.0.2...15.0.3
+https://github.com/gnome-pomodoro/gnome-pomodoro/compare/0.22.0...0.23.1
 ---
- pkgs/desktops/gnome/core/gucharmap/default.nix | 4 ++--
+ pkgs/desktops/gnome/misc/pomodoro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
-index ec07f89ebc55..778d74d4160c 100644
---- a/pkgs/desktops/gnome/core/gucharmap/default.nix
-+++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
-@@ -45,7 +45,7 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "gucharmap";
--  version = "15.0.2";
-+  version = "15.0.3";
+diff --git a/pkgs/desktops/gnome/misc/pomodoro/default.nix b/pkgs/desktops/gnome/misc/pomodoro/default.nix
+index 97340d2a3fff..4474c3c6a682 100644
+--- a/pkgs/desktops/gnome/misc/pomodoro/default.nix
++++ b/pkgs/desktops/gnome/misc/pomodoro/default.nix
+@@ -24,13 +24,13 @@
  
-   outputs = [ "out" "lib" "dev" "devdoc" ];
+ stdenv.mkDerivation rec {
+   pname = "gnome-pomodoro";
+-  version = "0.22.0";
++  version = "0.23.1";
  
-@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "gucharmap";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
      rev = version;
--    sha256 = "sha256-QoHLMq3U/BvpCFKttxLo0qs2xmZ/pCqPjsgq/MMWNbo=";
-+    sha256 = "sha256-Rdi48IJdiZy8Dt8hQCkQW2VFWBX1P2CtPPfowCcAEq0=";
+-    hash = "sha256-VsrguYU1rfYWse7FuA4uYASfqET0Q3RBeU7i+HOWFBw=";
++    hash = "sha256-0ZUTRrth5AfzI1E4JsuchbYeFwAbl9/XGBSYQ+AnNvM=";
    };
  
-   strictDeps = true;
+   patches = [
