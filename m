@@ -1,17 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.11.7 -> 0.11.8
-Date: Sat, 15 Apr 2023 11:15:58 +0000
-Message-ID: <225739.r1386435388@nixpkgs.nixlore.dev>
-In-Reply-To: <225739@nixpkgs.nixlore.dev>
-References: <225739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdc: fix build
+Date: Sat, 15 Apr 2023 11:34:11 +0000
+Message-ID: <226051.r1386437982@nixpkgs.nixlore.dev>
+In-Reply-To: <226051@nixpkgs.nixlore.dev>
+References: <226051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225739#pullrequestreview-1386435388
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226051#pullrequestreview-1386437982
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Thanks!
+
+Result of `nixpkgs-review pr 226051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rdc
+- rdc.doc
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
