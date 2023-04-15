@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] image_optim: add oxipng, fix optional workers
-Date: Tue, 11 Apr 2023 22:59:53 +0000
-Message-ID: <178368.merged.1681253993@nixpkgs.nixlore.dev>
-In-Reply-To: <178368@nixpkgs.nixlore.dev>
-References: <178368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: disable response files for ccache
+Date: Sat, 15 Apr 2023 10:29:26 +0000
+Message-ID: <178280.r1386429927@nixpkgs.nixlore.dev>
+In-Reply-To: <178280@nixpkgs.nixlore.dev>
+References: <178280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178280#pullrequestreview-1386429927
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c5a6e58343f3f52b1e8ca92082a9700ebe04e1f.
+Approved.
+
+Diff LGTM and this fixes the issue.
+
+I'm inclined to merge this.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
