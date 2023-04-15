@@ -1,42 +1,41 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluffychat: fix missing version number on package search
-Date: Sat, 15 Apr 2023 12:12:39 +0000
-Message-ID: <226272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "fluffychat: fix version number on package search"
+Date: Sat, 15 Apr 2023 12:12:40 +0000
+Message-ID: <226272.patch.fbe34c113c12@nixpkgs.nixlore.dev>
+In-Reply-To: <226272@nixpkgs.nixlore.dev>
+References: <226272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226272/commits/fbe34c113c12b180d318711588c7ddf988c43f79
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Partly related to: #225286
-See: https://github.com/NixOS/nixpkgs/pull/225286#discussion_r1164489620
-
-@SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 2741fe2ac110e33b9fd1b7713998a4dfe5dbae22.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226272
-base-commit: 280b1cdc1ea37bb477be1dada5d753f0246759a8
+ .../networking/instant-messengers/fluffychat/default.nix     | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+index 7064a32365e1..28ffece57a40 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+@@ -13,14 +13,15 @@
+ }:
+ 
+ let
++  version = "1.10.0";
+   # map of nix platform -> expected url platform
+   platformMap = {
+     x86_64-linux = "linux-x86";
+     aarch64-linux = "linux-arm64";
+   };
+ in
+-stdenv.mkDerivation rec {
+-  version = "1.10.0";
++stdenv.mkDerivation {
++  inherit version;
+   name = "fluffychat";
+ 
+   src = fetchzip {
