@@ -1,39 +1,67 @@
-From: "mrityunjaygr8" <mrityunjaygr8@users.noreply.github.com>
+From: "Mrityunjay Saxena" <mrityunjaysaxena1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlboiler: init at 4.14.2
-Date: Sat, 15 Apr 2023 11:40:37 +0000
-Message-ID: <226268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlboiler: init at 4.14.2
+Date: Sat, 15 Apr 2023 11:40:38 +0000
+Message-ID: <226268.patch.cce7ae91050c@nixpkgs.nixlore.dev>
+In-Reply-To: <226268@nixpkgs.nixlore.dev>
+References: <226268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226268/commits/cce7ae91050ceaad9b8e02762920f1f05b457080
 X-GitHub-Login: mrityunjaygr8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[sqlboiler](https://github.com/volatiletech/sqlboiler): Generate a Go ORM tailored to your database schema.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226268
-base-commit: 85b081528b937df4bfcaee80c3541b58f397df8b
+ pkgs/development/tools/sqlboiler/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/sqlboiler/default.nix
+
+diff --git a/pkgs/development/tools/sqlboiler/default.nix b/pkgs/development/tools/sqlboiler/default.nix
+new file mode 100644
+index 000000000000..491700ab3764
+--- /dev/null
++++ b/pkgs/development/tools/sqlboiler/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "sqlboiler";
++  version = "4.14.2";
++
++  src = fetchFromGitHub {
++    owner = "volatiletech";
++    repo = "sqlboiler";
++    rev = "v${version}";
++    sha256 = "sha256-d3SML1cm+daYU5dEuwSXSsKwsJHxGuOEbwCvYfsMcFI=";
++  };
++
++  vendorSha256 = "sha256-/z5l+tgQuYBZ0A99A8CoTuqTSfnM52R43ppFrooRgOM=";
++
++  tags = [ "mysql" "go" "golang" "postgres" "orm" "database" "postgresql" "mssql" "sqlite3" "sqlboiler" ];
++
++  doCheck = false;
++
++
++  meta = with lib; {
++    homepage = "https://github.com/volatiletech/sqlboiler";
++    description = "Generate a Go ORM tailored to your database schema.";
++    maintainers = with maintainers; [ mrityunjaygr8 ];
++    license = licenses.bsd3;
++    mainProgram = "sqlboiler";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 261872100c73..1499e715cfa7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12289,6 +12289,8 @@ with pkgs;
+ 
+   spoof-mac = python3Packages.callPackage ../tools/networking/spoof-mac { };
+ 
++  sqlboiler = callPackage ../development/tools/sqlboiler { };
++
+   ssh-askpass-fullscreen = callPackage ../tools/networking/ssh-askpass-fullscreen { };
+ 
+   sshguard = callPackage ../tools/security/sshguard { };
