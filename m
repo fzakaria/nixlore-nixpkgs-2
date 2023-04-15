@@ -1,23 +1,38 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
-Date: Sat, 15 Apr 2023 17:30:13 +0000
-Message-ID: <226300.c1509901137@nixpkgs.nixlore.dev>
-In-Reply-To: <226300@nixpkgs.nixlore.dev>
-References: <226300@nixpkgs.nixlore.dev>
+Subject: qt6.qtbase depends on Python3
+Date: Sat, 15 Apr 2023 17:35:27 +0000
+Message-ID: <226312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#issuecomment-1509901137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226312
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good to me:
+### Describe the bug
+
+A dependency we'll all be better of without:
 
 ```
-gr-osmosdr 0.2.0.0 (0.2.0) gnuradio 3.10.6.0
-built-in source types: file rtl rtl_tcp uhd hackrf bladerf rfspace airspy soapy redpitaya
-gr-osmosdr 0.2.0.0 (0.2.0) gnuradio 3.10.6.0
+$ nix why-depends --all --precise .\#qt6.qtbase .\#python3
+/nix/store/d8g1cqiy0v21kshgjdgrydjzkwmigplg-qtbase-6.4.3
+└───libexec/qt-testrunner.py: …#!/nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10/bin/python3.# C…
+    mkspecs/features/uikit/devices.py: …#!/nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10/bin/python3.# C…
+    → /nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10
 ```
 
-Marking PR as ready for review, though we definitely need to think about the idea of propagating the buildInputs that are common in all packages built by `gnuradio.mkDerivation`.
+### Expected behavior
+
+No python3 dependency.
+
+### Notify maintainers
+
+@milahu @nickcao @LunNova
+
+### Ideas
+
+Put these files in `$dev` output? Add a `$bin` output, like `qt5.qtbase`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226312
