@@ -1,40 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_gnome.aisleriot:_3.22.27_=E2=86=92_3.22.28?=
-Date: Sat, 15 Apr 2023 09:01:41 +0000
-Message-ID: <226244.patch.6492ae6d1474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_gnome.gucharmap:_15.0.2_=E2=86=92_15.0.3?=
+Date: Sat, 15 Apr 2023 09:01:42 +0000
+Message-ID: <226244.patch.2d219d5cfcd4@nixpkgs.nixlore.dev>
 In-Reply-To: <226244@nixpkgs.nixlore.dev>
 References: <226244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226244/commits/6492ae6d1474921f1d749bfd3145df1972cacc16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226244/commits/2d219d5cfcd4844913e587162fa96653c53267b5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.27...3.22.28
+https://gitlab.gnome.org/GNOME/gucharmap/-/compare/15.0.2...15.0.3
 ---
- pkgs/desktops/gnome/games/aisleriot/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gucharmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
-index 77ca7ca8586b..0dcb7f9f0476 100644
---- a/pkgs/desktops/gnome/games/aisleriot/default.nix
-+++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
+index ec07f89ebc55..778d74d4160c 100644
+--- a/pkgs/desktops/gnome/core/gucharmap/default.nix
++++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
+@@ -45,7 +45,7 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "gucharmap";
+-  version = "15.0.2";
++  version = "15.0.3";
  
- stdenv.mkDerivation rec {
-   pname = "aisleriot";
--  version = "3.22.27";
-+  version = "3.22.28";
+   outputs = [ "out" "lib" "dev" "devdoc" ];
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
+@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
      owner = "GNOME";
-     repo = "aisleriot";
+     repo = "gucharmap";
      rev = version;
--    sha256 = "sha256-XvYQ1JWMBWVZF5u3VL1zPADgMDMN/1FNuwZ4vaOeo7Y=";
-+    sha256 = "sha256-/yxItJu8He6Zx7hDK5VaApqm9FJ6uK8KHIDj4adwb2Q=";
+-    sha256 = "sha256-QoHLMq3U/BvpCFKttxLo0qs2xmZ/pCqPjsgq/MMWNbo=";
++    sha256 = "sha256-Rdi48IJdiZy8Dt8hQCkQW2VFWBX1P2CtPPfowCcAEq0=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
