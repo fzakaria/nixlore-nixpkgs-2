@@ -1,17 +1,17 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cardinal: Cannot save or export patch
-Date: Fri, 14 Apr 2023 15:21:15 +0000
-Message-ID: <209754.c1508782740@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 02:09:02 +0000
+Message-ID: <209754.c1509468075@nixpkgs.nixlore.dev>
 In-Reply-To: <209754@nixpkgs.nixlore.dev>
 References: <209754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754#issuecomment-1508782740
-X-GitHub-Login: ThibaultLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754#issuecomment-1509468075
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have to enable the `xdg.portal` config option, which I do not consider obvious. I don't have a good suggestion on how to solve this, but an uneducated user such as my past self still has absolutely no clue on what is going wrong.
-
-I'm okay with moving that to a different issue, but I'm reluctant to close this one while that's still unsolved.
+Agreed, I was also flabbergasted.
+Would be great to have saving and pipewire just work, or at least to have a  message pop up, but I don't know how.
+I guess we could mention the workarounds in the manual somewhere, but I wouldn't go looking there myself TBH, so it might be just cruft.
