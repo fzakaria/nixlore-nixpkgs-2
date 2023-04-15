@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tmp: move /tmp options under boot.tmp
-Date: Wed, 12 Apr 2023 19:37:47 +0000
-Message-ID: <204534.merged.1681328267@nixpkgs.nixlore.dev>
-In-Reply-To: <204534@nixpkgs.nixlore.dev>
-References: <204534@nixpkgs.nixlore.dev>
+Subject: Re: `openjdk17` FTBFS on WSL2 specifically
+Date: Sat, 15 Apr 2023 19:14:07 +0000
+Message-ID: <204152.closed.1681586047@nixpkgs.nixlore.dev>
+In-Reply-To: <204152@nixpkgs.nixlore.dev>
+References: <204152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204534
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204152
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603320b64f27d8ebd629639f85cec642e051bbd0.
+Closed.
