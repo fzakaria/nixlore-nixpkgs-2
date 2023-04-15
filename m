@@ -1,19 +1,45 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: 1.0.0 -> 1.1.0
-Date: Sat, 15 Apr 2023 21:25:00 +0000
-Message-ID: <226265.rc1167639526@nixpkgs.nixlore.dev>
-In-Reply-To: <226265.patch.87cbf1b7573d@nixpkgs.nixlore.dev>
-References: <226265@nixpkgs.nixlore.dev> <226265.patch.87cbf1b7573d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] minio: add patches for CVE-2023-28432 & CVE-2023-28434
+Date: Sat, 15 Apr 2023 21:27:01 +0000
+Message-ID: <226354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226265#discussion_r1167639526
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226354
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -72,13 +72,6 @@ python3.pkgs.buildPythonApplication rec {
->          "docs/yaml/objects/dep.yaml"
+###### Description of changes
 
-While touching Meson, we might also want to drop this patch since it is unmerged and adds a new feature to Meson, which might be confusing. The [issue this was added for](https://github.com/NixOS/nixpkgs/pull/171069#issuecomment-1209504841) was fixed in Bubblewrap: https://github.com/containers/bubblewrap/commit/d8b4221d540116cf927ecc44018cd6d2f2d0dd01
+https://nvd.nist.gov/vuln/detail/CVE-2023-28434
+https://nvd.nist.gov/vuln/detail/CVE-2023-28432
+
+Quite straightforward patches here.
+
+Haven't included patch for CVE-2023-28433 as it is windows only.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226354
+base-commit: e562ff1a5b373d4396fe70f73056f3813b0a9bbd
