@@ -1,10 +1,12 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "Elias Naur" <mail@eliasnaur.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
-Date: Sat, 15 Apr 2023 14:09:46 +0000
-Message-ID: <226290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
+Date: Sat, 15 Apr 2023 14:09:47 +0000
+Message-ID: <226290.patch.b9aabd8c008e@nixpkgs.nixlore.dev>
+In-Reply-To: <226290@nixpkgs.nixlore.dev>
+References: <226290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290/commits/b9aabd8c008ed9c2828fa65dc1e305e8ec565caf
 X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,28 +20,26 @@ This change replaces the single configure flag with a flag for
 each of build, host, target.
 
 Idea by @trofi.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226290
-base-commit: 2859a566944901987801fc84cb174aea04d06306
+ pkgs/development/compilers/gcc/common/pre-configure.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index e3b38eb74e95..ac072f7e3d42 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -77,8 +77,12 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+ #  - If GCC allowed implicit declaration of symbols, it would not fail during
+ #    compilation even if the configure scripts did not check header presence.
+ #
+-+ lib.optionalString (hostPlatform.isDarwin) ''
+-  export ac_cv_func_aligned_alloc=no
+++ lib.optionalString (buildPlatform.isDarwin) ''
++    export build_configargs=ac_cv_func_aligned_alloc=no
++'' + lib.optionalString (hostPlatform.isDarwin) ''
++    export host_configargs=ac_cv_func_aligned_alloc=no
++'' + lib.optionalString (targetPlatform.isDarwin) ''
++    export target_configargs=ac_cv_func_aligned_alloc=no
+ ''
+ 
+ # In order to properly install libgccjit on macOS Catalina, strip(1)
