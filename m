@@ -1,29 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: 1.0.0 -> 1.1.0
-Date: Sat, 15 Apr 2023 12:29:12 +0000
-Message-ID: <226265.c1509763413@nixpkgs.nixlore.dev>
-In-Reply-To: <226265@nixpkgs.nixlore.dev>
-References: <226265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfxreconstruct: 0.9.18 -> 0.9.19
+Date: Sat, 15 Apr 2023 12:31:05 +0000
+Message-ID: <226275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226265#issuecomment-1509763413
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226275
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also tested a full system cross compile:
+###### Description of changes
 
-```nix
-with import ./. { crossSystem = "aarch64-linux"; };
-(nixos {
-  fileSystems."/" = {
-    device = "/dev/sda";
-  };
+Wrap the capture app so that it works from nix-shell, without installing gfxreconstruct (the layer needs to be available to Vulkan).
 
-  # GRUB has never cross compiled
-  boot.loader.systemd-boot.enable = true;
-}).toplevel
-```
+Diff: https://github.com/LunarG/gfxreconstruct/compare/v0.9.18...v0.9.19
 
-And a fairly complex static build, `pkgsStatic.connmanMinimal`.
+Changelog: https://github.com/LunarG/gfxreconstruct/releases/tag/v0.9.19
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226275
+base-commit: 280b1cdc1ea37bb477be1dada5d753f0246759a8
