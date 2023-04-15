@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataexplorer: 3.7.4 -> 3.7.6
-Date: Sat, 15 Apr 2023 03:30:56 +0000
-Message-ID: <226208.merged.1681529456@nixpkgs.nixlore.dev>
-In-Reply-To: <226208@nixpkgs.nixlore.dev>
-References: <226208@nixpkgs.nixlore.dev>
+Subject: Re: .NET workloads fail to install
+Date: Sat, 15 Apr 2023 03:56:30 +0000
+Message-ID: <226107.c1509490942@nixpkgs.nixlore.dev>
+In-Reply-To: <226107@nixpkgs.nixlore.dev>
+References: <226107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226107#issuecomment-1509490942
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e21b34a9d0916a764e0dc3dc853ba953aa5cbb.
+@mdarocha thanks!
+
+@Smaug123 it looks like you had more success with dotnet workloads in https://github.com/Smaug123/nix-maui. Would you be interested in upstreaming your work to nixpkgs?
