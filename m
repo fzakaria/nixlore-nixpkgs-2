@@ -1,15 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/34] Merge branch 'comp' into django-bower
-Date: Sat, 15 Apr 2023 20:48:59 +0000
-Message-ID: <226345.patch.1739a6e7a349@nixpkgs.nixlore.dev>
-In-Reply-To: <226345@nixpkgs.nixlore.dev>
-References: <226345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pooch: add optional-dependencies
+Date: Sat, 15 Apr 2023 20:49:46 +0000
+Message-ID: <226259.merged.1681591786@nixpkgs.nixlore.dev>
+In-Reply-To: <226259@nixpkgs.nixlore.dev>
+References: <226259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226345/commits/1739a6e7a3491d852ba934af0c7943dfae816e12
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1739a6e7a3491d852ba934af0c7943dfae816e12 is a merge and has no patch of its own.]
+Merged into master as 0e9ef045b5d5fb693eac4ee8cdd3a11d5e3edc54.
