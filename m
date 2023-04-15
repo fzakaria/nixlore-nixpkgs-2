@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sat, 15 Apr 2023 04:17:45 +0000
-Message-ID: <226218.rc1167370854@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stargazer: init at 1.0.5
+Date: Sat, 15 Apr 2023 04:22:17 +0000
+Message-ID: <226221.rc1167371244@nixpkgs.nixlore.dev>
+In-Reply-To: <226221.rc1167370433@nixpkgs.nixlore.dev>
+References: <226221@nixpkgs.nixlore.dev> <226221.rc1167370433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167370854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226221#discussion_r1167371244
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -1,14 +1,82 @@
+> diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  scim = false;
-> +  */
-> +}
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  # Used to add a list to a list if a list contains a string
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A fast and easy to use Gemini server";
+> +    homepage = "https://sr.ht/~zethra/stargazer/";
+> +    license = licenses.agpl3Plus;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ gaykitty ];
 
-This description looks like a tongue twister, Eminem style.
+Does it have a changelog page?
