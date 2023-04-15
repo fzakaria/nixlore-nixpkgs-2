@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: radicle-cli-0.6.1
-Date: Sat, 15 Apr 2023 17:53:45 +0000
-Message-ID: <226183.closed.1681581225@nixpkgs.nixlore.dev>
-In-Reply-To: <226183@nixpkgs.nixlore.dev>
-References: <226183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GNOME updates
+Date: Sat, 15 Apr 2023 17:55:18 +0000
+Message-ID: <226244.merged.1681581318@nixpkgs.nixlore.dev>
+In-Reply-To: <226244@nixpkgs.nixlore.dev>
+References: <226244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226183
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226244
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a54b28e7abc11f6e68b10dbdae3b561efbdcd0cc.
