@@ -1,47 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: 1.1.1 -> 2.0.0
-Date: Sat, 15 Apr 2023 22:42:52 +0000
-Message-ID: <226364.patch.64040348b93a@nixpkgs.nixlore.dev>
-In-Reply-To: <226364@nixpkgs.nixlore.dev>
-References: <226364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: only disable aligned_alloc for darwin build/host/target platforms
+Date: Sat, 15 Apr 2023 22:44:28 +0000
+Message-ID: <226290.rc1167645961@nixpkgs.nixlore.dev>
+In-Reply-To: <226290.rc1167562241@nixpkgs.nixlore.dev>
+References: <226290@nixpkgs.nixlore.dev> <226290.rc1167562241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226364/commits/64040348b93a82f09c46886ffce3e325a6a1d006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226290#discussion_r1167645961
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lunaryorn/mdcat/compare/mdcat-1.1.1...mdcat-2.0.0
----
- pkgs/tools/text/mdcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+> @@ -77,7 +77,14 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+> [...]
+> +# NOTE 2023/4/15: Unfortunately, making this fix depend on hostPlatform
+> +# makes binaries cross-compiled from Darwin to Linux different from binaries
+> +# built on Linux, cross-compiled or not. Additionally, newer macOS versions
+> +# include aligned_alloc in the standard library headers.
+> +# Depend on targetPlatform instead, keeping non-cross gcc compatible with macOS
+> +# 10.12. Cross-compiling gcc output the same binaries as Linux gcc but
+> +# require macOS 10.15.
+> ++ lib.optionalString (targetPlatform.isDarwin) ''
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index db257178d7e4..4cea2add0259 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -12,20 +12,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "1.1.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "lunaryorn";
-     repo = "mdcat";
-     rev = "mdcat-${version}";
--    sha256 = "sha256-E/ISQn+uTcay9JSZ1wVbb9WLv3BHV65CvbGSj99bqCs=";
-+    sha256 = "sha256-N5/Fr1LgTOgaV6AEBuL7K+Q/zuioU4NpmOqxUAYXgn4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isDarwin Security;
- 
--  cargoSha256 = "sha256-ym1xVnUw4DymPusSXSUG8+StOe8dmbJjoQJLgjBfP1c=";
-+  cargoSha256 = "sha256-HBWudlY7HkyBz6bpKxkih4KNcC+OrTUKWAnJjb8IXF0=";
- 
-   nativeCheckInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.
+But I want to have darwin building for linux result in the same binaries as when linux builds for linux. That is, I want the `aligned_alloc` reference in the binaries because that's what linux building for linux have.
+
+Do you know of a way to achieve that, without breaking darwin?
