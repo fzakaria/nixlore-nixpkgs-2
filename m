@@ -1,40 +1,109 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wike: 1.7.1 -> 2.0.1
-Date: Sat, 15 Apr 2023 06:53:48 +0000
-Message-ID: <226234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wike: 1.7.1 -> 2.0.1
+Date: Sat, 15 Apr 2023 06:53:49 +0000
+Message-ID: <226234.patch.bfc307189f15@nixpkgs.nixlore.dev>
+In-Reply-To: <226234@nixpkgs.nixlore.dev>
+References: <226234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226234/commits/bfc307189f15407b78f0034251c74cb109804eb3
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/hugolabe/Wike
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226234
-base-commit: 9938cdd812fda47042f17c02785281ef6d75ae9c
+ pkgs/applications/misc/wike/default.nix | 47 ++++++++++++++++---------
+ 1 file changed, 31 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/misc/wike/default.nix b/pkgs/applications/misc/wike/default.nix
+index 00cd8dcf0518..e2dafd1ed921 100644
+--- a/pkgs/applications/misc/wike/default.nix
++++ b/pkgs/applications/misc/wike/default.nix
+@@ -1,23 +1,31 @@
+-{ lib, stdenv, fetchFromGitHub
+-, meson, pkg-config, ninja
++{ lib
++, fetchFromGitHub
+ , python3
+-, glib, appstream-glib , desktop-file-utils
+-, gobject-introspection, gtk3
+-, wrapGAppsHook
+-, libhandy, webkitgtk, glib-networking
+-, gnome, dconf
++, meson
++, ninja
++, pkg-config
++, appstream-glib
++, desktop-file-utils
++, gobject-introspection
++, wrapGAppsHook4
++, glib
++, gtk4
++, librsvg
++, libadwaita
++, glib-networking
++, webkitgtk_6_0
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "wike";
+-  version = "1.7.1";
++  version = "2.0.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hugolabe";
+     repo = "Wike";
+     rev = version;
+-    sha256 = "sha256-QLhfzGRrc2En0Hu+UdtPM572PdtXqOFL0W3LoAki4jI=";
++    hash = "sha256-R8Zg/2tr9MrmtTdbvqD+Ra8+MEBJdgMqC3ptx1VgkeA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,17 +35,16 @@ python3.pkgs.buildPythonApplication rec {
+     appstream-glib
+     desktop-file-utils
+     gobject-introspection
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     glib
+-    gtk3
+-    libhandy
+-    webkitgtk
++    gtk4
++    librsvg
++    libadwaita
+     glib-networking
+-    gnome.adwaita-icon-theme
+-    dconf
++    webkitgtk_6_0
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -47,13 +54,21 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   postPatch = ''
+     patchShebangs build-aux/meson/postinstall.py
++    substituteInPlace build-aux/meson/postinstall.py \
++      --replace gtk-update-icon-cache gtk4-update-icon-cache
++  '';
++
++  # prevent double wrapping
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+   meta = with lib; {
+     description = "Wikipedia Reader for the GNOME Desktop";
+     homepage = "https://github.com/hugolabe/Wike";
+     license = licenses.gpl3Plus;
+-    platforms = webkitgtk.meta.platforms;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ samalws ];
+   };
+ }
