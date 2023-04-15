@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tehmatt" <tehmatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-drivers: Brother HL-L3230CDW driver version 1.0.2-0
-Date: Fri, 14 Apr 2023 22:55:19 +0000
-Message-ID: <222837.rc1167322231@nixpkgs.nixlore.dev>
-In-Reply-To: <222837.patch.90e2c6f57031@nixpkgs.nixlore.dev>
-References: <222837@nixpkgs.nixlore.dev> <222837.patch.90e2c6f57031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] functiontrace: init at 0.3.7
+Date: Sat, 15 Apr 2023 04:27:32 +0000
+Message-ID: <222970.c1509498066@nixpkgs.nixlore.dev>
+In-Reply-To: <222970@nixpkgs.nixlore.dev>
+References: <222970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222837#discussion_r1167322231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222970#issuecomment-1509498066
+X-GitHub-Login: tehmatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/hll3230cdw/default.nix b/pkgs/misc/cups/drivers/hll3230cdw/default.nix
-> @@ -0,0 +1,81 @@
-> +{ stdenv, lib, fetchurl, perl, gnused, dpkg, makeWrapper, autoPatchelfHook, libredirect }:
-> +
-> +stdenv.mkDerivation rec {
-> +
+Thanks, I didn't realize you'd added this.  I do think it should behave a bit differently, so I want to figure out how to get a follow up PR in.
 
-```suggestion
-```
+Maybe adding `functiontrace-server` to the path is sufficient?  It certainly works for the standard `functiontrace foo.py` invocations, and maybe `propagatedBuildInputs` is fine for `import functiontrace` support?
+
+I updated #224570 to do that, but I'm not sure how to test the second piece.
