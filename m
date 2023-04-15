@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tensorflow: 2.11.0 -> 2.11.1
-Date: Sat, 15 Apr 2023 09:50:15 +0000
-Message-ID: <224846.closed.1681552215@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 11:59:36 +0000
+Message-ID: <224846.c1509747707@nixpkgs.nixlore.dev>
 In-Reply-To: <224846@nixpkgs.nixlore.dev>
 References: <224846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224846
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224846#issuecomment-1509747707
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That one only updates the -bin?
