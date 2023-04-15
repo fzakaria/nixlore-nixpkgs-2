@@ -1,40 +1,105 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
-Date: Sat, 15 Apr 2023 15:10:55 +0000
-Message-ID: <226297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.27.1 -> 0.28.1
+Date: Sat, 15 Apr 2023 15:10:56 +0000
+Message-ID: <226297.patch.eebc4d88645b@nixpkgs.nixlore.dev>
+In-Reply-To: <226297@nixpkgs.nixlore.dev>
+References: <226297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297/commits/eebc4d88645bf2311500c756105ac0002a1966d3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/kovidgoyal/kitty/blob/v0.28.0/docs/changelog.rst#0280-2023-04-15
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226297
-base-commit: 22dbd72d6596ff921a57d9028f275ff4c570a9bf
+ .../terminal-emulators/kitty/default.nix      | 40 ++++++++-----------
+ 1 file changed, 17 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index 07980f8375aa..e693e51c9360 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -23,21 +23,22 @@
+ , nixosTests
+ , go
+ , buildGoModule
++, nix-update-script
+ }:
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.27.1";
++  version = "0.28.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/K/5T15kULTQP1FCLnyrKfhlQjIStayutaxLjmHjHes=";
++    hash = "sha256-pAo+bT10rdQOf9j3imKWCCMFGm8KntUeTQUrEE1wYZc=";
+   };
+-  vendorHash = "sha256-JLPPNOsoq+ErLhELsX3z3YehYfgp7OGXEXlP3IVcM5k=";
++  vendorHash = "sha256-vq19exqsEtXhN20mgC5GCpYGm8s9AC6nlfCfG1lUiI8=";
+ 
+   buildInputs = [
+     harfbuzz
+@@ -99,16 +100,16 @@ buildPythonApplication rec {
+   CGO_ENABLED = 0;
+   GOFLAGS = "-trimpath";
+ 
+-  configurePhase = let
+-    goModules = (buildGoModule {
+-      pname = "kitty-go-modules";
+-      inherit src vendorHash version;
+-    }).go-modules;
+-  in ''
++  go-modules = (buildGoModule {
++    pname = "kitty-go-modules";
++    inherit src vendorHash version;
++  }).go-modules;
++
++  configurePhase = ''
+     export GOCACHE=$TMPDIR/go-cache
+     export GOPATH="$TMPDIR/go"
+     export GOPROXY=off
+-    cp -r --reflink=auto ${goModules} vendor
++    cp -r --reflink=auto ${go-modules} vendor
+   '';
+ 
+   buildPhase = let
+@@ -161,6 +162,8 @@ buildPythonApplication rec {
+       --replace test_ssh_connection_data dont_test_ssh_connection_data
+     substituteInPlace kitty_tests/fonts.py \
+       --replace 'class Rendering(BaseTest)' 'class Rendering'
++    # theme collection test starts an http server
++    rm tools/themes/collection_test.go
+   '';
+ 
+   checkPhase = ''
+@@ -216,19 +219,10 @@ buildPythonApplication rec {
+     runHook postInstall
+   '';
+ 
+-  # Patch shebangs that Nix can't automatically patch
+-  preFixup =
+-    let
+-      pathComponent = if stdenv.isDarwin then "Applications/kitty.app/Contents/Resources" else "lib";
+-    in
+-    ''
+-      substituteInPlace $out/${pathComponent}/kitty/shell-integration/ssh/askpass.py \
+-        --replace '/usr/bin/env -S ' $out/bin/
+-      substituteInPlace $shell_integration/ssh/askpass.py \
+-        --replace '/usr/bin/env -S ' $out/bin/
+-    '';
+-
+-  passthru.tests.test = nixosTests.terminal-emulators.kitty;
++  passthru = {
++    updateScript = nix-update-script {};
++    tests.test = nixosTests.terminal-emulators.kitty;
++  };
+ 
+   meta = with lib; {
+     homepage = "https://github.com/kovidgoyal/kitty";
