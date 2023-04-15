@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
-Date: Sat, 15 Apr 2023 13:16:00 +0000
-Message-ID: <226230.c1509821371@nixpkgs.nixlore.dev>
-In-Reply-To: <226230@nixpkgs.nixlore.dev>
-References: <226230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isoimagewriter: 0.9.1 -> 0.9.2
+Date: Sat, 15 Apr 2023 13:17:35 +0000
+Message-ID: <226261.merged.1681564655@nixpkgs.nixlore.dev>
+In-Reply-To: <226261@nixpkgs.nixlore.dev>
+References: <226261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#issuecomment-1509821371
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226261
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve had a moment to test it. 6.1 boots fine as an overlay (but zfs-kmod is still on 2.1.9 why? How do I overlay this too??)
+Merged into master as ab82a89414ddc48f9eda40bcd9bfd600b1546bae.
