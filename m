@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: fix a test by upstream patch, instead of skipping it
-Date: Sat, 15 Apr 2023 13:27:15 +0000
-Message-ID: <226277.c1509824543@nixpkgs.nixlore.dev>
-In-Reply-To: <226277@nixpkgs.nixlore.dev>
-References: <226277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: explicitly specify build platform to avoid WSL autodetection shenanigans
+Date: Sat, 15 Apr 2023 13:29:38 +0000
+Message-ID: <226242.rc1167543172@nixpkgs.nixlore.dev>
+In-Reply-To: <226242.rc1167486917@nixpkgs.nixlore.dev>
+References: <226242@nixpkgs.nixlore.dev> <226242.rc1167486917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226277#issuecomment-1509824543
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226242#discussion_r1167543172
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build grafana
+> diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+> @@ -74,6 +74,10 @@ let
+>        "--with-zlib=system"
+>        "--with-lcms=system"
+>        "--with-stdc++lib=dynamic"
+> +
+> +      # JDK's build-system attempts to specifically detect
+> +      # and special-case WSL1, and we don't want it to do that
+> +      "--build=${stdenv.buildPlatform.config}"
+
+That seems to work, thanks, applied
