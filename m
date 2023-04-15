@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fribidi: move headers out to "dev" output
-Date: Sat, 15 Apr 2023 17:29:03 +0000
-Message-ID: <226311.patch.d56125cfba7f@nixpkgs.nixlore.dev>
-In-Reply-To: <226311@nixpkgs.nixlore.dev>
-References: <226311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.parsy: 1.4.0 -> 2.1
+Date: Sat, 15 Apr 2023 17:29:36 +0000
+Message-ID: <226254.c1509901013@nixpkgs.nixlore.dev>
+In-Reply-To: <226254@nixpkgs.nixlore.dev>
+References: <226254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226311/commits/d56125cfba7f9992a12c85820e35e58c875f495f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226254#issuecomment-1509901013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fribidi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 25600c9f6eb8..0c8c4c23be5a 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   pname = "fribidi";
-   version = "1.0.12";
- 
--  outputs = [ "out" "devdoc" ];
-+  outputs = [ "out" "dev" "devdoc" ];
- 
-   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
-   src = fetchurl {
+Depends on #226252
