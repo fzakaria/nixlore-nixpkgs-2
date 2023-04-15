@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mkShell: set preferLocalBuild by default
-Date: Sat, 15 Apr 2023 18:30:29 +0000
-Message-ID: <226282.merged.1681583429@nixpkgs.nixlore.dev>
-In-Reply-To: <226282@nixpkgs.nixlore.dev>
-References: <226282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.deezer-python: 5.8.1 -> 5.9.0
+Date: Sat, 15 Apr 2023 18:48:05 +0000
+Message-ID: <226322.c1509925854@nixpkgs.nixlore.dev>
+In-Reply-To: <226322@nixpkgs.nixlore.dev>
+References: <226322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226282
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226322#issuecomment-1509925854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b21e3d018dcf8c777f2eb5c4554fdfcd01f294d5.
+Result of `nixpkgs-review pr 226322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.deezer-python
+- python310Packages.deezer-python.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
