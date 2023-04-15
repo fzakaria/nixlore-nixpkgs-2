@@ -1,42 +1,82 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydata-google-auth: init at 1.7.0
-Date: Sat, 15 Apr 2023 10:42:29 +0000
-Message-ID: <226255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydata-google-auth: init at 1.7.0
+Date: Sat, 15 Apr 2023 10:42:30 +0000
+Message-ID: <226255.patch.adfa13cadfba@nixpkgs.nixlore.dev>
+In-Reply-To: <226255@nixpkgs.nixlore.dev>
+References: <226255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226255/commits/adfa13cadfbad7d91d73375c1d35824999888e9b
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- python3Packages.pydata-google-auth: init at 1.7.0
-
-###### Description of changes
-
-Initialize the `pydata-google-auth` package at version 1.7.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226255
-base-commit: c351a1630d06b42d113a3799c9d1241c4832d8a8
+ .../pydata-google-auth/default.nix            | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydata-google-auth/default.nix
+
+diff --git a/pkgs/development/python-modules/pydata-google-auth/default.nix b/pkgs/development/python-modules/pydata-google-auth/default.nix
+new file mode 100644
+index 000000000000..1baeb8f0d9e6
+--- /dev/null
++++ b/pkgs/development/python-modules/pydata-google-auth/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, google-auth
++, google-auth-oauthlib
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "pydata-google-auth";
++  version = "1.7.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    repo = pname;
++    owner = "pydata";
++    rev = "refs/tags/${version}";
++    hash = "sha256-VJmu7VExWmXBa0cjgppyOgWDLDRMdhOoaOrZoi4WAxo=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    google-auth
++    google-auth-oauthlib
++  ];
++
++  # tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pydata_google_auth"
++  ];
++
++  meta = with lib; {
++    description = "Helpers for authenticating to Google APIs";
++    homepage = "https://github.com/pydata/pydata-google-auth";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 75c879008fb6..cde3e47912c5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8128,6 +8128,8 @@ self: super: with self; {
+ 
+   pydash = callPackage ../development/python-modules/pydash { };
+ 
++  pydata-google-auth = callPackage ../development/python-modules/pydata-google-auth { };
++
+   pydata-sphinx-theme = callPackage ../development/python-modules/pydata-sphinx-theme { };
+ 
+   pydbus = callPackage ../development/python-modules/pydbus { };
