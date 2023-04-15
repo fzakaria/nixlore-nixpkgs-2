@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
-Date: Sat, 15 Apr 2023 11:41:45 +0000
-Message-ID: <224248.rc1167481783@nixpkgs.nixlore.dev>
-In-Reply-To: <224248.patch.8c0bb7730ea7@nixpkgs.nixlore.dev>
-References: <224248@nixpkgs.nixlore.dev> <224248.patch.8c0bb7730ea7@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2023 12:38:23 +0000
+Message-ID: <224248.rc1167489866@nixpkgs.nixlore.dev>
+In-Reply-To: <224248.rc1167481783@nixpkgs.nixlore.dev>
+References: <224248@nixpkgs.nixlore.dev> <224248.rc1167481783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1167481783
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#discussion_r1167489866
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-j6gKRq+8b1NDwP1WcCaScfmwNxAl78CfK6pemROrRak=";
 > +  };
 
-If you fetchgit from sourceforge rather than using the tarballs, the debian directory is included and you could simply copy it.
+I suppose, although that one is a bit incomplete (it's not categorized as a LogicGame for example)
