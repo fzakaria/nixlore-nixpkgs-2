@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "codpengu" <codpengu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cross compilation fixes
-Date: Sat, 15 Apr 2023 17:50:30 +0000
-Message-ID: <225977.merged.1681581030@nixpkgs.nixlore.dev>
-In-Reply-To: <225977@nixpkgs.nixlore.dev>
-References: <225977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose-language-service: init at 0.1.3
+Date: Sat, 15 Apr 2023 17:56:59 +0000
+Message-ID: <225844.c1509915264@nixpkgs.nixlore.dev>
+In-Reply-To: <225844@nixpkgs.nixlore.dev>
+References: <225844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225977
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225844#issuecomment-1509915264
+X-GitHub-Login: codpengu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f13b89d6ab180525193f0e02952563f59ec344e1.
+> 
+
+Ah kk, sounds good then tyvm for the explanation
