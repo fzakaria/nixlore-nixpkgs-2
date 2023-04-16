@@ -1,39 +1,47 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apfsprogs: unstable-2022-10-15 -> unstable-2023-03-21
-Date: Sun, 16 Apr 2023 20:20:52 +0000
-Message-ID: <226527.patch.a837020120f5@nixpkgs.nixlore.dev>
-In-Reply-To: <226527@nixpkgs.nixlore.dev>
-References: <226527@nixpkgs.nixlore.dev>
+Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
+Date: Sun, 16 Apr 2023 20:21:46 +0000
+Message-ID: <226355.c1510477435@nixpkgs.nixlore.dev>
+In-Reply-To: <226355@nixpkgs.nixlore.dev>
+References: <226355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226527/commits/a837020120f58d3ef446a84014a34a7611274e33
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1510477435
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/apfsprogs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+GNOME Shell & Mutter. 
 
-diff --git a/pkgs/tools/filesystems/apfsprogs/default.nix b/pkgs/tools/filesystems/apfsprogs/default.nix
-index 75a0bd7da2ff..8ed9f3b2c046 100644
---- a/pkgs/tools/filesystems/apfsprogs/default.nix
-+++ b/pkgs/tools/filesystems/apfsprogs/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation {
-   pname = "apfsprogs";
--  version = "unstable-2022-10-15";
-+  version = "unstable-2023-03-21";
- 
-   src = fetchFromGitHub {
-     owner = "linux-apfs";
-     repo = "apfsprogs";
--    rev = "e3d5eec21da31107457f868f7f37c48c6809b7fa";
--    hash = "sha256-gxcsWLIs2+28SOLLeAP7iP6MaLE445CKTlD+gVE6V5g=";
-+    rev = "be41cc38194bd41a41750631577e6d8b31953103";
-+    hash = "sha256-9o8DKXyK5qIoVGVKMJxsinEkbJImyuDglf534kanzFE=";
-   };
- 
-   buildPhase = ''
+But if you could try to run gnome-session inside valgrind (using the following overlay) and provide the journal output that might be also helpful:
+
+```nix
+  nixpkgs.overlays = [
+    (final: prev:
+      let
+        valgrind = prev.valgrind.overrideAttrs (attrs: {
+          patches = attrs.patches ++ [
+            (prev.fetchurl {
+              url = "https://github.com/jtojnar/nixpkgs/raw/4fc9bb0d8cfad756eb929acd3be92a7019f8ef97/pkgs/development/tools/analysis/valgrind/Support-NIX_DEBUG_INFO_DIRS.patch";
+              hash = "sha256-kd7azMA00Kd+f8RWPYAS2bMEXB6xlhwL2yeTqDaAiQ8=";
+            })
+          ];
+        });
+      in {
+      gnome = prev.gnome.overrideScope' (gfinal: gprev: {
+        gnome-session = gprev.gnome-session.overrideAttrs (attrs: {
+          postInstall = attrs.postInstall + ''
+            substituteInPlace \
+              "$sessions/share/wayland-sessions/gnome-wayland.desktop" \
+              "$sessions/share/wayland-sessions/gnome.desktop" \
+              "$sessions/share/xsessions/gnome-xorg.desktop" \
+              "$sessions/share/xsessions/gnome.desktop" \
+              --replace "TryExec=$out/bin/gnome-session" "TryExec=${prev.coreutils}/bin/true" \
+              --replace "Exec=$out/bin/gnome-session" "Exec=${prev.coreutils}/bin/env NIX_DEBUG_INFO_DIRS=$debug/lib/debug:${prev.glib.debug}/lib/debug ${valgrind}/bin/valgrind --leak-check=full --error-exitcode=1 $out/bin/gnome-session"
+          '';
+        });
+      });
+    })
+  ];
+```
