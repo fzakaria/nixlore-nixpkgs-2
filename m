@@ -1,47 +1,42 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] gst_all_1.gst-vaapi: 1.20.3 -> 1.22.2
-Date: Sun, 16 Apr 2023 14:08:16 +0000
-Message-ID: <226473.patch.50b8c274eaad@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] gst_all_1.gst-devtools: 1.20.3 -> 1.22.2
+Date: Sun, 16 Apr 2023 14:08:17 +0000
+Message-ID: <226473.patch.79e42f53c26b@nixpkgs.nixlore.dev>
 In-Reply-To: <226473@nixpkgs.nixlore.dev>
 References: <226473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/50b8c274eaadacc6177ec47c76fc6fd9159d0b4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/79e42f53c26b4b83c5ae6d364aa25ae94194bff3
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/vaapi/default.nix          | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../libraries/gstreamer/devtools/default.nix         | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-index faeffddfbf48..1041f59e6fb6 100644
---- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
-+++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-@@ -5,8 +5,10 @@
- , pkg-config
- , gst-plugins-base
- , bzip2
+diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
+index a221231da684..6f62a49056af 100644
+--- a/pkgs/development/libraries/gstreamer/devtools/default.nix
++++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
+@@ -10,22 +10,22 @@
+ , gst-rtsp-server
+ , python3
+ , gobject-introspection
 +, hotdoc
- , libva
- , wayland
-+, wayland-protocols
- , libdrm
- , udev
- , xorg
-@@ -21,17 +23,16 @@
+ , json-glib
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gstreamer-vaapi";
+   pname = "gst-devtools";
 -  version = "1.20.3";
 +  version = "1.22.2";
  
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-bumesxar3emtNwApFb2MOGeRj2/cdLfPKsTBrg1pC0U=";
-+    hash = "sha256-0uZC+XRfl9n3On9Qhedlmpox/iCbd05uRdrgQbQ13wY=";
+-    sha256 = "sha256-u71F6tcDNn6o9L6bPAgte2K+9HskCjkIPyeETih1jEc=";
++    hash = "sha256-62JybT4nqHgjaaJP1jZKiIXtJGKzu9qwkd/8gTnuBtg=";
    };
  
    outputs = [
@@ -50,12 +45,9 @@ index faeffddfbf48..1041f59e6fb6 100644
 -    # "devdoc" # disabled until `hotdoc` is packaged in nixpkgs
    ];
  
-   nativeBuildInputs = [
-@@ -40,9 +41,10 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3
-     bzip2
-+    wayland
+   depsBuildBuild = [
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     gobject-introspection
  
      # documentation
 -    # TODO add hotdoc here
@@ -63,23 +55,14 @@ index faeffddfbf48..1041f59e6fb6 100644
    ];
  
    buildInputs = [
-@@ -51,6 +53,7 @@ stdenv.mkDerivation rec {
-     gst-plugins-bad
-     libva
-     wayland
-+    wayland-protocols
-     libdrm
-     udev
-     xorg.libX11
-@@ -65,9 +68,10 @@ stdenv.mkDerivation rec {
-     libvpx
+@@ -56,10 +56,6 @@ stdenv.mkDerivation rec {
+     gst-rtsp-server
    ];
  
-+  strictDeps = true;
-+
-   mesonFlags = [
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+-  mesonFlags = [
 -    "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-   ];
- 
-   postPatch = ''
+-  ];
+-
+   meta = with lib; {
+     description = "Integration testing infrastructure for the GStreamer framework";
+     homepage = "https://gstreamer.freedesktop.org";
