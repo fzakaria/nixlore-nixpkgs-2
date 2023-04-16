@@ -1,38 +1,42 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam: fix some deps
-Date: Sun, 16 Apr 2023 11:26:35 +0000
-Message-ID: <226451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steam: add udev to non-game-sepcific deps for SteamVR
+Date: Sun, 16 Apr 2023 11:26:36 +0000
+Message-ID: <226451.patch.e2700c1bce73@nixpkgs.nixlore.dev>
+In-Reply-To: <226451@nixpkgs.nixlore.dev>
+References: <226451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226451/commits/e2700c1bce733351feecf677216579bae48b84a4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+SteamVR is arguably part of Steam and udev should already exist on every system
+anyways, so closure size increase is minimal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226451
-base-commit: 10807b7347fd1b1149d08fdd3aa42a5ae32689aa
+ pkgs/games/steam/fhsenv.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 8d461104eaac..5bf7972a6d90 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -131,6 +131,9 @@ in buildFHSUserEnv rec {
+     tbb
+     zlib
+ 
++    # SteamVR
++    udev
++
+     # Other things from runtime
+     glib
+     gtk2
+@@ -177,7 +180,6 @@ in buildFHSUserEnv rec {
+     xorg.xkeyboardconfig
+     xorg.libpciaccess
+     xorg.libXScrnSaver # Dead Cells
+-    udev # Shadow of the Tomb Raider
+     icu # dotnet runtime, e.g. Stardew Valley
+ 
+     # screeps dependencies
