@@ -1,40 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldacbt: split headers to "dev" output
-Date: Sun, 16 Apr 2023 10:23:42 +0000
-Message-ID: <226442.patch.752e62b453bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldacbt: split headers to "dev" output
+Date: Sun, 16 Apr 2023 10:26:28 +0000
+Message-ID: <226442.c1510272507@nixpkgs.nixlore.dev>
 In-Reply-To: <226442@nixpkgs.nixlore.dev>
 References: <226442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226442/commits/752e62b453bf2ab7ce61dcd85f441b978963cb65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226442#issuecomment-1510272507
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ldacbt/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/ldacbt/default.nix b/pkgs/development/libraries/ldacbt/default.nix
-index 36092507b8ae..1d91cafc81c4 100644
---- a/pkgs/development/libraries/ldacbt/default.nix
-+++ b/pkgs/development/libraries/ldacbt/default.nix
-@@ -15,10 +15,17 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [
-     cmake
-   ];
- 
-+  cmakeFlags = [
-+    # CMakeLists.txt by default points to $out
-+    "-DINSTALL_INCLUDEDIR=${placeholder "dev"}/include"
-+  ];
-+
-   meta = with lib; {
-     description = "AOSP libldac dispatcher";
-     homepage    = "https://github.com/EHfive/ldacBT";
+Switching to draft as it confused `pipewire`:
+```
+pipewire> ../spa/plugins/bluez5/a2dp-codec-ldac.c:16:10: fatal error: ldacBT.h: No such file or directory
+pipewire>    16 | #include <ldacBT.h>
+pipewire>       |          ^~~~~~~~~~
+```
