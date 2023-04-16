@@ -1,23 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
-Date: Sun, 16 Apr 2023 15:11:05 +0000
-Message-ID: <226355.c1510409482@nixpkgs.nixlore.dev>
-In-Reply-To: <226355@nixpkgs.nixlore.dev>
-References: <226355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
+Date: Sun, 16 Apr 2023 15:13:18 +0000
+Message-ID: <226343.rc1167962035@nixpkgs.nixlore.dev>
+In-Reply-To: <226343.rc1167957831@nixpkgs.nixlore.dev>
+References: <226343@nixpkgs.nixlore.dev> <226343.rc1167957831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1510409482
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1167962035
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any extensions installed?
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix
+> @@ -0,0 +1,23 @@
+> +{
+> +  runCommand,
+> +  lib,
+> +  curl,
+> +  p7zip,
+> +}:
+> +# Fetchzip doesn't recognize the crx file as zip.
 
-Could you try running the `gdb` command inside the following shell (to get the debug symbols).
-
-```nix
-nix develop --impure --expr 'let pkgs = import (builtins.getFlake "github:NixOS/nixpkgs/29176972b4be60f7d3eb3101f696c99f2e6ada57") {}; in pkgs.mkShell { env.NIX_DEBUG_INFO_DIRS = pkgs.lib.makeSearchPathOutput "debug" "lib/debug" (with pkgs; [gnome.gnome-shell glib gnome.mutter gnome.gnome-session]); }'
-```
-
-It is somewhat expected that compositor/session crashing will cause a chain reaction of crashes. It is weird that `gnome-session` would be the originator, though. I would sooner expect the JS ERROR to cause a non-crashing termination to start the chain reaction
+I don't have control over the filename from the url since it's from the chrome webstore. I couldn't find a way to change the filename after the fetching and before the extracting when using fetchzip. Do you have any idea for what to do about it?
