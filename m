@@ -1,18 +1,18 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Various django packages
-Date: Sun, 16 Apr 2023 12:50:52 +0000
-Message-ID: <226462.c1510368466@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 12:51:05 +0000
+Message-ID: <226462.c1510368722@nixpkgs.nixlore.dev>
 In-Reply-To: <226462@nixpkgs.nixlore.dev>
 References: <226462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226462#issuecomment-1510368466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226462#issuecomment-1510368722
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 226462` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   28 packages built:
 
