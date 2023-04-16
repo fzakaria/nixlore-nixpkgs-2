@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sun, 16 Apr 2023 14:28:18 +0000
-Message-ID: <226218.rc1167954874@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1167436947@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1167436947@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 14:29:15 +0000
+Message-ID: <226218.rc1167955004@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1167432385@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1167432385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167954874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167955004
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2566,8 +2566,11 @@ with pkgs;
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,82 @@
 > [...]
->  
-> -  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm {
-> -    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
-> +  mlterm = callPackage ../applications/terminal-emulators/mlterm { };
-> +  mlterm-wayland = mlterm.override {
-> +    guiChoices = ["wayland"];
-> +    typeEnginesChoices = ["cairo"];
-> +    enableX = false;
+> +  "mlcc"
+> +  "mlterm-menu"
+> +  "mlimgloader"
+> +  "registobmp"
+> +  "mlfc"
+> +]
+> +# Whether to enable the X window system
+> +, enableX ? true
 
-> Xft should automagically disable itself when !withXorg and withCairo should be on by default on any platform it's supported on.
+> Nit: I'd prefer Xorg or X11 rather than just 'X'.
 
-Could you rephrase that please?
+Changed this to `withX11` to reflect upstream's inconsistent terminology.
