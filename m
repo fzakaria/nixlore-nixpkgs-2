@@ -1,29 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] lxqt.lxqt-config: 1.2.0 -> 1.3.0
-Date: Sun, 16 Apr 2023 17:24:04 +0000
-Message-ID: <226508.patch.9c86a46a8689@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] lxqt.lxqt-globalkeys: 1.2.0 -> 1.3.0
+Date: Sun, 16 Apr 2023 17:24:05 +0000
+Message-ID: <226508.patch.83762543e5eb@nixpkgs.nixlore.dev>
 In-Reply-To: <226508@nixpkgs.nixlore.dev>
 References: <226508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/9c86a46a8689f8d3ad807c1fa6292c5ed8b6c0ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/83762543e5eb0f944ec6525c438fcc1645e9e968
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-config/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
-index 727ae6358599..2c8c5d9b4a67 100644
---- a/pkgs/desktops/lxqt/lxqt-config/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
-@@ -21,26 +21,15 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+index 18b50333752d..6bdcc59bc353 100644
+--- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+@@ -15,13 +15,13 @@
  
  mkDerivation rec {
-   pname = "lxqt-config";
+   pname = "lxqt-globalkeys";
 -  version = "1.2.0";
 +  version = "1.3.0";
  
@@ -31,21 +31,8 @@ index 727ae6358599..2c8c5d9b4a67 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "WgrcHM4iJLZsJO2obqSkjHHMB+/kcadQArkcXC5FB24=";
-+    sha256 = "Gm/Y/5i7Abob9eRdLZHpRma2+Mdh2LBZUGKM4mMZMFk=";
+-    sha256 = "GZ5E8OAx7Wb1bEwqwmYdOVcOXFaTxD1SibADgTWhdbg=";
++    sha256 = "lo5FG6+kQTm15MEh+CZO2DvywsLrmX4sKzs4Rka6GSo=";
    };
  
--  patches = [
--    # FIXME: backport Plasma 5.27 build fix, remove for next release
--    (fetchpatch {
--      url = "https://github.com/lxqt/lxqt-config/commit/6add4e4f0040693e7c4242fbae48c9d32007686c.diff";
--      hash = "sha256-Tir4KeGhBnD9dYmB1FAjuf4R4V+rn12MOxsRwTdE0Sc=";
--    })
--  ];
--
--  # FIXME: required to build with Plasma 5.27, which uses std::optional
--  cmakeFlags = ["-DCMAKE_CXX_STANDARD=17"];
--
    nativeBuildInputs = [
-     cmake
-     pkg-config
