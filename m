@@ -1,27 +1,27 @@
-From: "meain" <meain@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: init at 0.0.7
-Date: Sun, 16 Apr 2023 04:43:39 +0000
-Message-ID: <226044.rc1167694787@nixpkgs.nixlore.dev>
-In-Reply-To: <226044.rc1166007109@nixpkgs.nixlore.dev>
-References: <226044@nixpkgs.nixlore.dev> <226044.rc1166007109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-two-factor-auth: init at 1.15.1
+Date: Sun, 16 Apr 2023 05:25:36 +0000
+Message-ID: <225770.rc1167715998@nixpkgs.nixlore.dev>
+In-Reply-To: <225770.rc1167673069@nixpkgs.nixlore.dev>
+References: <225770@nixpkgs.nixlore.dev> <225770.rc1167673069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226044#discussion_r1167694787
-X-GitHub-Login: meain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225770#discussion_r1167715998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/iamb/default.nix b/pkgs/applications/networking/instant-messengers/iamb/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/python-modules/django-two-factor-auth/default.nix b/pkgs/development/python-modules/django-two-factor-auth/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +    owner = "ulyssa";
-> +    repo = "iamb";
-> +    rev = "v${version}";
-> +    hash = "sha256-KKr7dfFSffkFgqcREy/3RIIn5c5IxhFR7CjFJqCmqdM=";
-> +  };
-> +
-> +  cargoHash = "sha256-/OBGRE9zualLnMh9Ikh9s9IE9b8mEmAC/H5KUids8a8=";
-> +
+> +    #   django-otp-yubikey
+> +    # ];
+> +    phonenumbers = [
+> +      phonenumbers
+> +    ];
+> +    # phonenumberslite = [
+> +    #   phonenumberslite
+> +    # ];
 
-Ahh thanks, I missed the Ofborg logs. Let me add it.
+Thanks for the fix.
