@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: patch in completion scripts references to environment utilities
-Date: Sun, 16 Apr 2023 07:27:59 +0000
-Message-ID: <224474.merged.1681630079@nixpkgs.nixlore.dev>
-In-Reply-To: <224474@nixpkgs.nixlore.dev>
-References: <224474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hex-a-hop: init at 1.1.0
+Date: Sun, 16 Apr 2023 08:21:37 +0000
+Message-ID: <224248.r1386751051@nixpkgs.nixlore.dev>
+In-Reply-To: <224248@nixpkgs.nixlore.dev>
+References: <224248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224474
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224248#pullrequestreview-1386751051
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c12b53b19db6985317006072473f73c2f51d83c5.
+Approved.
+
+Result of `nixpkgs-review pr 224248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hex-a-hop
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
