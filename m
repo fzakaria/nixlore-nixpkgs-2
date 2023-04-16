@@ -1,84 +1,23 @@
-From: "Dennis Wuitz" <dennish@wuitz.de>
+From: "leon-barrett" <leon-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.django-rosetta: init at 0.9.8
-Date: Sun, 16 Apr 2023 00:31:21 +0000
-Message-ID: <226376.patch.5bb7bd472aec@nixpkgs.nixlore.dev>
-In-Reply-To: <226376@nixpkgs.nixlore.dev>
-References: <226376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/make-disk-image: fix contents dir paths
+Date: Sun, 16 Apr 2023 00:33:53 +0000
+Message-ID: <226214.rc1167672431@nixpkgs.nixlore.dev>
+In-Reply-To: <226214.rc1167590454@nixpkgs.nixlore.dev>
+References: <226214@nixpkgs.nixlore.dev> <226214.rc1167590454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226376/commits/5bb7bd472aec085096c3b4bafb549e60af312e30
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226214#discussion_r1167672431
+X-GitHub-Login: leon-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-rosetta/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-rosetta/default.nix
+> diff --git a/nixos/tests/common/ec2.nix b/nixos/tests/common/ec2.nix
+> @@ -36,6 +37,8 @@ with pkgs.lib;
+>                  "create",
+>                  "-f",
+>                  "qcow2",
+> +                "-F",
+> +                "qcow2",
 
-diff --git a/pkgs/development/python-modules/django-rosetta/default.nix b/pkgs/development/python-modules/django-rosetta/default.nix
-new file mode 100644
-index 000000000000..7279e34dff7c
---- /dev/null
-+++ b/pkgs/development/python-modules/django-rosetta/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildPythonPackage
-+, django
-+, fetchFromGitHub
-+, polib
-+, pythonOlder
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-rosetta";
-+  version = "0.9.8";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "mbi";
-+    repo = "django-rosetta";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3AXwRxNWVkqW65xdqUwjHM1W5qhHXTjapqaM0Wmsebw=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    django
-+    polib
-+    requests
-+  ];
-+
-+  # require internet connection
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "rosetta"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Rosetta is a Django application that facilitates the translation process of your Django projects";
-+    homepage = "https://github.com/mbi/django-rosetta";
-+    changelog = "https://github.com/jazzband/django-rosetta/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ derdennisop ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5337743f2c38..9bcc8fdef28b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2711,6 +2711,8 @@ self: super: with self; {
- 
-   django-rest-registration = callPackage ../development/python-modules/django-rest-registration { };
- 
-+  django-rosetta = callPackage ../development/python-modules/django-rosetta { };
-+
-   django-rq = callPackage ../development/python-modules/django-rq { };
- 
-   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
+I moved these changes to another commit in the same PR. Should I move them to another PR?
