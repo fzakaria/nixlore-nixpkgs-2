@@ -1,31 +1,18 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: container dns not resolving
-Date: Sun, 16 Apr 2023 22:08:55 +0000
-Message-ID: <226365.c1510501450@nixpkgs.nixlore.dev>
-In-Reply-To: <226365@nixpkgs.nixlore.dev>
-References: <226365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: Add note for tmux-direct in programs.tmux.terminal option
+Date: Sun, 16 Apr 2023 22:09:15 +0000
+Message-ID: <226537.c1510501507@nixpkgs.nixlore.dev>
+In-Reply-To: <226537@nixpkgs.nixlore.dev>
+References: <226537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226365#issuecomment-1510501450
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226537#issuecomment-1510501507
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So after much searching and testing I found it comes from non default network settings.
-
-- Can't be sure if its to do with `MulticastDNS = "yes";`
-- Or firewall:
-```
-firewall.allowedUDPPorts = [
-      53 # DNS
-      5353 # Multicast
-    ];
-```
-- Or DNS, its always DNS somewhere in the pipeline anyways:
-```
-# Setup DNS.
-services.resolved = {
-  enable = true;
-};
-```
+Screenshots for italics support.
+![20230417_00h07m40s_grim](https://user-images.githubusercontent.com/77314501/232345340-eefc9059-38fe-474f-b6b9-989e0125a7d6.png)
+![20230417_00h08m02s_grim](https://user-images.githubusercontent.com/77314501/232345342-58af4cf6-1c8f-4c20-9162-1fb8c11aae94.png)
+![20230417_00h08m17s_grim](https://user-images.githubusercontent.com/77314501/232345344-45ad3f54-1327-4df2-9093-ad183f421d53.png)
