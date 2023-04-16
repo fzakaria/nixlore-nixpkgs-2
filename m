@@ -1,48 +1,29 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
-Date: Sun, 16 Apr 2023 13:50:51 +0000
-Message-ID: <226256.rc1167928871@nixpkgs.nixlore.dev>
-In-Reply-To: <226256.rc1167926185@nixpkgs.nixlore.dev>
-References: <226256@nixpkgs.nixlore.dev> <226256.rc1167926185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
+Date: Sun, 16 Apr 2023 13:51:32 +0000
+Message-ID: <226213.rc1167928935@nixpkgs.nixlore.dev>
+In-Reply-To: <226213.rc1167838636@nixpkgs.nixlore.dev>
+References: <226213@nixpkgs.nixlore.dev> <226213.rc1167838636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#discussion_r1167928871
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167928935
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    sqlalchemy
-> +    tornado
-> +    pandas
-> +    pycurl
-> +  ];
+>    preCheck = ''
+>      checkFlagsArray+=(
+>        "LD_LIBRARY_PATH=$PWD"
+>      )
+>    '';
+> -  doCheck = true;
+> +  # tests fail on Darwin
+> +  doCheck = stdenv.isLinux;
 
-Indeed.
+> I personally don't believe it should be `!stdenv.isDarwin` because the tests can fail on other platforms added in the future as well (e.g. `mingwW64`)
 
-In this case there are no skipped tests:
-
-```
-python3.10-pydruid> ============================= test session starts ==============================
-python3.10-pydruid> platform linux -- Python 3.10.10, pytest-7.2.1, pluggy-1.0.0
-python3.10-pydruid> rootdir: /build/source
-python3.10-pydruid> collected 108 items
-python3.10-pydruid> tests/test_async_client.py .....                                         [  4%]
-python3.10-pydruid> tests/test_client.py .....                                               [  9%]
-python3.10-pydruid> tests/test_query.py ........                                             [ 16%]
-python3.10-pydruid> tests/db/test_cursor.py .......                                          [ 23%]
-python3.10-pydruid> tests/db/test_druid_dialect.py ....                                      [ 26%]
-python3.10-pydruid> tests/db/test_rows_from_chunks.py .....                                  [ 31%]
-python3.10-pydruid> tests/utils/test_aggregators.py .....                                    [ 36%]
-python3.10-pydruid> tests/utils/test_dimensions.py ..........................                [ 60%]
-python3.10-pydruid> tests/utils/test_filters.py ............................                 [ 86%]
-python3.10-pydruid> tests/utils/test_having.py .............                                 [ 98%]
-python3.10-pydruid> tests/utils/test_query_utils.py ..                                       [100%]
-python3.10-pydruid> ============================= 108 passed in 0.70s ==============================
-```
+Yes but ideally upstream could improve the situation and make the checks succeed in the future. This is how we force our future selves to check the tests when we add another platform.
