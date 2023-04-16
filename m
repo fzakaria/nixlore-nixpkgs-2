@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lightgbm: add GPU support
-Date: Fri, 14 Apr 2023 22:03:40 +0000
-Message-ID: <221775.merged.1681509820@nixpkgs.nixlore.dev>
-In-Reply-To: <221775@nixpkgs.nixlore.dev>
-References: <221775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squashfsTools: 4.5.1 -> 4.6
+Date: Sun, 16 Apr 2023 07:27:58 +0000
+Message-ID: <221855.merged.1681630078@nixpkgs.nixlore.dev>
+In-Reply-To: <221855@nixpkgs.nixlore.dev>
+References: <221855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221855
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b75e0f61cffc9e012892fb8346eb891d75e91c9b.
+Merged into staging as d4ae355559ec66d1ee036ce91fd2a81720d5ca00.
