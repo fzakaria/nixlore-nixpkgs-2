@@ -1,31 +1,31 @@
 From: "0xMRTT" <0xMRTT@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] fix: remove }; in maintainers
-Date: Sun, 16 Apr 2023 09:23:25 +0000
-Message-ID: <226428.patch.385e13c18ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] fix: make clear that the license is gpl3Plus
+Date: Sun, 16 Apr 2023 09:23:26 +0000
+Message-ID: <226428.patch.b14674d3efb1@nixpkgs.nixlore.dev>
 In-Reply-To: <226428@nixpkgs.nixlore.dev>
 References: <226428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226428/commits/385e13c18ccd70a3c06f6f9a481d399b557c6d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226428/commits/b14674d3efb1f37e31d3874aeea705bb48fe210b
 X-GitHub-Login: 0xMRTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- maintainers/maintainer-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/misc/elastic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9c81e0fe0213..423285d48ca1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -108,7 +108,6 @@
-     githubId = 105598867;
-     matrix = "@0xmrtt:envs.net";
+diff --git a/pkgs/applications/misc/elastic/default.nix b/pkgs/applications/misc/elastic/default.nix
+index a82c2c0ce4bc..316df2e02d4a 100644
+--- a/pkgs/applications/misc/elastic/default.nix
++++ b/pkgs/applications/misc/elastic/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+     description = "Design spring animations";
+     homepage = "https://gitlab.gnome.org/World/elastic/";
+     mainProgram = "app.drey.Elastic";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ _0xMRTT ];
    };
--  };
-   _1000101 = {
-     email = "b1000101@pm.me";
-     github = "1000101";
