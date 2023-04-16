@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
-Date: Sun, 16 Apr 2023 13:12:00 +0000
-Message-ID: <226343.c1510378226@nixpkgs.nixlore.dev>
-In-Reply-To: <226343@nixpkgs.nixlore.dev>
-References: <226343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop: change substitute for xset
+Date: Sun, 16 Apr 2023 13:13:45 +0000
+Message-ID: <226461.rc1167922491@nixpkgs.nixlore.dev>
+In-Reply-To: <226461.patch.670a63252919@nixpkgs.nixlore.dev>
+References: <226461@nixpkgs.nixlore.dev> <226461.patch.670a63252919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#issuecomment-1510378226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461#discussion_r1167922491
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
+> @@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+>  
+>    postPatch = ''
+>      substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
+> -    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "xset"
+> +    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.makeBinPath [ xorg.xset ]}/xset"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2088
+why not just do `${pkgs.xorg.xset}/bin/xset` ?
