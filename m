@@ -1,19 +1,17 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] circt: 1.34.0 -> 1.37.0
-Date: Sun, 16 Apr 2023 04:57:48 +0000
-Message-ID: <224621.c1510060998@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 04:58:38 +0000
+Message-ID: <224621.c1510062266@nixpkgs.nixlore.dev>
 In-Reply-To: <224621@nixpkgs.nixlore.dev>
 References: <224621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224621#issuecomment-1510060998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224621#issuecomment-1510062266
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 224621` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Can you check in the ofborg logs why this breaks on Darwin? If you have no clue please mark it broken.
 
-  1 package built:
-
-- circt
+logs.nix.ci seems down right now.
