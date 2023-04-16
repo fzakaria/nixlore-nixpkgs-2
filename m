@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluffychat: fix missing version number on package search
-Date: Sun, 16 Apr 2023 03:31:50 +0000
-Message-ID: <226272.merged.1681615910@nixpkgs.nixlore.dev>
-In-Reply-To: <226272@nixpkgs.nixlore.dev>
-References: <226272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.571 -> 0.572
+Date: Sun, 16 Apr 2023 03:32:54 +0000
+Message-ID: <226238.merged.1681615974@nixpkgs.nixlore.dev>
+In-Reply-To: <226238@nixpkgs.nixlore.dev>
+References: <226238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226238
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9be3da45e802d03e40c4fd7e5df39b5fb1e5b17.
+Merged into master as 5da2cff0a41256022fe78e1f397a83552b6f5647.
