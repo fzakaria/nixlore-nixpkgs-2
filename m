@@ -1,47 +1,33 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Hadi" <hadilq.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: fix libgcc_s.so.1 -> not found
-Date: Sun, 16 Apr 2023 15:04:57 +0000
-Message-ID: <226489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv: fix libgcc_s.so.1 -> not found
+Date: Sun, 16 Apr 2023 15:04:58 +0000
+Message-ID: <226489.patch.81f75f95692e@nixpkgs.nixlore.dev>
+In-Reply-To: <226489@nixpkgs.nixlore.dev>
+References: <226489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489/commits/81f75f95692ef62c4c9ee32ab84f4d166f165c8a
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of problem
-Fixes:
-```
-libgcc_s.so.1 -> not found!
-```
-which is reported in https://github.com/NixOS/nixpkgs/issues/226357.
-###### Changes
-- adding `stdenv.cc.cc` dependency to `tools.nix` to fix the problem.
-- also adding a missing line in the `pkgs/development/mobile/androidenv/README.md` file.
--  reviewed dependencies of `pkgs/development/mobile/androidenv/build-tools.nix`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226489
-base-commit: 815dcea9680113ec7b1ad65035bc276d5ba30e68
+ pkgs/development/mobile/androidenv/tools.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
+index 091b94489479..0177d8e6f7b7 100644
+--- a/pkgs/development/mobile/androidenv/tools.nix
++++ b/pkgs/development/mobile/androidenv/tools.nix
+@@ -6,7 +6,9 @@ deployAndroidPackage {
+   nativeBuildInputs = [ makeWrapper ]
+     ++ lib.optionals (os == "linux") [ autoPatchelfHook ];
+   buildInputs = lib.optional (os == "linux") (
+-      (with pkgs; [ glibc freetype fontconfig fontconfig.lib])
++      (with pkgs; [ glibc freetype fontconfig fontconfig.lib
++        stdenv.cc.cc.libgcc or null # fix for https://github.com/NixOS/nixpkgs/issues/226357
++      ])
+       ++ (with pkgs.xorg; [ libX11 libXrender libXext ])
+       ++ (with pkgsi686Linux; [ glibc xorg.libX11 xorg.libXrender xorg.libXext fontconfig.lib freetype zlib ])
+     );
