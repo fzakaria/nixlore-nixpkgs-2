@@ -1,16 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-views: init at 0.3.2
-Date: Sun, 16 Apr 2023 20:55:46 +0000
-Message-ID: <226257.c1510485806@nixpkgs.nixlore.dev>
-In-Reply-To: <226257@nixpkgs.nixlore.dev>
-References: <226257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: split headers to "dev" output
+Date: Sun, 16 Apr 2023 20:58:07 +0000
+Message-ID: <226507.c1510486307@nixpkgs.nixlore.dev>
+In-Reply-To: <226507@nixpkgs.nixlore.dev>
+References: <226507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#issuecomment-1510485806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226507#issuecomment-1510486307
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.sqlalchemy-views
-@ofborg build python311.pkgs.sqlalchemy-views
+Ended up being a symlink to `$out` in nix expression. Fixed. Ready for review.
