@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst-plugins-base: enable graphene and re-enable gstgl on aarch64-darwin
-Date: Sun, 16 Apr 2023 07:38:07 +0000
-Message-ID: <223248.merged.1681630687@nixpkgs.nixlore.dev>
-In-Reply-To: <223248@nixpkgs.nixlore.dev>
-References: <223248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] vscode-extensions: clean up
+Date: Sun, 16 Apr 2023 12:21:02 +0000
+Message-ID: <223434.rc1167893059@nixpkgs.nixlore.dev>
+In-Reply-To: <223434.patch.11df65743da9@nixpkgs.nixlore.dev>
+References: <223434@nixpkgs.nixlore.dev> <223434.patch.11df65743da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223248
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223434#discussion_r1167893059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 883780bd81c3bb4626f444a33b7ac41c0a4d155c.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -634,23 +634,6 @@ let
+>          };
+>        };
+>  
+> -      coenraads.bracket-pair-colorizer = buildVscodeMarketplaceExtension {
+
+This is missing an alias
