@@ -1,63 +1,90 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] far2l: remove libSystem hack
-Date: Sun, 16 Apr 2023 15:50:37 +0000
-Message-ID: <226497.patch.d2090569fdb3@nixpkgs.nixlore.dev>
-In-Reply-To: <226497@nixpkgs.nixlore.dev>
-References: <226497@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python310Packages.html5-parser: run tests
+Date: Sun, 16 Apr 2023 15:50:38 +0000
+Message-ID: <226496.patch.d479ac2b8ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <226496@nixpkgs.nixlore.dev>
+References: <226496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226497/commits/d2090569fdb3e1b6b19f45cdd22a79f38027338d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226496/commits/d479ac2b8ed41afb5c2f0e1fbd1d2764a250de25
+X-GitHub-Login: mokrinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/far2l/default.nix | 7 ++-----
- pkgs/top-level/all-packages.nix          | 2 +-
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ .../python-modules/html5-parser/default.nix   | 47 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-index 2a23aac79f82..ee17568c0118 100644
---- a/pkgs/applications/misc/far2l/default.nix
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, bash
- , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
--, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL
-+, IOKit, Carbon, Cocoa, AudioToolbox, OpenGL, System
- , withTTYX ? true, libX11
- , withGUI ? true, wxGTK32
- , withUCD ? true, libuchardet
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withNetRocks [ openssl libssh libnfs neon ]
-     ++ lib.optional (withNetRocks && !stdenv.isDarwin) samba # broken on darwin
-     ++ lib.optionals withPython (with python3Packages; [ python cffi debugpy pcpp ])
--    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL ];
-+    ++ lib.optionals stdenv.isDarwin [ IOKit Carbon Cocoa AudioToolbox OpenGL System ];
+diff --git a/pkgs/development/python-modules/html5-parser/default.nix b/pkgs/development/python-modules/html5-parser/default.nix
+index 2a8078f1f5ad..561c9c97f495 100644
+--- a/pkgs/development/python-modules/html5-parser/default.nix
++++ b/pkgs/development/python-modules/html5-parser/default.nix
+@@ -1,28 +1,59 @@
+-{ lib, buildPythonPackage, fetchPypi, pkgs, pkg-config, chardet, lxml, beautifulsoup4 }:
++{ lib
++, beautifulsoup4
++, buildPythonPackage
++, chardet
++, fetchFromGitHub
++, lxml
++, pkg-config
++, pkgs
++, pytestCheckHook
++, pythonOlder
++}:
  
-   postPatch = ''
-     patchShebangs python/src/prebuild.sh
-@@ -43,9 +43,6 @@ stdenv.mkDerivation rec {
-       --replace '"/bin/bash"' '"${bash}/bin/bash"'
-     substituteInPlace far2l/src/cfg/config.cpp \
-       --replace '"/bin/bash"' '"${bash}/bin/bash"'
--  '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace WinPort/src/Backend/WX/CMakeLists.txt \
--      --replace "-framework System" -lSystem
-   '';
+ buildPythonPackage rec {
+   pname = "html5-parser";
+   version = "0.4.11";
+-
+   format = "setuptools";
  
-   cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "yes" else "no"}") {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d97eb416919c..43ca9ca78092 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20221,7 +20221,7 @@ with pkgs;
- 
-   far2l = callPackage ../applications/misc/far2l {
-     stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
--    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL;
-+    inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL System;
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-hbsW+qPN88bGhC4Mss4CgHy678bjuw87jhjavlEHB2M=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "kovidgoyal";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-l7cCt+zX+qOujS6noc1/p7mELqrHae3eiKQNXBxLm7o=";
    };
  
-   farbfeld = callPackage ../development/libraries/farbfeld { };
+-  nativeBuildInputs = [ pkg-config ];
+-  propagatedBuildInputs = [ chardet lxml pkgs.libxml2 ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    pkgs.libxml2
++  ];
++
++  propagatedBuildInputs = [
++    chardet
++    lxml
++  ];
+ 
+-  nativeCheckInputs = [ beautifulsoup4 ];
++  nativeCheckInputs = [
++    beautifulsoup4
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "html5_parser"
+   ];
+ 
++  pytestFlagsArray = [
++    "test/*.py"
++  ];
++
+   meta = with lib; {
+     description = "Fast C based HTML 5 parsing for python";
+     homepage = "https://html5-parser.readthedocs.io";
+     license = licenses.asl20;
++    maintainers = with maintainers; [ ];
+   };
+ }
