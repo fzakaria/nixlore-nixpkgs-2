@@ -1,40 +1,17 @@
-From: "zendo" <linzway@qq.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deadbeefPlugins.mpris2: 1.14 -> 1.16
-Date: Sun, 16 Apr 2023 02:03:05 +0000
-Message-ID: <226386.patch.04d628739933@nixpkgs.nixlore.dev>
-In-Reply-To: <226386@nixpkgs.nixlore.dev>
-References: <226386@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtbase depends on Python3
+Date: Sun, 16 Apr 2023 02:03:59 +0000
+Message-ID: <226312.c1510021654@nixpkgs.nixlore.dev>
+In-Reply-To: <226312@nixpkgs.nixlore.dev>
+References: <226312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226386/commits/04d6287399338b864d068c486808d9070f4f5847
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226312#issuecomment-1510021654
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/plugins/mpris2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Put these files in $dev output? Add a $bin output, like qt5.qtbase?
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-index d0b0d0a86567..a6d6409f9f86 100644
---- a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-+++ b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "deadbeef-mpris2-plugin";
--  version = "1.14";
-+  version = "1.16";
- in stdenv.mkDerivation {
-   inherit pname version;
- 
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation {
-     owner = "DeaDBeeF-Player";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-w7ccIhcPjbjs18kb3ZdM9JtSail9ik3uyAc40T8lHho=";
-+    hash = "sha256-f6iHgwLdzQJJEquyuUQGWFfOfpjH/Hxh9IqQ5HkYrog=";
-   };
- 
-   nativeBuildInputs = [
+This is how it was done. But moving them properly requires extensive patching of the qt build system which is not worth the effort. But as these two particular files might not be actually needed by packages in nixpkgs, we do can try moving them, same for the upcoming qt 6.5.0.
