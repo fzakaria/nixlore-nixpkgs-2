@@ -1,42 +1,164 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtwebengine: add frameworks for darwin
-Date: Sun, 16 Apr 2023 00:55:04 +0000
-Message-ID: <226377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtwebengine: add frameworks for darwin
+Date: Sun, 16 Apr 2023 00:55:05 +0000
+Message-ID: <226377.patch.7f8c35748e46@nixpkgs.nixlore.dev>
+In-Reply-To: <226377@nixpkgs.nixlore.dev>
+References: <226377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226377/commits/7f8c35748e46698f0845c195f0b32062e3addefb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Qt WebEngine targets macOS 12, additional patches are needed to build it successfully.
-
-Part of #203310.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226377
-base-commit: 4ece4cc2c152638dd3609d686220576a5b273e6b
+ pkgs/development/libraries/qt-6/default.nix   | 11 ++-
+ .../libraries/qt-6/modules/qtwebengine.nix    | 73 ++++++++++++++++++-
+ 2 files changed, 81 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 68481b65a145..d9dff4d8f33c 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -115,7 +115,16 @@ let
+       qtvirtualkeyboard = callPackage ./modules/qtvirtualkeyboard.nix { };
+       qtwayland = callPackage ./modules/qtwayland.nix { };
+       qtwebchannel = callPackage ./modules/qtwebchannel.nix { };
+-      qtwebengine = callPackage ./modules/qtwebengine.nix { };
++      qtwebengine = callPackage ./modules/qtwebengine.nix {
++        inherit (darwin) bootstrap_cmds cctools xnu;
++        inherit (darwin.apple_sdk_11_0) libpm libunwind;
++        inherit (darwin.apple_sdk_11_0.libs) sandbox;
++        inherit (darwin.apple_sdk_11_0.frameworks)
++          AGL AVFoundation Accelerate Cocoa CoreLocation CoreML ForceFeedback
++          GameController ImageCaptureCore LocalAuthentication
++          MediaAccessibility MediaPlayer MetalKit Network OpenDirectory Quartz
++          ReplayKit SecurityInterface Vision;
++      };
+       qtwebsockets = callPackage ./modules/qtwebsockets.nix { };
+       qtwebview = callPackage ./modules/qtwebview.nix {
+         inherit (darwin.apple_sdk_11_0.frameworks) WebKit;
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 54823fdecd1c..5b42d799accb 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -51,8 +51,6 @@
+ , systemd
+ , pipewire
+ , gn
+-, cups
+-, openbsm
+ , runCommand
+ , writeScriptBin
+ , ffmpeg_4
+@@ -67,6 +65,36 @@
+ , mesa
+ , xkeyboard_config
+ , enableProprietaryCodecs ? true
++  # darwin
++, clang_14
++, bootstrap_cmds
++, cctools
++, xcbuild
++, AGL
++, AVFoundation
++, Accelerate
++, Cocoa
++, CoreLocation
++, CoreML
++, ForceFeedback
++, GameController
++, ImageCaptureCore
++, LocalAuthentication
++, MediaAccessibility
++, MediaPlayer
++, MetalKit
++, Network
++, OpenDirectory
++, Quartz
++, ReplayKit
++, SecurityInterface
++, Vision
++, openbsm
++, libunwind
++, cups
++, libpm
++, sandbox
++, xnu
+ }:
+ 
+ qtModule {
+@@ -84,6 +112,11 @@ qtModule {
+     which
+     gn
+     nodejs
++  ] ++ lib.optionals stdenv.isDarwin [
++    clang_14
++    bootstrap_cmds
++    cctools
++    xcbuild
+   ];
+   doCheck = true;
+   outputs = [ "out" "dev" ];
+@@ -125,6 +158,14 @@ qtModule {
+ 
+     substituteInPlace src/3rdparty/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc \
+       --replace "/usr/share/X11/xkb" "${xkeyboard_config}/share/X11/xkb"
++  ''
++  + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure.cmake \
++      --replace "AppleClang" "Clang"
++    substituteInPlace cmake/Functions.cmake \
++      --replace "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
++    substituteInPlace src/3rdparty/chromium/third_party/crashpad/crashpad/util/BUILD.gn \
++      --replace "\$sysroot/usr" "${xnu}"
+   '';
+ 
+   cmakeFlags = [
+@@ -149,6 +190,8 @@ qtModule {
+     "-DQT_FEATURE_webengine_webrtc_pipewire=ON"
+   ] ++ lib.optionals enableProprietaryCodecs [
+     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.targetPlatform.darwinSdkVersion}"
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -218,10 +261,36 @@ qtModule {
+ 
+     libkrb5
+     mesa
++  ] ++ lib.optionals stdenv.isDarwin [
++    AGL
++    AVFoundation
++    Accelerate
++    Cocoa
++    CoreLocation
++    CoreML
++    ForceFeedback
++    GameController
++    ImageCaptureCore
++    LocalAuthentication
++    MediaAccessibility
++    MediaPlayer
++    MetalKit
++    Network
++    OpenDirectory
++    Quartz
++    ReplayKit
++    SecurityInterface
++    Vision
++
++    openbsm
++    libunwind
+   ];
+ 
+   buildInputs = [
+     cups
++  ] ++ lib.optionals stdenv.isDarwin [
++    libpm
++    sandbox
+   ];
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
