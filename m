@@ -1,27 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trino-python-client: init at 0.322.0
-Date: Sun, 16 Apr 2023 13:40:12 +0000
-Message-ID: <226258.rc1167926933@nixpkgs.nixlore.dev>
-In-Reply-To: <226258.rc1167924439@nixpkgs.nixlore.dev>
-References: <226258@nixpkgs.nixlore.dev> <226258.rc1167924439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
+Date: Sun, 16 Apr 2023 13:40:56 +0000
+Message-ID: <226256.rc1167927079@nixpkgs.nixlore.dev>
+In-Reply-To: <226256.rc1167926185@nixpkgs.nixlore.dev>
+References: <226256@nixpkgs.nixlore.dev> <226256.rc1167926185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226258#discussion_r1167926933
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#discussion_r1167927079
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trino-python-client/default.nix b/pkgs/development/python-modules/trino-python-client/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +  passthru = {
-> +    optional-dependencies = rec {
-> +      kerberos = [ requests-kerberos ];
-> +      sqlalchemy = [ sqlalchemy ];
-> +      external-authentication-token-cache = [ keyring ];
-> +      all = kerberos ++ sqlalchemy;
-> +    };
-> +  };
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    sqlalchemy
+> +    tornado
+> +    pandas
+> +    pycurl
+> +  ];
 
-Thanks, good idea! Done.
+In which case you should also watch out for skipped tests.
