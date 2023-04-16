@@ -1,27 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-views: init at 0.3.2
-Date: Sun, 16 Apr 2023 13:21:25 +0000
-Message-ID: <226257.rc1167923747@nixpkgs.nixlore.dev>
-In-Reply-To: <226257.rc1167905706@nixpkgs.nixlore.dev>
-References: <226257@nixpkgs.nixlore.dev> <226257.rc1167905706@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
+Date: Sun, 16 Apr 2023 13:21:42 +0000
+Message-ID: <226230.rc1167923779@nixpkgs.nixlore.dev>
+In-Reply-To: <226230.rc1167859944@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev> <226230.rc1167859944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#discussion_r1167923747
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#discussion_r1167923779
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy-views/default.nix b/pkgs/development/python-modules/sqlalchemy-views/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -227,42 +227,25 @@ in {
 > [...]
-> +    hash = "sha256-MJgikWXo3lpMsSYbb5sOSOTbJPOx5gEghW1V9jKvHKU=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +  propagatedBuildInputs = [ sqlalchemy ];
-> +  nativeCheckInputs = [ pytestCheckHook pytest-cov ];
-> +
-> +  pythonImportsCheck = [ "sqlalchemy_views" ];
+> +    sha256 = "sha256-ZREe6r7Z8JPj6dEmJesU1hVFwegx0J5CYeZ2b4draKY=";
+>    };
+> 
+>    zfsUnstable = common {
+>      # check the release notes for compatible kernels
+> -    # NOTE:
+> -    #   zfs-2.1.9<=x<=2.1.10 is broken with aarch64-linux-6.2
+> -    #   for future releases, please delete this condition.
 
-Done.
+The fix is to revert a certain commit, which has no other effect than breaking ZFS. :)
