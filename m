@@ -1,31 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: split headers to "dev" output
-Date: Sun, 16 Apr 2023 14:42:50 +0000
-Message-ID: <226482.patch.690583b348cd@nixpkgs.nixlore.dev>
-In-Reply-To: <226482@nixpkgs.nixlore.dev>
-References: <226482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
+Date: Sun, 16 Apr 2023 14:43:25 +0000
+Message-ID: <226343.rc1167957529@nixpkgs.nixlore.dev>
+In-Reply-To: <226343.patch.75d51afa426c@nixpkgs.nixlore.dev>
+References: <226343@nixpkgs.nixlore.dev> <226343.patch.75d51afa426c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226482/commits/690583b348cd270fc11acbfb3ae265befee4af65
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1167957529
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +      ];
+> +    meta = with lib;
+> +      old.meta
+> +      // {
+> +        license = licenses.gpl3Only;
+> +        maintainers = with maintainers; [FlafyDev NotAShelf];
+> +      };
+> +  })
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 8a86bc46d4da..0bf6b3ce59fe 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-K6v+00basjI32ON27ZjC5spQi/zWCcslDwQwyosq2iY=";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   patches = [
-     # Fix tests for statically linked variant upstream PR is
-     # https://github.com/libuv/libuv/pull/3735
+```suggestion
+}:
+let
+  vencord = callPackage ./vencord.nix {};
+in
+  webcord.overrideAttrs ({ patches ? [ ], ... }: {
+    patches = patches ++ [
+      (substituteAll {
+         src = ./add-extension.patch;
+         inherit vencord;
+      })
+    ];
+
+    meta = old.meta // (with lib; {
+      license = licenses.gpl3Only;
+      maintainers = with maintainers; [FlafyDev NotAShelf];
+    });
+  })
+```
