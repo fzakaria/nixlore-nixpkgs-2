@@ -1,24 +1,26 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mrustc: 0.9 -> 0.10
-Date: Sun, 16 Apr 2023 19:46:46 +0000
-Message-ID: <224970.rc1168009482@nixpkgs.nixlore.dev>
-In-Reply-To: <224970.rc1168005231@nixpkgs.nixlore.dev>
-References: <224970@nixpkgs.nixlore.dev> <224970.rc1168005231@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 19:47:08 +0000
+Message-ID: <224970.rc1168009541@nixpkgs.nixlore.dev>
+In-Reply-To: <224970.rc1159539604@nixpkgs.nixlore.dev>
+References: <224970@nixpkgs.nixlore.dev> <224970.rc1159539604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970#discussion_r1168009482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970#discussion_r1168009541
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
-> @@ -78,8 +72,8 @@ stdenv.mkDerivation rec {
->    makeFlags = [
->      # Use shared mrustc/minicargo/llvm instead of rebuilding them
->      "MRUSTC=${mrustc}/bin/mrustc"
-> -    "MINICARGO=${mrustc-minicargo}/bin/minicargo"
-> -    "LLVM_CONFIG=${llvm_7.dev}/bin/llvm-config"
-> +    #"MINICARGO=${mrustc-minicargo}/bin/minicargo"  # FIXME: uncomment this so minicargo doesn't get rebuilt
+> diff --git a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
+> @@ -0,0 +1,11 @@
+> +--- a/minicargo.mk	2023-04-06 08:26:18.408817572 +0200
+> ++++ b/minicargo.mk	2023-04-06 08:27:11.553536996 +0200
+> +@@ -176,7 +176,7 @@
+> + 	@echo [CURL] $@
+> + 	@rm -f $@
+> + 	@curl -sS https://static.rust-lang.org/dist/$@ -o $@
+> +-$(RUSTC_SRC_DL): $(RUSTC_SRC_TARBALL) rustc-$(RUSTC_VERSION)-src.patch
+> ++$(RUSTC_SRC_DL): rustc-$(RUSTC_VERSION)-src.patch
 
-we should update the comment or get rid of it so that people can understand the difficulty of the TODO/FIXME
+Ideally this comment/information should end in the header of this patch somewhat
