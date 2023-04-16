@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-icon-theme: 2023-01-08 -> 2023-03-28
-Date: Sun, 16 Apr 2023 08:33:56 +0000
-Message-ID: <223588.merged.1681634036@nixpkgs.nixlore.dev>
-In-Reply-To: <223588@nixpkgs.nixlore.dev>
-References: <223588@nixpkgs.nixlore.dev>
+Subject: Re: helix: unable to fetch / build custom tree-sitter grammars
+Date: Sun, 16 Apr 2023 17:13:54 +0000
+Message-ID: <223732.c1510435110@nixpkgs.nixlore.dev>
+In-Reply-To: <223732@nixpkgs.nixlore.dev>
+References: <223732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223588
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223732#issuecomment-1510435110
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ec47bae8c33a4a64cb20e7b27d0bb05068ed679.
+So `hx --grammar fetch` and `hx --grammar build` now seem to work. I still couldn't get that custom grammar I'm testing with to work, but there's now a bunch of `.so` files in `~/.config/helix/runtime/grammars` - so I guess it'd work in theory, and might very well be a problem with that specific grammar.
+
+Let's close this one.
