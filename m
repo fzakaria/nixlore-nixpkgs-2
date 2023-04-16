@@ -1,26 +1,25 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] androidenv: fix libgcc_s.so.1 -> not found
-Date: Sun, 16 Apr 2023 22:31:44 +0000
-Message-ID: <226489.rc1168042060@nixpkgs.nixlore.dev>
-In-Reply-To: <226489.r1387078299@nixpkgs.nixlore.dev>
-References: <226489@nixpkgs.nixlore.dev> <226489.r1387078299@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 22:33:29 +0000
+Message-ID: <226489.rc1168042265@nixpkgs.nixlore.dev>
+In-Reply-To: <226489.patch.81f75f95692e@nixpkgs.nixlore.dev>
+References: <226489@nixpkgs.nixlore.dev> <226489.patch.81f75f95692e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489#discussion_r1168042060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489#discussion_r1168042265
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
-> @@ -4,7 +4,10 @@ deployAndroidPackage {
->    inherit package os;
+> diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
+> @@ -6,7 +6,7 @@ deployAndroidPackage {
 >    nativeBuildInputs = [ makeWrapper ]
 >      ++ lib.optionals (os == "linux") [ autoPatchelfHook ];
-> -  buildInputs = lib.optionals (os == "linux") [ pkgs.glibc pkgs.zlib pkgs.ncurses5 pkgsi686Linux.glibc pkgsi686Linux.zlib pkgsi686Linux.ncurses5 pkgs.libcxx ];
-> +  buildInputs = lib.optionals (os == "linux") (
-> +    (with pkgs; [ glibc zlib ncurses5 stdenv.cc.cc ])
-> +    ++ (with pkgsi686Linux; [ glibc zlib ncurses5 ])
-> +  );
+>    buildInputs = lib.optional (os == "linux") (
+> -      (with pkgs; [ glibc freetype fontconfig fontconfig.lib])
+> +      (with pkgs; [ glibc freetype fontconfig fontconfig.lib stdenv.cc.cc ])
 
-Likewise; this looks like it's just a formatting change (I think?).  Please put it in a separate PR.
+Is there a shorter reproducing expression than "[Try to rebuild with my system configuration](https://github.com/NixOS/nixpkgs/issues/226357)"?
+
+I *think* you should be able to use `stdenv.cc.cc.libgcc or null` here, but I can't test it because I don't quite know how to reproduce the bug (without rebuilding all of @NotAShelf's NixOS install).
