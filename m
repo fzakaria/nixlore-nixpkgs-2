@@ -1,47 +1,51 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] openvscode-server: 1.76.2 -> 1.77.1
+Subject: [PATCH 1/6] darwin.apple_sdk_10_12.frameworks.System: init
 Date: Sun, 16 Apr 2023 15:50:36 +0000
-Message-ID: <226496.patch.22b3ae923c58@nixpkgs.nixlore.dev>
-In-Reply-To: <226496@nixpkgs.nixlore.dev>
-References: <226496@nixpkgs.nixlore.dev>
+Message-ID: <226497.patch.b8b9f7b2f460@nixpkgs.nixlore.dev>
+In-Reply-To: <226497@nixpkgs.nixlore.dev>
+References: <226497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226496/commits/22b3ae923c587ab2cf1988242574d267b27e507d
-X-GitHub-Login: mokrinsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226497/commits/b8b9f7b2f4609fe2226ab2f4ae24a624902cf635
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/openvscode-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/apple-sdk/default.nix    | 9 +++++++++
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 1 +
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-index 6dbd84cf12f4..d8eccd3e1076 100644
---- a/pkgs/servers/openvscode-server/default.nix
-+++ b/pkgs/servers/openvscode-server/default.nix
-@@ -40,13 +40,13 @@ let
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 5cf37e8f4026..48c423c98929 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -320,6 +320,15 @@ in rec {
+       '';
+     });
  
- in stdenv.mkDerivation rec {
-   pname = "openvscode-server";
--  version = "1.76.2";
-+  version = "1.77.1";
- 
-   src = fetchFromGitHub {
-     owner = "gitpod-io";
-     repo = "openvscode-server";
-     rev = "openvscode-server-v${version}";
--    sha256 = "IZyuMcu3f0jOflJsor/gMDoONgyOGU8Py+wRbRV38RU=";
-+    sha256 = "i1AexC4EmVi7xSjdCfYmMIUU+CgKT48o03n39XQ0nVY=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -69,7 +69,7 @@ in stdenv.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-zcT74h1bEPPwHCXPB2VoVDVelQlDW6FBO/b6SP1x8b4=";
-+    outputHash = "sha256-Ca2qd9Q88BNUIT9avq1KiMwKcKkMX/NkU2q8DjGYQjg=";
-   };
- 
-   nativeBuildInputs = [
++    System = lib.overrideDerivation super.System (drv: {
++      installPhase = ''
++        mkdir -p $out/Library/Frameworks/System.framework/Versions/B
++        ln -s $out/Library/Frameworks/System.framework/Versions/{B,Current}
++        ln -s ${pkgs.darwin.Libsystem}/lib/libSystem.B.tbd $out/Library/Frameworks/System.framework/Versions/B/System.tbd
++        ln -s $out/Library/Frameworks/System.framework/{Versions/Current/,}System.tbd
++      '';
++    });
++
+     WebKit = lib.overrideDerivation super.WebKit (drv: {
+       extraTBDFiles = [
+         "Versions/A/Frameworks/WebCore.framework/Versions/A/WebCore.tbd"
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index 0c70d9bc258f..a9fbcc066a3c 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -104,6 +104,7 @@ with frameworks; with libs; {
+   SpriteKit               = {};
+   StoreKit                = {};
+   SyncServices            = {};
++  System                  = {};
+   SystemConfiguration     = { inherit Security; };
+   TWAIN                   = { inherit Carbon; };
+   Tcl                     = {};
