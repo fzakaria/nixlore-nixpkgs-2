@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linja-sike: init at 5.0
-Date: Wed, 05 Apr 2023 11:26:53 +0000
-Message-ID: <194819.merged.1680694013@nixpkgs.nixlore.dev>
-In-Reply-To: <194819@nixpkgs.nixlore.dev>
-References: <194819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
+Date: Sun, 16 Apr 2023 06:40:55 +0000
+Message-ID: <194908.c1510115525@nixpkgs.nixlore.dev>
+In-Reply-To: <194908@nixpkgs.nixlore.dev>
+References: <194908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194819
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#issuecomment-1510115525
+X-GitHub-Login: utkarshgupta137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7116dd2fe7957ea40f58ec904563d08922876ccc.
+Any updates?
