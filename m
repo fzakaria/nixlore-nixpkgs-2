@@ -1,41 +1,63 @@
 From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xemu: 0.7.85 -> 0.7.87
-Date: Sun, 16 Apr 2023 19:25:52 +0000
-Message-ID: <226516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xemu: 0.7.85 -> 0.7.87
+Date: Sun, 16 Apr 2023 19:25:53 +0000
+Message-ID: <226516.patch.c2f146f31df9@nixpkgs.nixlore.dev>
+In-Reply-To: <226516@nixpkgs.nixlore.dev>
+References: <226516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226516/commits/c2f146f31df92f56db05a14507221bddda86b9b5
 X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bump version.
-
-If forgotten, `echo "d8fa50e524c22f85ecb2e43108fd6a5501744351" > XEMU_COMMIT` will be wrong... (see https://github.com/NixOS/nixpkgs/pull/220275), I move this up.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226516
-base-commit: 50aad914fcf56acb6e504c7c0e9889b05d77ec12
+ pkgs/applications/emulators/xemu/default.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
+index 50f2b57f887a..2b0b2e755ec1 100644
+--- a/pkgs/applications/emulators/xemu/default.nix
++++ b/pkgs/applications/emulators/xemu/default.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xemu";
+-  version = "0.7.85";
++  version = "0.7.87";
+ 
+   src = fetchFromGitHub {
+     owner = "xemu-project";
+     repo = "xemu";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-sVUkB2KegdKlHlqMvSwB1nLdJGun2x2x9HxtNHnpp1s=";
++    hash = "sha256-NPvyXDrTKt7PIspLPrUBo7qs9hsHV+6u7dQlIqdlQtw=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -89,20 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  preConfigure = let
+-    # When the data below can't be obtained through git, the build process tries
+-    # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
+-    branch = "master";
+-    commit = "d8fa50e524c22f85ecb2e43108fd6a5501744351";
+-    inherit (finalAttrs) version;
+-  in ''
++  preConfigure = ''
+     patchShebangs .
+     configureFlagsArray+=("--extra-cflags=-DXBOX=1 -Wno-error=redundant-decls")
+     substituteInPlace ./scripts/xemu-version.sh \
+       --replace 'date -u' "date -d @$SOURCE_DATE_EPOCH '+%Y-%m-%d %H:%M:%S'"
+-    echo '${commit}' > XEMU_COMMIT
+-    echo '${branch}' > XEMU_BRANCH
+-    echo '${version}' > XEMU_VERSION
++    # When the data below can't be obtained through git, the build process tries
++    # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
++    echo '${finalAttrs.version}' > XEMU_VERSION
+   '';
+ 
+   preBuild = ''
