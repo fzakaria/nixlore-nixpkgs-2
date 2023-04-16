@@ -1,25 +1,20 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
-Date: Sun, 16 Apr 2023 06:31:58 +0000
-Message-ID: <226300.rc1167736089@nixpkgs.nixlore.dev>
-In-Reply-To: <226300.patch.2634268fa65a@nixpkgs.nixlore.dev>
-References: <226300@nixpkgs.nixlore.dev> <226300.patch.2634268fa65a@nixpkgs.nixlore.dev>
+Subject: Re: `keyd` only remaps laptop keyboard
+Date: Sun, 16 Apr 2023 06:34:40 +0000
+Message-ID: <226346.c1510112573@nixpkgs.nixlore.dev>
+In-Reply-To: <226346@nixpkgs.nixlore.dev>
+References: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#discussion_r1167736089
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510112573
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-> @@ -143,6 +143,10 @@ let
->      };
->      gr-blocks = {
->        cmakeEnableFlag = "GR_BLOCKS";
-> +      runtime = [
-> +        # Required to compile wavfile blocks.
-> +        libsndfile
+Mini update. I found that everything works fine if I plug in the keyboard before turning on the laptop. But if you connect after that, it will not work.
+As a temporary workaround, you can restart the `keyd` service (`sudo systemctl restart keyd` or `backspace+escape+enter`) after connecting, this will also work.
+And if you also have a problem where the keyboard stops working completely, try `backspace+escape+enter`:
+> Note: It is possible to render your machine unusable with a bad config file. Should you find yourself in this position, the special key sequence backspace+escape+enter should cause keyd to terminate.
 
-This should be added to gnuradio 3.9 as well
-https://www.gnuradio.org/news/2021-01-17-gnu-radio-v3.9.0.0-release/
+Although it says that `keyd` will terminate, but in my case it just starts working properly.
