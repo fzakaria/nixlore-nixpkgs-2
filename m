@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
-Date: Sun, 16 Apr 2023 13:51:32 +0000
-Message-ID: <226213.rc1167928935@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 13:52:18 +0000
+Message-ID: <226213.rc1167929070@nixpkgs.nixlore.dev>
 In-Reply-To: <226213.rc1167838636@nixpkgs.nixlore.dev>
 References: <226213@nixpkgs.nixlore.dev> <226213.rc1167838636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167928935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167929070
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # tests fail on Darwin
 > +  doCheck = stdenv.isLinux;
 
-> I personally don't believe it should be `!stdenv.isDarwin` because the tests can fail on other platforms added in the future as well (e.g. `mingwW64`)
-
-Yes but ideally upstream could improve the situation and make the checks succeed in the future. This is how we force our future selves to check the tests when we add another platform.
+BTW if you have more information / ideas about why these tests fail on Darwin, it'd be nice to add them in a comment, but it's not mandatory.
