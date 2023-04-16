@@ -1,38 +1,84 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.django-rosetta: init at 0.9.8
-Date: Sun, 16 Apr 2023 00:31:20 +0000
-Message-ID: <226376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.django-rosetta: init at 0.9.8
+Date: Sun, 16 Apr 2023 00:31:21 +0000
+Message-ID: <226376.patch.5bb7bd472aec@nixpkgs.nixlore.dev>
+In-Reply-To: <226376@nixpkgs.nixlore.dev>
+References: <226376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226376/commits/5bb7bd472aec085096c3b4bafb549e60af312e30
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226376
-base-commit: 445ef285482ece1e88a43168d79def461b2eb83e
+ .../python-modules/django-rosetta/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-rosetta/default.nix
+
+diff --git a/pkgs/development/python-modules/django-rosetta/default.nix b/pkgs/development/python-modules/django-rosetta/default.nix
+new file mode 100644
+index 000000000000..7279e34dff7c
+--- /dev/null
++++ b/pkgs/development/python-modules/django-rosetta/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, django
++, fetchFromGitHub
++, polib
++, pythonOlder
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "django-rosetta";
++  version = "0.9.8";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "mbi";
++    repo = "django-rosetta";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3AXwRxNWVkqW65xdqUwjHM1W5qhHXTjapqaM0Wmsebw=";
++  };
++
++  propagatedBuildInputs = [
++    django
++    polib
++    requests
++  ];
++
++  # require internet connection
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "rosetta"
++  ];
++
++  meta = with lib; {
++    description = "Rosetta is a Django application that facilitates the translation process of your Django projects";
++    homepage = "https://github.com/mbi/django-rosetta";
++    changelog = "https://github.com/jazzband/django-rosetta/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ derdennisop ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5337743f2c38..9bcc8fdef28b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2711,6 +2711,8 @@ self: super: with self; {
+ 
+   django-rest-registration = callPackage ../development/python-modules/django-rest-registration { };
+ 
++  django-rosetta = callPackage ../development/python-modules/django-rosetta { };
++
+   django-rq = callPackage ../development/python-modules/django-rq { };
+ 
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
