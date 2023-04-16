@@ -1,39 +1,15 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powertop: change substitute for xset
-Date: Sun, 16 Apr 2023 12:42:34 +0000
-Message-ID: <226461.patch.670a63252919@nixpkgs.nixlore.dev>
-In-Reply-To: <226461@nixpkgs.nixlore.dev>
-References: <226461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
+Date: Sun, 16 Apr 2023 12:42:51 +0000
+Message-ID: <226230.c1510363133@nixpkgs.nixlore.dev>
+In-Reply-To: <226230@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461/commits/670a6325291962dd852679273f60501fe81490a0
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#issuecomment-1510363133
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/powertop/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
-index 02c2851177a7..481cf1cd3bb5 100644
---- a/pkgs/os-specific/linux/powertop/default.nix
-+++ b/pkgs/os-specific/linux/powertop/default.nix
-@@ -12,6 +12,7 @@
- , nix-update-script
- , testers
- , powertop
-+, xorg
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
--    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "xset"
-+    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.getExe xorg.xset}"
-     substituteInPlace src/tuning/bluetooth.cpp --replace "/usr/bin/hcitool" "hcitool"
-   '';
- 
+@ElvishJerricco I slapped the `NOTE:` on both `zfs` and `zfsUnstable` with the same if. I’m not entirely sure though if `isx86_64` is better than `not isaarch64`. Has anyone looked at, I dunno, RISC or other platform for this? I suppose erring on this side is better at least in that 6.1 _is_ an LTS kernel.
