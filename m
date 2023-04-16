@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
-Date: Sun, 16 Apr 2023 03:44:31 +0000
-Message-ID: <226297.rc1167687795@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 04:00:22 +0000
+Message-ID: <226297.rc1167689016@nixpkgs.nixlore.dev>
 In-Reply-To: <226297.rc1167684937@nixpkgs.nixlore.dev>
 References: <226297@nixpkgs.nixlore.dev> <226297.rc1167684937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297#discussion_r1167687795
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297#discussion_r1167689016
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +HASH=$(nix-prefetch-url --quiet --unpack https://github.com/kovidgoyal/kitty/archive/refs/tags/${LATEST_TAG}.tar.gz)
 > +HASH=$(nix hash to-sri --type sha256 "$HASH")
 
-FYI it's `--experimental-features nix-command`. The = is invalid apparently.
+I forgot the CLI parser does not make any sense, thanks.
