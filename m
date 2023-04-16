@@ -1,27 +1,24 @@
-From: "Waelwindows" <Waelwindows@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
-Date: Sun, 16 Apr 2023 13:49:10 +0000
-Message-ID: <226213.rc1167928477@nixpkgs.nixlore.dev>
-In-Reply-To: <226213.rc1167838636@nixpkgs.nixlore.dev>
-References: <226213@nixpkgs.nixlore.dev> <226213.rc1167838636@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
+Date: Sun, 16 Apr 2023 13:50:22 +0000
+Message-ID: <226230.rc1167928821@nixpkgs.nixlore.dev>
+In-Reply-To: <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev> <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167928477
-X-GitHub-Login: Waelwindows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#discussion_r1167928821
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
-> [...]
->    preCheck = ''
->      checkFlagsArray+=(
->        "LD_LIBRARY_PATH=$PWD"
->      )
->    '';
-> -  doCheck = true;
-> +  # tests fail on Darwin
-> +  doCheck = stdenv.isLinux;
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -250,19 +259,11 @@ in {
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.10-staging-2023-03-15";
+> -    rev = "a5c469c5f380b09705ad0bee15e2ca7a5f78213c";
+> +    version = "zfs-2.1.11-staging-2023-04-13";
 
-I personally don't believe it should be `!stdenv.isDarwin` because the tests can fail on other platforms added in the future as well (e.g. `mingwW64`)
+I'm curious, why are you prefixing the version here?
