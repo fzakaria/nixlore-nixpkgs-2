@@ -1,35 +1,51 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundler: 2.4.10 -> 2.4.12
-Date: Sun, 16 Apr 2023 01:45:49 +0000
-Message-ID: <226384.patch.2b026ef5dd34@nixpkgs.nixlore.dev>
-In-Reply-To: <226384@nixpkgs.nixlore.dev>
-References: <226384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
+Date: Sun, 16 Apr 2023 01:47:05 +0000
+Message-ID: <226300.c1510018662@nixpkgs.nixlore.dev>
+In-Reply-To: <226300@nixpkgs.nixlore.dev>
+References: <226300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226384/commits/2b026ef5dd34e9b7be8c1859c944d90cd4944543
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#issuecomment-1510018662
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rubygems/rubygems/releases/tag/bundler-v2.4.11
-https://github.com/rubygems/rubygems/releases/tag/bundler-v2.4.12
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 226300` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 5a64808f5f16..4e807716a776 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.4.10";
--  source.sha256 = "sha256-uYBvqUQGOmqGdqj57Ux8d2o2w7yC8mxXYIZ6AoW0oSE=";
-+  version = "2.4.12";
-+  source.sha256 = "sha256-y1VM1Pi/Rx0XeTff5vUv7mCtcLtKr3ENcnD6SiTezk0=";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+  2 packages failed to build:
+
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+
+  8 packages built:
+
+- gnuradio
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradioPackages.gnuradio
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+
+Error message:
+```
+gr-osmosdr> CMake Error at /nix/store/82wfvg0d05n44qfdqm0bb6wnz5fa7sdz-gnuradio-3.9.8.0/lib/cmake/gnuradio/gnuradio-blocksTargets.cmake:61 (set_target_properties):
+gr-osmosdr>   The link interface of target "gnuradio::gnuradio-blocks" contains:
+gr-osmosdr>
+gr-osmosdr>     sndfile::sndfile
+gr-osmosdr>
+gr-osmosdr>   but the target was not found.  Possible reasons include:
+gr-osmosdr>
+gr-osmosdr>     * There is a typo in the target name.
+gr-osmosdr>     * A find_package call is missing for an IMPORTED target.
+gr-osmosdr>     * An ALIAS target is missing.
+gr-osmosdr>
+gr-osmosdr> Call Stack (most recent call first):
+gr-osmosdr>   /nix/store/82wfvg0d05n44qfdqm0bb6wnz5fa7sdz-gnuradio-3.9.8.0/lib/cmake/gnuradio/gnuradio-blocksConfig.cmake:14 (include)
+gr-osmosdr>   /nix/store/82wfvg0d05n44qfdqm0bb6wnz5fa7sdz-gnuradio-3.9.8.0/lib/cmake/gnuradio/GnuradioConfig.cmake:104 (include)
+gr-osmosdr>   CMakeLists.txt:45 (find_package)
+gr-osmosdr>
+```
