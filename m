@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] lxqt.lxqt-openssh-askpass: 1.2.0 -> 1.3.0
-Date: Sun, 16 Apr 2023 17:24:07 +0000
-Message-ID: <226508.patch.47e182132aa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] lxqt.lxqt-panel: 1.2.1 -> 1.3.0
+Date: Sun, 16 Apr 2023 17:24:08 +0000
+Message-ID: <226508.patch.7ad834fb3e24@nixpkgs.nixlore.dev>
 In-Reply-To: <226508@nixpkgs.nixlore.dev>
 References: <226508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/47e182132aa25d5373bb92f1dbb510cdd18d1810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/7ad834fb3e2476c3e58c65f2e8d29439092b2061
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-panel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-index 1c6dc6ab492f..a14cbd7da243 100644
---- a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+index d1b10f4f91f6..fb901742ea65 100644
+--- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+@@ -30,13 +30,13 @@
  
  mkDerivation rec {
-   pname = "lxqt-openssh-askpass";
--  version = "1.2.0";
+   pname = "lxqt-panel";
+-  version = "1.2.1";
 +  version = "1.3.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "1uBgP4cOKypZZbMVYdvgM7GyZI2Ef3XmuAfs0nPzHd0=";
-+    sha256 = "6S+x8Az9e7rZ8i5p6+F3PZjx7k8fJcM1b/55dJdkuOM=";
+-    sha256 = "TwVM0JY+BMvw6e/mzy82AH5E6pPsffE6oadd0BuCZk0=";
++    sha256 = "tSj7GGIvneYapkyqqgSMJtPGApC1fdpiId2XgQF5xf0=";
    };
  
    nativeBuildInputs = [
