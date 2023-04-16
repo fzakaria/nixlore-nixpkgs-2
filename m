@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.3.1 -> 2.3.2
-Date: Sun, 16 Apr 2023 07:27:57 +0000
-Message-ID: <224595.merged.1681630077@nixpkgs.nixlore.dev>
-In-Reply-To: <224595@nixpkgs.nixlore.dev>
-References: <224595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.rdkit: 2022.09.1 -> 2022.09.5
+Date: Sun, 16 Apr 2023 08:47:18 +0000
+Message-ID: <224600.c1510195884@nixpkgs.nixlore.dev>
+In-Reply-To: <224600@nixpkgs.nixlore.dev>
+References: <224600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224595
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224600#issuecomment-1510195884
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e4e7b7df9f0cc4ac169b4769ba5b0f78f4c9b42.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/908
