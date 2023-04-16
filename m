@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldacbt: split headers to "dev" output
-Date: Sun, 16 Apr 2023 10:31:55 +0000
-Message-ID: <226442.c1510279505@nixpkgs.nixlore.dev>
-In-Reply-To: <226442@nixpkgs.nixlore.dev>
-References: <226442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.48.0 -> 1.50.0
+Date: Sun, 16 Apr 2023 10:32:15 +0000
+Message-ID: <226260.merged.1681641135@nixpkgs.nixlore.dev>
+In-Reply-To: <226260@nixpkgs.nixlore.dev>
+References: <226260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226442#issuecomment-1510279505
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226260
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`includedir=` is incorrect in `.pc` file.
+Merged into master as cfa969ee65c198301cdbaa12d79b1ff4df0d1c6f.
