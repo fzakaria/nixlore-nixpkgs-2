@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-views: init at 0.3.2
-Date: Sun, 16 Apr 2023 13:18:19 +0000
-Message-ID: <226257.rc1167923354@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 13:19:42 +0000
+Message-ID: <226257.rc1167923570@nixpkgs.nixlore.dev>
 In-Reply-To: <226257.rc1167905706@nixpkgs.nixlore.dev>
 References: <226257@nixpkgs.nixlore.dev> <226257.rc1167905706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#discussion_r1167923354
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#discussion_r1167923570
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pythonImportsCheck = [ "sqlalchemy_views" ];
 
-We generally don't test coverage, since it is only meaningful to the upstream.
+I guess it's not too bad. Pushing up the changes.
