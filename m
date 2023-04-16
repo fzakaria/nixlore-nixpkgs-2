@@ -1,15 +1,27 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Sun, 16 Apr 2023 14:09:55 +0000
-Message-ID: <226357.c1510391296@nixpkgs.nixlore.dev>
-In-Reply-To: <226357@nixpkgs.nixlore.dev>
-References: <226357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
+Date: Sun, 16 Apr 2023 14:11:16 +0000
+Message-ID: <226256.rc1167932236@nixpkgs.nixlore.dev>
+In-Reply-To: <226256.rc1167931292@nixpkgs.nixlore.dev>
+References: <226256@nixpkgs.nixlore.dev> <226256.rc1167931292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226357#issuecomment-1510391296
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#discussion_r1167932236
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found the issue. It's in the `tools.nix`. I just needed to add the `stdenv.cc.cc` dependency. I'll create the PR soon :)
+> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    repo = pname;
+> +    owner = "druid-io";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-9+xomjSwWDVHkret/mqAZKWOPFRMvVB3CWtFPzrT81k=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace '"console_scripts": ["pydruid = pydruid.console:main"],' ""
+
+Done.
