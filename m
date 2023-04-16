@@ -1,17 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2: 1.7.3331 -> 1.7.4554
-Date: Fri, 14 Apr 2023 18:02:58 +0000
-Message-ID: <219156.c1509032764@nixpkgs.nixlore.dev>
-In-Reply-To: <219156@nixpkgs.nixlore.dev>
-References: <219156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mpvScripts.{blacklistExtensions, seekTo}: Init at unstable-2022-10-02
+Date: Sun, 16 Apr 2023 13:51:46 +0000
+Message-ID: <219349.c1510387083@nixpkgs.nixlore.dev>
+In-Reply-To: <219349@nixpkgs.nixlore.dev>
+References: <219349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219156#issuecomment-1509032764
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219349#issuecomment-1510387083
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this build successfully; I have the repo set as a Nix flake input and I use the pcsx2 package from it.
+Hi @mkg20001 !
 
-I tested the _Shut Down Virtual Machine_ hotkey, which I had to set up since it's not there by default, and I also get the segfult. Personally, it's not a dealbreaker for me. I welcome the improved UI and additional features.
+Sorry, I must have lost the plot at some point: is there anthing else I should change, before this is ready to merge?
+
+PS: Rebased atop `nixos-unstable` to solve a merge conflict.
