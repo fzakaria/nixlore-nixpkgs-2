@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f2fs-tools: 1.15.0 -> 1.16.0
-Date: Sun, 16 Apr 2023 06:15:49 +0000
-Message-ID: <226401.patch.54b2c3d741d2@nixpkgs.nixlore.dev>
-In-Reply-To: <226401@nixpkgs.nixlore.dev>
-References: <226401@nixpkgs.nixlore.dev>
+Subject: Re: `keyd` only remaps laptop keyboard
+Date: Sun, 16 Apr 2023 06:17:54 +0000
+Message-ID: <226346.c1510103907@nixpkgs.nixlore.dev>
+In-Reply-To: <226346@nixpkgs.nixlore.dev>
+References: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226401/commits/54b2c3d741d2105349d250bd7b96d57c1c281bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510103907
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/f2fs-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/f2fs-tools/default.nix b/pkgs/tools/filesystems/f2fs-tools/default.nix
-index f7de571dc099..c2af09857728 100644
---- a/pkgs/tools/filesystems/f2fs-tools/default.nix
-+++ b/pkgs/tools/filesystems/f2fs-tools/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "f2fs-tools";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-RSWvdC6kV0KfyJefK9qyFCWjlezFc7DBOOn+uy7S3Lk=";
-+    sha256 = "sha256-zNG1F//+BTBzlEc6qNVixyuCB6PMZD5Kf8pVK0ePYiA=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Hi @kylechui, I'm the developer of this service. Tbh, it's really experimental :) When I was writing and testing it also worked with external keyboards if I remember correctly. But now I plugged in a USB keyboard and it doesn't work. I will try to investigate this issue and report back. I also noticed some strange behavior that I haven't resolved yet but want to note: sometimes if you do `nixos-rebuild`, your keyboard stops working completely except some fn keys, I was able to resolve this by restarting my laptop. Really strange problem. I'm glad `keyd` isn't that popular so my crooked hands won't affect many people :cry:
