@@ -1,31 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: move headers and mans to "dev" and "man" outputs
-Date: Sun, 16 Apr 2023 06:28:51 +0000
-Message-ID: <226405.patch.e86bbf38ce14@nixpkgs.nixlore.dev>
-In-Reply-To: <226405@nixpkgs.nixlore.dev>
-References: <226405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnuradioPackages.osmosdr: enable for gnuradio 3.10
+Date: Sun, 16 Apr 2023 06:31:58 +0000
+Message-ID: <226300.rc1167736089@nixpkgs.nixlore.dev>
+In-Reply-To: <226300.patch.2634268fa65a@nixpkgs.nixlore.dev>
+References: <226300@nixpkgs.nixlore.dev> <226300.patch.2634268fa65a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226405/commits/e86bbf38ce149ce203882bbca24264ed540fc2a7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226300#discussion_r1167736089
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/file/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -143,6 +143,10 @@ let
+>      };
+>      gr-blocks = {
+>        cmakeEnableFlag = "GR_BLOCKS";
+> +      runtime = [
+> +        # Required to compile wavfile blocks.
+> +        libsndfile
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 35ea4e992d88..45f5ed90577f 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-N1HH+6jbyDHLjXzIr/IQNUWbjOUVXviwiAon0ChHXzs=";
-   };
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   patches = [
-     # Backport fix to identification for pyzip files.
-     # Needed for strip-nondeterminism.
+This should be added to gnuradio 3.9 as well
+https://www.gnuradio.org/news/2021-01-17-gnu-radio-v3.9.0.0-release/
