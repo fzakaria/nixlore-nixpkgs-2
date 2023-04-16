@@ -1,36 +1,18 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlens: 6.4.5 -> 6.4.15
-Date: Sun, 16 Apr 2023 12:07:42 +0000
-Message-ID: <226453.patch.12875aede6e6@nixpkgs.nixlore.dev>
-In-Reply-To: <226453@nixpkgs.nixlore.dev>
-References: <226453@nixpkgs.nixlore.dev>
+Subject: Re: `keyd` only remaps laptop keyboard
+Date: Sun, 16 Apr 2023 12:07:46 +0000
+Message-ID: <226346.c1510355440@nixpkgs.nixlore.dev>
+In-Reply-To: <226346@nixpkgs.nixlore.dev>
+References: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226453/commits/12875aede6e6ae67b645e91b499728b609855d82
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510355440
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/openlens/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @ybnesm could be that this is another problem with `DeviceAllow`. if removing that doesn't fix the problem we'll probably have to drop DynamicUser and run as a fixed user with sufficient group permissions (or root, if all else fails)
 
-diff --git a/pkgs/applications/networking/cluster/openlens/default.nix b/pkgs/applications/networking/cluster/openlens/default.nix
-index 42d3aab63466..4e75338da2b8 100644
---- a/pkgs/applications/networking/cluster/openlens/default.nix
-+++ b/pkgs/applications/networking/cluster/openlens/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "openlens";
--  version = "6.4.5";
-+  version = "6.4.15";
- 
-   src = fetchurl {
-     url = "https://github.com/MuhammedKalkan/OpenLens/releases/download/v${version}/OpenLens-${version}.x86_64.AppImage";
--    sha256 = "sha256-Lwl4unhXSyYCEImiPncAnmIQt26CD4horsREMyi6nuA=";
-+    sha256 = "sha256-Q7Vh+/SKbnQ7HbDlx1XqBXg1U2DaIvY139VrIIdOX5E=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+
+No, it doesn't work without `DeviceAllow` either. Can we just run as root without too much effort like [here](https://github.com/NixOS/nixpkgs/pull/221321#issuecomment-1474853757). This will not damage the system and will be a little easier to maintain.
