@@ -1,19 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hybrid-bar: init at 0.4.9 (based on #200208)
-Date: Sun, 16 Apr 2023 14:45:59 +0000
-Message-ID: <226459.c1510403755@nixpkgs.nixlore.dev>
-In-Reply-To: <226459@nixpkgs.nixlore.dev>
-References: <226459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
+Date: Sun, 16 Apr 2023 14:46:07 +0000
+Message-ID: <226343.rc1167957896@nixpkgs.nixlore.dev>
+In-Reply-To: <226343.r1386979371@nixpkgs.nixlore.dev>
+References: <226343@nixpkgs.nixlore.dev> <226343.r1386979371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226459#issuecomment-1510403755
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1167957896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, should I close #200208 or update it?
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  meta.license = lib.licenses.gpl3Only;
+> +  VENCORD_CRX_URL = "https://clients2.google.com/service/update2/crx?response=redirect&acceptformat=crx2,crx3&prodversion=109.0&x=id%3Dcbghhgpcnddeihccjmnadmkaejncjndb%26installsource%3Dondemand%26uc";
+> +  outputHash = "sha256-lovKwzBa4IMKDZ4TR6lv9pzWV7Vjm1FXG8ZRv4dZ9IM=";
+> +  outputHashAlgo = "sha256";
+> +  outputHashMode = "recursive";
+> +  nativeBuildInputs = [curl p7zip];
+> +  downloadToTemp = false;
+> +} ''
 
-However you prefer it as I won't maintain it ✌🏻️ but as I'm not in the list and it seems OK for you it doesn't matter I guess 🙃
-
-Don't have commit permissions so still finding someone who can 😌
+I don't think we want to hack together our own fetcher here
