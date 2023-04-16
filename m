@@ -1,31 +1,23 @@
-From: "Simon Bruder" <simon@sbruder.de>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: allow using wayland on linux
-Date: Sun, 16 Apr 2023 09:07:30 +0000
-Message-ID: <226426.patch.f9910b39bd31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: allow using wayland on linux
+Date: Sun, 16 Apr 2023 09:10:15 +0000
+Message-ID: <226426.r1386780347@nixpkgs.nixlore.dev>
 In-Reply-To: <226426@nixpkgs.nixlore.dev>
 References: <226426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226426/commits/f9910b39bd3115a72630b1dd102f536faac324fc
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226426#pullrequestreview-1386780347
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index e339b8c0fee1..bf82e7d90350 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -143,7 +143,7 @@ python3.pkgs.buildPythonApplication {
- 
-   buildInputs = [
-     qt6.qtbase
--  ];
-+  ] ++ lib.optional stdenv.isLinux qt6.qtwayland;
-   propagatedBuildInputs = with python3.pkgs; [
-     # This rather long list came from running:
-     #    grep --no-filename -oE "^[^ =]*" python/{requirements.base.txt,requirements.bundle.txt,requirements.qt6_4.txt} | \
+Thanks for catching this!
+
+I didn't mean to lose this, I think I messed up a rebase :sweat_smile:, and I'm still on X11 so I didn't test wayland after every change.
+
+Thanks again for catching my mistake here!
+
+Reviewed-by: euank <euank@users.noreply.github.com>
