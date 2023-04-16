@@ -1,10 +1,12 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jool-cli: fix build
-Date: Sun, 16 Apr 2023 04:10:48 +0000
-Message-ID: <226394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jool-cli: fix build
+Date: Sun, 16 Apr 2023 04:10:49 +0000
+Message-ID: <226394.patch.20761c31d02d@nixpkgs.nixlore.dev>
+In-Reply-To: <226394@nixpkgs.nixlore.dev>
+References: <226394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226394/commits/20761c31d02d1d571772045bf403910b2098fc6a
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,30 +23,29 @@ prior to this, building with iptables-1.8.9 failed with
 > make[2]: *** [Makefile:37: libxt_JOOL_SIIT.so] Error 1
 
 This adds the upstream fix from https://github.com/NICMx/Jool/commit/490ddb0933061cab3c2a7952dffc61789deed565
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226394
-base-commit: f2654e378dfc8153a141a8fcb854b423fe259a27
+ pkgs/os-specific/linux/jool/cli.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/jool/cli.nix b/pkgs/os-specific/linux/jool/cli.nix
+index dbcf9522e723..67e1575ff7e9 100644
+--- a/pkgs/os-specific/linux/jool/cli.nix
++++ b/pkgs/os-specific/linux/jool/cli.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libnl, iptables }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libnl, iptables }:
+ 
+ let
+   sourceAttrs = (import ./source.nix) { inherit fetchFromGitHub; };
+@@ -10,6 +10,11 @@ stdenv.mkDerivation {
+ 
+   src = sourceAttrs.src;
+ 
++  patches = [ (fetchpatch {
++    url = "https://github.com/NICMx/Jool/commit/490ddb0933061cab3c2a7952dffc61789deed565.patch";
++    hash = "sha256-1dpMth0ocPHujlk+96St1a63RipcWiL/CdmSz4O87Lg=";
++  }) ];
++
+   outputs = [
+     "out"
+     "man"
