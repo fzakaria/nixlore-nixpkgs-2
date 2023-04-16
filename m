@@ -1,24 +1,15 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ivpn{,-service}: 3.10.0 -> 3.10.15, init ivpn module
-Date: Sun, 16 Apr 2023 19:14:09 +0000
-Message-ID: <226514.c1510464522@nixpkgs.nixlore.dev>
-In-Reply-To: <226514@nixpkgs.nixlore.dev>
-References: <226514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
+Date: Sun, 16 Apr 2023 19:16:43 +0000
+Message-ID: <226230.c1510464958@nixpkgs.nixlore.dev>
+In-Reply-To: <226230@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226514#issuecomment-1510464522
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#issuecomment-1510464958
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  2 packages built:
-
-- ivpn
-- ivpn-service
+I will test this in the start of the next week hopefully.
