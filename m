@@ -1,43 +1,31 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: allow using wayland on linux
-Date: Sun, 16 Apr 2023 09:07:29 +0000
-Message-ID: <226426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: allow using wayland on linux
+Date: Sun, 16 Apr 2023 09:07:30 +0000
+Message-ID: <226426.patch.f9910b39bd31@nixpkgs.nixlore.dev>
+In-Reply-To: <226426@nixpkgs.nixlore.dev>
+References: <226426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226426/commits/f9910b39bd3115a72630b1dd102f536faac324fc
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This makes the native version of Anki use Wayland natively (without xwayland).
-
-This patch had already been applied in #221229, though I think it got lost while converting the package to `importCargoLock`.
-Is that correct @euank, or was it removed for some other reason?
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226426
-base-commit: 488cc85dcf455ed5a0ae0952fe458e36d3c4057d
+ pkgs/games/anki/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index e339b8c0fee1..bf82e7d90350 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -143,7 +143,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   buildInputs = [
+     qt6.qtbase
+-  ];
++  ] ++ lib.optional stdenv.isLinux qt6.qtwayland;
+   propagatedBuildInputs = with python3.pkgs; [
+     # This rather long list came from running:
+     #    grep --no-filename -oE "^[^ =]*" python/{requirements.base.txt,requirements.bundle.txt,requirements.qt6_4.txt} | \
