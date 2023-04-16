@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
-Date: Sun, 16 Apr 2023 11:40:02 +0000
-Message-ID: <226230.rc1167859944@nixpkgs.nixlore.dev>
-In-Reply-To: <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
-References: <226230@nixpkgs.nixlore.dev> <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 11:41:34 +0000
+Message-ID: <226230.rc1167863501@nixpkgs.nixlore.dev>
+In-Reply-To: <226230.rc1167859944@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev> <226230.rc1167859944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#discussion_r1167859944
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#discussion_r1167863501
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    #   zfs-2.1.9<=x<=2.1.10 is broken with aarch64-linux-6.2
 > -    #   for future releases, please delete this condition.
 
-Are we sure this issue has been fixed? The commit adding this comment doesn't link to an issue. Does anyone know what it was? @PedroHLC maybe?
+It was an issue due to kernel neon start symbols.
