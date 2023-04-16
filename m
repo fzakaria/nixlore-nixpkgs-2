@@ -1,48 +1,39 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] luarocks: change self to finalAttrs
-Date: Sun, 16 Apr 2023 21:03:25 +0000
-Message-ID: <226531.patch.c71a9b40c399@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] argbash: change self to finalAttrs
+Date: Sun, 16 Apr 2023 21:03:26 +0000
+Message-ID: <226531.patch.c299504136b3@nixpkgs.nixlore.dev>
 In-Reply-To: <226531@nixpkgs.nixlore.dev>
 References: <226531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/c71a9b40c39906f64634b6bd95aa3c0e52c4a544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/c299504136b30714290e274b50debc14e43894b6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/luarocks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/argbash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index 581b4eaeb892..c8d36a1e3313 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -17,14 +17,14 @@
- , installShellFiles
+diff --git a/pkgs/development/tools/misc/argbash/default.nix b/pkgs/development/tools/misc/argbash/default.nix
+index 1b157702b299..bf33e788633e 100644
+--- a/pkgs/development/tools/misc/argbash/default.nix
++++ b/pkgs/development/tools/misc/argbash/default.nix
+@@ -7,14 +7,14 @@
+ , runtimeShell
  }:
  
 -stdenv.mkDerivation (self: {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "luarocks";
-   version = "3.9.1";
+   pname = "argbash";
+   version = "2.10.0";
  
    src = fetchFromGitHub {
-     owner = "luarocks";
-     repo = "luarocks";
--    rev = "v${self.version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-G6HDap3pspeQtGDBq+ukN7kftDaT/CozMVdYM60F6HI=";
+     owner = "matejak";
+     repo = "argbash";
+-    rev = self.version;
++    rev = finalAttrs.version;
+     hash = "sha256-G739q6OhsXEldpIxiyOU51AmG4RChMqaN1t2wOy6sPU=";
    };
  
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (self: {
-               --suffix LUA_CPATH ";" "$(echo "$out"/lib/lua/*/)?.so" \
-               --suffix LUA_CPATH ";" "$(echo "$out"/share/lua/*/)?/init.lua" \
-               --suffix PATH : ${lib.makeBinPath ([ unzip ] ++
--                lib.optionals (self.pname == "luarocks-nix") [ file nix-prefetch-git ])}
-+                lib.optionals (finalAttrs.pname == "luarocks-nix") [ file nix-prefetch-git ])}
-         }
-     done
-   '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
