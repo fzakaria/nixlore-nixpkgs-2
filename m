@@ -1,31 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdecor: move headers out to "dev" output
-Date: Sun, 16 Apr 2023 06:21:00 +0000
-Message-ID: <226402.patch.1e803e76610d@nixpkgs.nixlore.dev>
-In-Reply-To: <226402@nixpkgs.nixlore.dev>
-References: <226402@nixpkgs.nixlore.dev>
+Subject: Package request: Arianna
+Date: Sun, 16 Apr 2023 06:23:20 +0000
+Message-ID: <226403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226402/commits/1e803e76610da5ee45a9087c5ab4d38133fb52e5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226403
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdecor/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description**
 
-diff --git a/pkgs/development/libraries/libdecor/default.nix b/pkgs/development/libraries/libdecor/default.nix
-index 34b4e021b0f1..64fc11f500f0 100644
---- a/pkgs/development/libraries/libdecor/default.nix
-+++ b/pkgs/development/libraries/libdecor/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0qdg3r7k086wzszr969s0ljlqdvfqm31zpl8p5h397bw076zr6p2";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+An ebook reader and library management app supporting ".epub" files. Arianna discovers your books automatically, and sorts them by categories, genres and authors.
+
+**Metadata**
+
+* homepage URL: https://apps.kde.org/arianna/
+* source URL: https://invent.kde.org/graphics/arianna
+* license: gpl3.0(+?)
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226403
