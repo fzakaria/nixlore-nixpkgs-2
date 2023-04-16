@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] form: 4.3.0 -> 4.3.1
-Date: Sun, 16 Apr 2023 15:18:22 +0000
-Message-ID: <226412.merged.1681658302@nixpkgs.nixlore.dev>
-In-Reply-To: <226412@nixpkgs.nixlore.dev>
-References: <226412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trino-python-client: init at 0.322.0
+Date: Sun, 16 Apr 2023 15:19:08 +0000
+Message-ID: <226258.c1510411461@nixpkgs.nixlore.dev>
+In-Reply-To: <226258@nixpkgs.nixlore.dev>
+References: <226258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226412
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226258#issuecomment-1510411461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f30febf83039aaa4a4399d46d068900a2b449de6.
+@ofborg build python3.pkgs.trino-python-client
+
+ofborg will not build `python3Packages` automatically. Make sure to use `python310Packages` (the default python version right now), or a specific other version you are targeting.
