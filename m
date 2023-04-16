@@ -1,15 +1,15 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QT6 programs fail when using a custom keyboard layout
-Date: Sun, 16 Apr 2023 16:32:34 +0000
-Message-ID: <226484.c1510426750@nixpkgs.nixlore.dev>
-In-Reply-To: <226484@nixpkgs.nixlore.dev>
-References: <226484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.27.0 -> 0.28.2
+Date: Sun, 16 Apr 2023 16:36:02 +0000
+Message-ID: <226367.merged.1681662962@nixpkgs.nixlore.dev>
+In-Reply-To: <226367@nixpkgs.nixlore.dev>
+References: <226367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226484#issuecomment-1510426750
-X-GitHub-Login: axgfn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226367
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this issue a few days ago as well, and worked around it by remapping my keyboard with kanata instead of xkb. It seems to affect all Qt 6 apps, not just Anki, and only at startup. (So if you change the layout with `setxkbmap us` before starting Anki, then change back to your custom layout after it's running, Anki will use the custom layout correctly.)
+Merged into master as b605a205390e53e18c03329ab3dba489970c1e0a.
