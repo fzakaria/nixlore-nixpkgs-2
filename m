@@ -1,39 +1,39 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powertop: change substitute for xset
-Date: Sun, 16 Apr 2023 12:42:33 +0000
-Message-ID: <226461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powertop: change substitute for xset
+Date: Sun, 16 Apr 2023 12:42:34 +0000
+Message-ID: <226461.patch.670a63252919@nixpkgs.nixlore.dev>
+In-Reply-To: <226461@nixpkgs.nixlore.dev>
+References: <226461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461/commits/670a6325291962dd852679273f60501fe81490a0
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-I found frequently and recurring warning that xset is missing, but I don't have a need to install it in my user-space (which could be true for most wayland users?). I kept the change as minimal as possible but could adapt it for the other substition which would make it far bigger as it would be bluez.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226461
-base-commit: 6bf4cde63f78b2d58346d2574beb6c49c23ff247
+ pkgs/os-specific/linux/powertop/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
+index 02c2851177a7..481cf1cd3bb5 100644
+--- a/pkgs/os-specific/linux/powertop/default.nix
++++ b/pkgs/os-specific/linux/powertop/default.nix
+@@ -12,6 +12,7 @@
+ , nix-update-script
+ , testers
+ , powertop
++, xorg
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
+-    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "xset"
++    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.getExe xorg.xset}"
+     substituteInPlace src/tuning/bluetooth.cpp --replace "/usr/bin/hcitool" "hcitool"
+   '';
+ 
