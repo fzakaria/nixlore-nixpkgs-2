@@ -1,15 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: make overrriding with separate debug info useful
-Date: Sun, 16 Apr 2023 15:19:17 +0000
-Message-ID: <219427.c1510411499@nixpkgs.nixlore.dev>
-In-Reply-To: <219427@nixpkgs.nixlore.dev>
-References: <219427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.3.4 -> 1.4.1
+Date: Sun, 16 Apr 2023 19:34:26 +0000
+Message-ID: <219266.c1510468019@nixpkgs.nixlore.dev>
+In-Reply-To: <219266@nixpkgs.nixlore.dev>
+References: <219266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219427#issuecomment-1510411499
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219266#issuecomment-1510468019
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very useful, thank you.
+@linsui, thank you! I remove unnecessary code.
