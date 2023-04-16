@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.12.2 -> 2.12.3
-Date: Sun, 16 Apr 2023 11:38:11 +0000
-Message-ID: <226372.merged.1681645091@nixpkgs.nixlore.dev>
-In-Reply-To: <226372@nixpkgs.nixlore.dev>
-References: <226372@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
+Date: Sun, 16 Apr 2023 11:40:02 +0000
+Message-ID: <226230.rc1167859944@nixpkgs.nixlore.dev>
+In-Reply-To: <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
+References: <226230@nixpkgs.nixlore.dev> <226230.patch.4d03dc7194eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226372
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#discussion_r1167859944
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c6acd021d18708642bb9328731f88d29b6773f7.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -227,42 +227,25 @@ in {
+> [...]
+> +    sha256 = "sha256-ZREe6r7Z8JPj6dEmJesU1hVFwegx0J5CYeZ2b4draKY=";
+>    };
+> 
+>    zfsUnstable = common {
+>      # check the release notes for compatible kernels
+> -    # NOTE:
+> -    #   zfs-2.1.9<=x<=2.1.10 is broken with aarch64-linux-6.2
+> -    #   for future releases, please delete this condition.
+
+Are we sure this issue has been fixed? The commit adding this comment doesn't link to an issue. Does anyone know what it was? @PedroHLC maybe?
