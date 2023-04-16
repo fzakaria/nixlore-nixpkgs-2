@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Sun, 16 Apr 2023 07:00:53 +0000
-Message-ID: <169116.rc1167743204@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 07:24:12 +0000
+Message-ID: <169116.rc1167751721@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc1163342768@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc1163342768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1167743204
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1167751721
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          # ensure proper ordering while stopping
 > +          Type = "oneshot";
 
-Sorry, i still dont understand why it's desirable to flush, and why this is on by default.
+> Sorry, i still dont understand why it's desirable to flush, and why this is on by default.
 
-If i use network in initrd, I'd expect systemd-networkd in initrd config to be semi-compatible with the one on my real system, so i don't quite understand what we gain from flushing all addresses, and this is not very obvious from reading the option description. What's the actual breakage for a "default user" (probably doing DHCP on all wired interfaces) if this is left on?
-
-Also note this only brings interfaces down (and maybe removes addresses or links)? It doesn't delete stacked interfaces like vlans or bonds.
+@flokli Well, for one thing, this PR changes it so it *isn't* on by default if systemd initrd is enabled. And whether or not the desire to flush makes sense is sort of immaterial to this PR, no? The option has existed in the scripted initrd for a long time. This PR merely implements the feature, and disables it by default with systemd initrd because you're right, it doesn't really make a whole lot of sense most of the time I don't think
