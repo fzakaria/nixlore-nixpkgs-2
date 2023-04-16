@@ -1,49 +1,40 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chirp: Crash on opening or saving files
-Date: Sun, 16 Apr 2023 20:06:50 +0000
-Message-ID: <226524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamdeck-ui: add qt5.qtwayland on linux as dependency
+Date: Sun, 16 Apr 2023 20:07:45 +0000
+Message-ID: <226525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226524
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226525
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using the file manager in chirp (specifically the version used in nixpkgs-unstable) causes the program to crash
+###### Description of changes
 
+For me it's needed under sway/wayland otherwise it's not starting up
 
-Console errors:
-```
-(chirp:1302680): GLib-GIO-ERROR **: 16:10:18.314: No GSettings schemas are installed on the system
-Trace/breakpoint trap (core dumped)
-```
-Similar issues seem to have been fixed with wrapGAppsHook, but I can't seem to figure it out.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `chirp` from nixpkgs-unstable
-2. Try to open a file via the file->open dialogue, or try to save a file.
-
-### Expected behavior
-The program does not crash, allows file saving and loading.
-
-### Notify maintainers
-None listed so pinging last few contributors:
-@mrene @wegank @pkharvey @greizgh 
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.23, NixOS, 22.11 (Raccoon), 22.11.20230414.fda0d99`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `""`
- - nixpkgs: `/nix/store/791ch44m51d5q00aa6fp9bq3mzfr3gr1-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226524
+GitHub: https://github.com/NixOS/nixpkgs/pull/226525
+base-commit: 6bf4cde63f78b2d58346d2574beb6c49c23ff247
