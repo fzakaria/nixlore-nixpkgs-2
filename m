@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feed2imap-go: init at 1.6.0
-Date: Sun, 16 Apr 2023 05:16:15 +0000
-Message-ID: <222690.c1510076907@nixpkgs.nixlore.dev>
-In-Reply-To: <222690@nixpkgs.nixlore.dev>
-References: <222690@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 14:40:16 +0000
+Message-ID: <222690.rc1167957089@nixpkgs.nixlore.dev>
+In-Reply-To: <222690.patch.ecb528d66387@nixpkgs.nixlore.dev>
+References: <222690@nixpkgs.nixlore.dev> <222690.patch.ecb528d66387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222690#issuecomment-1510076907
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222690#discussion_r1167957089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix b/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-dtui0eChZXTrvprX3py/xCGmbHUYhk7nCHQ9pwBMHRY=";
+> +
+> +  postInstall = ''
+> +    # Move the print-cache tool out of the PATH, seems to be an internal development tool
+> +    mkdir $out/libexec
+> +    mv $out/bin/print-cache $out/libexec
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2086
+Is this even used or does it work in this location without extra patches? if not we can just delete it
