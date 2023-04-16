@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludusavi: 0.15.0 -> 0.17.1
-Date: Sun, 16 Apr 2023 02:25:56 +0000
-Message-ID: <224546.merged.1681611956@nixpkgs.nixlore.dev>
-In-Reply-To: <224546@nixpkgs.nixlore.dev>
-References: <224546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: patch in completion scripts references to environment utilities
+Date: Sun, 16 Apr 2023 07:27:59 +0000
+Message-ID: <224474.merged.1681630079@nixpkgs.nixlore.dev>
+In-Reply-To: <224474@nixpkgs.nixlore.dev>
+References: <224474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224474
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1da80d6000d5b9d2ab7036e1787e4552f559922f.
+Merged into staging as c12b53b19db6985317006072473f73c2f51d83c5.
