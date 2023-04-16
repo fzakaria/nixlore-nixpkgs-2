@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.nextdns: 1.3.0 -> 1.4.0
-Date: Sun, 16 Apr 2023 14:13:46 +0000
-Message-ID: <226475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.hahomematic: 2023.3.1 -> 2023.4.0
+Date: Sun, 16 Apr 2023 14:13:58 +0000
+Message-ID: <226476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226476
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nextdns/compare/refs/tags/1.3.0...1.4.0
+Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.3.1...2023.4.0
 
-Changelog: https://github.com/bieniu/nextdns/releases/tag/1.4.0
+Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.4.0
 
 ###### Description of changes
 
@@ -38,5 +38,5 @@ Changelog: https://github.com/bieniu/nextdns/releases/tag/1.4.0
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226475
-base-commit: 15d2574cdcaec89fff5971163b51f0304b6006d7
+GitHub: https://github.com/NixOS/nixpkgs/pull/226476
+base-commit: 8ca3f7a459ad479dd65bc43a43d3822d58f699b0
