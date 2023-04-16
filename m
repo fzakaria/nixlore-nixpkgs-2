@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] liferea: 1.14.4 -> 1.14.5
-Date: Sun, 16 Apr 2023 08:12:57 +0000
-Message-ID: <226418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.14.4 -> 1.14.5
+Date: Sun, 16 Apr 2023 08:12:58 +0000
+Message-ID: <226184.c1510173251@nixpkgs.nixlore.dev>
+In-Reply-To: <226184@nixpkgs.nixlore.dev>
+References: <226184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226184#issuecomment-1510173251
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #226184.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/226418
-base-commit: c1349d64ab95d7340aca08bca72d94a1d8e4e981
+Successfully created backport PR for `release-22.11`:
+- #226418
