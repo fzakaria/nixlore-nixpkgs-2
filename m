@@ -1,28 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feed2imap-go: init at 1.6.0
-Date: Sun, 16 Apr 2023 15:10:10 +0000
-Message-ID: <222690.rc1167961423@nixpkgs.nixlore.dev>
-In-Reply-To: <222690.rc1167957156@nixpkgs.nixlore.dev>
-References: <222690@nixpkgs.nixlore.dev> <222690.rc1167957156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pysam: Fix build
+Date: Sun, 16 Apr 2023 15:41:01 +0000
+Message-ID: <222906.c1510416253@nixpkgs.nixlore.dev>
+In-Reply-To: <222906@nixpkgs.nixlore.dev>
+References: <222906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222690#discussion_r1167961423
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222906#issuecomment-1510416253
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix b/pkgs/applications/networking/feedreaders/feed2imap-go/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    mv $out/bin/print-cache $out/libexec
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Uploads rss feeds as e-mails onto an IMAP server";
-> +    homepage = "https://github.com/Necoro/feed2imap-go";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.linux;
-
-```suggestion
-```
+@GrahamcOfBorg eval
