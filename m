@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.contextmapper.context-mapper-?= =?utf-8?q?vscode-extension:_init=E2=80=A6?=
-Date: Sun, 16 Apr 2023 12:29:13 +0000
-Message-ID: <200386.rc1167894290@nixpkgs.nixlore.dev>
-In-Reply-To: <200386.patch.ec50349c2b1c@nixpkgs.nixlore.dev>
-References: <200386@nixpkgs.nixlore.dev> <200386.patch.ec50349c2b1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hybrid-bar: init at 0.4.9
+Date: Sun, 16 Apr 2023 12:36:27 +0000
+Message-ID: <200208.c1510361720@nixpkgs.nixlore.dev>
+In-Reply-To: <200208@nixpkgs.nixlore.dev>
+References: <200208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200386#discussion_r1167894290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200208#issuecomment-1510361720
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/contextmapper.context-mapper-vscode-extension/default.nix b/pkgs/applications/editors/vscode/extensions/contextmapper.context-mapper-vscode-extension/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    name = "context-mapper-vscode-extension";
-> +    publisher = "contextmapper";
-> +    version = "6.7.0";
-> +    sha256 = "sha256-vlDVqn1Je0eo5Nf2gyotSvhIa07tWCINe79RZSyMzcA=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    graphviz
+> 0.4.9 already.
 
-This seems unused
+see https://github.com/NixOS/nixpkgs/pull/226459 for now - but not planning in maintaining it as I only tested it for now :)
