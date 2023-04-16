@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] ungoogled-chromium: 112.0.5615.50 -> 112.0.5615.121
-Date: Sun, 16 Apr 2023 03:39:54 +0000
-Message-ID: <226332.merged.1681616394@nixpkgs.nixlore.dev>
-In-Reply-To: <226332@nixpkgs.nixlore.dev>
-References: <226332@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tmuxifier
+Date: Sun, 16 Apr 2023 03:42:21 +0000
+Message-ID: <226393.c1510033095@nixpkgs.nixlore.dev>
+In-Reply-To: <226393@nixpkgs.nixlore.dev>
+References: <226393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226332
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226393#issuecomment-1510033095
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as c1349d64ab95d7340aca08bca72d94a1d8e4e981.
+Maybe the `tmux` maintainers can add this? Maybe as a tmux option? `programs.tmux.plugins.tmuxifier.enable`?
+@rapenne-s 
+@SuperSandro2000 
+@fpletz 
+@tobias-hammerschmidt
