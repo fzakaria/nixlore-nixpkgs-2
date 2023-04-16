@@ -1,76 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcbuild: add ProductBuildVersion
-Date: Sun, 16 Apr 2023 10:40:08 +0000
-Message-ID: <226446.patch.424e5ca7c99f@nixpkgs.nixlore.dev>
-In-Reply-To: <226446@nixpkgs.nixlore.dev>
-References: <226446@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wlroots/gamescope
+Date: Sun, 16 Apr 2023 10:40:52 +0000
+Message-ID: <226328.c1510283309@nixpkgs.nixlore.dev>
+In-Reply-To: <226328@nixpkgs.nixlore.dev>
+References: <226328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226446/commits/424e5ca7c99f5a4c08f8480bc3be395181ec827a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226328#issuecomment-1510283309
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/xcbuild/sdks.nix    | 12 +++++++-----
- pkgs/development/tools/xcbuild/wrapper.nix |  7 ++++---
- 2 files changed, 11 insertions(+), 8 deletions(-)
+I'll bump quite a lot of people, apologies in advance.
 
-diff --git a/pkgs/development/tools/xcbuild/sdks.nix b/pkgs/development/tools/xcbuild/sdks.nix
-index e1b8254d7fd8..bf16bf132d77 100644
---- a/pkgs/development/tools/xcbuild/sdks.nix
-+++ b/pkgs/development/tools/xcbuild/sdks.nix
-@@ -1,5 +1,5 @@
- { runCommand, lib, toolchainName, sdkName
--, writeText, version, xcodePlatform }:
-+, writeText, xcodePlatform, sdkVer, productBuildVer }:
- 
- let
-   inherit (lib.generators) toPlist toJSON;
-@@ -8,14 +8,16 @@ let
-     CanonicalName = sdkName;
-     DisplayName = sdkName;
-     Toolchains = [ toolchainName ];
--    Version = version;
--    MaximumDeploymentTarget = version;
-+    Version = sdkVer;
-+    MaximumDeploymentTarget = sdkVer;
-     isBaseSDK = "YES";
-   };
- 
--  SystemVersion = {
-+  SystemVersion = lib.optionalAttrs (productBuildVer != null) {
-+    ProductBuildVersion = productBuildVer;
-+  } // {
-     ProductName = "Mac OS X";
--    ProductVersion = version;
-+    ProductVersion = sdkVer;
-   };
- in
- 
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index 35eddd40f859..9c8c846e5cca 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -2,7 +2,9 @@
- , CoreServices, ImageIO, CoreGraphics
- , xcodePlatform ? stdenv.targetPlatform.xcodePlatform or "MacOSX"
- , xcodeVer ? stdenv.targetPlatform.xcodeVer or "9.4.1"
--, sdkVer ? stdenv.targetPlatform.darwinSdkVersion or "10.12" }:
-+, sdkVer ? stdenv.targetPlatform.darwinSdkVersion or "10.12"
-+, productBuildVer ? null
-+}:
- 
- let
- 
-@@ -23,8 +25,7 @@ let
-   };
- 
-   sdks = callPackage ./sdks.nix {
--    inherit toolchainName sdkName xcodePlatform;
--    version = sdkVer;
-+    inherit toolchainName sdkName xcodePlatform sdkVer productBuildVer;
-   };
- 
-   platforms = callPackage ./platforms.nix {
+@nrdxp @pedrohlc @Scrumplex @zhaofengli
