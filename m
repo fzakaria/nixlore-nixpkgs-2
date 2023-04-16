@@ -1,20 +1,23 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "leon-barrett" <leon-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
-Date: Sun, 16 Apr 2023 16:56:30 +0000
-Message-ID: <226343.rc1167976063@nixpkgs.nixlore.dev>
-In-Reply-To: <226343.rc1167957422@nixpkgs.nixlore.dev>
-References: <226343@nixpkgs.nixlore.dev> <226343.rc1167957422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/make-disk-image: fix contents dir paths
+Date: Sun, 16 Apr 2023 16:56:45 +0000
+Message-ID: <226214.rc1167976088@nixpkgs.nixlore.dev>
+In-Reply-To: <226214.rc1167590454@nixpkgs.nixlore.dev>
+References: <226214@nixpkgs.nixlore.dev> <226214.rc1167590454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1167976063
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226214#discussion_r1167976088
+X-GitHub-Login: leon-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
-> @@ -0,0 +1,26 @@
-> +# Webcord with Vencord.
-> +# Utilizes the Vencord Chrome extension.
+> diff --git a/nixos/tests/common/ec2.nix b/nixos/tests/common/ec2.nix
+> @@ -36,6 +37,8 @@ with pkgs.lib;
+>                  "create",
+>                  "-f",
+>                  "qcow2",
+> +                "-F",
+> +                "qcow2",
 
-added to description
+Okay, thanks, I wasn't sure quite how to format it.
