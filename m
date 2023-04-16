@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Sun, 16 Apr 2023 13:55:53 +0000
-Message-ID: <226006.rc1167929657@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 14:59:09 +0000
+Message-ID: <226006.rc1167959667@nixpkgs.nixlore.dev>
 In-Reply-To: <226006.rc1167674229@nixpkgs.nixlore.dev>
 References: <226006@nixpkgs.nixlore.dev> <226006.rc1167674229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006#discussion_r1167929657
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226006#discussion_r1167959667
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +
 
-I'm too in favor of `common.nix` along with `default.nix` and `lts.nix` or alike BTW. I don't expect upstream to change their build system that much that and I expect the deviations between the expressions to be small.
+Thanks for chiming in on this, @doronbehar. I'd be happy to re-add the `common.nix` if the maintainers or a majority of nixpkgs developer / contributors speaks in favor of it. If I remember correctly there are less than a handful for and against it :)
