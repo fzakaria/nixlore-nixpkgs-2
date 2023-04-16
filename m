@@ -1,38 +1,86 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] master_me: init at 1.2.0
-Date: Sun, 16 Apr 2023 00:00:52 +0000
-Message-ID: <226373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] master_me: init at 1.2.0
+Date: Sun, 16 Apr 2023 00:00:53 +0000
+Message-ID: <226373.patch.060a39096f18@nixpkgs.nixlore.dev>
+In-Reply-To: <226373@nixpkgs.nixlore.dev>
+References: <226373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226373/commits/060a39096f18f634a190ae6ccfbebd77cbd787bc
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226373
-base-commit: e9dafc01f112073daec510acadf4d9449d34c0d2
+ pkgs/applications/audio/master_me/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/audio/master_me/default.nix
+
+diff --git a/pkgs/applications/audio/master_me/default.nix b/pkgs/applications/audio/master_me/default.nix
+new file mode 100644
+index 000000000000..cc45a8fbee45
+--- /dev/null
++++ b/pkgs/applications/audio/master_me/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libGL
++, libX11
++, libXext
++, libXrandr
++, pkg-config
++, python3
++, Cocoa
++}:
++stdenv.mkDerivation rec {
++  pname = "master_me";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "trummerschlunk";
++    repo = "master_me";
++    rev = version;
++    fetchSubmodules = true;
++    sha256 = "sha256-FG3X1dOF9KRHHSnd5/zP+GrYCB2O0y+tnI5/l9tNhyE=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libGL python3 ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa ]
++    ++ lib.optionals stdenv.isLinux [ libX11 libXext libXrandr ];
++
++  enableParallelBuilding = true;
++
++  postPatch = ''
++    patchShebangs ./dpf/utils/
++  '';
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/trummerschlunk/master_me";
++    description = "automatic mastering plugin for live streaming, podcasts and internet radio";
++    maintainers = with maintainers; [ magnetophon ];
++    platforms = platforms.all;
++    broken = stdenv.isDarwin; # error: no type or protocol named 'NSPasteboardType'
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ccdfa2dd184..922315d09ff6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28759,6 +28759,10 @@ with pkgs;
+ 
+   masterpdfeditor4 = libsForQt5.callPackage ../applications/misc/masterpdfeditor4 { };
+ 
++  master_me = callPackage ../applications/audio/master_me {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
++
+   pdfstudio2021 = callPackage ../applications/misc/pdfstudio {
+     year = "2021";
+   };
