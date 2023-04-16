@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.30.5 -> 0.30.7
-Date: Sun, 16 Apr 2023 02:27:20 +0000
-Message-ID: <222889.merged.1681612040@nixpkgs.nixlore.dev>
-In-Reply-To: <222889@nixpkgs.nixlore.dev>
-References: <222889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp: 0.4 -> 0.5.1
+Date: Sun, 16 Apr 2023 05:14:48 +0000
+Message-ID: <222654.c1510075127@nixpkgs.nixlore.dev>
+In-Reply-To: <222654@nixpkgs.nixlore.dev>
+References: <222654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222654#issuecomment-1510075127
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ff798b6cb0ae701d447b6db45cdf74ac4c0754.
+Closing PR since #226317 is more up-to-date and ready to merge.
