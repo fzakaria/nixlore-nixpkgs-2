@@ -1,40 +1,142 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "Dmitriy Kholkin" <ataraxiadev@ataraxiadev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ivpn-ui: init at 3.10.14
-Date: Sun, 16 Apr 2023 19:36:57 +0000
-Message-ID: <226518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ivpn-ui: init at 3.10.14
+Date: Sun, 16 Apr 2023 19:36:58 +0000
+Message-ID: <226518.patch.0683c927678c@nixpkgs.nixlore.dev>
+In-Reply-To: <226518@nixpkgs.nixlore.dev>
+References: <226518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518/commits/0683c927678c97d998d9363b1a0b997db5cabae3
 X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-init ivpn-ui at 3.10.14.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226518
-base-commit: 4a5817c44a62c415ce3ec24ff832d12108805012
+ pkgs/tools/networking/ivpn-ui/default.nix | 103 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/tools/networking/ivpn-ui/default.nix
+
+diff --git a/pkgs/tools/networking/ivpn-ui/default.nix b/pkgs/tools/networking/ivpn-ui/default.nix
+new file mode 100644
+index 000000000000..fcaae31d3d58
+--- /dev/null
++++ b/pkgs/tools/networking/ivpn-ui/default.nix
+@@ -0,0 +1,103 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, nodejs-16_x
++, electron_24
++, jq
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++, ivpn
++, openssl
++, glib
++}:
++
++let
++  buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs-16_x; };
++  electron = electron_24;
++
++  desktopItem = makeDesktopItem {
++    name = "IVPN";
++    desktopName = "IVPN";
++    comment = "UI interface for IVPN";
++    genericName = "VPN client";
++    exec = "ivpn-ui";
++    icon = "ivpn";
++    type = "Application";
++    startupNotify = true;
++    categories = [ "Network" ];
++  };
++in buildNpmPackage' rec {
++  pname = "ivpn-ui";
++  version = "3.10.14";
++
++  src = fetchFromGitHub {
++    owner = "ivpn";
++    repo = "desktop-app";
++    rev = "v${version}";
++    hash = "sha256-zHBjAEVHjnHMuUutwQQCCcZ7+Fz3C4GCAV3/jgZgwhM=";
++  };
++
++  env = {
++    ELECTRON_OVERRIDE_DIST_PATH = "${electron}/bin";
++    ELECTRON_CACHE = ".cache/electron";
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++    NODE_OPTIONS = "--openssl-legacy-provider";
++  };
++
++  npmBuildScript = "electron:build";
++  npmDepsHash = "sha256-U7Jurq7Dv9oRZushf8yeHuqe3pKTBJ/9hpS/iQzIYkI=";
++
++  sourceRoot = "source/ui";
++
++  nativeBuildInputs = [
++    jq
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  desktopItems = [ desktopItem ];
++
++  # electron-builder attempts to download Electron frow web,
++  # so we need to provide a zipped version of Electron.
++  # The version of Electron that we provide may differ from the one
++  # in the package-lock.json file, but it should not cause any problems.
++  preBuild = ''
++    mkdir -p .cache/electron
++    ln -sf ${electron.src} .cache/electron/electron-v$(jq -r '.devDependencies.electron' package.json)-linux-x64.zip
++
++    substituteInPlace src/daemon-client/index.js \
++      --replace "/usr/bin/gsettings" "${glib}/bin/gsettings" \
++      --replace "/usr/bin/ivpn exclude" "${ivpn}/bin/ivpn exclude"
++
++    substituteInPlace src/helpers/main_platform.js \
++      --replace "/usr/bin/openssl" "${openssl}/bin/openssl"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/opt/ivpn-ui $out/share/icons/hicolor/scalable/apps
++
++    pushd dist_electron/linux-unpacked
++    cp -r locales resources $out/opt/ivpn-ui
++    cp ivpn-ui $out/bin
++    popd
++
++    cp References/Linux/ui/ivpnicon.svg $out/share/icons/hicolor/scalable/apps/ivpn.svg
++
++    makeWrapper '${electron}/bin/electron' "$out/bin/ivpn-ui" \
++      --add-flags $out/opt/ivpn-ui/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Official IVPN Desktop app";
++    homepage = "https://www.ivpn.net/apps";
++    changelog = "https://github.com/ivpn/desktop-app/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ataraxiasjel ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 73594265adf1..dae1f0318a7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1558,6 +1558,8 @@ with pkgs;
+ 
+   inherit (callPackage ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
+ 
++  ivpn-ui = callPackage ../tools/networking/ivpn-ui { };
++
+   jobber = callPackage ../tools/system/jobber { };
+ 
+   kanata = callPackage ../tools/system/kanata { };
