@@ -1,40 +1,30 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] edk2: 202211 -> 202302
-Date: Sun, 16 Apr 2023 14:47:48 +0000
-Message-ID: <226485.patch.57b3d721c5a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] edk2: add raitobezarius as a maintainer
+Date: Sun, 16 Apr 2023 14:47:49 +0000
+Message-ID: <226485.patch.8bc95b53ba3d@nixpkgs.nixlore.dev>
 In-Reply-To: <226485@nixpkgs.nixlore.dev>
 References: <226485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226485/commits/57b3d721c5a0bc67934222c9451f0c3c57fc5800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226485/commits/8bc95b53ba3d4fd81e48683e22a20e7f46b0afe9
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/edk2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/edk2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index 41189be5dbd2..a261e34e22fc 100644
+index a261e34e22fc..0903d2880ee9 100644
 --- a/pkgs/development/compilers/edk2/default.nix
 +++ b/pkgs/development/compilers/edk2/default.nix
-@@ -36,7 +36,7 @@ buildType = if stdenv.isDarwin then
- 
- edk2 = buildStdenv.mkDerivation {
-   pname = "edk2";
--  version = "202211";
-+  version = "202302";
- 
-   patches = [
-     # pass targetPrefix as an env var
-@@ -52,7 +52,7 @@ edk2 = buildStdenv.mkDerivation {
-     repo = "edk2";
-     rev = "edk2-stable${edk2.version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-0jE73xPyenAcgJ1mS35oTc5cYw7jJvVYxhPdhTWpKA0=";
-+    hash = "sha256-KZ5bTdaStO2M1hLPx9LsUSMl9NEiZeYMmFiShxCJqJM=";
+@@ -86,6 +86,7 @@ edk2 = buildStdenv.mkDerivation {
+     homepage = "https://github.com/tianocore/tianocore.github.io/wiki/EDK-II/";
+     license = licenses.bsd2;
+     platforms = with platforms; aarch64 ++ arm ++ i686 ++ x86_64;
++    maintainers = [ maintainers.raitobezarius ];
    };
  
-   nativeBuildInputs = [ pythonEnv ];
+   passthru = {
