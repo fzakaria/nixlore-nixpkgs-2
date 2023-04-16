@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.10?=
-Date: Sun, 16 Apr 2023 19:16:43 +0000
-Message-ID: <226230.c1510464958@nixpkgs.nixlore.dev>
-In-Reply-To: <226230@nixpkgs.nixlore.dev>
-References: <226230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: reintroduce "hostnamed, localed, timedated: disable methods that change system settings" patch
+Date: Sun, 16 Apr 2023 19:21:07 +0000
+Message-ID: <226192.merged.1681672867@nixpkgs.nixlore.dev>
+In-Reply-To: <226192@nixpkgs.nixlore.dev>
+References: <226192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226230#issuecomment-1510464958
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226192
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will test this in the start of the next week hopefully.
+Merged into staging as 503149ba12fc2dd026b71f58c19d9f15b54780c0.
