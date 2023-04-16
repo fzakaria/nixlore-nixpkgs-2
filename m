@@ -1,41 +1,53 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: 0.0.2821 -> 0.0.3179
-Date: Sun, 16 Apr 2023 05:06:09 +0000
-Message-ID: <226396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: 0.0.2821 -> 0.0.3179
+Date: Sun, 16 Apr 2023 05:06:10 +0000
+Message-ID: <226396.patch.84987d3dfd13@nixpkgs.nixlore.dev>
+In-Reply-To: <226396@nixpkgs.nixlore.dev>
+References: <226396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226396/commits/84987d3dfd13f9c95c2a55fcd3ef23a61e6e1379
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest Verible. Most notable the language server now supports all AUTO* expansions (similar to emacs verilog mode) as well as 'go to definition' and 'go to references'.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - all 569 unit tests pass
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226396
-base-commit: f2654e378dfc8153a141a8fcb854b423fe259a27
+ .../tools/language-servers/verible/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
+index 85c5991a5857..383af044a9f3 100644
+--- a/pkgs/development/tools/language-servers/verible/default.nix
++++ b/pkgs/development/tools/language-servers/verible/default.nix
+@@ -17,8 +17,8 @@ buildBazelPackage rec {
+   # These environment variables are read in bazel/build-version.py to create
+   # a build string shown in the tools --version output.
+   # If env variables not set, it would attempt to extract it from .git/.
+-  GIT_DATE = "2023-02-02";
+-  GIT_VERSION = "v0.0-2821-gb2180bfa";
++  GIT_DATE = "2023-04-14";
++  GIT_VERSION = "v0.0-3179-g525ffaf7";
+ 
+   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
+   version = builtins.concatStringsSep "." (lib.take 3 (lib.drop 1 (builtins.splitVersion GIT_VERSION)));
+@@ -27,7 +27,7 @@ buildBazelPackage rec {
+     owner = "chipsalliance";
+     repo = "verible";
+     rev = "${GIT_VERSION}";
+-    sha256 = "sha256-etcimvInhebH2zRPyZnWUq6m3VnCq44w32GJrIacULo=";
++    sha256 = "sha256-IXS8yeyryBNpPkCpMcOUsdIlKo447d0a8aZKroFJOzM=";
+   };
+ 
+   patches = [
+@@ -49,8 +49,8 @@ buildBazelPackage rec {
+     # of the output derivation ? Is there a more robust way to do this ?
+     # (Hashes extracted from the ofborg build logs)
+     sha256 = {
+-      aarch64-linux = "sha256-dYJoae3+u+gpULHS8nteFzzL974cVJ+cJzeG/Dz2HaQ=";
+-      x86_64-linux = "sha256-Jd99+nhqgZ2Gwd78eyXfnSSfbl8C3hoWkiUnzJG1jqM=";
++      aarch64-linux = "sha256-BrJyFeq3BB4sHIXMMxRIaYV+VJAfTs2bvK7pnw6faBY=";
++      x86_64-linux = "sha256-G6tqHWeQBi2Ph3IDFNu2sp+UU2BO93+lcyJ+kvpuRJo=";
+     }.${system} or (throw "No hash for system: ${system}");
+   };
+ 
