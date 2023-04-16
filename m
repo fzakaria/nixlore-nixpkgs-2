@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sun, 16 Apr 2023 13:38:34 +0000
-Message-ID: <226218.rc1167926644@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1167430934@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1167430934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
+Date: Sun, 16 Apr 2023 13:38:55 +0000
+Message-ID: <226256.rc1167926742@nixpkgs.nixlore.dev>
+In-Reply-To: <226256.rc1167926185@nixpkgs.nixlore.dev>
+References: <226256@nixpkgs.nixlore.dev> <226256.rc1167926185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167926644
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#discussion_r1167926742
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -1,14 +1,82 @@
+> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +# Open Type layout support, (substituting glyphs with opentype fonts)
-> +, enableOtl ? true
-> +, harfbuzz # can be replaced with libotf
-> +, enableBidi ? true
-> +, fribidi
-> +, enableM17n ? !stdenv.isDarwin
-> +, m17n_lib
-> +, enableSsh2 ? true
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    sqlalchemy
+> +    tornado
+> +    pandas
+> +    pycurl
+> +  ];
 
-> Usually we follow the configuration script provided by the upstream software itself. If they use `--enable-ssh2` we use `enableSsh2`. If they use `--with-hugetlb` we use `withHugetlb`.
-
-I agree, though the `--with-x=yes` is an exception in this particular package.
+Roger that. I just included optional dependencies until the tests passed.
