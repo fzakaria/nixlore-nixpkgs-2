@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.34.0 -> 1.37.0
-Date: Sun, 16 Apr 2023 02:29:14 +0000
-Message-ID: <224621.c1510025000@nixpkgs.nixlore.dev>
-In-Reply-To: <224621@nixpkgs.nixlore.dev>
-References: <224621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 86Box: init at 3.11
+Date: Sun, 16 Apr 2023 02:44:55 +0000
+Message-ID: <224564.rc1167682799@nixpkgs.nixlore.dev>
+In-Reply-To: <224564.rc1167632079@nixpkgs.nixlore.dev>
+References: <224564@nixpkgs.nixlore.dev> <224564.rc1167632079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224621#issuecomment-1510025000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224564#discussion_r1167682799
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check in the ofborg logs why this breaks on Darwin? If you have no clue please mark it broken.
+> diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    pcre2
+> +    jack2
+> +    libpcap
+> +    qt5.qtbase
+> +    qt5.qttools
+> +  ] ++ lib.optional (stdenv.isLinux) alsa-lib
+> +    ++ lib.optional (enableRtMidi) rtmidi
+> +    ++ lib.optional (enableVncRenderer) libvncserver;
+
+OK, I've removed superfluous parens in my lib.optional calls.
