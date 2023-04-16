@@ -1,65 +1,15 @@
-From: "FlafyDev" <flafyarazi@gmail.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord: 4.1.1 -> 4.2.0
-Date: Sun, 16 Apr 2023 18:20:33 +0000
-Message-ID: <226512.patch.eea5ebb173ec@nixpkgs.nixlore.dev>
-In-Reply-To: <226512@nixpkgs.nixlore.dev>
-References: <226512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys-symbiflow: 2023.02.08 -> 1.20230425 (and libraries uhdm 1.45->1.57, surelog 1.45->1.57)
+Date: Sun, 16 Apr 2023 18:22:34 +0000
+Message-ID: <226388.c1510451114@nixpkgs.nixlore.dev>
+In-Reply-To: <226388@nixpkgs.nixlore.dev>
+References: <226388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226512/commits/eea5ebb173ec55f9761534b5be8e6ebd58ee64d4
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226388#issuecomment-1510451114
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upgrades the electron version used for webcord: 22 -> 24
-
-electron 22 had issues with requests being blocked after adding any extension. Does not occur on electron 24
----
- .../instant-messengers/webcord/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-index 188158e70b6d..67e99f540b1d 100644
---- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-@@ -1,18 +1,18 @@
- { lib, stdenv, buildNpmPackage, fetchFromGitHub, copyDesktopItems
--, python3, pipewire, libpulseaudio, xdg-utils, electron_22, makeDesktopItem }:
-+, python3, pipewire, libpulseaudio, xdg-utils, electron_24, makeDesktopItem }:
- 
- buildNpmPackage rec {
-   pname = "webcord";
--  version = "4.1.1";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "SpacingBat3";
-     repo = "WebCord";
-     rev = "v${version}";
--    sha256 = "sha256-Buu7eKmI0UGV/9Kfj+urmDcjBtR9HSwW+mlHaYhfUa4=";
-+    sha256 = "sha256-530iWNvehImwSYt5HnZaqa4TAslrwxAOZi3gRm1K2/w=";
-   };
- 
--  npmDepsHash = "sha256-PeoOoEljbkHynjZwocCWCTyYvIvSE1gQiABUzIiXEdM=";
-+  npmDepsHash = "sha256-YguZtGn8CT4EqOQWS0GeNGBdZSC3Lj1gFR0ZiegWTJU=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
-@@ -46,7 +46,7 @@ buildNpmPackage rec {
-     install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
- 
-     # Add xdg-utils to path via suffix, per PR #181171
--    makeWrapper '${electron_22}/bin/electron' $out/bin/webcord \
-+    makeWrapper '${electron_24}/bin/electron' $out/bin/webcord \
-       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
-       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
-@@ -73,6 +73,6 @@ buildNpmPackage rec {
-     changelog = "https://github.com/SpacingBat3/WebCord/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ huantian ];
--    platforms = electron_22.meta.platforms;
-+    platforms = electron_24.meta.platforms;
-   };
- }
+Successfully compiled on x86_64 linux and aarch64 linux.
