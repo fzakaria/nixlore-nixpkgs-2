@@ -1,45 +1,38 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] gst_all_1.gst-rtsp-server: 1.20.3 -> 1.22.2
-Date: Sun, 16 Apr 2023 14:08:18 +0000
-Message-ID: <226473.patch.782969f5d6ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] gst_all_1.gst-editing-services: 1.20.3 -> 1.22.2
+Date: Sun, 16 Apr 2023 14:08:19 +0000
+Message-ID: <226473.patch.46bf2c47f0ec@nixpkgs.nixlore.dev>
 In-Reply-To: <226473@nixpkgs.nixlore.dev>
 References: <226473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/782969f5d6ee61f463c3da5e755fcc1e18c3e25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/46bf2c47f0ecc9b9a9ff305ee3a116cb71e42317
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/rtsp-server/default.nix          | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gstreamer/ges/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index f32db8219465..47ab692c0469 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -5,6 +5,7 @@
- , ninja
- , pkg-config
- , python3
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index 328c1830c701..5520bf70833c 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -10,23 +10,23 @@
+ , gst-devtools
+ , libxml2
+ , flex
 +, hotdoc
  , gettext
  , gobject-introspection
- , gst-plugins-base
-@@ -13,17 +14,16 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gst-rtsp-server";
+   pname = "gst-editing-services";
 -  version = "1.20.3";
 +  version = "1.22.2";
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-7kAnGL6bEn8OXmbKTBtPQuSSbsk7owe3zMpdxsyXlMo=";
-+    hash = "sha256-K+Suz7iHEBAOpxFe0CFkA+gJQ0Tr8UYJQnG41Nc4KL8=";
-   };
  
    outputs = [
      "out"
@@ -47,9 +40,15 @@ index f32db8219465..47ab692c0469 100644
 -    # "devdoc" # disabled until `hotdoc` is packaged in nixpkgs
    ];
  
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-X9iW3mn74kQh62sP+NL4tMPLo/MCXOrNMCFy85qKuqI=";
++    hash = "sha256-RTsUZPw4V94mmnyw69lmr+Ahcdl772cqC4oKbUPgzr8=";
+   };
+ 
    nativeBuildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     python3
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     flex
  
      # documentation
 -    # TODO add hotdoc here
@@ -57,11 +56,14 @@ index f32db8219465..47ab692c0469 100644
    ];
  
    buildInputs = [
-@@ -46,7 +46,6 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
--    "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+@@ -55,10 +55,6 @@ stdenv.mkDerivation rec {
+     gst-plugins-bad
    ];
  
+-  mesonFlags = [
+-    "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
+-  ];
+-
    postPatch = ''
+     patchShebangs \
+       scripts/extract-release-date-from-doap-file.py
