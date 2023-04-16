@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powertop: change substitute for xset
-Date: Sun, 16 Apr 2023 19:47:35 +0000
-Message-ID: <226461.rc1168009583@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 19:47:54 +0000
+Message-ID: <226461.rc1168009614@nixpkgs.nixlore.dev>
 In-Reply-To: <226461.rc1167922491@nixpkgs.nixlore.dev>
 References: <226461@nixpkgs.nixlore.dev> <226461.rc1167922491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461#discussion_r1168009583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461#discussion_r1168009614
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "xset"
 > +    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.makeBinPath [ xorg.xset ]}/xset"
 
-You're right, thank you
+Though `lib.getExe xorg.xset` is better like @fortuneteller2k said
