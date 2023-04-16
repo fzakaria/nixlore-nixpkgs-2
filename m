@@ -1,71 +1,27 @@
-From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lirc: Remove socket activation
-Date: Sun, 16 Apr 2023 16:18:39 +0000
-Message-ID: <226500.patch.e445d86d4849@nixpkgs.nixlore.dev>
-In-Reply-To: <226500@nixpkgs.nixlore.dev>
-References: <226500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
+Date: Sun, 16 Apr 2023 16:19:03 +0000
+Message-ID: <226343.rc1167971200@nixpkgs.nixlore.dev>
+In-Reply-To: <226343.rc1167957831@nixpkgs.nixlore.dev>
+References: <226343@nixpkgs.nixlore.dev> <226343.rc1167957831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226500/commits/e445d86d48499e3698a62fd673eb50d52333f1da
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1167971200
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Socket activation causes the first connection to the `/run/lirc/lircd`
-socket to reach void. Only the second and subsequent connections
-reach the `lircd` daemon properly.
----
- nixos/modules/services/hardware/lirc.nix | 26 +-----------------------
- 1 file changed, 1 insertion(+), 25 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord.nix
+> @@ -0,0 +1,23 @@
+> +{
+> +  runCommand,
+> +  lib,
+> +  curl,
+> +  p7zip,
+> +}:
+> +# Fetchzip doesn't recognize the crx file as zip.
 
-diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
-index 5b1a8d10c729..1c0efee1a3f1 100644
---- a/nixos/modules/services/hardware/lirc.nix
-+++ b/nixos/modules/services/hardware/lirc.nix
-@@ -42,44 +42,20 @@ in {
-     # Note: LIRC executables raises a warning, if lirc_options.conf do not exists
-     environment.etc."lirc/lirc_options.conf".text = cfg.options;
- 
--    passthru.lirc.socket = "/run/lirc/lircd";
--
-     environment.systemPackages = [ pkgs.lirc ];
- 
--    systemd.sockets.lircd = {
--      description = "LIRC daemon socket";
--      wantedBy = [ "sockets.target" ];
--      socketConfig = {
--        ListenStream = config.passthru.lirc.socket;
--        SocketUser = "lirc";
--        SocketMode = "0660";
--      };
--    };
--
-     systemd.services.lircd = let
-       configFile = pkgs.writeText "lircd.conf" (builtins.concatStringsSep "\n" cfg.configs);
-     in {
-       description = "LIRC daemon service";
-       after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
- 
-       unitConfig.Documentation = [ "man:lircd(8)" ];
- 
-       serviceConfig = {
-         RuntimeDirectory = ["lirc" "lirc/lock"];
- 
--        # Service runtime directory and socket share same folder.
--        # Following hacks are necessary to get everything right:
--
--        # 1. prevent socket deletion during stop and restart
--        RuntimeDirectoryPreserve = true;
--
--        # 2. fix runtime folder owner-ship, happens when socket activation
--        #    creates the folder
--        PermissionsStartOnly = true;
--        ExecStartPre = [
--          "${pkgs.coreutils}/bin/chown lirc /run/lirc/"
--        ];
--
-         ExecStart = ''
-           ${pkgs.lirc}/bin/lircd --nodaemon \
-             ${escapeShellArgs cfg.extraArguments} \
+Nevermind. I am editing this PR and building Vencord web extension from source instead of fetching it
+
+@jchv Thanks! i didn't know about the extension parameter. Using 7zip like that is probably the best solution rn. Though I'm almost done building vencord from source so I'll not get to use it this time..
