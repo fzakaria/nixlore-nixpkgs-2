@@ -1,37 +1,47 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] moe: change self to finalAttrs
-Date: Sun, 16 Apr 2023 21:03:03 +0000
-Message-ID: <226531.patch.78c7926b7c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] ppsspp: change self to finalAttrs
+Date: Sun, 16 Apr 2023 21:03:04 +0000
+Message-ID: <226531.patch.54634421a3e6@nixpkgs.nixlore.dev>
 In-Reply-To: <226531@nixpkgs.nixlore.dev>
 References: <226531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/78c7926b7c497ce4371ceba52354c0605de95eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/54634421a3e66fe713d5f62ff294eed0b251de21
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/moe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/ppsspp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/moe/default.nix b/pkgs/applications/editors/moe/default.nix
-index 197cccd43c3f..71449a0b8a80 100644
---- a/pkgs/applications/editors/moe/default.nix
-+++ b/pkgs/applications/editors/moe/default.nix
-@@ -5,12 +5,12 @@
- , ncurses
- }:
- 
+diff --git a/pkgs/applications/emulators/ppsspp/default.nix b/pkgs/applications/emulators/ppsspp/default.nix
+index 29b64ebb6bd8..afa361903f51 100644
+--- a/pkgs/applications/emulators/ppsspp/default.nix
++++ b/pkgs/applications/emulators/ppsspp/default.nix
+@@ -29,7 +29,7 @@ let
+ in
+ # Only SDL frontend needs to specify whether to use Wayland
+ assert forceWayland -> !enableQt;
 -stdenv.mkDerivation (self: {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "moe";
-   version = "1.13";
- 
-   src = fetchurl {
--    url = "mirror://gnu/moe/moe-${self.version}.tar.lz";
-+    url = "mirror://gnu/moe/moe-${finalAttrs.version}.tar.lz";
-     hash = "sha256-Q6VXvFEvidbHGOX0ECnP46BVaCYg642+zmMC80omFGs=";
+   pname = "ppsspp"
+           + lib.optionalString enableQt "-qt"
+           + lib.optionalString (!enableQt) "-sdl"
+@@ -39,13 +39,13 @@ stdenv.mkDerivation (self: {
+   src = fetchFromGitHub {
+     owner = "hrydgard";
+     repo = "ppsspp";
+-    rev = "v${self.version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     sha256 = "sha256-7xzhN8JIQD4LZg8sQ8rLNYZrW0nCNBfZFgzoKdoWbKc=";
    };
+ 
+   postPatch = ''
+-    substituteInPlace git-version.cmake --replace unknown ${self.src.rev}
++    substituteInPlace git-version.cmake --replace unknown ${finalAttrs.src.rev}
+     substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
+   '';
  
