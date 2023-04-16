@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trino-python-client: init at 0.322.0
-Date: Sun, 16 Apr 2023 15:19:08 +0000
-Message-ID: <226258.c1510411461@nixpkgs.nixlore.dev>
-In-Reply-To: <226258@nixpkgs.nixlore.dev>
-References: <226258@nixpkgs.nixlore.dev>
+Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
+Date: Sun, 16 Apr 2023 15:19:20 +0000
+Message-ID: <226355.c1510411518@nixpkgs.nixlore.dev>
+In-Reply-To: <226355@nixpkgs.nixlore.dev>
+References: <226355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226258#issuecomment-1510411461
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1510411518
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.trino-python-client
-
-ofborg will not build `python3Packages` automatically. Make sure to use `python310Packages` (the default python version right now), or a specific other version you are targeting.
+Yes, I have the AppIndicator extension installed. I have tried it with it disabled, it still crashes.
