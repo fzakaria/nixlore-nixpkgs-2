@@ -1,53 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvc: 1.9.0 -> 1.9.1
-Date: Sun, 16 Apr 2023 12:12:02 +0000
-Message-ID: <226455.patch.4825f97fce5d@nixpkgs.nixlore.dev>
-In-Reply-To: <226455@nixpkgs.nixlore.dev>
-References: <226455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Sun, 16 Apr 2023 12:13:25 +0000
+Message-ID: <226218.rc1167891962@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1167430934@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1167430934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226455/commits/4825f97fce5d1755da136724a0c5eed57c7bd64d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167891962
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/nvc/default.nix         | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,82 @@
+> [...]
+> +# Open Type layout support, (substituting glyphs with opentype fonts)
+> +, enableOtl ? true
+> +, harfbuzz # can be replaced with libotf
+> +, enableBidi ? true
+> +, fribidi
+> +, enableM17n ? !stdenv.isDarwin
+> +, m17n_lib
+> +, enableSsh2 ? true
 
-diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
-index 5ec866ea9c49..cb7be3342978 100644
---- a/pkgs/applications/science/electronics/nvc/default.nix
-+++ b/pkgs/applications/science/electronics/nvc/default.nix
-@@ -16,28 +16,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvc";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "nickg";
-     repo = pname;
-     rev = "r${version}";
--    hash = "sha256-hsoEAFSXI2bvzZV33jdg1849fipPQlUu3MZVvht54fI=";
-+    hash = "sha256-UeA+6RKZMttLThyAf80ONximXRJNw5mUNM+cyCDTcGM=";
-   };
- 
--  patches = [
--    # TODO: remove me on next release
--    (fetchpatch {
--      url = "https://github.com/nickg/nvc/commit/c857e16c33851f8a5386b97bc0dada2836b5db83.patch";
--      hash = "sha256-rvZHI1iQXT9zLpCugg5mGmMZBRbTe9PSHtDG7FVZ67Q=";
--    })
--  ];
--
--  # TODO: recheck me on next release
--  postPatch = lib.optionalString stdenv.isLinux ''
--    sed -i "/vhpi4/d" test/regress/testlist.txt
--  '';
--
-   nativeBuildInputs = [
-     autoreconfHook
-     check
+Usually we follow the configuration script provided by the upstream software itself.
+If they use `--enable-ssh2` we use `enableSsh2`.
+If they use `--with-hugetlb` we use `withHugetlb`.
