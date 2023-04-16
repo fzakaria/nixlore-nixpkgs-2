@@ -1,26 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Sun, 16 Apr 2023 12:41:36 +0000
-Message-ID: <226218.rc1167896184@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1167371372@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1167371372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.html5-parser: 0.4.10 -> 0.4.11
+Date: Sun, 16 Apr 2023 12:41:43 +0000
+Message-ID: <226383.r1386917864@nixpkgs.nixlore.dev>
+In-Reply-To: <226383@nixpkgs.nixlore.dev>
+References: <226383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167896184
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226383#pullrequestreview-1386917864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -19,25 +87,44 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-gfs5cdwUUwSBWwJJSaxrQGWJvLkI27RMlk5QvDALEDg=";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config autoconf wrapGAppsHook ];
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoconf
-> +  ] ++ addIfHas "mlconfig" toolsChoices [
+Approved.
 
-I suggest inline this, using `lib.elem x list`
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
