@@ -1,45 +1,27 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "Techno274721" <Techno274721@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.8.3 -> 0.8.4
-Date: Sun, 16 Apr 2023 20:52:33 +0000
-Message-ID: <226528.patch.7a40725f9eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <226528@nixpkgs.nixlore.dev>
-References: <226528@nixpkgs.nixlore.dev>
+Subject: Package request: Webbot
+Date: Sun, 16 Apr 2023 20:52:43 +0000
+Message-ID: <226529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226528/commits/7a40725f9eb291bb11a46122d93faeb661e536d6
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226529
+X-GitHub-Login: Techno274721
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.8.4
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 06821636099f..6e537b88ec7f 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-rSyKKWg9PiAZAdmUfWWxU4ZXGHP+LR1kcDXMbkB3wYA=";
-+    hash = "sha256-4dOkSnurg2Sk36Z2WNjPaO092IiRlzc9oWM6sQ+wUwM=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-eHY6YBPDA2uJyhvB/3bd+W2PEfGjyx3BEAlbJvVV0Yo=";
-+  vendorSha256 = "sha256-48C9aaOe148emSsxzfKFKtnXyC39IFO8Ge7d+rIhDac=";
- 
-   doCheck = false;
- 
+Web automation library for simple and easy end to end testing and web browser automation that offers super charged features while keeping it simple to use and master
+
+Read the dev article about this library : [https://dev.to/nateshmbhat/automate-your-web-pages-with-webbot-without-much-code-6ih](https://dev.to/nateshmbhat/automate-your-web-pages-with-webbot-without-much-code-6ih)
+
+**Metadata**
+
+* homepage URL: [pypi.org/project/webbot/](https://pypi.org/project/webbot/)
+* source URL: https://github.com/nateshmbhat/webbot
+* license: [MPL 2.0](https://github.com/nateshmbhat/webbot/blob/master/LICENSE)
+* platforms: unix, linux, darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226529
