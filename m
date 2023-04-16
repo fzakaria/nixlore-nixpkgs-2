@@ -1,42 +1,65 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deadbeef: 1.9.4 -> 1.9.5
-Date: Sun, 16 Apr 2023 02:03:03 +0000
-Message-ID: <226386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deadbeef: 1.9.4 -> 1.9.5
+Date: Sun, 16 Apr 2023 02:03:04 +0000
+Message-ID: <226386.patch.6024b58745f4@nixpkgs.nixlore.dev>
+In-Reply-To: <226386@nixpkgs.nixlore.dev>
+References: <226386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226386/commits/6024b58745f465b1cb3db3dd9248c9ee93fff0f3
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://deadbeef.sourceforge.io/news0.html
-
-https://github.com/DeaDBeeF-Player/deadbeef-mpris2-plugin
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226386
-base-commit: 2abbfae038bfed20fec70280fb5e119a093a387c
+ pkgs/applications/audio/deadbeef/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
+index d86d8c6c1adb..34b4b7ab1883 100644
+--- a/pkgs/applications/audio/deadbeef/default.nix
++++ b/pkgs/applications/audio/deadbeef/default.nix
+@@ -28,6 +28,7 @@
+ # output plugins
+ , alsaSupport ? true, alsa-lib
+ , pulseSupport ? config.pulseaudio or true, libpulseaudio
++, pipewireSupport ? true, pipewire
+ # effect plugins
+ , resamplerSupport ? true, libsamplerate
+ , overloadSupport ? true, zlib
+@@ -40,7 +41,7 @@ assert gtk2Support || gtk3Support;
+ let
+   inherit (lib) optionals;
+ 
+-  version = "1.9.4";
++  version = "1.9.5";
+ in clangStdenv.mkDerivation {
+   pname = "deadbeef";
+   inherit version;
+@@ -50,7 +51,7 @@ in clangStdenv.mkDerivation {
+     repo = "deadbeef";
+     fetchSubmodules = true;
+     rev = version;
+-    sha256 = "sha256-ow+Aw/lp+oe9GhbOWM7XcX/tJjfAAu7KOUY1us7+f84=";
++    hash = "sha256-dSSIaJxHYUVOmuJN2t5UZSC3ZP5732/qVXSZAuWYr0Q=";
+   };
+ 
+   buildInputs = [
+@@ -92,6 +93,8 @@ in clangStdenv.mkDerivation {
+     alsa-lib
+   ] ++ optionals pulseSupport [
+     libpulseaudio
++  ] ++ optionals pipewireSupport [
++    pipewire
+   ] ++ optionals resamplerSupport [
+     libsamplerate
+   ] ++ optionals overloadSupport [
+@@ -121,6 +124,7 @@ in clangStdenv.mkDerivation {
+   meta = with lib; {
+     description = "Ultimate Music Player for GNU/Linux";
+     homepage = "http://deadbeef.sourceforge.net/";
++    downloadPage = "https://github.com/DeaDBeeF-Player/deadbeef";
+     license = licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = [ maintainers.abbradar ];
