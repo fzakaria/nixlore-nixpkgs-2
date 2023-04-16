@@ -1,46 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/28] lxqt.pcmanfm-qt: 1.2.1 -> 1.3.0
-Date: Sun, 16 Apr 2023 17:24:17 +0000
-Message-ID: <226508.patch.b2b767fcffd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/28] lxqt.qps: 2.6.0 -> 2.7.0
+Date: Sun, 16 Apr 2023 17:24:18 +0000
+Message-ID: <226508.patch.9fbb59ef0fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <226508@nixpkgs.nixlore.dev>
 References: <226508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/b2b767fcffd44ec8da2f2a0041de447c5f5edc70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508/commits/9fbb59ef0fa0a98c0bbe068c2884eb4a6e37c8ed
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/pcmanfm-qt/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/desktops/lxqt/qps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
-index ed3eed1b422c..b26c30b14e0c 100644
---- a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
-+++ b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
+index 544a4dbadf0a..4873c1055cbe 100644
+--- a/pkgs/desktops/lxqt/qps/default.nix
++++ b/pkgs/desktops/lxqt/qps/default.nix
+@@ -14,13 +14,13 @@
  
  mkDerivation rec {
-   pname = "pcmanfm-qt";
--  version = "1.2.1";
-+  version = "1.3.0";
+   pname = "qps";
+-  version = "2.6.0";
++  version = "2.7.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "HzA6+dOxXyeKrzYaR5Xwqj91rivc66ObjTLKHUay61A=";
-+    sha256 = "qqvjsZRG+ImKHr+XLNNHhnAe1kBWh47/nFcKB1MTSJo=";
+-    sha256 = "A0JIZNNv/6lUlKnEp8MbBe+3lIQzyjqSPjlYcwbpENk=";
++    sha256 = "70mANEnui/orN+8eIBzCCSsh5wvPXuPUAAwRcXtHsaY=";
    };
  
    nativeBuildInputs = [
-@@ -39,7 +39,6 @@ mkDerivation rec {
-     qtx11extras
-     qtimageformats # add-on module to support more image file formats
-     libfm-qt
--    libfm-qt
-     menu-cache
-     lxmenu-data
-   ];
