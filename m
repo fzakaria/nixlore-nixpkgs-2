@@ -1,21 +1,60 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QT6 programs fail when using a custom keyboard layout
-Date: Sun, 16 Apr 2023 21:55:24 +0000
-Message-ID: <226484.c1510498373@nixpkgs.nixlore.dev>
-In-Reply-To: <226484@nixpkgs.nixlore.dev>
-References: <226484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: Add note for tmux-direct in programs.tmux.terminal option
+Date: Sun, 16 Apr 2023 22:07:03 +0000
+Message-ID: <226537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226484#issuecomment-1510498373
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226537
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this on my machine, but the code causing this appears to be https://invent.kde.org/qt/qt/qtwebengine-chromium/-/blob/22fec96c83014753f8d4d709dad25902cafa1a75/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc#L641 (we of course patch the path), which is (only?) called from https://invent.kde.org/qt/qt/qtwebengine-chromium/-/blob/22fec96c83014753f8d4d709dad25902cafa1a75/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc#L700 (the `defined(PLATFORM_QT)` is not there in upstream chromium, so this is unreachable in chromium?).
+###### Description of changes
 
-I imagine the correct thing to do is replace the path with `getenv("XKB_CONFIG_ROOT")` if set when the legacy display server is used and just use `XKB_CONTEXT_NO_FLAGS` instead of `XKB_CONTEXT_NO_DEFAULT_INCLUDES` otherwise.  The reason why they remove the default includes is probably to match X's behaviour. X doesn't support xkb overlays (and doesn't care about `XKB_CONFIG_ROOT`, we just set the environment variable to the same directory we pass to X), it only reads the xkbmaps from a single directory, usually `/usr/share/X11/xkb`.
+Add note for `tmux-direct` in `programs.tmux.terminal` option.
 
-I'm not sure I want to know why chromium/qtwebengine reads keyboard layouts from disk.
+Currently the default is set to screen, which is not native to tmux and caps supported number of colors to just eight, which is rather limited.  Also, features natively supported by tmux, such as italics, is disabled by default.
+```sh
+$ tput colors -T screen
+8
 
-Edit: I think also using `XKB_CONTEXT_NO_FLAGS` for X11 should also be fine since XKB_CONFIG_ROOT has higher precedence than the user and system xkb trees in `~/.config/xkb` and `/etc/xkb`  and definitely should contain the configured layout, so the thing I was worried about (libxkbcommon finding another file than X11) cannot happen unless the user manually changes the value of `XKB_CONFIG_ROOT` (but then the solution I suggested also wouldn't work).
+$ tput colors -T screen-256color
+256
+
+$ tput colors -T tmux
+8
+
+$ tput colors -T tmux-256color
+256
+
+$ tput colors -T tmux-direct
+16777216
+# 24bit true color support
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@thammers @fpletz @SuperSandro2000 @srapenne
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226537
+base-commit: b9e9372e6be61a91f0b13fd5eb88b34ccd6d16ff
