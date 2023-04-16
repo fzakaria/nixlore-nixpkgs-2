@@ -1,63 +1,48 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] podman-desktop: change self to finalAttrs
-Date: Sun, 16 Apr 2023 21:03:16 +0000
-Message-ID: <226531.patch.9c133be2aa6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] dwl: change self to finalAttrs
+Date: Sun, 16 Apr 2023 21:03:17 +0000
+Message-ID: <226531.patch.62bda32ad26b@nixpkgs.nixlore.dev>
 In-Reply-To: <226531@nixpkgs.nixlore.dev>
 References: <226531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/9c133be2aa6fa9412a5100c59c93183878bf4c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226531/commits/62bda32ad26ba97c02d571e52cb05f4ff725f99a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/podman-desktop/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/window-managers/dwl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
-index e574bb32bad1..30dd54ba85ce 100644
---- a/pkgs/applications/virtualization/podman-desktop/default.nix
-+++ b/pkgs/applications/virtualization/podman-desktop/default.nix
-@@ -12,19 +12,19 @@
- , makeDesktopItem
- }:
- 
+diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+index 6e2e45e8b9a6..7bab957da046 100644
+--- a/pkgs/applications/window-managers/dwl/default.nix
++++ b/pkgs/applications/window-managers/dwl/default.nix
+@@ -22,14 +22,14 @@
+ let
+   wlroots = wlroots_0_16;
+ in
 -stdenv.mkDerivation (self: {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
-   version = "0.12.0";
+   pname = "dwl";
+   version = "0.4";
  
    src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-desktop";
+     owner = "djpohly";
+     repo = "dwl";
 -    rev = "v${self.version}";
 +    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-gEjcI+bfETYZB/pHDXRcNxNVDsbwuqQL1E22fMkIJHI=";
+     hash = "sha256-OW7K7yMYSzqZWpQ9Vmpy8EgdWvyv3q1uh8A40f6AQF4=";
    };
  
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${self.src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     sha256 = "sha256-x0hqNxi6r1i3vBe1tJQl+Oht2St9VIH3Eq27MZLkojA=";
-   };
- 
-@@ -103,7 +103,7 @@ stdenv.mkDerivation (self: {
-       icon = "podman-desktop";
-       desktopName = "Podman Desktop";
-       genericName = "Desktop client for podman";
--      comment = self.meta.description;
-+      comment = finalAttrs.meta.description;
-       categories = [ "Utility" ];
-       startupWMClass = "Podman Desktop";
-     })
-@@ -112,7 +112,7 @@ stdenv.mkDerivation (self: {
-   meta = with lib; {
-     description = "A graphical tool for developing on containers and Kubernetes";
-     homepage = "https://podman-desktop.io";
--    changelog = "https://github.com/containers/podman-desktop/releases/tag/v${self.version}";
-+    changelog = "https://github.com/containers/podman-desktop/releases/tag/v${finalAttrs.version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ panda2134 ];
-     inherit (electron.meta) platforms;
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (self: {
+       - Limited to 2000 SLOC to promote hackability
+       - Tied to as few external dependencies as possible
+     '';
+-    changelog = "https://github.com/djpohly/dwl/releases/tag/v${self.version}";
++    changelog = "https://github.com/djpohly/dwl/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.AndersonTorres ];
+     inherit (wayland.meta) platforms;
