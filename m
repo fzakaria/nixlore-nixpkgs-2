@@ -1,26 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mrustc: 0.9 -> 0.10
-Date: Sun, 16 Apr 2023 19:47:08 +0000
-Message-ID: <224970.rc1168009541@nixpkgs.nixlore.dev>
-In-Reply-To: <224970.rc1159539604@nixpkgs.nixlore.dev>
-References: <224970@nixpkgs.nixlore.dev> <224970.rc1159539604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add RaitoBezarius to llvm tree
+Date: Sun, 16 Apr 2023 20:06:59 +0000
+Message-ID: <224643.c1510474733@nixpkgs.nixlore.dev>
+In-Reply-To: <224643@nixpkgs.nixlore.dev>
+References: <224643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224970#discussion_r1168009541
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224643#issuecomment-1510474733
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch b/pkgs/development/compilers/mrustc/patches/0001-dont-download-rustc.patch
-> @@ -0,0 +1,11 @@
-> +--- a/minicargo.mk	2023-04-06 08:26:18.408817572 +0200
-> ++++ b/minicargo.mk	2023-04-06 08:27:11.553536996 +0200
-> +@@ -176,7 +176,7 @@
-> + 	@echo [CURL] $@
-> + 	@rm -f $@
-> + 	@curl -sS https://static.rust-lang.org/dist/$@ -o $@
-> +-$(RUSTC_SRC_DL): $(RUSTC_SRC_TARBALL) rustc-$(RUSTC_VERSION)-src.patch
-> ++$(RUSTC_SRC_DL): rustc-$(RUSTC_VERSION)-src.patch
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ideally this comment/information should end in the header of this patch somewhat
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2090
