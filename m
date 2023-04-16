@@ -1,19 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: allow overriding source with hadrian
-Date: Sun, 16 Apr 2023 09:42:13 +0000
-Message-ID: <226200.r1386789649@nixpkgs.nixlore.dev>
-In-Reply-To: <226200@nixpkgs.nixlore.dev>
-References: <226200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] elastic: init at 0.1.3
+Date: Sun, 16 Apr 2023 09:42:39 +0000
+Message-ID: <226428.c1510230948@nixpkgs.nixlore.dev>
+In-Reply-To: <226428@nixpkgs.nixlore.dev>
+References: <226428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226200#pullrequestreview-1386789649
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226428#issuecomment-1510230948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Very nice!
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2087
