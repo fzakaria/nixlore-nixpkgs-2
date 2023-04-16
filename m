@@ -1,22 +1,19 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arianna: init at 1.0.0
-Date: Sun, 16 Apr 2023 14:45:53 +0000
-Message-ID: <226105.rc1167957848@nixpkgs.nixlore.dev>
-In-Reply-To: <226105.patch.05aecb72098d@nixpkgs.nixlore.dev>
-References: <226105@nixpkgs.nixlore.dev> <226105.patch.05aecb72098d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hybrid-bar: init at 0.4.9 (based on #200208)
+Date: Sun, 16 Apr 2023 14:45:59 +0000
+Message-ID: <226459.c1510403755@nixpkgs.nixlore.dev>
+In-Reply-To: <226459@nixpkgs.nixlore.dev>
+References: <226459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226105#discussion_r1167957848
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226459#issuecomment-1510403755
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/arianna/default.nix b/pkgs/applications/office/arianna/default.nix
-> @@ -0,0 +1,67 @@
-> +{ lib
-> +, mkDerivation
-> +, fetchurl
-> +, fetchFromGitLab
+> LGTM, should I close #200208 or update it?
 
-`fetchFromGitlab` is unused
+However you prefer it as I won't maintain it ✌🏻️ but as I'm not in the list and it seems OK for you it doesn't matter I guess 🙃
+
+Don't have commit permissions so still finding someone who can 😌
