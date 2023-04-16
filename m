@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "axgfn" <axgfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: reintroduce "hostnamed, localed, timedated: disable methods that change system settings" patch
-Date: Sun, 16 Apr 2023 16:31:57 +0000
-Message-ID: <226192.r1386993323@nixpkgs.nixlore.dev>
-In-Reply-To: <226192@nixpkgs.nixlore.dev>
-References: <226192@nixpkgs.nixlore.dev>
+Subject: Re: QT6 programs fail when using a custom keyboard layout
+Date: Sun, 16 Apr 2023 16:32:34 +0000
+Message-ID: <226484.c1510426750@nixpkgs.nixlore.dev>
+In-Reply-To: <226484@nixpkgs.nixlore.dev>
+References: <226484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226192#pullrequestreview-1386993323
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226484#issuecomment-1510426750
+X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Happy to see the improvement to the fsck patch as well.
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+I ran into this issue a few days ago as well, and worked around it by remapping my keyboard with kanata instead of xkb. It seems to affect all Qt 6 apps, not just Anki, and only at startup. (So if you change the layout with `setxkbmap us` before starting Anki, then change back to your custom layout after it's running, Anki will use the custom layout correctly.)
