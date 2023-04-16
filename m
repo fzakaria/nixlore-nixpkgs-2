@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wlroots/gamescope
-Date: Sun, 16 Apr 2023 10:51:51 +0000
-Message-ID: <226328.c1510290570@nixpkgs.nixlore.dev>
-In-Reply-To: <226328@nixpkgs.nixlore.dev>
-References: <226328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] liferea: 1.14.4 -> 1.14.5
+Date: Sun, 16 Apr 2023 10:56:44 +0000
+Message-ID: <226418.merged.1681642604@nixpkgs.nixlore.dev>
+In-Reply-To: <226418@nixpkgs.nixlore.dev>
+References: <226418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226328#issuecomment-1510290570
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226418
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not reproducible on master: https://hydra.nixos.org/job/nixpkgs/trunk/gamescope.x86_64-linux
-> 
-> Does `nix build github:NixOS/nixpkgs#gamescope` work for you?
-
-Both (gamescope/wlroots) do seem to be building for me.
+Merged into release-22.11 as 905664b5aa7f61ce8619dfcf5de32082ef97f6cf.
