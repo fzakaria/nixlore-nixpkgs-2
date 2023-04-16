@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "rossng" <rossng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_zfs-2.1.10-unstable-2023-03-15_?= =?utf-8?q?=E2=86=92_zfs-2.1.10-unstable-2023-03-17?=
-Date: Sun, 16 Apr 2023 12:45:41 +0000
-Message-ID: <223408.closed.1681649141@nixpkgs.nixlore.dev>
-In-Reply-To: <223408@nixpkgs.nixlore.dev>
-References: <223408@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gltfpack
+Date: Sun, 16 Apr 2023 16:04:38 +0000
+Message-ID: <223406.c1510421422@nixpkgs.nixlore.dev>
+In-Reply-To: <223406@nixpkgs.nixlore.dev>
+References: <223406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223408
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223406#issuecomment-1510421422
+X-GitHub-Login: rossng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @lillycat332 and @nagy! 🙂
