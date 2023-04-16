@@ -1,13 +1,13 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Sat, 15 Apr 2023 20:59:44 +0000
-Message-ID: <169116.rc1167637234@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.e70b42bf612e@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.e70b42bf612e@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 00:45:24 +0000
+Message-ID: <169116.rc1167673214@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1167637234@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1167637234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1167637234
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1167673214
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,13 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      contents = {
 > +        "/etc/passwd".text = ''
 
-when initrd ssh on, the output is
-```
--sh-5.2# cat /etc/passwd
-messagebus:x:4:4::/var/empty:
-nobody:x:65534:65534::/var/empty:
-root:x:0:0::/var/empty:
-sshd:x:1:1::/var/empty:
-systemd-network:x:152:152::/var/empty:
-```
-I think root home directory should be `/root`, and the root shell should be `${boot.initrd.network.ssh.shell}`
+@mlyxshi That would require having a means of configuring a user's shell and home directory in `boot.initrd.systemd.users`. Given that's a whole new feature, let's save that for a followup PR.
