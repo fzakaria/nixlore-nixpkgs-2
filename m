@@ -1,31 +1,17 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Sun, 16 Apr 2023 14:14:36 +0000
-Message-ID: <207039.rc1167934401@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 14:20:35 +0000
+Message-ID: <207039.r1386960019@nixpkgs.nixlore.dev>
+In-Reply-To: <207039@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1167934401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#pullrequestreview-1386960019
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -749,10 +733,22 @@ in
-> [...]
-> +      OVMF = mkOption {
-> +        type = types.package;
-> +        default = (pkgs.OVMF.override {
-> +          secureBoot = cfg.useSecureBoot;
-> +        }).fd;
-> +        defaultText = ''(pkgs.OVMF.override {
-> +          secureBoot = cfg.useSecureBoot;
-> +        }).fd;'';
+I'm not the most knowledgeable about the qemu-vm test stuff, but this change feels sane to me
 
-```suggestion
-        }).fd'';
-```
-
-Same as above
+Since it changes some semantics it could have some fallout for downstream users, but I don't imagine there are many and it should hopefully be easy for them to understand and update
