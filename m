@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Waelwindows" <Waelwindows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtbase depends on Python3
-Date: Sun, 16 Apr 2023 02:03:59 +0000
-Message-ID: <226312.c1510021654@nixpkgs.nixlore.dev>
-In-Reply-To: <226312@nixpkgs.nixlore.dev>
-References: <226312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
+Date: Sun, 16 Apr 2023 02:09:55 +0000
+Message-ID: <226213.rc1167679889@nixpkgs.nixlore.dev>
+In-Reply-To: <226213.rc1167342219@nixpkgs.nixlore.dev>
+References: <226213@nixpkgs.nixlore.dev> <226213.rc1167342219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226312#issuecomment-1510021654
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167679889
+X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Put these files in $dev output? Add a $bin output, like qt5.qtbase?
+> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>    nativeCheckInputs = [ cppunit ];
+> +  buildInputs = [
+> +    iconv # needed on Darwin
 
-This is how it was done. But moving them properly requires extensive patching of the qt build system which is not worth the effort. But as these two particular files might not be actually needed by packages in nixpkgs, we do can try moving them, same for the upcoming qt 6.5.0.
+Should be done, made `iconv` optional in both `cpp-utilities` and `syncthingtray`.
