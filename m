@@ -1,46 +1,65 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord: 4.1.1 -> 4.2.0
-Date: Sun, 16 Apr 2023 18:20:32 +0000
-Message-ID: <226512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord: 4.1.1 -> 4.2.0
+Date: Sun, 16 Apr 2023 18:20:33 +0000
+Message-ID: <226512.patch.eea5ebb173ec@nixpkgs.nixlore.dev>
+In-Reply-To: <226512@nixpkgs.nixlore.dev>
+References: <226512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226512/commits/eea5ebb173ec55f9761534b5be8e6ebd58ee64d4
 X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-upgrades webcord: 4.1.1 -> 4.2.0
 upgrades the electron version used for webcord: 22 -> 24
+
 electron 22 had issues with requests being blocked after adding any extension. Does not occur on electron 24
-
-Changelog: https://github.com/SpacingBat3/WebCord/compare/v4.1.1...v4.2.0
-Release for 4.2.0: https://github.com/SpacingBat3/WebCord/releases/tag/v4.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226512
-base-commit: 9a88d8652748fd40430b6457ea2c77e04874ac95
+ .../instant-messengers/webcord/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+index 188158e70b6d..67e99f540b1d 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+@@ -1,18 +1,18 @@
+ { lib, stdenv, buildNpmPackage, fetchFromGitHub, copyDesktopItems
+-, python3, pipewire, libpulseaudio, xdg-utils, electron_22, makeDesktopItem }:
++, python3, pipewire, libpulseaudio, xdg-utils, electron_24, makeDesktopItem }:
+ 
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.1.1";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SpacingBat3";
+     repo = "WebCord";
+     rev = "v${version}";
+-    sha256 = "sha256-Buu7eKmI0UGV/9Kfj+urmDcjBtR9HSwW+mlHaYhfUa4=";
++    sha256 = "sha256-530iWNvehImwSYt5HnZaqa4TAslrwxAOZi3gRm1K2/w=";
+   };
+ 
+-  npmDepsHash = "sha256-PeoOoEljbkHynjZwocCWCTyYvIvSE1gQiABUzIiXEdM=";
++  npmDepsHash = "sha256-YguZtGn8CT4EqOQWS0GeNGBdZSC3Lj1gFR0ZiegWTJU=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -46,7 +46,7 @@ buildNpmPackage rec {
+     install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
+ 
+     # Add xdg-utils to path via suffix, per PR #181171
+-    makeWrapper '${electron_22}/bin/electron' $out/bin/webcord \
++    makeWrapper '${electron_24}/bin/electron' $out/bin/webcord \
+       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
+       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
+@@ -73,6 +73,6 @@ buildNpmPackage rec {
+     changelog = "https://github.com/SpacingBat3/WebCord/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ huantian ];
+-    platforms = electron_22.meta.platforms;
++    platforms = electron_24.meta.platforms;
+   };
+ }
