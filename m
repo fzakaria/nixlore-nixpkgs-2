@@ -1,269 +1,141 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Nikolay Mokrinsky" <me@mokrinsky.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] treewide: cleanup
-Date: Sun, 16 Apr 2023 15:50:41 +0000
-Message-ID: <226497.patch.432aab88e9c8@nixpkgs.nixlore.dev>
-In-Reply-To: <226497@nixpkgs.nixlore.dev>
-References: <226497@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] openjdk{8,11,17,19}: version bump for darwin
+Date: Sun, 16 Apr 2023 15:50:42 +0000
+Message-ID: <226496.patch.3bfee3b00e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <226496@nixpkgs.nixlore.dev>
+References: <226496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226497/commits/432aab88e9c8faf005dbe58948587d5674e12e00
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226496/commits/3bfee3b00e3f2fe2a15c0a8e68b32ea7be3f13f5
+X-GitHub-Login: mokrinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wxPython/4.0.nix           |  89 -----------
- .../python-modules/wxPython/4.1.nix           | 147 ------------------
- 2 files changed, 236 deletions(-)
- delete mode 100644 pkgs/development/python-modules/wxPython/4.0.nix
- delete mode 100644 pkgs/development/python-modules/wxPython/4.1.nix
+ pkgs/development/compilers/openjdk/darwin/11.nix | 16 ++++++++--------
+ pkgs/development/compilers/openjdk/darwin/17.nix | 12 ++++++------
+ pkgs/development/compilers/openjdk/darwin/19.nix | 12 ++++++------
+ pkgs/development/compilers/openjdk/darwin/8.nix  | 16 ++++++++--------
+ 4 files changed, 28 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-deleted file mode 100644
-index 6be18811adab..000000000000
---- a/pkgs/development/python-modules/wxPython/4.0.nix
-+++ /dev/null
-@@ -1,89 +0,0 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, fetchPypi
--, setuptools
--, pkg-config
--, which
--, cairo
--, pango
--, python
--, doxygen
--, ncurses
--, libintl
--, wxGTK
--, gtk3
--, IOKit
--, Carbon
--, Cocoa
--, AudioToolbox
--, OpenGL
--, CoreFoundation
--, pillow
--, numpy
--, six
--}:
--
--buildPythonPackage rec {
--  pname = "wxPython";
--  version = "4.0.7.post2";
--  format = "other";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "5a229e695b64f9864d30a5315e0c1e4ff5e02effede0a07f16e8d856737a0c4e";
--  };
--
--  doCheck = false;
--
--  nativeBuildInputs = [ pkg-config which doxygen setuptools wxGTK ];
--
--  buildInputs = [ ncurses libintl ]
--  ++ (if stdenv.isDarwin
--  then
--    [ AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL ]
--  else
--    [ gtk3 ]
--  );
--
--  propagatedBuildInputs = [
--    numpy
--    pillow
--    six
--  ];
--
--  DOXYGEN = "${doxygen}/bin/doxygen";
--
--  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
--    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
--      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
--    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
--      --replace '_dlls = dict()' '_dlls = {k: ctypes.CDLL(v) for k, v in [
--        ("gdk",        "${gtk3}/lib/libgtk-x11-2.0.so"),
--        ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
--        ("appsvc",     None)
--      ]}'
--  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
--    # Remove the OSX-Only wx.webkit module
--    sed -i "s/makeETGRule(.*'WXWEBKIT')/pass/" wscript
--  '';
--
--  buildPhase = ''
--    ${python.pythonForBuild.interpreter} build.py -v --use_syswx dox etg --nodoc sip build_py
--  '';
--
--  installPhase = ''
--    ${python.pythonForBuild.interpreter} setup.py install --skip-build --prefix=$out
--  '';
--
--  passthru = { wxWidgets = wxGTK; };
--
--
--  meta = {
--    description = "Cross platform GUI toolkit for Python, Phoenix version";
--    homepage = "http://wxpython.org/";
--    license = lib.licenses.wxWindows;
--    broken = true;
--  };
--
--}
-diff --git a/pkgs/development/python-modules/wxPython/4.1.nix b/pkgs/development/python-modules/wxPython/4.1.nix
-deleted file mode 100644
-index f3a5ca9061b8..000000000000
---- a/pkgs/development/python-modules/wxPython/4.1.nix
-+++ /dev/null
-@@ -1,147 +0,0 @@
--{ lib
--, stdenv
--, fetchPypi
--, fetchpatch
--, buildPythonPackage
--, setuptools
--, which
--, pkg-config
--, python
--, isPy27
--, doxygen
--, cairo
--, ncurses
--, pango
--, wxGTK
--, gtk3
--, AGL
--, AudioToolbox
--, AVFoundation
--, AVKit
--, Carbon
--, Cocoa
--, CoreFoundation
--, CoreMedia
--, IOKit
--, Kernel
--, OpenGL
--, Security
--, WebKit
--, pillow
--, numpy
--, six
--, libXinerama
--, libSM
--, libXxf86vm
--, libXtst
--, libGLU
--, libGL
--, xorgproto
--, gst_all_1
--, libglvnd
--, mesa
--, webkitgtk
--, autoPatchelfHook
--}:
--let
--  dynamic-linker = stdenv.cc.bintools.dynamicLinker;
--in
--buildPythonPackage rec {
--  pname = "wxPython";
--  version = "4.1.1";
--  disabled = isPy27;
--  format = "other";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0a1mdhdkda64lnwm1dg0dlrf9rs4gkal3lra6hpqbwn718cf7r80";
--  };
--
--  # ld: framework not found System
--  postPatch = ''
--    for file in ext/wxWidgets/configure*; do
--      substituteInPlace $file --replace "-framework System" ""
--    done
--  '';
--
--  # https://github.com/NixOS/nixpkgs/issues/75759
--  # https://github.com/wxWidgets/Phoenix/issues/1316
--  doCheck = false;
--
--  nativeBuildInputs = [
--    which
--    doxygen
--    gtk3
--    pkg-config
--    setuptools
--  ] ++ lib.optionals stdenv.isLinux [
--    autoPatchelfHook
--  ];
--
--  buildInputs = [
--    gtk3
--    ncurses
--  ] ++ lib.optionals stdenv.isLinux [
--    libXinerama
--    libSM
--    libXxf86vm
--    libXtst
--    xorgproto
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-base
--    libGLU
--    libGL
--    libglvnd
--    mesa
--    webkitgtk
--  ] ++ lib.optionals stdenv.isDarwin [
--    AGL
--    AudioToolbox
--    AVFoundation
--    AVKit
--    Carbon
--    Cocoa
--    CoreFoundation
--    CoreMedia
--    IOKit
--    Kernel
--    OpenGL
--    Security
--    WebKit
--  ];
--
--  propagatedBuildInputs = [
--    pillow
--    numpy
--    six
--  ];
--
--  DOXYGEN = "${doxygen}/bin/doxygen";
--
--  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
--    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
--      --replace '_dlls = dict()' '_dlls = {k: ctypes.CDLL(v) for k, v in [
--        ("gdk",        "${gtk3}/lib/libgtk-x11-3.0.so"),
--        ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
--        ("cairoLib = None", "cairoLib = ctypes.CDLL('${cairo}/lib/libcairo.so')"),
--        ("appsvc",     None)
--      ]}'
--  '';
--
--  buildPhase = ''
--    ${python.pythonForBuild.interpreter} build.py -v build_wx dox etg --nodoc sip build_py
--  '';
--
--  installPhase = ''
--    ${python.pythonForBuild.interpreter} setup.py install --skip-build --prefix=$out
--    wrapPythonPrograms
--  '';
--
--  meta = with lib; {
--    description = "Cross platform GUI toolkit for Python, Phoenix version";
--    homepage = "http://wxpython.org/";
--    license = licenses.wxWindows;
--    maintainers = with maintainers; [ tfmoraes ];
--    broken = true;
--  };
--}
+diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
+index 1ca2901b048d..0a9879b32337 100644
+--- a/pkgs/development/compilers/openjdk/darwin/11.nix
++++ b/pkgs/development/compilers/openjdk/darwin/11.nix
+@@ -11,20 +11,20 @@ let
+   dist = {
+     x86_64-darwin = {
+       arch = "x64";
+-      zuluVersion = "11.48.21";
+-      jdkVersion = "11.0.11";
++      zuluVersion = "11.62.17";
++      jdkVersion = "11.0.18";
+       sha256 =
+-        if enableJavaFX then "18bd9cd66d6abc6f8c627bc70278dc8fd4860e138e1dc9e170eddb89727ccc7b"
+-        else "0v0n7h7i04pvna41wpdq2k9qiy70sbbqzqzvazfdvgm3gb22asw6";
++        if enableJavaFX then "0s4ylx650kcd6kc03dmkrn7swmknwrlha21givr6yhbwasvynd32"
++        else "1qqlg3q5fkmhki48ylf6gh0lwwgqaj0bh9ph6v8x8r3h31j1c5xx";
+     };
+ 
+     aarch64-darwin = {
+       arch = "aarch64";
+-      zuluVersion = "11.48.21";
+-      jdkVersion = "11.0.11";
++      zuluVersion = "11.62.17";
++      jdkVersion = "11.0.18";
+       sha256 =
+-        if enableJavaFX then "ef0de2705c6c2d586812f7f3736b70e22b069545b38034816016f9f264ad43f9"
+-        else "066whglrxx81c95grv2kxdbvyh32728ixhml2v44ildh549n4lhc";
++        if enableJavaFX then "0mda5s5ydyjxglfknzjydjgs2zyv9gwbh5pi02rhy6y3vwmvkky1"
++        else "011pfxnyh1xnpp9qxhf7fy5ddfrb54d7fvjxrvgq1lgrhfpmcgra";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
+diff --git a/pkgs/development/compilers/openjdk/darwin/17.nix b/pkgs/development/compilers/openjdk/darwin/17.nix
+index 51f12864de82..804e7ae13521 100644
+--- a/pkgs/development/compilers/openjdk/darwin/17.nix
++++ b/pkgs/development/compilers/openjdk/darwin/17.nix
+@@ -5,16 +5,16 @@ let
+   dist = {
+     x86_64-darwin = {
+       arch = "x64";
+-      zuluVersion = "17.34.19";
+-      jdkVersion = "17.0.3";
+-      sha256 = "sha256-qImyxVC2y2QhxuVZwamKPyo46+n+7ytIFXpYI0e6w2c=";
++      zuluVersion = "17.40.19";
++      jdkVersion = "17.0.6";
++      sha256 = "sha256-FxDIsvU9eHYMT0RuKRGaMvQK+wo4MPaMAtw3sReZq28=";
+     };
+ 
+     aarch64-darwin = {
+       arch = "aarch64";
+-      zuluVersion = "17.34.19";
+-      jdkVersion = "17.0.3";
+-      sha256 = "sha256-eaRX8Qa/Mqr9JhpHSEcf0Q9c4qmqLMgWqRhkEEwAjf8=";
++      zuluVersion = "17.40.19";
++      jdkVersion = "17.0.6";
++      sha256 = "sha256-917j+8F0TmYbphBYxMDDchf2/7JHEJh7ovvN+AGqRi4=";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
+diff --git a/pkgs/development/compilers/openjdk/darwin/19.nix b/pkgs/development/compilers/openjdk/darwin/19.nix
+index e582c4016a54..93d3024da124 100644
+--- a/pkgs/development/compilers/openjdk/darwin/19.nix
++++ b/pkgs/development/compilers/openjdk/darwin/19.nix
+@@ -5,16 +5,16 @@ let
+   dist = {
+     x86_64-darwin = {
+       arch = "x64";
+-      zuluVersion = "19.30.11";
+-      jdkVersion = "19.0.1";
+-      sha256 = "1h0qj0xgpxjy506ikbgdn74pi4860lsnh5n3q3bayfmn0pxc5ksn";
++      zuluVersion = "19.32.13";
++      jdkVersion = "19.0.2";
++      sha256 = "1h9ayv4zrqhqinljh6b75ng0yazm1dhmf3limaff6qxcx5d5f118";
+     };
+ 
+     aarch64-darwin = {
+       arch = "aarch64";
+-      zuluVersion = "19.30.11";
+-      jdkVersion = "19.0.1";
+-      sha256 = "0g8i371h5fv686xhiff0431sgvdk80lbp2lkz86jpfdv9lgg0qnk";
++      zuluVersion = "19.32.13";
++      jdkVersion = "19.0.2";
++      sha256 = "14b3zfr7i7hklgqh8419rrv66vy1rlcfpv7mbxxbwbwbjs6haz8p";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
+diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
+index 3048c53f10f2..0b1ef45ee2b4 100644
+--- a/pkgs/development/compilers/openjdk/darwin/8.nix
++++ b/pkgs/development/compilers/openjdk/darwin/8.nix
+@@ -11,20 +11,20 @@ let
+   dist = {
+     x86_64-darwin = {
+       arch = "x64";
+-      zuluVersion = "8.54.0.21";
+-      jdkVersion = "8.0.292";
++      zuluVersion = "8.68.0.21";
++      jdkVersion = "8.0.362";
+       sha256 =
+-        if enableJavaFX then "e671f8990229b1ca2a76faabb21ba2f1a9e1f7211392e0f657225559be9b05c8"
+-        else "1pgl0bir4r5v349gkxk54k6v62w241q7vw4gjxhv2g6pfq6hv7in";
++        if enableJavaFX then "0kscvpkimxn3x8nq3vzwfni1g0dz0hr7n8s54d15vh7ajhfrizz6"
++        else "06gnpa9b909aafkhmra1bjw8sa4qsw3934px9nrkrwfbfsbhy84v";
+     };
+ 
+     aarch64-darwin = {
+       arch = "aarch64";
+-      zuluVersion = "8.54.0.21";
+-      jdkVersion = "8.0.292";
++      zuluVersion = "8.68.0.21";
++      jdkVersion = "8.0.362";
+       sha256 =
+-        if enableJavaFX then "8e901075cde2c31f531a34e8321ea4201970936abf54240a232e9389952afe84"
+-        else "05w89wfjlfbpqfjnv6wisxmaf13qb28b2223f9264jyx30qszw1c";
++        if enableJavaFX then "0y7hnfk1db2z8pxvrr6dakiy2w1g7dlknssk3zk4fp7lay6vdl3y"
++        else "0m1lflgv12sslafsn0vvjqdnx7d1gi9pgkxx26k4z9zvjiqklsgl";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
