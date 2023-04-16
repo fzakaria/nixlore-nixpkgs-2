@@ -1,26 +1,29 @@
-From: "A-Walrus" <A-Walrus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: supabase cli
-Date: Sun, 16 Apr 2023 13:21:21 +0000
-Message-ID: <226464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-views: init at 0.3.2
+Date: Sun, 16 Apr 2023 13:21:23 +0000
+Message-ID: <226257.rc1167923745@nixpkgs.nixlore.dev>
+In-Reply-To: <226257.rc1167905706@nixpkgs.nixlore.dev>
+References: <226257@nixpkgs.nixlore.dev> <226257.rc1167905706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226464
-X-GitHub-Login: A-Walrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#discussion_r1167923745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[Supabase](https://supabase.io/) is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.
+> diff --git a/pkgs/development/python-modules/sqlalchemy-views/default.nix b/pkgs/development/python-modules/sqlalchemy-views/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    hash = "sha256-MJgikWXo3lpMsSYbb5sOSOTbJPOx5gEghW1V9jKvHKU=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
+> +  propagatedBuildInputs = [ sqlalchemy ];
+> +  nativeCheckInputs = [ pytestCheckHook pytest-cov ];
+> +
+> +  pythonImportsCheck = [ "sqlalchemy_views" ];
 
-This repository contains all the functionality for Supabase CLI.
+https://github.com/jklukas/sqlalchemy-views/blob/main/tox.ini#L26
 
-**Metadata**
-
-* homepage URL: [https://supabase.io/](https://supabase.io/)
-* source URL: [https://github.com/supabase/cli](https://github.com/supabase/cli)
-* license: MIT
-* platforms: Linux (amd64, arm64), Darwin (amd64, arm64), Windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226464
+The `--cov` parameters here.
