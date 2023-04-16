@@ -1,24 +1,28 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
-Date: Sun, 16 Apr 2023 20:37:43 +0000
-Message-ID: <194908.rc1168016670@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2023 20:44:01 +0000
+Message-ID: <194908.rc1168017492@nixpkgs.nixlore.dev>
 In-Reply-To: <194908.patch.b00b083f3256@nixpkgs.nixlore.dev>
 References: <194908@nixpkgs.nixlore.dev> <194908.patch.b00b083f3256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#discussion_r1168016670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#discussion_r1168017492
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -12,27 +12,31 @@
+> @@ -127,12 +130,12 @@ async def check_changes(package: Dict, worktree: str, update_info: str):
 >  
->  class CalledProcessError(Exception):
->      process: asyncio.subprocess.Process
-> +    stderr: Optional[bytes]
+>          if 'newVersion' not in changes[0]:
+>              attr_path = changes[0]['attrPath']
+> -            obtain_new_version_process = await check_subprocess('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
+> -            changes[0]['newVersion'] = json.loads((await obtain_new_version_process.stdout.read()).decode('utf-8'))
+> +            obtain_new_version_output = await check_subprocess_outputs('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
 
-Is there a case where this can be `None`? It seems to me we are only setting it in the one place?
+Forgot to destruct the tuple here:
 
-**Edit:** Never mind, it depends on the `stderr` argument passed to `create_subprocess_exec` https://docs.python.org/3/library/asyncio-subprocess.html#asyncio.subprocess.Process.communicate
+```suggestion
+            obtain_new_version_output, _ = await check_subprocess_outputs('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
+```
