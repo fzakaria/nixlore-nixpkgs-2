@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celt: split headers to "dev" output
-Date: Sun, 16 Apr 2023 17:58:33 +0000
-Message-ID: <226440.merged.1681667913@nixpkgs.nixlore.dev>
-In-Reply-To: <226440@nixpkgs.nixlore.dev>
-References: <226440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 14.0.0 -> 14.0.1
+Date: Sun, 16 Apr 2023 18:01:47 +0000
+Message-ID: <226495.c1510445537@nixpkgs.nixlore.dev>
+In-Reply-To: <226495@nixpkgs.nixlore.dev>
+References: <226495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226440
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226495#issuecomment-1510445537
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 954d533e2b50b50f43cd0b5c9d534b5f68f8b6e8.
+here is the cargoHash for darwin sha256-UNuoW/EOGtuNROm1qZJ4afDfMlecziVsem1m3Z1ZsOU=
