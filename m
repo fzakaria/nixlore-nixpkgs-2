@@ -1,23 +1,15 @@
-From: "Waelwindows" <Waelwindows@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Support building `syncthingtray` on Darwin
-Date: Sun, 16 Apr 2023 02:09:55 +0000
-Message-ID: <226213.rc1167679889@nixpkgs.nixlore.dev>
-In-Reply-To: <226213.rc1167342219@nixpkgs.nixlore.dev>
-References: <226213@nixpkgs.nixlore.dev> <226213.rc1167342219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.html5-parser: 0.4.10 -> 0.4.11
+Date: Sun, 16 Apr 2023 02:11:04 +0000
+Message-ID: <226383.c1510022430@nixpkgs.nixlore.dev>
+In-Reply-To: <226383@nixpkgs.nixlore.dev>
+References: <226383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226213#discussion_r1167679889
-X-GitHub-Login: Waelwindows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226383#issuecomment-1510022430
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-> @@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake ];
->    nativeCheckInputs = [ cppunit ];
-> +  buildInputs = [
-> +    iconv # needed on Darwin
-
-Should be done, made `iconv` optional in both `cpp-utilities` and `syncthingtray`.
+@GrahamcOfBorg build calibre
