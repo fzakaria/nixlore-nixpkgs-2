@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 2023.3.1 -> 2023.4.0
-Date: Sun, 16 Apr 2023 14:13:59 +0000
-Message-ID: <226476.patch.8b0d32ba68c3@nixpkgs.nixlore.dev>
-In-Reply-To: <226476@nixpkgs.nixlore.dev>
-References: <226476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] gst_all_1: 1.20.3 -> 1.22.2
+Date: Sun, 16 Apr 2023 14:14:44 +0000
+Message-ID: <226473.c1510393869@nixpkgs.nixlore.dev>
+In-Reply-To: <226473@nixpkgs.nixlore.dev>
+References: <226473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226476/commits/8b0d32ba68c39fa8739fff6415af868574d8d17a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473#issuecomment-1510393869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.3.1...2023.4.0
-
-Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.4.0
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 5b9bd5e97faf..445bba549432 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2023.3.1";
-+  version = "2023.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-LS46I3f6ivBnQ5mLrh6tVCQBfjsMJx0RD6fgyczLQr4=";
-+    hash = "sha256-IR8Sx9rb6vPA/wIZVCwOl2bKxwWbogW4Xry14yxb2Ic=";
-   };
- 
-   nativeBuildInputs = [
+Per the release schedule, this can land until 2023/05/01, but we should probably include it right in the next staging cycle, so we have enough time to account for potential regressions.
