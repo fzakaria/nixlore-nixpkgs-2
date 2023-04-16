@@ -1,23 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powertop: change substitute for xset
-Date: Sun, 16 Apr 2023 13:13:45 +0000
-Message-ID: <226461.rc1167922491@nixpkgs.nixlore.dev>
-In-Reply-To: <226461.patch.670a63252919@nixpkgs.nixlore.dev>
-References: <226461@nixpkgs.nixlore.dev> <226461.patch.670a63252919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-views: init at 0.3.2
+Date: Sun, 16 Apr 2023 13:16:01 +0000
+Message-ID: <226257.rc1167923019@nixpkgs.nixlore.dev>
+In-Reply-To: <226257.rc1167907363@nixpkgs.nixlore.dev>
+References: <226257@nixpkgs.nixlore.dev> <226257.rc1167907363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226461#discussion_r1167922491
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226257#discussion_r1167923019
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
-> @@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
->  
->    postPatch = ''
->      substituteInPlace src/main.cpp --replace "/sbin/modprobe" "modprobe"
-> -    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "xset"
-> +    substituteInPlace src/calibrate/calibrate.cpp --replace "/usr/bin/xset" "${lib.makeBinPath [ xorg.xset ]}/xset"
+> diff --git a/pkgs/development/python-modules/sqlalchemy-views/default.nix b/pkgs/development/python-modules/sqlalchemy-views/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pname = "sqlalchemy-views";
+> +  version = "0.3.2";
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "jklukas";
+> +    rev = "5f959ed4a898068fd6073a452c5a13f4e19ea59e";
 
-why not just do `${pkgs.xorg.xset}/bin/xset` ?
+There is no tag, otherwise I would've used it!
