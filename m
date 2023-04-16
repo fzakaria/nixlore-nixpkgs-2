@@ -1,27 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
-Date: Sun, 16 Apr 2023 14:11:16 +0000
-Message-ID: <226256.rc1167932236@nixpkgs.nixlore.dev>
-In-Reply-To: <226256.rc1167931292@nixpkgs.nixlore.dev>
-References: <226256@nixpkgs.nixlore.dev> <226256.rc1167931292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] activemq: 5.17.3 -> 5.18.1
+Date: Sun, 16 Apr 2023 14:12:06 +0000
+Message-ID: <226472.c1510392855@nixpkgs.nixlore.dev>
+In-Reply-To: <226472@nixpkgs.nixlore.dev>
+References: <226472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#discussion_r1167932236
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226472#issuecomment-1510392855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydruid/default.nix b/pkgs/development/python-modules/pydruid/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    repo = pname;
-> +    owner = "druid-io";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-9+xomjSwWDVHkret/mqAZKWOPFRMvVB3CWtFPzrT81k=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace '"console_scripts": ["pydruid = pydruid.console:main"],' ""
+Result of `nixpkgs-review pr 226472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- activemq
