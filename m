@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_16: init
-Date: Sun, 16 Apr 2023 20:07:01 +0000
-Message-ID: <223282.c1510474738@nixpkgs.nixlore.dev>
-In-Reply-To: <223282@nixpkgs.nixlore.dev>
-References: <223282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kent: add headers to the package
+Date: Sun, 16 Apr 2023 20:47:46 +0000
+Message-ID: <223411.rc1168017983@nixpkgs.nixlore.dev>
+In-Reply-To: <223411.rc1168008556@nixpkgs.nixlore.dev>
+References: <223411@nixpkgs.nixlore.dev> <223411.rc1168008556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1510474738
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223411#discussion_r1168017983
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
+> @@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
+>  
+>      cp ../lib/x86_64/jkOwnLib.a $NIX_BUILD_TOP/lib
+>      cp ../lib/x86_64/jkweb.a $NIX_BUILD_TOP/lib
+> +    cp -r ../inc  $NIX_BUILD_TOP/
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2090
+Thanks for the review. What would be the proper way to handle it ?
