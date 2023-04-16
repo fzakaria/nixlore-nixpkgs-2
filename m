@@ -1,74 +1,62 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] python3Packages.dbus-deviation: init at 0.6.1
-Date: Sun, 16 Apr 2023 14:08:07 +0000
-Message-ID: <226473.patch.1a828c711aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] python3Packages.wheezy-template: init at 3.1.0
+Date: Sun, 16 Apr 2023 14:08:08 +0000
+Message-ID: <226473.patch.935974daa05e@nixpkgs.nixlore.dev>
 In-Reply-To: <226473@nixpkgs.nixlore.dev>
 References: <226473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/1a828c711aed776f2698ff3249c7b9a74d1a61aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473/commits/935974daa05eeedd4009e2971196650d0de9afd7
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbus-deviation/default.nix | 35 +++++++++++++++++++
+ .../wheezy-template/default.nix               | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-deviation/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wheezy-template/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-deviation/default.nix b/pkgs/development/python-modules/dbus-deviation/default.nix
+diff --git a/pkgs/development/python-modules/wheezy-template/default.nix b/pkgs/development/python-modules/wheezy-template/default.nix
 new file mode 100644
-index 000000000000..016b18f25081
+index 000000000000..ef70345c1a18
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-deviation/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/wheezy-template/default.nix
+@@ -0,0 +1,23 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, lxml
-+, setuptools-git
-+, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dbus-deviation";
-+  version = "0.6.1";
++  pname = "wheezy.template";
++  version = "3.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-4GuI7+IjiF0nJd9Rz3ybe0Y9HG8E6knUaQh0MY0Ot6M=";
++    hash = "sha256-4RAHysczaNzhKZjjS2bEdgFrtGFHH/weTVboQALslg8=";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools-git
-+    sphinx
-+  ];
-+
-+  propagatedBuildInputs = [
-+    lxml
-+  ];
-+
-+  pythonImportsCheck = [ "dbusdeviation" ];
++  pythonImportsCheck = [ "wheezy.template" ];
 +
 +  meta = with lib; {
-+    homepage = "https://tecnocode.co.uk/dbus-deviation/";
-+    description = "A project for parsing D-Bus introspection XML and processing it in various ways";
-+    license = licenses.lgpl21Plus;
++    homepage = "https://wheezytemplate.readthedocs.io/en/latest/";
++    description = "A lightweight template library";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ lilyinstarlight ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 329a14efaa8b..999fe6e437e2 100644
+index 999fe6e437e2..08a18d957211 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2320,6 +2320,8 @@ self: super: with self; {
+@@ -12636,6 +12636,8 @@ self: super: with self; {
  
-   dbus-client-gen = callPackage ../development/python-modules/dbus-client-gen { };
+   wheel-inspect = callPackage ../development/python-modules/wheel-inspect { };
  
-+  dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
++  wheezy-template = callPackage ../development/python-modules/wheezy-template { };
 +
-   dbus-fast = callPackage ../development/python-modules/dbus-fast { };
+   whichcraft = callPackage ../development/python-modules/whichcraft { };
  
-   dbus-next = callPackage ../development/python-modules/dbus-next { };
+   whirlpool-sixth-sense = callPackage ../development/python-modules/whirlpool-sixth-sense { };
