@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.invoicegenerator: init at 1.1.0
-Date: Sun, 16 Apr 2023 00:48:40 +0000
-Message-ID: <225872.rc1167673438@nixpkgs.nixlore.dev>
-In-Reply-To: <225872.rc1164251173@nixpkgs.nixlore.dev>
-References: <225872@nixpkgs.nixlore.dev> <225872.rc1164251173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-shortuuidfield: init at 0.1.3
+Date: Sun, 16 Apr 2023 00:49:45 +0000
+Message-ID: <225789.rc1167673527@nixpkgs.nixlore.dev>
+In-Reply-To: <225789.patch.970fcb4aa147@nixpkgs.nixlore.dev>
+References: <225789@nixpkgs.nixlore.dev> <225789.patch.970fcb4aa147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225872#discussion_r1167673438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225789#discussion_r1167673527
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/invoicegenerator/default.nix b/pkgs/development/python-modules/invoicegenerator/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/python-modules/django-shortuuidfield/default.nix b/pkgs/development/python-modules/django-shortuuidfield/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    hash = "sha256-NrsDeABxaKaEF7RdPH3Kj0eyzgm087qgv0otiyGkYgQ=";
+> +    hash = "sha256-opLA/lU4q+lHsTHiuRTt2axEr8xqQOrscUSOYjGj7wA=";
 > +  };
 > +
-> +  # Remove dependency: qrplatba
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "\"qrplatba>=0.3.3\"," ""
-> +  '';
+> +  propagatedBuildInputs = [
+> +    django
+> +    shortuuid
+> +    six
+> +  ];
 
-This is not part of extras in setup.py or has a real feature detection if the package exsists or not.
+```suggestion
+  ];
+
+  # no tests
+  doCheck = false;
+```
