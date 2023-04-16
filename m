@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-{hakari,guppy}: update
+Subject: Package request: tmuxifier
 Date: Sun, 16 Apr 2023 03:39:17 +0000
-Message-ID: <226362.r1386651670@nixpkgs.nixlore.dev>
-In-Reply-To: <226362@nixpkgs.nixlore.dev>
-References: <226362@nixpkgs.nixlore.dev>
+Message-ID: <226393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226362#pullrequestreview-1386651670
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226393
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Tmuxifier allows you to easily create, edit, and load "layout" (template) files, which are simple shell scripts where you use the tmux command and helper commands provided by tmuxifier to manage Tmux sessions and windows.
+
+Cool demo video: https://www.youtube.com/watch?v=ceRYL271cao
+
+**Metadata**
+
+* homepage URL: https://github.com/jimeh/tmuxifier
+* source URL: https://github.com/jimeh/tmuxifier/tree/v0.13.0
+* license: mit
+* platforms: unix, linux, darwin,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226393
