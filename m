@@ -1,17 +1,41 @@
-From: "kylechui" <kylechui@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `keyd` only remaps laptop keyboard
-Date: Sun, 16 Apr 2023 20:52:02 +0000
-Message-ID: <226346.c1510485030@nixpkgs.nixlore.dev>
-In-Reply-To: <226346@nixpkgs.nixlore.dev>
-References: <226346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 0.8.3 -> 0.8.4
+Date: Sun, 16 Apr 2023 20:52:32 +0000
+Message-ID: <226528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510485030
-X-GitHub-Login: kylechui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226528
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tangentially related, but `keyd` also has an [issue with laptop keyboards](https://github.com/rvaiya/keyd/issues/66) where `libinput`'s `DisableWhileTyping` feature doesn't work on laptops while `keyd` is running. It has something to do with the fact that `keyd` generates a virtual keyboard/pointer (which makes it harder to match touchpad/keyboard), and is solved using device quirks, but I'm not experienced enough to figure out how to "make it work". If possible, some way to build this into the service would be much appreciated and would help alleviate this "gotcha" :)
 
-Edit: I tried restarting the service and it works great now!
+###### Description of changes
+
+https://github.com/mautrix/whatsapp/releases/tag/v0.8.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226528
+base-commit: ddf119973e2ba1e4358fa3d2d3decf615d80dae3
