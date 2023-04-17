@@ -1,27 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Mon, 17 Apr 2023 18:29:50 +0000
-Message-ID: <197547.rc1169126423@nixpkgs.nixlore.dev>
-In-Reply-To: <197547.rc1169119286@nixpkgs.nixlore.dev>
-References: <197547@nixpkgs.nixlore.dev> <197547.rc1169119286@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 18:31:50 +0000
+Message-ID: <197547.c1511882411@nixpkgs.nixlore.dev>
+In-Reply-To: <197547@nixpkgs.nixlore.dev>
+References: <197547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1169126423
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#issuecomment-1511882411
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -110,8 +79,12 @@ rec {
-> [...]
-> -                , # This would be remove in the future, Prefer _module.args option instead.
-> -                  args ? {}
-> +                , # `class`:
-> +                  # A nominal type for modules. When set and non-null, this adds a check to
-> +                  # make sure that only compatible modules are imported.
-> +                  # This would be remove in the future, Prefer _module.args option instead.
-> +                  class ? null
-> +                , args ? {}
+> It's documented to the current standard for module system documentation, which is barely above zero: code comments only.
+> I'll make an attempt to improve this, but I'm concerned that it will further delay this PR.
 
-Thanks!
+Yeah that's true. In this case I think we shouldn't bother with documentation in this PR. It's weird to have documentation on the module system but only just enough to a explain a very specific advanced feature that is only just introduced.
