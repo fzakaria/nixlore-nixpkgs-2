@@ -1,27 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
-Date: Mon, 17 Apr 2023 11:16:13 +0000
-Message-ID: <220865.rc1168536045@nixpkgs.nixlore.dev>
-In-Reply-To: <220865.rc1168223081@nixpkgs.nixlore.dev>
-References: <220865@nixpkgs.nixlore.dev> <220865.rc1168223081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandex-browser: 22.9.1.1110-1 -> 23.3.1.906-1
+Date: Mon, 17 Apr 2023 11:23:25 +0000
+Message-ID: <221047.c1511162354@nixpkgs.nixlore.dev>
+In-Reply-To: <221047@nixpkgs.nixlore.dev>
+References: <221047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1168536045
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221047#issuecomment-1511162354
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/uring/default.nix b/pkgs/development/ocaml-modules/uring/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +buildDunePackage rec {
-> +  pname = "uring";
-> +  version = "0.5";
-> +
-> +  minimalOCamlVersion = "4.12";
-> +  duneVersion = "3";
-> +
-> +  src = builtins.fetchurl {
-
-I have no strong feelings
+src appears to be 404ed.
