@@ -1,42 +1,34 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.wiringPi: Add wiringpi as a dependency on aarch
-Date: Mon, 17 Apr 2023 22:46:35 +0000
-Message-ID: <226728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.wiringPi: Add wiringpi as a dependency on aarch
+Date: Mon, 17 Apr 2023 22:46:36 +0000
+Message-ID: <226728.patch.978694162abf@nixpkgs.nixlore.dev>
+In-Reply-To: <226728@nixpkgs.nixlore.dev>
+References: <226728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226728/commits/978694162abfbad459b6ce3dc88fd38aa0ee06c3
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added wiringpi as a dependency for haskellPackages.wiringPi on aarch
-
-The derivations for x86_64 are the same as on hydra
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226728
-base-commit: 42567fe73fe6074416383c0a3e2e232754c934cf
+ pkgs/development/haskell-modules/configuration-arm.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index 9b7811417d9f..54aa44efb488 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -38,6 +38,11 @@ self: super: {
+   happy = dontCheck super.happy;
+   happy_1_19_12 = doDistribute (dontCheck super.happy_1_19_12);
+ 
++  # add arm specific library
++  wiringPi = overrideCabal ({librarySystemDepends ? [], ...}: {
++    librarySystemDepends = librarySystemDepends ++ [pkgs.wiringpi];
++  }) super.wiringPi;
++
+ } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isAarch64 {
+   # AARCH64-SPECIFIC OVERRIDES
+ 
