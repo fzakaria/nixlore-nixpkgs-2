@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Mon, 17 Apr 2023 11:55:28 +0000
-Message-ID: <225401.rc1168574265@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 11:55:58 +0000
+Message-ID: <225401.rc1168574755@nixpkgs.nixlore.dev>
 In-Reply-To: <225401.r1387859335@nixpkgs.nixlore.dev>
 References: <225401@nixpkgs.nixlore.dev> <225401.r1387859335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1168574265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1168574755
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/php/build-php.nix b/pkgs/build-support/php/build-php.nix
 > @@ -0,0 +1,145 @@
 > [...]
-> +    installPhase = ''
-> +      runHook preInstall
 > +
-> +      mkdir -p $out/share/php/${finalAttrs.pname} $out/bin
-> +      rm -rf cache
-> +      cp -r . $out/share/php/${finalAttrs.pname}/
-> +
-> +      ${jq}/bin/jq -r -c '.bin | .[]' composer.json | while read bin; do
+> +      COMPOSER_DISABLE_NETWORK=1 \
+> +      COMPOSER_CACHE_DIR=cache \
+> +      composer install \
+> +        --apcu-autoloader-prefix=${prefix} \
+> +        ${lib.optionalString (noDev == true) "--no-dev"} \
+> +        ${lib.optionalString (noScripts == true) "--no-scripts"} \
+> +        ${lib.optionalString (noPlugins == true) "--no-plugins"} \
 
 ```suggestion
-      jq -r -c '.bin | .[]' composer.json | while read bin; do
+        ${lib.optionalString noDev "--no-dev"} \
+        ${lib.optionalString noScripts "--no-scripts"} \
+        ${lib.optionalString noPlugins "--no-plugins"} \
 ```
-this should go to natievBuildInputs
+we don't need to compare booleans
