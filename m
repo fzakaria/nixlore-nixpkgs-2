@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Mon, 17 Apr 2023 18:33:50 +0000
-Message-ID: <197547.rc1169130023@nixpkgs.nixlore.dev>
-In-Reply-To: <197547.patch.805478515711@nixpkgs.nixlore.dev>
-References: <197547@nixpkgs.nixlore.dev> <197547.patch.805478515711@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 18:42:30 +0000
+Message-ID: <197547.rc1169138372@nixpkgs.nixlore.dev>
+In-Reply-To: <197547.rc1169130023@nixpkgs.nixlore.dev>
+References: <197547@nixpkgs.nixlore.dev> <197547.rc1169130023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1169130023
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1169138372
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    configuration = { class ? null, allowUnknownClass ? false, allowLegacyType ? false }:
 
-This feels out of scope for this PR, it doesn't appear needed for `class` to work, I'd just remove this
+If we merge this simultaneously, we can use `types?configuration` as a simple test whether classes are supported.
+I agree that it is technically separable though. Is my reason for inclusion good enough?
