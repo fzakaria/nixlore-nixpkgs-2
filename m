@@ -1,38 +1,51 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] ventoy: 1.0.90 -> 1.0.91
-Date: Mon, 17 Apr 2023 20:08:11 +0000
-Message-ID: <226701.patch.3a6205d9f79f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.rdkit: 2022.09.1 -> 2022.09.5 (#224600)
+Date: Mon, 17 Apr 2023 20:08:12 +0000
+Message-ID: <226701.patch.83a39a0abe0d@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/3a6205d9f79fe526be03d8c465403b118ca4cf37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/83a39a0abe0d4ebb17958027ef1a595796d3c021
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/cd-dvd/ventoy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rdkit/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/cd-dvd/ventoy/default.nix b/pkgs/tools/cd-dvd/ventoy/default.nix
-index 21ba7391d3fa..3c931248305c 100644
---- a/pkgs/tools/cd-dvd/ventoy/default.nix
-+++ b/pkgs/tools/cd-dvd/ventoy/default.nix
-@@ -51,13 +51,13 @@ let
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index 4e8236365ef3..b1ea88bad021 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -40,7 +40,7 @@ let
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ventoy";
--  version = "1.0.90";
-+  version = "1.0.91";
+ buildPythonPackage rec {
+   pname = "rdkit";
+-  version = "2022.09.1";
++  version = "2022.09.5";
+   format = "other";
  
-   src = let
-     inherit (finalAttrs) version;
-   in fetchurl {
-     url = "https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz";
--    hash = "sha256-UJ4kgtF2lIZn37p1SDkvCyHmuBSFSHmMHKLD4/ZorbQ=";
-+    hash = "sha256-9vsFdOxsW1Cs06gVPvQusju2+wp4PpBwbHZUugwb3co=";
-   };
+   src =
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+       owner = pname;
+       repo = pname;
+       rev = "Release_${versionTag}";
+-      hash = "sha256-AaawjCv3/ShByOKU0c37/hjuyfD7NhFC8UngDoG7C0s=";
++      hash = "sha256-zsiH4gNCAeXDLjHhDsKwZMkTvVCWG9LwAaEKNOuqV2Q=";
+     };
  
-   patches = [
+   unpackPhase = ''
+@@ -59,7 +59,9 @@ buildPythonPackage rec {
+     find . -type d -exec chmod +w {} +
+ 
+     mkdir External/AvalonTools/avalon
+-    ln -s ${external.avalon}/* External/AvalonTools/avalon
++    # In buildPhase, CMake patches the file in this directory
++    # see https://github.com/rdkit/rdkit/pull/5928
++    cp -r ${external.avalon}/* External/AvalonTools/avalon
+ 
+     mkdir External/YAeHMOP/yaehmop
+     ln -s ${external.yaehmop}/* External/YAeHMOP/yaehmop
