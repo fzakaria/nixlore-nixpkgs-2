@@ -1,23 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discord-development: init at {0.0.216,0.0.8778}
-Date: Mon, 17 Apr 2023 15:54:03 +0000
-Message-ID: <226632.rc1168946375@nixpkgs.nixlore.dev>
-In-Reply-To: <226632.rc1168927448@nixpkgs.nixlore.dev>
-References: <226632@nixpkgs.nixlore.dev> <226632.rc1168927448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-{beta,devedition}{-bin}-unwrapped: 113.0b3 -> 113.0b4
+Date: Mon, 17 Apr 2023 15:59:16 +0000
+Message-ID: <226615.merged.1681747156@nixpkgs.nixlore.dev>
+In-Reply-To: <226615@nixpkgs.nixlore.dev>
+References: <226615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226632#discussion_r1168946375
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226615
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-> @@ -49,7 +59,7 @@ let
->      downloadPage = "https://discordapp.com/download";
->      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
->      license = licenses.unfree;
-> -    maintainers = with maintainers; [ MP2E artturin infinidoge ];
-> +    maintainers = with maintainers; [ MP2E artturin infinidoge jopejoe1 ];
-
-done
+Merged into master as 7596db4b25999fbc6a0da7718f443e6bced01865.
