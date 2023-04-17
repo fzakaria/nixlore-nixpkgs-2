@@ -1,115 +1,101 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python310Packages.django-markup: init at 1.6
-Date: Mon, 17 Apr 2023 20:07:27 +0000
-Message-ID: <226701.patch.ed28d79fd468@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python310Packages.django-countries: init at 7.5.1
+Date: Mon, 17 Apr 2023 20:07:28 +0000
+Message-ID: <226701.patch.db5206b98243@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/ed28d79fd468d1da51d7341395c2846f11fd1bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/db5206b982434c26419e21922c65d1563756ab48
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A generic Django application to convert text with specific markup to html.
+A Django application that provides country choices for use with forms,
+flag icons static files, and a country field for models.
 ---
- .../python-modules/django-markup/default.nix  | 75 +++++++++++++++++++
+ .../django-countries/default.nix              | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-markup/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-countries/default.nix
 
-diff --git a/pkgs/development/python-modules/django-markup/default.nix b/pkgs/development/python-modules/django-markup/default.nix
+diff --git a/pkgs/development/python-modules/django-countries/default.nix b/pkgs/development/python-modules/django-countries/default.nix
 new file mode 100644
-index 000000000000..d54936c55539
+index 000000000000..95da90866e65
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-markup/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/django-countries/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, django
 +
-+# optionals
-+, bleach
-+, docutils
-+, markdown
-+, pygments
-+, python-creole
-+, smartypants
-+, textile
++# build
++, setuptools
++
++# propagates
++, asgiref
++, typing-extensions
 +
 +# tests
-+, pytest-django
++, django
++, djangorestframework
++, graphene-django
 +, pytestCheckHook
++, pytest-django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-markup";
-+  version = "1.6";
-+  format = "setuptools";
++  pname = "django-countries";
++  version = "7.5.1";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "bartTC";
-+    repo = "django-markup";
++    owner = "SmileyChris";
++    repo = "django-countries";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Hh+3KxFE6sSIqRowyZ1Pz6NmBaTbltZaEhSjFrw760Q=";
++    hash = "sha256-se6s0sgIfMLW0sIMp/3vK4KdDPQ5ahg6OQCDAs4my4M=";
 +  };
 +
-+  postPatch = ''
-+    sed -i "/--cov/d" setup.cfg
-+  '';
-+
-+  buildInputs = [
-+    django
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    all_filter_dependencies = [
-+      bleach
-+      docutils
-+      markdown
-+      pygments
-+      python-creole
-+      smartypants
-+      textile
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "django_markup"
++  propagatedBuildInputs = [
++    asgiref
++    typing-extensions
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytest-django
++    django
++    djangorestframework
++    graphene-django
 +    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.all_filter_dependencies;
-+
-+  env.DJANGO_SETTINGS_MODULE = "django_markup.tests";
-+
-+  disabledTests = [
-+    # https://github.com/bartTC/django-markup/issues/40
-+    "test_rst_with_pygments"
++    pytest-django
 +  ];
 +
 +  meta = with lib; {
-+    description = "Generic Django application to convert text with specific markup to html.";
-+    homepage = "https://github.com/bartTC/django-markup";
-+    changelog = "https://github.com/bartTC/django-markup/blob/v${version}/CHANGELOG.rst";
++    description = "Provides a country field for Django models";
++    longDescription = ''
++      A Django application that provides country choices for use with
++      forms, flag icons static files, and a country field for models.
++    '';
++    homepage = "https://github.com/SmileyChris/django-countries";
++    changelog = "https://github.com/SmileyChris/django-countries/blob/v${version}/CHANGES.rst";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c48c4b96bf83..63e3331202f3 100644
+index 63e3331202f3..5badc8787045 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2665,6 +2665,8 @@ self: super: with self; {
+@@ -2608,6 +2608,8 @@ self: super: with self; {
  
-   django-mailman3 = callPackage ../development/python-modules/django-mailman3 { };
+   django-cors-headers = callPackage ../development/python-modules/django-cors-headers { };
  
-+  django-markup = callPackage ../development/python-modules/django-markup { };
++  django-countries = callPackage ../development/python-modules/django-countries { };
 +
-   django-model-utils = callPackage ../development/python-modules/django-model-utils { };
+   django-crispy-forms = callPackage ../development/python-modules/django-crispy-forms { };
  
-   django-modelcluster = callPackage ../development/python-modules/django_modelcluster { };
+   django-cryptography = callPackage ../development/python-modules/django-cryptography { };
