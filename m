@@ -1,39 +1,54 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "secondhand-container" <secondhand-container@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 7.0.10 -> 7.0.11
-Date: Mon, 17 Apr 2023 21:27:49 +0000
-Message-ID: <226718.patch.aac197ee00fe@nixpkgs.nixlore.dev>
-In-Reply-To: <226718@nixpkgs.nixlore.dev>
-References: <226718@nixpkgs.nixlore.dev>
+Subject: dog installs a package which has been dead for at least 12 years
+Date: Mon, 17 Apr 2023 21:29:29 +0000
+Message-ID: <226719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226718/commits/aac197ee00feae0f9e46310c394553c0279fd5a2
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226719
+X-GitHub-Login: secondhand-container
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-28856.
+A clear and concise description of what the bug is.
 
-https://github.com/redis/redis/releases/tag/7.0.11
+nixpkgs.dog installs a 12 year old package, even though the most people in todays day and age would expect dogdns to install.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p dog
+2. [nix-shell:~]$ dog example.com
+3. dog: example.com: No such file or directory
+
+### Expected behavior
+1. nix-shell -p dogdns
+2. [nix-shell:~]$ dog example.com
+3. A example.com. 1h15m02s   REDACTED
+
+### Screenshots
+none.
+
+### Additional context
+
+I'm kinda new to the nix community so please be fair if I missed something or misunderstood some concept.
+
+However, I think most users would not expect the old dog(cat replacement) package to install, instead of the dog-dns-client package.
+
+I tried to look up the maintainers / their repository and also could not find anything besides 2 unreachable sites.
+
+Since the package seems dead/unmaintained/unknown i would propose renaming both packages, so (new) users would get the expected package, even without checking out nixpkgs search or running into this confusing case. 
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.4.0, macOS 13.3.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(viktor): `"darwin, nixpkgs"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/viktor/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index af7466c103b3..2aedcda08bdb 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "redis";
--  version = "7.0.10";
-+  version = "7.0.11";
- 
-   src = fetchurl {
-     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
--    hash = "sha256-He5MZIc0HK571kMv91kJBlIiFaBh/e+Hx9BAoMtgATE=";
-+    hash = "sha256-ziUNH7oELGE944oV1AiJt498ttVGGifjUBe6ObByIeM=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/226719
