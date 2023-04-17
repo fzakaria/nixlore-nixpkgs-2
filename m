@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: add new builder for PHP projects
-Date: Mon, 17 Apr 2023 16:15:45 +0000
-Message-ID: <225401.rc1168976605@nixpkgs.nixlore.dev>
-In-Reply-To: <225401.rc1168566836@nixpkgs.nixlore.dev>
-References: <225401@nixpkgs.nixlore.dev> <225401.rc1168566836@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 16:15:48 +0000
+Message-ID: <225401.rc1168976653@nixpkgs.nixlore.dev>
+In-Reply-To: <225401.rc1168573185@nixpkgs.nixlore.dev>
+References: <225401@nixpkgs.nixlore.dev> <225401.rc1168573185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1168976605
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225401#discussion_r1168976653
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -191,7 +196,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -1,27 +1,49 @@
+> [...]
+> +  version = "2.5.5";
 >  
->      php-parallel-lint = callPackage ../development/php-packages/php-parallel-lint { };
->  
-> -    phpcbf = callPackage ../development/php-packages/phpcbf { };
-> +    phpcbf = throw "phpcbf is included in phpcs, use phpcs instead."; # Added 2022-01-19
+> -  src = fetchurl {
+> -    url = "https://github.com/composer/composer/releases/download/${version}/composer.phar";
+> -    sha256 = "sha256-kc5sv5Rj6uhq6dXCHUL6pgGlGfP7srYjpV7iRngHm9M=";
+> -  };
+> +  composer = mkDerivation (finalComposerAttrs: {
+> +    inherit (finalAttrs) version;
 
-This is not top-level so `aliases.nix` will not work.
+Why this change?
