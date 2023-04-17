@@ -1,17 +1,17 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang_15: fix build!=(host==target) cross compilation
-Date: Mon, 17 Apr 2023 05:59:03 +0000
-Message-ID: <226551.c1510749188@nixpkgs.nixlore.dev>
-In-Reply-To: <226551@nixpkgs.nixlore.dev>
-References: <226551@nixpkgs.nixlore.dev>
+Subject: Re: `keyd` only remaps laptop keyboard
+Date: Mon, 17 Apr 2023 06:02:53 +0000
+Message-ID: <226346.c1510752974@nixpkgs.nixlore.dev>
+In-Reply-To: <226346@nixpkgs.nixlore.dev>
+References: <226346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551#issuecomment-1510749188
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510752974
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I think we have to actually @ ofborg; trying again)
+> If possible, some way to build this into the service would be much appreciated and would help alleviate this "gotcha" :)
 
-@ofborg build pkgsCross.aarch64-multiplatform.clang_15
+I'll try to add it as an extra option "libinputQuirks = true" or something like that. Sometimes I also suffer without `DisableWhileTyping`.
