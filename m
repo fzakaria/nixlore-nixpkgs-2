@@ -1,49 +1,38 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastnetmon-advanced: 2.0.335 -> 2.0.336
-Date: Mon, 17 Apr 2023 08:25:48 +0000
-Message-ID: <226602.patch.16c27b44ef91@nixpkgs.nixlore.dev>
-In-Reply-To: <226602@nixpkgs.nixlore.dev>
-References: <226602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: 22.8.11.15 -> 22.8.16.32
+Date: Mon, 17 Apr 2023 08:29:44 +0000
+Message-ID: <226603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226602/commits/16c27b44ef9172d667c65e852c4fc5412b58c6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226603
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/fastnetmon-advanced/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/fastnetmon-advanced/default.nix b/pkgs/servers/fastnetmon-advanced/default.nix
-index 34e85914e77a..780c65986593 100644
---- a/pkgs/servers/fastnetmon-advanced/default.nix
-+++ b/pkgs/servers/fastnetmon-advanced/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fastnetmon-advanced";
--  version = "2.0.335";
-+  version = "2.0.336";
- 
-   src = fetchurl {
-     url = "https://repo.fastnetmon.com/fastnetmon_ubuntu_jammy/pool/fastnetmon/f/fastnetmon/fastnetmon_${version}_amd64.deb";
--    hash = "sha256-2WdCQX0AiLTPGM9flVSXgKMrTGCwSXk9IfyS5SRKroY=";
-+    hash = "sha256-qbGYvBaIMnpoyfBVfcCY16vlOaYyE4MPdnkwWohBukA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -21,12 +21,6 @@ stdenv.mkDerivation rec {
-     ar xf $src
-     tar xf data.tar.xz
- 
--    # "These binaries are not part of FastNetMon and we shipped them by accident. They will be removed in next stable build"
--    rm opt/fastnetmon/app/bin/{generate_rsa_keys,license_app,fastnetmon_license_server}
--
--    # ships with both 2_0_0 and 2_3_0 but the shared objects are not versioned and only 2_3_0 has the necessary symbols
--    rm -rf opt/fastnetmon/libraries/libclickhouse_2_0_0/
--
-     # unused libraries, which have additional dependencies
-     rm opt/fastnetmon/libraries/gcc1210/lib/libgccjit.so.0.0.1
-     rm opt/fastnetmon/libraries/poco_1_10_0/lib/libPocoCryptod.so.70
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226603
+base-commit: 4b688e6efd879f3c1f9559052b64fbd349721940
