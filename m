@@ -1,42 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] pgadmin: add patch for CVE-2023-0241
-Date: Mon, 17 Apr 2023 21:15:52 +0000
-Message-ID: <226717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgadmin: add patch for CVE-2023-0241
+Date: Mon, 17 Apr 2023 21:15:53 +0000
+Message-ID: <226717.patch.bd226fd23114@nixpkgs.nixlore.dev>
+In-Reply-To: <226717@nixpkgs.nixlore.dev>
+References: <226717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226717/commits/bd226fd23114c90ffb0d4a45e45fee3f95a603f8
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-0241
-
-Full test suite (run via `passthru.tests`) appears to pass with this patch so am quite confident.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226717
-base-commit: f25d4846d7a12a4d9d008aec86742d238b3b13c8
+ pkgs/tools/admin/pgadmin/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+index 893a1e83d745..ea9fa90bdc31 100644
+--- a/pkgs/tools/admin/pgadmin/default.nix
++++ b/pkgs/tools/admin/pgadmin/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , python3
+ , fetchurl
++, fetchpatch
+ , zlib
+ , mkYarnModules
+ , sphinx
+@@ -111,6 +112,12 @@ pythonPackages.buildPythonApplication rec {
+     # Expose setup.py for later use
+     ./expose-setup.py.patch
+     ./CVE-2022-4223.patch
++    (fetchpatch {
++      name = "CVE-2023-0241.patch";
++      url = "https://github.com/pgadmin-org/pgadmin4/commit/8b236e7bc8238a2b90ae1524eef2ce120f53ad9d.patch";
++      excludes = [ "web/yarn.lock" ];
++      sha256 = "sha256-W1p3SlStGan1VN6/NgG6PQ0l4lweyvux23fuKBHxt7A=";
++    })
+   ];
+ 
+   postPatch = ''
