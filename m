@@ -1,15 +1,15 @@
-From: "0b11stan" <0b11stan@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tutanota fail to start : cannot find stuff ...
-Date: Mon, 17 Apr 2023 09:50:08 +0000
-Message-ID: <226493.c1511035989@nixpkgs.nixlore.dev>
-In-Reply-To: <226493@nixpkgs.nixlore.dev>
-References: <226493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydruid: init at 0.6.5
+Date: Mon, 17 Apr 2023 09:50:38 +0000
+Message-ID: <226256.c1511036630@nixpkgs.nixlore.dev>
+In-Reply-To: <226256@nixpkgs.nixlore.dev>
+References: <226256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226493#issuecomment-1511035989
-X-GitHub-Login: 0b11stan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226256#issuecomment-1511036630
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great ! Thank you for the quick response and for maintaining the tutanota derivation !!
+@ofborg build python311Packages.pydruid
