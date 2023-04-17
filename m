@@ -1,40 +1,45 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "Paul Mulders" <justinkb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
-Date: Mon, 17 Apr 2023 11:36:59 +0000
-Message-ID: <226627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
+Date: Mon, 17 Apr 2023 11:37:00 +0000
+Message-ID: <226627.patch.9c99a7dadc94@nixpkgs.nixlore.dev>
+In-Reply-To: <226627@nixpkgs.nixlore.dev>
+References: <226627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627/commits/9c99a7dadc94f41f63c50e41c95319c0b8f4eeaa
 X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Android Studio 2022.2.1 Flamingo is now in the stable channel. This means Giraffe moves from the Canary to the Beta channel (see https://developer.android.com/studio/preview/features), and that the Canary channel is temporarily "empty", reflected in the fact that this commit changes latestVersion to equal betaVersion. This pull request also updates the Giraffe build to 11.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226627
-base-commit: 6638497df62d7f3303951424024c53a05e44ff51
+ .../applications/editors/android-studio/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index abadb183b91f..5a3a0f300ae9 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -10,17 +10,14 @@ let
+     inherit tiling_wm;
+   };
+   stableVersion = {
+-    version = "2022.1.1.20"; # "Android Studio Electric Eel (2022.1.1) Patch 1"
+-    sha256Hash = "sha256-UX7aOpTM23S7NBPNAz/fKEyK/dqWpok0NnpX9wck6p4=";
++    version = "2022.2.1.18"; # "Android Studio Flamingo (2022.2.1)"
++    sha256Hash = "sha256-zdhSxEmbX3QC30Tfxp6MpBj/yaaEyqs0BHR2/SyyTvw=";
+   };
+   betaVersion = {
+-    version = "2022.2.1.12"; # "Android Studio Flamingo (2022.2.1) Beta 1"
+-    sha256Hash = "tIgmX9KiRInIupgIXWgg4dMf8bTwkVopOxAO5O1PUAc=";
+-  };
+-  latestVersion = { # canary & dev
+-    version = "2022.3.1.1"; # "Android Studio Girrafe (2022.3.1) Canary 1"
+-    sha256Hash = "I7Zc4DDByUB6XOnk7v+91ccpNI7eX/T4d3vH60ih8ec=";
++    version = "2022.3.1.11"; # "Android Studio Giraffe (2022.3.1) Canary 11"
++    sha256Hash = "sha256-hQ0t7EbM22Ah8zL6jllzj1HY/9nktk4xliTyGOqqgS4=";
+   };
++  latestVersion = betaVersion;
+ in {
+   # Attributes are named by their corresponding release channels
+ 
