@@ -1,80 +1,129 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python310Packages.django-formset-js-improved: init at 0.5.0.3
-Date: Mon, 17 Apr 2023 20:07:25 +0000
-Message-ID: <226701.patch.8cc14b775d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python310Packages.python-creole: init at 1.4.10
+Date: Mon, 17 Apr 2023 20:07:26 +0000
+Message-ID: <226701.patch.9628dfdca89b@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8cc14b775d182e7e05ed4990307f223f2716726a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/9628dfdca89be7999e09ab762c766af4f757648a
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a fork of django-formset-js that adds support for reordering and nested formsets.
+Creole markup tools written in Python.
 ---
- .../django-formset-js-improved/default.nix    | 40 +++++++++++++++++++
+ .../python-modules/python-creole/default.nix  | 89 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-formset-js-improved/default.nix
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-creole/default.nix
 
-diff --git a/pkgs/development/python-modules/django-formset-js-improved/default.nix b/pkgs/development/python-modules/django-formset-js-improved/default.nix
+diff --git a/pkgs/development/python-modules/python-creole/default.nix b/pkgs/development/python-modules/python-creole/default.nix
 new file mode 100644
-index 000000000000..b14306f06f78
+index 000000000000..a02a08e2b44b
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-formset-js-improved/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/python-creole/default.nix
+@@ -0,0 +1,89 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, django
-+, django-jquery-js
++, runtimeShell
++
++# build
++, poetry-core
++
++# propagates
++, docutils
++
++# tests
++, pytestCheckHook
++, readme_renderer
++, textile
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-formset-js-improved";
-+  version = "0.5.0.3";
-+  format = "setuptools";
++  pname = "python-creole";
++  version = "1.4.10";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "pretix";
-+    repo = "django-formset-js";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-bOM24ldXk9WeV0jl6LIJB3BJ5hVWLA1PJTBBnJBoprU=";
++    owner = "jedie";
++    repo = "python-creole";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-8pXOnLNjhIv0d+BqjW8wlb6BT6CmFHSsxn5wLOv3LBQ=";
 +  };
 +
-+  buildInputs = [
-+    django
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry.masonry.api" "poetry.core.masonry.api"
++
++    substituteInPlace Makefile \
++      --replace "/bin/bash" "${runtimeShell}"
++
++    sed -i "/-cov/d" pytest.ini
++  '';
++
 +  propagatedBuildInputs = [
-+    django-jquery-js
++    docutils
 +  ];
 +
 +  pythonImportsCheck = [
-+    "djangoformsetjs"
++    "creole"
 +  ];
 +
-+  doCheck = false; # no tests
++  nativeCheckInputs = [
++    pytestCheckHook
++    readme_renderer
++    textile
++  ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
++  disabledTests = [
++    # macro didn't expect argument
++    "test_macro_wrong_arguments_quite"
++    "test_macro_wrong_arguments_with_error_report"
++    # rendering mismatches, likely docutils version mismatch
++    "test_headlines1"
++    "test_simple_table"
++  ];
++
++  disabledTestPaths = [
++    # requires poetry
++    "creole/tests/test_Makefile.py"
++    # requires poetry_publish
++    "creole/publish.py"
++    "creole/tests/test_project_setup.py"
++    # rendering differencenes, likely docutils version mismatch
++    "creole/tests/test_cross_compare_rest.py"
++    "creole/tests/test_rest2html.py"
++  ];
 +
 +  meta = with lib; {
-+    description = "A wrapper for a JavaScript formset helper";
-+    homepage = "https://github.com/pretix/django-formset-js";
-+    license = licenses.bsd2;
++    description = "Creole markup tools written in Python";
++    homepage = "https://github.com/jedie/python-creole";
++    changelog = "https://github.com/jedie/python-creole/releases/tag/v${version}";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e50aca3c718..0383f3363262 100644
+index 0383f3363262..c48c4b96bf83 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2628,6 +2628,8 @@ self: super: with self; {
+@@ -7498,6 +7498,8 @@ self: super: with self; {
  
-   django-formtools = callPackage ../development/python-modules/django-formtools { };
+   python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
  
-+  django-formset-js-improved = callPackage ../development/python-modules/django-formset-js-improved { };
++  python-creole = callPackage ../development/python-modules/python-creole { };
 +
-   django-graphiql-debug-toolbar = callPackage ../development/python-modules/django-graphiql-debug-toolbar { };
+   python-crfsuite = callPackage ../development/python-modules/python-crfsuite { };
  
-   django-gravatar2 = callPackage ../development/python-modules/django-gravatar2 { };
+   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
