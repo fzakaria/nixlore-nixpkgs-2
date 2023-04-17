@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Mon, 17 Apr 2023 20:56:52 +0000
-Message-ID: <169116.rc1169259695@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 21:00:25 +0000
+Message-ID: <169116.rc1169262465@nixpkgs.nixlore.dev>
 In-Reply-To: <169116.rc1168697135@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev> <169116.rc1168697135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1169259695
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1169262465
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > -
 
-Can we extend / add one test to make sure the logic with an interface rename via .link is exercised?
-
-Maybe also a .netdev file could be used to create a "dummy" interface, and ensure it's kept (probably easier to test than a vlan)
+As an aside, it seems extremely unlikely to me that this is the right solution to the problem described by that comment. But we can fix that in a followup PR, since it's a preexisting solution.
