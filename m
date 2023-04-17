@@ -1,39 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python310Packages.peaqevcore: 15.2.8 -> 15.3.1
-Date: Mon, 17 Apr 2023 20:07:52 +0000
-Message-ID: <226701.patch.8792ed32bb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python310Packages.tplink-omada-client: 1.1.5 -> 1.2.3
+Date: Mon, 17 Apr 2023 20:07:53 +0000
+Message-ID: <226701.patch.c62a52ff59d4@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8792ed32bb8f8c88449713cb6720ff6e59ddcbe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/c62a52ff59d409478d4d8269a591222b4e15c029
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.2.3
 ---
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tplink-omada-client/default.nix          | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 58fbe6beb42a..f2f73ee9c17a 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
+index a0188f907a60..1635195b3306 100644
+--- a/pkgs/development/python-modules/tplink-omada-client/default.nix
++++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , aiohttp
++, awesomeversion
+ , buildPythonPackage
+ , fetchPypi
+ , hatchling
+@@ -9,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "15.2.8";
-+  version = "15.3.1";
-   format = "setuptools";
+   pname = "tplink-omada-client";
+-  version = "1.1.5";
++  version = "1.2.3";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
+   disabled = pythonOlder "3.9";
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-z/wGjLAigZ7EHckj7h4IK14tpybIvK3NyECCNy9+H7g=";
-+    hash = "sha256-nbDySNyHsy/5RaN7L/lbMunfXp+Ohyq0sZWPXirFbqs=";
+     pname = "tplink_omada_client";
+     inherit version;
+-    hash = "sha256-fx954JstCdvJQY1xgoqcfJpB8fZSS4kST/f3yiJZ7lA=";
++    hash = "sha256-6c4xWa4XGtnEb3n7oL95oA6bqwaRrHCOn6WCi/xg3Sg=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -26,6 +27,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    awesomeversion
+   ];
+ 
+   # Module have no tests
