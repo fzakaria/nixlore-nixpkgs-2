@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-manilaclient: 4.3.0 -> 4.4.0
-Date: Mon, 17 Apr 2023 09:21:56 +0000
-Message-ID: <226610.patch.1ab15c4859c2@nixpkgs.nixlore.dev>
-In-Reply-To: <226610@nixpkgs.nixlore.dev>
-References: <226610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fail2ban: add bantime option
+Date: Mon, 17 Apr 2023 09:25:45 +0000
+Message-ID: <226611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226610/commits/1ab15c4859c2fe639d935efc1cbcc7ce6b9556dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226611
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-manilaclient/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
-index 77baaa332cae..88a11a121960 100644
---- a/pkgs/development/python-modules/python-manilaclient/default.nix
-+++ b/pkgs/development/python-modules/python-manilaclient/default.nix
-@@ -22,12 +22,12 @@
- 
- buildPythonPackage rec {
-   pname = "python-manilaclient";
--  version = "4.3.0";
-+  version = "4.4.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ek/RW7ZAZJhkgR6IJRvKGjtUKeHic8l5v1BuNECPiEQ=";
-+    hash = "sha256-iKBbR4h9J9OiQMHjUHxUVk+NbCRUYmIPtWxRwVVGQtY=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226611
+base-commit: bb2009ca185d97813e75736c2b8d1d8bb81bde05
