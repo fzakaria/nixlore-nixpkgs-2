@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] realvnc-vnc-viewer: 6.22.515 -> 7.1.0
-Date: Mon, 17 Apr 2023 13:51:15 +0000
-Message-ID: <226640.c1511392586@nixpkgs.nixlore.dev>
-In-Reply-To: <226640@nixpkgs.nixlore.dev>
-References: <226640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
+Date: Mon, 17 Apr 2023 13:54:19 +0000
+Message-ID: <226606.rc1168738339@nixpkgs.nixlore.dev>
+In-Reply-To: <226606.rc1168718778@nixpkgs.nixlore.dev>
+References: <226606@nixpkgs.nixlore.dev> <226606.rc1168718778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226640#issuecomment-1511392586
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1168738339
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the first and the third commit.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
+> @@ -0,0 +1,18 @@
+> +{ qtModule
+> +, stdenv
+> +, lib
+> +, fetchurl
+> +, qtbase
+> +, udev
+> +, pkg-config
+> +}:
+
+👍
