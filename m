@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honggfuzz: install libraries, too
-Date: Mon, 17 Apr 2023 18:13:00 +0000
-Message-ID: <226592.merged.1681755180@nixpkgs.nixlore.dev>
-In-Reply-To: <226592@nixpkgs.nixlore.dev>
-References: <226592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 3.30.0 -> 3.31.0
+Date: Mon, 17 Apr 2023 18:14:01 +0000
+Message-ID: <226624.r1388705826@nixpkgs.nixlore.dev>
+In-Reply-To: <226624@nixpkgs.nixlore.dev>
+References: <226624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226592
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226624#pullrequestreview-1388705826
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962d920b8dff4607dd27d33c36c88e4882f62a96.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
