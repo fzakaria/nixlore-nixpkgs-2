@@ -1,15 +1,20 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: use electron-24 which is not EOL
-Date: Mon, 17 Apr 2023 19:46:17 +0000
-Message-ID: <226591.c1511985649@nixpkgs.nixlore.dev>
-In-Reply-To: <226591@nixpkgs.nixlore.dev>
-References: <226591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] doc: Fix the function locations always pointing to master
+Date: Mon, 17 Apr 2023 19:46:18 +0000
+Message-ID: <226698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226591#issuecomment-1511985649
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226698
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, if we go this way it might be good to change the title/issue body (in case people search for this in the future).
+Bot-based backport to `release-22.11`, triggered by a label in #226057.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226698
+base-commit: cd749f58ba83f7155b7062dd49d08e5e47e44d50
