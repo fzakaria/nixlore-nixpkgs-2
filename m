@@ -1,88 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python310Packages.django-bootstrap3: init at 23.1
-Date: Mon, 17 Apr 2023 20:07:23 +0000
-Message-ID: <226701.patch.84f0e42d5952@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.django-jquery-js: init at 3.1.1
+Date: Mon, 17 Apr 2023 20:07:24 +0000
+Message-ID: <226701.patch.a2819ed80d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/84f0e42d595274b6630fa9a7a35b5cb8c92c58b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/a2819ed80d8d08f6c7da125d4fb67c39837e10c0
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrap 3 integration with Django.
+jQuery, bundled up so apps can depend on it.
 ---
- .../django-bootstrap3/default.nix             | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-bootstrap3/default.nix
+ .../django-jquery-js/default.nix              | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-jquery-js/default.nix
 
-diff --git a/pkgs/development/python-modules/django-bootstrap3/default.nix b/pkgs/development/python-modules/django-bootstrap3/default.nix
+diff --git a/pkgs/development/python-modules/django-jquery-js/default.nix b/pkgs/development/python-modules/django-jquery-js/default.nix
 new file mode 100644
-index 000000000000..950cf9ef812c
+index 000000000000..2487dc61e0fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-bootstrap3/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/django-jquery-js/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, setuptools
++, fetchFromBitbucket
 +, django
-+, pytest-django
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-bootstrap3";
-+  version = "23.1";
-+  format = "pyproject";
++  pname = "django-jquery-js";
++  version = "3.1.1";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-cJW3xmqJ87rreOoCh5nr15XSlzn8hgJGBCLnwqGUrTA=";
++  src = fetchFromBitbucket {
++    owner = "tim_heap";
++    repo = "django-jquery";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-TzMo31jFhcvlrmq2TJgQyds9n8eATaChnyhnQ7bwdzs=";
 +  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
 +
 +  buildInputs = [
 +    django
 +  ];
 +
 +  pythonImportsCheck = [
-+    "bootstrap3"
++    "jquery"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytestCheckHook
-+  ];
-+
-+  env.DJANGO_SETTINGS_MODULE = "tests.app.settings";
++  doCheck = false; # no tests
 +
 +  meta = with lib; {
-+    description = "Bootstrap 3 integration for Django";
-+    homepage = "https://github.com/zostera/django-bootstrap3";
-+    changelog = "https://github.com/zostera/django-bootstrap3/blob/${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
++    description = "jQuery, bundled up so apps can depend upon it";
++    homepage = "https://bitbucket.org/tim_heap/django-jquery";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-+
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 329a14efaa8b..44a194df4603 100644
+index 44a194df4603..7e50aca3c718 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2576,6 +2576,8 @@ self: super: with self; {
+@@ -2651,6 +2651,8 @@ self: super: with self; {
  
-   django-autocomplete-light = callPackage ../development/python-modules/django-autocomplete-light { };
+   django-jinja = callPackage ../development/python-modules/django-jinja2 { };
  
-+  django-bootstrap3 = callPackage ../development/python-modules/django-bootstrap3 { };
++  django-jquery-js = callPackage ../development/python-modules/django-jquery-js { };
 +
-   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
+   django-js-asset = callPackage ../development/python-modules/django-js-asset { };
  
-   django-cacheops = callPackage ../development/python-modules/django-cacheops { };
+   django-js-reverse = callPackage ../development/python-modules/django-js-reverse { };
