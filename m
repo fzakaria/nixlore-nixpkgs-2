@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kuwii" <kuwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squashfsTools: 4.5.1 -> 4.6
-Date: Sun, 16 Apr 2023 07:27:58 +0000
-Message-ID: <221855.merged.1681630078@nixpkgs.nixlore.dev>
-In-Reply-To: <221855@nixpkgs.nixlore.dev>
-References: <221855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Microsoft Intune
+Date: Mon, 17 Apr 2023 01:30:00 +0000
+Message-ID: <221628.c1510568961@nixpkgs.nixlore.dev>
+In-Reply-To: <221628@nixpkgs.nixlore.dev>
+References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221855
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1510568961
+X-GitHub-Login: kuwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d4ae355559ec66d1ee036ce91fd2a81720d5ca00.
+Just FYI, to inform the reviewers, please consider posting it here: https://discourse.nixos.org/t/prs-ready-for-review/3032
