@@ -1,22 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: build full TEXMFROOT for non-relocated packages
-Date: Mon, 17 Apr 2023 14:59:14 +0000
-Message-ID: <226536.rc1168857046@nixpkgs.nixlore.dev>
-In-Reply-To: <226536.rc1168044558@nixpkgs.nixlore.dev>
-References: <226536@nixpkgs.nixlore.dev> <226536.rc1168044558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: init at 1.14.0
+Date: Mon, 17 Apr 2023 15:02:20 +0000
+Message-ID: <226298.rc1168861572@nixpkgs.nixlore.dev>
+In-Reply-To: <226298.rc1168854050@nixpkgs.nixlore.dev>
+References: <226298@nixpkgs.nixlore.dev> <226298.rc1168854050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226536#discussion_r1168857046
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226298#discussion_r1168861572
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -99,7 +103,10 @@ in (buildEnv {
->      mkdir -p "$TEXMFCNF"
->      if [ -e "$TEXMFDIST/web2c/texmfcnf.lua" ]; then
->        sed \
-> +        -e "s,\(TEXMFOS[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFROOT\",g" \
+> diff --git a/pkgs/servers/http/router/librusty_v8.nix b/pkgs/servers/http/router/librusty_v8.nix
+> @@ -0,0 +1,21 @@
+> +# auto-generated file -- DO NOT EDIT!
 
-I guess it used to be `[ \t]*`? I am not sure, really. Some code here is pretty old.
+No idea. That was in pkgs/development/web/deno/librusty_v8.nix. I'll remove the comment.
