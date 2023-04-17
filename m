@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/smokeping: use ln with -f
-Date: Sun, 16 Apr 2023 21:05:26 +0000
-Message-ID: <224996.merged.1681679126@nixpkgs.nixlore.dev>
-In-Reply-To: <224996@nixpkgs.nixlore.dev>
-References: <224996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.kornia: init at 0.6.11
+Date: Mon, 17 Apr 2023 00:58:13 +0000
+Message-ID: <225039.merged.1681693093@nixpkgs.nixlore.dev>
+In-Reply-To: <225039@nixpkgs.nixlore.dev>
+References: <225039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224996
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225039
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d85555f9ac2154b5e39cfda10a74e2b7d9cc81ad.
+Merged into master as b43e3e5d3001946ad02630cb0ed61e47107b81c8.
