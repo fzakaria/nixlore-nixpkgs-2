@@ -1,15 +1,27 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armcord: 3.1.6 -> 3.1.7
-Date: Mon, 17 Apr 2023 18:23:46 +0000
-Message-ID: <225132.closed.1681755826@nixpkgs.nixlore.dev>
-In-Reply-To: <225132@nixpkgs.nixlore.dev>
-References: <225132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: don't inherit build hooks when building go-modules
+Date: Mon, 17 Apr 2023 21:57:12 +0000
+Message-ID: <225349.rc1169303154@nixpkgs.nixlore.dev>
+In-Reply-To: <225349.rc1164633481@nixpkgs.nixlore.dev>
+References: <225349@nixpkgs.nixlore.dev> <225349.rc1164633481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225132
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225349#discussion_r1169303154
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -83,12 +83,16 @@ let
+> [...]
+> +    # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
+> +    # out in the wild. In anycase, it's documented in:
+> +    # doc/languages-frameworks/go.section.md
+>      prePatch = args.prePatch or "";
+>      patches = args.patches or [];
+>      patchFlags = args.patchFlags or [];
+>      postPatch = args.postPatch or "";
+>      preBuild = args.preBuild or "";
+
+Friendly ping @SuperSandro2000 .
