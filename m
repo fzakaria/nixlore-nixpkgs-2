@@ -1,101 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python310Packages.django-countries: init at 7.5.1
-Date: Mon, 17 Apr 2023 20:07:28 +0000
-Message-ID: <226701.patch.db5206b98243@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python310Packages.django-hierarkey: init at 1.1.0
+Date: Mon, 17 Apr 2023 20:07:29 +0000
+Message-ID: <226701.patch.68bd81231ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/db5206b982434c26419e21922c65d1563756ab48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/68bd81231ad40850af59bbd2865f99d2bd8fdeb3
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Django application that provides country choices for use with forms,
-flag icons static files, and a country field for models.
+Flexible and powerful hierarchical key-value store for your Django models
 ---
- .../django-countries/default.nix              | 60 +++++++++++++++++++
+ .../django-hierarkey/default.nix              | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-countries/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-hierarkey/default.nix
 
-diff --git a/pkgs/development/python-modules/django-countries/default.nix b/pkgs/development/python-modules/django-countries/default.nix
+diff --git a/pkgs/development/python-modules/django-hierarkey/default.nix b/pkgs/development/python-modules/django-hierarkey/default.nix
 new file mode 100644
-index 000000000000..95da90866e65
+index 000000000000..77f33f0b526c
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-countries/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/django-hierarkey/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +
-+# build
-+, setuptools
-+
 +# propagates
-+, asgiref
-+, typing-extensions
++, python-dateutil
 +
 +# tests
-+, django
-+, djangorestframework
-+, graphene-django
-+, pytestCheckHook
++, django-extensions
 +, pytest-django
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-countries";
-+  version = "7.5.1";
-+  format = "pyproject";
++  pname = "django-hierarkey";
++  version = "1.1.0";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "SmileyChris";
-+    repo = "django-countries";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-se6s0sgIfMLW0sIMp/3vK4KdDPQ5ahg6OQCDAs4my4M=";
++    owner = "raphaelm";
++    repo = "django-hierarkey";
++    # https://github.com/raphaelm/django-hierarkey/commit/c81ace02ca404a8756e2931bb6faf55b6365e140
++    rev = "c81ace02ca404a8756e2931bb6faf55b6365e140";
++    hash = "sha256-sCARyTjuuAUptlOsFmApnsQpcksP+uYnq0lukXDMcuk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools
++  propagatedBuildInputs = [
++    python-dateutil
 +  ];
 +
-+  propagatedBuildInputs = [
-+    asgiref
-+    typing-extensions
++  pythonImportsCheck = [
++    "hierarkey"
 +  ];
 +
 +  nativeCheckInputs = [
-+    django
-+    djangorestframework
-+    graphene-django
-+    pytestCheckHook
++    django-extensions
 +    pytest-django
++    pytestCheckHook
++  ];
++
++  DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  pytestFlagsArray = [
++    "tests"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Provides a country field for Django models";
-+    longDescription = ''
-+      A Django application that provides country choices for use with
-+      forms, flag icons static files, and a country field for models.
-+    '';
-+    homepage = "https://github.com/SmileyChris/django-countries";
-+    changelog = "https://github.com/SmileyChris/django-countries/blob/v${version}/CHANGES.rst";
-+    license = licenses.mit;
++    description = "Flexible and powerful hierarchical key-value store for your Django models";
++    homepage = "https://github.com/raphaelm/django-hierarkey";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63e3331202f3..5badc8787045 100644
+index 5badc8787045..9d3bbc6d70e0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2608,6 +2608,8 @@ self: super: with self; {
+@@ -2644,6 +2644,8 @@ self: super: with self; {
  
-   django-cors-headers = callPackage ../development/python-modules/django-cors-headers { };
+   django-health-check = callPackage ../development/python-modules/django-health-check { };
  
-+  django-countries = callPackage ../development/python-modules/django-countries { };
++  django-hierarkey = callPackage ../development/python-modules/django-hierarkey { };
 +
-   django-crispy-forms = callPackage ../development/python-modules/django-crispy-forms { };
+   django_hijack_admin = callPackage ../development/python-modules/django-hijack-admin { };
  
-   django-cryptography = callPackage ../development/python-modules/django-cryptography { };
+   django_hijack = callPackage ../development/python-modules/django-hijack { };
