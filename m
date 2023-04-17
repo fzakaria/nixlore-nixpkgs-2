@@ -1,30 +1,31 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix libgcc_s.so.1 -> not found
-Date: Mon, 17 Apr 2023 12:26:00 +0000
-Message-ID: <226489.rc1168605763@nixpkgs.nixlore.dev>
-In-Reply-To: <226489.rc1168042060@nixpkgs.nixlore.dev>
-References: <226489@nixpkgs.nixlore.dev> <226489.rc1168042060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Mon, 17 Apr 2023 12:26:10 +0000
+Message-ID: <226218.rc1168605987@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489#discussion_r1168605763
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168605987
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
-> @@ -4,7 +4,10 @@ deployAndroidPackage {
->    inherit package os;
->    nativeBuildInputs = [ makeWrapper ]
->      ++ lib.optionals (os == "linux") [ autoPatchelfHook ];
-> -  buildInputs = lib.optionals (os == "linux") [ pkgs.glibc pkgs.zlib pkgs.ncurses5 pkgsi686Linux.glibc pkgsi686Linux.zlib pkgsi686Linux.ncurses5 pkgs.libcxx ];
-> +  buildInputs = lib.optionals (os == "linux") (
-> +    (with pkgs; [ glibc zlib ncurses5 stdenv.cc.cc ])
-> +    ++ (with pkgsi686Linux; [ glibc zlib ncurses5 ])
-> +  );
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,11 +1,71 @@
+> [...]
+> +}
+> +# Whether to enable the X window system
+> +, withX11 ? true
+> +# Most of the input methods and other build features are enabled by default,
+> +# the following attribute set can be used to disable some of them. It's parsed
+> +# when we set `configureFlags`. If you find other configure Flags that require
+> +# dependencies, it'd be nice to make that contribution here.
+> +, enabledFeatures ? {
 
-Those changes was in the spirit of Boy Scout Rule:
+Nit
 
-> The Boy Scouts have a rule: “Always leave the campground cleaner than you found it”
-
-but anyway! I revert them back as you requested. check https://github.com/NixOS/nixpkgs/pull/226489/commits/398f142623dee16188587d66c83375c5fddb739c
+```suggestion
+, enableFeatures ? {
+```
