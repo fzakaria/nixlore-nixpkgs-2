@@ -1,37 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Mon, 17 Apr 2023 12:21:36 +0000
-Message-ID: <226218.rc1168600932@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 12:22:38 +0000
+Message-ID: <226218.rc1168602037@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1167437137@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1167437137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168600932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168602037
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -1,11 +1,71 @@
+> @@ -19,25 +87,44 @@ stdenv.mkDerivation rec {
 > [...]
-> +  mlclient = true;
-> +  mlconfig = true;
-> +  mlcc = true;
-> +  mlterm-menu = true;
-> +  mlimgloader = true;
-> +  registobmp = true;
-> +  mlfc = true;
-> +}
+> +  ] ++ addIfHas "mlconfig" toolsChoices [
+> +    wrapGAppsHook
+> +  ];
+>    buildInputs = [
+> -    libX11
+> +    gtk
+> +    vte
+> +  ] ++ lib.optionals (imagelibChoice == "gdk-pixbuf") [
 
-```suggestion
-, enableTools ? {
-  mlclient = true;
-  mlconfig = true;
-  mlcc = true;
-  mlterm-menu = true;
-  mlimgloader = true;
-  registobmp = true;
-  mlfc = true;
-}
-```
+I won't insist, it just goes against the DRY principle.
