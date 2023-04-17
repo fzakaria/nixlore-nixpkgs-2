@@ -1,17 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Microsoft Intune
-Date: Mon, 17 Apr 2023 12:25:59 +0000
-Message-ID: <221628.r1387919641@nixpkgs.nixlore.dev>
-In-Reply-To: <221628@nixpkgs.nixlore.dev>
-References: <221628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation
+Date: Mon, 17 Apr 2023 13:50:56 +0000
+Message-ID: <221723.rc1168733678@nixpkgs.nixlore.dev>
+In-Reply-To: <221723.rc1162871362@nixpkgs.nixlore.dev>
+References: <221723@nixpkgs.nixlore.dev> <221723.rc1162871362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#pullrequestreview-1387919641
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1168733678
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think you could remove the spurious formatting changes from `nixos/modules/security/pam.nix`?
+> diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
+> @@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
+>      freeglut glew libX11 libXext libGL libGLU mesa wayland
+>      wayland-protocols
+>    ] ++ lib.optional (mesa ? osmesa) mesa.osmesa ;
+> -  nativeBuildInputs = [ meson ninja pkg-config ];
+> +  nativeBuildInputs = [ meson ninja pkg-config wayland  ];
 
-It makes it very difficult to review and we still do not technically have a blessed format/formatter for nixpkgs (RFC101 hopefully sometime soon though)
+Does it have split outputs? Can you just depend on `wayland.bin`?
