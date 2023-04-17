@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys-symbiflow: 2023.02.08 -> 1.20230425 (and libraries uhdm 1.45->1.57, surelog 1.45->1.57)
-Date: Mon, 17 Apr 2023 18:31:09 +0000
-Message-ID: <226388.c1511881714@nixpkgs.nixlore.dev>
-In-Reply-To: <226388@nixpkgs.nixlore.dev>
-References: <226388@nixpkgs.nixlore.dev>
+Subject: Re: `obs-studio` Browser Source - Hardware Acceleration not Enabled
+Date: Mon, 17 Apr 2023 18:52:40 +0000
+Message-ID: <226468.c1511916284@nixpkgs.nixlore.dev>
+In-Reply-To: <226468@nixpkgs.nixlore.dev>
+References: <226468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226388#issuecomment-1511881714
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226468#issuecomment-1511916284
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthuszagh looks good ?
+In case you didn't pick up on it, I had the same issue with the newer `29.0.2` version in `unstable`.
