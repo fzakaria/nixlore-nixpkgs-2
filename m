@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: init at 12.0.4
-Date: Mon, 17 Apr 2023 16:23:12 +0000
-Message-ID: <225322.c1511697299@nixpkgs.nixlore.dev>
-In-Reply-To: <225322@nixpkgs.nixlore.dev>
-References: <225322@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 16:24:07 +0000
+Message-ID: <225322.rc1168985711@nixpkgs.nixlore.dev>
+In-Reply-To: <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
+References: <225322@nixpkgs.nixlore.dev> <225322.patch.b44a299381f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#issuecomment-1511697299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225322#discussion_r1168985711
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's different enough that I'd say we should keep it separate (for now).
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -0,0 +1,231 @@
+> [...]
+> +  src = srcs.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+> +
+> +  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+> +
+> +  preferLocalBuild = true;
+> +  allowSubstitutes = false;
+> +
+> +  desktopItems = [(makeDesktopItem {
 
-Fine for me
+We don't need the () here
