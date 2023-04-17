@@ -1,44 +1,113 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clang_15: fix build!=(host==target) cross compilation
-Date: Mon, 17 Apr 2023 00:10:58 +0000
-Message-ID: <226551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clang_15: fix build!=(host==target) cross compilation
+Date: Mon, 17 Apr 2023 00:10:59 +0000
+Message-ID: <226551.patch.77c704adf2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <226551@nixpkgs.nixlore.dev>
+References: <226551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551/commits/77c704adf2ccfb4d6903bf051bfc0439caa5ba6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+clang_15 appears to not cross compile in the build!=(host==target)
+case due to two problems, which this commit fixes:
 
-clang_15 appears to not cross compile in the build!=(host==target) case due to two problems, which this commit fixes:
+- It trips -Wmaybe-uninitialized on recent gcc, but only in the
+  build!=host case (likely due to #ifdefs)
 
-- It trips -Wmaybe-uninitialized on recent gcc, but only in the build!=host case (likely due to #ifdefs)
+- Two more buildPlatform tools have been added:
+  clang-tidy-confusable-chars-gen and clang-pseudo-gen
 
-- Two more buildPlatform tools have been added: clang-tidy-confusable-chars-gen and clang-pseudo-gen
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Rahul Butani <rrbutani@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226551
-base-commit: a851087ffaa9298c15da356bc7f7f0d487cdbcba
+ .../compilers/llvm/15/clang/default.nix           | 15 +++++++++++++--
+ .../compilers/llvm/git/clang/default.nix          | 15 +++++++++++++--
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+index 4963d0ecce60..894db1a4975f 100644
+--- a/pkgs/development/compilers/llvm/15/clang/default.nix
++++ b/pkgs/development/compilers/llvm/15/clang/default.nix
+@@ -36,9 +36,14 @@ let
+       "-DSPHINX_OUTPUT_MAN=ON"
+       "-DSPHINX_OUTPUT_HTML=OFF"
+       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+-    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+       "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+       "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
++      # Added in LLVM15:
++      # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
++      # `clang-pseudo-gen`: https://github.com/llvm/llvm-project/commit/cd2292ef824591cc34cc299910a3098545c840c7
++      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.libclang.dev}/bin/clang-tidy-confusable-chars-gen"
++      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.libclang.dev}/bin/clang-pseudo-gen"
+     ];
+ 
+     patches = [
+@@ -60,6 +65,12 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
++    env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
++      # The following warning is triggered with (at least) gcc >=
++      # 12, but appears to occur only for cross compiles.
++      NIX_CFLAGS_COMPILE = "-Wno-maybe-uninitialized";
++    };
++
+     postInstall = ''
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+@@ -80,7 +91,7 @@ let
+       patchShebangs $python/bin
+ 
+       mkdir -p $dev/bin
+-      cp bin/clang-tblgen $dev/bin
++      cp bin/{clang-tblgen,clang-tidy-confusable-chars-gen,clang-pseudo-gen} $dev/bin
+     '';
+ 
+     passthru = {
+diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+index 4963d0ecce60..894db1a4975f 100644
+--- a/pkgs/development/compilers/llvm/git/clang/default.nix
++++ b/pkgs/development/compilers/llvm/git/clang/default.nix
+@@ -36,9 +36,14 @@ let
+       "-DSPHINX_OUTPUT_MAN=ON"
+       "-DSPHINX_OUTPUT_HTML=OFF"
+       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+-    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+       "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+       "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
++      # Added in LLVM15:
++      # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
++      # `clang-pseudo-gen`: https://github.com/llvm/llvm-project/commit/cd2292ef824591cc34cc299910a3098545c840c7
++      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.libclang.dev}/bin/clang-tidy-confusable-chars-gen"
++      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.libclang.dev}/bin/clang-pseudo-gen"
+     ];
+ 
+     patches = [
+@@ -60,6 +65,12 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
++    env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
++      # The following warning is triggered with (at least) gcc >=
++      # 12, but appears to occur only for cross compiles.
++      NIX_CFLAGS_COMPILE = "-Wno-maybe-uninitialized";
++    };
++
+     postInstall = ''
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+@@ -80,7 +91,7 @@ let
+       patchShebangs $python/bin
+ 
+       mkdir -p $dev/bin
+-      cp bin/clang-tblgen $dev/bin
++      cp bin/{clang-tblgen,clang-tidy-confusable-chars-gen,clang-pseudo-gen} $dev/bin
+     '';
+ 
+     passthru = {
