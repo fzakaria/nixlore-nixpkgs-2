@@ -1,15 +1,15 @@
 From: "Mange" <Mange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_Merge_pull_request_#226542_from_r-ryantm/auto-u?= =?utf-8?q?pdate/postgresql11JitP=E2=80=A6?=
-Date: Mon, 17 Apr 2023 20:08:51 +0000
-Message-ID: <226701.patch.8ff426f9058a@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #226545 from r-ryantm/auto-update/lefthook
+Date: Mon, 17 Apr 2023 20:08:52 +0000
+Message-ID: <226701.patch.ed08de61100b@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8ff426f9058aee207b366108bab4ca7029e6b898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/ed08de61100b3007d2903255f5981999358a1867
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8ff426f9058aee207b366108bab4ca7029e6b898 is a merge and has no patch of its own.]
+[nixlore: commit ed08de61100b3007d2903255f5981999358a1867 is a merge and has no patch of its own.]
