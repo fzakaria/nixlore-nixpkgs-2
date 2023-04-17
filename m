@@ -1,34 +1,34 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php81: 8.1.17 -> 8.1.18
-Date: Mon, 17 Apr 2023 08:37:03 +0000
-Message-ID: <226605.patch.9b5533a3be90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php82: 8.2.4 -> 8.2.5
+Date: Mon, 17 Apr 2023 08:37:04 +0000
+Message-ID: <226605.patch.b384624244ce@nixpkgs.nixlore.dev>
 In-Reply-To: <226605@nixpkgs.nixlore.dev>
 References: <226605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226605/commits/9b5533a3be9057f6d1c0336c5ddb9e0be89c1f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226605/commits/b384624244ce0dd49b9c67baf6dd2d5458f82d64
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://www.php.net/ChangeLog-8.php#8.1.18
+changelog: https://www.php.net/ChangeLog-8.php#8.2.5
 ---
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
+ pkgs/development/interpreters/php/8.2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 95edce456c9b..262ef388032b 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 3b990e61bf5b..702dc7566a49 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
 @@ -2,8 +2,8 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.1.17";
--    hash = "sha256-9Pspig6wkflE7OusV7dtqudoqXDC9RYQpask802MDK8=";
-+    version = "8.1.18";
-+    hash = "sha256-0qww1rV0/KWU/gzAHAaT4jWFsnRD40KwqrBydM3kQW4=";
+-    version = "8.2.4";
+-    hash = "sha256-eRhvlL1RDbhuMeU13USCd6Hrkqh4eDA6Hq1EYC2LEZc=";
++    version = "8.2.5";
++    hash = "sha256-5agGY8yk9gRK2GpIl5gUfHrwN+ypb2zTV6s20oy2N1c=";
    });
  
  in
