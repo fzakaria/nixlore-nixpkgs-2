@@ -1,39 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nix-direnv: 2.2.1 -> 2.3.0
-Date: Mon, 17 Apr 2023 20:08:26 +0000
-Message-ID: <226701.patch.0854f3873d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] gpsd: 3.24 -> 3.25
+Date: Mon, 17 Apr 2023 20:08:27 +0000
+Message-ID: <226701.patch.b9e9372e6be6@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/0854f3873d2a328bae0cd97b7148d850c2cc7602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/b9e9372e6be61a91f0b13fd5eb88b34ccd6d16ff
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nix-direnv/compare/2.2.1...2.3.0
 ---
- pkgs/tools/misc/nix-direnv/default.nix | 4 ++--
+ pkgs/servers/gpsd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-index a57decd2c5a5..9bdf39a52b6c 100644
---- a/pkgs/tools/misc/nix-direnv/default.nix
-+++ b/pkgs/tools/misc/nix-direnv/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nix-direnv";
--  version = "2.2.1";
-+  version = "2.3.0";
+diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+index e8bc31abed83..c254c60d9fed 100644
+--- a/pkgs/servers/gpsd/default.nix
++++ b/pkgs/servers/gpsd/default.nix
+@@ -32,11 +32,11 @@
  
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-direnv";
-     rev = version;
--    sha256 = "sha256-k/w17jlMRFiU2ACWHpjaqIKcVJGn8lPlNkiHtZPvO4A=";
-+    sha256 = "sha256-Y9Yf/RJvfoFKS4ptVhPc9X0tQUPWSSxkS11r7wGge+8=";
+ stdenv.mkDerivation rec {
+   pname = "gpsd";
+-  version = "3.24";
++  version = "3.25";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-AO4T9hVlUoSHSmYb4TVTq+ZhKObetc1kivm8DLNF/lw=";
++    sha256 = "sha256-s2i2owXj96Y4LSOgy/wdeJIwYLa39Uz3mHpzx7Spr8I=";
    };
  
-   # Substitute instead of wrapping because the resulting file is
+   # TODO: render & install HTML documentation using asciidoctor
