@@ -1,15 +1,15 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add an escape hatch for the shell check.
-Date: Mon, 17 Apr 2023 13:23:48 +0000
-Message-ID: <224116.c1511341772@nixpkgs.nixlore.dev>
-In-Reply-To: <224116@nixpkgs.nixlore.dev>
-References: <224116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 4.5.4 -> 5.0.2
+Date: Mon, 17 Apr 2023 14:27:06 +0000
+Message-ID: <224075.c1511470120@nixpkgs.nixlore.dev>
+In-Reply-To: <224075@nixpkgs.nixlore.dev>
+References: <224075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224116#issuecomment-1511341772
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224075#issuecomment-1511470120
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius done.
+@saschagrunert does it build for you?
