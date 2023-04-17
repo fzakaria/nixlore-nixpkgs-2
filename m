@@ -1,33 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Sun, 16 Apr 2023 22:21:18 +0000
-Message-ID: <207039.c1510504434@nixpkgs.nixlore.dev>
-In-Reply-To: <207039@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: BindMount certificate paths
+Date: Mon, 17 Apr 2023 19:13:41 +0000
+Message-ID: <206719.c1511946162@nixpkgs.nixlore.dev>
+In-Reply-To: <206719@nixpkgs.nixlore.dev>
+References: <206719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#issuecomment-1510504434
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206719#issuecomment-1511946162
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for going in the rabbit hole, I rediscover this each time. :)
+I'm getting some eval warnings when running the test. Especially the second one sounds serious?
 
-So I don't know if this is "correct" necessarily, but this diff on top of this PR does allow a number of grub tests to pass again (those which currently pass on master and fail on this PR):
-
-```diff
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index f85567c42f2..fa928a1ba2f 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -849,7 +849,7 @@ in
-             ${opt.writableStore} = false;
-         '';
- 
--    boot.loader.grub.device = mkVMOverride cfg.bootLoaderDevice;
-+    boot.loader.grub.device = mkVMOverride (if cfg.useEFIBoot then "nodev" else cfg.bootLoaderDevice);
-     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
-     virtualisation.rootDevice = mkDefault suggestedRootDevice;
- 
+```
+$ nix build -L .#nixosTests.kanidm
+trace: warning: Module argument `nodes.server.config` is deprecated. Use `nodes.server` instead.
+trace: warning: lib.strings.hasPrefix: The first argument (/nix/store/dkj5swbca24xy5chy1w30y7q3x87m92j-source/nixos/tests/common/acme/server) is a path value, but only strings are supported.
+    There is almost certainly a bug in the calling code, since this function always returns `false` in such a case.
+    This function also copies the path to the Nix store, which may not be what you want.
+    This behavior is deprecated and will throw an error in the future.
 ```
