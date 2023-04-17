@@ -1,40 +1,72 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "Niols" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.dates_calc: init at 0.0.4
-Date: Mon, 17 Apr 2023 16:23:04 +0000
-Message-ID: <226668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.dates_calc: init at 0.0.4
+Date: Mon, 17 Apr 2023 16:23:05 +0000
+Message-ID: <226668.patch.de9b7f2e5d23@nixpkgs.nixlore.dev>
+In-Reply-To: <226668@nixpkgs.nixlore.dev>
+References: <226668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226668/commits/de9b7f2e5d236907afeff351c9e4e3d9b916bf76
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a package for [dates_calc](https://github.com/CatalaLang/dates-calc/), which provides “formally specified computations on dates.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226668
-base-commit: 426fb8e50185aa99c42fe4b2a6a2edbc23a09b73
+ .../ocaml-modules/dates_calc/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/dates_calc/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/dates_calc/default.nix b/pkgs/development/ocaml-modules/dates_calc/default.nix
+new file mode 100644
+index 000000000000..4a2b9f176822
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/dates_calc/default.nix
+@@ -0,0 +1,33 @@
++{ lib, fetchFromGitHub, buildDunePackage
++, alcotest, qcheck
++}:
++
++buildDunePackage rec {
++  pname = "dates_calc";
++  version = "0.0.4";
++
++  minimalOCamlVersion = "4.11";
++  duneVersion = "3";
++
++  src = fetchFromGitHub {
++    owner = "catalalang";
++    repo = "dates-calc";
++    rev = version;
++    sha256 = "sha256-tpKOoPVXkg/k+NW5R8A4fGAKhdMn9UcqMogCjafJuw4=";
++  };
++
++  propagatedBuildInputs = [];
++
++  doCheck = true;
++  checkInputs = [
++    alcotest
++    qcheck
++  ];
++
++  meta = {
++    description = "A date calculation library";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.niols ];
++    homepage = "https://github.com/catalalang/dates-calc";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ebf6ba6dc056..52d61382cefe 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -289,6 +289,8 @@ let
+ 
+     data-encoding = callPackage ../development/ocaml-modules/data-encoding { };
+ 
++    dates_calc = callPackage ../development/ocaml-modules/dates_calc {  };
++
+     dbf =  callPackage ../development/ocaml-modules/dbf { };
+ 
+     decompress =  callPackage ../development/ocaml-modules/decompress { };
