@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropad: 4.2.0 -> 4.2.1
-Date: Mon, 17 Apr 2023 10:40:26 +0000
-Message-ID: <221605.merged.1681728026@nixpkgs.nixlore.dev>
-In-Reply-To: <221605@nixpkgs.nixlore.dev>
-References: <221605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Microsoft Intune
+Date: Mon, 17 Apr 2023 12:25:59 +0000
+Message-ID: <221628.r1387919641@nixpkgs.nixlore.dev>
+In-Reply-To: <221628@nixpkgs.nixlore.dev>
+References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221605
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#pullrequestreview-1387919641
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484beb15dd5f7a5d3b1ad2a36dfaa325977b671b.
+Do you think you could remove the spurious formatting changes from `nixos/modules/security/pam.nix`?
+
+It makes it very difficult to review and we still do not technically have a blessed format/formatter for nixpkgs (RFC101 hopefully sometime soon though)
