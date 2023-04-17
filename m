@@ -1,17 +1,23 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `keyd` only remaps laptop keyboard
-Date: Mon, 17 Apr 2023 06:02:53 +0000
-Message-ID: <226346.c1510752974@nixpkgs.nixlore.dev>
-In-Reply-To: <226346@nixpkgs.nixlore.dev>
-References: <226346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_15: fix build!=(host==target) cross compilation
+Date: Mon, 17 Apr 2023 06:08:38 +0000
+Message-ID: <226551.rc1168216678@nixpkgs.nixlore.dev>
+In-Reply-To: <226551.patch.77c704adf2cc@nixpkgs.nixlore.dev>
+References: <226551@nixpkgs.nixlore.dev> <226551.patch.77c704adf2cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226346#issuecomment-1510752974
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551#discussion_r1168216678
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If possible, some way to build this into the service would be much appreciated and would help alleviate this "gotcha" :)
+> diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+> @@ -36,9 +36,11 @@ let
+>        "-DSPHINX_OUTPUT_MAN=ON"
+>        "-DSPHINX_OUTPUT_HTML=OFF"
+>        "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+> -    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+> +    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
 
-I'll try to add it as an extra option "libinputQuirks = true" or something like that. Sometimes I also suffer without `DisableWhileTyping`.
+nice catch!
