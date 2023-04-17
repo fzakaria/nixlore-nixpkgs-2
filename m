@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circup: 1.1.4 -> 1.2.1
-Date: Mon, 17 Apr 2023 19:23:30 +0000
-Message-ID: <226695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] circup: 1.1.4 -> 1.2.1
+Date: Mon, 17 Apr 2023 19:23:31 +0000
+Message-ID: <226695.patch.37a45abb280e@nixpkgs.nixlore.dev>
+In-Reply-To: <226695@nixpkgs.nixlore.dev>
+References: <226695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226695/commits/37a45abb280e266b161a1b1f37d72ebd4c48ca48
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/adafruit/circup/compare/refs/tags/1.1.4...1.2.1
 
 Changelog: https://github.com/adafruit/circup/releases/tag/1.2.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226695
-base-commit: 6eceb07c28016ec50dd683fda94995702b67e855
+ pkgs/development/tools/circup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/circup/default.nix b/pkgs/development/tools/circup/default.nix
+index 90c2ea916c59..429b1a179c2a 100644
+--- a/pkgs/development/tools/circup/default.nix
++++ b/pkgs/development/tools/circup/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "circup";
+-  version = "1.1.4";
++  version = "1.2.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "adafruit";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-nXDje+MJR6olG3G7RO3esf6UAKynMvCP8YetIhnqoeE=";
++    hash = "sha256-a1s5a1AhZZ06lBvFjm5E0IuWXE4flLvwVjDgViXI62c=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
