@@ -1,15 +1,15 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `obs-studio` Browser Source - Hardware Acceleration not Enabled
-Date: Mon, 17 Apr 2023 18:52:40 +0000
-Message-ID: <226468.c1511916284@nixpkgs.nixlore.dev>
-In-Reply-To: <226468@nixpkgs.nixlore.dev>
-References: <226468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codeberg-pages: init at 4.6.2
+Date: Mon, 17 Apr 2023 19:12:31 +0000
+Message-ID: <226303.closed.1681758751@nixpkgs.nixlore.dev>
+In-Reply-To: <226303@nixpkgs.nixlore.dev>
+References: <226303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226468#issuecomment-1511916284
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226303
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case you didn't pick up on it, I had the same issue with the newer `29.0.2` version in `unstable`.
+Closed without merging.
