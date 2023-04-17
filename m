@@ -1,15 +1,27 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] platformio: make multi-output
-Date: Mon, 17 Apr 2023 04:09:01 +0000
-Message-ID: <224175.c1510668311@nixpkgs.nixlore.dev>
-In-Reply-To: <224175@nixpkgs.nixlore.dev>
-References: <224175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ydata-profiling: init at 4.8.3
+Date: Mon, 17 Apr 2023 08:05:10 +0000
+Message-ID: <224144.rc1168328593@nixpkgs.nixlore.dev>
+In-Reply-To: <224144.patch.22e99916c031@nixpkgs.nixlore.dev>
+References: <224144@nixpkgs.nixlore.dev> <224144.patch.22e99916c031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224175#issuecomment-1510668311
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224144#discussion_r1168328593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has hit `nixos-unstable`. It can be temporarily fixed by adding `platformio-core.udev + /99-platformio-udev.rules` to `services.udev.packages`.
+> diff --git a/pkgs/development/python-modules/visions/default.nix b/pkgs/development/python-modules/visions/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +, pydot
+> +, pygraphviz
+> +, shapely
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "visions";
+> +  # latest release (Dec 2021) requires barely used 1.8GB `tangled-up-in-unicode` packae
+
+How do we want to handle updates?
