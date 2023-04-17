@@ -1,70 +1,58 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <hello@yamashit.ax>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] teams-for-linux: add hack fix for wayland screen-sharing
-Date: Mon, 17 Apr 2023 20:08:42 +0000
-Message-ID: <226701.patch.6c15c20d94bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] elasticsearch: bump version, adjust sha256, drop esversion 6.8.21 support
+Date: Mon, 17 Apr 2023 20:08:43 +0000
+Message-ID: <226701.patch.8050381a438c@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/6c15c20d94bbd454bdc7c8e7e8b58779409fe9ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8050381a438cf3a35ff0260c08e6c137dbfafaa8
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../teams-for-linux/default.nix               |  5 ++++
- .../screensharing-wayland-hack-fix.patch      | 28 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/teams-for-linux/screensharing-wayland-hack-fix.patch
+ pkgs/servers/search/elasticsearch/plugins.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index a38ddcd85b7c..92fffd4a36fa 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-3zjmVIPQ+F2jPQ2xkAv5hQUjr8k5jIHTsa73J+IMayw=";
-   };
- 
-+  patches = [
-+    # Can be removed once Electron upstream resolves https://github.com/electron/electron/issues/36660
-+    ./screensharing-wayland-hack-fix.patch
-+  ];
-+
-   nativeBuildInputs = [ yarn fixup_yarn_lock nodejs copyDesktopItems makeWrapper ];
- 
-   configurePhase = ''
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/screensharing-wayland-hack-fix.patch b/pkgs/applications/networking/instant-messengers/teams-for-linux/screensharing-wayland-hack-fix.patch
-new file mode 100644
-index 000000000000..3e5d993e869e
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/screensharing-wayland-hack-fix.patch
-@@ -0,0 +1,28 @@
-+diff --git a/app/index.js b/app/index.js
-+index 20ccf43..b251f62 100644
-+--- a/app/index.js
-++++ b/app/index.js
-+@@ -1,4 +1,4 @@
-+-const { app, ipcMain, desktopCapturer, systemPreferences, powerMonitor } = require('electron');
-++const { app, ipcMain, desktopCapturer, nativeImage, systemPreferences, powerMonitor } = require('electron');
-+ const path = require('path');
-+ const { LucidLog } = require('lucid-log');
-+ const isDev = require('electron-is-dev');
-+@@ -93,7 +93,16 @@ if (!gotTheLock) {
-+ 	ipcMain.handle('getSystemIdleState', handleGetSystemIdleState);
-+ 	ipcMain.handle('getZoomLevel', handleGetZoomLevel);
-+ 	ipcMain.handle('saveZoomLevel', handleSaveZoomLevel);
-+-	ipcMain.handle('desktopCapturerGetSources', (event, opts) => desktopCapturer.getSources(opts));
-++	ipcMain.handle('desktopCapturerGetSources', (event, opts) => process.env.XDG_SESSION_TYPE == 'wayland' ?
-++		// Port wayland electron 22+ screenshare "fix" from webcord
-++		Promise.resolve([{
-++			id: "screen:1:0",
-++			appIcon: nativeImage.createEmpty(),
-++			display_id: "",
-++			name: "Entire Screen",
-++			thumbnail: nativeImage.createEmpty()
-++		}])
-++		: desktopCapturer.getSources(opts));
-+ 	ipcMain.on('play-notification-sound', playNotificationSound);
-+ }
-+ 
+diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
+index 493c5634be99..3007eed03378 100644
+--- a/pkgs/servers/search/elasticsearch/plugins.nix
++++ b/pkgs/servers/search/elasticsearch/plugins.nix
+@@ -54,8 +54,7 @@ in
+     src = fetchurl {
+       url = "https://artifacts.elastic.co/downloads/elasticsearch-plugins/${pluginName}/${pluginName}-${version}.zip";
+       sha256 =
+-        if version == "7.17.3" then "1pwirciqzz092a30rys2y97mh62pwhlnk4mvv1a8g4640qmql2jx"
+-        else if version == "6.8.21" then "0ywvqicxwcd5bn1j6gsdqhiagjmpha373p76p4lc2ric3in4dz3p"
++        if version == "7.17.4" then "sha256-O6GCTwuxRrFFht9pQGg8G0O8wrFP2YnSaG02yy7NZ6I="
+         else throw "unsupported version ${version} for plugin ${pluginName}";
+     };
+     meta = with lib; {
+@@ -71,7 +70,7 @@ in
+     src = fetchurl {
+       url = "https://github.com/vhyza/elasticsearch-${pluginName}/releases/download/v${version}/elasticsearch-${pluginName}-${version}-plugin.zip";
+       sha256 =
+-        if version == "7.17.3" then "1835f374230cb17193859cee22ac90e3d7a67fb41a55fd4578e840d708287a08"
++        if version == "7.17.4" then "sha256-5tg4Lts++kL3QEnP+TM7NGR3EQH17H3KmhGHuhIGVqU="
+         else throw "unsupported version ${version} for plugin ${pluginName}";
+     };
+     meta = with lib; {
+@@ -167,13 +166,13 @@ in
+     pluginName = "search-guard";
+     version =
+       # https://docs.search-guard.com/latest/search-guard-versions
+-      if esVersion == "7.17.3" then "${esVersion}-53.1.0"
++      if esVersion == "7.17.4" then "${esVersion}-53.4.0"
+       else throw "unsupported version ${esVersion} for plugin ${pluginName}";
+     src =
+-      if esVersion == "7.17.3" then
++      if esVersion == "7.17.4" then
+         fetchurl {
+           url = "https://maven.search-guard.com/search-guard-suite-release/com/floragunn/search-guard-suite-plugin/${version}/search-guard-suite-plugin-${version}.zip";
+-          sha256 = "b49b24f7b74043cb5bab93f18316ea71656a7668e61bf063ccaa7b0ee2302a31";
++          sha256 = "sha256-PIRzhkxYryAiPjdjAXeV+g+O4YmQ1oV31m2GMC1PXu0=";
+         }
+       else throw "unsupported version ${version} for plugin ${pluginName}";
+     meta = with lib; {
