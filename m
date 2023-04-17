@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Mon, 17 Apr 2023 13:28:24 +0000
-Message-ID: <169116.rc1168697135@nixpkgs.nixlore.dev>
-In-Reply-To: <169116.patch.dd392d7c7694@nixpkgs.nixlore.dev>
-References: <169116@nixpkgs.nixlore.dev> <169116.patch.dd392d7c7694@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 18:07:53 +0000
+Message-ID: <169116.rc1169107164@nixpkgs.nixlore.dev>
+In-Reply-To: <169116.rc1168697135@nixpkgs.nixlore.dev>
+References: <169116@nixpkgs.nixlore.dev> <169116.rc1168697135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1168697135
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#discussion_r1169107164
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > -
 
-Do these `config.systemd.network.units` link units still get copied to systemd-stage-1 anywhere?
-
-I do not see some similar snippet added anywhere and generating an initrd with `boot.initrd.systemd.enable = true` and `systemd.network.links` (with `boot.initrd.network.enable` both on and off) does not seem to end up with any link units in `/etc/systemd/network` in initrd
+@lilyinstarlight Good catch. I thought the `systemd.contents = mkUnitFiles "/etc/" cfg;` line was all we needed but that's clearly not quite the same thing since it isn't including all stage 2 link units.
