@@ -1,43 +1,50 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] ngtcp2-gnutls: 0.13.0 -> 0.13.1
-Date: Mon, 17 Apr 2023 15:51:24 +0000
-Message-ID: <226665.patch.77884ae6a2c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] timescaledb: add patch for CVE-2023-25149
+Date: Mon, 17 Apr 2023 15:51:25 +0000
+Message-ID: <226665.patch.cec89d1a26b7@nixpkgs.nixlore.dev>
 In-Reply-To: <226665@nixpkgs.nixlore.dev>
 References: <226665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/77884ae6a2c30854c5eced7a64ddf0d1f3a26679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/cec89d1a26b7abd5de27301777844ea806a6eef0
 X-GitHub-Login: PhilippWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngtcp2/ngtcp2/releases/tag/v0.13.1
-With 0.14.x there are some knotd issues
-which haven't been figured out yet.
-
-(cherry picked from commit 9e1040188af5d54a2e6e1f17cfa899535bcdd774)
 ---
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index 620e2bb3871f..3a5c255fb0c6 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 2f857b1e8d23..3988fafb1cb2 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, postgresql, openssl, libkrb5 }:
++{ lib, stdenv, fetchFromGitHub, cmake, postgresql, openssl, libkrb5, fetchpatch }:
  
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    sha256 = "sha256-rKEF5R1GubgFiblmdTqh26PxTRxIqXUJHxj0Qwd3N00=";
-+    sha256 = "sha256-bkTbnf7vyTxA623JVGUgrwAuXK7d8kzijOK1F4Sh4yY=";
+ # # To enable on NixOS:
+ # config.services.postgresql = {
+@@ -20,6 +20,21 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-2ayWm1lXR1rgDHdpKO0gMJzGRag95qVPU7jSCJRtar0=";
    };
  
-   outputs = [ "out" "dev" ];
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-25149.patch";
++      url = "https://github.com/timescale/timescaledb/commit/789bb26dfbf1aaf85163e5ddfc70fa6dae0894fb.patch";
++      excludes = [
++        "CHANGELOG.md"
++        # 2.8.1 doesn't yet have any SPI calls in this file to protect. a cursory
++        # audit of the full source shows no unprotected SPI_connect/ext calls once
++        # this patch is applied
++        "src/telemetry/telemetry.c"
++      ];
++      sha256 = "sha256-AaikftbXMQPnBo6BT6Nad05X40/hZpqpuC4gXWk6hgk=";
++    })
++  ];
++
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+     ++ lib.optionals stdenv.isDarwin [ "-DLINTER=OFF" ];
+ 
