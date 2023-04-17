@@ -1,35 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Mon, 17 Apr 2023 12:27:49 +0000
-Message-ID: <226218.rc1168608808@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_15: fix build!=(host==target) cross compilation
+Date: Mon, 17 Apr 2023 12:28:23 +0000
+Message-ID: <226551.r1387925863@nixpkgs.nixlore.dev>
+In-Reply-To: <226551@nixpkgs.nixlore.dev>
+References: <226551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168608808
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551#pullrequestreview-1387925863
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-> @@ -19,25 +79,42 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [
-> -    libX11
-> +    gtk
-> +    vte
-> +  ] ++ lib.optionals (imagelibChoice == "gdk-pixbuf") [
->      gdk-pixbuf.dev
-> -    cairo
-> +  ] ++ lib.optionals (typeEnginesChoices.xcore or false) [
+Approved.
 
-Nit: I feel like this pattern should be extracted. Something like
+Thanks! I partially had the same fix (without the -Wno-maybe-uninitialized) in a local branch, but was waiting for LLVM 15 and git to be sufficiently in sync before I PRed it. (It's actually what spawned that whole effort.)
 
-```suggestion
-  ] ++ lib.optionals (featureEnabled "xcore") [
-```
+Should go to staging though, as others have pointed out.
 
-would read nicely.
-
-    featureEnabled = feature: enableFeatures.${feature} or false;
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
