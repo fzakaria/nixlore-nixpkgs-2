@@ -1,22 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: fix >=1.68 host!=build
-Date: Mon, 17 Apr 2023 06:32:51 +0000
-Message-ID: <226593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: fix >=1.68 host!=build
+Date: Mon, 17 Apr 2023 06:32:52 +0000
+Message-ID: <226593.patch.6d1a64478eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <226593@nixpkgs.nixlore.dev>
+References: <226593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226593/commits/6d1a64478eb9d87ca483ac7f31cbc24ecf34fbfc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for [this](https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1510686946) issue.
+Our `rustc.nix` adds a `--target` flag for the host when doing a
+host!=target build, but neglects to add a `--target` flag for the
+buildPlatform when doing a build!=(host==target) build.  This commit
+corrects that.
 
-###### Description of changes
+Before rustc 1.68 omitting the --target flag for the buildPlatform
+did not cause any problems.  As of rustc 1.68, build!=host without a
+--target for the build will fail like below (with hundreds more
+"cannot find std::" errors.
 
-Our `rustc.nix` adds a `--target` flag for the host when doing a host!=target build, but neglects to add a `--target` flag for the buildPlatform when doing a build!=(host==target) build.  This commit corrects that.
-
-Before rustc 1.68 omitting the `--target` flag for the buildPlatform did not cause any problems.  As of rustc 1.68, build!=host without a --target for the build will fail like below (with hundreds more "cannot find std::" errors).
 ```
 $ nix build -f . -L pkgsCross.aarch64-multiplatform.rustc
 ...
@@ -57,12 +62,34 @@ error: cannot find macro `println` in this scope
 29 |             println!("cargo:rustc-cfg=freebsd10")
    |             ^^^^^^^
 ```
-###### Things done
-
-- Built on platform(s)
-  - [x] aarch64-linux (cross from x86_64-linux)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226593
-base-commit: b534f92ef2f97a5847ee959bb3950e11b695c87b
+ pkgs/development/compilers/rust/rustc.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index f9068a7999a2..a1c618979934 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -79,11 +79,19 @@ in stdenv.mkDerivation rec {
+     "--enable-vendor"
+     "--build=${rust.toRustTargetSpec stdenv.buildPlatform}"
+     "--host=${rust.toRustTargetSpec stdenv.hostPlatform}"
+-    # std is built for all platforms in --target. When building a cross-compiler
+-    # we need to add the host platform as well so rustc can compile build.rs
+-    # scripts.
++    # std is built for all platforms in --target.
+     "--target=${concatStringsSep "," ([
+       (rust.toRustTargetSpec stdenv.targetPlatform)
++
++    # (build!=target): When cross-building a compiler we need to add
++    # the build platform as well so rustc can compile build.rs
++    # scripts.
++    ] ++ optionals (stdenv.buildPlatform != stdenv.targetPlatform) [
++      (rust.toRustTargetSpec stdenv.buildPlatform)
++
++    # (host!=target): When building a cross-targeting compiler we
++    # need to add the host platform as well so rustc can compile
++    # build.rs scripts.
+     ] ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform) [
+       (rust.toRustTargetSpec stdenv.hostPlatform)
+     ])}"
