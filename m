@@ -1,60 +1,83 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] terraform: 1.3.8 -> 1.3.9
-Date: Mon, 17 Apr 2023 15:50:56 +0000
-Message-ID: <226665.patch.9941eb7dc3db@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] gitlab: 15.10.0 -> 15.10.1 (#224275)
+Date: Mon, 17 Apr 2023 15:50:57 +0000
+Message-ID: <226665.patch.4228ba604fc8@nixpkgs.nixlore.dev>
 In-Reply-To: <226665@nixpkgs.nixlore.dev>
 References: <226665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/9941eb7dc3db0b0a20581bd53496c838ed3e93e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/4228ba604fc8513e451b59196789cb62b834dec1
 X-GitHub-Login: PhilippWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/terraform/releases/tag/v1.3.9
-(cherry picked from commit 964dc8e4082226744aa4f81e93c189c28a5a8ce6)
----
- .../networking/cluster/terraform/default.nix       | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+(cherry picked from commit ae0ed72576fd0c08c1c2285e337e2fac3862f758)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 81f9159c230a..6a722b80b834 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -12,18 +12,18 @@
- }:
+Co-authored-by: = <jslight90@gmail.com>
+---
+ .../applications/version-management/gitlab/data.json | 12 ++++++------
+ .../version-management/gitlab/gitaly/default.nix     |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix              |  2 +-
+ 3 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 5ef18a9ea192..172975314a57 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,14 +1,14 @@
+ {
+-  "version": "15.10.0",
+-  "repo_hash": "sha256-jpJd6CneCfw+Ia0CTlX5YcEMl+2Tmd2+zfw8L+hKYTk=",
++  "version": "15.10.1",
++  "repo_hash": "sha256-BETTehy2GxZDGWLgdao1I0cqm4cNaL9lhXe+JmCNi10=",
+   "yarn_hash": "1il8dnjb7591ss6w14zibdihg3bylw866jjjclv1qm8cihp8k3y8",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v15.10.0-ee",
++  "rev": "v15.10.1-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "15.10.0",
+-    "GITLAB_PAGES_VERSION": "15.10.0",
++    "GITALY_SERVER_VERSION": "15.10.1",
++    "GITLAB_PAGES_VERSION": "15.10.1",
+     "GITLAB_SHELL_VERSION": "14.18.0",
+-    "GITLAB_WORKHORSE_VERSION": "15.10.0"
++    "GITLAB_WORKHORSE_VERSION": "15.10.1"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 50a8bd4e2583..0a325a28e3d0 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -11,7 +11,7 @@ let
+     gemdir = ./.;
+   };
  
- let
--  generic = { version, sha256, vendorSha256 ? null, ... }@attrs:
--    let attrs' = builtins.removeAttrs attrs [ "version" "sha256" "vendorSha256" ];
-+  generic = { version, hash, vendorHash ? null, ... }@attrs:
-+    let attrs' = builtins.removeAttrs attrs [ "version" "hash" "vendorHash" ];
-     in
-     buildGoModule ({
-       pname = "terraform";
--      inherit version vendorSha256;
-+      inherit version vendorHash;
+-  version = "15.10.0";
++  version = "15.10.1";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
  
-       src = fetchFromGitHub {
-         owner = "hashicorp";
-         repo = "terraform";
-         rev = "v${version}";
--        inherit sha256;
-+        inherit hash;
-       };
+@@ -22,7 +22,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      sha256 = "sha256-MHxpij4aT4sq7csWRAEr6NQ9PdFkEnrEPegVtBIXUNo=";
++      sha256 = "sha256-iGYmBMRno2qCvdklyztGTV48m0UMeozuyX7ZZdS7K/c=";
+     };
  
-       ldflags = [ "-s" "-w" ];
-@@ -168,9 +168,9 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
+     vendorSha256 = "sha256-knuUyJGz5JvYyKeDQ66cMQQSh2YKkkDB54iCir1QpEY=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index f48fea10d47a..bf6b87e1a0fa 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
  
-   terraform_1 = mkTerraform {
--    version = "1.3.8";
--    sha256 = "sha256-AXLk5s3qu3QZ1aXx/FwPNq3hM26skBj0wyn/x8nVMkE=";
--    vendorSha256 = "sha256-CE6jNBvM0980+R0e5brK5lMrkad+91qTt9mp2h3NZyY=";
-+    version = "1.3.9";
-+    hash = "sha256-gwuUdO9m4Q2tFRLSVTbcsclOq9jcbQU4JV9nIElTkQ4=";
-+    vendorHash = "sha256-CE6jNBvM0980+R0e5brK5lMrkad+91qTt9mp2h3NZyY=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
-       inherit plugins;
+-  version = "15.10.0";
++  version = "15.10.1";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
