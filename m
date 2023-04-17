@@ -1,40 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 6.3-rc6 -> 6.3-rc7
-Date: Mon, 17 Apr 2023 11:16:27 +0000
-Message-ID: <226623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing: 6.3-rc6 -> 6.3-rc7
+Date: Mon, 17 Apr 2023 11:16:28 +0000
+Message-ID: <226623.patch.722f8c2341d0@nixpkgs.nixlore.dev>
+In-Reply-To: <226623@nixpkgs.nixlore.dev>
+References: <226623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226623/commits/722f8c2341d0d69a89801f1cd9e8cade963a464b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This includes the fix for debug info causing output reference cycles on RISC-V, although I haven't tested it yet because my immediate priority is getting that fix ported to the stable kernels in time for their next releases.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This includes the fix for debug info causing output reference cycles
+on RISC-V.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226623
-base-commit: 707d71c85f92962b04d92045ce8d28d003bd068a
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 71a5d8135121..6765693bcdbd 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "6.3-rc6";
++  version = "6.3-rc7";
+   extraMeta.branch = lib.versions.majorMinor version;
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchzip {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    hash = "sha256-AXgHjWuGt2XQHVS7d/o9IbohfxHp9grtuYp5+EumlH4=";
++    hash = "sha256-fCfjWJlFN3YZPRmvO1sL1kcYj+dSSuj+n00qowUZ9GI=";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
