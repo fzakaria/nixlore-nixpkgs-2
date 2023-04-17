@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pdm: 2.4.6 -> 2.5.2
-Date: Mon, 17 Apr 2023 08:11:55 +0000
-Message-ID: <225411.rc1168335649@nixpkgs.nixlore.dev>
-In-Reply-To: <225411.patch.8d91dcbfe000@nixpkgs.nixlore.dev>
-References: <225411@nixpkgs.nixlore.dev> <225411.patch.8d91dcbfe000@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 08:13:53 +0000
+Message-ID: <225411.rc1168337674@nixpkgs.nixlore.dev>
+In-Reply-To: <225411.rc1168335649@nixpkgs.nixlore.dev>
+References: <225411@nixpkgs.nixlore.dev> <225411.rc1168335649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225411#discussion_r1168335649
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225411#discussion_r1168337674
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        };
 > -      });
 
-If you need 0.6.0, as opposed to 0.7.0, please keep this in. There will be another python updates run shortly, and we'll arrive at 0.7.0 for the release.
+pdm uses `installer >= 0.7` now
