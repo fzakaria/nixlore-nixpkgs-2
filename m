@@ -1,31 +1,49 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] discord: add jopejoe1 as maintainer
-Date: Mon, 17 Apr 2023 12:19:22 +0000
-Message-ID: <226632.patch.985e990c456b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] discord: add comment about callPackage not working with override
+Date: Mon, 17 Apr 2023 12:19:23 +0000
+Message-ID: <226632.patch.72bf1b54e557@nixpkgs.nixlore.dev>
 In-Reply-To: <226632@nixpkgs.nixlore.dev>
 References: <226632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226632/commits/985e990c456bdf54e1f9c7e1022117ec46c9b047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226632/commits/72bf1b54e557d45ed0633e2f91b38371b3e12fed
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/pull/179906
 ---
- .../networking/instant-messengers/discord/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 001d1be96930..17f0ee8eb92a 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -59,7 +59,7 @@ let
-     downloadPage = "https://discordapp.com/download";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = with maintainers; [ MP2E artturin infinidoge ];
-+    maintainers = with maintainers; [ MP2E artturin infinidoge jopejoe1 ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2e95fa3fd0a..283d900544be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39760,14 +39760,13 @@ with pkgs;
+ 
+   mpvc = callPackage ../applications/misc/mpvc { };
+ 
++  # Overriding does not work when using callPackage on discord using import instead. (https://github.com/NixOS/nixpkgs/pull/179906)
+   discord = import ../applications/networking/instant-messengers/discord {
+     inherit lib stdenv;
+     inherit (pkgs) callPackage fetchurl;
+     branch = "stable";
    };
-   package =
+ 
+-  discordo = callPackage ../applications/networking/discordo/default.nix { };
+-
+   discord-ptb = import ../applications/networking/instant-messengers/discord {
+     inherit lib stdenv;
+     inherit (pkgs) callPackage fetchurl;
+@@ -39786,6 +39785,9 @@ with pkgs;
+     branch = "development";
+   };
+ 
++
++  discordo = callPackage ../applications/networking/discordo/default.nix { };
++
+   golden-cheetah = libsForQt5.callPackage ../applications/misc/golden-cheetah { };
+ 
+   golden-cheetah-bin = callPackage ../applications/misc/golden-cheetah-bin {};
