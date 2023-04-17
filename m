@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Mon, 17 Apr 2023 16:15:11 +0000
-Message-ID: <226218.rc1168975989@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 16:19:09 +0000
+Message-ID: <226218.rc1168980319@nixpkgs.nixlore.dev>
 In-Reply-To: <226218.rc1168608808@nixpkgs.nixlore.dev>
 References: <226218@nixpkgs.nixlore.dev> <226218.rc1168608808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168975989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168980319
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    cairo
 > +  ] ++ lib.optionals (typeEnginesChoices.xcore or false) [
 
-> would read nicely.
-> 
-> ```
-> featureEnabled = feature: enableFeatures.${feature} or false;
-> ```
-
-Indeed it would be nice, but there are also the `enableGuis` and `enableTypeEngines` attribute sets.. I can create a function for it as well, and I can go one step further and add a `addIfHas` function as I had before, but @AndersonTorres [didn't like it](https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1167371372).
+I think we can remove the `or false`. Now since all features are either explicitly enabled or disabled, a user that is missing an attribute will get an error, which is fine IMO - they should update the attribute set via the relevant `passthru` attribute.
