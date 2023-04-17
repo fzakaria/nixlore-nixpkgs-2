@@ -1,37 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] opengrok: 1.9.2 -> 1.11.5
-Date: Mon, 17 Apr 2023 20:08:33 +0000
-Message-ID: <226701.patch.c26ff1d91894@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] webcord: 4.1.1 -> 4.2.0
+Date: Mon, 17 Apr 2023 20:08:34 +0000
+Message-ID: <226701.patch.eea5ebb173ec@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/c26ff1d91894c9edd9285973af40aef1eed7a353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/eea5ebb173ec55f9761534b5be8e6ebd58ee64d4
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/opengrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+upgrades the electron version used for webcord: 22 -> 24
 
-diff --git a/pkgs/development/tools/misc/opengrok/default.nix b/pkgs/development/tools/misc/opengrok/default.nix
-index 2ddbdf666181..e5c7f47ea8f7 100644
---- a/pkgs/development/tools/misc/opengrok/default.nix
-+++ b/pkgs/development/tools/misc/opengrok/default.nix
-@@ -2,12 +2,12 @@
+electron 22 had issues with requests being blocked after adding any extension. Does not occur on electron 24
+---
+ .../instant-messengers/webcord/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+index 188158e70b6d..67e99f540b1d 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+@@ -1,18 +1,18 @@
+ { lib, stdenv, buildNpmPackage, fetchFromGitHub, copyDesktopItems
+-, python3, pipewire, libpulseaudio, xdg-utils, electron_22, makeDesktopItem }:
++, python3, pipewire, libpulseaudio, xdg-utils, electron_24, makeDesktopItem }:
  
- stdenv.mkDerivation rec {
-   pname = "opengrok";
--  version = "1.9.2";
-+  version = "1.11.5";
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.1.1";
++  version = "4.2.0";
  
-   # binary distribution
-   src = fetchurl {
-     url = "https://github.com/oracle/opengrok/releases/download/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-z5jqKRnxPOwj1sOFGt0m54m9t0l3xBfulvmQCYeJj40=";
-+    hash = "sha256-HjWO4Ucd8RpB6r1P1PQ866DEkCQVQE4VpYmzun8jMhM=";
+   src = fetchFromGitHub {
+     owner = "SpacingBat3";
+     repo = "WebCord";
+     rev = "v${version}";
+-    sha256 = "sha256-Buu7eKmI0UGV/9Kfj+urmDcjBtR9HSwW+mlHaYhfUa4=";
++    sha256 = "sha256-530iWNvehImwSYt5HnZaqa4TAslrwxAOZi3gRm1K2/w=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  npmDepsHash = "sha256-PeoOoEljbkHynjZwocCWCTyYvIvSE1gQiABUzIiXEdM=";
++  npmDepsHash = "sha256-YguZtGn8CT4EqOQWS0GeNGBdZSC3Lj1gFR0ZiegWTJU=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -46,7 +46,7 @@ buildNpmPackage rec {
+     install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
+ 
+     # Add xdg-utils to path via suffix, per PR #181171
+-    makeWrapper '${electron_22}/bin/electron' $out/bin/webcord \
++    makeWrapper '${electron_24}/bin/electron' $out/bin/webcord \
+       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
+       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
+@@ -73,6 +73,6 @@ buildNpmPackage rec {
+     changelog = "https://github.com/SpacingBat3/WebCord/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ huantian ];
+-    platforms = electron_22.meta.platforms;
++    platforms = electron_24.meta.platforms;
+   };
+ }
