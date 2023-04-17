@@ -1,19 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: init at 1.14.0
-Date: Mon, 17 Apr 2023 15:02:20 +0000
-Message-ID: <226298.rc1168861572@nixpkgs.nixlore.dev>
-In-Reply-To: <226298.rc1168854050@nixpkgs.nixlore.dev>
-References: <226298@nixpkgs.nixlore.dev> <226298.rc1168854050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.interface-meta: fix typo
+Date: Mon, 17 Apr 2023 15:03:37 +0000
+Message-ID: <226378.r1388331939@nixpkgs.nixlore.dev>
+In-Reply-To: <226378@nixpkgs.nixlore.dev>
+References: <226378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226298#discussion_r1168861572
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226378#pullrequestreview-1388331939
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/router/librusty_v8.nix b/pkgs/servers/http/router/librusty_v8.nix
-> @@ -0,0 +1,21 @@
-> +# auto-generated file -- DO NOT EDIT!
+Approved.
 
-No idea. That was in pkgs/development/web/deno/librusty_v8.nix. I'll remove the comment.
+Reviewed-by: swflint <swflint@users.noreply.github.com>
