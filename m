@@ -1,89 +1,40 @@
-From: "Matthias Thym" <git@thym.at>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsd2dsl: 0.5.4 -> 0.5.6
-Date: Mon, 17 Apr 2023 12:32:07 +0000
-Message-ID: <226634.patch.3c3d35dbe6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <226634@nixpkgs.nixlore.dev>
-References: <226634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pytomlpp: 1.0.6 -> 1.0.13
+Date: Mon, 17 Apr 2023 12:34:39 +0000
+Message-ID: <226635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226634/commits/3c3d35dbe6f9cd560ff6a779f4e8afbbc67a77d9
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226635
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lsd2dsl/default.nix | 46 ++++++++++++++++------
- 1 file changed, 34 insertions(+), 12 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/misc/lsd2dsl/default.nix b/pkgs/applications/misc/lsd2dsl/default.nix
-index b46c6ea2afa3..c9682e51ceec 100644
---- a/pkgs/applications/misc/lsd2dsl/default.nix
-+++ b/pkgs/applications/misc/lsd2dsl/default.nix
-@@ -1,21 +1,45 @@
--{ lib, stdenv, mkDerivation, fetchFromGitHub
--, makeDesktopItem, copyDesktopItems, cmake
--, boost, libvorbis, libsndfile, minizip, gtest, qtwebkit }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, copyDesktopItems
-+, boost
-+, gtest
-+, libvorbis
-+, libsndfile
-+, minizip
-+, withGUI ? true
-+, qtwebengine ? null
-+, wrapQtAppsHook ? null
-+, makeDesktopItem
-+}:
- 
--mkDerivation rec {
-+assert withGUI -> qtwebengine != null && wrapQtAppsHook != null;
-+
-+stdenv.mkDerivation rec {
-   pname = "lsd2dsl";
--  version = "0.5.4";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "nongeneric";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PLgfsVVrNBTxI4J0ukEOFRoBkbmB55/sLNn5KyiHeAc=";
-+    hash = "sha256-lzw4WwCguPVStdf2gbphPVqBABfALSCrv/RasbKHhkI=";
-   };
- 
--  nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.isLinux copyDesktopItems;
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional stdenv.isLinux copyDesktopItems
-+    ++ lib.optional withGUI wrapQtAppsHook;
-+
-+  buildInputs = [
-+    boost
-+    libvorbis
-+    libsndfile
-+    minizip
-+    gtest
-+  ] ++ lib.optional withGUI qtwebengine;
- 
--  buildInputs = [ boost libvorbis libsndfile minizip gtest qtwebkit ];
-+  dontWrapQtApps = true;
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=missing-braces";
- 
-@@ -34,10 +58,8 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://rcebits.com/lsd2dsl/";
--    description = "Lingvo dictionaries decompiler";
--    longDescription = ''
--      A decompiler for ABBYY Lingvo’s proprietary dictionaries.
--    '';
-+    downloadPage = "https://github.com/nongeneric/lsd2dsl/releases";
-+    description = "Decompiler for ABBYY Lingvo’s and Duden proprietary dictionaries";
-     license = licenses.mit;
-     maintainers = with maintainers; [ sikmir ];
-     platforms = platforms.unix;
+`nix-update pkgs.python3.pkgs.pytomlpp`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+any idea why this isn't being updated automatically?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226635
+base-commit: 2208d9f7860c4840b357371ad4aed5b2572d3728
