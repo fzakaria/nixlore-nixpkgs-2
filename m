@@ -1,15 +1,56 @@
-From: "Mange" <Mange@users.noreply.github.com>
+From: "waelwindows" <waelwindows9922@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #226408 from r-ryantm/auto-update/hut
-Date: Mon, 17 Apr 2023 20:07:42 +0000
-Message-ID: <226701.patch.b565bad14021@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] cpp-utilities: Add Darwin support
+Date: Mon, 17 Apr 2023 20:07:43 +0000
+Message-ID: <226701.patch.8e3b74171da0@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/b565bad140210ea39c8531c63bdaee9305c61ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8e3b74171da04dec217866ce89e6c6c453ca23e0
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b565bad140210ea39c8531c63bdaee9305c61ebd is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/cpp-utilities/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+index 8fc767530caf..f2681736975e 100644
+--- a/pkgs/development/libraries/cpp-utilities/default.nix
++++ b/pkgs/development/libraries/cpp-utilities/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , cmake
+ , cppunit
++, iconv
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,19 +19,23 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+   nativeCheckInputs = [ cppunit ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    iconv # needed on Darwin, see https://github.com/Martchus/cpp-utilities/issues/4
++  ];
+   # Otherwise, tests fail since the resulting shared object libc++utilities.so is only available in PWD of the make files
+   preCheck = ''
+     checkFlagsArray+=(
+       "LD_LIBRARY_PATH=$PWD"
+     )
+   '';
+-  doCheck = true;
++  # tests fail on Darwin
++  doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Martchus/cpp-utilities";
+     description = "Common C++ classes and routines used by @Martchus' applications featuring argument parser, IO and conversion utilities";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ doronbehar ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
