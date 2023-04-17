@@ -1,22 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kent: add headers to the package
-Date: Sun, 16 Apr 2023 20:47:46 +0000
-Message-ID: <223411.rc1168017983@nixpkgs.nixlore.dev>
-In-Reply-To: <223411.rc1168008556@nixpkgs.nixlore.dev>
-References: <223411@nixpkgs.nixlore.dev> <223411.rc1168008556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2023.1.2 -> 2023.2.4
+Date: Mon, 17 Apr 2023 15:15:24 +0000
+Message-ID: <223260.c1511568306@nixpkgs.nixlore.dev>
+In-Reply-To: <223260@nixpkgs.nixlore.dev>
+References: <223260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223411#discussion_r1168017983
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223260#issuecomment-1511568306
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
-> @@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
->  
->      cp ../lib/x86_64/jkOwnLib.a $NIX_BUILD_TOP/lib
->      cp ../lib/x86_64/jkweb.a $NIX_BUILD_TOP/lib
-> +    cp -r ../inc  $NIX_BUILD_TOP/
-
-Thanks for the review. What would be the proper way to handle it ?
+Tested recently on hyprland on nixos and it works properly. So yeah, could be a bug specific to non-nixos environments. OpenGL drivers perhaps?
