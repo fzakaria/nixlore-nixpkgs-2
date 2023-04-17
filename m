@@ -1,43 +1,45 @@
-From: "themaxhero" <themaxhero@users.noreply.github.com>
+From: "Marcelo Amancio de Lima Santos" <contact@maxhero.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: 10.10.0 -> 12.9.0
-Date: Mon, 17 Apr 2023 18:08:11 +0000
-Message-ID: <226685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cypress: 10.10.0 -> 12.9.0
+Date: Mon, 17 Apr 2023 18:08:12 +0000
+Message-ID: <226685.patch.24a451a1db9e@nixpkgs.nixlore.dev>
+In-Reply-To: <226685@nixpkgs.nixlore.dev>
+References: <226685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226685/commits/24a451a1db9ebb3f63365346f66d10863b7c88f9
 X-GitHub-Login: themaxhero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (x86_64) (usually in `./result/bin/`)
-- [ ] Tested basic functionality of all binary files (aarch64) (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-**Screenshot:**
-
-![2023-04-17_15-16](https://user-images.githubusercontent.com/4708337/232575118-64735ef4-f918-4504-b264-90150166820c.png)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226685
-base-commit: 6e7d5578e95a24d78b1fc2bbc87c243c7d4790fb
+ pkgs/development/web/cypress/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+index bc6bf6b7adc8..ebe6d9d496ec 100644
+--- a/pkgs/development/web/cypress/default.nix
++++ b/pkgs/development/web/cypress/default.nix
+@@ -18,11 +18,11 @@ let
+   availableBinaries = {
+     x86_64-linux = {
+       platform = "linux-x64";
+-      checksum = "sha256-26mkizwkF0qPX2+0rkjep28ZuNlLGPljCvVO73t34Lk=";
++      checksum = "sha256-ozyQya2WxnDK6of1VfxlDlXo6IDGxAXkCjFt3DqRM4k=";
+     };
+     aarch64-linux = {
+       platform = "linux-arm64";
+-      checksum = "sha256-gcf/MJ5aNUPoH6qz0n9vjviTec1rcxB0UzF+++6bUTs=";
++      checksum = "sha256-UxceWQ/eIGPFXNFIPSzBe431qqp54GwDbs9p7cqLosA=";
+     };
+   };
+   inherit (stdenv.hostPlatform) system;
+@@ -30,7 +30,7 @@ let
+   inherit (binary) platform checksum;
+ in stdenv.mkDerivation rec {
+   pname = "cypress";
+-  version = "10.10.0";
++  version = "12.9.0";
+ 
+   src = fetchzip {
+     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
