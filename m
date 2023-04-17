@@ -1,81 +1,43 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deepin.dde-file-manager: 6.0.13 -> 6.0.14
-Date: Mon, 17 Apr 2023 08:35:52 +0000
-Message-ID: <226604.patch.1cc5062cb50d@nixpkgs.nixlore.dev>
-In-Reply-To: <226604@nixpkgs.nixlore.dev>
-References: <226604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php: Bump `php81` and `php82`
+Date: Mon, 17 Apr 2023 08:37:02 +0000
+Message-ID: <226605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226604/commits/1cc5062cb50d4098375be7a9cbee0e67015aa0fd
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226605
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../deepin/core/dde-file-manager/default.nix  | 33 ++-----------------
- 1 file changed, 2 insertions(+), 31 deletions(-)
+Both are bugfix releases:
 
-diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-index afd8f94b7295..e7d8c67a2803 100644
---- a/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, fetchpatch
- , runtimeShell
- , dtkwidget
- , qt5integration
-@@ -44,13 +43,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dde-file-manager";
--  version = "6.0.13";
-+  version = "6.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Kn8LuAQNWY2SwzKjMyylEAlQNxsP+3bl5hM83yHfjvo=";
-+    sha256 = "sha256-88Ddc3986hyFMA0bYCxiupASI+pGLqjb3igOHLA8Q/g=";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,34 +61,6 @@ stdenv.mkDerivation rec {
-   ];
-   dontWrapGApps = true;
- 
--  patches = [
--    (fetchpatch {
--      name = "chore-cmake-use_CMAKE_INSTALL_SYSCONFDIR.patch";
--      url = "https://github.com/linuxdeepin/dde-file-manager/commit/b3b6b1e5ace0fdd86d0a94687a4e60e7bdfb1086.patch";
--      sha256 = "sha256-GEMuMa1UMSGf0dlHZRQyR1hC08U0GlAlmUKLIxzzoc4=";
--    })
--    (fetchpatch {
--      name = "feat-GRANDSEARCHDAEMON_LIB_DIR-use-CMAKE_INSTALL_FULL_LIBDIR.patch";
--      url = "https://github.com/linuxdeepin/dde-file-manager/commit/58e3826fc4ad46145b57c2b6f8ca2c74efd8d4d3.patch";
--      sha256 = "sha256-athDoFhQ9v9cXOf4YKmZld1RScX43+6/q1zBa/1yAgQ=";
--    })
--    (fetchpatch {
--      name = "fix-include-path-should-follow-Qt5Widgets_PRIVATE_INCLUDE_DIRS.patch";
--      url = "https://github.com/linuxdeepin/dde-file-manager/commit/19fdfffc6ddba2844176ee8384e4147bebee9be4.patch";
--      sha256 = "sha256-VPyiKKxFgNsY70ZdYE5oNF8BFosq/92YrZuZ882Fj4E=";
--    })
--    (fetchpatch {
--      name = "chore-do-not-hardcode-APPSHAREDIR.patch";
--      url = "https://github.com/linuxdeepin/dde-file-manager/commit/74f5cbda8114e24259b6fd998ade794e7880c725.patch";
--      sha256 = "sha256-oZQcuPP9JTZ7aybPnmY/6RyqmJhvpxer4mhv+XpqeQY=";
--    })
--    (fetchpatch {
--      name = "fix-use-pkgconfig-to-check-mount.patch";
--      url = "https://github.com/linuxdeepin/dde-file-manager/commit/4d5be539ba2c567bee1ec4aad90ecda0b87878d5.patch";
--      sha256 = "sha256-k808IsaV/RJg7bYNmUnhcFZMnMRQ8sGRagMlx5i4h4Q=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs .
- 
+`php81`: https://www.php.net/ChangeLog-8.php#8.1.18
+`php82`: https://www.php.net/ChangeLog-8.php#8.2.5
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226605
+base-commit: 4b688e6efd879f3c1f9559052b64fbd349721940
