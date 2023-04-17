@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wbehrens-on-gh" <wbehrens-on-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.invocations: 2.6.0 -> 3.0.1
-Date: Mon, 17 Apr 2023 21:00:14 +0000
-Message-ID: <226713.c1512077963@nixpkgs.nixlore.dev>
-In-Reply-To: <226713@nixpkgs.nixlore.dev>
-References: <226713@nixpkgs.nixlore.dev>
+Subject: Re: Kitty: EGL: failed to get EGL display: Success
+Date: Mon, 17 Apr 2023 21:01:21 +0000
+Message-ID: <226566.c1512079562@nixpkgs.nixlore.dev>
+In-Reply-To: <226566@nixpkgs.nixlore.dev>
+References: <226566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226713#issuecomment-1512077963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226566#issuecomment-1512079562
+X-GitHub-Login: wbehrens-on-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> usually a reboot fixes it for me
 
-  8 packages built:
-
-- python310Packages.invocations
-- python310Packages.invocations.dist
-- python310Packages.pytest-relaxed
-- python310Packages.pytest-relaxed.dist
-- python311Packages.invocations
-- python311Packages.invocations.dist
-- python311Packages.pytest-relaxed
-- python311Packages.pytest-relaxed.dist
+This persist after multiple reboots, I've tried installing the glfw-wayland and egl-wayland packages and it doesn't seem to solve it.
