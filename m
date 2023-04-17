@@ -1,58 +1,44 @@
-From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <hello@yamashit.ax>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] elasticsearch: bump version, adjust sha256, drop esversion 6.8.21 support
-Date: Mon, 17 Apr 2023 20:08:43 +0000
-Message-ID: <226701.patch.8050381a438c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] lefthook: 1.3.9 -> 1.3.10
+Date: Mon, 17 Apr 2023 20:08:44 +0000
+Message-ID: <226701.patch.9c9ce732bc29@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/8050381a438cf3a35ff0260c08e6c137dbfafaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/9c9ce732bc291bb50c033f852e9c7a54f75c6b76
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/elasticsearch/plugins.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/version-management/lefthook/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-index 493c5634be99..3007eed03378 100644
---- a/pkgs/servers/search/elasticsearch/plugins.nix
-+++ b/pkgs/servers/search/elasticsearch/plugins.nix
-@@ -54,8 +54,7 @@ in
-     src = fetchurl {
-       url = "https://artifacts.elastic.co/downloads/elasticsearch-plugins/${pluginName}/${pluginName}-${version}.zip";
-       sha256 =
--        if version == "7.17.3" then "1pwirciqzz092a30rys2y97mh62pwhlnk4mvv1a8g4640qmql2jx"
--        else if version == "6.8.21" then "0ywvqicxwcd5bn1j6gsdqhiagjmpha373p76p4lc2ric3in4dz3p"
-+        if version == "7.17.4" then "sha256-O6GCTwuxRrFFht9pQGg8G0O8wrFP2YnSaG02yy7NZ6I="
-         else throw "unsupported version ${version} for plugin ${pluginName}";
-     };
-     meta = with lib; {
-@@ -71,7 +70,7 @@ in
-     src = fetchurl {
-       url = "https://github.com/vhyza/elasticsearch-${pluginName}/releases/download/v${version}/elasticsearch-${pluginName}-${version}-plugin.zip";
-       sha256 =
--        if version == "7.17.3" then "1835f374230cb17193859cee22ac90e3d7a67fb41a55fd4578e840d708287a08"
-+        if version == "7.17.4" then "sha256-5tg4Lts++kL3QEnP+TM7NGR3EQH17H3KmhGHuhIGVqU="
-         else throw "unsupported version ${version} for plugin ${pluginName}";
-     };
-     meta = with lib; {
-@@ -167,13 +166,13 @@ in
-     pluginName = "search-guard";
-     version =
-       # https://docs.search-guard.com/latest/search-guard-versions
--      if esVersion == "7.17.3" then "${esVersion}-53.1.0"
-+      if esVersion == "7.17.4" then "${esVersion}-53.4.0"
-       else throw "unsupported version ${esVersion} for plugin ${pluginName}";
-     src =
--      if esVersion == "7.17.3" then
-+      if esVersion == "7.17.4" then
-         fetchurl {
-           url = "https://maven.search-guard.com/search-guard-suite-release/com/floragunn/search-guard-suite-plugin/${version}/search-guard-suite-plugin-${version}.zip";
--          sha256 = "b49b24f7b74043cb5bab93f18316ea71656a7668e61bf063ccaa7b0ee2302a31";
-+          sha256 = "sha256-PIRzhkxYryAiPjdjAXeV+g+O4YmQ1oV31m2GMC1PXu0=";
-         }
-       else throw "unsupported version ${version} for plugin ${pluginName}";
-     meta = with lib; {
+diff --git a/pkgs/applications/version-management/lefthook/default.nix b/pkgs/applications/version-management/lefthook/default.nix
+index 7f4affc34fe9..b1ab249748de 100644
+--- a/pkgs/applications/version-management/lefthook/default.nix
++++ b/pkgs/applications/version-management/lefthook/default.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   pname = "lefthook";
+-  version = "1.3.9";
++  version = "1.3.10";
+ in
+ buildGoModule rec {
+   inherit pname version;
+@@ -15,10 +15,10 @@ buildGoModule rec {
+     owner = "evilmartians";
+     repo = "lefthook";
+     rev = "v${version}";
+-    hash = "sha256-6XsSnFrYRsVNzp5Kr1+GghbNh2uOOyT4BQm9yBw3jRU=";
++    hash = "sha256-dV8Zs62I61SXTX3NQs0n1P0LKNfyfZNHvdKzvJ3r5Z8=";
+   };
+ 
+-  vendorHash = "sha256-cMRl+TqSLlfoAja+JNaNKfHDR9fkvMTWdB1FT3XxPd4=";
++  vendorHash = "sha256-UMT39If9Oa7vgpkW2oltCUkaNQ0Qf1nCO5Z8F8SaajA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
