@@ -1,27 +1,19 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
-Date: Mon, 17 Apr 2023 13:33:26 +0000
-Message-ID: <226606.rc1168703723@nixpkgs.nixlore.dev>
-In-Reply-To: <226606.rc1168552057@nixpkgs.nixlore.dev>
-References: <226606@nixpkgs.nixlore.dev> <226606.rc1168552057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.kahole.magit:_0.6.39_?= =?utf-8?q?=E2=86=92_0.6.40?=
+Date: Mon, 17 Apr 2023 13:34:38 +0000
+Message-ID: <226644.c1511360116@nixpkgs.nixlore.dev>
+In-Reply-To: <226644@nixpkgs.nixlore.dev>
+References: <226644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1168703723
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226644#issuecomment-1511360116
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +qtModule rec {
-> +  pname = "qtmqtt";
-> +  version = "6.4.3";
-> +  src = fetchurl {
-> +    url = "https://github.com/qt/qtmqtt/archive/refs/tags/v${version}.tar.gz";
-> +    sha256 = "P2CpIHVx0ya4eJf/UYFEitJEdCa/Qn7PD1CUCmY4TrE=";
-> +    name = "v${version}.tar.gz";
+Result of `nixpkgs-review pr 226644` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I copied it over when I moved it from `srcs` without thinking... yes it is not necessary.
+  1 package built:
+
+- vscode-extensions.kahole.magit
