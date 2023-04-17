@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] write-qt-apps-hook.sh: use make-binary-wrapper for significant speedups
-Date: Mon, 17 Apr 2023 09:21:51 +0000
-Message-ID: <225881.c1510998696@nixpkgs.nixlore.dev>
-In-Reply-To: <225881@nixpkgs.nixlore.dev>
-References: <225881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] staging-next-22.11 - iteration 7 - 2023-04-13
+Date: Mon, 17 Apr 2023 09:37:24 +0000
+Message-ID: <226003.c1511018948@nixpkgs.nixlore.dev>
+In-Reply-To: <226003@nixpkgs.nixlore.dev>
+References: <226003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225881#issuecomment-1510998696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226003#issuecomment-1511018948
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean the binary or the shell wrapper? The binary wrapper should already be a lot more optimized. The shell wrapper could probably be greatly optimized if we didn't check for every entry if the first and final : are there but since we want to deduplicate the entries it will probably stay longish. Maybe we could try to reduce the amount of entries added or symlinkJoin beforehand.
+Hm, this is the old Stil on a release branch, and maybe the change does indeed slightly change the thing LibreOffice cares about? I don't think this is worse than some of the other tests we have edited out, and I wouldn't expect any useful information about this LO+libxml2 version combination to be spontaneously provided by upstream. So commenting this out sounds fine to me. (I never use release branches, so I don't have any idea whether backporting larger LO bumps is sensible)
