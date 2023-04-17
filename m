@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circup: 1.1.4 -> 1.2.1
-Date: Mon, 17 Apr 2023 19:28:02 +0000
-Message-ID: <226695.c1511964612@nixpkgs.nixlore.dev>
-In-Reply-To: <226695@nixpkgs.nixlore.dev>
-References: <226695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-eventgrid: 4.9.1 -> 4.10.0
+Date: Mon, 17 Apr 2023 19:28:42 +0000
+Message-ID: <226590.r1388821299@nixpkgs.nixlore.dev>
+In-Reply-To: <226590@nixpkgs.nixlore.dev>
+References: <226590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226695#issuecomment-1511964612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226590#pullrequestreview-1388821299
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- circup
-- circup.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
