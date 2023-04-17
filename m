@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 12.0.1 -> 12.2.0
-Date: Mon, 17 Apr 2023 03:26:19 +0000
-Message-ID: <226577.patch.342ff8c1f1ee@nixpkgs.nixlore.dev>
-In-Reply-To: <226577@nixpkgs.nixlore.dev>
-References: <226577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards_0_17: 0.17.2 -> 0.17.3
+Date: Mon, 17 Apr 2023 03:28:09 +0000
+Message-ID: <226561.c1510641944@nixpkgs.nixlore.dev>
+In-Reply-To: <226561@nixpkgs.nixlore.dev>
+References: <226561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226577/commits/342ff8c1f1eee9b7add7fd80f2ff1af32778ada1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226561#issuecomment-1510641944
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/armadillo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~darwin x86_64 is having clang issues similar to the crystal: 1.2 -> 1.7 update ones. Clang 11 or clang-wrapper 11 is being used which - I assume - causes the build to fail.~~ or not https://github.com/NixOS/nixpkgs/pull/226932#issuecomment-1513853819 
 
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index bd147fffc99d..9eeb138f634b 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "12.0.1";
-+  version = "12.2.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    sha256 = "sha256-IwpcddqtUtxH4a3Oj1pQ+apOQ1Tg8bsY6oTvoucOIN8=";
-+    sha256 = "sha256-sNzgQil+hlrdM1Ha1394wsdjjWYy9YNXsBXlDty9IYY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+~~draft until it gets solved~~ seems that it has been fixed(?)
