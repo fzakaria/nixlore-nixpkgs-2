@@ -1,36 +1,56 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtpfs: drop explicit overrides for libmad and libid3tag
-Date: Mon, 17 Apr 2023 20:42:14 +0000
-Message-ID: <226710.patch.db457e873a62@nixpkgs.nixlore.dev>
-In-Reply-To: <226710@nixpkgs.nixlore.dev>
-References: <226710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioruuvigateway: 0.0.2 -> 0.1.0
+Date: Mon, 17 Apr 2023 20:45:19 +0000
+Message-ID: <226709.c1512062276@nixpkgs.nixlore.dev>
+In-Reply-To: <226709@nixpkgs.nixlore.dev>
+References: <226709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226710/commits/db457e873a62c1707190a5929824ce5ddb15b942
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226709#issuecomment-1512062276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/mtpfs/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Result of `nixpkgs-review pr 226709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/mtpfs/default.nix b/pkgs/tools/filesystems/mtpfs/default.nix
-index 58c5a8d54a2c..0a6623bfdc4a 100644
---- a/pkgs/tools/filesystems/mtpfs/default.nix
-+++ b/pkgs/tools/filesystems/mtpfs/default.nix
-@@ -7,13 +7,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ fuse libmtp glib libid3tag libmad ];
- 
--  # adding LIBS is a hack, duno why it does not find libid3tag.so by adding buildInputs
--  preConfigure = ''
--    export MAD_CFLAGS=${libmad}/include
--    export MAD_LIBS=${libmad}/lib/libmad.so
--    export LIBS=${libid3tag}/lib/libid3tag.so
--  '';
--
-   src = fetchurl {
-     url = "https://www.adebenham.com/files/mtp/mtpfs-${version}.tar.gz";
-     sha256 = "07acrqb17kpif2xcsqfqh5j4axvsa4rnh6xwnpqab5b9w5ykbbqv";
+  1 package failed to build:
+
+- home-assistant-component-tests.snooz
+
+  34 packages built:
+
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvi_gateway
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioruuvigateway
+- python310Packages.aioruuvigateway.dist
+- python311Packages.aioruuvigateway
+- python311Packages.aioruuvigateway.dist
