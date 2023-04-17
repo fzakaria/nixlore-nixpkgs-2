@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mautrix: 0.19.9 -> 0.19.11
-Date: Mon, 17 Apr 2023 09:00:50 +0000
-Message-ID: <226607.patch.02bb71243f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <226607@nixpkgs.nixlore.dev>
-References: <226607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
+Date: Mon, 17 Apr 2023 09:04:48 +0000
+Message-ID: <226606.rc1168395465@nixpkgs.nixlore.dev>
+In-Reply-To: <226606@nixpkgs.nixlore.dev>
+References: <226606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226607/commits/02bb71243f0dcfdc79c2bb50b4a3606e1ab1cb42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1168395465
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
+> @@ -115,6 +115,14 @@
+>        name = "qtmultimedia-everywhere-src-6.4.3.tar.xz";
+>      };
+>    };
+> +  qtmqtt = {
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index d625527fa945..cf9cb95a4d21 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.19.9";
-+  version = "0.19.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "mautrix";
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GyviaWFPiT0ka0IUFU53DLPT8R8kRhTztvKTG9b7ads=";
-+    hash = "sha256-FomD7FecY/FGPxnhqENeerGejnpBkjQSlMpZKNhUylI=";
-   };
- 
-   propagatedBuildInputs = [
+`# DO NOT EDIT! This file is generated automatically.`
+
+Converted to draft to avoid accidental merging.
