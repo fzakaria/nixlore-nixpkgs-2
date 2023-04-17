@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmad: split headers to "dev" output
-Date: Mon, 17 Apr 2023 22:03:27 +0000
-Message-ID: <226483.r1389006810@nixpkgs.nixlore.dev>
-In-Reply-To: <226483@nixpkgs.nixlore.dev>
-References: <226483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: 2.0-32 -> 2.0-36
+Date: Mon, 17 Apr 2023 22:19:33 +0000
+Message-ID: <226399.c1512161883@nixpkgs.nixlore.dev>
+In-Reply-To: <226399@nixpkgs.nixlore.dev>
+References: <226399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226483#pullrequestreview-1389006810
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226399#issuecomment-1512161883
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built packages from #226722 successfully on nixos x86_64 (& macos 10.15 where applicable)
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+I go ahead with `2.0-XX (experimental)` making this `2.0-34 (experimental)` instead of `2.0 (experimental)`. Cheers.
