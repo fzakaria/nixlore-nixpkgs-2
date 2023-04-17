@@ -1,27 +1,20 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacup: init at 1.1.0
-Date: Mon, 17 Apr 2023 19:00:57 +0000
-Message-ID: <224420.rc1169163413@nixpkgs.nixlore.dev>
-In-Reply-To: <224420.rc1163840970@nixpkgs.nixlore.dev>
-References: <224420@nixpkgs.nixlore.dev> <224420.rc1163840970@nixpkgs.nixlore.dev>
+Subject: Re: [NVIDIA] Missing hardware acceleration libraries (Wayland)?
+Date: Mon, 17 Apr 2023 19:52:14 +0000
+Message-ID: <224332.c1511992495@nixpkgs.nixlore.dev>
+In-Reply-To: <224332@nixpkgs.nixlore.dev>
+References: <224332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224420#discussion_r1169163413
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1511992495
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pacup/default.nix b/pkgs/development/python-modules/pacup/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "pacstall";
-> +    repo = pname;
-> +    rev = version;
-> +    hash = "sha256-Hl/Gq/cZz4RGYKTuyDlrhATAUYEzKEuYIm0JdToN/ZY=";
-> +  };
-> +
-> +  projectDir = src;
+> hardware accelerated OpenGL with VirtIO display driver in QEMU for a Windows VM.
 
-Ok, not necessary anymore
+While looking into creating a minimal nixos qemu setup to test this, I ran into the following section on the arch wiki:
+> For Windows guests, there is very little information on [VirtIO-gpu OpenGL drivers](https://studiopixl.com/2017-08-27/3d-acceleration-using-virtio.html) but there is [a report that Red Hat abandoned work on it](https://lists.freedesktop.org/archives/virglrenderer-devel/2021-January/001897.html)
+
+Verifying that `nvidia_drv_video.so` is working is actually quite easy since it only exposes the relatively small `libva` API. So if `vainfo` succeeds without errors then that driver is working as intended.
