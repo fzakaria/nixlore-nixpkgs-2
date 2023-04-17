@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
-Date: Mon, 17 Apr 2023 09:04:48 +0000
-Message-ID: <226606.rc1168395465@nixpkgs.nixlore.dev>
-In-Reply-To: <226606@nixpkgs.nixlore.dev>
-References: <226606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblc3: split headers to "dev" output
+Date: Mon, 17 Apr 2023 09:10:20 +0000
+Message-ID: <226596.merged.1681722620@nixpkgs.nixlore.dev>
+In-Reply-To: <226596@nixpkgs.nixlore.dev>
+References: <226596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1168395465
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226596
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
-> @@ -115,6 +115,14 @@
->        name = "qtmultimedia-everywhere-src-6.4.3.tar.xz";
->      };
->    };
-> +  qtmqtt = {
-
-`# DO NOT EDIT! This file is generated automatically.`
-
-Converted to draft to avoid accidental merging.
+Merged into staging as 3bdb45c6e19b34202ef319bd823fd6cb84252cb3.
