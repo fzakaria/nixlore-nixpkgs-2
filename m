@@ -1,54 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmad: add some key reverse dependencies to passthru.tests
-Date: Mon, 17 Apr 2023 22:01:56 +0000
-Message-ID: <226722.patch.ce8e0c72d5f8@nixpkgs.nixlore.dev>
-In-Reply-To: <226722@nixpkgs.nixlore.dev>
-References: <226722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pahole: 1.24-unstable-2023-03-02 -> 1.25
+Date: Mon, 17 Apr 2023 22:08:49 +0000
+Message-ID: <226723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226722/commits/ce8e0c72d5f879ea5977e52fb1c8e25185f3953d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226723
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmad/default.nix | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Use released tarball with latest DWARF changes support.
 
-diff --git a/pkgs/development/libraries/libmad/default.nix b/pkgs/development/libraries/libmad/default.nix
-index dd7923486865..65da1d39eca0 100644
---- a/pkgs/development/libraries/libmad/default.nix
-+++ b/pkgs/development/libraries/libmad/default.nix
-@@ -1,4 +1,18 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoconf }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, autoconf
-+
-+# for passthru.tests
-+, audacity
-+, mpd
-+, mpg321
-+, normalize
-+, ocamlPackages
-+, streamripper
-+, vlc
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libmad";
-@@ -53,6 +67,11 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = "autoconf";
- 
-+  passthru.tests = {
-+    inherit audacity mpd mpg321 normalize streamripper vlc;
-+    ocaml-mad = ocamlPackages.mad;
-+  };
-+
-   meta = with lib; {
-     homepage    = "https://sourceforge.net/projects/mad/";
-     description = "A high-quality, fixed-point MPEG audio decoder supporting MPEG-1 and MPEG-2";
+Changes: https://lore.kernel.org/bpf/ZDG4qxirpIfmbiip@kernel.org/T/
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226723
+base-commit: 0af9ca97ee6cd294a41a5174f64f36a1d177295c
