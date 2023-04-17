@@ -1,34 +1,37 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] cloudflare-warp: fix build
-Date: Mon, 17 Apr 2023 20:08:03 +0000
-Message-ID: <226701.patch.a373f76301cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] f2fs-tools: 1.15.0 -> 1.16.0
+Date: Mon, 17 Apr 2023 20:08:04 +0000
+Message-ID: <226701.patch.d8f05d468eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <226701@nixpkgs.nixlore.dev>
 References: <226701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/a373f76301cb87598ffe9bdbd5323a0d82edb572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226701/commits/d8f05d468eb7b0a97cef73b9b6631613cfac13a7
 X-GitHub-Login: Mange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/cloudflare-warp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/f2fs-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
-index d09d889c829a..57cb3e41c6eb 100644
---- a/pkgs/tools/networking/cloudflare-warp/default.nix
-+++ b/pkgs/tools/networking/cloudflare-warp/default.nix
-@@ -26,7 +26,10 @@ stdenv.mkDerivation rec {
-     copyDesktopItems
-   ];
+diff --git a/pkgs/tools/filesystems/f2fs-tools/default.nix b/pkgs/tools/filesystems/f2fs-tools/default.nix
+index f7de571dc099..c2af09857728 100644
+--- a/pkgs/tools/filesystems/f2fs-tools/default.nix
++++ b/pkgs/tools/filesystems/f2fs-tools/default.nix
+@@ -2,12 +2,12 @@
  
--  buildInputs = [ dbus ];
-+  buildInputs = [
-+    dbus
-+    stdenv.cc.cc.lib
-+  ];
+ stdenv.mkDerivation rec {
+   pname = "f2fs-tools";
+-  version = "1.15.0";
++  version = "1.16.0";
  
-   desktopItems = [
-     (makeDesktopItem {
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-RSWvdC6kV0KfyJefK9qyFCWjlezFc7DBOOn+uy7S3Lk=";
++    sha256 = "sha256-zNG1F//+BTBzlEc6qNVixyuCB6PMZD5Kf8pVK0ePYiA=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
