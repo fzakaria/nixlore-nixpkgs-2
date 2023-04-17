@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
-Date: Mon, 17 Apr 2023 06:13:16 +0000
-Message-ID: <220865.rc1168223081@nixpkgs.nixlore.dev>
-In-Reply-To: <220865.patch.9452cde79eaf@nixpkgs.nixlore.dev>
-References: <220865@nixpkgs.nixlore.dev> <220865.patch.9452cde79eaf@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 11:16:13 +0000
+Message-ID: <220865.rc1168536045@nixpkgs.nixlore.dev>
+In-Reply-To: <220865.rc1168223081@nixpkgs.nixlore.dev>
+References: <220865@nixpkgs.nixlore.dev> <220865.rc1168223081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1168223081
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1168536045
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = builtins.fetchurl {
 
-This is very surprising. Why not using `fetchurl` from `nixpkgs`?
+I have no strong feelings
