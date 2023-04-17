@@ -1,74 +1,55 @@
-From: "Mihai Fufezan" <fufexan@protonmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] regreet: init at unstable-2023-02-27
-Date: Mon, 17 Apr 2023 15:51:00 +0000
-Message-ID: <226665.patch.5a304defabba@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] redpanda: 22.3.11 -> 22.3.14
+Date: Mon, 17 Apr 2023 15:51:01 +0000
+Message-ID: <226665.patch.c239adb58ebf@nixpkgs.nixlore.dev>
 In-Reply-To: <226665@nixpkgs.nixlore.dev>
 References: <226665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/5a304defabbaf4a3efd9167321e5bd0c6419d401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226665/commits/c239adb58ebf46d82691dfeda1dff302c3b14580
 X-GitHub-Login: PhilippWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5917a053a75affb24979b3962411e704d15bf9c3)
 ---
- .../display-managers/greetd/regreet.nix       | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/display-managers/greetd/regreet.nix
+ pkgs/servers/redpanda/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/greetd/regreet.nix b/pkgs/applications/display-managers/greetd/regreet.nix
-new file mode 100644
-index 000000000000..e989d9782b1a
---- /dev/null
-+++ b/pkgs/applications/display-managers/greetd/regreet.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, glib
-+, gtk4
-+, pango
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "regreet";
-+  version = "unstable-2023-02-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "rharish101";
-+    repo = "ReGreet";
-+    rev = "2bbabe90f112b4feeb0aea516c265daaec8ccf2a";
-+    hash = "sha256-71ji4x/NUE4qmBuO5PkWTPE1a0uPXqJSwW1Ai1amPJE=";
-+  };
-+
-+  cargoHash = "sha256-rz2eMMhoMtzBXCH6ZJOvGuYLeHSWga+Ebc4+ZO8Kk1g=";
-+
-+  buildFeatures = [ "gtk4_8" ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ glib gtk4 pango ];
-+
-+  meta = with lib; {
-+    description = "Clean and customizable greeter for greetd";
-+    homepage = "https://github.com/rharish101/ReGreet";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ fufexan ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1a630977037..71449a9c5219 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28642,6 +28642,7 @@ with pkgs;
-     dlm = callPackage ../applications/display-managers/greetd/dlm.nix { };
-     greetd = callPackage ../applications/display-managers/greetd { };
-     gtkgreet = callPackage ../applications/display-managers/greetd/gtkgreet.nix { };
-+    regreet = callPackage ../applications/display-managers/greetd/regreet.nix { };
-     tuigreet = callPackage ../applications/display-managers/greetd/tuigreet.nix { };
-     wlgreet = callPackage ../applications/display-managers/greetd/wlgreet.nix { };
+diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
+index e2a265c0f5ef..f7ec56f333c5 100644
+--- a/pkgs/servers/redpanda/default.nix
++++ b/pkgs/servers/redpanda/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchzip }:
+ 
+ let
+-  version = "22.3.11";
++  version = "22.3.14";
+   platform = if stdenv.isLinux then "linux" else "darwin";
+   arch = if stdenv.isAarch64 then "arm" else "amd";
+   sha256s = {
+-    darwin.amd = "sha256-kwAKxFg7BSNInvsQvFqgtpq8EEwSnmDeDyaF5b8L8SQ=";
+-    darwin.arm = "sha256-kH5Ii672SeAIiRcWuAO3oVJVSBWp+r78RmTiR3BaDbg=";
+-    linux.amd = "sha256-EKgkRKBrM4+X2YGoP2LpWRHL+fdHu44LYwCZ+O+c5ZY=";
+-    linux.arm = "sha256-9b4oerRXjUVUYoswJWtnMBJSQDoCKClf673VjDQFUAw=";
++    darwin.amd = "sha256-X2MrYNP1b3MQc2DfrO3gy7tj3kkKzIfMBejzgFSX1cM=";
++    darwin.arm = "sha256-Z1UkfOYm5LFg9N+m33GhL6NGmsWuX46714u74kF0hvc=";
++    linux.amd = "sha256-77yBtLd2U/CRFDlkmblzQUiuS/ru8Fh0fM5VVqhdHuo=";
++    linux.arm = "sha256-BmjgaVgCjeiJ8jf34lJrTHTbelj01siM7/oqwz/O1i0=";
    };
+ in stdenv.mkDerivation rec {
+   pname = "redpanda";
+@@ -25,12 +25,6 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp rpk $out/bin
+ 
+-    ${lib.optionalString stdenv.isLinux ''
+-        patchelf \
+-          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          $out/bin/rpk
+-    ''}
+-
+     runHook postInstall
+   '';
+ 
