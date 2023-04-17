@@ -1,16 +1,15 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
-Date: Mon, 17 Apr 2023 14:26:09 +0000
-Message-ID: <225748.c1511468582@nixpkgs.nixlore.dev>
-In-Reply-To: <225748@nixpkgs.nixlore.dev>
-References: <225748@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.riscv64.linux_6_2
+Date: Mon, 17 Apr 2023 16:29:32 +0000
+Message-ID: <225756.c1511705264@nixpkgs.nixlore.dev>
+In-Reply-To: <225756@nixpkgs.nixlore.dev>
+References: <225756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1511468582
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225756#issuecomment-1511705264
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new `buildFHSEnv` doesn't support aarch64 (#156244 for `vscode-fhs`), so some of my own packages are broken after this PR.
-This seems to come from i686 `ldconfig` being pulled in by default.
+This is fixed in linux_testing with #226623, and I'm hoping to get it into the next stable releases of 6.2 and 6.1.
