@@ -1,20 +1,31 @@
-From: "sebres" <sebres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.fail2ban.bantime-increment: formula vs multipliers
-Date: Mon, 17 Apr 2023 13:38:55 +0000
-Message-ID: <226631.c1511367610@nixpkgs.nixlore.dev>
-In-Reply-To: <226631@nixpkgs.nixlore.dev>
-References: <226631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
+Date: Mon, 17 Apr 2023 13:42:19 +0000
+Message-ID: <226606.rc1168718778@nixpkgs.nixlore.dev>
+In-Reply-To: <226606.patch.190163b95520@nixpkgs.nixlore.dev>
+References: <226606@nixpkgs.nixlore.dev> <226606.patch.190163b95520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226631#issuecomment-1511367610
-X-GitHub-Login: sebres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1168718778
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either `bantime.formula` or `bantime.multipliers` must be specified.
-By default `bantime.formula` is `bantime * (1<<min(bancount,20)) * banfactor`, that also corresponds the multipliers `1, 2, 4, 8, 16 ...` by factor 1.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
+> @@ -0,0 +1,18 @@
+> +{ qtModule
+> +, stdenv
+> +, lib
+> +, fetchurl
+> +, qtbase
+> +, udev
+> +, pkg-config
+> +}:
 
-> And `bantime.formula` is used only when `bantime.increment = false`
-
-No, by disabled `bantime.increment` no ban prolongation would happen at all.
+```suggestion
+{ qtModule
+, fetchurl
+, qtbase
+}:
+```
