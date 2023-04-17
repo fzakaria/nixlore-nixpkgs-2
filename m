@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
-Date: Mon, 17 Apr 2023 14:05:49 +0000
-Message-ID: <220865.rc1168754807@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 16:57:46 +0000
+Message-ID: <220865.rc1169027447@nixpkgs.nixlore.dev>
 In-Reply-To: <220865.rc1168223081@nixpkgs.nixlore.dev>
 References: <220865@nixpkgs.nixlore.dev> <220865.rc1168223081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1168754807
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1169027447
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = builtins.fetchurl {
 
-The CI bot has strong feelings:
-
->  error: access to URI 'https://github.com/ocaml-multicore/ocaml-uring/releases/download/v0.5/uring-0.5.tbz' is forbidden in restricted mode
+Ha. I didn't mean it like that. I _meant_ to make this change immediately, but had to catch folks for lunch and forgot. Updated.
