@@ -1,15 +1,34 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.1.1 -> 4.2.0
-Date: Mon, 17 Apr 2023 12:34:34 +0000
-Message-ID: <226512.merged.1681734874@nixpkgs.nixlore.dev>
-In-Reply-To: <226512@nixpkgs.nixlore.dev>
-References: <226512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Mon, 17 Apr 2023 12:35:25 +0000
+Message-ID: <226218.rc1168621368@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.patch.52016d5cf70b@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.patch.52016d5cf70b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226512
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168621368
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2208d9f7860c4840b357371ad4aed5b2572d3728.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2566,8 +2566,15 @@ with pkgs;
+> [...]
+> +  mlterm = callPackage ../applications/terminal-emulators/mlterm { };
+> +  mlterm-wayland = mlterm.override {
+> +    guiChoices = {
+> +      wayland = true;
+> +    };
+> +    typeEnginesChoices = {
+> +      cairo = true;
+> +    };
+
+Cairo is on by default. You'd want to disable the legacy ones, right?
+
+```suggestion
+    typeEnginesChoices = {
+      xcore = false;
+      xfg = false;
+    };
+```
