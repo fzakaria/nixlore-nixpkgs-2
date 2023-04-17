@@ -1,40 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NoelGisler" <NoelGisler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.invocations: 2.6.0 -> 3.0.1
-Date: Mon, 17 Apr 2023 20:53:22 +0000
-Message-ID: <226713.patch.3e565ed6b0d8@nixpkgs.nixlore.dev>
-In-Reply-To: <226713@nixpkgs.nixlore.dev>
-References: <226713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ran gnome-exntensions's update-extensions.py script after gnome-shell44 update
+Date: Mon, 17 Apr 2023 20:53:39 +0000
+Message-ID: <226714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226713/commits/3e565ed6b0d8901e8a9e5d091460ea1bdf934e83
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226714
+X-GitHub-Login: NoelGisler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyinvoke/invocations/compare/2.6.0...3.0.1
----
- pkgs/development/python-modules/invocations/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
-index fef497739cbf..ec908b22b9b8 100644
---- a/pkgs/development/python-modules/invocations/default.nix
-+++ b/pkgs/development/python-modules/invocations/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "invocations";
--  version = "2.6.0";
-+  version = "3.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "pyinvoke";
-     repo = pname;
-     rev = version;
--    hash = "sha256-eyOJKVRfn7elyEkERl7hvRTNFmq7O9Pr03lBS6xp0wE=";
-+    hash = "sha256-G0sl2DCROxlTnW3lWKeGw4qDmnaeRC4xYf27d6YePjE=";
-   };
- 
-   postPatch = ''
+###### Description of changes
+
+exactly as the title says.
+after the update of gnome43 -> gnome44 i saw a lot of my extensions that are updated were not yet updated in the NixOS repo, so i ran the update script.
+probably updated a lot of extensions.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226714
+base-commit: c1943858c74385bc87a1d1bf23b05f1a279752cf
