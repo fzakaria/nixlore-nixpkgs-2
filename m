@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gst_all_1: 1.20.3 -> 1.22.2
-Date: Mon, 17 Apr 2023 16:00:34 +0000
-Message-ID: <226473.merged.1681747234@nixpkgs.nixlore.dev>
-In-Reply-To: <226473@nixpkgs.nixlore.dev>
-References: <226473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Mon, 17 Apr 2023 16:02:44 +0000
+Message-ID: <226218.rc1168961897@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1168625761@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1168625761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168961897
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d37a344863d93eb623717933cdd75aced2c5c33c.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2566,8 +2566,15 @@ with pkgs;
+> [...]
+>  
+> -  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm {
+> -    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
+> +  mlterm = callPackage ../applications/terminal-emulators/mlterm { };
+> +  mlterm-wayland = mlterm.override {
+> +    guiChoices = {
+> +      wayland = true;
+> +    };
+
+I agree, wayland should be enabled by default, along with all other gui options.
