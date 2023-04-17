@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] module system: Improve error messages around faulty imports
-Date: Mon, 17 Apr 2023 19:12:04 +0000
-Message-ID: <197547.rc1169172976@nixpkgs.nixlore.dev>
+Date: Mon, 17 Apr 2023 19:55:45 +0000
+Message-ID: <197547.rc1169209687@nixpkgs.nixlore.dev>
 In-Reply-To: <197547.rc1165209921@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev> <197547.rc1165209921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1169172976
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547#discussion_r1169209687
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A portion of the configuration tree which is elided from `config`. It contains some values that are mostly internal to the module system implementation.
 
-I don't think `_module` should be internal. As I can see, the main reason it should be prefixed with a `_` is to avoid clashing with users option names. In https://github.com/NixOS/nixpkgs/pull/97023 I even tried enabled rendering of these options in the manual. That entire PR was reverted, but that as a separate change would still be good.
+I've removed the second sentence, as there was no information left.
