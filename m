@@ -1,40 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yosys/plugins/ghdl.nix: fix build
-Date: Mon, 17 Apr 2023 00:55:06 +0000
-Message-ID: <226559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yosys/plugins/ghdl.nix: fix build
+Date: Mon, 17 Apr 2023 00:55:07 +0000
+Message-ID: <226559.patch.9aa3e69c99a9@nixpkgs.nixlore.dev>
+In-Reply-To: <226559@nixpkgs.nixlore.dev>
+References: <226559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226559/commits/9aa3e69c99a99bad659e51ab18a179ca3eefa778
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Since 12cc34ce2dd2f all yosys plugins are expected to have a `plugin` attribute; without it they will not build.  This commit adds one for yosys-ghdl.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since 12cc34ce2dd2f all yosys plugins are expected to have a
+`plugin` attribute; without it they will not build.  This commit
+adds one for yosys-ghdl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226559
-base-commit: 99cef017ef266314118f3f6736697c4a1c4d77b2
+ pkgs/development/compilers/yosys/plugins/ghdl.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/yosys/plugins/ghdl.nix b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+index 718343f5fb8f..2ec17f391a99 100644
+--- a/pkgs/development/compilers/yosys/plugins/ghdl.nix
++++ b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation {
+   pname = "yosys-ghdl";
+   # This is not the latest commit, but it's the latest that builds with current stable ghdl 2.0.0
+   version = "2022.01.11";
++  plugin = "ghdl";
+ 
+   src = fetchFromGitHub {
+     owner  = "ghdl";
