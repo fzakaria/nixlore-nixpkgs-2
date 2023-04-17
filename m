@@ -1,17 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cardinal: Communication error with the JACK server
-Date: Mon, 17 Apr 2023 00:45:50 +0000
-Message-ID: <220890.c1510542814@nixpkgs.nixlore.dev>
-In-Reply-To: <220890@nixpkgs.nixlore.dev>
-References: <220890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
+Date: Mon, 17 Apr 2023 06:13:16 +0000
+Message-ID: <220865.rc1168223081@nixpkgs.nixlore.dev>
+In-Reply-To: <220865.patch.9452cde79eaf@nixpkgs.nixlore.dev>
+References: <220865@nixpkgs.nixlore.dev> <220865.patch.9452cde79eaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220890#issuecomment-1510542814
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#discussion_r1168223081
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I have enabled ``services.pipewire.jack``, that is needed as well.
-The normal cardinal gives me the same error, but the unwrapped version doesn't.
-Have you tried it?
+> diff --git a/pkgs/development/ocaml-modules/uring/default.nix b/pkgs/development/ocaml-modules/uring/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +buildDunePackage rec {
+> +  pname = "uring";
+> +  version = "0.5";
+> +
+> +  minimalOCamlVersion = "4.12";
+> +  duneVersion = "3";
+> +
+> +  src = builtins.fetchurl {
+
+This is very surprising. Why not using `fetchurl` from `nixpkgs`?
