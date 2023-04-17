@@ -1,16 +1,15 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.32.3 -> 1.32.4
-Date: Mon, 17 Apr 2023 18:03:20 +0000
-Message-ID: <226158.c1511846147@nixpkgs.nixlore.dev>
-In-Reply-To: <226158@nixpkgs.nixlore.dev>
-References: <226158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jumpy: 0.6.0 -> 0.6.1
+Date: Mon, 17 Apr 2023 18:03:21 +0000
+Message-ID: <226465.merged.1681754601@nixpkgs.nixlore.dev>
+In-Reply-To: <226465@nixpkgs.nixlore.dev>
+References: <226465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226158#issuecomment-1511846147
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226465
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 build fail
-https://hydra.nixos.org/build/216127367
+Merged into master as 6e7d5578e95a24d78b1fc2bbc87c243c7d4790fb.
