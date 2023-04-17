@@ -1,42 +1,31 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: use electron-24 which is not EOL
-Date: Mon, 17 Apr 2023 05:56:37 +0000
-Message-ID: <226591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: use electron-24 which is not EOL
+Date: Mon, 17 Apr 2023 05:56:38 +0000
+Message-ID: <226591.patch.990899a387fc@nixpkgs.nixlore.dev>
+In-Reply-To: <226591@nixpkgs.nixlore.dev>
+References: <226591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226591/commits/990899a387fc61610859fb58bc51b6832bba8b57
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Obsidian is hard-coded to use electron 21, which is now considered "unsafe" and gives the user an error.
-
-I've upgraded to 24 and quickly started an instance. Seemed to work fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226591
-base-commit: c28ad0ad919b97d92754a9eb2e8a47cab7e6108b
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7cf53d7b3984..e4595577a2bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32683,7 +32683,7 @@ with pkgs;
+   wrapOBS = callPackage ../applications/video/obs-studio/wrapper.nix { };
+ 
+   obsidian = callPackage ../applications/misc/obsidian {
+-    electron = electron_21;
++    electron = electron_24;
+   };
+ 
+   octoprint = callPackage ../applications/misc/octoprint { };
