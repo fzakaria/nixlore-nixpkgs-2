@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyspark: 3.3.2 -> 3.4.0
-Date: Mon, 17 Apr 2023 16:35:38 +0000
-Message-ID: <226674.patch.afa89ff74286@nixpkgs.nixlore.dev>
-In-Reply-To: <226674@nixpkgs.nixlore.dev>
-References: <226674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate, qalculate-gtk, qalculate-qt: 4.6.0 -> 4.6.1
+Date: Mon, 17 Apr 2023 16:36:08 +0000
+Message-ID: <226645.merged.1681749368@nixpkgs.nixlore.dev>
+In-Reply-To: <226645@nixpkgs.nixlore.dev>
+References: <226645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226674/commits/afa89ff7428668a42e921193aa68cb4b3eb9e583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226645
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyspark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-index ca25ce6d7064..91fdc8389664 100644
---- a/pkgs/development/python-modules/pyspark/default.nix
-+++ b/pkgs/development/python-modules/pyspark/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyspark";
--  version = "3.3.2";
-+  version = "3.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Df1dtDAMH2zJwW2NvfuC2IG0sXKYTacTRO3hqdSJPag=";
-+    hash = "sha256-Fnoj4RhUrbN/hgLeb8w6T5b9Xx4yO5u4MyXzhAjFqv0=";
-   };
- 
-   # pypandoc is broken with pandoc2, so we just lose docs.
+Merged into master as 0c57b3ac86dff73252950c352e7ba2de37ca8e80.
