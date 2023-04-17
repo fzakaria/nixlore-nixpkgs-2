@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumpy: 0.6.0 -> 0.6.1
-Date: Mon, 17 Apr 2023 18:03:21 +0000
-Message-ID: <226465.merged.1681754601@nixpkgs.nixlore.dev>
-In-Reply-To: <226465@nixpkgs.nixlore.dev>
-References: <226465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys-symbiflow: 2023.02.08 -> 1.20230425 (and libraries uhdm 1.45->1.57, surelog 1.45->1.57)
+Date: Mon, 17 Apr 2023 18:31:09 +0000
+Message-ID: <226388.c1511881714@nixpkgs.nixlore.dev>
+In-Reply-To: <226388@nixpkgs.nixlore.dev>
+References: <226388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226465
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226388#issuecomment-1511881714
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e7d5578e95a24d78b1fc2bbc87c243c7d4790fb.
+@matthuszagh looks good ?
