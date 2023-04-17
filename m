@@ -1,55 +1,65 @@
-From: "Niols" <niols@niols.fr>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.cohttp-top: init at 5.1.0
-Date: Mon, 17 Apr 2023 15:20:51 +0000
-Message-ID: <226662.patch.d0b92d9cfc71@nixpkgs.nixlore.dev>
-In-Reply-To: <226662@nixpkgs.nixlore.dev>
-References: <226662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgmatic: fix timer wantedBy
+Date: Mon, 17 Apr 2023 15:21:26 +0000
+Message-ID: <226663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226662/commits/d0b92d9cfc71efcace57b5cbd2c030f8ad71c8e0
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226663
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cohttp/top.nix | 16 ++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cohttp/top.nix
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/top.nix b/pkgs/development/ocaml-modules/cohttp/top.nix
-new file mode 100644
-index 000000000000..0a8f54871b1b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/cohttp/top.nix
-@@ -0,0 +1,16 @@
-+{ lib, buildDunePackage, cohttp }:
-+
-+buildDunePackage {
-+  pname = "cohttp-top";
-+  inherit (cohttp) version src;
-+
-+  duneVersion = "3";
-+
-+  propagatedBuildInputs = [ cohttp ];
-+
-+  doCheck = true;
-+
-+  meta = cohttp.meta // {
-+    description = "CoHTTP toplevel pretty printers for HTTP types";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d91cee4fd554..b03e77d20011 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -215,6 +215,8 @@ let
- 
-     cohttp-mirage = callPackage ../development/ocaml-modules/cohttp/mirage.nix { };
- 
-+    cohttp-top = callPackage ../development/ocaml-modules/cohttp/top.nix { };
-+
-     coin =  callPackage ../development/ocaml-modules/coin { };
- 
-     color = callPackage ../development/ocaml-modules/color { };
+Today I just noticed my Borgmatic backup on VPS is not running every day,
+
+Currently, the timer is shipped by upstream https://github.com/borgmatic-collective/borgmatic/blob/1.7.9/sample/systemd/borgmatic.timer
+
+This issue should related to #81138
+
+Without this PR, the timer is still not active after `services.borgmatic.enable = true;`
+
+See `systemctl status borgmatic.timer`
+```
+○ borgmatic.timer - Run borgmatic backup
+     Loaded: loaded (/etc/systemd/system/borgmatic.timer; linked; preset: enabled)
+     Active: inactive (dead)
+    Trigger: n/a
+   Triggers: ● borgmatic.service
+```
+With this PR, the timer is running as expected.
+```
+● borgmatic.timer - Run borgmatic backup
+     Loaded: loaded (/etc/systemd/system/borgmatic.timer; enabled; preset: enabled)
+    Drop-In: /nix/store/si6z7h67yp213h9wmg16f4xwnzrjn76q-system-units/borgmatic.timer.d
+             └─overrides.conf
+     Active: active (waiting) since Mon 2023-04-17 15:01:03 CST; 8h ago
+      Until: Mon 2023-04-17 15:01:03 CST; 8h ago
+    Trigger: Tue 2023-04-18 01:09:39 CST; 1h 52min left
+   Triggers: ● borgmatic.service
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226663
+base-commit: c28ad0ad919b97d92754a9eb2e8a47cab7e6108b
