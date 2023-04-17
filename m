@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpuid: 0.6.2 -> 0.6.3
-Date: Mon, 17 Apr 2023 01:42:20 +0000
-Message-ID: <225509.merged.1681695740@nixpkgs.nixlore.dev>
-In-Reply-To: <225509@nixpkgs.nixlore.dev>
-References: <225509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] truvari: 2.1.1 -> 4.0.0
+Date: Mon, 17 Apr 2023 03:21:39 +0000
+Message-ID: <225098.c1510637779@nixpkgs.nixlore.dev>
+In-Reply-To: <225098@nixpkgs.nixlore.dev>
+References: <225098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225509
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225098#issuecomment-1510637779
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d7bb37335c812e22ad09c852566cbb5dba5827.
+@natsukium Would you like to become a maintainer for truvari?
