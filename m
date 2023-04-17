@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandex-browser: 22.9.1.1110-1 -> 23.3.1.906-1
-Date: Mon, 17 Apr 2023 13:09:19 +0000
-Message-ID: <221047.merged.1681736959@nixpkgs.nixlore.dev>
-In-Reply-To: <221047@nixpkgs.nixlore.dev>
-References: <221047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uring: init at 0.5
+Date: Mon, 17 Apr 2023 14:02:34 +0000
+Message-ID: <220865.c1511414954@nixpkgs.nixlore.dev>
+In-Reply-To: <220865@nixpkgs.nixlore.dev>
+References: <220865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221047
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220865#issuecomment-1511414954
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 064ffc66d44723a1e67a065daaabf85cdac22624.
+@GrahamcOfBorg build  ocamlPackages.uring
