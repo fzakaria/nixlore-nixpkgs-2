@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `frei0r-plugins` build failure on x86_64-linux as of `eafd00c1`
-Date: Mon, 17 Apr 2023 15:37:41 +0000
-Message-ID: <226374.c1511614307@nixpkgs.nixlore.dev>
-In-Reply-To: <226374@nixpkgs.nixlore.dev>
-References: <226374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Mon, 17 Apr 2023 15:41:22 +0000
+Message-ID: <226218.rc1168924573@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1168616868@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1168616868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226374#issuecomment-1511614307
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1168924573
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/cuda-maintainers appears to be `CUDA_TOOLKIT_ROOT_DIR` related
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,11 +1,71 @@
+> [...]
+> +, imagelibChoice ? "gdk-pixbuf" # or mlimgloader depending on your bugs of choice
+> +, gdk-pixbuf
+> +, gtk3
+> +, gtk ? gtk3
+> +# List of gui libraries to use. According to `./configure --help` ran on
+> +# release 3.9.3, options are: (xlib|win32|fb|quartz|console|wayland|sdl2|beos)
+> +, guiChoices ? {
+> +  xlib = true;
+
+This looks great!
