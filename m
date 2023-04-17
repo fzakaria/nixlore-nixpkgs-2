@@ -1,38 +1,48 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] havoc: 0.4.0 -> 0.5.0
-Date: Mon, 17 Apr 2023 07:57:46 +0000
-Message-ID: <226601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] havoc: 0.4.0 -> 0.5.0
+Date: Mon, 17 Apr 2023 07:57:47 +0000
+Message-ID: <226601.patch.d9bfbf6521d3@nixpkgs.nixlore.dev>
+In-Reply-To: <226601@nixpkgs.nixlore.dev>
+References: <226601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226601/commits/d9bfbf6521d364fca32d957ea7b5dcbd3f965879
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226601
-base-commit: 4c3edba85629ec304b5269e4b0ac7f26c433df23
+ pkgs/applications/terminal-emulators/havoc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/havoc/default.nix b/pkgs/applications/terminal-emulators/havoc/default.nix
+index 304bab6499bf..80ede664b5b1 100644
+--- a/pkgs/applications/terminal-emulators/havoc/default.nix
++++ b/pkgs/applications/terminal-emulators/havoc/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "havoc";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ii8";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-zNKDQqkDeNj5fB5EdMVfAs2H4uBgLh6Fp3uSjiJ1VhQ=";
++    hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,7 +42,8 @@ stdenv.mkDerivation rec {
+     description = "A minimal terminal emulator for Wayland";
+     license = with licenses; [ mit publicDomain ];
+     platforms = with platforms; unix;
+-    broken = stdenv.isDarwin; # no wayland support
+     maintainers = with maintainers; [ AndersonTorres ];
++    # fatal error: 'sys/epoll.h' file not found
++    broken = stdenv.isDarwin;
+   };
+ }
