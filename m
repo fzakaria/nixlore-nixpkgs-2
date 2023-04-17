@@ -1,60 +1,43 @@
-From: "Sridhar Ratnakumar" <3998+srid@users.noreply.github.com>
+From: "themaxhero" <themaxhero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jenkins-job-builder: Fix link to documentation, use mkEnableOption
-Date: Mon, 17 Apr 2023 18:02:00 +0000
-Message-ID: <226684.patch.ac4790a84edc@nixpkgs.nixlore.dev>
-In-Reply-To: <226684@nixpkgs.nixlore.dev>
-References: <226684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cypress: 10.10.0 -> 12.9.0
+Date: Mon, 17 Apr 2023 18:08:11 +0000
+Message-ID: <226685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226684/commits/ac4790a84edc4ef5cf8ba3e97f1155190ee3eace
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226685
+X-GitHub-Login: themaxhero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: emilylange <git@emilylange.de>
----
- .../jenkins/job-builder.nix                   | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index 3a1c6c1a371d..d638fd3ee666 100644
---- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-+++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-@@ -9,25 +9,20 @@ let
- in {
-   options = {
-     services.jenkins.jobBuilder = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = lib.mdDoc ''
--          Whether or not to enable the Jenkins Job Builder (JJB) service. It
--          allows defining jobs for Jenkins in a declarative manner.
-+      enable = mkEnableOption (mdDoc ''
-+        the Jenkins Job Builder (JJB) service. It
-+        allows defining jobs for Jenkins in a declarative manner.
- 
--          Jobs managed through the Jenkins WebUI (or by other means) are left
--          unchanged.
-+        Jobs managed through the Jenkins WebUI (or by other means) are left
-+        unchanged.
- 
--          Note that it really is declarative configuration; if you remove a
--          previously defined job, the corresponding job directory will be
--          deleted.
-+        Note that it really is declarative configuration; if you remove a
-+        previously defined job, the corresponding job directory will be
-+        deleted.
- 
--          Please see the Jenkins Job Builder documentation for more info:
--          [
--          http://docs.openstack.org/infra/jenkins-job-builder/](http://docs.openstack.org/infra/jenkins-job-builder/)
--        '';
--      };
-+        Please see the Jenkins Job Builder documentation for more info:
-+        <https://jenkins-job-builder.readthedocs.io/>
-+      '');
- 
-       accessUser = mkOption {
-         default = "admin";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (x86_64) (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (aarch64) (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+**Screenshot:**
+
+![2023-04-17_15-16](https://user-images.githubusercontent.com/4708337/232575118-64735ef4-f918-4504-b264-90150166820c.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226685
+base-commit: 6e7d5578e95a24d78b1fc2bbc87c243c7d4790fb
