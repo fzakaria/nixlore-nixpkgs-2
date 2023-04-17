@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: split headers to "dev" output (and "man" while at it)
-Date: Mon, 17 Apr 2023 07:08:42 +0000
-Message-ID: <226597.patch.5db6008a2d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <226597@nixpkgs.nixlore.dev>
-References: <226597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: fix cross
+Date: Mon, 17 Apr 2023 07:10:38 +0000
+Message-ID: <226558.c1510821043@nixpkgs.nixlore.dev>
+In-Reply-To: <226558@nixpkgs.nixlore.dev>
+References: <226558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226597/commits/5db6008a2d1d00db7596c64e3b6293e5f0bb6281
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226558#issuecomment-1510821043
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 61cd2e0b489b..ec17a2d515a0 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1jijxnvjcsgz5yw4i9fj7ycdnnz90r3l0zicpwinswrw47ac3yy5";
-   };
- 
-+  outputs = [ "out" "man" "dev" ];
-+
-   nativeBuildInputs = [
-     autoreconfHook autoconf-archive pkg-config doxygen perl
-     shadow
+Also, when there are so many maintainers (4 in this case), it'd be nice to wait more then 4 hours for more approvals, and give more time for them to respond.
