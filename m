@@ -1,43 +1,34 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages:azure-mgmt-resource: 22.0.0 -> 23.0.0
-Date: Mon, 17 Apr 2023 16:43:48 +0000
-Message-ID: <226675.patch.35b5ea83e300@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pgadmin4: 6.21 -> 7.0
+Date: Mon, 17 Apr 2023 16:43:49 +0000
+Message-ID: <226675.patch.39dc9a9f2cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <226675@nixpkgs.nixlore.dev>
 References: <226675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226675/commits/35b5ea83e3005cfc58ae9b3e545195608ea276c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226675/commits/39dc9a9f2cdd9473181f2bf000a8f3a033a8cd28
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/releases/tag/azure-mgmt-resource_23.0.0
+Changelog: https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_7_0.html
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/azure-mgmt-resource/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pgadmin/check-system-config-dir.patch     |   14 +-
+ pkgs/tools/admin/pgadmin/default.nix          |   81 +-
+ pkgs/tools/admin/pgadmin/package.json         |   37 +-
+ pkgs/tools/admin/pgadmin/yarn.lock            | 1569 +++++++++--------
+ pkgs/tools/admin/pgadmin/yarn.nix             | 1404 ++++++++-------
+ 5 files changed, 1621 insertions(+), 1484 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-resource/default.nix b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-index fbabb64a0555..81be628ce423 100644
---- a/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-resource";
--  version = "22.0.0";
-+  version = "23.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-/rXZeeGLUvLP0CO0oKM+VKb3bMaiUtyM117OLGMpjpQ=";
-+    hash = "sha256-5hN6vDJE797Mcw/u0FsXVCzNr4c1pmuRQa0KN42HKSI=";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: this patch is 281696 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/admin/pgadmin/check-system-config-dir.patch b/pkgs/tools/admin/pgadmin/check-system-config-dir.patch
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+diff --git a/pkgs/tools/admin/pgadmin/package.json b/pkgs/tools/admin/pgadmin/package.json
+diff --git a/pkgs/tools/admin/pgadmin/yarn.lock b/pkgs/tools/admin/pgadmin/yarn.lock
+diff --git a/pkgs/tools/admin/pgadmin/yarn.nix b/pkgs/tools/admin/pgadmin/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/39dc9a9f2cdd9473181f2bf000a8f3a033a8cd28.patch
