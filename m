@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalker: 2.0.0 -> 2.0.3, add figsoda as a maintainer
-Date: Mon, 17 Apr 2023 14:00:11 +0000
-Message-ID: <226360.merged.1681740011@nixpkgs.nixlore.dev>
-In-Reply-To: <226360@nixpkgs.nixlore.dev>
-References: <226360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn-ui: init at 3.10.14
+Date: Mon, 17 Apr 2023 14:11:09 +0000
+Message-ID: <226518.c1511432560@nixpkgs.nixlore.dev>
+In-Reply-To: <226518@nixpkgs.nixlore.dev>
+References: <226518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226360
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518#issuecomment-1511432560
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 656eb4156d06d818c3f9630b2d6dc0fa7ad339e5.
+I added ivpn, glib (gsettings binary), and openssl to the PATH.
