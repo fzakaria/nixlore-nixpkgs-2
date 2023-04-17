@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] truvari: 2.1.1 -> 4.0.0
-Date: Mon, 17 Apr 2023 09:36:28 +0000
-Message-ID: <225098.r1387652621@nixpkgs.nixlore.dev>
-In-Reply-To: <225098@nixpkgs.nixlore.dev>
-References: <225098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Mon, 17 Apr 2023 09:38:54 +0000
+Message-ID: <225513.c1511020901@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225098#pullrequestreview-1387652621
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1511020901
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, I still don't totally see what you mean by "patched" -- do you mean fixing up dynamic library paths? A precise repro would be helpful.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+I do think that activating your own project is borderline out-of-scope for `juliaWithPackages`. The idea of building a Julia environment with Nix is to provide all the dependencies with Nix up front, so downloading extra artifacts from the Julia package manager is done at your peril. But maybe I'm misunderstanding what you're trying to do.
