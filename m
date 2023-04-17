@@ -1,57 +1,49 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freeswitch python module
-Date: Mon, 17 Apr 2023 05:00:24 +0000
-Message-ID: <226585@nixpkgs.nixlore.dev>
+Subject: nixos/regreet: greeter spans multiple monitors
+Date: Mon, 17 Apr 2023 05:10:08 +0000
+Message-ID: <226586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226585
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226586
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-I would like to be able to use the `mod_python` module with freeswitch for Python support.
+The default behaviour for cage is to "Extend the display across all connected outputs". The greeter therefore spans across all monitors. In multihead setups, this often results in the login prompt being split between two or more monitors. For obvious reasons, that isn't desirable.
 
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. Attempt to build with modules containing `languages.python`.
+1. `programs.regreet.enable = true`
+2. `services.greetd.enable = true`
+3. Have multiple monitors
+4. On greetd start, observe that the greeter spans across all monitors
 
 ### Expected behavior
-
-It should work. Even better, more modules should maybe be supplied with the standard distribution. Or maybe somehow split up into another package or something.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+The greeter appears on one monitor or appears separately on each monitor.
 
 ### Additional context
-
-Trying to  do this myself, so far without success.
-
-Possible configure required the `-with-python3` flag. Not 100% sure yet.
-
-Suspect this might be an issue also: https://github.com/signalwire/freeswitch/issues/1479
-
-Using Python3.9 solves this but then I get other (maybe unrelated?) build issues, such as it trying to execute `/libtool`for some unknown reason.
+`cage -m last` should restrict cage to the last connected device but that results in an otherwise blank screen with the following error:
+```
+Failed to create /var/empty/.cache for shader cache (Operation not permitted)---disabling.
+```
 
 ### Notify maintainers
-
-@misuzu 
+@fufexan @Peter015 
 
 ### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
 
+```console
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.102, NixOS, 22.11 (Raccoon), 22.11.3221.328c9c6f597`
+ - host os: `Linux 6.1.23, NixOS, 23.05 (Stoat), 23.05pre-git`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(brian): `""`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(lord-valen): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/226585
+GitHub: https://github.com/NixOS/nixpkgs/issues/226586
