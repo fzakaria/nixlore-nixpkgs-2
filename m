@@ -1,15 +1,27 @@
-From: "Alexis211" <Alexis211@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
-Date: Mon, 17 Apr 2023 10:38:11 +0000
-Message-ID: <223749.c1511103551@nixpkgs.nixlore.dev>
-In-Reply-To: <223749@nixpkgs.nixlore.dev>
-References: <223749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] jetbrains: add plugin support
+Date: Mon, 17 Apr 2023 12:28:08 +0000
+Message-ID: <223593.rc1168609659@nixpkgs.nixlore.dev>
+In-Reply-To: <223593.rc1167991408@nixpkgs.nixlore.dev>
+References: <223593@nixpkgs.nixlore.dev> <223593.rc1167991408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749#issuecomment-1511103551
-X-GitHub-Login: Alexis211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#discussion_r1168609659
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius Done !
+> diff --git a/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix b/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    # Python community edition
+> +    nativeBuildInputs = [ autoPatchelfHook ];
+> +    buildInputs = [ stdenv.cc.cc.lib ];
+> +  };
+> +  "8182" = {
+> +    # Rust
+> +    nativeBuildInputs = [ autoPatchelfHook ];
+> +    commands = ''
+
+yes, youre absolutely right, ill fix this straight away
