@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdkafka: 2.0.2 -> 2.1.1
-Date: Mon, 17 Apr 2023 18:44:23 +0000
-Message-ID: <226688.patch.868143d320da@nixpkgs.nixlore.dev>
-In-Reply-To: <226688@nixpkgs.nixlore.dev>
-References: <226688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtmqtt: init mdule at 6.5.0
+Date: Mon, 17 Apr 2023 18:45:51 +0000
+Message-ID: <226606.rc1169142519@nixpkgs.nixlore.dev>
+In-Reply-To: <226606.rc1168395465@nixpkgs.nixlore.dev>
+References: <226606@nixpkgs.nixlore.dev> <226606.rc1168395465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226688/commits/868143d320da4a3be2e68e17e1727c04af32230a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226606#discussion_r1169142519
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rdkafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
+> @@ -115,6 +115,14 @@
+>        name = "qtmultimedia-everywhere-src-6.4.3.tar.xz";
+>      };
+>    };
+> +  qtmqtt = {
 
-diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
-index 5bacc5784355..c1517084374a 100644
---- a/pkgs/development/libraries/rdkafka/default.nix
-+++ b/pkgs/development/libraries/rdkafka/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rdkafka";
--  version = "2.0.2";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "edenhill";
-     repo = "librdkafka";
-     rev = "v${version}";
--    sha256 = "sha256-iEW+n1PSnDoCzQCVfl4T1nchc0kL2q/M3jKNYW2f9/8=";
-+    sha256 = "sha256-MwPRnD/S8o1gG6RWq2tKxqdpGum4FB5K8bHPAvlKW10=";
-   };
- 
-   nativeBuildInputs = [ pkg-config python3 which ];
+You are right. The build of this package should fail. I thought that there is no package using this one yet, and thus, nothing will be built against it, but you are correct that the build of this package should fail if built on a newer version of Qt.
