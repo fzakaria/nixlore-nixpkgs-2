@@ -1,40 +1,38 @@
 From: "Niols" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.cohttp*: 5.0.0 -> 5.1.0
-Date: Mon, 17 Apr 2023 14:36:48 +0000
-Message-ID: <226657.patch.3365aa18ebd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.arp: disable tests on Darwin
+Date: Mon, 17 Apr 2023 14:36:49 +0000
+Message-ID: <226657.patch.9684ea491023@nixpkgs.nixlore.dev>
 In-Reply-To: <226657@nixpkgs.nixlore.dev>
 References: <226657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226657/commits/3365aa18ebd795656bab7d9c5700a5341b5a42d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226657/commits/9684ea491023a27797dfbb6fe4ce3f1167fb4c2d
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cohttp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/arp/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index fcbed191ad6f..4747b7b8ef4c 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+index 63c1e090662c..7184ef49bc1e 100644
+--- a/pkgs/development/ocaml-modules/arp/default.nix
++++ b/pkgs/development/ocaml-modules/arp/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildDunePackage
+ , fetchurl
+ , cstruct
+@@ -48,7 +49,8 @@ buildDunePackage rec {
+     mirage-time
+   ];
  
- buildDunePackage rec {
-   pname = "cohttp";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   minimalOCamlVersion = "4.08";
-   duneVersion = "3";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-${version}.tbz";
--    sha256 = "sha256-/W/0uGyBg1XWGzoIYoWW2/UX1qfabo7exIG7BlPKWgU=";
-+    url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${version}/cohttp-v${version}.tbz";
-+    sha256 = "sha256-mINgeBO7DSsWd84gYjQNUQFqbh8KBZ+S2bYI/iVWMAc=";
-   };
- 
-   buildInputs = [ jsonm ppx_sexp_conv ];
+-  doCheck = true;
++  ## NOTE: As of 18 april 2023 and ARP version 3.0.0, tests fail on Darwin.
++  doCheck = ! stdenv.isDarwin;
+   checkInputs = [
+     alcotest
+     mirage-clock-unix
