@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-emoji-linux: init at 2.22.8.79-1
-Date: Tue, 18 Apr 2023 11:22:28 +0000
-Message-ID: <226690.c1512905954@nixpkgs.nixlore.dev>
-In-Reply-To: <226690@nixpkgs.nixlore.dev>
-References: <226690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: use electron-24 which is not EOL
+Date: Tue, 18 Apr 2023 11:24:34 +0000
+Message-ID: <226591.r1389885503@nixpkgs.nixlore.dev>
+In-Reply-To: <226591@nixpkgs.nixlore.dev>
+References: <226591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226690#issuecomment-1512905954
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226591#pullrequestreview-1389885503
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
