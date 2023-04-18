@@ -1,27 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: don't inherit build hooks when building go-modules
-Date: Mon, 17 Apr 2023 21:57:12 +0000
-Message-ID: <225349.rc1169303154@nixpkgs.nixlore.dev>
-In-Reply-To: <225349.rc1164633481@nixpkgs.nixlore.dev>
-References: <225349@nixpkgs.nixlore.dev> <225349.rc1164633481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
+Date: Tue, 18 Apr 2023 00:39:11 +0000
+Message-ID: <225513.c1512280069@nixpkgs.nixlore.dev>
+In-Reply-To: <225513@nixpkgs.nixlore.dev>
+References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225349#discussion_r1169303154
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1512280069
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -83,12 +83,16 @@ let
-> [...]
-> +    # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
-> +    # out in the wild. In anycase, it's documented in:
-> +    # doc/languages-frameworks/go.section.md
->      prePatch = args.prePatch or "";
->      patches = args.patches or [];
->      patchFlags = args.patchFlags or [];
->      postPatch = args.postPatch or "";
->      preBuild = args.preBuild or "";
+> Sorry for spamming this thread
 
-Friendly ping @SuperSandro2000 .
+Not at all, your feedback has been super helpful, please keep it coming if you have more!
+
+If you want to provide an example using `buildFHSUserEnv`, maybe we can provide it in Nixpkgs for people who want to use the same workflow?
+
+The `LOAD_PATH` thing sounds great. I just tried it and it didn't help with the precompiling issues I've been seeing--I'll have to keep playing with it a bit.
