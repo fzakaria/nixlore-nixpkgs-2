@@ -1,27 +1,23 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Tue, 18 Apr 2023 00:37:35 +0000
-Message-ID: <212795.rc1169379764@nixpkgs.nixlore.dev>
-In-Reply-To: <212795.rc1166995508@nixpkgs.nixlore.dev>
-References: <212795@nixpkgs.nixlore.dev> <212795.rc1166995508@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 01:51:48 +0000
+Message-ID: <212795.r1389154179@nixpkgs.nixlore.dev>
+In-Reply-To: <212795@nixpkgs.nixlore.dev>
+References: <212795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#discussion_r1169379764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#pullrequestreview-1389154179
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -160,6 +160,20 @@ in {
-> [...]
-> +        propagatedBuildInputs = [ setuptools-rust ];
-> +        substitutions = {
-> +          pyLibDir = "${python}/lib/${python.libPrefix}";
-> +          cargoBuildTarget = rust.toRustTargetSpec stdenv.hostPlatform;
-> +          cargoLinkerVar = lib.toUpper (
-> +              builtins.replaceStrings ["-"] ["_"] (
-> +                rust.toRustTarget stdenv.hostPlatform));
-> +          targetLinker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+Approved.
 
-It appears that you have applied this suggestion.
+Built `python3Packages.cryptography` on:
+- [x] `aarch64-linux` (cross from `x86_64-linux`)
+- [x] `mips64el-linux-gnuabi64` (cross from `x86_64-linux`)
+- [x] `powerpc64le-linux`
+- [x] `x86_64-linux`
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
