@@ -1,17 +1,46 @@
-From: "tmcl" <tmcl@users.noreply.github.com>
+From: "baduhai" <baduhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages fourmolu 0.10.0.0 -> 0.10.1.0
-Date: Tue, 18 Apr 2023 12:49:13 +0000
-Message-ID: <226836.c1513064100@nixpkgs.nixlore.dev>
-In-Reply-To: <226836@nixpkgs.nixlore.dev>
-References: <226836@nixpkgs.nixlore.dev>
+Subject: Rootless podman unable to find OCI runtime
+Date: Tue, 18 Apr 2023 12:49:32 +0000
+Message-ID: <226849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226836#issuecomment-1513064100
-X-GitHub-Login: tmcl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226849
+X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cdepillabout. I have rebased it but I hope I haven't accidentally pinged the wrong people by doing it.
+### Describe the bug
+Recently switched from docker to podman, and while it runs just fine as root, I can't run rootlessly.
 
-I can confirm that haskell.packages.ghc944.haskell-language-server and  haskell.packages.ghc92.haskell-language-server successfully built with this change before I rebased. But post rebase I'm getting a spurious error 'error: Check if 'bad bounds' was resolved in lucid 2.11.20230408 and update or remove this' and a requirement to rebuild GHC, I don't know if there's any cache available?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `virtualisation.podman.enable = true`
+2. `podman info`
+3. `Error: default OCI runtime "crun" not found: invalid argument`
+
+### Expected behavior
+It should work.
+
+### Additional context
+The wiki doesn't seem to have any special instructions on running podman rootlessly, apart from when using it inside a nix shell. Even then, it doesn't refer to an OCI runtime anywhere. I've also had a look at the podman module, and I didn't find any reference to OCI runtimes.
+
+### Notify maintainers
+
+@adisbladis @saschagrunert @vdemeester @zowoq
+
+### Metadata
+```console
+ > nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.11-xanmod1, NixOS, 23.05 (Stoat), 23.05.20230416.f294325`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(user): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/s4p87579bdd76ig36jlywil0i8nc0qbd-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226849
