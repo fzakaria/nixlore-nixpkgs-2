@@ -1,27 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umlet: 15.0.0 -> 15.1.0
-Date: Tue, 18 Apr 2023 15:44:46 +0000
-Message-ID: <225177.rc1170233967@nixpkgs.nixlore.dev>
-In-Reply-To: <225177.rc1160902597@nixpkgs.nixlore.dev>
-References: <225177@nixpkgs.nixlore.dev> <225177.rc1160902597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infisical: init at 0.3.7
+Date: Tue, 18 Apr 2023 16:00:02 +0000
+Message-ID: <225258.rc1170259671@nixpkgs.nixlore.dev>
+In-Reply-To: <225258.rc1161180784@nixpkgs.nixlore.dev>
+References: <225258@nixpkgs.nixlore.dev> <225258.rc1161180784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225177#discussion_r1170233967
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225258#discussion_r1170259671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/umlet/default.nix b/pkgs/tools/misc/umlet/default.nix
-> @@ -1,16 +1,16 @@
+> diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
->    src = fetchurl {
-> -    url = "https://www.umlet.com/umlet_${major}_${minor}/umlet-standalone-${version}.zip";
-> -    sha256 = "sha256-gdvhqYGyrFuQhhrkF26wXb3TQLRCLm59/uSxTPmHdAE=";
-> +    # NOTE: The download URL breaks consistency - sometimes w/ patch versions
-> +    # and sometimes w/o. Furthermore, for 15.1.0 they moved everything to the
-> +    # new /download subfolder.
-> +    # As releases are very rarely, just modify it by hand..
-> +    url = "https://www.umlet.com/download/umlet_15_1/umlet-standalone-15.1.zip";
+> +        securely sync secrets and configs across your team, devices, and infrastructure
+> +      '';
+> +      mainProgram = "infisical";
+> +      homepage = "https://infisical.com/";
+> +      downloadPage = "https://github.com/Infisical/infisical/releases/";
+> +      license = licenses.mit;
+> +      maintainers = [ maintainers.ivanmoreau ];
+> +      platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
 
-That might be a good idea. However, for the moment I would just let it be and proceed with this if this happens again.
+hmm, yeah, you're right
