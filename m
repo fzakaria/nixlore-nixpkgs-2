@@ -1,38 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd.services.prlshprint: fix type
-Date: Tue, 18 Apr 2023 15:56:14 +0000
-Message-ID: <226882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd.services.prlshprint: fix type
+Date: Tue, 18 Apr 2023 15:56:15 +0000
+Message-ID: <226882.patch.8eb15c53208c@nixpkgs.nixlore.dev>
+In-Reply-To: <226882@nixpkgs.nixlore.dev>
+References: <226882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226882/commits/8eb15c53208cf0e1010c570d21148cfaeceaa111
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226882
-base-commit: 25f40b0ab48e1bedfed26d66e67f12285d6cc9d5
+ nixos/modules/virtualisation/parallels-guest.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+index 07a61bf208db..dba8ce02b724 100644
+--- a/nixos/modules/virtualisation/parallels-guest.nix
++++ b/nixos/modules/virtualisation/parallels-guest.nix
+@@ -87,7 +87,6 @@ in
+       bindsTo = [ "cups.service" ];
+       path = [ prl-tools ];
+       serviceConfig = {
+-        Type = "forking";
+         ExecStart = "${prl-tools}/bin/prlshprint";
+         WorkingDirectory = "${prl-tools}/bin";
+       };
