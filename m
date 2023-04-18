@@ -1,99 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Drakonis" <Drakonis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqmi: widen cross support using emulation
-Date: Tue, 18 Apr 2023 20:08:08 +0000
-Message-ID: <226922.patch.7cb210ff6b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <226922@nixpkgs.nixlore.dev>
-References: <226922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: add `enableAgentMode` option
+Date: Tue, 18 Apr 2023 20:10:13 +0000
+Message-ID: <226923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226922/commits/7cb210ff6b3a0031f5a2a5a121a08aae32aabcb7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226923
+X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With emulation, we can now do gobject-introspection for a wide range
-of cross targets (but not all), so we can enable the corresponding
-options in those cases.  The man pages still can't be cross-compiled,
-because they use help2man and Meson doesn't know how to inject the
-emulator[1].
+###### Description of changes
+Add `enableAgentMode` option to prometheus service.
 
-[1]: https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/issues/75
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libqmi/default.nix | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 1a314563d4b8..e2c7fcea1953 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -12,10 +12,14 @@
- , help2man
- , glib
- , python3
-+, mesonEmulatorHook
- , libgudev
- , bash-completion
- , libmbim
- , libqrtr-glib
-+, buildPackages
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
-+, withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform
- }:
- 
- stdenv.mkDerivation rec {
-@@ -23,7 +27,7 @@ stdenv.mkDerivation rec {
-   version = "1.32.2";
- 
-   outputs = [ "out" "dev" ]
--    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
-+    ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-@@ -46,31 +50,38 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    gobject-introspection
-     python3
--  ] ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-+  ] ++ lib.optionals withMan [
-+    help2man
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-     gtk-doc
-     docbook-xsl-nons
-     docbook_xml_dtd_43
--    help2man
-+  ] ++ lib.optionals (withIntrospection && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ];
- 
-   buildInputs = [
--    libgudev
-     bash-completion
-     libmbim
-+  ] ++ lib.optionals withIntrospection [
-+    libgudev
-   ];
- 
-   propagatedBuildInputs = [
-     glib
-+  ] ++ lib.optionals withIntrospection [
-     libqrtr-glib
-   ];
- 
-   mesonFlags = [
-     "-Dudevdir=${placeholder "out"}/lib/udev"
--    (lib.mesonBool "gtk_doc" (stdenv.buildPlatform == stdenv.hostPlatform))
--    (lib.mesonBool "introspection" (stdenv.buildPlatform == stdenv.hostPlatform))
--    (lib.mesonBool "man" (stdenv.buildPlatform == stdenv.hostPlatform))
-+    (lib.mesonBool "gtk_doc" withIntrospection)
-+    (lib.mesonBool "introspection" withIntrospection)
-+    (lib.mesonBool "man" withMan)
-+    (lib.mesonBool "qrtr" withIntrospection)
-+    (lib.mesonBool "udev" withIntrospection)
-   ];
- 
-   doCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/226923
+base-commit: 6830a5136f2f19671ab4a1932bcf1bca5928c96e
