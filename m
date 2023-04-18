@@ -1,24 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix libgcc_s.so.1 -> not found
-Date: Tue, 18 Apr 2023 17:18:47 +0000
-Message-ID: <226489.rc1170352974@nixpkgs.nixlore.dev>
-In-Reply-To: <226489.rc1169441018@nixpkgs.nixlore.dev>
-References: <226489@nixpkgs.nixlore.dev> <226489.rc1169441018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix proxy connection & preferences
+Date: Tue, 18 Apr 2023 17:25:50 +0000
+Message-ID: <226177.c1513545601@nixpkgs.nixlore.dev>
+In-Reply-To: <226177@nixpkgs.nixlore.dev>
+References: <226177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226489#discussion_r1170352974
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226177#issuecomment-1513545601
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
-> @@ -6,7 +6,9 @@ deployAndroidPackage {
->    nativeBuildInputs = [ makeWrapper ]
->      ++ lib.optionals (os == "linux") [ autoPatchelfHook ];
->    buildInputs = lib.optional (os == "linux") (
-> -      (with pkgs; [ glibc freetype fontconfig fontconfig.lib])
-> +      (with pkgs; [ glibc freetype fontconfig fontconfig.lib
-> +        stdenv.cc.cc.libgcc # fix for https://github.com/NixOS/nixpkgs/issues/226357
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-squashed and applied suggestion
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2096
