@@ -1,29 +1,15 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Tue, 18 Apr 2023 15:52:51 +0000
-Message-ID: <216230.rc1170247190@nixpkgs.nixlore.dev>
-In-Reply-To: <216230.rc1167969298@nixpkgs.nixlore.dev>
-References: <216230@nixpkgs.nixlore.dev> <216230.rc1167969298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nftables: add checkRuleset option
+Date: Tue, 18 Apr 2023 15:58:47 +0000
+Message-ID: <216531.c1513419420@nixpkgs.nixlore.dev>
+In-Reply-To: <216531@nixpkgs.nixlore.dev>
+References: <216531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1170247190
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216531#issuecomment-1513419420
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +                  source      = "${pkgs.writeText template config.content}"
-> +                  ${optionalString (config.command != null)
-> +                  "command     = \"${config.command}\""}
-> +                  destination = "${config.destination}"
-> +                  perms       = "${config.perms}"
-> +                }
-> +              '')
-> +              templates);
-
-You're totally right ! It would be way better. 
-I begun to work on it but again I'm not yet good enough with Nix language part so I don't really see how I could implement the mkTemplates part using Nix syntax. 
-Do you have any example that could help me solve that part ?
+unfortunately this breaks configs that use `iif` and `oif` for non-`lo` interfaces. substituting to [io]ifname fixes that (eg `sed -Ee 's/([[:space:]])?([io]if)([[:space:]])/\1\2name\3/g' -i ruleset.conf`). @mweinelt has said that [io]if shouldn't be used in general and [io]ifname should be preferred (and we agree with that), but there are legitimate uses for them. not sure how to make this less of a pain for other users of these matchers without confusing everyone else :thinking:
