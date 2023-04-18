@@ -1,109 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: migrate to pcre2 on 1.8
-Date: Tue, 18 Apr 2023 21:34:20 +0000
-Message-ID: <226932.patch.995ace105bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <226932@nixpkgs.nixlore.dev>
-References: <226932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inspec: init at 5.21.29
+Date: Tue, 18 Apr 2023 21:41:04 +0000
+Message-ID: <226933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226932/commits/995ace105bdd80f650693bd34d1f74614cf15764
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226933
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/crystal/build-package.nix       |  4 ++-
- .../development/compilers/crystal/default.nix | 29 +++++++++----------
- 2 files changed, 16 insertions(+), 17 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
-index ee0646c25d18..4ba34f6b8a2d 100644
---- a/pkgs/development/compilers/crystal/build-package.nix
-+++ b/pkgs/development/compilers/crystal/build-package.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , crystal
-+, pcre2
- , shards
- , git
- , pkg-config
-@@ -90,7 +91,8 @@ stdenv.mkDerivation (mkDerivationArgs // {
- 
-   inherit enableParallelBuilding;
-   strictDeps = true;
--  buildInputs = args.buildInputs or [ ] ++ [ crystal ];
-+  buildInputs = args.buildInputs or [ ] ++ [ crystal ]
-+    ++ lib.optional (lib.versionAtLeast crystal.version "1.8") pcre2;
- 
-   nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
-     crystal
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index e51e1e27dd37..d35869b4a78a 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -72,18 +72,6 @@ let
-       meta.platforms = lib.attrNames sha256s;
-     };
- 
--  commonBuildInputs = extraBuildInputs: [
--    boehmgc
--    pcre
--    pcre2
--    libevent
--    libyaml
--    zlib
--    libxml2
--    openssl
--  ] ++ extraBuildInputs
--  ++ lib.optionals stdenv.isDarwin [ libiconv ];
--
-   generic = (
-     { version
-     , sha256
-@@ -92,7 +80,7 @@ let
-     , extraBuildInputs ? [ ]
-     , buildFlags ? [ "all" "docs" "release=1"]
-     }:
--    lib.fix (compiler: stdenv.mkDerivation {
-+    lib.fix (compiler: stdenv.mkDerivation (finalAttrs: {
-       pname = "crystal";
-       inherit buildFlags doCheck version;
- 
-@@ -172,7 +160,16 @@ let
- 
-       strictDeps = true;
-       nativeBuildInputs = [ binary makeWrapper which pkg-config llvmPackages.llvm ];
--      buildInputs = commonBuildInputs extraBuildInputs;
-+      buildInputs = [
-+        boehmgc
-+        (if lib.versionAtLeast version "1.8" then pcre2 else pcre)
-+        libevent
-+        libyaml
-+        zlib
-+        libxml2
-+        openssl
-+      ] ++ extraBuildInputs
-+      ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
-       makeFlags = [
-         "CRYSTAL_CONFIG_VERSION=${version}"
-@@ -202,7 +199,7 @@ let
-           --suffix PATH : ${lib.makeBinPath [ pkg-config llvmPackages.clang which ]} \
-           --suffix CRYSTAL_PATH : lib:$lib/crystal \
-           --suffix CRYSTAL_LIBRARY_PATH : ${
--            lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
-+            lib.makeLibraryPath finalAttrs.buildInputs
-           }
-         install -dm755 $lib/crystal
-         cp -r src/* $lib/crystal/
-@@ -248,7 +245,7 @@ let
-         license = licenses.asl20;
-         maintainers = with maintainers; [ david50407 manveru peterhoeg ];
-       };
--    })
-+    }))
-   );
- 
- in
+Inspec is an open-source testing framework for infrastructure with a human- and machine-readable language for specifying compliance, security and policy requirements. This will close #226768.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226933
+base-commit: 8b2e73ad80b4e643e302507ce6b05cf0f88e2c11
