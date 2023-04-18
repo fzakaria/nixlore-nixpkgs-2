@@ -1,15 +1,19 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot-builder only ignores OSError "invalid argument"
-Date: Sun, 16 Apr 2023 20:17:28 +0000
-Message-ID: <206445.merged.1681676248@nixpkgs.nixlore.dev>
-In-Reply-To: <206445@nixpkgs.nixlore.dev>
-References: <206445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
+Date: Tue, 18 Apr 2023 09:20:41 +0000
+Message-ID: <206179.r1389676193@nixpkgs.nixlore.dev>
+In-Reply-To: <206179@nixpkgs.nixlore.dev>
+References: <206179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206445
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#pullrequestreview-1389676193
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff24a05847080bf4edbbebae6c04eb5da4bb97d1.
+Approved.
+
+Looks great!
+
+Reviewed-by: FlorianFranzen <FlorianFranzen@users.noreply.github.com>
