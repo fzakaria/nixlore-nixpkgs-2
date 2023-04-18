@@ -1,21 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: pass nixpkgs-revision instead of nixpkgs
-Date: Tue, 18 Apr 2023 10:55:44 +0000
-Message-ID: <226061.r1389840887@nixpkgs.nixlore.dev>
-In-Reply-To: <226061@nixpkgs.nixlore.dev>
-References: <226061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_15: fix build!=(host==target) cross compilation
+Date: Tue, 18 Apr 2023 10:57:54 +0000
+Message-ID: <226551.c1512874158@nixpkgs.nixlore.dev>
+In-Reply-To: <226551@nixpkgs.nixlore.dev>
+References: <226551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226061#pullrequestreview-1389840887
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226551#issuecomment-1512874158
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-That's probably the right thing to do, but I don't feel qualified to call that shot alone.
-
-@pennae @roberth 👍 👎 ?
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+@OfBorg build pkgsCross.powernv.clang
