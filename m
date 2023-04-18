@@ -1,35 +1,40 @@
-From: "Robert Kovacsics" <robert.kovacsics@cambridgeconsultants.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] saleae-logic-2: 2.4.6 -> 2.4.7
-Date: Tue, 18 Apr 2023 18:59:38 +0000
-Message-ID: <226905.patch.0fc68550d179@nixpkgs.nixlore.dev>
-In-Reply-To: <226905@nixpkgs.nixlore.dev>
-References: <226905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ameba: fix build with Crystal 1.8
+Date: Tue, 18 Apr 2023 19:01:29 +0000
+Message-ID: <226906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226905/commits/0fc68550d179aa57b06c3c83279b6469ba9fc93f
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226906
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-index 6ffa74182fed..565027f718cd 100644
---- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
-+++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, makeDesktopItem, appimageTools }:
- let
-   name = "saleae-logic-2";
--  version = "2.4.6";
-+  version = "2.4.7";
-   src = fetchurl {
-     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
--    hash = "sha256-FYLjg4lzr8M22r4yoKfMIAx2HKGi2fcD28AaV1ChkLk=";
-+    hash = "sha256-dMt8XWLatLNothU9oTJqYrBGNZZs0L5dXRMKP9ZeM6E=";
-   };
-   desktopItem = makeDesktopItem {
-     inherit name;
+To be merged before #226371.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226906
+base-commit: 5d03b8ab84d3b664f6e9ec75a6b783e6b39d7d3b
