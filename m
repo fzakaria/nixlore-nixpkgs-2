@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.mcstatus: 10.0.2 -> 10.0.3
-Date: Tue, 18 Apr 2023 06:50:28 +0000
-Message-ID: <226804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.mcstatus: 10.0.2 -> 10.0.3
+Date: Tue, 18 Apr 2023 06:50:29 +0000
+Message-ID: <226804.patch.e9dadae2c648@nixpkgs.nixlore.dev>
+In-Reply-To: <226804@nixpkgs.nixlore.dev>
+References: <226804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226804/commits/e9dadae2c6487e02cf791348dad522cd65df0b33
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/py-mine/mcstatus/compare/refs/tags/v10.0.2...v10.0.3
 
 Changelog: https://github.com/py-mine/mcstatus/releases/tag/v10.0.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226804
-base-commit: c2902c0f032c6b2123d09731f6406540ccc64475
+ pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index bbd364267549..9b9eef88eae1 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mcstatus";
+-  version = "10.0.2";
++  version = "10.0.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "py-mine";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8RdJarRoBOkHZfFAKnDgqu8dANQLwKAoY2g8SwbuDeE=";
++    hash = "sha256-LHcLqP9IGqi0YmjgFoTwojyS+IZmBOBujYWMPuqNc6w=";
+   };
+ 
+   nativeBuildInputs = [
