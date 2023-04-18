@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 7.0.10 -> 7.0.11
-Date: Tue, 18 Apr 2023 12:39:21 +0000
-Message-ID: <226718.merged.1681821561@nixpkgs.nixlore.dev>
-In-Reply-To: <226718@nixpkgs.nixlore.dev>
-References: <226718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] redis: 7.0.10 -> 7.0.11
+Date: Tue, 18 Apr 2023 12:40:00 +0000
+Message-ID: <226848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226718
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226848
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1943858c74385bc87a1d1bf23b05f1a279752cf.
+Bot-based backport to `release-22.11`, triggered by a label in #226718.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226848
+base-commit: 79c9211f73e06879bf2c03b5568005cff8a0d93b
