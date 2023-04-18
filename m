@@ -1,38 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: migrate to pcre2 on 1.8
-Date: Tue, 18 Apr 2023 23:26:02 +0000
-Message-ID: <226932.c1513907020@nixpkgs.nixlore.dev>
-In-Reply-To: <226932@nixpkgs.nixlore.dev>
-References: <226932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plausible: add package option
+Date: Tue, 18 Apr 2023 23:26:23 +0000
+Message-ID: <226689.merged.1681860383@nixpkgs.nixlore.dev>
+In-Reply-To: <226689@nixpkgs.nixlore.dev>
+References: <226689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226932#issuecomment-1513907020
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226689
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226932` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built:
-
-- ameba
-- amqpcat
-- crystal (crystal_1_8)
-- crystal.bin (crystal_1_8.bin)
-- crystal.lib (crystal_1_8.lib)
-- crystal2nix
-- crystal_1_2
-- crystal_1_2.bin
-- crystal_1_2.lib
-- crystal_1_7
-- crystal_1_7.bin
-- crystal_1_7.lib
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- oq
-- scry
-- shards (shards_0_17)
-- thicket
+Merged into master as 349ec9c3766f781ca8edfb923861445fc15bcf6b.
