@@ -1,17 +1,27 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2023.1.2 -> 2023.2.4
-Date: Tue, 18 Apr 2023 18:19:09 +0000
-Message-ID: <223260.c1513609771@nixpkgs.nixlore.dev>
-In-Reply-To: <223260@nixpkgs.nixlore.dev>
-References: <223260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-driver: init at 1.30.1
+Date: Tue, 18 Apr 2023 20:58:31 +0000
+Message-ID: <223382.rc1170563529@nixpkgs.nixlore.dev>
+In-Reply-To: <223382.rc1169167655@nixpkgs.nixlore.dev>
+References: <223382@nixpkgs.nixlore.dev> <223382.rc1169167655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223260#issuecomment-1513609771
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223382#discussion_r1170563529
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenGL issues might be explaining crashes of the browser but the Java errors seems to happen no matter if I use X11 or Wayland, so it's another issue but it only happens on Non-NixOS OSes, it seems and I didn't figure out a way to fix it nor how I should investigate it further yet.
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +
+> +    # See here for the Chrome options:
+> +    # https://github.com/NixOS/nixpkgs/issues/136207#issuecomment-908637738
+> +    makeWrapper ${chromium}/bin/chromium $out/chromium-$CHROMIUM_REVISION/chrome-linux/chrome \
+> +      --set SSL_CERT_FILE /etc/ssl/certs/ca-bundle.crt \
+> +      --set FONTCONFIG_FILE ${fontconfig}
+> +  '' + lib.optionalString withFirefox ''
+> +    FIREFOX_REVISION=$(jq -r '.browsers[] | select(.name == "firefox").revision' $BROWSERS_JSON)
 
-Edit : my issue is fixed using NixGL
+Thanks. LGTM!
