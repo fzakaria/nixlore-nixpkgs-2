@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: migrate to pcre2 on 1.8
-Date: Tue, 18 Apr 2023 22:35:32 +0000
-Message-ID: <226932.rc1170630037@nixpkgs.nixlore.dev>
-In-Reply-To: <226932.rc1170626101@nixpkgs.nixlore.dev>
-References: <226932@nixpkgs.nixlore.dev> <226932.rc1170626101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: fix version, only build the main package
+Date: Tue, 18 Apr 2023 22:39:30 +0000
+Message-ID: <226894.rc1170632119@nixpkgs.nixlore.dev>
+In-Reply-To: <226894.rc1170441697@nixpkgs.nixlore.dev>
+References: <226894@nixpkgs.nixlore.dev> <226894.rc1170441697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226932#discussion_r1170630037
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226894#discussion_r1170632119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -267,19 +265,21 @@ rec {
-> [...]
-> +    extraBuildInputs = [ pcre ];
->    };
+> diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
+> @@ -13,6 +13,8 @@ buildGoModule rec {
 >  
->    crystal_1_8 = generic {
->      version = "1.8.0";
->      sha256 = "sha256-oTvBKrfDkrpJg4gaOVrrKWfsqZC+Z9Lp/jt4ye+Iw/M=";
->      binary = binaryCrystal_1_2;
-> +    extraBuildInputs = [ pcre2 ];
+>    vendorHash = "sha256-BE/UnJw5elHYmyB+quN89ZkrlMcTjaVN0T2+h8cpPS8=";
+>  
+> +  subPackages = [ "." ];
+> +
 
-Done.
+Most of those tests either verify logic or require networking. Since we don't supply any libraries or patch the program itself, there is little value in taking the extra work to make all tests run.
