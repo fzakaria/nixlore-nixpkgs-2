@@ -1,30 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pyorthanc: add changelog to meta
-Date: Tue, 18 Apr 2023 08:44:49 +0000
-Message-ID: <226820.patch.60b08961e05d@nixpkgs.nixlore.dev>
-In-Reply-To: <226820@nixpkgs.nixlore.dev>
-References: <226820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Xfce updates
+Date: Tue, 18 Apr 2023 08:50:24 +0000
+Message-ID: <226822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226820/commits/60b08961e05d999b74eb96ad77b1fac7b8f08d96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226822
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyorthanc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pyorthanc/default.nix b/pkgs/development/python-modules/pyorthanc/default.nix
-index 35cdd5aee632..5a537f7f8b28 100644
---- a/pkgs/development/python-modules/pyorthanc/default.nix
-+++ b/pkgs/development/python-modules/pyorthanc/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library that wraps the Orthanc REST API";
-     homepage = "https://github.com/gacou54/pyorthanc";
-+    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bcdarwin ];
-   };
+https://github.com/xfce-mirror/tumbler/compare/tumbler-4.18.0...tumbler-4.18.1
+https://github.com/xfce-mirror/xfconf/compare/xfconf-4.18.0...xfconf-4.18.1
+https://github.com/xfce-mirror/xfce4-genmon-plugin/compare/xfce4-genmon-plugin-4.1.1...xfce4-genmon-plugin-4.2.0
+https://github.com/xfce-mirror/xfce4-timer-plugin/compare/xfce4-timer-plugin-1.7.1...xfce4-timer-plugin-1.7.2
+
+https://user-images.githubusercontent.com/20080233/232726889-7d5d107b-cebf-4647-bc9d-a49630cf085a.jpg
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226822
+base-commit: 660b0645ea4f9fde0e6a0d2540df9ef6f66b563a
