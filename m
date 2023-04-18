@@ -1,29 +1,29 @@
-From: "Jan Schmitt" <git@smittie.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: enable for all platforms
-Date: Tue, 18 Apr 2023 12:17:21 +0000
-Message-ID: <226845.patch.2f54a3bcef6c@nixpkgs.nixlore.dev>
-In-Reply-To: <226845@nixpkgs.nixlore.dev>
-References: <226845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-emoji-linux: init at 2.22.8.79-1
+Date: Tue, 18 Apr 2023 12:18:23 +0000
+Message-ID: <226690.rc1169948030@nixpkgs.nixlore.dev>
+In-Reply-To: <226690.patch.9b5332ffd972@nixpkgs.nixlore.dev>
+References: <226690@nixpkgs.nixlore.dev> <226690.patch.9b5332ffd972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226845/commits/2f54a3bcef6c3a7be14f5984940f7d4546f01f0f
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226690#discussion_r1169948030
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/phpunit/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/data/fonts/whatsapp-emoji/default.nix b/pkgs/data/fonts/whatsapp-emoji/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "WhatsApp Emoji for GNU/Linux";
+> +    homepage = "https://github.com/dmlls/whatsapp-emoji-linux";
+> +    maintainers = [ lib.maintainers.lucasew ];
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    license = lib.licenses.asl20;
 
-diff --git a/pkgs/development/tools/misc/phpunit/default.nix b/pkgs/development/tools/misc/phpunit/default.nix
-index e640209e9f64..8a75ecafe954 100644
---- a/pkgs/development/tools/misc/phpunit/default.nix
-+++ b/pkgs/development/tools/misc/phpunit/default.nix
-@@ -31,5 +31,6 @@ stdenv.mkDerivation {
-     homepage = "https://phpunit.de";
-     changelog = "https://github.com/sebastianbergmann/phpunit/blob/${version}/ChangeLog-${lib.versions.majorMinor version}.md";
-     maintainers = with maintainers; [ onny ] ++ teams.php.members;
-+    platforms = platforms.all;
-   };
- }
+This does not seem to match the license: https://github.com/dmlls/whatsapp-emoji-linux#disclaimer-
+
+I would set this to `unfree` instead.
