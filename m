@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-cli: 2.44.1 -> 2.49.0
-Date: Tue, 18 Apr 2023 16:14:06 +0000
-Message-ID: <226727.r1390487738@nixpkgs.nixlore.dev>
-In-Reply-To: <226727@nixpkgs.nixlore.dev>
-References: <226727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 2.0.0 -> 2.0.1
+Date: Tue, 18 Apr 2023 16:16:03 +0000
+Message-ID: <226873.r1390491267@nixpkgs.nixlore.dev>
+In-Reply-To: <226873@nixpkgs.nixlore.dev>
+References: <226873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226727#pullrequestreview-1390487738
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226873#pullrequestreview-1390491267
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
