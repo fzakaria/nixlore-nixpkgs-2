@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsl-lite: 0.40.0 -> 0.41.0
-Date: Tue, 18 Apr 2023 05:22:18 +0000
-Message-ID: <226788.patch.6f46ad9e7c34@nixpkgs.nixlore.dev>
-In-Reply-To: <226788@nixpkgs.nixlore.dev>
-References: <226788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: Don't link udev rules into a subdirectory
+Date: Tue, 18 Apr 2023 05:22:29 +0000
+Message-ID: <226770.merged.1681795349@nixpkgs.nixlore.dev>
+In-Reply-To: <226770@nixpkgs.nixlore.dev>
+References: <226770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226788/commits/6f46ad9e7c342a6193bac66eaac18e444454b7dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226770
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gsl-lite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gsl-lite/default.nix b/pkgs/development/libraries/gsl-lite/default.nix
-index 34beee93ecd3..9078df05d9db 100644
---- a/pkgs/development/libraries/gsl-lite/default.nix
-+++ b/pkgs/development/libraries/gsl-lite/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gsl-lite";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "gsl-lite";
-     repo = "gsl-lite";
-     rev = "v${version}";
--    hash = "sha256-80ksT8XFn2LLMr63gKGZD/0+FDLnAtFyMpuuSjtoBlk=";
-+    hash = "sha256-cuuix302bVA7dWa7EJoxJ+otf1rSzjWQK8DHJsVkQio=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
+Merged into master as 220889f0693af75ad6dfbc9b76198f2163ff9cc6.
