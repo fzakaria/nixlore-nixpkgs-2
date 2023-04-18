@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea-actions-runner: unstable-2023-03-18 -> 0.1.2
-Date: Tue, 18 Apr 2023 19:12:37 +0000
-Message-ID: <226909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea-actions-runner: unstable-2023-03-18 -> 0.1.2
+Date: Tue, 18 Apr 2023 19:12:38 +0000
+Message-ID: <226909.patch.c92c69ed1503@nixpkgs.nixlore.dev>
+In-Reply-To: <226909@nixpkgs.nixlore.dev>
+References: <226909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226909/commits/c92c69ed15032c27c2420ab57b8ef9c242980ae9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,51 @@ Content-Transfer-Encoding: 8bit
 https://gitea.com/gitea/act_runner/releases/tag/v0.1.0
 https://gitea.com/gitea/act_runner/releases/tag/v0.1.1
 https://gitea.com/gitea/act_runner/releases/tag/v0.1.2
-
-cc @thilobillerbeck
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226909
-base-commit: ca497b3c7d74c098feb59b7da00573c8c07a466a
+ .../gitea-actions-runner/default.nix             | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+index 95be9bdaa482..b2dad1070c87 100644
+--- a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+@@ -1,29 +1,33 @@
+-{ lib, fetchFromGitea, buildGoModule }:
++{ lib
++, fetchFromGitea
++, buildGoModule
++}:
+ 
+ buildGoModule rec {
+   pname = "gitea-actions-runner";
+-  version = "unstable-2023-03-18";
++  version = "0.1.2";
+ 
+   src = fetchFromGitea {
+     domain = "gitea.com";
+     owner = "gitea";
+     repo = "act_runner";
+-    rev = "9eb8b08a69e8b1c699c9c07a06c1ff8e5f6ad0fe";
+-    sha256 = "sha256-B8vD+86X8cqZhPmDmEjHgSsq3TdJuCf9h3XgdXC7hQY=";
++    rev = "v${version}";
++    hash = "sha256-0wLBFZdFaGTselRZIJ809wHQFhAjt4sdmZp12LQOB9I=";
+   };
+ 
+-  vendorSha256 = "sha256-K/d/ip8icc+rjTmajsGxw5aij1VMW6wJJu4LCkKqaVQ=";
++  vendorHash = "sha256-GBqt5qSM2mDAS7klWdJiC6t5HaVKaP0PjecYnHZBzrc=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X gitea.com/gitea/act_runner/cmd.version=${version}"
++    "-X gitea.com/gitea/act_runner/internal/pkg/ver.version=${version}"
+   ];
+ 
+   meta = with lib; {
+     mainProgram = "act_runner";
+     maintainers = with maintainers; [ techknowlogick ];
+     license = licenses.mit;
++    changelog = "https://gitea.com/gitea/act_runner/releases/tag/v${version}";
+     homepage = "https://gitea.com/gitea/act_runner";
+     description = "A runner for Gitea based on act";
+   };
