@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] elastic: init at 0.1.3
-Date: Tue, 18 Apr 2023 14:53:10 +0000
-Message-ID: <226428.c1513297196@nixpkgs.nixlore.dev>
-In-Reply-To: <226428@nixpkgs.nixlore.dev>
-References: <226428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-scheduler: init at 0.10.1
+Date: Tue, 18 Apr 2023 14:56:17 +0000
+Message-ID: <226349.c1513302454@nixpkgs.nixlore.dev>
+In-Reply-To: <226349@nixpkgs.nixlore.dev>
+References: <226349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226428#issuecomment-1513297196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226349#issuecomment-1513302454
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@ofborg build python3.pkgs.django-scheduler
