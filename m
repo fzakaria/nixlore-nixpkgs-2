@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright-driver: init at 1.30.1
-Date: Tue, 18 Apr 2023 08:43:14 +0000
-Message-ID: <223382.rc1169702962@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 09:16:49 +0000
+Message-ID: <223382.rc1169745727@nixpkgs.nixlore.dev>
 In-Reply-To: <223382.rc1169167655@nixpkgs.nixlore.dev>
 References: <223382@nixpkgs.nixlore.dev> <223382.rc1169167655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223382#discussion_r1169702962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223382#discussion_r1169745727
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '' + lib.optionalString withFirefox ''
 > +    FIREFOX_REVISION=$(jq -r '.browsers[] | select(.name == "firefox").revision' $BROWSERS_JSON)
 
-I saw it was removed on master, I hesitated to remove it because I preferred to have firefox even if faulty but I followed your advice. I've let some (useless) nix code like `withChromium` as it may be reused again once we fix+reintroduce firefox
+Let me know if you approve the PR in which case I'll merge and submit the node "playwright test" package.
