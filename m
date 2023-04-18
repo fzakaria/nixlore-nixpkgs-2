@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gilacost" <gilacost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma5 + xdg-user-dir: plasma5 xorg session does not autostart xdg-user-dirs.desktop
-Date: Tue, 18 Apr 2023 23:42:40 +0000
-Message-ID: <222925.c1513916036@nixpkgs.nixlore.dev>
-In-Reply-To: <222925@nixpkgs.nixlore.dev>
-References: <222925@nixpkgs.nixlore.dev>
+Subject: Re: _1password/_1password-gui ssh key support on NixOs (Gnome). 22.11
+Date: Tue, 18 Apr 2023 23:47:09 +0000
+Message-ID: <222991.c1513918341@nixpkgs.nixlore.dev>
+In-Reply-To: <222991@nixpkgs.nixlore.dev>
+References: <222991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222925#issuecomment-1513916036
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222991#issuecomment-1513918341
+X-GitHub-Login: gilacost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/error-installing-kde-spin-i-think/27375/6
+I am having a similar issue as @bashfulrobot in my dot-files [repo](https://github.com/gilacost/dot-files/blob/master/flake.nix). I am using also home-manager but with flakes and nix-darwin. Could anywone help me to include `_1password` and `_1password-gui` as enabled programs but outside the home-manager configuration?
