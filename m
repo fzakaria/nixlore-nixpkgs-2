@@ -1,15 +1,27 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
-Date: Tue, 18 Apr 2023 13:59:35 +0000
-Message-ID: <226371.c1513211147@nixpkgs.nixlore.dev>
-In-Reply-To: <226371@nixpkgs.nixlore.dev>
-References: <226371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Tue, 18 Apr 2023 14:03:14 +0000
+Message-ID: <226218.rc1170091202@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513211147
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1170091202
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess not requiring pcre2 directly can't be helped, thanks for running a review!
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,101 @@
+> [...]
+> +    "mlterm"
+> +  else if enableGuis.wayland then
+> +    "mlterm-wl"
+> +  else if enableGuis.sdl2 then
+> +    "mlterm-sdl2"
+> +  else
+> +    throw "mlterm: couldn't figure out what desktopBinary to use."
+> +  )
+
+Could perhaps set meta.mainProgram too.
