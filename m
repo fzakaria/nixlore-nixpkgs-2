@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix proxy connection & preferences
-Date: Tue, 18 Apr 2023 23:24:37 +0000
-Message-ID: <226177.r1391061011@nixpkgs.nixlore.dev>
-In-Reply-To: <226177@nixpkgs.nixlore.dev>
-References: <226177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.4.0 -> 6.5.0
+Date: Tue, 18 Apr 2023 23:25:53 +0000
+Message-ID: <226411.merged.1681860353@nixpkgs.nixlore.dev>
+In-Reply-To: <226411@nixpkgs.nixlore.dev>
+References: <226411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226177#pullrequestreview-1391061011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226411
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 3a343f8f3ab246e2c3538f535bbed6cdb4d2b956.
