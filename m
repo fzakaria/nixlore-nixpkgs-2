@@ -1,15 +1,15 @@
-From: "st0ne" <st0ne@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asterisk failed after upgrade from 22.05 to 22.11
-Date: Fri, 14 Apr 2023 10:54:01 +0000
-Message-ID: <208165.c1508324769@nixpkgs.nixlore.dev>
-In-Reply-To: <208165@nixpkgs.nixlore.dev>
-References: <208165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: allow overriding version argument
+Date: Tue, 18 Apr 2023 02:38:01 +0000
+Message-ID: <208079.c1512352067@nixpkgs.nixlore.dev>
+In-Reply-To: <208079@nixpkgs.nixlore.dev>
+References: <208079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208165#issuecomment-1508324769
-X-GitHub-Login: st0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208079#issuecomment-1512352067
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i can reproduce this issue. It is also fixed by copying core-en_US.xml from nix-store to target folder.
+Fixed in https://github.com/NixOS/nixpkgs/pull/214836.
