@@ -1,29 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trurl: 0.4 -> 0.6, add manpage, add passthru.tests.version
-Date: Tue, 18 Apr 2023 14:22:48 +0000
-Message-ID: <226699.rc1170119135@nixpkgs.nixlore.dev>
-In-Reply-To: <226699.patch.215801b5f4f8@nixpkgs.nixlore.dev>
-References: <226699@nixpkgs.nixlore.dev> <226699.patch.215801b5f4f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.slug: init at 1.0.1
+Date: Tue, 18 Apr 2023 14:23:17 +0000
+Message-ID: <226669.r1390247184@nixpkgs.nixlore.dev>
+In-Reply-To: <226669@nixpkgs.nixlore.dev>
+References: <226669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226699#discussion_r1170119135
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226669#pullrequestreview-1390247184
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
-> @@ -1,25 +1,35 @@
-> [...]
-> +  '';
-> +
->    buildInputs = [ curl ];
->    makeFlags = [ "PREFIX=$(out)" ];
->  
->    doCheck = true;
-> -  checkInputs = [ perl ];
-> +  checkInputs = [ python3 ];
+Approved.
 
-```suggestion
-  nativeCheckInputs = [ python3 ];
-```
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
