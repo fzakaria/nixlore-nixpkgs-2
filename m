@@ -1,19 +1,109 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Tue, 18 Apr 2023 21:02:54 +0000
-Message-ID: <219778.c1513791497@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 21:06:47 +0000
+Message-ID: <219778.c1513795406@nixpkgs.nixlore.dev>
 In-Reply-To: <219778@nixpkgs.nixlore.dev>
 References: <219778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1513791497
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1513795406
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela When trying to build jaxlib 0.4.7 from source I faced a build failure at the `preBuild` phase.
-More precisely, linking the protobuf lib in `../output/external/org_tensorflow` was failing because this folder doesn't exist.
-I removed this patch and it built succesfully.
+Result of `nixpkgs-review pr 219778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It seems to come from [this upstream commit](https://github.com/google/jax/commit/172a831219aa7d3524c0c8b5779dc29597a05810).
+  43 packages failed to build:
+
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.blackjax
+- python310Packages.blackjax.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.distrax
+- python310Packages.distrax.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.elegy
+- python310Packages.elegy.dist
+- python310Packages.flax
+- python310Packages.flax.dist
+- python310Packages.jaxopt
+- python310Packages.jaxopt.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.treex
+- python310Packages.treex.dist
+- python310Packages.vqgan-jax
+- python310Packages.vqgan-jax.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.dm-haiku.testsout
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.jmp
+- python311Packages.jmp.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+
+  45 packages built:
+
+- python310Packages.aeppl
+- python310Packages.aeppl.dist
+- python310Packages.aesara
+- python310Packages.aesara.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.chex
+- python310Packages.chex.dist
+- python310Packages.dm-haiku
+- python310Packages.dm-haiku.dist
+- python310Packages.dm-haiku.testsout
+- python310Packages.jax
+- python310Packages.jax.dist
+- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithoutCuda)
+- python310Packages.jaxlib-bin
+- python310Packages.jaxlib-bin.dist
+- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithoutCuda.dist)
+- python310Packages.jaxlibWithCuda
+- python310Packages.jaxlibWithCuda.dist
+- python310Packages.jmp
+- python310Packages.jmp.dist
+- python310Packages.objax
+- python310Packages.objax.dist
+- python310Packages.optax
+- python310Packages.optax.dist
+- python310Packages.optax.testsout
+- python310Packages.tensorflow-bin
+- python310Packages.tensorflow-bin.dist
+- python310Packages.treeo
+- python310Packages.treeo.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.chex
+- python311Packages.chex.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
+- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python311Packages.treeo
+- python311Packages.treeo.dist
