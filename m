@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ameba: fix build with Crystal 1.8
-Date: Tue, 18 Apr 2023 20:18:23 +0000
-Message-ID: <226906.merged.1681849103@nixpkgs.nixlore.dev>
-In-Reply-To: <226906@nixpkgs.nixlore.dev>
-References: <226906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_rhythmbox:_3.4.6_=E2=86=92_3.4.7?=
+Date: Tue, 18 Apr 2023 20:18:56 +0000
+Message-ID: <226880.r1390868051@nixpkgs.nixlore.dev>
+In-Reply-To: <226880@nixpkgs.nixlore.dev>
+References: <226880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226906
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226880#pullrequestreview-1390868051
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c086e1913aa1f1529be015bd51a33ef041aa09.
+Approved.
+
+Changes LGTM, IIRC Rhythmbox was the only blocker.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
