@@ -1,24 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nova: init at 3.6.2
-Date: Tue, 18 Apr 2023 14:16:17 +0000
-Message-ID: <226840.rc1170109527@nixpkgs.nixlore.dev>
-In-Reply-To: <226840.patch.d61e778a8bf7@nixpkgs.nixlore.dev>
-References: <226840@nixpkgs.nixlore.dev> <226840.patch.d61e778a8bf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: use electron-24 which is not EOL
+Date: Tue, 18 Apr 2023 14:18:11 +0000
+Message-ID: <226591.c1513242284@nixpkgs.nixlore.dev>
+In-Reply-To: <226591@nixpkgs.nixlore.dev>
+References: <226591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226840#discussion_r1170109527
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226591#issuecomment-1513242284
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nova/default.nix b/pkgs/applications/networking/cluster/nova/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib, stdenv, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "nova";
+Result of `nixpkgs-review pr 226591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pname = "nova";
-```
+  1 package built:
+
+- obsidian
