@@ -1,27 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jetbrains: add plugin support
-Date: Mon, 17 Apr 2023 14:28:31 +0000
-Message-ID: <223593.rc1168797520@nixpkgs.nixlore.dev>
-In-Reply-To: <223593.rc1167991408@nixpkgs.nixlore.dev>
-References: <223593@nixpkgs.nixlore.dev> <223593.rc1167991408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icingaweb2-ipl: 0.10.1 -> 0.11.0
+Date: Tue, 18 Apr 2023 07:36:39 +0000
+Message-ID: <224007.merged.1681803399@nixpkgs.nixlore.dev>
+In-Reply-To: <224007@nixpkgs.nixlore.dev>
+References: <224007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#discussion_r1168797520
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix b/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    # Python community edition
-> +    nativeBuildInputs = [ autoPatchelfHook ];
-> +    buildInputs = [ stdenv.cc.cc.lib ];
-> +  };
-> +  "8182" = {
-> +    # Rust
-> +    nativeBuildInputs = [ autoPatchelfHook ];
-> +    commands = ''
-
-should be done, I built all the IDEs with the rust plugin but I might've missed something, lmk if the change breaks your copilot setup
+Merged into master as c95430d8e4a360aca20e9e95542d4b7b789c7f9c.
