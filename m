@@ -1,17 +1,15 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
-Date: Tue, 18 Apr 2023 21:30:41 +0000
-Message-ID: <226371.c1513817325@nixpkgs.nixlore.dev>
-In-Reply-To: <226371@nixpkgs.nixlore.dev>
-References: <226371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: apply patch to fix the `#gsub!` directive
+Date: Tue, 18 Apr 2023 21:31:07 +0000
+Message-ID: <226323.c1513817684@nixpkgs.nixlore.dev>
+In-Reply-To: <226323@nixpkgs.nixlore.dev>
+References: <226323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513817325
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226323#issuecomment-1513817684
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This shouldn't have been merged since there's an ongoing discussion, unless you want to take over.~~
-
-Sorry just read the edit to the other message
+quickly after a 0.X release comes a 0.X.1, I would rather we wait for that rather than embed our own patches, otherwise everyone will backport patches he is interested in and we dont reflect upstream anymore
