@@ -1,15 +1,44 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.0
-Date: Tue, 18 Apr 2023 12:59:09 +0000
-Message-ID: <226846.c1513082010@nixpkgs.nixlore.dev>
-In-Reply-To: <226846@nixpkgs.nixlore.dev>
-References: <226846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby-modules: add serverspec, specinfra, sfl, net-telnet
+Date: Tue, 18 Apr 2023 13:01:39 +0000
+Message-ID: <226851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226846#issuecomment-1513082010
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226851
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a duplicate of #226297
+###### Description of changes
+
+I added serverspec and its dependencies and ran ./maintainers/scripts/update-ruby-packages
+
+I think this is needed for https://github.com/NixOS/nixpkgs/issues/226767. I would still need to add some sort of application declaration so you can run the serverspec cli like you can with jekyll, etc.
+
+I have no experience packaging ruby for Nix, so I hope this is acceptable. I tried to follow https://nixos.org/manual/nixpkgs/stable/#adding-a-gem-to-the-default-gemset
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226851
+base-commit: 24143bd89b8cb29d3c2cf2b148a40ca3e2a191d3
