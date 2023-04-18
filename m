@@ -1,39 +1,40 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-browser: fix installPhase issue
-Date: Tue, 18 Apr 2023 14:11:11 +0000
-Message-ID: <226862.patch.86f6122279ee@nixpkgs.nixlore.dev>
-In-Reply-To: <226862@nixpkgs.nixlore.dev>
-References: <226862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2023-04-15 -> 2023-04-18
+Date: Tue, 18 Apr 2023 14:15:49 +0000
+Message-ID: <226863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226862/commits/86f6122279ee105109546f59eccfb0c93cb78123
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Override installPhase to make sure we don't run make.
----
- .../networking/browsers/mullvad-browser/default.nix         | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2023-04-15...2023-04-18
 
-diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index 98b9b08af6bf..627056795ce4 100644
---- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -210,10 +210,14 @@ stdenv.mkDerivation rec {
-     runHook postBuild
-   '';
- 
--  postInstall = ''
-+  installPhase = ''
-+    runHook preInstall
-+
-     # Install distribution customizations
-     install -Dvm644 ${distributionIni} $out/share/mullvad-browser/distribution/distribution.ini
-     install -Dvm644 ${policiesJson} $out/share/mullvad-browser/distribution/policies.json
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226863
+base-commit: 41b15f5c12eba63786e3c899a8b1cd0cbec99dba
