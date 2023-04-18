@@ -1,15 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 112.0+ crashes on Wayland with scaling
-Date: Tue, 18 Apr 2023 13:33:33 +0000
-Message-ID: <226539.c1513169480@nixpkgs.nixlore.dev>
-In-Reply-To: <226539@nixpkgs.nixlore.dev>
-References: <226539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Tue, 18 Apr 2023 13:34:50 +0000
+Message-ID: <226218.rc1170051043@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1169852630@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1169852630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226539#issuecomment-1513169480
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1170051043
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @vcunat, @meinelt or @jopejoe1 can help us out, as they are more often work with the related code? (Happy to test anything out or provide further information)
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -19,25 +90,42 @@ stdenv.mkDerivation rec {
+> [...]
+>    buildInputs = [
+> -    libX11
+> +    gtk
+> +    vte
+> +  ] ++ lib.optionals (imagelibChoice == "gdk-pixbuf") [
+>      gdk-pixbuf.dev
+> -    cairo
+> +  ] ++ lib.optionals (enableTypeEngines.xcore) [
+
+Leftover..
