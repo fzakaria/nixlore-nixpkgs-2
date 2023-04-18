@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.4.0 -> 6.5.0
-Date: Tue, 18 Apr 2023 18:20:01 +0000
-Message-ID: <226411.c1513610789@nixpkgs.nixlore.dev>
-In-Reply-To: <226411@nixpkgs.nixlore.dev>
-References: <226411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethq: init at 0.6.2
+Date: Tue, 18 Apr 2023 18:21:17 +0000
+Message-ID: <226397.c1513612177@nixpkgs.nixlore.dev>
+In-Reply-To: <226397@nixpkgs.nixlore.dev>
+References: <226397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226411#issuecomment-1513610789
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226397#issuecomment-1513612177
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ran it, seems to work.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/910
+Can I get you to add the `preInstall` and `postInstall` hooks to your installPhase?
