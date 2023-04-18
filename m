@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Sun, 16 Apr 2023 20:06:57 +0000
-Message-ID: <207194.c1510474728@nixpkgs.nixlore.dev>
-In-Reply-To: <207194@nixpkgs.nixlore.dev>
-References: <207194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Tue, 18 Apr 2023 05:53:45 +0000
+Message-ID: <207308.c1512476172@nixpkgs.nixlore.dev>
+In-Reply-To: <207308@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#issuecomment-1510474728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1512476172
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2090
+@utybo how is it going? If you don't have the time to keep working on this PR, I could take it over.
