@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 3.31.0 -> 3.31.1
-Date: Tue, 18 Apr 2023 17:46:19 +0000
-Message-ID: <226885.merged.1681839979@nixpkgs.nixlore.dev>
-In-Reply-To: <226885@nixpkgs.nixlore.dev>
-References: <226885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2023.4.4 -> 2023.4.5
+Date: Tue, 18 Apr 2023 17:47:59 +0000
+Message-ID: <226855.c1513572325@nixpkgs.nixlore.dev>
+In-Reply-To: <226855@nixpkgs.nixlore.dev>
+References: <226855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226885
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226855#issuecomment-1513572325
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c7de607a705ffbc14158842c904a67bf986e93.
+No idea about the newly failing tests.
