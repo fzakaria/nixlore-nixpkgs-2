@@ -1,39 +1,20 @@
-From: "squalus" <squalus@squalus.net>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 112.0-1 -> 112.0.1-1
-Date: Tue, 18 Apr 2023 06:27:42 +0000
-Message-ID: <226799.patch.cd2bd78ea5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <226799@nixpkgs.nixlore.dev>
-References: <226799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chayang: init at 0.1.0
+Date: Tue, 18 Apr 2023 06:28:24 +0000
+Message-ID: <226625.c1512511327@nixpkgs.nixlore.dev>
+In-Reply-To: <226625@nixpkgs.nixlore.dev>
+References: <226625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226799/commits/cd2bd78ea5c919000c571c72f412ddc632787d16
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226625#issuecomment-1512511327
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 226625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review):
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 6b32c4d80251..472bbbe27142 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "112.0-1",
-+  "packageVersion": "112.0.1-1",
-   "source": {
--    "rev": "112.0-1",
--    "sha256": "1qjckchx20bf20z05g8m7hqm68v4hpn20fbs52l19z87irglmmfk"
-+    "rev": "112.0.1-1",
-+    "sha256": "0bk3idpl11n4gwk8rgfi2pilwx9n56s8dpp7y599h17mlrsw8az4"
-   },
-   "firefox": {
--    "version": "112.0",
--    "sha512": "6b2bc8c0c93f3109da27168fe7e8f734c6ab4efb4ca56ff2d5e3a52659da71173bba2104037a000623833be8338621fca482f39f836e3910fe2996e6d0a68b39"
-+    "version": "112.0.1",
-+    "sha512": "23a5cd9c1f165275d8ca7465bebce86018441c72292421f4ed56d7ad8ada9402dc8d22a08467d9d0ef3ef8c62338006dfa3bcbddf12cb8a59eafa0bd7d0cda50"
-   }
- }
+1 package built:
+chayang
+
+commits and diffs look good to me
