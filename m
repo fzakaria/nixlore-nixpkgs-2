@@ -1,47 +1,48 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: fix version, only build the main package
-Date: Tue, 18 Apr 2023 17:56:42 +0000
-Message-ID: <226894.patch.31efcd6c104f@nixpkgs.nixlore.dev>
-In-Reply-To: <226894@nixpkgs.nixlore.dev>
-References: <226894@nixpkgs.nixlore.dev>
+Subject: Build failure: python310Packages.openmm
+Date: Tue, 18 Apr 2023 17:57:16 +0000
+Message-ID: <226895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226894/commits/31efcd6c104f01533d9c6a3635457db1d9fca754
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226895
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index b339c528fa37..47c47276095d 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoModule }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
-   pname = "dnscontrol";
-@@ -13,7 +13,9 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-BE/UnJw5elHYmyB+quN89ZkrlMcTjaVN0T2+h8cpPS8=";
- 
--  ldflags = [ "-s" "-w" ];
-+  subPackages = [ "." ];
-+
-+  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
- 
-   preCheck = ''
-     # requires network
-@@ -23,6 +25,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Synchronize your DNS to multiple providers from a simple DSL";
-     homepage = "https://stackexchange.github.io/dnscontrol/";
-+    changelog = "https://github.com/StackExchange/dnscontrol/releases/tag/${src.rev}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ mmahut SuperSandro2000 ];
-   };
+Steps to reproduce the behavior:
+1. `nix-build -A python310Packages.openmm`
+
+### Build log
+
+```
+building 'openmm._openmm' extension
+creating build/temp.linux-x86_64-3.10
+creating build/temp.linux-x86_64-3.10/src
+creating build/temp.linux-x86_64-3.10/src/swig_doxygen
+gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/wy0incigsdz3nai26lxmn9ibchnb0qd6-libxcrypt-4.4.33/include -fPIC -DMAJOR_VERSION=8 -DMINOR_VERSION=0 -I/nix/store/gkgi7gxmbc2ifv4785da4xjpp4i9kzin-openmm-8.0.0/include -I/nix/store/khm35qfxp63pvps6hy9lpg80r7p7h5w4-python3.10-numpy-1.24.2/lib/python3.10/site-packages/numpy/core/include -I/nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10/include/python3.10 -c src/swig_doxygen/OpenMMSwig.cxx -o build/temp.linux-x86_64-3.10/src/swig_doxygen/OpenMMSwig.o -std=c++11
+gcc: error: src/swig_doxygen/OpenMMSwig.cxx: C++ compiler not installed on this system
+error: command '/nix/store/djfv622kgqh4hayagn0l88qwmk75j2rd-gfortran-wrapper-11.3.0/bin/gcc' failed with exit code 1
+```
+
+https://hydra.nixos.org/build/214910409/nixlog/6
+
+### Notify maintainers
+
+@sheepforce 
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.106, NixOS, 22.11 (Raccoon), 22.11.20230414.fda0d99`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(matt): `""`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226895
