@@ -1,88 +1,63 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_libdmapsharing:_3.9.10_=E2=86=92_3.9.12?=
-Date: Tue, 18 Apr 2023 15:47:11 +0000
-Message-ID: <226880.patch.6236e0cbdfa1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_rhythmbox:_3.4.6_=E2=86=92_3.4.7?=
+Date: Tue, 18 Apr 2023 15:47:12 +0000
+Message-ID: <226880.patch.9c373c07ec2e@nixpkgs.nixlore.dev>
 In-Reply-To: <226880@nixpkgs.nixlore.dev>
 References: <226880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226880/commits/6236e0cbdfa10d9da6f4f56392d3fa02fd821721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226880/commits/9c373c07ec2e446c50a041dc46c473a13d7c4dc2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libdmapsharing/-/compare/LIBDMAPSHARING_3_9_10...LIBDMAPSHARING_3_9_12
+https://gitlab.gnome.org/GNOME/rhythmbox/-/compare/v3.4.6...v3.4.7
 ---
- .../libraries/libdmapsharing/default.nix      | 26 ++++---------------
- 1 file changed, 5 insertions(+), 21 deletions(-)
+ pkgs/applications/audio/rhythmbox/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdmapsharing/default.nix b/pkgs/development/libraries/libdmapsharing/default.nix
-index e469283ae7ca..8f8354ae8587 100644
---- a/pkgs/development/libraries/libdmapsharing/default.nix
-+++ b/pkgs/development/libraries/libdmapsharing/default.nix
-@@ -12,19 +12,16 @@
- , gdk-pixbuf
- , gst_all_1
+diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
+index fe9f4a835c84..9cd6b0d9ae05 100644
+--- a/pkgs/applications/audio/rhythmbox/default.nix
++++ b/pkgs/applications/audio/rhythmbox/default.nix
+@@ -10,7 +10,7 @@
  , glib
--, gtk3
--, libgee
--, check
- , gtk-doc
- , docbook-xsl-nons
- , docbook_xml_dtd_43
- , gobject-introspection
+ , gtk3
+ , libpeas
 -, libsoup
 +, libsoup_3
- }:
+ , libxml2
+ , libsecret
+ , libnotify
+@@ -36,11 +36,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libdmapsharing";
--  version = "3.9.10";
-+  version = "3.9.12";
+   pname = "rhythmbox";
+-  version = "3.4.6";
++  version = "3.4.7";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
-@@ -34,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = "${lib.toUpper pname}_${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "04y1wjwnbw4pzg05h383d83p6an6ylwy4b4g32jmjxpfi388x33g";
-+    sha256 = "tnQ25RR/bAZJKa8vTwzkGK1iPc7CMGFbyX8mBf6TKr4=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "+VaCEM5V5BHpKcj7leERohHb0ZzEf1ePKRxdMZtesDQ=";
++    sha256 = "L21WwT/BpkxTT1AHiPtIKTbOVHs0PtkMZ94fK84M+n4=";
    };
  
    nativeBuildInputs = [
-@@ -60,31 +57,18 @@ stdenv.mkDerivation rec {
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
  
-   propagatedBuildInputs = [
-     glib
+   buildInputs = [
+     python3
 -    libsoup
--  ];
--
--  nativeCheckInputs = [
--    libgee
--    check
--    gtk3
 +    libsoup_3
+     libxml2
+     tdb
+     json-glib
+@@ -92,6 +92,7 @@ stdenv.mkDerivation rec {
    ];
  
-   configureFlags = [
-     "--enable-gtk-doc"
-+    "--disable-tests" # Tests require mDNS server.
+   mesonFlags = [
++    "-Ddaap=enabled"
+     "-Dtests=disabled"
    ];
  
--  # Cannot disable tests here or `check` from nativeCheckInputs would not be included.
--  # Cannot disable building the tests or docs will not build:
--  # https://gitlab.gnome.org/GNOME/libdmapsharing/-/issues/49
--  doCheck = true;
--
-   preConfigure = ''
-     NOCONFIGURE=1 ./autogen.sh
-   '';
- 
--  # Tests require mDNS server.
--  checkPhase = ":";
--
-   meta = with lib; {
-     homepage = "https://www.flyn.org/projects/libdmapsharing/";
-     description = "Library that implements the DMAP family of protocols";
