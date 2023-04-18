@@ -1,18 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
-Date: Tue, 18 Apr 2023 20:43:52 +0000
-Message-ID: <226371.c1513772066@nixpkgs.nixlore.dev>
-In-Reply-To: <226371@nixpkgs.nixlore.dev>
-References: <226371@nixpkgs.nixlore.dev>
+Subject: Re: QT6 programs fail when using a custom keyboard layout
+Date: Tue, 18 Apr 2023 20:45:15 +0000
+Message-ID: <226484.c1513773524@nixpkgs.nixlore.dev>
+In-Reply-To: <226484@nixpkgs.nixlore.dev>
+References: <226484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513772066
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226484#issuecomment-1513773524
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GeopJr You may want to
-
-- remove `pcre` from `pkgs/development/compilers/crystal/default.nix`, then,
-- add `pcre2` to `buildInputs` in `pkgs/development/compilers/crystal/build-package.nix`.
+"on 22.11" is probably pretty key, I just built 855fb684d9b374a122db730277849ff62f47d31a (as "a random commit on master from a month or so ago") and ebook-viewer still crashes on launch. I'll try to go further back in history if I have time...
