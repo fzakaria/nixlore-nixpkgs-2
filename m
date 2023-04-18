@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stratisd: 3.5.2 -> 3.5.3
-Date: Tue, 18 Apr 2023 03:27:53 +0000
-Message-ID: <226761.merged.1681788473@nixpkgs.nixlore.dev>
-In-Reply-To: <226761@nixpkgs.nixlore.dev>
-References: <226761@nixpkgs.nixlore.dev>
+Subject: Re: freeswitch python module
+Date: Tue, 18 Apr 2023 03:28:51 +0000
+Message-ID: <226585.c1512382537@nixpkgs.nixlore.dev>
+In-Reply-To: <226585@nixpkgs.nixlore.dev>
+References: <226585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226761
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226585#issuecomment-1512382537
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4f504536f2cb73b4e92b6fe8ccb92788a4a2f97.
+What about setting DESTDIR to something else?
