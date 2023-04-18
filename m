@@ -1,17 +1,32 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.meraki: 1.30.0 -> 1.32.1
-Date: Tue, 18 Apr 2023 02:15:19 +0000
-Message-ID: <226721.c1512339030@nixpkgs.nixlore.dev>
-In-Reply-To: <226721@nixpkgs.nixlore.dev>
-References: <226721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trurl: 0.4 -> 0.6, add manpage, add passthru.tests.version
+Date: Tue, 18 Apr 2023 02:15:46 +0000
+Message-ID: <226699.rc1169419632@nixpkgs.nixlore.dev>
+In-Reply-To: <226699.patch.215801b5f4f8@nixpkgs.nixlore.dev>
+References: <226699@nixpkgs.nixlore.dev> <226699.patch.215801b5f4f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226721#issuecomment-1512339030
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226699#discussion_r1169419632
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is very trivial, but the commit message is missing a colon. It would be better if the changelogs were included in the commit message.
+> diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
+> @@ -1,27 +1,40 @@
+> [...]
+>    enableParallelBuilding = true;
+>  
+> +  preBuild = ''
+> +    # Fix up version number
+> +    substituteInPlace version.h --replace 0.4 0.5
+> +  '';
+> +
+>    buildInputs = [ curl ];
 
-I can make that change.
+```suggestion
+  nativeBuildInputs = [ curl ];
+
+  buildInputs = [ curl ];
+
+```
