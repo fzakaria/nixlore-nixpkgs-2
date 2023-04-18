@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-parler: init at 2.3
-Date: Tue, 18 Apr 2023 15:11:39 +0000
-Message-ID: <226375.merged.1681830699@nixpkgs.nixlore.dev>
-In-Reply-To: <226375@nixpkgs.nixlore.dev>
-References: <226375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Tue, 18 Apr 2023 15:13:33 +0000
+Message-ID: <226218.rc1170190567@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1170098271@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1170098271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1170190567
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d7bfc20680d8d3fa5a16e9f39b924fc60d0a35f.
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -62,20 +165,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "--with-x=yes"
+> -    "--with-gui=xlib,fb"
+> -    "--enable-m17nlib" #character encodings
+> -  ] ++ lib.optionals stdenv.isDarwin [
+> -    "--with-gui=quartz"
+> +    (withFeaturesList "type-engines" enableTypeEngines)
+> +    (withFeaturesList "tools" enableTools)
+> +    (withFeaturesList "gui" enableGuis)
+
+> This might be a bit overkill/too abstract.
+> 
+> I didn't know lib.withFeature before though, so perhaps it's more obvious if you do.
+
+I don't think it's possible to write these functions with less code. We _can_ merge the two functions above, to be 1 function. I did that in my rebased branch.
