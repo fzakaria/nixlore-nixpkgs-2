@@ -1,45 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crc: 2.15.0 -> 2.26.0
-Date: Tue, 18 Apr 2023 05:50:49 +0000
-Message-ID: <226792.patch.ee283b06826b@nixpkgs.nixlore.dev>
-In-Reply-To: <226792@nixpkgs.nixlore.dev>
-References: <226792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.arcmenu: 43 -> 44
+Date: Tue, 18 Apr 2023 05:57:16 +0000
+Message-ID: <226793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226792/commits/ee283b06826b6bf7555cf1fd83f66253497c0c16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226793
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/crc/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
-index 6f975de875db..b1740949c9c4 100644
---- a/pkgs/applications/networking/cluster/crc/default.nix
-+++ b/pkgs/applications/networking/cluster/crc/default.nix
-@@ -10,16 +10,16 @@
- }:
- 
- let
--  openShiftVersion = "4.12.5";
--  okdVersion = "4.12.0-0.okd-2023-02-18-033438";
--  podmanVersion = "4.3.1";
-+  openShiftVersion = "4.13.9";
-+  okdVersion = "4.13.0-0.okd-2023-06-04-080300";
-+  podmanVersion = "4.4.4";
-   writeKey = "cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
--  gitHash = "sha256-zk/26cG2Rt3jpbhKgprtq2vx7pIQVi7cPUA90uoQa80=";
-+  gitHash = "sha256-gCXgq2pBX1rCDFXOK3XrvBX5ocB4veHF84sf1+6s4RY=";
- in
- buildGoModule rec {
--  version = "2.15.0";
-+  version = "2.26.0";
-   pname = "crc";
--  gitCommit = "72256c3cb00ac01519b26658dd5cfb0dd09b37a1";
-+  gitCommit = "233df0ee1c05f91d49dbe72dc58a2288ac09f30f";
-   modRoot = "cmd/crc";
- 
-   src = fetchFromGitHub {
+https://gitlab.com/arcmenu/ArcMenu/-/releases/v44.1
+
+Updated patch for latest version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226793
+base-commit: 220889f0693af75ad6dfbc9b76198f2163ff9cc6
