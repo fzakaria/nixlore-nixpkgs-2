@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.26.0 -> 1.28.0
-Date: Tue, 18 Apr 2023 19:39:53 +0000
-Message-ID: <226914.patch.a86baaa7f497@nixpkgs.nixlore.dev>
-In-Reply-To: <226914@nixpkgs.nixlore.dev>
-References: <226914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fix application icon path
+Date: Tue, 18 Apr 2023 19:41:32 +0000
+Message-ID: <226903.rc1170494178@nixpkgs.nixlore.dev>
+In-Reply-To: <226903.patch.13a57060921a@nixpkgs.nixlore.dev>
+References: <226903@nixpkgs.nixlore.dev> <226903.patch.13a57060921a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226914/commits/a86baaa7f49739c2bbb6f6f5bc4a2000415b9939
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226903#discussion_r1170494178
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/glab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+> @@ -103,7 +103,8 @@ let
+>        mv share $out/share
+>  
+>        substituteInPlace $out/share/applications/teams.desktop \
+> -        --replace /usr/bin/ ""
+> +        --replace /usr/bin/ "" \
+> +        --replace "Icon=teams" "Icon=$out/share/pixmaps/teams.png"
 
-diff --git a/pkgs/applications/version-management/glab/default.nix b/pkgs/applications/version-management/glab/default.nix
-index 09e5525e22c3..847a25f3be60 100644
---- a/pkgs/applications/version-management/glab/default.nix
-+++ b/pkgs/applications/version-management/glab/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.26.0";
-+  version = "1.28.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-k0wkHw12MyVsAudaihoymGkP4y5y98cR7LKa+hEC1Mc=";
-+    hash = "sha256-e3tblY/lf25TJrsLeQdaPcgVlsaEimkjQxO0P9X1o6w=";
-   };
- 
--  vendorHash = "sha256-FZ1CiR8Rj/sMoCnQm6ArGQfRTlvmD14EZDmufnlTSTk=";
-+  vendorHash = "sha256-PH0PJujdRtnVS0s6wWtS6kffQBQduqb2KJYru9ePatw=";
- 
-   ldflags = [
-     "-s"
+This would break theming support, a better option would be to link the icon into the default hicolor icon theme.
+
+Like this, for example: 
+`ln -s $out/share/pixmaps/teams.png $out/share/icons/hicolor/512x512/apps/teams.png`
