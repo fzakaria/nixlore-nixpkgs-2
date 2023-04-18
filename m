@@ -1,41 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: migrate to pcre2 on 1.8
-Date: Tue, 18 Apr 2023 22:45:14 +0000
-Message-ID: <226932.c1513877210@nixpkgs.nixlore.dev>
-In-Reply-To: <226932@nixpkgs.nixlore.dev>
-References: <226932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] web-eid-app: init at 2.2.0
+Date: Tue, 18 Apr 2023 22:51:08 +0000
+Message-ID: <226942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226932#issuecomment-1513877210
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226942
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226932` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This adds `web-eid-app`, which is the native companion to the "Web eID" browser extension.
 
-  8 packages failed to build:
+###### Things done
 
-- crystal_1_2
-- crystal_1_2.bin
-- crystal_1_2.lib
-- crystal_1_7
-- crystal_1_7.bin
-- crystal_1_7.lib
-- kakoune-cr
-- scry
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  12 packages built:
-
-- ameba
-- amqpcat
-- crystal (crystal_1_8)
-- crystal.bin (crystal_1_8.bin)
-- crystal.lib (crystal_1_8.lib)
-- crystal2nix
-- icr
-- invidious
-- lucky-cli
-- oq
-- shards (shards_0_17)
-- thicket
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226942
+base-commit: 06dd8e56bca645eba0642b341aea87d6f561c08b
