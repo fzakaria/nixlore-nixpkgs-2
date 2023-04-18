@@ -1,32 +1,21 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_amazon-ssm-agent_3.0.755.0_=E2=86=92_3.2.815.0?=
-Date: Tue, 18 Apr 2023 19:02:20 +0000
-Message-ID: <226907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix & update saleae logic 2 to 2.4.7
+Date: Tue, 18 Apr 2023 19:05:29 +0000
+Message-ID: <226905.r1390768608@nixpkgs.nixlore.dev>
+In-Reply-To: <226905@nixpkgs.nixlore.dev>
+References: <226905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226907
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226905#pullrequestreview-1390768608
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: amazon-ssm-agent
-- Latest released version: 3.2.815.0
+Approved.
 
-- Current version on the unstable channel: 3.0.755.0
-- Current version on the stable/release channel: 3.0.755.0
+Thanks for the fix and the update!
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Built on x86_64-linux.
 
-**Notify maintainers**
-
-The version packaged is affected by CVE-2022-29527.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
-@copumpkin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226907
+Reviewed-by: newAM <newAM@users.noreply.github.com>
