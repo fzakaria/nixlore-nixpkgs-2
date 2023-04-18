@@ -1,24 +1,18 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Tue, 18 Apr 2023 17:51:22 +0000
-Message-ID: <226218.rc1170384984@nixpkgs.nixlore.dev>
-In-Reply-To: <226218.rc1170382503@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev> <226218.rc1170382503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
+Date: Tue, 18 Apr 2023 18:10:34 +0000
+Message-ID: <226371.c1513597269@nixpkgs.nixlore.dev>
+In-Reply-To: <226371@nixpkgs.nixlore.dev>
+References: <226371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1170384984
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513597269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2571,8 +2571,9 @@ with pkgs;
->  
->    microcom = callPackage ../applications/terminal-emulators/microcom { };
->  
-> -  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm {
-> -    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
-> +  mlterm = callPackage ../applications/terminal-emulators/mlterm { };
-
-Because we need a newer apple SDK for x86_64-darwin.
+```
+21 packages built:
+ameba amqpcat crystal crystal.bin crystal.lib crystal2nix crystal_1_2 crystal_1_2.bin crystal_1_2.lib crystal_1_7 crystal_1_7.bin crystal_1_7.lib icr invidious kakoune-cr lucky-cli mint oq scry shards thicket
+```
