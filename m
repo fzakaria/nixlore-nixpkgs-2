@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ipywidgets: 8.0.4 -> 8.0.6
-Date: Tue, 18 Apr 2023 14:54:51 +0000
-Message-ID: <226042.c1513299812@nixpkgs.nixlore.dev>
-In-Reply-To: <226042@nixpkgs.nixlore.dev>
-References: <226042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: only include Darwin target dependencies when targeting Darwin
+Date: Tue, 18 Apr 2023 15:00:48 +0000
+Message-ID: <225788.c1513311761@nixpkgs.nixlore.dev>
+In-Reply-To: <225788@nixpkgs.nixlore.dev>
+References: <225788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226042#issuecomment-1513299812
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225788#issuecomment-1513311761
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Gentle ping. Do you need other changes to the PR?
