@@ -1,18 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
-Date: Tue, 18 Apr 2023 18:10:34 +0000
-Message-ID: <226371.c1513597269@nixpkgs.nixlore.dev>
-In-Reply-To: <226371@nixpkgs.nixlore.dev>
-References: <226371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.4.0 -> 6.5.0
+Date: Tue, 18 Apr 2023 18:19:26 +0000
+Message-ID: <226411.c1513610134@nixpkgs.nixlore.dev>
+In-Reply-To: <226411@nixpkgs.nixlore.dev>
+References: <226411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513597269
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226411#issuecomment-1513610134
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-21 packages built:
-ameba amqpcat crystal crystal.bin crystal.lib crystal2nix crystal_1_2 crystal_1_2.bin crystal_1_2.lib crystal_1_7 crystal_1_7.bin crystal_1_7.lib icr invidious kakoune-cr lucky-cli mint oq scry shards thicket
-```
+Result of `nixpkgs-review pr 226411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openapi-generator-cli
