@@ -1,41 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.rapidfuzz: 2.15.0 -> 3.0.0
-Date: Tue, 18 Apr 2023 03:07:45 +0000
-Message-ID: <226763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rapidfuzz-cpp: 1.10.4 -> 1.11.2
+Date: Tue, 18 Apr 2023 03:07:46 +0000
+Message-ID: <226763.patch.5e7db896e631@nixpkgs.nixlore.dev>
+In-Reply-To: <226763@nixpkgs.nixlore.dev>
+References: <226763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226763/commits/5e7db896e631ac6efe313df0054f248664c85775
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v2.15.0...v3.0.0
+Diff: https://github.com/maxbachmann/rapidfuzz-cpp/compare/v1.10.4...v1.11.2
 
-Changelog: https://github.com/maxbachmann/RapidFuzz/blob/refs/tags/v3.0.0/CHANGELOG.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/maxbachmann/rapidfuzz-cpp/blob/v1.11.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226763
-base-commit: 44a76628fa05bd46aadba4a4f8e5311f77d1e133
+ pkgs/development/libraries/rapidfuzz-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+index 3050d64a4fd9..227d6ab10af4 100644
+--- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
++++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rapidfuzz-cpp";
+-  version = "1.10.4";
++  version = "1.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+     repo = "rapidfuzz-cpp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-I7MdeLs+J5a57ypgUJIW0/pSFPzK4nZA4ZrVRdKX7J4=";
++    hash = "sha256-1TO0CVq/b9odiwnfOQAcPiSM4EuxIAUPs+zS3F0caHg=";
+   };
+ 
+   nativeBuildInputs = [
