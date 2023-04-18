@@ -1,42 +1,92 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "Casey Ransom" <cransom@hubns.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcb2gcode: fix build on darwin
-Date: Tue, 18 Apr 2023 20:50:16 +0000
-Message-ID: <226929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcb2gcode: fix build on darwin
+Date: Tue, 18 Apr 2023 20:50:17 +0000
+Message-ID: <226929.patch.3ed1e3b26867@nixpkgs.nixlore.dev>
+In-Reply-To: <226929@nixpkgs.nixlore.dev>
+References: <226929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226929/commits/3ed1e3b2686728050cab55f6309910ec9e960fa9
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This version bumps gerbv as well.
-
-###### Description of changes
-
-Version bumps and changes the source for a dependency, gerbv, to sourceforge which seems to be the official download spot.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226929
-base-commit: 514f726c319e9779b3f37ff89e2486ee263ed99b
+ .../science/electronics/gerbv/default.nix     | 19 ++++++++++---------
+ pkgs/tools/misc/pcb2gcode/default.nix         |  2 +-
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 3 files changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/gerbv/default.nix b/pkgs/applications/science/electronics/gerbv/default.nix
+index f83cfa1bf04e..0c45184e31c7 100644
+--- a/pkgs/applications/science/electronics/gerbv/default.nix
++++ b/pkgs/applications/science/electronics/gerbv/default.nix
+@@ -1,13 +1,12 @@
+-{ lib, stdenv, fetchgit, fetchpatch, pkg-config, gettext, libtool, automake, autoconf, cairo, gtk2, autoreconfHook }:
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, gettext, libtool, automake, autoconf, cairo, gtk2-x11, autoreconfHook }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "gerbv";
+-  version = "2015-10-08";
++  version = "2.7.0";
+ 
+-  src = fetchgit {
+-    url = "git://git.geda-project.org/gerbv.git";
+-    rev = "76b8b67bfa10823ce98f1c4c3b49a2afcadf7659";
+-    sha256 = "00jn1xhf6kblxc5gac1wvk8zm12fy6sk81nj3jwdag0z6wk3z446";
++  src = fetchurl {
++    url = "mirror://sourceforge/gerbv/${pname}-${version}.tar.gz";
++    sha256 = "sha256-xe6AjEIwzmvjrRCrY8VHCYOG1DAicE3iXduTeOYgU7Q=";
+   };
+ 
+   patches = [
+@@ -21,15 +20,17 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config automake autoconf ];
+-  buildInputs = [ gettext libtool cairo gtk2 ];
++  buildInputs = [ gettext libtool cairo gtk2-x11 ];
+ 
+   configureFlags = ["--disable-update-desktop-database"];
+ 
++  env.NIX_CFLAGS_COMPILE = "-Wno-format-security";
++
+   meta = with lib; {
+     description = "A Gerber (RS-274X) viewer";
+     homepage = "http://gerbv.geda-project.org/";
+     maintainers = with maintainers; [ mog ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.gpl2;
+   };
+ }
+diff --git a/pkgs/tools/misc/pcb2gcode/default.nix b/pkgs/tools/misc/pcb2gcode/default.nix
+index 146233b2e029..9079817d9eb8 100644
+--- a/pkgs/tools/misc/pcb2gcode/default.nix
++++ b/pkgs/tools/misc/pcb2gcode/default.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/pcb2gcode/pcb2gcode";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ kritnich ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b50fe4dc0ce..db0c6f59dfe4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37845,7 +37845,9 @@ with pkgs;
+     guile = guile_2_0;
+   };
+ 
+-  gerbv = callPackage ../applications/science/electronics/gerbv { };
++  gerbv = callPackage ../applications/science/electronics/gerbv {
++    cairo = cairo.override { x11Support = true; };
++  };
+ 
+   gtkwave = callPackage ../applications/science/electronics/gtkwave { };
+ 
