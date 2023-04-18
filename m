@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] opensmalltalk-vm: init at 202206021410
-Date: Tue, 18 Apr 2023 14:46:00 +0000
-Message-ID: <215158.c1513285628@nixpkgs.nixlore.dev>
-In-Reply-To: <215158@nixpkgs.nixlore.dev>
-References: <215158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add plenary-nvim as a lua dependency
+Date: Tue, 18 Apr 2023 21:38:42 +0000
+Message-ID: <215183.c1513824435@nixpkgs.nixlore.dev>
+In-Reply-To: <215183@nixpkgs.nixlore.dev>
+References: <215183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158#issuecomment-1513285628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215183#issuecomment-1513824435
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's the output of `squeak -version` from the prebuilt VM:
-
-that's fine. I wouldn't invest to much time replicating that exactly, if all those values are supplied at build time to the CI or similar.
+by default buildVimPlugin tends to skip tests, do you see a failure on build, please post log here
