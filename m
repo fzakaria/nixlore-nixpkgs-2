@@ -1,29 +1,29 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdeltachat: 1.112.6 -> 1.112.7
-Date: Tue, 18 Apr 2023 19:57:49 +0000
-Message-ID: <226920.patch.8c371f67f05b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deltachat-desktop: 1.36.2 -> 1.36.3
+Date: Tue, 18 Apr 2023 19:57:50 +0000
+Message-ID: <226920.patch.766233ae6879@nixpkgs.nixlore.dev>
 In-Reply-To: <226920@nixpkgs.nixlore.dev>
 References: <226920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226920/commits/8c371f67f05ba59c35c4f307043b87f8cbfb09ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226920/commits/766233ae6879181bdadeacfa849fee0f7991034b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-core-rust/compare/v1.112.6...v1.112.7
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.36.2...v1.36.3
 
-Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.112.7/CHANGELOG.md
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.36.3/CHANGELOG.md
 ---
- .../libraries/libdeltachat/Cargo.lock         | 40 +++++++------------
- .../libraries/libdeltachat/default.nix        |  5 +--
- 2 files changed, 16 insertions(+), 29 deletions(-)
+ .../deltachat-desktop/Cargo.lock              | 40 +++++++------------
+ .../deltachat-desktop/default.nix             | 11 +++--
+ 2 files changed, 19 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/Cargo.lock b/pkgs/development/libraries/libdeltachat/Cargo.lock
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/Cargo.lock b/pkgs/applications/networking/instant-messengers/deltachat-desktop/Cargo.lock
 index 5d9f4fa9c27c..87198de0352e 100644
---- a/pkgs/development/libraries/libdeltachat/Cargo.lock
-+++ b/pkgs/development/libraries/libdeltachat/Cargo.lock
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/Cargo.lock
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/Cargo.lock
 @@ -189,12 +189,12 @@ dependencies = [
  
  [[package]]
@@ -136,31 +136,47 @@ index 5d9f4fa9c27c..87198de0352e 100644
  dependencies = [
   "anyhow",
   "deltachat",
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 3e11f0008d4d..0fa666b6ed38 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index 23f7a62033f0..f0004246b247 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -21,17 +21,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.112.6";
-+  version = "1.112.7";
+ let
+   libdeltachat' = libdeltachat.overrideAttrs (old: rec {
+-    version = "1.112.6";
++    version = "1.112.7";
+     src = fetchFromGitHub {
+       owner = "deltachat";
+       repo = "deltachat-core-rust";
+       rev = version;
+-      hash = "sha256-xadf6N5x3zdefwsKUFaVs71HmLMpJoUq5LL7IENsvC0=";
++      hash = "sha256-zBstNj8IZ8ScwZxzvTxDPwe8R0n2z/EuvjbR+bJepJk=";
+     };
+     cargoDeps = rustPlatform.importCargoLock {
+       lockFile = ./Cargo.lock;
+       outputHashes = {
+-        "async-imap-0.6.0" = "sha256-q6ZDm+4i+EtiMgkW/8LQ/TkDO/sj0p7KJhpYE76zAjo=";
+         "email-0.0.21" = "sha256-Ys47MiEwVZenRNfenT579Rb17ABQ4QizVFTWUq3+bAY=";
+         "encoded-words-0.2.0" = "sha256-KK9st0hLFh4dsrnLd6D8lC6pRFFs8W+WpZSGMGJcosk=";
+         "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
+@@ -53,16 +52,16 @@ let
+   };
+ in buildNpmPackage rec {
+   pname = "deltachat-desktop";
+-  version = "1.36.2";
++  version = "1.36.3";
  
    src = fetchFromGitHub {
      owner = "deltachat";
-     repo = "deltachat-core-rust";
+     repo = "deltachat-desktop";
      rev = "v${version}";
--    hash = "sha256-xadf6N5x3zdefwsKUFaVs71HmLMpJoUq5LL7IENsvC0=";
-+    hash = "sha256-zBstNj8IZ8ScwZxzvTxDPwe8R0n2z/EuvjbR+bJepJk=";
+-    hash = "sha256-0f3i+ZmORq1IDdzsIJo7e4lCnC3K1B5SY9pjpGM8+ro=";
++    hash = "sha256-OmAWABZLTNU8EzXl2Rp/Y4DJcaqXuMt14ReaJbHx/u8=";
    };
  
-   patches = [
-@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.importCargoLock {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
--      "async-imap-0.6.0" = "sha256-q6ZDm+4i+EtiMgkW/8LQ/TkDO/sj0p7KJhpYE76zAjo=";
-       "email-0.0.21" = "sha256-Ys47MiEwVZenRNfenT579Rb17ABQ4QizVFTWUq3+bAY=";
-       "encoded-words-0.2.0" = "sha256-KK9st0hLFh4dsrnLd6D8lC6pRFFs8W+WpZSGMGJcosk=";
-       "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
+-  npmDepsHash = "sha256-9gfqVFGmouGd+E78/GDKyanHEvA37OZSR1zBEpVOYF0=";
++  npmDepsHash = "sha256-u2hYIhXGMnjAp5T2h4THcTL5Om4Zg8aTO3NpSiphAXc=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
