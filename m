@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_43_=E2=86=92_44?=
-Date: Tue, 18 Apr 2023 22:35:50 +0000
-Message-ID: <218143.c1513870822@nixpkgs.nixlore.dev>
-In-Reply-To: <218143@nixpkgs.nixlore.dev>
-References: <218143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.27 -> 1.5.28
+Date: Tue, 18 Apr 2023 23:16:31 +0000
+Message-ID: <218120.c1513901056@nixpkgs.nixlore.dev>
+In-Reply-To: <218120@nixpkgs.nixlore.dev>
+References: <218120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1513870822
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218120#issuecomment-1513901056
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pennae, see #226526
+rebased onto a base on which it actually builds (for some reason, even though ofborg succeeded, compilation failed locally).
+
+also applied the upstream patch for https://github.com/NixOS/nixpkgs/issues/226526, which seems to resolve the issue
