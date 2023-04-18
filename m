@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation
-Date: Mon, 17 Apr 2023 13:50:56 +0000
-Message-ID: <221723.rc1168733678@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 08:21:01 +0000
+Message-ID: <221723.rc1169671504@nixpkgs.nixlore.dev>
 In-Reply-To: <221723.rc1162871362@nixpkgs.nixlore.dev>
 References: <221723@nixpkgs.nixlore.dev> <221723.rc1162871362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1168733678
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1169671504
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ meson ninja pkg-config ];
 > +  nativeBuildInputs = [ meson ninja pkg-config wayland  ];
 
-Does it have split outputs? Can you just depend on `wayland.bin`?
+Shouldn't nativeBuildInputs do that by default?
