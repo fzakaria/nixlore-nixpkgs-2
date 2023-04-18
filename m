@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plausible: add package option
-Date: Tue, 18 Apr 2023 19:10:25 +0000
-Message-ID: <226689.c1513668537@nixpkgs.nixlore.dev>
-In-Reply-To: <226689@nixpkgs.nixlore.dev>
-References: <226689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: fix notification sounds when which isn't in PATH
+Date: Tue, 18 Apr 2023 19:10:27 +0000
+Message-ID: <226661.c1513668562@nixpkgs.nixlore.dev>
+In-Reply-To: <226661@nixpkgs.nixlore.dev>
+References: <226661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226689#issuecomment-1513668537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226661#issuecomment-1513668562
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
