@@ -1,27 +1,29 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
-Date: Tue, 18 Apr 2023 12:26:34 +0000
-Message-ID: <226771.rc1169958972@nixpkgs.nixlore.dev>
-In-Reply-To: <226771.rc1169497873@nixpkgs.nixlore.dev>
-References: <226771@nixpkgs.nixlore.dev> <226771.rc1169497873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-emoji-linux: init at 2.22.8.79-1
+Date: Tue, 18 Apr 2023 12:27:18 +0000
+Message-ID: <226690.rc1169959846@nixpkgs.nixlore.dev>
+In-Reply-To: <226690.rc1169948427@nixpkgs.nixlore.dev>
+References: <226690@nixpkgs.nixlore.dev> <226690.rc1169948427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1169958972
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226690#discussion_r1169959846
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/owmods-cli/default.nix b/pkgs/applications/misc/owmods-cli/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/data/fonts/whatsapp-emoji/default.nix b/pkgs/data/fonts/whatsapp-emoji/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    installShellCompletion --cmd owmods \
-> +    dist/cli/completions/owmods.{bash,fish,zsh}
-> +  '';
+> +    owner = "dmlls";
+> +    repo = pname;
+> +    sha256 = "sha256-AYdyNZYskBNT3v2wl+M0BAYi5piwmrVIDfucSZ3nfTE=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "CLI version of the mod manager for Outer Wilds Mod Loader";
-> +    longDescription = ''
-> +    The CLI interface for the mod manager for the Outer Wilds Mod Loader, made with clap.
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +  ];
 
-Removed the longDescription as suggested.
+if i don't specify this it will try to write at $HOME
+
+https://github.com/dmlls/whatsapp-emoji-linux/blob/8bfc015ad7085a2ef515f5e95147765a7d7d3767/Makefile#L29
