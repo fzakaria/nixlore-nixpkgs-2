@@ -1,15 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `teams` missing icon on KDE
-Date: Tue, 18 Apr 2023 18:49:40 +0000
-Message-ID: <226729.c1513644750@nixpkgs.nixlore.dev>
-In-Reply-To: <226729@nixpkgs.nixlore.dev>
-References: <226729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix lints
+Date: Tue, 18 Apr 2023 18:52:21 +0000
+Message-ID: <226889.merged.1681843941@nixpkgs.nixlore.dev>
+In-Reply-To: <226889@nixpkgs.nixlore.dev>
+References: <226889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226729#issuecomment-1513644750
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226889
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #226903 to hopefully fix. @JonBoyleCoding can you test it to see if it helps?
+Merged into master as 9a1f5d4248a5038b49b632444eca9ab5784253b4.
