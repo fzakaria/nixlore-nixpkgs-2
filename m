@@ -1,40 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.pop-shell: unstable-2022-10-11 -> unstable-2023-04-05
-Date: Tue, 18 Apr 2023 09:06:17 +0000
-Message-ID: <226825.patch.b4f4557d8524@nixpkgs.nixlore.dev>
-In-Reply-To: <226825@nixpkgs.nixlore.dev>
-References: <226825@nixpkgs.nixlore.dev>
+Subject: Package request: slint vscode plugin
+Date: Tue, 18 Apr 2023 09:07:56 +0000
+Message-ID: <226826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226825/commits/b4f4557d85243654a2f793e817519ab325fda954
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226826
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This supports GNOME 44.
----
- pkgs/desktops/gnome/extensions/pop-shell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-index 839a4d9949f2..096939c9fa94 100644
---- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-pop-shell";
--  version = "unstable-2022-10-11";
-+  version = "unstable-2023-04-05";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "shell";
--    rev = "886a069c0582b371e90ac3602b1747ea5fba616c";
--    hash = "sha256-DwJ3IFhYuEW0LQrmN/mOspEiudj4X5BCLhdOyP74EVs=";
-+    rev = "fab66e19a91c47495a213218f0a247cbc5f58c1f";
-+    hash = "sha256-8eHiZyQzORvdZVgA0bgbmv50w+qhxcK2ItcvCjBJ0eE=";
-   };
- 
-   nativeBuildInputs = [ glib nodePackages.typescript gjs ];
+vscode plugin for slint-lsp.
+
+The existing vcsode plugin comes with its own version of slint-lsp - a compiled binary - that will not work under nixos.
+
+While slint-lsp already exists, the vscode plugin will not use it, it seems the may be reluctant to change this but are willing to review PRs, see <https://github.com/slint-ui/slint/issues/2577>.
+
+But perhaps a better solution may be to package the vscode plugin in nixpkgs with a link to the version to the specific slint-lsp that is supported.
+
+Also see https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/development/tools/misc/slint-lsp/default.nix /CC:@xgroleau
+
+**Metadata**
+
+* homepage URL: https://slint-ui.com/
+* source URL: https://github.com/slint-ui/slint/
+* license: gpl3+.
+* platforms: all (I think)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226826
