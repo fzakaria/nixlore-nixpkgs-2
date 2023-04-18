@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 43 -> 44
-Date: Tue, 18 Apr 2023 10:43:25 +0000
-Message-ID: <226793.merged.1681814605@nixpkgs.nixlore.dev>
-In-Reply-To: <226793@nixpkgs.nixlore.dev>
-References: <226793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bdd: init at unstable-2022-07-14
+Date: Tue, 18 Apr 2023 10:53:18 +0000
+Message-ID: <226800.c1512868178@nixpkgs.nixlore.dev>
+In-Reply-To: <226800@nixpkgs.nixlore.dev>
+References: <226800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226793
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226800#issuecomment-1512868178
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9c199dbc61f21cc04a15f267c8b9a871281222b.
+This fails to build with OCaml < 4.05. It would be nice to add a corresponding `minimalOCamlVersion`. Thanks.
