@@ -1,42 +1,59 @@
-From: "dacioromero" <dacioromero@users.noreply.github.com>
+From: "Dacio Romero" <dacioromero@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.arcmenu: 43 -> 44
-Date: Tue, 18 Apr 2023 05:57:16 +0000
-Message-ID: <226793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 43 -> 44
+Date: Tue, 18 Apr 2023 05:57:17 +0000
+Message-ID: <226793.patch.f20115d27df7@nixpkgs.nixlore.dev>
+In-Reply-To: <226793@nixpkgs.nixlore.dev>
+References: <226793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226793/commits/f20115d27df7e71183fd54f896ee08a4319414e1
 X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.com/arcmenu/ArcMenu/-/releases/v44.1
-
-Updated patch for latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226793
-base-commit: 220889f0693af75ad6dfbc9b76198f2163ff9cc6
+ pkgs/desktops/gnome/extensions/arcmenu/default.nix     | 6 +++---
+ pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch | 7 +++----
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+index b14e48d62dfe..8a0c7c29deb6 100644
+--- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
++++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-arcmenu";
+-  version = "43";
++  version = "44";
+ 
+   src = fetchFromGitLab {
+     owner = "arcmenu";
+     repo = "ArcMenu";
+-    rev = "v${version}";
+-    sha256 = "sha256-Mb3C2H7jq+zVcLjb0iaiIdO6zmU54vhuYxhN6oBCyP8=";
++    rev = "v44.1";
++    sha256 = "sha256-+aPBRxjL5lgdm96SbRZnp+9o9nl2N8Rb3dehMAv883c=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
+index 5d8584f52a6a..3fd46e080649 100644
+--- a/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
++++ b/pkgs/desktops/gnome/extensions/arcmenu/fix_gmenu.patch
+@@ -1,11 +1,10 @@
+ --- a/extension.js
+ +++ b/extension.js
+-@@ -23,6 +23,8 @@
+-
+- const Me = imports.misc.extensionUtils.getCurrentExtension();
++@@ -20,6 +20,8 @@
++ const ExtensionUtils = imports.misc.extensionUtils;
++ const Me = ExtensionUtils.getCurrentExtension();
+ 
+ +imports.gi.GIRepository.Repository.prepend_search_path('@gmenu_path@');
+ +
+- const {GLib, Gio, St} = imports.gi;
+  const Constants = Me.imports.constants;
+  const Controller = Me.imports.controller;
