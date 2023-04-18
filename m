@@ -1,45 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Xfce updates
-Date: Tue, 18 Apr 2023 08:50:24 +0000
-Message-ID: <226822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xfce.tumbler: 4.18.0 -> 4.18.1
+Date: Tue, 18 Apr 2023 08:50:25 +0000
+Message-ID: <226822.patch.5397643a99f7@nixpkgs.nixlore.dev>
+In-Reply-To: <226822@nixpkgs.nixlore.dev>
+References: <226822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226822/commits/5397643a99f7253f1ac1f0814c38e8c0e067ed48
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/xfce-mirror/tumbler/compare/tumbler-4.18.0...tumbler-4.18.1
-https://github.com/xfce-mirror/xfconf/compare/xfconf-4.18.0...xfconf-4.18.1
-https://github.com/xfce-mirror/xfce4-genmon-plugin/compare/xfce4-genmon-plugin-4.1.1...xfce4-genmon-plugin-4.2.0
-https://github.com/xfce-mirror/xfce4-timer-plugin/compare/xfce4-timer-plugin-1.7.1...xfce4-timer-plugin-1.7.2
-
-https://user-images.githubusercontent.com/20080233/232726889-7d5d107b-cebf-4647-bc9d-a49630cf085a.jpg
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/xfce/tumbler/-/compare/tumbler-4.18.0...tumbler-4.18.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226822
-base-commit: 660b0645ea4f9fde0e6a0d2540df9ef6f66b563a
+ pkgs/desktops/xfce/core/tumbler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/tumbler/default.nix b/pkgs/desktops/xfce/core/tumbler/default.nix
+index 9d47d1ec7a35..609c8f17d6ee 100644
+--- a/pkgs/desktops/xfce/core/tumbler/default.nix
++++ b/pkgs/desktops/xfce/core/tumbler/default.nix
+@@ -15,9 +15,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "tumbler";
+-  version = "4.18.0";
++  version = "4.18.1";
+ 
+-  sha256 = "sha256-qxbS0PMhwVk2I3fbblJEeIuI72xSWVsQx5SslhOvg+c=";
++  sha256 = "sha256-hn77W8IsvwNc9xSuDe9rXw9499olOvvJ2P7q+26HIG8=";
+ 
+   buildInputs = [
+     libxfce4util
