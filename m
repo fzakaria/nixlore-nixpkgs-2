@@ -1,41 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stargazer: init
-Date: Tue, 18 Apr 2023 01:51:20 +0000
-Message-ID: <226584.rc1169409442@nixpkgs.nixlore.dev>
-In-Reply-To: <226584.rc1169388532@nixpkgs.nixlore.dev>
-References: <226584@nixpkgs.nixlore.dev> <226584.rc1169388532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-emoji: 3.1.0 -> 3.2.0
+Date: Tue, 18 Apr 2023 01:55:45 +0000
+Message-ID: <226715.r1389156415@nixpkgs.nixlore.dev>
+In-Reply-To: <226715@nixpkgs.nixlore.dev>
+References: <226715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1169409442
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226715#pullrequestreview-1389156415
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-> @@ -0,0 +1,197 @@
-> [...]
-> +    response-timeout = ${toString cfg.responseTimeout}
-> +
-> +    [:tls]
-> +    store = ${toString cfg.store}
-> +    organization = ${cfg.certOrg}
-> +    gen-certs = ${boolToString cfg.genCerts}
-> +    regen-certs = ${boolToString cfg.regenCerts}
-> +    ${if cfg.certLifetime == "0" then "" else cfg.certLifetime}
+Approved.
 
-Oh, the time parameter is written as a string? Curious.
+Builds and seems to work for me.
 
-Nonetheless, I believe you should use optionalString:
+I made the following snippet to test with:
 
- ```suggestion
-    ${optionalString (cfg.certLifetime != "0") cfg.certLifetime}
+```bash
+nix_() { nix --experimental-features 'nix-command flakes' "$@" }
+
+rofiEmojiOut=$(nix_ build .#rofi-emoji --print-out-paths)
+XDG_DATA_DIRS="$rofiEmojiOut/share" nix_ run .#rofi -- \
+    -plugin-path $rofiEmojiOut/lib/rofi \
+    -modi emoji \
+    -show emoji
 ```
 
-P.S.: shouldn't this be something like 
+I can confirm that Emoji 15.0 emoji now show up: when using `nixpkgs#rofi-emoji`, "shaking face" can't be found. When using `.#rofi-emoji` on this branch, "shaking face" is found.
 
- ```suggestion
-    cert-lifetime = ${optionalString (cfg.certLifetime != "0") cfg.certLifetime}
-```
+Nix changes look trivially correct. LGTM.
 
-?
+Reviewed-by: jchv <jchv@users.noreply.github.com>
