@@ -1,15 +1,17 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: only include Darwin target dependencies when targeting Darwin
-Date: Tue, 18 Apr 2023 15:00:48 +0000
-Message-ID: <225788.c1513311761@nixpkgs.nixlore.dev>
-In-Reply-To: <225788@nixpkgs.nixlore.dev>
-References: <225788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gp-saml-gui: init at version 0.1
+Date: Tue, 18 Apr 2023 15:01:55 +0000
+Message-ID: <225888.r1390332788@nixpkgs.nixlore.dev>
+In-Reply-To: <225888@nixpkgs.nixlore.dev>
+References: <225888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225788#issuecomment-1513311761
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888#pullrequestreview-1390332788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping. Do you need other changes to the PR?
+Changes requested.
+
+Please add yourself as a maintainer by adding an alphabetically sorted entry to `maintainers/maintainer-list.nix` and commit this change into a separate commit with the message ``maintainers: add NAME`` into this PR.
