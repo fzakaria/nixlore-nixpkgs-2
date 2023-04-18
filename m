@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Tue, 18 Apr 2023 14:27:34 +0000
-Message-ID: <219815.rc1170125858@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1159882485@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1159882485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbrola: split derivation for bin and data files
+Date: Tue, 18 Apr 2023 14:37:19 +0000
+Message-ID: <219898.r1390277978@nixpkgs.nixlore.dev>
+In-Reply-To: <219898@nixpkgs.nixlore.dev>
+References: <219898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1170125858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219898#pullrequestreview-1390277978
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +, symlinkJoin
-> +}:
-> +
-> +let
-> +  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
-> +  inherit (cudaPackages) backendStdenv cudaVersion;
-> +
-> +  # for cuda support, we are waiting on opencv: misc CUDA-related updates and fixes; add enableLto #221370
+Approved.
 
-So you can resolve the comment now?
+Change makes sense, code looks good
+
+Not tested
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
