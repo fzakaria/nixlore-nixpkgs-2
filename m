@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyorthanc: 1.11.4 -> 1.11.5
-Date: Tue, 18 Apr 2023 14:25:13 +0000
-Message-ID: <226820.merged.1681827913@nixpkgs.nixlore.dev>
-In-Reply-To: <226820@nixpkgs.nixlore.dev>
-References: <226820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: 0.4.0 -> 0.4.1
+Date: Tue, 18 Apr 2023 14:26:16 +0000
+Message-ID: <226816.r1390253382@nixpkgs.nixlore.dev>
+In-Reply-To: <226816@nixpkgs.nixlore.dev>
+References: <226816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226816#pullrequestreview-1390253382
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 944012d075d76f8e0dba97c4fb199968682875d7.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
