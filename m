@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air: 1.42.0 -> 1.43.0
-Date: Tue, 18 Apr 2023 00:48:40 +0000
-Message-ID: <226743.patch.77aa927abcc7@nixpkgs.nixlore.dev>
-In-Reply-To: <226743@nixpkgs.nixlore.dev>
-References: <226743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: init
+Date: Tue, 18 Apr 2023 00:56:46 +0000
+Message-ID: <226584.rc1169387414@nixpkgs.nixlore.dev>
+In-Reply-To: <226584.patch.35bd82f0fa7b@nixpkgs.nixlore.dev>
+References: <226584@nixpkgs.nixlore.dev> <226584.patch.35bd82f0fa7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226743/commits/77aa927abcc77c0e124b6ddee69356f8012c2d36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1169387414
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/air/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -89,6 +89,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - [jellyseerr](https://github.com/Fallenbagel/jellyseerr), a web-based requests manager for Jellyfin, forked from Overseerr. Available as [services.jellyseerr](#opt-services.jellyseerr.enable).
+>  
+> +- [stargazer](https://sr.ht/~zethra/stargazer/), a fast and easy to use Gemini server.Available as [services.stargazer](#opt-services.stargazer.enable).
 
-diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
-index 89c7d977e720..92dcf2cf3af9 100644
---- a/pkgs/development/tools/air/default.nix
-+++ b/pkgs/development/tools/air/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "air";
--  version = "1.42.0";
-+  version = "1.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "cosmtrek";
-     repo = "air";
-     rev = "v${version}";
--    hash = "sha256-3lnCqetpQ0Gnms5AR7/+eKV8jxhfv0R2LJ4l+74edt4=";
-+    hash = "sha256-gFMT/casY2ASbh0UzUjtgVGCiVFcFHBlvWlRptqRw3Y=";
-   };
- 
--  vendorHash = "sha256-uVN99Sgjwtg0IaDuMfuDKWRZRYKVp9UDJwinr56eXOg=";
-+  vendorHash = "sha256-n2Ei+jckSYAydAdJnMaPc7FGUcwSbC49hk6nlDyDMPE=";
- 
-    ldflags = [ "-s" "-w" "-X=main.airVersion=${version}" ];
- 
+```suggestion
+- [stargazer](https://sr.ht/~zethra/stargazer/), a fast and easy to use Gemini server. Available as [services.stargazer](#opt-services.stargazer.enable).
+```
