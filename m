@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-scheduler: init at 0.10.1
-Date: Tue, 18 Apr 2023 15:11:27 +0000
-Message-ID: <226349.merged.1681830687@nixpkgs.nixlore.dev>
-In-Reply-To: <226349@nixpkgs.nixlore.dev>
-References: <226349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-parler: init at 2.3
+Date: Tue, 18 Apr 2023 15:11:39 +0000
+Message-ID: <226375.merged.1681830699@nixpkgs.nixlore.dev>
+In-Reply-To: <226375@nixpkgs.nixlore.dev>
+References: <226375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226375
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ff98694929a5d20fe75c3761f3fba35defb040.
+Merged into master as 9d7bfc20680d8d3fa5a16e9f39b924fc60d0a35f.
