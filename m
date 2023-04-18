@@ -1,29 +1,17 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.7.85 -> 0.7.87
-Date: Tue, 18 Apr 2023 22:16:28 +0000
-Message-ID: <226516.rc1170619384@nixpkgs.nixlore.dev>
-In-Reply-To: <226516.patch.c2f146f31df9@nixpkgs.nixlore.dev>
-References: <226516@nixpkgs.nixlore.dev> <226516.patch.c2f146f31df9@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 112.0+ crashes on Wayland with scaling
+Date: Tue, 18 Apr 2023 22:17:49 +0000
+Message-ID: <226539.c1513858070@nixpkgs.nixlore.dev>
+In-Reply-To: <226539@nixpkgs.nixlore.dev>
+References: <226539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226516#discussion_r1170619384
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226539#issuecomment-1513858070
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/xemu/default.nix b/pkgs/applications/emulators/xemu/default.nix
-> @@ -89,20 +89,19 @@ stdenv.mkDerivation (self: {
-> [...]
-> -    branch = "master";
-> -    commit = "d8fa50e524c22f85ecb2e43108fd6a5501744351";
-> -    inherit (self) version;
-> -  in ''
-> +   preConfigure = let
-> +        # When the data below can't be obtained through git, the build process tries
-> +        # to run `XEMU_COMMIT=$(cat XEMU_COMMIT)` (and similar)
-> +        rev = "4a99fd0f1855fc52e15885812abd3ee4bb2b3847";
+The crashes looks similar because they are both wayland errors that end up in the crash handler, but the crashes in the original issue won't be fixed by those patches.
 
-Nix noob. How can we get `rev` hash from `src = fetchFromGitHub { rev = "v${version}" }` for this?
-
-Also, see https://github.com/NixOS/nixpkgs/pull/220275
+EDIT: actually https://hg.mozilla.org/integration/autoland/rev/ddba22b4de24 might stop these crashes, but I don't know if firefox can recover from a broken wayland client connection
