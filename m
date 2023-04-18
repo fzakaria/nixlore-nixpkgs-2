@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.7 -> 1.8
-Date: Tue, 18 Apr 2023 18:44:08 +0000
-Message-ID: <226371.c1513637789@nixpkgs.nixlore.dev>
-In-Reply-To: <226371@nixpkgs.nixlore.dev>
-References: <226371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.18.1 -> 1.21.0
+Date: Tue, 18 Apr 2023 18:44:55 +0000
+Message-ID: <226329.c1513638667@nixpkgs.nixlore.dev>
+In-Reply-To: <226329@nixpkgs.nixlore.dev>
+References: <226329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226371#issuecomment-1513637789
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226329#issuecomment-1513638667
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ameba` requires [this patch](https://github.com/crystal-ameba/ameba/commit/c7f2cba409787a1928fbb54494b4645ec11005cc.patch). Otherwise, LGTM.
+Result of `nixpkgs-review pr 226329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- streamlit
+- streamlit.dist
