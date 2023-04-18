@@ -1,120 +1,42 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacsWithPackages: link info files from Emacs packages
-Date: Tue, 18 Apr 2023 14:49:13 +0000
-Message-ID: <226870.patch.47808af49502@nixpkgs.nixlore.dev>
-In-Reply-To: <226870@nixpkgs.nixlore.dev>
-References: <226870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: enable keylocation=http://
+Date: Tue, 18 Apr 2023 14:51:38 +0000
+Message-ID: <226871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226870/commits/47808af49502d1a0fbbdc6803d7b282917341abe
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226871
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this commit, only info files from Emacs where present in the
-"emacs-with-packages" derivation. With this commit, info files from
-packages are also referenced.
----
- pkgs/applications/editors/emacs/generic.nix   |  7 +++++--
- .../editors/emacs/test/with-packages.nix      | 21 +++++++++++++++++++
- pkgs/build-support/emacs/wrapper.nix          | 12 +++++++++--
- 3 files changed, 36 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/test/with-packages.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 53043294539a..6ac31413099b 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -14,7 +14,7 @@
- , sigtool, jansson, harfbuzz, sqlite, nixosTests
- , recurseIntoAttrs, emacsPackagesFor
- , libgccjit, makeWrapper # native-comp params
--, fetchFromSavannah, fetchFromBitbucket
-+, fetchFromSavannah, fetchFromBitbucket, callPackage
- 
-   # macOS dependencies for NS and macPort
- , AppKit, Carbon, Cocoa, IOKit, OSAKit, Quartz, QuartzCore, WebKit
-@@ -253,7 +253,10 @@ in
-     inherit nativeComp;
-     treeSitter = withTreeSitter;
-     pkgs = recurseIntoAttrs (emacsPackagesFor finalAttrs.finalPackage);
--    tests = { inherit (nixosTests) emacs-daemon; };
-+    tests = {
-+      inherit (nixosTests) emacs-daemon;
-+      with-packages = callPackage ./test/with-packages.nix { };
-+    };
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/editors/emacs/test/with-packages.nix b/pkgs/applications/editors/emacs/test/with-packages.nix
-new file mode 100644
-index 000000000000..61922105829f
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/test/with-packages.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, emacs, ... }:
-+
-+let
-+  # name of a package containing a .info file (bonus points if it has
-+  # no/few dependencies):
-+  emacsPackage = "dash";
-+  infoFile = "${emacsPackage}.info";
-+  emacsWithPackages =
-+    emacs.pkgs.withPackages (epkgs: [ epkgs.${emacsPackage} ]);
-+  testDirectory = "${emacsWithPackages}/share/info/";
-+in stdenv.mkDerivation {
-+  name = "emacs-with-packages-test";
-+  buildCommand = ''
-+    if ! [ -e ${testDirectory}/${infoFile} ]; then
-+      echo "${infoFile} should have been in ${testDirectory} but wasn't"
-+      exit 1
-+    fi
-+
-+    touch $out
-+  '';
-+}
-diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index a8358798a8fd..83df3e17a3a8 100644
---- a/pkgs/build-support/emacs/wrapper.nix
-+++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -59,7 +59,7 @@ runCommand
-   (appendToName "with-packages" emacs).name
-   {
-     nativeBuildInputs = [ emacs lndir makeWrapper ];
--    inherit emacs explicitRequires;
-+    inherit emacs explicitRequires lndir;
- 
-     preferLocalBuild = true;
-     allowSubstitutes = false;
-@@ -114,6 +114,7 @@ runCommand
-           done
-         }
-         mkdir -p $out/bin
-+        mkdir -p $out/share/info
-         mkdir -p $out/share/emacs/site-lisp
-         ${optionalString nativeComp ''
-           mkdir -p $out/share/emacs/native-lisp
-@@ -141,6 +142,7 @@ runCommand
- 
-         linkEmacsPackage() {
-           linkPath "$1" "bin" "bin"
-+          linkPath "$1" "share/info" "share/info"
-           linkPath "$1" "share/emacs/site-lisp" "share/emacs/site-lisp"
-           ${optionalString nativeComp ''
-             linkPath "$1" "share/emacs/native-lisp" "share/emacs/native-lisp"
-@@ -240,7 +242,13 @@ runCommand
- 
-     mkdir -p $out/share
-     # Link icons and desktop files into place
--    for dir in applications icons info man emacs; do
-+    for dir in applications icons man emacs; do
-       ln -s $emacs/share/$dir $out/share/$dir
-     done
-+
-+    # Link info files from both Emacs and its packages:
-+    mkdir $out/share/info
-+    $lndir/bin/lndir -silent "$emacs/share/info" "$out/share/info"
-+    $lndir/bin/lndir -silent "$deps/share/info" "$out/share/info"
-+    unlink "$out/share/info/dir"
-   ''
+When ZFS is built with cURL, it allows retrieving encryption keys from URLs automatically.
+
+This PR also adds some tests to make sure this functionality works.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226871
+base-commit: cccb7c49c27249c77f183f5b305dccb8381543e8
