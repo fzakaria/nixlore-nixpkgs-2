@@ -1,50 +1,49 @@
-From: "Vinny Meller" <vinnymeller@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twm: 0.1.1 -> 0.4.0
-Date: Tue, 18 Apr 2023 06:01:26 +0000
-Message-ID: <226794.patch.6f6df175b008@nixpkgs.nixlore.dev>
-In-Reply-To: <226794@nixpkgs.nixlore.dev>
-References: <226794@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-04-18
+Date: Tue, 18 Apr 2023 06:01:56 +0000
+Message-ID: <226795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226794/commits/6f6df175b00805eed4385393f7f18ad7f07f41ce
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/twm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+According to [23.05 schedule](https://github.com/NixOS/nixpkgs/issues/223562), this is the last iteration that can contain breaking changes to [Release Critical Packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html).
 
-diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
-index 9109547a1d33..524f74f33182 100644
---- a/pkgs/tools/misc/twm/default.nix
-+++ b/pkgs/tools/misc/twm/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "twm";
--  version = "0.1.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "vinnymeller";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YURzNHbmGLEqNEcc4FImIqn/KcRwGdxYXM5QzM3dxbo=";
-+    sha256 = "sha256-CC3FlEX86mrRi+TFOoswHEaxKbvFm5fHSqbikgZdPA8=";
-   };
- 
--  cargoHash = "sha256-sc2/eQZjY1x5KIzQ+yr8NgAMKJ6iHWwCy6fRSBp7Fw4=";
-+  cargoHash = "sha256-TCqXoFkxwqYuztaPdtfcSVL6psYkVaafOrUT6bUd8ig=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-@@ -26,6 +26,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A customizable workspace manager for tmux";
-     homepage = "https://github.com/vinnymeller/twm";
-+    changelog = "https://github.com/vinnymeller/twm/releases/tag/v${version}";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ vinnymeller ];
-   };
+##### Helpful links
+
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/224806
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+- [x] `stdenv` doesn't build on x86_64-darwin
+  ```
+  error: output '/nix/store/4kg5amiq7hqrj29b88q0nmwmpf42vwal-stdenv-darwin' is not allowed to refer to the following paths:
+         /nix/store/c7ld8w5d3w9y074fpss6i3gfkrw5g6gz-SDKs
+  ```
+  (Hydra [shows](https://hydra.nixos.org/log/zkw8dy0jqz2ak0ndh9fz19hzwcfda29b-stdenv-darwin.drv) just an empty log)
+  Solved by e7eb209fed6d400bab258baece1c6f6f50e14eea
+- [x] `haskellPackages.ghc` on aarch64-darwin (only)
+  https://hydra.nixos.org/build/216912533#tabs-buildsteps
+  https://github.com/NixOS/nixpkgs/pull/227919
+- [x] `postgresql` (all versions probably) on aarch64-darwin (only);
+  https://hydra.nixos.org/build/216681345#tabs-buildsteps
+  ```
+  error: output '/nix/store/pyildgppqp611v4wswhcnxwrdma52s22-postgresql-14.7' is not allowed to refer to the following paths:
+           /nix/store/dzxdakiazglahca47jz5vagx80wxl1l1-clang-wrapper-11.1.0
+  ```
+    https://github.com/NixOS/nixpkgs/pull/227919
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226795
+base-commit: 1d5ff2163e7a9611d4f808ae2c404f45e1566c36
