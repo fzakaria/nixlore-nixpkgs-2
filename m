@@ -1,34 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nodejs-18_x: 18.15.0 -> 18.16.0
-Date: Tue, 18 Apr 2023 06:02:37 +0000
-Message-ID: <226795.patch.aae28d05fe8a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_042/100]_libxml2:_2.10.3_=E2=86=92_2.10.4?=
+Date: Tue, 18 Apr 2023 06:02:38 +0000
+Message-ID: <226795.patch.40074520d171@nixpkgs.nixlore.dev>
 In-Reply-To: <226795@nixpkgs.nixlore.dev>
 References: <226795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795/commits/aae28d05fe8acc8bfe4a8ccfb05ac5088db3a508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795/commits/40074520d171d4b2f468db3ba26a9079892a7146
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v18.16.0
+https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.10.3...v2.10.4
+
+- CVE-2023-29469: Hashing of empty dict strings isn't deterministic
+- CVE-2023-28484: Fix null deref in xmlSchemaFixupComplexType
 ---
- pkgs/development/web/nodejs/v18.nix | 4 ++--
+ pkgs/development/libraries/libxml2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 988a4ea5263c..bb3a2545ea5f 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -9,8 +9,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "18.15.0";
--  sha256 = "sha256-jkTWUBj/lzKEGVwjGGRpoOpAgul+xCAOX1cG1VhNqjc=";
-+  version = "18.16.0";
-+  sha256 = "sha256-M9gaIz4jWlCa3aSk8iCQCNBFkZed5rPw9nwckGCT8Rg=";
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 23123940057d..a5eafa0fdecb 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -34,7 +34,7 @@ in
+ let
+ libxml = stdenv.mkDerivation rec {
+   pname = "libxml2";
+-  version = "2.10.3";
++  version = "2.10.4";
+ 
+   outputs = [ "bin" "dev" "out" "doc" ]
+     ++ lib.optional pythonSupport "py"
+@@ -43,7 +43,7 @@ libxml = stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
+-    sha256 = "XSzD14vsPb4hKp1/pimtolp9qSivQyyTBg/1wX7iipw=";
++    sha256 = "7QyRxYRQCPGTZznk7uIDVTHByUdCxlQfRO5m2IWUjUU=";
+   };
+ 
    patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
