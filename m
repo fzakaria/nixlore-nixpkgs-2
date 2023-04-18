@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.103.0 -> 1.104.0
-Date: Tue, 18 Apr 2023 14:26:34 +0000
-Message-ID: <226616.c1513254508@nixpkgs.nixlore.dev>
-In-Reply-To: <226616@nixpkgs.nixlore.dev>
-References: <226616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nova: init at 3.6.2
+Date: Tue, 18 Apr 2023 14:27:56 +0000
+Message-ID: <226840.rc1170126404@nixpkgs.nixlore.dev>
+In-Reply-To: <226840@nixpkgs.nixlore.dev>
+References: <226840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226616#issuecomment-1513254508
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226840#discussion_r1170126404
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/cluster/nova-bin/default.nix b/pkgs/applications/networking/cluster/nova-bin/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    longDescription = "Nova scans your cluster for installed Helm charts, then cross-checks them against all known Helm repositories. If it finds an updated version of the chart you're using, or notices your current version is deprecated, it will let you know.";
+> +    homepage = "https://nova.docs.fairwinds.com/";
+> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> +    license = licenses.asl20;
+> +    maintainers = [ "QJOLY <github@thoughtless.eu>" ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2095
+```suggestion
+    maintainers = with maintainers; [ qjoly ];
+```
