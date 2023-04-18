@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom-stable: init at v1.1
-Date: Sun, 16 Apr 2023 20:18:11 +0000
-Message-ID: <217250.c1510476805@nixpkgs.nixlore.dev>
-In-Reply-To: <217250@nixpkgs.nixlore.dev>
-References: <217250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_supercollider:_3.12.2_=E2=86=92_3.13.0?=
+Date: Tue, 18 Apr 2023 15:38:27 +0000
+Message-ID: <217531.merged.1681832307@nixpkgs.nixlore.dev>
+In-Reply-To: <217531@nixpkgs.nixlore.dev>
+References: <217531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217250#issuecomment-1510476805
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to v1.1 release. It's ready for review now.
+Merged into master as b5c0efeaf86d8409b7908c331835835411d04e55.
