@@ -1,38 +1,56 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PageEdit: fix build on aarch64-darwin
-Date: Tue, 18 Apr 2023 11:41:15 +0000
-Message-ID: <226841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PageEdit: fix build on aarch64-darwin
+Date: Tue, 18 Apr 2023 11:41:16 +0000
+Message-ID: <226841.patch.cdb1801e28b8@nixpkgs.nixlore.dev>
+In-Reply-To: <226841@nixpkgs.nixlore.dev>
+References: <226841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226841/commits/cdb1801e28b8e908174b49468702feaabb4cbc34
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226841
-base-commit: d2f4583edc1190820a0e3da837f9c6195a587f30
+ pkgs/applications/office/PageEdit/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/PageEdit/default.nix b/pkgs/applications/office/PageEdit/default.nix
+index 4d52782c857a..b95eb6cb51e4 100644
+--- a/pkgs/applications/office/PageEdit/default.nix
++++ b/pkgs/applications/office/PageEdit/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, mkDerivation, fetchFromGitHub, cmake, qtsvg, qtwebengine, qttranslations }:
++{ lib, stdenv, mkDerivation, fetchFromGitHub, cmake, qtsvg, qtwebengine, qttranslations, wrapQtAppsHook }:
+ 
+-mkDerivation rec {
+-  pname = "PageEdit";
++stdenv.mkDerivation rec {
++  pname = "pageedit";
+   version = "1.9.20";
+ 
+   src = fetchFromGitHub {
+@@ -11,10 +11,21 @@ mkDerivation rec {
+     hash = "sha256-naoflFANeMwabbdrNL3+ndvEXYT4Yqf+Mo77HcCexHE=";
+   };
+ 
+-  nativeBuildInputs = [ cmake qttranslations ];
++  nativeBuildInputs = [ cmake qttranslations wrapQtAppsHook ];
+   propagatedBuildInputs = [ qtsvg qtwebengine ];
+   cmakeFlags = [ "-DINSTALL_BUNDLED_DICTS=0" ];
+ 
++  installPhase =
++    if stdenv.isDarwin then ''
++      runHook preInstall
++
++      mkdir -p $out/Applications
++      cp -r bin/PageEdit.app $out/Applications
++      makeWrapper $out/Applications/PageEdit.app/Contents/MacOS/PageEdit $out/bin/pageedit
++
++      runHook postInstall
++    '' else null;
++
+   meta = with lib; {
+     description = "ePub XHTML Visual Editor";
+     homepage = "https://sigil-ebook.com/pageedit/";
