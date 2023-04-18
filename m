@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pahole: 1.24-unstable-2023-03-02 -> 1.25
-Date: Tue, 18 Apr 2023 18:49:09 +0000
-Message-ID: <226723.merged.1681843749@nixpkgs.nixlore.dev>
-In-Reply-To: <226723@nixpkgs.nixlore.dev>
-References: <226723@nixpkgs.nixlore.dev>
+Subject: Re: `teams` missing icon on KDE
+Date: Tue, 18 Apr 2023 18:49:40 +0000
+Message-ID: <226729.c1513644750@nixpkgs.nixlore.dev>
+In-Reply-To: <226729@nixpkgs.nixlore.dev>
+References: <226729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226723
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226729#issuecomment-1513644750
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f707051a908364bc7e860df6f40e8680bd0f1b7.
+Opened #226903 to hopefully fix. @JonBoyleCoding can you test it to see if it helps?
