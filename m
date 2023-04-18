@@ -1,42 +1,110 @@
-From: "apeschar" <apeschar@users.noreply.github.com>
+From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: enable keylocation=http://
-Date: Tue, 18 Apr 2023 14:51:38 +0000
-Message-ID: <226871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: enable keylocation=http://
+Date: Tue, 18 Apr 2023 14:51:39 +0000
+Message-ID: <226871.patch.0f05321d784f@nixpkgs.nixlore.dev>
+In-Reply-To: <226871@nixpkgs.nixlore.dev>
+References: <226871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226871/commits/0f05321d784fdd9e6b3a80aabe292a32d28e96c1
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When ZFS is built with cURL, it allows retrieving encryption keys from URLs automatically.
-
-This PR also adds some tests to make sure this functionality works.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When ZFS is built with cURL, it allows retrieving encryption keys from
+URLs automatically.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226871
-base-commit: cccb7c49c27249c77f183f5b305dccb8381543e8
+ nixos/tests/zfs.nix                    | 26 ++++++++++++++++++++++++--
+ pkgs/os-specific/linux/zfs/default.nix |  4 ++++
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index bcb9d9bcfd60..ce2796b67da4 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -80,6 +80,11 @@ let
+             fsType = "zfs";
+             options = [ "noauto" ];
+           };
++          virtualisation.fileSystems."/manual/httpkey" = {
++            device = "manual/httpkey";
++            fsType = "zfs";
++            options = [ "noauto" ];
++          };
+         };
+ 
+         specialisation.forcepool.configuration = {
+@@ -92,6 +97,19 @@ let
+             options = [ "noauto" ];
+           };
+         };
++
++        services.nginx = {
++          enable = true;
++          virtualHosts = {
++            localhost = {
++              locations = {
++                "/zfskey" = {
++                  return = ''200 "httpkeyabc"'';
++                };
++              };
++            };
++          };
++        };
+       };
+ 
+       testScript = ''
+@@ -130,6 +148,8 @@ let
+                 "zpool create -O mountpoint=legacy manual /dev/vdd1",
+                 "echo otherpass | zfs create "
+                 + "-o encryption=aes-256-gcm -o keyformat=passphrase manual/encrypted",
++                "zfs create -o encryption=aes-256-gcm -o keyformat=passphrase "
++                + "-o keylocation=http://localhost/zfskey manual/httpkey",
+                 "bootctl set-default nixos-generation-1-specialisation-encryption.conf",
+                 "sync",
+                 "zpool export automatic",
+@@ -141,10 +161,12 @@ let
+             machine.send_console("password\n")
+             machine.wait_for_unit("multi-user.target")
+             machine.succeed(
+-                "zfs get keystatus manual/encrypted | grep unavailable",
++                "zfs get -Ho value keystatus manual/encrypted | grep -Fx unavailable",
+                 "echo otherpass | zfs load-key manual/encrypted",
+                 "systemctl start manual-encrypted.mount",
+-                "umount /automatic /manual/encrypted /manual",
++                "zfs load-key manual/httpkey",
++                "systemctl start manual-httpkey.mount",
++                "umount /automatic /manual/encrypted /manual/httpkey /manual",
+                 "zpool destroy automatic",
+                 "zpool destroy manual",
+             )
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 8655bd2ed323..7476a0c845fe 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -10,6 +10,7 @@
+ , gawk, gnugrep, gnused, systemd
+ , smartmontools, enableMail ? false
+ , sysstat, pkg-config
++, curl
+ 
+ # Kernel dependencies
+ , kernel ? null
+@@ -76,6 +77,8 @@ let
+           nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
+         }/bin/exportfs"
+         substituteInPlace ./lib/libshare/smb.h        --replace "/usr/bin/net"            "${samba}/bin/net"
++        # Disable dynamic loading of libcurl
++        substituteInPlace ./config/user-libfetch.m4   --replace "curl-config --built-shared" "true"
+         substituteInPlace ./config/user-systemd.m4    --replace "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
+         substituteInPlace ./config/zfs-build.m4       --replace "\$sysconfdir/init.d"     "$out/etc/init.d" \
+                                                       --replace "/etc/default"            "$out/etc/default"
+@@ -111,6 +114,7 @@ let
+         ++ optional buildUser pkg-config;
+       buildInputs = optionals buildUser [ zlib libuuid attr libtirpc ]
+         ++ optional buildUser openssl
++        ++ optional buildUser curl
+         ++ optional (buildUser && enablePython) python3;
+ 
+       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
