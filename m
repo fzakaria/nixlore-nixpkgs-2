@@ -1,23 +1,27 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: fix version, only build the main package
-Date: Tue, 18 Apr 2023 20:55:50 +0000
-Message-ID: <226894.rc1170560910@nixpkgs.nixlore.dev>
-In-Reply-To: <226894.rc1170441697@nixpkgs.nixlore.dev>
-References: <226894@nixpkgs.nixlore.dev> <226894.rc1170441697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: 1.13.1 -> 1.15.1 and build on Darwin
+Date: Tue, 18 Apr 2023 20:57:18 +0000
+Message-ID: <226734.rc1170562501@nixpkgs.nixlore.dev>
+In-Reply-To: <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
+References: <226734@nixpkgs.nixlore.dev> <226734.patch.a21ee82a38fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226894#discussion_r1170560910
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226734#discussion_r1170562501
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-> @@ -13,6 +13,8 @@ buildGoModule rec {
->  
->    vendorHash = "sha256-BE/UnJw5elHYmyB+quN89ZkrlMcTjaVN0T2+h8cpPS8=";
->  
-> +  subPackages = [ "." ];
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+> @@ -49,11 +45,76 @@ stdenv.mkDerivation rec {
+> [...]
+> +    sha256 = "sha256-Lmco0s9gIm9sIw7lCr5Iewye3RmrHEE4HLfyzRkQCm0=";
+> +  };
 > +
+> +  gtest = fetchFromGitHub {
+> +    owner = "google";
+> +    repo = "googletest";
+> +    rev = "v1.13.0";
+> +    hash = "sha256-6LG2Q9QSQBG6oynBkgdtXBsUra6LXPOZWR6i0dPMdeY=";
 
-They seems to be test https://github.com/StackExchange/dnscontrol/blob/bede608637dcb5de056358e81e28c84f21c9a4ec/documentation/unittests.md#built-in-tests can you at least run it in checkPhase ?
+Hash mismatch on ofborg.
