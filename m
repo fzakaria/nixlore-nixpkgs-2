@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa-demos: fix cross compilation
-Date: Tue, 18 Apr 2023 08:21:01 +0000
-Message-ID: <221723.rc1169671504@nixpkgs.nixlore.dev>
-In-Reply-To: <221723.rc1162871362@nixpkgs.nixlore.dev>
-References: <221723@nixpkgs.nixlore.dev> <221723.rc1162871362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: add runtime file to etc/xdg/nvim
+Date: Tue, 18 Apr 2023 21:20:29 +0000
+Message-ID: <221832.c1513808196@nixpkgs.nixlore.dev>
+In-Reply-To: <221832@nixpkgs.nixlore.dev>
+References: <221832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221723#discussion_r1169671504
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221832#issuecomment-1513808196
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
-> @@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
->      freeglut glew libX11 libXext libGL libGLU mesa wayland
->      wayland-protocols
->    ] ++ lib.optional (mesa ? osmesa) mesa.osmesa ;
-> -  nativeBuildInputs = [ meson ninja pkg-config ];
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland  ];
-
-Shouldn't nativeBuildInputs do that by default?
+if no one comments let's merge .
