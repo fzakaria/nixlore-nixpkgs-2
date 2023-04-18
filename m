@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fulcrum: 1.9.0 -> 1.9.1
-Date: Tue, 18 Apr 2023 03:29:34 +0000
-Message-ID: <226765.patch.9d228c10ba1d@nixpkgs.nixlore.dev>
-In-Reply-To: <226765@nixpkgs.nixlore.dev>
-References: <226765@nixpkgs.nixlore.dev>
+Subject: BROKEN PACKAGE: Bottles doesn't start at all after the last update
+Date: Tue, 18 Apr 2023 03:36:12 +0000
+Message-ID: <226766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226765/commits/9d228c10ba1d25c37abfa82a497f34d188fd7359
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226766
+X-GitHub-Login: saikatdas0790
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/fulcrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Bottles gets stuck on the "Starting up" screen showing the "Downloading ~20kb of packages" message.
 
-diff --git a/pkgs/applications/blockchains/fulcrum/default.nix b/pkgs/applications/blockchains/fulcrum/default.nix
-index 28571a57e1a0..4676eb5b7766 100644
---- a/pkgs/applications/blockchains/fulcrum/default.nix
-+++ b/pkgs/applications/blockchains/fulcrum/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fulcrum";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "cculianu";
-     repo = "Fulcrum";
-     rev = "v${version}";
--    sha256 = "sha256-HAA5YRShLzxVP9aIP1RdDH09cZqjiZhZOxxc2EVGvx8=";
-+    sha256 = "sha256-guvOs/HsSuj5QOMTzmKxMaC8iUyTkVgEpp8pQ63aIIQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config qmake ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open bottles
+2. See the error message
+
+### Expected behavior
+Bottles would start
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/7412443/232663954-4efae8b7-84b9-4f67-ad4e-f520f0b7dbb7.png)
+
+### Additional context
+Additionally an earlier update broke the bottles listing screen. It would only let you have the "Library" tab active, but wouldn't let you click over to the "Bottles" listing screen. But you could still start the ".exe" file by double clicking it from a file explorer while having Bottles open in the background
+
+### Notify maintainers
+@psydvl @SuperSamus 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[saikat@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.24, NixOS, 23.05 (Stoat), 23.05pre474575.f00994e78cd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos, nixos-22.11-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/226766
