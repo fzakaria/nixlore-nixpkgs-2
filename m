@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: unstable-2023-03-18 -> 0.1.2
-Date: Tue, 18 Apr 2023 20:24:09 +0000
-Message-ID: <226909.merged.1681849449@nixpkgs.nixlore.dev>
-In-Reply-To: <226909@nixpkgs.nixlore.dev>
-References: <226909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
+Date: Tue, 18 Apr 2023 20:24:55 +0000
+Message-ID: <226771.rc1170532195@nixpkgs.nixlore.dev>
+In-Reply-To: <226771.rc1170114896@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev> <226771.rc1170114896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226909
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1170532195
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a0b932984e8d038c2c440f5a0c03014943508ac.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -38870,6 +38870,8 @@ with pkgs;
+>      jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+>    });
+>  
+> +  owmods-cli = callPackage ../application/misc/owmods-cli { };
+
+Fixed the mistake with `application` and cleaned the commit message.
