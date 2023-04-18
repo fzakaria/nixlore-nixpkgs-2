@@ -1,38 +1,88 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] web-eid-app: init at 2.2.0
-Date: Tue, 18 Apr 2023 22:51:08 +0000
-Message-ID: <226942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] web-eid-app: init at 2.2.0
+Date: Tue, 18 Apr 2023 22:51:09 +0000
+Message-ID: <226942.patch.d2bb5407d3df@nixpkgs.nixlore.dev>
+In-Reply-To: <226942@nixpkgs.nixlore.dev>
+References: <226942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226942/commits/d2bb5407d3dfebc8fccb44669bbb8d8d2f1cd7c4
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `web-eid-app`, which is the native companion to the "Web eID" browser extension.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226942
-base-commit: 06dd8e56bca645eba0642b341aea87d6f561c08b
+ pkgs/tools/security/web-eid-app/default.nix | 49 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/tools/security/web-eid-app/default.nix
+
+diff --git a/pkgs/tools/security/web-eid-app/default.nix b/pkgs/tools/security/web-eid-app/default.nix
+new file mode 100644
+index 000000000000..4f1b1cc0f6c6
+--- /dev/null
++++ b/pkgs/tools/security/web-eid-app/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, cmake
++, gtest
++, pcsclite
++, pkg-config
++, qmake
++, qttranslations
++}:
++
++mkDerivation rec {
++  pname = "web-eid-app";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "web-eid";
++    repo = "web-eid-app";
++    rev = "v${version}";
++    sha256 = "sha256-TOzOcPY4m7OdCfaAXyc/joIHe2O2YbyDrXiNytPMKSk=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    gtest # required during build of lib/libelectronic-id/lib/libpcsc-cpp
++    pcsclite
++    qttranslations
++  ];
++
++  meta = with lib; {
++    description = "signing and authentication operations with smart cards for the Web eID browser extension";
++    longDescription = ''
++      The Web eID application performs cryptographic digital signing and
++      authentication operations with electronic ID smart cards for the Web eID
++      browser extension (it is the [native messaging host](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging)
++      for the extension). Also works standalone without the extension in command-line
++      mode.
++    '';
++    homepage = "https://github.com/web-eid/web-eid-app";
++    license = licenses.mit;
++    maintainers = [ maintainers.flokli ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 842532219322..0d29fed5bfbc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13757,6 +13757,8 @@ with pkgs;
+ 
+   wdfs = callPackage ../tools/filesystems/wdfs { };
+ 
++  web-eid-app = libsForQt5.callPackage ../tools/security/web-eid-app { };
++
+   wdiff = callPackage ../tools/text/wdiff { };
+ 
+   wdisplays = callPackage ../tools/graphics/wdisplays { };
