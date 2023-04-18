@@ -1,19 +1,28 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-emoji-linux: init at 2.22.8.79-1
-Date: Tue, 18 Apr 2023 11:43:37 +0000
-Message-ID: <226690.c1512935166@nixpkgs.nixlore.dev>
-In-Reply-To: <226690@nixpkgs.nixlore.dev>
-References: <226690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trurl: 0.4 -> 0.6, add manpage, add passthru.tests.version
+Date: Tue, 18 Apr 2023 11:45:05 +0000
+Message-ID: <226699.rc1169910180@nixpkgs.nixlore.dev>
+In-Reply-To: <226699.rc1169419632@nixpkgs.nixlore.dev>
+References: <226699@nixpkgs.nixlore.dev> <226699.rc1169419632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226690#issuecomment-1512935166
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226699#discussion_r1169910180
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
+> @@ -1,27 +1,40 @@
+> [...]
+>    enableParallelBuilding = true;
+>  
+> +  preBuild = ''
+> +    # Fix up version number
+> +    substituteInPlace version.h --replace 0.4 0.5
+> +  '';
+> +
+>    buildInputs = [ curl ];
 
-  1 package failed to build:
-
-- whatsapp-emoji-font
+There is a reason to add `curl` to `nativeBuildInputs` as well? 
+Maybe I misunderstood something about `{native,}BuildInputs`, but the trurl build process doesn't need host curl, only for the target.
