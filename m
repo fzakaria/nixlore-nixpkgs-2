@@ -1,17 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethq: init at 0.6.2
-Date: Tue, 18 Apr 2023 18:23:56 +0000
-Message-ID: <226397.c1513615433@nixpkgs.nixlore.dev>
-In-Reply-To: <226397@nixpkgs.nixlore.dev>
-References: <226397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: 0.5.2 -> 0.6.0
+Date: Tue, 18 Apr 2023 18:30:32 +0000
+Message-ID: <226324.c1513622926@nixpkgs.nixlore.dev>
+In-Reply-To: <226324@nixpkgs.nixlore.dev>
+References: <226324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226397#issuecomment-1513615433
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226324#issuecomment-1513622926
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I get you to add the `preInstall` and `postInstall` hooks to your installPhase?
+Result of `nixpkgs-review pr 226324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- pika-backup
