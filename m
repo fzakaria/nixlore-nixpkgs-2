@@ -1,20 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Sun, 16 Apr 2023 16:38:31 +0000
-Message-ID: <216230.r1386990130@nixpkgs.nixlore.dev>
-In-Reply-To: <216230@nixpkgs.nixlore.dev>
-References: <216230@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 15:52:51 +0000
+Message-ID: <216230.rc1170247190@nixpkgs.nixlore.dev>
+In-Reply-To: <216230.rc1167969298@nixpkgs.nixlore.dev>
+References: <216230@nixpkgs.nixlore.dev> <216230.rc1167969298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#pullrequestreview-1386990130
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1170247190
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +                  source      = "${pkgs.writeText template config.content}"
+> +                  ${optionalString (config.command != null)
+> +                  "command     = \"${config.command}\""}
+> +                  destination = "${config.destination}"
+> +                  perms       = "${config.perms}"
+> +                }
+> +              '')
+> +              templates);
 
-Welcome to nixpkgs :)
-
-You probably want to add this to the "New Services" section of the 23.05 release notes as well.
-See https://github.com/NixOS/nixpkgs/blob/d8f05d468eb7b0a97cef73b9b6631613cfac13a7/nixos/doc/manual/release-notes/rl-2305.section.md#new-services-sec-release-2305-new-services (and that tick box in your initial pull request comment)
+You're totally right ! It would be way better. 
+I begun to work on it but again I'm not yet good enough with Nix language part so I don't really see how I could implement the mkTemplates part using Nix syntax. 
+Do you have any example that could help me solve that part ?
