@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.transformers: 4.27.4 -> 4.28.1
-Date: Tue, 18 Apr 2023 11:13:40 +0000
-Message-ID: <226837.patch.0a0f877f991c@nixpkgs.nixlore.dev>
-In-Reply-To: <226837@nixpkgs.nixlore.dev>
-References: <226837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.slug: init at 1.0.1
+Date: Tue, 18 Apr 2023 11:14:13 +0000
+Message-ID: <226669.rc1169876562@nixpkgs.nixlore.dev>
+In-Reply-To: <226669.rc1169548858@nixpkgs.nixlore.dev>
+References: <226669@nixpkgs.nixlore.dev> <226669.rc1169548858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226837/commits/0a0f877f991c07341d6ddb7a02528804f374e697
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226669#discussion_r1169876562
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/slug/default.nix b/pkgs/development/ocaml-modules/slug/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "ocaml-slug";
+> +    rev = version;
+> +    sha256 = "sha256-pIk/0asSyibXbwmBSBuLwl2SS9aw6dNDDvwO+1VJGf8=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    re
+> +    uutf
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 1c5d12eb2ab2..0469c16a9fbd 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.27.4";
-+  version = "4.28.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2me7R61f5DtiVdFpen70xPLCTC4zcQhQbvdH5noDoug=";
-+    hash = "sha256-FmiuWfoFZjZf1/GbE6PmSkeshWWh+6nDj2u2PMSeDk0=";
-   };
- 
-   propagatedBuildInputs = [
+Fixed by force pushing [114ea42](https://github.com/NixOS/nixpkgs/pull/226669/commits/114ea420db12a3a6fa19b6aadce52b25819c3481).
