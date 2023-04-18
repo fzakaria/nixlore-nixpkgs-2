@@ -1,40 +1,35 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "locochoco" <ivanrwpf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] owmods-cli: init at 0.10.0
-Date: Tue, 18 Apr 2023 03:46:46 +0000
-Message-ID: <226771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added locochoco to maintainer-list
+Date: Tue, 18 Apr 2023 03:46:47 +0000
+Message-ID: <226771.patch.62bf389423e5@nixpkgs.nixlore.dev>
+In-Reply-To: <226771@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771/commits/62bf389423e5bd58cee7d8491cb5a64fdd21d014
 X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The [CLI version of the mod manager](https://github.com/Bwc9876/ow-mod-man/tree/main/owmods_cli) for [Outer Wilds Mod Loader](https://github.com/ow-mods/owml).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226771
-base-commit: 41ebe3a503acbeeec5bdcf9e30ecc4c46c56454e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9550b0f72913..31a761163df5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8917,6 +8917,12 @@
+       fingerprint = "1763 9903 2D7C 5B82 5D5A  0EAD A2BC 3C6F 1435 1991";
+     }];
+   };
++  locochoco = {
++    email = "contact@locochoco.dev";
++    github = "loco-choco";
++    githubId = 58634087;
++    name = "Ivan Pancheniak";
++  };
+   lodi = {
+     email = "anthony.lodi@gmail.com";
+     github = "lodi";
