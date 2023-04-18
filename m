@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trurl: 0.4 -> 0.6, add manpage, add passthru.tests.version
-Date: Tue, 18 Apr 2023 12:37:54 +0000
-Message-ID: <226699.r1390021104@nixpkgs.nixlore.dev>
-In-Reply-To: <226699@nixpkgs.nixlore.dev>
-References: <226699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.0.10 -> 7.0.11
+Date: Tue, 18 Apr 2023 12:39:21 +0000
+Message-ID: <226718.merged.1681821561@nixpkgs.nixlore.dev>
+In-Reply-To: <226718@nixpkgs.nixlore.dev>
+References: <226718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226699#pullrequestreview-1390021104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226718
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The manpages should land in a separate `man` output.
+Merged into master as c1943858c74385bc87a1d1bf23b05f1a279752cf.
