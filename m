@@ -1,34 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ventoy: convert alias to none throw
-Date: Tue, 18 Apr 2023 14:29:28 +0000
-Message-ID: <226866.patch.099a98015d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <226866@nixpkgs.nixlore.dev>
-References: <226866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
+Date: Tue, 18 Apr 2023 14:29:58 +0000
+Message-ID: <226771.rc1170129072@nixpkgs.nixlore.dev>
+In-Reply-To: <226771.patch.06e023e4cf8e@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev> <226771.patch.06e023e4cf8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226866/commits/099a98015d1d8bfb24226a1179b72f2606517034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1170129072
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First introduced aliases should not be throw to make transition easier.
----
- pkgs/top-level/aliases.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/owmods-cli/default.nix b/pkgs/applications/misc/owmods-cli/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    owner = "Bwc9876";
+> +    repo = "ow-mod-man";
+> +    rev = "cli_v${version}";
+> +    sparseCheckout = [
+> +      "owmods_cli"
+> +      "owmods_core"
+> +      "xtask"
+> +    ];
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9d319aa08856..075316ad7bc6 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1675,8 +1675,8 @@ mapAliases ({
-   vaultwarden-vault = vaultwarden.webvault; # Added 2022-12-13
-   varnish71 = throw "varnish71 was removed from nixpkgs, because it was superseded upstream. Please switch to a different release"; # Added 2022-11-08
-   vdirsyncerStable  = vdirsyncer; # Added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
--  ventoy-bin = throw "ventoy-bin has been renamed to ventoy"; # Added 2023-04-12
--  ventoy-bin-full = throw "ventoy-bin-full has been renamed to ventoy-full"; # Added 2023-04-12
-+  ventoy-bin = ventoy; # Added 2023-04-12
-+  ventoy-bin-full = ventoy-full; # Added 2023-04-12
-   venus = throw "venus has been removed from nixpkgs, as it's unmaintained"; # Added 2021-02-05
-   vgo2nix = throw "vgo2nix has been removed, because it was deprecated. Consider using gomod2nix instead"; # added 2022-08-24
-   vimHugeX = vim-full; # Added 2022-12-04
+So, something unfortunate happened here. I'm not a Nix expert, but I have accidentally caused this one before, so I'm aware of how it happened.
+
+When I first tried to evaluate this derivation, it failed because the SHA256 sum did not match. When I updated it, the build failed because files that were needed were missing. I removed the `sparseCheckout` line and things built just fine.
+
+The way Nix handles caching, I believe it computes a name + hash and then if that exists in the store, it won't even check to see if it's valid; it can't really anyway, without defeating the purpose of caching. So it's very possible to accidentally use an old hash after changing a field and wrongly think that it worked, because whatever you changed did not wind up changing the name.
+
+In the future, whenever you change things that should change the hash, avoid this by replacing the hash with `lib.fakeHash` or `lib.fakeSha256`, like this:
+```nix
+    sha256 = lib.fakeHash;
+```
+then, when Nix runs, it will tell you the correct hash, which you can then paste into your derivation.
+
+But, in this case, the `sparseCheckout` just doesn't work, because somehow the CLI of owmods seems to require bits from the GUI. So in this case, removing `sparseCheckout` should be enough, and the hash will match up in that case.
