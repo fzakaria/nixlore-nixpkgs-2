@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algolia-cli: 1.3.2 -> 1.3.4
-Date: Tue, 18 Apr 2023 01:45:06 +0000
-Message-ID: <226752.patch.bb674c654f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <226752@nixpkgs.nixlore.dev>
-References: <226752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: init
+Date: Tue, 18 Apr 2023 01:51:20 +0000
+Message-ID: <226584.rc1169409442@nixpkgs.nixlore.dev>
+In-Reply-To: <226584.rc1169388532@nixpkgs.nixlore.dev>
+References: <226584@nixpkgs.nixlore.dev> <226584.rc1169388532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226752/commits/bb674c654f3e1e7ec0b58f6bbcb78ac98a80024c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1169409442
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/algolia-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +    response-timeout = ${toString cfg.responseTimeout}
+> +
+> +    [:tls]
+> +    store = ${toString cfg.store}
+> +    organization = ${cfg.certOrg}
+> +    gen-certs = ${boolToString cfg.genCerts}
+> +    regen-certs = ${boolToString cfg.regenCerts}
+> +    ${if cfg.certLifetime == "0" then "" else cfg.certLifetime}
 
-diff --git a/pkgs/development/tools/algolia-cli/default.nix b/pkgs/development/tools/algolia-cli/default.nix
-index 4de122cccc63..2aba7638eb50 100644
---- a/pkgs/development/tools/algolia-cli/default.nix
-+++ b/pkgs/development/tools/algolia-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "algolia-cli";
--  version = "1.3.2";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "algolia";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-l0AIAg68HR8sD1l978OW3H7nnQbIrxtXqo2/rWTZJmY=";
-+    hash = "sha256-OclNhqJ7BJwpwu8EWjZuIw/an4K7dETjynrU0Ju1yak=";
-   };
- 
--  vendorHash = "sha256-t8SqCBuE/JmVR71MC9sHtQ6tEovO2UJo7FCDM+IBk+c=";
-+  vendorHash = "sha256-QgNL7pp0KH1RUV69BFVtHpaLHrPp4UQhEtOEiRmfAi0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Oh, the time parameter is written as a string? Curious.
+
+Nonetheless, I believe you should use optionalString:
+
+ ```suggestion
+    ${optionalString (cfg.certLifetime != "0") cfg.certLifetime}
+```
+
+P.S.: shouldn't this be something like 
+
+ ```suggestion
+    cert-lifetime = ${optionalString (cfg.certLifetime != "0") cfg.certLifetime}
+```
+
+?
