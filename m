@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.190.1 -> 1.191.0
-Date: Tue, 18 Apr 2023 17:04:54 +0000
-Message-ID: <226739.merged.1681837494@nixpkgs.nixlore.dev>
-In-Reply-To: <226739@nixpkgs.nixlore.dev>
-References: <226739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.1.1 -> 0.4.0
+Date: Tue, 18 Apr 2023 17:07:16 +0000
+Message-ID: <226794.c1513515856@nixpkgs.nixlore.dev>
+In-Reply-To: <226794@nixpkgs.nixlore.dev>
+References: <226794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226739
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226794#issuecomment-1513515856
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 815dcea9680113ec7b1ad65035bc276d5ba30e68.
+Never mind what I said about `meta.platforms`, it defaults to `pkgs.rustc.meta.platforms`.
+So unless it's different it doesn't need to be set.
