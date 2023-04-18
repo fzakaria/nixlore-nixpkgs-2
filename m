@@ -1,27 +1,37 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
-Date: Tue, 18 Apr 2023 01:55:08 +0000
-Message-ID: <226343.rc1169411037@nixpkgs.nixlore.dev>
-In-Reply-To: <226343.patch.75d51afa426c@nixpkgs.nixlore.dev>
-References: <226343@nixpkgs.nixlore.dev> <226343.patch.75d51afa426c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Tue, 18 Apr 2023 01:56:02 +0000
+Message-ID: <226218.rc1169411413@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.patch.66d6ebe593b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#discussion_r1169411037
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1169411413
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/vencord-web-extension/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+> @@ -1,14 +1,85 @@
 > [...]
-> +  installPhase = ''
-> +    cp -r dist/extension-unpacked $out
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Vencord web extension";
-> +    homepage = "https://github.com/Vendicated/Vencord";
-> +    platforms = [ "x86_64-linux" ];
+> -, fcitx5, fcitx5-gtk, ibus, uim #IME
+> +, fcitx5
+> +, fcitx5-gtk
+> +, ibus
+> +, uim #IME
+>  , wrapGAppsHook #color picker in mlconfig
+> -, Cocoa #Darwin
+> +, imagelibChoice ? "gdk-pixbuf" # or mlimgloader depending on your bugs of choice
 
-Same here.
+A better name would be
+
+```suggestion
+, imagelibEngine ? "gdk-pixbuf" # or mlimgloader depending on your bugs of choice
+```
+
+Also, before entering the mkDerivation, an assertion like
+
+```nix
+assert lib.elem imagelibEngine [ "gdk-pixbuf" "mlimgloader" ];
+```
