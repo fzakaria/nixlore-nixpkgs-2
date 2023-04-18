@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] firefox-{,bin-}unwrapped: 112.0 -> 112.0.1
-Date: Tue, 18 Apr 2023 19:08:50 +0000
-Message-ID: <226886.merged.1681844930@nixpkgs.nixlore.dev>
-In-Reply-To: <226886@nixpkgs.nixlore.dev>
-References: <226886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plausible: add package option
+Date: Tue, 18 Apr 2023 19:10:25 +0000
+Message-ID: <226689.c1513668537@nixpkgs.nixlore.dev>
+In-Reply-To: <226689@nixpkgs.nixlore.dev>
+References: <226689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226886
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226689#issuecomment-1513668537
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 3828467fddcd90ad9567b51aa40373672f27327a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/911
