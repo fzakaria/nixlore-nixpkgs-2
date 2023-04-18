@@ -1,15 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
-Date: Tue, 18 Apr 2023 01:25:21 +0000
-Message-ID: <226237.c1512306764@nixpkgs.nixlore.dev>
-In-Reply-To: <226237@nixpkgs.nixlore.dev>
-References: <226237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: init at 0.42.0
+Date: Tue, 18 Apr 2023 01:34:50 +0000
+Message-ID: <226522.rc1169402618@nixpkgs.nixlore.dev>
+In-Reply-To: <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
+References: <226522@nixpkgs.nixlore.dev> <226522.patch.c55f97b61669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237#issuecomment-1512306764
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226522#discussion_r1169402618
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I've set the systemd unit options to `visible = "shallow";`, and now they show up without their child options. That's perfect. I've also added an explanation in `boot.initrd.systemd.enable` that the unit options are the same as their stage 2 counterparts.
+> diff --git a/pkgs/development/web/publii/default.nix b/pkgs/development/web/publii/default.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +, pango
+> +, udev
+> +, xdg-utils
+> +, xorg
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "Publii";
+
+i think we prefer lowercase package names?
+
+```suggestion
+  pname = "publii";
+```
