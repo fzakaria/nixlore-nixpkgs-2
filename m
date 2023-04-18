@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2023.4.4 -> 2023.4.5
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230414 -> 20230421-1
 Date: Tue, 18 Apr 2023 17:48:03 +0000
-Message-ID: <226855.merged.1681840083@nixpkgs.nixlore.dev>
-In-Reply-To: <226855@nixpkgs.nixlore.dev>
-References: <226855@nixpkgs.nixlore.dev>
+Message-ID: <226891.c1513572381@nixpkgs.nixlore.dev>
+In-Reply-To: <226891@nixpkgs.nixlore.dev>
+References: <226891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226855
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226891#issuecomment-1513572381
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35c52f89ad2cd8b6c4e4d878f929849eac9679cb.
+Result of `nixpkgs-review pr 226891` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
