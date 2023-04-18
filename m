@@ -1,24 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plausible: add package option
-Date: Tue, 18 Apr 2023 20:28:21 +0000
-Message-ID: <226689.c1513756437@nixpkgs.nixlore.dev>
-In-Reply-To: <226689@nixpkgs.nixlore.dev>
-References: <226689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
+Date: Tue, 18 Apr 2023 20:28:36 +0000
+Message-ID: <226771.rc1170535419@nixpkgs.nixlore.dev>
+In-Reply-To: <226771.rc1170129072@nixpkgs.nixlore.dev>
+References: <226771@nixpkgs.nixlore.dev> <226771.rc1170129072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226689#issuecomment-1513756437
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1170535419
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to deploy the fix at #220246 by referencing the nixpkgs channel directly from the service, but there was no option for that.
+> diff --git a/pkgs/applications/misc/owmods-cli/default.nix b/pkgs/applications/misc/owmods-cli/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    owner = "Bwc9876";
+> +    repo = "ow-mod-man";
+> +    rev = "cli_v${version}";
+> +    sparseCheckout = [
+> +      "owmods_cli"
+> +      "owmods_core"
+> +      "xtask"
+> +    ];
 
-Can't you do this?
-```
-nixpkgs.overlays = [
-  (self: super: {
-    inherit (import <nixpkgs-unstable> { }) plausible;
-  })
-];
-```
+Fixed the `sparseCheckout` issue. Removing it really allowed it to work with the old hash.
