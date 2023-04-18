@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gavin-bc: update
-Date: Tue, 18 Apr 2023 10:09:38 +0000
-Message-ID: <226534.merged.1681812578@nixpkgs.nixlore.dev>
-In-Reply-To: <226534@nixpkgs.nixlore.dev>
-References: <226534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.valent: init at unstable-2023-03-18
+Date: Tue, 18 Apr 2023 10:24:05 +0000
+Message-ID: <226336.c1512830280@nixpkgs.nixlore.dev>
+In-Reply-To: <226336@nixpkgs.nixlore.dev>
+References: <226336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226534
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226336#issuecomment-1512830280
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e956ce0a46ec1fa958ceff40e75531894e52ff70.
+Given that this software is clearly marked as unstable and has no official releases yet, is it a good idea to already package it for distribution?
