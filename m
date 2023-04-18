@@ -1,21 +1,16 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Tue, 18 Apr 2023 00:39:11 +0000
-Message-ID: <225513.c1512280069@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] aws-workspaces: 4.1.0 -> 4.5.0
+Date: Tue, 18 Apr 2023 01:16:54 +0000
+Message-ID: <225163.c1512302393@nixpkgs.nixlore.dev>
+In-Reply-To: <225163@nixpkgs.nixlore.dev>
+References: <225163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1512280069
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225163#issuecomment-1512302393
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for spamming this thread
-
-Not at all, your feedback has been super helpful, please keep it coming if you have more!
-
-If you want to provide an example using `buildFHSUserEnv`, maybe we can provide it in Nixpkgs for people who want to use the same workflow?
-
-The `LOAD_PATH` thing sounds great. I just tried it and it didn't help with the precompiling issues I've been seeing--I'll have to keep playing with it a bit.
+I think this is failing because the first commit to add my username also adds d-xo, which is already there.
+![image](https://user-images.githubusercontent.com/277927/232644498-7f514676-7c2d-43ac-b616-19ac7599fdbf.png)
