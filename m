@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BIND "dnssec-policy default" is a footgun with default NixOS settings
-Date: Sun, 16 Apr 2023 13:49:22 +0000
-Message-ID: <204391.c1510386526@nixpkgs.nixlore.dev>
-In-Reply-To: <204391@nixpkgs.nixlore.dev>
-References: <204391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnvim: 0.1.6 -> 0.3.1
+Date: Tue, 18 Apr 2023 21:39:23 +0000
+Message-ID: <204082.c1513824988@nixpkgs.nixlore.dev>
+In-Reply-To: <204082@nixpkgs.nixlore.dev>
+References: <204082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204391#issuecomment-1510386526
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204082#issuecomment-1513824988
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat related, using DNSSEC with `inline-signing yes;` will also not work when the zone file is a symlink to the Nix store, because bind will try to create `zone.jnl`, `zone.signed` and `zone.signed.jnl` in the same directory. It seems like, in order to support DNSSEC out of the box, we'd also need an option to copy zone files to `/etc` or something.
+ping. would be nice to have in 23.05
