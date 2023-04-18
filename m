@@ -1,22 +1,24 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
-Date: Tue, 18 Apr 2023 20:24:55 +0000
-Message-ID: <226771.rc1170532195@nixpkgs.nixlore.dev>
-In-Reply-To: <226771.rc1170114896@nixpkgs.nixlore.dev>
-References: <226771@nixpkgs.nixlore.dev> <226771.rc1170114896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plausible: add package option
+Date: Tue, 18 Apr 2023 20:28:21 +0000
+Message-ID: <226689.c1513756437@nixpkgs.nixlore.dev>
+In-Reply-To: <226689@nixpkgs.nixlore.dev>
+References: <226689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1170532195
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226689#issuecomment-1513756437
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -38870,6 +38870,8 @@ with pkgs;
->      jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
->    });
->  
-> +  owmods-cli = callPackage ../application/misc/owmods-cli { };
+> I wanted to deploy the fix at #220246 by referencing the nixpkgs channel directly from the service, but there was no option for that.
 
-Fixed the mistake with `application` and cleaned the commit message.
+Can't you do this?
+```
+nixpkgs.overlays = [
+  (self: super: {
+    inherit (import <nixpkgs-unstable> { }) plausible;
+  })
+];
+```
