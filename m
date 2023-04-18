@@ -1,25 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
-Date: Tue, 18 Apr 2023 10:51:50 +0000
-Message-ID: <226218.r1389827910@nixpkgs.nixlore.dev>
-In-Reply-To: <226218@nixpkgs.nixlore.dev>
-References: <226218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: pass nixpkgs-revision instead of nixpkgs
+Date: Tue, 18 Apr 2023 10:55:44 +0000
+Message-ID: <226061.r1389840887@nixpkgs.nixlore.dev>
+In-Reply-To: <226061@nixpkgs.nixlore.dev>
+References: <226061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#pullrequestreview-1389827910
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226061#pullrequestreview-1389840887
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks very good now. Some minor things, then it's ready I think.
+That's probably the right thing to do, but I don't feel qualified to call that shot alone.
 
-Result of `nixpkgs-review pr 226218` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@pennae @roberth 👍 👎 ?
 
-  1 package built:
-
-- mlterm (mlterm-wayland)
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
