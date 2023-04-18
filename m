@@ -1,27 +1,31 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Mon, 17 Apr 2023 09:46:25 +0000
-Message-ID: <212795.rc1168442721@nixpkgs.nixlore.dev>
-In-Reply-To: <212795.rc1166995508@nixpkgs.nixlore.dev>
-References: <212795@nixpkgs.nixlore.dev> <212795.rc1166995508@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2023 00:13:11 +0000
+Message-ID: <212795.rc1169369633@nixpkgs.nixlore.dev>
+In-Reply-To: <212795.rc1166989297@nixpkgs.nixlore.dev>
+References: <212795@nixpkgs.nixlore.dev> <212795.rc1166989297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#discussion_r1168442721
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#discussion_r1169369633
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -160,6 +160,20 @@ in {
+> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+> @@ -0,0 +1,18 @@
 > [...]
-> +        propagatedBuildInputs = [ setuptools-rust ];
-> +        substitutions = {
-> +          pyLibDir = "${python}/lib/${python.libPrefix}";
-> +          cargoBuildTarget = rust.toRustTargetSpec stdenv.hostPlatform;
-> +          cargoLinkerVar = lib.toUpper (
-> +              builtins.replaceStrings ["-"] ["_"] (
-> +                rust.toRustTarget stdenv.hostPlatform));
-> +          targetLinker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+> +    fi
+> +
+> +    export PYO3_CROSS_LIB_DIR="@pyLibDir@"
+> +    export CARGO_BUILD_TARGET=@cargoBuildTarget@
+> +    # TODO theoretically setting linker should not be required because it is
+> +    # already set in pkgs/build-support/rust/hooks/default.nix but build fails
+> +    # on missing linker without this.
+> +    export CARGO_TARGET_@cargoLinkerVar@_LINKER=@targetLinker@
 
-Thank you. Really good point.
+> I don't understand how not to use `rustPlatform`.
+
+Let me be more explicit:
+
+> If you need this, it means splicing isn't working right. That's usually caused by referencing ~things~ **rustc and cargo** via `rustPlatform`. Don't do that. Use my next suggestion instead.
