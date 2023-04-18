@@ -1,40 +1,40 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.pop-shell: unstable-2022-10-11 -> unstable-2023-04-05
-Date: Tue, 18 Apr 2023 09:06:16 +0000
-Message-ID: <226825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.pop-shell: unstable-2022-10-11 -> unstable-2023-04-05
+Date: Tue, 18 Apr 2023 09:06:17 +0000
+Message-ID: <226825.patch.b4f4557d8524@nixpkgs.nixlore.dev>
+In-Reply-To: <226825@nixpkgs.nixlore.dev>
+References: <226825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226825/commits/b4f4557d85243654a2f793e817519ab325fda954
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This "supports" GNOME 44.
-
-Note managing tiling with the mouse currently seems to have regressed with GNOME 44 (https://github.com/pop-os/shell/issues/1615), but at least there's some tiling.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This supports GNOME 44.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226825
-base-commit: 660b0645ea4f9fde0e6a0d2540df9ef6f66b563a
+ pkgs/desktops/gnome/extensions/pop-shell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+index 839a4d9949f2..096939c9fa94 100644
+--- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
++++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-pop-shell";
+-  version = "unstable-2022-10-11";
++  version = "unstable-2023-04-05";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "shell";
+-    rev = "886a069c0582b371e90ac3602b1747ea5fba616c";
+-    hash = "sha256-DwJ3IFhYuEW0LQrmN/mOspEiudj4X5BCLhdOyP74EVs=";
++    rev = "fab66e19a91c47495a213218f0a247cbc5f58c1f";
++    hash = "sha256-8eHiZyQzORvdZVgA0bgbmv50w+qhxcK2ItcvCjBJ0eE=";
+   };
+ 
+   nativeBuildInputs = [ glib nodePackages.typescript gjs ];
