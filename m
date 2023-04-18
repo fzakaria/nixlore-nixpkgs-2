@@ -1,38 +1,54 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] directx-headers: 1.608.2b -> 1.610.0
-Date: Tue, 18 Apr 2023 06:03:28 +0000
-Message-ID: <226795.patch.3c5a37ff77ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pipewire: 0.3.68 -> 0.3.69
+Date: Tue, 18 Apr 2023 06:03:29 +0000
+Message-ID: <226795.patch.b1aa0545c892@nixpkgs.nixlore.dev>
 In-Reply-To: <226795@nixpkgs.nixlore.dev>
 References: <226795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795/commits/3c5a37ff77efe386b2d812aa9c24dc82ef7a34db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226795/commits/b1aa0545c8920d04d731a46ed56fe43a5f33a04d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/directx-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/directx-headers/default.nix b/pkgs/development/libraries/directx-headers/default.nix
-index 6d3cc1975464..233b96304a02 100644
---- a/pkgs/development/libraries/directx-headers/default.nix
-+++ b/pkgs/development/libraries/directx-headers/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, meson, ninja }:
- stdenv.mkDerivation rec {
-   pname = "directx-headers";
--  version = "1.608.2b";
-+  version = "1.610.0";
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 7bfb2615a72c..5ea9ff1975c8 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -73,7 +73,7 @@ let
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "DirectX-Headers";
-     rev = "v${version}";
--    hash = "sha256-o4p8L2VKvMHdu1L2I1JI6pwIRtnyVCoKebg9yKTk1T8=";
-+    hash = "sha256-lPYXAMFSyU3FopWdE6dDRWD6sVKcjxDVsTbgej/T2sk=";
-   };
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.68";
++    version = "0.3.69";
  
-   nativeBuildInputs = [ meson ninja ];
+     outputs = [
+       "out"
+@@ -91,7 +91,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-dm+mgtvXJEBjCYMBbiBHZq42ikfsEDaybMzLMPLxBcE=";
++      sha256 = "sha256-1eUyRkXfcvV0scWYPnDSpqJBWJNOYEZX0aVQSQeMwyE=";
+     };
+ 
+     patches = [
+@@ -107,13 +107,6 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
+-
+-      # backport patch fixing no sound in some cases
+-      # FIXME: remove for next release
+-      (fetchpatch {
+-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/8748c77451ce332dd24549b414200499ede4f184.diff";
+-        hash = "sha256-nxWszqLUbO1XS/DWIBYrGpVZFy2c5+E2V9dlBMekShM=";
+-      })
+     ];
+ 
+     strictDeps = true;
