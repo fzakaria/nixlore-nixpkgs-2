@@ -1,19 +1,37 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] lxqt: 1.2.0 -> 1.3.0
-Date: Mon, 17 Apr 2023 23:50:29 +0000
-Message-ID: <226508.r1389083198@nixpkgs.nixlore.dev>
-In-Reply-To: <226508@nixpkgs.nixlore.dev>
-References: <226508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchpatch: add sortHunks
+Date: Tue, 18 Apr 2023 00:10:53 +0000
+Message-ID: <226279.c1512263407@nixpkgs.nixlore.dev>
+In-Reply-To: <226279@nixpkgs.nixlore.dev>
+References: <226279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226508#pullrequestreview-1389083198
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226279#issuecomment-1512263407
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think it could be fixed by using the `--number-files` option.
 
-LGTM. Manually tested lximage-qt, lxqt-about, lxqt-archiver, lxqt-sudo, pavucontrol-qt, qterminal, and screengrab, and they seem to be functioning as expected.
+```ShellSession
+$ curl https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9897.patch | lsdiff --number-files
+File #1         a/compiler/GHC/Settings.hs
+File #2         a/compiler/GHC/Settings/IO.hs
+File #3         a/compiler/GHC/SysTools/Tasks.hs
+File #4         a/configure.ac
+File #5         a/hadrian/bindist/Makefile
+File #6         a/hadrian/cfg/system.config.in
+File #7         a/hadrian/src/Rules/Generate.hs
+File #8         b/m4/fp_ld_supports_response_files.m4
+File #9         a/configure.ac
+File #10        a/distrib/configure.ac.in
+File #11        a/hadrian/bindist/config.mk.in
+File #12        a/m4/fp_ld_supports_response_files.m4
+File #13        a/m4/fp_ld_supports_response_files.m4
+File #14        a/m4/fp_ld_supports_response_files.m4
+File #15        a/m4/fp_ld_supports_response_files.m4
+File #16        a/m4/fp_ld_supports_response_files.m4
+```
 
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+But also I've learned that `.diff` URLs work for this without needing the `sortHunks` option.
