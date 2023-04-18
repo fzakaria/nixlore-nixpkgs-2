@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 112.0+ crashes on Wayland with scaling
-Date: Tue, 18 Apr 2023 22:17:49 +0000
-Message-ID: <226539.c1513858070@nixpkgs.nixlore.dev>
-In-Reply-To: <226539@nixpkgs.nixlore.dev>
-References: <226539@nixpkgs.nixlore.dev>
+Subject: Re: Unicode character insertion broken with ibus input method
+Date: Tue, 18 Apr 2023 22:34:43 +0000
+Message-ID: <226526.c1513870145@nixpkgs.nixlore.dev>
+In-Reply-To: <226526@nixpkgs.nixlore.dev>
+References: <226526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226539#issuecomment-1513858070
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226526#issuecomment-1513870145
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The crashes looks similar because they are both wayland errors that end up in the crash handler, but the crashes in the original issue won't be fixed by those patches.
-
-EDIT: actually https://hg.mozilla.org/integration/autoland/rev/ddba22b4de24 might stop these crashes, but I don't know if firefox can recover from a broken wayland client connection
+I think this might be related to an upstream issue that has an unreleased commit fix: https://github.com/ibus/ibus/issues/2496
