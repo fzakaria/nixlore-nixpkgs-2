@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-dynamic-preferences: 1.14.0 -> 1.15.0
-Date: Tue, 18 Apr 2023 21:48:07 +0000
-Message-ID: <226936.patch.4045b586ef3a@nixpkgs.nixlore.dev>
-In-Reply-To: <226936@nixpkgs.nixlore.dev>
-References: <226936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: ignore dwarf files
+Date: Tue, 18 Apr 2023 21:55:15 +0000
+Message-ID: <226931.c1513837801@nixpkgs.nixlore.dev>
+In-Reply-To: <226931@nixpkgs.nixlore.dev>
+References: <226931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226936/commits/4045b586ef3a1849cb3f0347b1ff74ef0824f56c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226931#issuecomment-1513837801
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-dynamic-preferences/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 226931` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-dynamic-preferences/default.nix b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-index fb897ef1dc46..56fc3155cd5c 100644
---- a/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-+++ b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-dynamic-preferences";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wAq8uNUkBnOQpmUYz80yaDuHrTzGINWRNkn8dwe4CDM=";
-+    hash = "sha256-jsbjoRVjRv1sIfubEnOZEM/xx1gtYfLBC40/L9S1sGc=";
-   };
- 
-   propagatedBuildInputs = [ six django persisting-theory ];
+  2 packages failed to build:
+
+- kakoune-cr
+- scry
+
+  9 packages built:
+
+- ameba
+- amqpcat
+- crystal2nix
+- icr
+- invidious
+- lucky-cli
+- oq
+- shards (shards_0_17)
+- thicket
