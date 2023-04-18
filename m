@@ -1,40 +1,65 @@
-From: "tmcl" <tmcl@users.noreply.github.com>
+From: "Tristan McLeay" <tristan.mcleay@scrive.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages fourmolu 0.10.0.0 -> 0.10.1.0
-Date: Tue, 18 Apr 2023 10:41:30 +0000
-Message-ID: <226836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fourmolu: 0.10.0.0 -> 0.10.1.0
+Date: Tue, 18 Apr 2023 10:41:31 +0000
+Message-ID: <226836.patch.cc8b4a260ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <226836@nixpkgs.nixlore.dev>
+References: <226836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226836/commits/cc8b4a260ba2ea5d435460e5de58de2e1677ee94
 X-GitHub-Login: tmcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade fourmolu-0.10.0.0 -> fourmolu-0.10.1.0 (in haskell packages). This was a bugfix release for fourmolu https://github.com/fourmolu/fourmolu/releases/tag/v0.10.1.0 that was previously in nixpkgs but got removed during an upgrade of hackage and a fix for haskell-language-server.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Restore bugfix release previously part of nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/226836
-base-commit: 9520d3dde0fab7f6e3ab58b25bb73812835208f8
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix  | 2 +-
+ .../haskell-modules/configuration-hackage2nix/main.yaml       | 2 +-
+ pkgs/development/haskell-modules/configuration-nix.nix        | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index 168e8cc9a77e..ed7c0e7cbaa0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -211,7 +211,7 @@ in {
+   # https://github.com/tweag/ormolu/issues/941
+   fourmolu = overrideCabal (drv: {
+     libraryHaskellDepends = drv.libraryHaskellDepends ++ [ self.file-embed ];
+-  }) (disableCabalFlag "fixity-th" super.fourmolu_0_10_0_0);
++  }) (disableCabalFlag "fixity-th" super.fourmolu_0_10_1_0);
+ 
+   # Apply workaround for Cabal 3.8 bug https://github.com/haskell/cabal/issues/8455
+   # by making `pkg-config --static` happy. Note: Cabal 3.9 is also affected, so
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index da366910a8d7..fc1da79172ff 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -134,7 +134,7 @@ extra-packages:
+   - retrie < 1.2.0.0                    # 2022-12-30: required for hls on ghc < 9.2
+   - ghc-tags == 1.5.*                   # 2023-02-18: preserve for ghc-lib == 9.2.*
+   - primitive == 0.7.4.0                # 2023-03-04: primitive 0.8 is not compatible with too many packages on ghc 9.4 as of now
+-  - fourmolu == 0.10.0.0                # 2023-04-03: for hls-fourmolu-plugin 1.1.1.0
++  - fourmolu == 0.10.1.0                # 2023-04-18: for hls-fourmolu-plugin 1.1.1.0
+ 
+ package-maintainers:
+   abbradar:
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index c9f59d265449..bf5fe55584ce 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1083,11 +1083,11 @@ self: super: builtins.intersectAttrs super {
+   }) super.fourmolu;
+ 
+   # Test suite wants to run main executable
+-  fourmolu_0_10_0_0 = overrideCabal (drv: {
++  fourmolu_0_10_1_0 = overrideCabal (drv: {
+     preCheck = drv.preCheck or "" + ''
+       export PATH="$PWD/dist/build/fourmolu:$PATH"
+     '';
+-  }) super.fourmolu_0_10_0_0;
++  }) super.fourmolu_0_10_1_0;
+ 
+   # Test suite needs to execute 'disco' binary
+   disco = overrideCabal (drv: {
