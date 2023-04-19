@@ -1,42 +1,39 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] osmo-msc: init at 1.10.0
-Date: Wed, 19 Apr 2023 20:24:43 +0000
-Message-ID: <227131.patch.fd12f22cdd90@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] osmo-bsc: init at 1.9.1
+Date: Wed, 19 Apr 2023 20:24:44 +0000
+Message-ID: <227131.patch.ffd24c84f28d@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/fd12f22cdd903ae7f56aaa2970ea3573261ccdbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/ffd24c84f28d8c8ff047a2bffee5e3bca020f0dd
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osmocom/osmo-msc/default.nix | 61 +++++++++++++++++++++++
+ pkgs/servers/osmocom/osmo-bsc/default.nix | 55 +++++++++++++++++++++++
  pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/servers/osmocom/osmo-msc/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/osmo-bsc/default.nix
 
-diff --git a/pkgs/servers/osmocom/osmo-msc/default.nix b/pkgs/servers/osmocom/osmo-msc/default.nix
+diff --git a/pkgs/servers/osmocom/osmo-bsc/default.nix b/pkgs/servers/osmocom/osmo-bsc/default.nix
 new file mode 100644
-index 000000000000..fdb6d35bcb79
+index 000000000000..fd10dd5f20d1
 --- /dev/null
-+++ b/pkgs/servers/osmocom/osmo-msc/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/servers/osmocom/osmo-bsc/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
 +, pkg-config
 +, libosmocore
-+, sqlite
 +, libosmoabis
 +, libosmo-netif
 +, libosmo-sccp
 +, osmo-mgw
-+, osmo-hlr
-+, lksctp-tools
 +}:
 +
 +let
@@ -44,14 +41,14 @@ index 000000000000..fdb6d35bcb79
 +in
 +
 +stdenv.mkDerivation rec {
-+  pname = "osmo-msc";
-+  version = "1.10.0";
++  pname = "osmo-bsc";
++  version = "1.9.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "osmo-msc";
++    repo = "osmo-bsc";
 +    rev = "${version}";
-+    hash = "sha256-CVyjSo+QFDLcow6XAcudhQ7LOnbCSHeYVTzTMh7KEwg=";
++    hash = "sha256-oCHEWQjHG2JZdoisROukwRbpQq2cNAgC+1yOqsgx+As=";
 +  };
 +
 +  postPatch = ''
@@ -66,35 +63,32 @@ index 000000000000..fdb6d35bcb79
 +
 +  buildInputs = [
 +    libosmocore
-+    sqlite
 +    libosmoabis
 +    libosmo-netif
 +    libosmo-sccp
 +    osmo-mgw
-+    osmo-hlr
-+    lksctp-tools
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "Osmocom implementation of 3GPP Mobile Swtiching Centre (MSC)";
-+    homepage = "https://osmocom.org/projects/osmomsc/wiki";
-+    license = lib.licenses.agpl3Only;
++    description = "GSM Base Station Controller";
++    homepage = "https://projects.osmocom.org/projects/osmobsc";
++    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ janik ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4173fe17952..b44804ad2c1c 100644
+index b44804ad2c1c..26b2b4da2bb4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32862,6 +32862,8 @@ with pkgs;
+@@ -32858,6 +32858,8 @@ with pkgs;
+ 
+   osmo = callPackage ../applications/office/osmo { };
+ 
++  osmo-bsc = callPackage ../servers/osmocom/osmo-bsc { };
++
+   osmo-hlr = callPackage ../servers/osmocom/osmo-hlr { };
  
    osmo-mgw = callPackage ../servers/osmocom/osmo-mgw { };
- 
-+  osmo-msc = callPackage ../servers/osmocom/osmo-msc { };
-+
-   osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server { };
- 
-   palemoon = callPackage ../applications/networking/browsers/palemoon { };
