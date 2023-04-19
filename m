@@ -1,12 +1,12 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Wed, 19 Apr 2023 22:40:41 +0000
-Message-ID: <207039.rc1171917581@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 22:46:29 +0000
+Message-ID: <207039.rc1171920515@nixpkgs.nixlore.dev>
+In-Reply-To: <207039.rc1171917581@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev> <207039.rc1171917581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171917581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171920515
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,11 @@ Content-Transfer-Encoding: 8bit
 > -    virtualisation.bootDevice =
 > +    virtualisation.bootLoaderDevice =
 
-I think this option should be called `rootDrive` be since you're looking up the "root"  in `cfg.qemu.drives` for the default value.
+All in all, the most consistent naming for me would be
+- `rootDrive` for the main drive of the system, e.g. /dev/vda (when booting on UEFI this contains the ESP and the rootfs, when booting in legacy mode this only really contains the rootfs)
+- `bootPartition`, pointing to the ESP (e.g. /dev/vda1) or `null`
+- `rootDevice`, which can either be a partition (e.g. /dev/vda1) or a drive (e.g. /dev/vda).
 
-`bootLoaderDevice` to me sounds like something special that only contains the ESP or some other legacy booting fun. I would not think of the main drive of a system.
+The name "device" then is the ambiguous term signifying something can either be a "drive" or a "partition".
 
-The available names (drive, disk, device, partition) are very easy to confuse so we should ensure that if nothing else we at least use them consistently.
+Ideally all the options then also use these names consistently in the descriptions.
