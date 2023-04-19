@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-driver: init at 1.30.1
-Date: Wed, 19 Apr 2023 09:18:42 +0000
-Message-ID: <223382.c1514406380@nixpkgs.nixlore.dev>
-In-Reply-To: <223382@nixpkgs.nixlore.dev>
-References: <223382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_16: init
+Date: Wed, 19 Apr 2023 17:18:43 +0000
+Message-ID: <223282.c1515096152@nixpkgs.nixlore.dev>
+In-Reply-To: <223282@nixpkgs.nixlore.dev>
+References: <223282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223382#issuecomment-1514406380
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223282#issuecomment-1515096152
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thank you @teto !
+@RaitoBezarius thanks for the heads-up (and sorry for the delay - I was sick). I can built `chromiumBeta` (M113) with `llvmPackages_16` from this PR and the VM test passes (which is quite a relief :smile:) so functionally it LGTM. Would be great if we could get this merged soon. Are there any blockers left?
