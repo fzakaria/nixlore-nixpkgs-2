@@ -1,21 +1,26 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: make faust2sc script available
-Date: Wed, 19 Apr 2023 17:41:39 +0000
-Message-ID: <224395.c1515125244@nixpkgs.nixlore.dev>
-In-Reply-To: <224395@nixpkgs.nixlore.dev>
-References: <224395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pjsip: add tests and darwin compatiblity
+Date: Wed, 19 Apr 2023 23:08:12 +0000
+Message-ID: <224482.rc1171931581@nixpkgs.nixlore.dev>
+In-Reply-To: <224482.patch.072cd2ab7a15@nixpkgs.nixlore.dev>
+References: <224482@nixpkgs.nixlore.dev> <224482.patch.072cd2ab7a15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#issuecomment-1515125244
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482#discussion_r1171931581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon i had to add some path arguments to the faust2supercollider that I would expect to be already setup by faust itself.
-The problem doesn't appear if i Faust within my setup, but when i use faust2supercollider within a flake i had to use those two path arguments:
-```
-faust -I ${pkgs.faust}/share/faust -A ${pkgs.faust}/include
-```
-(`-pathlist` shows the paths visible to Faust)
-I made faust2supercollider work. But I would suggest to wrap Faust itself having these two arguments.
+> diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+> @@ -98,11 +98,26 @@ stdenv.mkDerivation rec {
+>          install_name_tool -id $lib "''${change_args[@]}" $lib
+>        fi
+>      done
+> +
+> +    # Rewrite library references for all executables.
+> +    find "$out" -executable -type f | while read executable; do
+> +      install_name_tool "''${change_args[@]}" "$executable"
+> +    done
+
+This should only be done on darwin.
