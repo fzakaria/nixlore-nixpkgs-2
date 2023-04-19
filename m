@@ -1,15 +1,15 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma5 + xdg-user-dir: plasma5 xorg session does not autostart xdg-user-dirs.desktop
-Date: Wed, 19 Apr 2023 04:24:12 +0000
-Message-ID: <222925.closed.1681878252@nixpkgs.nixlore.dev>
-In-Reply-To: <222925@nixpkgs.nixlore.dev>
-References: <222925@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cadquery_2.0_=E2=86=92_2.2.0?=
+Date: Wed, 19 Apr 2023 05:46:42 +0000
+Message-ID: <222736.c1514164622@nixpkgs.nixlore.dev>
+In-Reply-To: <222736@nixpkgs.nixlore.dev>
+References: <222736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222925
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222736#issuecomment-1514164622
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The flake linked above does seem to work; thanks! I hope we can get this into nixpkgs someday, but it does seem like a bear.
