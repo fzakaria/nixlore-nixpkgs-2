@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Wed, 19 Apr 2023 01:53:54 +0000
-Message-ID: <219778.c1514023256@nixpkgs.nixlore.dev>
-In-Reply-To: <219778@nixpkgs.nixlore.dev>
-References: <219778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
+Date: Wed, 19 Apr 2023 09:25:52 +0000
+Message-ID: <219815.rc1171073164@nixpkgs.nixlore.dev>
+In-Reply-To: <219815.rc1159882485@nixpkgs.nixlore.dev>
+References: <219815@nixpkgs.nixlore.dev> <219815.rc1159882485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778#issuecomment-1514023256
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1171073164
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You mean we're not yet branching on the python version? Or something else?
+> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +, symlinkJoin
+> +}:
+> +
+> +let
+> +  inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+> +  inherit (cudaPackages) backendStdenv cudaVersion;
+> +
+> +  # for cuda support, we are waiting on opencv: misc CUDA-related updates and fixes; add enableLto #221370
 
-No, the ofborg thing?
+removed.
