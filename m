@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gsl-lite: 0.40.0 -> 0.41.0
-Date: Wed, 19 Apr 2023 01:00:50 +0000
-Message-ID: <226788.r1391118821@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 01:01:01 +0000
+Message-ID: <226788.merged.1681866061@nixpkgs.nixlore.dev>
 In-Reply-To: <226788@nixpkgs.nixlore.dev>
 References: <226788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226788#pullrequestreview-1391118821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226788
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5f98df57da2f73d959d3dea75df28d790279ddd0.
