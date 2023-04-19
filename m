@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.m17n: 1.4.17 -> 1.4.19
-Date: Wed, 19 Apr 2023 14:44:04 +0000
-Message-ID: <227069.patch.4b3541dbd4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <227069@nixpkgs.nixlore.dev>
-References: <227069@nixpkgs.nixlore.dev>
+Subject: libvirt dnsmasq conflicts with normal dnsmasq
+Date: Wed, 19 Apr 2023 14:45:02 +0000
+Message-ID: <227070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227069/commits/4b3541dbd4e0a8736222434dda6f111560a2df01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227070
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+If dnsmasq from libvirt launches before system dnsmasq (services.dnsmasq), the latter fails to start
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-index 2137bd1c9319..3703c2edea46 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-m17n";
--  version = "1.4.17";
-+  version = "1.4.19";
- 
-   src = fetchFromGitHub {
-     owner = "ibus";
-     repo = "ibus-m17n";
-     rev = version;
--    sha256 = "sha256-s+CYVJjeOuD5SYme+cDVTl1N8pKJJ4CNT6QQXjIqLQI=";
-+    sha256 = "sha256-e/nw6UGaxWpDCKwI5r8MuSZjrE6u/S5njZYilFa4zJI=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable libvirt
+2. Enable dnsmasq
+3. Wake up libvirt (will launch libvirt dnsmasq)
+4. `systemctl start dnsmasq`
+5. `sudo kill -9 $(pkill dnsmask) && sudo systemctl start dnsmasq` "solves" the problem
+
+### Expected behavior
+Both starting together without issues
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+```
+abr 19 11:30:36 riverwood dnsmasq[2955566]: FAILED to start up
+abr 19 11:30:36 riverwood dnsmasq[2955566]: failed to create listening socket for port 53: Address already in use
+```
+### Notify maintainers
+
+@fpletz @globin @lovesegfault @edolstra
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+lucasew@riverwood ~/.dotfiles 0$ nix-shell -p nix-info --run 'nix-info -m'
+Shell setup complete!
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/6m1i0fw9z33yaxj67l5rmpz7y6n9yyds-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227070
