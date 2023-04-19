@@ -1,47 +1,51 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] libasn1c: init at 0.9.35
-Date: Wed, 19 Apr 2023 20:24:37 +0000
-Message-ID: <227131.patch.5bff386ace6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] libosmoabis: init at 1.4.0
+Date: Wed, 19 Apr 2023 20:24:38 +0000
+Message-ID: <227131.patch.7de385c2d2b0@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/5bff386ace6ee1f6caeb39fe8c017f96a642cd47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/7de385c2d2b0d36dda806c8977cd4ea5667c8dfc
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osmocom/libasn1c/default.nix | 42 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/servers/osmocom/libasn1c/default.nix
+ pkgs/servers/osmocom/libosmoabis/default.nix | 48 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/libosmoabis/default.nix
 
-diff --git a/pkgs/servers/osmocom/libasn1c/default.nix b/pkgs/servers/osmocom/libasn1c/default.nix
+diff --git a/pkgs/servers/osmocom/libosmoabis/default.nix b/pkgs/servers/osmocom/libosmoabis/default.nix
 new file mode 100644
-index 000000000000..36aae50bd836
+index 000000000000..1f55017d1892
 --- /dev/null
-+++ b/pkgs/servers/osmocom/libasn1c/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/servers/osmocom/libosmoabis/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, stdenv
 +, autoreconfHook
 +, fetchFromGitHub
 +, pkg-config
-+, talloc
++, libosmocore
++, ortp
++, bctoolbox
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libasn1c";
-+  version = "0.9.35";
++  pname = "libosmoabis";
++  version = "1.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "libasn1c";
++    repo = "libosmo-abis";
 +    rev = version;
-+    hash = "sha256-mi97sWo42U/02xv4QDyUTRh26cyxhcOV5npqCuWsUOc=";
++    hash = "sha256-RKJis0Ur3Y0LximNQl+hm6GENg8t2E1S++2c+63D2pQ=";
 +  };
++
++  configureFlags = [ "enable_dahdi=false" ];
 +
 +  postPatch = ''
 +    echo "${version}" > .tarball-version
@@ -53,29 +57,31 @@ index 000000000000..36aae50bd836
 +  ];
 +
 +  buildInputs = [
-+    talloc
++    libosmocore
++    ortp
++    bctoolbox
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with lib; {
-+    description = "Runtime library of Lev Walkin's asn1c split out as separate library";
-+    homepage = "github.com/osmocom/libasn1c/";
-+    license = licenses.bsd2;
++    description = "Osmocom Abis interface library";
++    homepage = "https://github.com/osmocom/libosmo-abis";
++    license = licenses.gpl3Only;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ janik ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4e580f0dbb3..93678023cbfb 100644
+index 93678023cbfb..d1b8db2f46d3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21109,6 +21109,8 @@ with pkgs;
+@@ -22002,6 +22002,8 @@ with pkgs;
  
-   libarchive-qt = libsForQt5.callPackage ../development/libraries/libarchive-qt { };
+   libosmium = callPackage ../development/libraries/libosmium { };
  
-+  libasn1c = callPackage ../servers/osmocom/libasn1c/default.nix { };
++  libosmoabis = callPackage ../servers/osmocom/libosmoabis { };
 +
-   libasr = callPackage ../development/libraries/libasr { };
+   libosmocore = callPackage ../servers/osmocom/libosmocore { };
  
-   libass = callPackage ../development/libraries/libass { };
+   libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
