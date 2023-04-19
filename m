@@ -1,44 +1,49 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] deepin.dtkgui: 5.6.3 -> 5.6.10
-Date: Wed, 19 Apr 2023 06:58:42 +0000
-Message-ID: <227010.patch.8f7d0e6ab29f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] deepin.dtkwidget: 5.6.3 -> 5.6.10
+Date: Wed, 19 Apr 2023 06:58:43 +0000
+Message-ID: <227010.patch.b62a95077917@nixpkgs.nixlore.dev>
 In-Reply-To: <227010@nixpkgs.nixlore.dev>
 References: <227010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227010/commits/8f7d0e6ab29fb4acd2474ab5eaf3017952b0e3ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227010/commits/b62a9507791712c6a7ca47b1294db8e3d6644b49
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/library/dtkgui/default.nix         | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ .../deepin/library/dtkwidget/default.nix      | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/library/dtkgui/default.nix b/pkgs/desktops/deepin/library/dtkgui/default.nix
-index b408055b0c37..5112feffd9ec 100644
---- a/pkgs/desktops/deepin/library/dtkgui/default.nix
-+++ b/pkgs/desktops/deepin/library/dtkgui/default.nix
-@@ -4,36 +4,42 @@
- , pkg-config
+diff --git a/pkgs/desktops/deepin/library/dtkwidget/default.nix b/pkgs/desktops/deepin/library/dtkwidget/default.nix
+index 170ae821eba2..65c556d77b74 100644
+--- a/pkgs/desktops/deepin/library/dtkwidget/default.nix
++++ b/pkgs/desktops/deepin/library/dtkwidget/default.nix
+@@ -1,14 +1,16 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, dtkgui
+-, pkg-config
  , cmake
++, pkg-config
  , qttools
 +, doxygen
- , wrapQtAppsHook
--, librsvg
--, lxqt
++, wrapQtAppsHook
++, dtkgui
 +, qtbase
- , dtkcore
- , qtimageformats
-+, lxqt
-+, librsvg
- , freeimage
-+, libraw
- }:
+ , qtmultimedia
+ , qtsvg
+ , qtx11extras
+-, wrapQtAppsHook
+ , cups
+ , gsettings-qt
+ , libstartup_notification
+@@ -17,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "dtkgui";
+   pname = "dtkwidget";
 -  version = "5.6.3";
 +  version = "5.6.10";
  
@@ -46,10 +51,12 @@ index b408055b0c37..5112feffd9ec 100644
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "sha256-r6ZwGPiK6CcKEg8RoHV07wJbQI3idJFV3WFtuKim8n4=";
-+    sha256 = "sha256-4NHt/hLtt99LhWvBX9e5ueB5G86SXx553G6fyHZBXcE=";
+-    sha256 = "sha256-APk2p8pdLsaKvPp95HtEI1F1LM4ySUL+fhGsC5vHasU=";
++    sha256 = "sha256-PhVK/lUFrDW1bn9lUhLuKWLAVj7E7+/YC5USShrg3ds=";
    };
  
+   postPatch = ''
+@@ -35,11 +37,13 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
      cmake
      qttools
@@ -60,14 +67,10 @@ index b408055b0c37..5112feffd9ec 100644
  
    buildInputs = [
 +    qtbase
-     lxqt.libqtxdg
-     librsvg
-     freeimage
-+    libraw
-   ];
- 
-   propagatedBuildInputs = [
-@@ -43,10 +49,19 @@ stdenv.mkDerivation rec {
+     qtmultimedia
+     qtsvg
+     qtx11extras
+@@ -53,10 +57,19 @@ stdenv.mkDerivation rec {
  
    cmakeFlags = [
      "-DDVERSION=${version}"
@@ -86,5 +89,5 @@ index b408055b0c37..5112feffd9ec 100644
 +  '';
 +
    meta = with lib; {
-     description = "Deepin Toolkit, gui module for DDE look and feel";
-     homepage = "https://github.com/linuxdeepin/dtkgui";
+     description = "Deepin graphical user interface library";
+     homepage = "https://github.com/linuxdeepin/dtkwidget";
