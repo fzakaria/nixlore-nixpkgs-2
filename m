@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.unisim_archisec: init at 0.0.5
-Date: Wed, 19 Apr 2023 19:54:19 +0000
-Message-ID: <227112.rc1171792026@nixpkgs.nixlore.dev>
-In-Reply-To: <227112.patch.e620f4b1a40e@nixpkgs.nixlore.dev>
-References: <227112@nixpkgs.nixlore.dev> <227112.patch.e620f4b1a40e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add missing removeAttrs builtin
+Date: Wed, 19 Apr 2023 20:04:41 +0000
+Message-ID: <227124.c1515309464@nixpkgs.nixlore.dev>
+In-Reply-To: <227124@nixpkgs.nixlore.dev>
+References: <227124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227112#discussion_r1171792026
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227124#issuecomment-1515309464
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/unisim_archisec/default.nix b/pkgs/development/ocaml-modules/unisim_archisec/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "0.0.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "binsec";
-> +    repo = "unisim_archisec";
-> +    rev = "${version}";
-> +    hash = "sha256-ngOSpqQXegN70WxOYXd9p8GmMc9ABVi6RPgas6gy7uk=";
-> +  };
+To me, `lib` is also a dumpster fire, but shorter to type. It's weird to have functions only available in `builtins` and not in `lib`. Especially `removeAttrs` that has been around for so long, I keep bumping against this.
 
-What about downloading the released source code from there: https://github.com/binsec/unisim_archisec/releases/download/0.0.5/unisim_archisec-0.0.5.tbz
+I agree that the ordering of the arguments is not intuitive. There are always weird corners in languages and historical accidents. You learn them by heart and live with them, it's not a big deal. As you noted, it would be even worse if the ordering was reversed in `lib`.
