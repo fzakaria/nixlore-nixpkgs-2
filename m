@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydeps: 1.11.2 -> 1.12.1
-Date: Wed, 19 Apr 2023 18:13:14 +0000
-Message-ID: <226654.merged.1681927994@nixpkgs.nixlore.dev>
-In-Reply-To: <226654@nixpkgs.nixlore.dev>
-References: <226654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-circle-icon-theme: 2023-01-29 -> 2023-04-16
+Date: Wed, 19 Apr 2023 18:21:26 +0000
+Message-ID: <227023.merged.1681928486@nixpkgs.nixlore.dev>
+In-Reply-To: <227023@nixpkgs.nixlore.dev>
+References: <227023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226654
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227023
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7a81da347752434a3e09e7477657dc1a0b39cba.
+Merged into master as 703d55d09eacf0d0152ed8eaaf896aa7817e53a9.
