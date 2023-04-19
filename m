@@ -1,17 +1,17 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tandem-aligner: unstable-2022-09-17 -> 0.1
-Date: Wed, 19 Apr 2023 12:42:18 +0000
-Message-ID: <227036.r1391974347@nixpkgs.nixlore.dev>
-In-Reply-To: <227036@nixpkgs.nixlore.dev>
-References: <227036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.{lwt,ocplib-endian}: fix for OCaml >= 5
+Date: Wed, 19 Apr 2023 12:43:11 +0000
+Message-ID: <227050.c1514669417@nixpkgs.nixlore.dev>
+In-Reply-To: <227050@nixpkgs.nixlore.dev>
+References: <227050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227036#pullrequestreview-1391974347
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227050#issuecomment-1514669417
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the clarification.
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+These libraries build, but are unusable; I’d rather read something like: “ocamlPackages.lwt: fix for OCaml ≥ 5”.
