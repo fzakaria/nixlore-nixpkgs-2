@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.32.4 -> 1.32.5
-Date: Wed, 19 Apr 2023 07:57:53 +0000
-Message-ID: <227016.c1514300259@nixpkgs.nixlore.dev>
-In-Reply-To: <227016@nixpkgs.nixlore.dev>
-References: <227016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-file-manager: 6.0.14 -> 6.0.15
+Date: Wed, 19 Apr 2023 07:58:28 +0000
+Message-ID: <227015.c1514301006@nixpkgs.nixlore.dev>
+In-Reply-To: <227015@nixpkgs.nixlore.dev>
+References: <227015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227016#issuecomment-1514300259
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227015#issuecomment-1514301006
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+![image](https://user-images.githubusercontent.com/22803888/233007292-4254b856-15df-4d70-8d11-c929c327b149.png)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2099
+may be related to  https://github.com/linuxdeepin/dde-file-manager/commit/e449e6197ac4d9f8b6ff9bbff67df1ea9531a060
