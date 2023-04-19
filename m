@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydroxide: 0.2.25 -> 0.2.26
-Date: Wed, 19 Apr 2023 09:00:31 +0000
-Message-ID: <227009.merged.1681894831@nixpkgs.nixlore.dev>
-In-Reply-To: <227009@nixpkgs.nixlore.dev>
-References: <227009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
+Date: Wed, 19 Apr 2023 09:03:43 +0000
+Message-ID: <226693.r1391560772@nixpkgs.nixlore.dev>
+In-Reply-To: <226693@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227009
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#pullrequestreview-1391560772
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48783c46da797d770fbe79b4d3e014e0b9b7042a.
+Changes requested.
