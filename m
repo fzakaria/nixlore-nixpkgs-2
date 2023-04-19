@@ -1,40 +1,73 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.dde-file-manager: 6.0.14 -> 6.0.15
-Date: Wed, 19 Apr 2023 07:27:12 +0000
-Message-ID: <227015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.dde-file-manager: 6.0.14 -> 6.0.15
+Date: Wed, 19 Apr 2023 07:27:13 +0000
+Message-ID: <227015.patch.1c3526fdd7b4@nixpkgs.nixlore.dev>
+In-Reply-To: <227015@nixpkgs.nixlore.dev>
+References: <227015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227015/commits/1c3526fdd7b48b7fcb12ef9eafd3a7b39c2b93e3
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-qt5integration must be placed before qtsvg in QT_PLUGIN_PATH，it is still necessary for dde-file-manager
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227015
-base-commit: ada5d17b3c2f8abd75c82e263aa59e0ac7121a1e
+ .../deepin/core/dde-file-manager/default.nix         | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+index e7d8c67a2803..c34e2cc4f900 100644
+--- a/pkgs/desktops/deepin/core/dde-file-manager/default.nix
++++ b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+@@ -8,7 +8,6 @@
+ , dde-qt-dbus-factory
+ , docparser
+ , dde-dock
+-, deepin-movie-reborn
+ , cmake
+ , qttools
+ , qtx11extras
+@@ -43,13 +42,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dde-file-manager";
+-  version = "6.0.14";
++  version = "6.0.15";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-88Ddc3986hyFMA0bYCxiupASI+pGLqjb3igOHLA8Q/g=";
++    sha256 = "sha256-tG3Wl1AvwWhHmIIHgexv3mVVrmOwNrwn8k/sD4+WZzk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -91,14 +90,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     dtkwidget
+     qt5platform-plugins
+-    qt5integration
+     deepin-pdfium
+     util-dfm
+     dde-qt-dbus-factory
+     glibmm
+     docparser
+     dde-dock
+-    deepin-movie-reborn
+     qtx11extras
+     qtmultimedia
+     kcodecs
+@@ -127,6 +124,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
++  qtWrapperArgs = [
++    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
++  ];
++
+   preFixup = ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
