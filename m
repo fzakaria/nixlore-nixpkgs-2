@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost182: init at 1.82.0
-Date: Wed, 19 Apr 2023 13:01:45 +0000
-Message-ID: <227057.c1514695714@nixpkgs.nixlore.dev>
-In-Reply-To: <227057@nixpkgs.nixlore.dev>
-References: <227057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] firefox-unwrapped: Apply patch for mozbz#1803016
+Date: Wed, 19 Apr 2023 13:13:55 +0000
+Message-ID: <227058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227057#issuecomment-1514695714
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227058
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be good for master.
+Bot-based backport to `release-22.11`, triggered by a label in #227045.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227058
+base-commit: a12249c541dbc06c723d62f5a45961ec8577e323
