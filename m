@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 19 Apr 2023 13:27:10 +0000
-Message-ID: <226693.rc1171342589@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.rc1171025866@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.rc1171025866@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 13:28:36 +0000
+Message-ID: <226693.rc1171344915@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.rc1171029279@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.rc1171029279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171342589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171344915
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
 > @@ -107,72 +107,72 @@ in
 > [...]
+>            always used last multiplier (64 in example), for factor '1' and original ban time 600 - 10.6 hours
+>          '';
+>        };
 > 
-> -      bantime-increment.formula = mkOption {
-> -        default = "ban.Time * (1<<(ban.Count if ban.Count<20 else 20)) * banFactor";
-> -        type = types.str;
-> +      bantime.formula = mkOption {
-> +        default = null;
-> +        type = types.nullOr types.str;
->          example = "ban.Time * math.exp(float(ban.Count+1)*banFactor)/math.exp(1*banFactor)";
+> -      bantime-increment.overalljails = mkOption {
+> +      bantime.overalljails = mkOption {
+>          default = false;
+>          type = types.bool;
 
-The example you gave applies by default. This is one of suggested options from documentation.
+I think it's better to keep the current variant.
