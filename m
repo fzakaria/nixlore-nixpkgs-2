@@ -1,40 +1,68 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vscode-extensions.catppuccin.catppuccin-vsc-icons: init at 0.12.0
-Date: Wed, 19 Apr 2023 20:18:15 +0000
-Message-ID: <227129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vscode-extensions.catppuccin.catppuccin-vsc-icons: init at 0.8.0
+Date: Wed, 19 Apr 2023 20:18:16 +0000
+Message-ID: <227129.patch.300dfa760bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <227129@nixpkgs.nixlore.dev>
+References: <227129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227129/commits/300dfa760bb1c173073f188b0b3e4ff2361f7b32
 X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/catppuccin/vscode-icons
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227129
-base-commit: 5d74e13d2c1b0c92e791c8f2f07f58d854a4bd31
+ .../editors/vscode/extensions/default.nix     | 38 +++++++++++++------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 394c89c83191..eb79502b920c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -583,18 +583,34 @@ let
+         };
+       };
+ 
+-      catppuccin.catppuccin-vsc = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "catppuccin-vsc";
+-          publisher = "catppuccin";
+-          version = "2.6.1";
+-          sha256 = "sha256-B56b7PeuVnkxEqvd4vL9TYO7s8fuA+LOCTbJQD9e7wY=";
++      catppuccin = {
++        catppuccin-vsc = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            name = "catppuccin-vsc";
++            publisher = "catppuccin";
++            version = "2.6.1";
++            sha256 = "sha256-B56b7PeuVnkxEqvd4vL9TYO7s8fuA+LOCTbJQD9e7wY=";
++          };
++          meta = {
++            description = "Soothing pastel theme for VSCode";
++            license = lib.licenses.mit;
++            downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc";
++            maintainers = [ lib.maintainers.nullx76 ];
++          };
+         };
+-        meta = {
+-          description = "Soothing pastel theme for VSCode";
+-          license = lib.licenses.mit;
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc";
+-          maintainers = [ lib.maintainers.nullx76 ];
++        catppuccin-vsc-icons = buildVscodeMarketplaceExtension {
++          mktplcRef = {
++            name = "catppuccin-vsc-icons";
++            publisher = "catppuccin";
++            version = "0.8.0";
++            sha256 = "sha256-yAiFlQZxVsYq7/TnLkvaknLA/szq8z1+zH8pCg9cs2w=";
++          };
++          meta = {
++            description = "Soothing pastel icon theme for VSCode";
++            license = lib.licenses.mit;
++            downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc-icons";
++            maintainers = [ lib.maintainers.laurent-f1z1 ];
++          };
+         };
+       };
+ 
