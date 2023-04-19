@@ -1,22 +1,19 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pytorch with vulkan support
-Date: Wed, 19 Apr 2023 05:51:48 +0000
-Message-ID: <226998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfupdate: init at 0.6.7
+Date: Wed, 19 Apr 2023 05:56:28 +0000
+Message-ID: <226995.c1514171379@nixpkgs.nixlore.dev>
+In-Reply-To: <226995@nixpkgs.nixlore.dev>
+References: <226995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226998
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226995#issuecomment-1514171379
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 226995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wanted to build pytorch with vulkan support but I can't seem to find an existing way to do it. There doesn't seem to be a vulkan option... 😕
+  1 package built:
 
-**Metadata**
-
-See https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/torch/default.nix.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/226998
+- tfupdate
