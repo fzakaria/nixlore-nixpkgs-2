@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.17.10 -> 1.17.11
-Date: Wed, 19 Apr 2023 23:46:53 +0000
-Message-ID: <226538.merged.1681948013@nixpkgs.nixlore.dev>
-In-Reply-To: <226538@nixpkgs.nixlore.dev>
-References: <226538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix proxy connection & preferences
+Date: Wed, 19 Apr 2023 23:47:12 +0000
+Message-ID: <226177.merged.1681948032@nixpkgs.nixlore.dev>
+In-Reply-To: <226177@nixpkgs.nixlore.dev>
+References: <226177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226538
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226177
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce602f5b265b3da0cc3831603cc208f7270bcd42.
+Merged into master as 85d1495053c8b02d5b1167afa92e2034cc91924b.
