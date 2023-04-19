@@ -1,31 +1,30 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-cli: init at 0.10.0
-Date: Wed, 19 Apr 2023 12:53:35 +0000
-Message-ID: <226771.rc1171295287@nixpkgs.nixlore.dev>
-In-Reply-To: <226771.rc1170783475@nixpkgs.nixlore.dev>
-References: <226771@nixpkgs.nixlore.dev> <226771.rc1170783475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: init
+Date: Wed, 19 Apr 2023 12:56:45 +0000
+Message-ID: <226584.rc1171299279@nixpkgs.nixlore.dev>
+In-Reply-To: <226584.patch.35bd82f0fa7b@nixpkgs.nixlore.dev>
+References: <226584@nixpkgs.nixlore.dev> <226584.patch.35bd82f0fa7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226771#discussion_r1171295287
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1171299279
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/owmods-cli/default.nix b/pkgs/applications/misc/owmods-cli/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -0,0 +1,198 @@
 > [...]
-> +  meta = with lib; {
-> +    description = "CLI version of the mod manager for Outer Wilds Mod Loader";
-> +    homepage = "https://github.com/Bwc9876/ow-mod-man/tree/main/owmods_cli";
-> +    downloadPage = "https://github.com/Bwc9876/ow-mod-man/releases/tag/cli_v${version}";
-> +    changelog = "https://github.com/Bwc9876/ow-mod-man/releases/tag/cli_v${version}";
-> +    mainProgram = "owmods";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.tailhook ];
+> +    regen-certs = ${boolToString cfg.regenCerts}
+> +    ${optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
+> +
+> +  '';
+> +  routesFile = routesFormat.generate "router.ini" cfg.routes;
+> +  configFile = pkgs.runCommand "config.ini" { } ''
+> +    cat ${globalFile} ${routesFile} > $out
+> +  '';
 
-Well, maintainers in this list are just referencing from here: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+Wouldn't it be better to expose the entire `config.ini` via `services.stargazer.settings` using `pkgs.formats.ini` & `freeformType`? You can still set default values.
+Check out [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md)
 
-tailhook does not seem to be a special option, I think it was just the example given for Rust packaging.
-
-This list is just meant to be for Nixpkgs maintainers, so if you want to be a maintainer for this derivation in Nixpkgs, you can add yourself to the maintainer list and then reference that here.
+Here's a module where I did that: https://github.com/NixOS/nixpkgs/blob/cd749f58ba83f7155b7062dd49d08e5e47e44d50/nixos/modules/services/misc/etebase-server.nix
