@@ -1,87 +1,51 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor-browser-bundle-bin: add distribution.ini & policies.json
-Date: Wed, 19 Apr 2023 23:47:52 +0000
-Message-ID: <227164.patch.11d1905775a5@nixpkgs.nixlore.dev>
-In-Reply-To: <227164@nixpkgs.nixlore.dev>
-References: <227164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: offer Linux kernel DRM circumvention option to enable ZFS on 6.2+
+Date: Wed, 19 Apr 2023 23:54:29 +0000
+Message-ID: <227165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227164/commits/11d1905775a540577c4df56a04b9f9f573c746d2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `distribution.ini` allows for some light branding, which is also used
-by `pkgs.firefox`.
+###### Description of changes
 
-The `policies.json` fixes an issue where about:preferences#general is
-empty and some other issues on about:preferences.
+Introduced in https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3 with the usual disdain for ZFS.
 
-(cherry picked from commit 77ba3505464d6ec6a86c6a1c756d64964f536137)
+We have been there in the past with
+<https://www.phoronix.com/news/NixOS-Linux-5.0-ZFS-FPU-Drop> / https://github.com/NixOS/nixpkgs/pull/61076.
+
+This fixes ZFS on aarch64 until the next breakage.
+
+See https://github.com/openzfs/zfs/issues/14555 for original upstream issue.
+
+I know this can have legal consequences for NixOS, I will submit myself to all scrutiny and bikeshedding :).
+
+###### Things done
+
+Tested through `pkgsCross.aarch64-multiplatform.linuxPackages_6_2.zfs`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tor-browser-bundle-bin/default.nix        | 30 ++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 57f97df4befd..045d2fb1a8e9 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , fetchurl
- , makeDesktopItem
-+, writeText
- 
- # Common run-time dependencies
- , zlib
-@@ -114,6 +115,19 @@ let
-       hash = "sha256-mi8btxI6de5iQ8HzNpvuFdJHjzi03zZJT65dsWEiDHA=";
-     };
-   };
-+
-+  distributionIni = writeText "distribution.ini" (lib.generators.toINI {} {
-+    # Some light branding indicating this build uses our distro preferences
-+    Global = {
-+      id = "nixos";
-+      version = "1.0";
-+      about = "Tor Browser for NixOS";
-+    };
-+  });
-+
-+  policiesJson = writeText "policies.json" (builtins.toJSON {
-+    policies.DisableAppUpdate = true;
-+  });
- in
- stdenv.mkDerivation rec {
-   pname = "tor-browser-bundle-bin";
-@@ -134,7 +148,9 @@ stdenv.mkDerivation rec {
-     categories = [ "Network" "WebBrowser" "Security" ];
-   };
- 
--  buildCommand = ''
-+  buildPhase = ''
-+    runHook preBuild
-+
-     # For convenience ...
-     TBB_IN_STORE=$out/share/tor-browser
-     interp=$(< $NIX_CC/nix-support/dynamic-linker)
-@@ -415,6 +431,18 @@ stdenv.mkDerivation rec {
-     echo "Checking tor-browser wrapper ..."
-       TBB_HOME=$(mktemp -d) \
-       $out/bin/tor-browser --version >/dev/null
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Install distribution customizations
-+    install -Dvm644 ${distributionIni} $out/share/tor-browser/distribution/distribution.ini
-+    install -Dvm644 ${policiesJson} $out/share/tor-browser/distribution/policies.json
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/227165
+base-commit: 2c55bef565acef427a299bb4beadc7574f4de1e6
