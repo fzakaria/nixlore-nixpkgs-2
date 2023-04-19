@@ -1,23 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Tue, 18 Apr 2023 03:03:02 +0000
-Message-ID: <212795.rc1169439972@nixpkgs.nixlore.dev>
-In-Reply-To: <212795.rc1166989989@nixpkgs.nixlore.dev>
-References: <212795@nixpkgs.nixlore.dev> <212795.rc1166989989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
+Date: Wed, 19 Apr 2023 02:14:35 +0000
+Message-ID: <212803.rc1170735214@nixpkgs.nixlore.dev>
+In-Reply-To: <212803.patch.326d46904974@nixpkgs.nixlore.dev>
+References: <212803@nixpkgs.nixlore.dev> <212803.patch.326d46904974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#discussion_r1169439972
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1170735214
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -50,8 +52,10 @@ buildPythonPackage rec {
->      cffi
->    ] ++ [
->      rustPlatform.cargoSetupHook
+> diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "papeer";
+> +  version = "0.7.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lapwat";
+> +    repo = pname;
 
-
-
-It appears that you have applied this suggestion.
+Don't parameterize pname.
