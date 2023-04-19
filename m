@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halp: 0.1.5 -> 0.1.6
-Date: Wed, 19 Apr 2023 17:54:02 +0000
-Message-ID: <226875.merged.1681926842@nixpkgs.nixlore.dev>
-In-Reply-To: <226875@nixpkgs.nixlore.dev>
-References: <226875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlist: 1.0.1 -> 1.0.3
+Date: Wed, 19 Apr 2023 18:07:24 +0000
+Message-ID: <226780.r1392629827@nixpkgs.nixlore.dev>
+In-Reply-To: <226780@nixpkgs.nixlore.dev>
+References: <226780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226875
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226780#pullrequestreview-1392629827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f7bd8cb494f1a718458d92310d05d3978754ebc.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
