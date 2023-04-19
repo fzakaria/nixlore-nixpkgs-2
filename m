@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.59 -> 0.67
-Date: Wed, 19 Apr 2023 13:28:12 +0000
-Message-ID: <220144.c1514736724@nixpkgs.nixlore.dev>
-In-Reply-To: <220144@nixpkgs.nixlore.dev>
-References: <220144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.67.1 -> 1.68.1
+Date: Wed, 19 Apr 2023 23:00:13 +0000
+Message-ID: <220373.c1515487174@nixpkgs.nixlore.dev>
+In-Reply-To: <220373@nixpkgs.nixlore.dev>
+References: <220373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220144#issuecomment-1514736724
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220373#issuecomment-1515487174
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.68 is out, btw.
+Can you try by disabling auditable? (cargo-auditable)
