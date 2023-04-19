@@ -1,46 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox-unwrapped: Apply patch for mozbz#1803016
-Date: Wed, 19 Apr 2023 11:25:16 +0000
-Message-ID: <227045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-esr-102-unwrapped: Drop obsolete rust-cbindgen patch
+Date: Wed, 19 Apr 2023 11:25:17 +0000
+Message-ID: <227045.patch.55aa1bc36226@nixpkgs.nixlore.dev>
+In-Reply-To: <227045@nixpkgs.nixlore.dev>
+References: <227045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045/commits/55aa1bc36226e88765b700e16132365f269d9c67
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves crashes on wayland, when the either component of the window size wouldn't be divisible by the desktop scaling.
-
-Unfortunately marked wontfix for Firefox 112, so we apply this patch instead.
-
-https://bugzilla.mozilla.org/show_bug.cgi?id=1803016
-
-Closes: #226539
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We don't have any consumer with a version older than 102.6.0 anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227045
-base-commit: bb2009ca185d97813e75736c2b8d1d8bb81bde05
+ pkgs/applications/networking/browsers/firefox/common.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index ee07ee23e874..306c344435a1 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -221,14 +221,7 @@ buildStdenv.mkDerivation ({
+     "profilingPhase"
+   ];
+ 
+-  patches = lib.optionals (lib.versionOlder version "102.6.0") [
+-    (fetchpatch {
+-      # https://bugzilla.mozilla.org/show_bug.cgi?id=1773259
+-      name = "rust-cbindgen-0.24.2-compat.patch";
+-      url = "https://raw.githubusercontent.com/canonical/firefox-snap/5622734942524846fb0eb7108918c8cd8557fde3/patches/fix-ftbfs-newer-cbindgen.patch";
+-      hash = "sha256-+wNZhkDB3HSknPRD4N6cQXY7zMT/DzNXx29jQH0Gb1o=";
+-    })
+-  ]
++  patches = [ ]
+   ++ lib.optional (lib.versionOlder version "111") ./env_var_for_system_dir-ff86.patch
+   ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
+   ++ lib.optional (lib.versionAtLeast version "96") ./no-buildconfig-ffx96.patch
