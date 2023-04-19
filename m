@@ -1,30 +1,26 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "seam345" <seam345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spice-gtk: fix build on darwin
-Date: Wed, 19 Apr 2023 07:35:34 +0000
-Message-ID: <227018.patch.888d0a9ab607@nixpkgs.nixlore.dev>
-In-Reply-To: <227018@nixpkgs.nixlore.dev>
-References: <227018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook fixes
+Date: Wed, 19 Apr 2023 07:46:58 +0000
+Message-ID: <227005.rc1170951441@nixpkgs.nixlore.dev>
+In-Reply-To: <227005.rc1170871166@nixpkgs.nixlore.dev>
+References: <227005@nixpkgs.nixlore.dev> <227005.rc1170871166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227018/commits/888d0a9ab607c04432388caec37821c26c5ed357
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227005#discussion_r1170951441
+X-GitHub-Login: seam345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spice-gtk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
+> @@ -9,7 +9,7 @@ mkDerivation rec {
+>      sha256 = "0qczc2r01vhap11xmqizwbq21ggn4yjrxim8iqjxaq9w1rg2x9dz";
+>    };
+>  
+> -  buildInputs = [ qtbase qtscript poppler zlib qtwebengine ];
+> +  buildInputs = [ qtbase qtscript poppler zlib qtwebengine wrapGAppsHook ];
+>    nativeBuildInputs = [ pkg-config poppler qmake ];
 
-diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
-index 81311fb23700..002012db505e 100644
---- a/pkgs/development/libraries/spice-gtk/default.nix
-+++ b/pkgs/development/libraries/spice-gtk/default.nix
-@@ -135,6 +135,7 @@ stdenv.mkDerivation rec {
-     "-Dpolkit=disabled"
-   ] ++ lib.optionals (!stdenv.isLinux) [
-     "-Dlibcap-ng=disabled"
-+    "-Degl=disabled"
-   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-     "-Dcoroutine=gthread" # Fixes "Function missing:makecontext"
-   ];
+Opps thanks for spotting :)
+
+Updated in latest push https://github.com/NixOS/nixpkgs/pull/227005/files#diff-6d83d8c41bdb1c85cf61904fbcc3d39b9f4fc7d1e46a9f7143b800c9a626a737R13
