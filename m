@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip does not work correctly with unicode file names
-Date: Sun, 02 Apr 2023 12:57:19 +0000
-Message-ID: <118612.closed.1680440239@nixpkgs.nixlore.dev>
-In-Reply-To: <118612@nixpkgs.nixlore.dev>
-References: <118612@nixpkgs.nixlore.dev>
+Subject: Re: ps2epsi can't find its ps support file
+Date: Wed, 19 Apr 2023 19:28:52 +0000
+Message-ID: <118848.c1515264306@nixpkgs.nixlore.dev>
+In-Reply-To: <118848@nixpkgs.nixlore.dev>
+References: <118848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118612
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118848#issuecomment-1515264306
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+seems to work now
