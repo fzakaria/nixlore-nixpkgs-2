@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: Apply patch for mozbz#1803016
-Date: Wed, 19 Apr 2023 13:18:11 +0000
-Message-ID: <227045.c1514721542@nixpkgs.nixlore.dev>
-In-Reply-To: <227045@nixpkgs.nixlore.dev>
-References: <227045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
+Date: Wed, 19 Apr 2023 13:23:35 +0000
+Message-ID: <226693.rc1171336715@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.rc1171023116@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.rc1171023116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045#issuecomment-1514721542
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171336715
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it make sense to also backport [hg.mozilla.org/integration/autoland/rev/ddba22b4de24](https://hg.mozilla.org/integration/autoland/rev/ddba22b4de24) to cover other crashes caused by the wayland client log handler?
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -107,72 +107,72 @@ in
+> [...]
+> +          "bantime.maxtime" is the max number of seconds using the ban time can reach (don't grows further)
+>          '';
+>        };
+>  
+> -      bantime-increment.factor = mkOption {
+> +      bantime.factor = mkOption {
+>          default = "1";
+>          type = types.str;
 
-If this is really causing crashes for people, we can backport it. Ideally, someone would link a crashreport in that case.
+Fixed.
