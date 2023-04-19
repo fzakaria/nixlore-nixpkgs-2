@@ -1,33 +1,27 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: comfyui
-Date: Wed, 19 Apr 2023 06:38:41 +0000
-Message-ID: <227006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook fixes
+Date: Wed, 19 Apr 2023 06:39:28 +0000
+Message-ID: <227005.rc1170871166@nixpkgs.nixlore.dev>
+In-Reply-To: <227005.patch.50d922a5aeaf@nixpkgs.nixlore.dev>
+References: <227005@nixpkgs.nixlore.dev> <227005.patch.50d922a5aeaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227006
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227005#discussion_r1170871166
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
+> @@ -9,7 +9,7 @@ mkDerivation rec {
+>      sha256 = "0qczc2r01vhap11xmqizwbq21ggn4yjrxim8iqjxaq9w1rg2x9dz";
+>    };
+>  
+> -  buildInputs = [ qtbase qtscript poppler zlib qtwebengine ];
+> +  buildInputs = [ qtbase qtscript poppler zlib qtwebengine wrapGAppsHook ];
+>    nativeBuildInputs = [ pkg-config poppler qmake ];
 
-[ComfyUI](https://github.com/comfyanonymous/ComfyUI/) is a node editor for AI models such as stable diffusion. It requires a few python packages that are not currently packaged in nixpkgs. It also would be nice to get #226998 implemented first.
-
-See https://github.com/comfyanonymous/ComfyUI/blob/master/requirements.txt for more information.
-
-**Metadata**
-
-* homepage URL: https://github.com/comfyanonymous/ComfyUI
-* source URL: https://github.com/comfyanonymous/ComfyUI
-* license: GPL v3
-* platforms: linux, *maybe* darwin or other unix systems
-
-An example of running comfyui with ipv6 support and **without** NixOS:
-```sh
-python3 -m pip install -r requirements.txt
-python3 main.py --listen :: --cpu # specifies to use only the CPU with pytorch
+```suggestion
+  buildInputs = [ qtbase qtscript poppler zlib qtwebengine ];
+  nativeBuildInputs = [ pkg-config poppler qmake wrapGAppsHook ];
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227006
