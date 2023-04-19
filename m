@@ -1,54 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unit: add PHP 8.2 support
-Date: Wed, 19 Apr 2023 08:55:39 +0000
-Message-ID: <227026.patch.9817e6af8593@nixpkgs.nixlore.dev>
-In-Reply-To: <227026@nixpkgs.nixlore.dev>
-References: <227026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 0.3.4 -> 0.4.0-devel3
+Date: Wed, 19 Apr 2023 08:55:52 +0000
+Message-ID: <226852.c1514373644@nixpkgs.nixlore.dev>
+In-Reply-To: <226852@nixpkgs.nixlore.dev>
+References: <226852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227026/commits/9817e6af859354ca10979fd7e47c0d94d13ec5da
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226852#issuecomment-1514373644
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/unit/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+It seems we should update to `0.4.0-devel3`. I have missed [@akinomyoga's comment below](https://github.com/NixOS/nixpkgs/pull/224617#issuecomment-1501661924).
+I'm experiencing some problems with the current `ble.sh 0.3.4` in my environment.
 
-diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-index 1860365ce910..68ac3d7f2cd5 100644
---- a/pkgs/servers/http/unit/default.nix
-+++ b/pkgs/servers/http/unit/default.nix
-@@ -2,6 +2,7 @@
- , pcre2
- , withPython3 ? true, python3, ncurses
- , withPHP81 ? true, php81
-+, withPHP82 ? false, php82
- , withPerl534 ? false, perl534
- , withPerl536 ? true, perl536
- , withPerldevel ? false, perldevel
-@@ -26,6 +27,7 @@ let
-   };
- 
-   php81-unit = php81.override phpConfig;
-+  php82-unit = php82.override phpConfig;
- 
- in stdenv.mkDerivation rec {
-   version = "1.29.1";
-@@ -43,6 +45,7 @@ in stdenv.mkDerivation rec {
-   buildInputs = [ pcre2.dev ]
-     ++ optionals withPython3 [ python3 ncurses ]
-     ++ optional withPHP81 php81-unit
-+    ++ optional withPHP82 php82-unit
-     ++ optional withPerl534 perl534
-     ++ optional withPerl536 perl536
-     ++ optional withPerldevel perldevel
-@@ -66,6 +69,7 @@ in stdenv.mkDerivation rec {
-   postConfigure = ''
-     ${optionalString withPython3    "./configure python --module=python3  --config=python3-config  --lib-path=${python3}/lib"}
-     ${optionalString withPHP81      "./configure php    --module=php81    --config=${php81-unit.unwrapped.dev}/bin/php-config --lib-path=${php81-unit}/lib"}
-+    ${optionalString withPHP82      "./configure php    --module=php81    --config=${php82-unit.unwrapped.dev}/bin/php-config --lib-path=${php82-unit}/lib"}
-     ${optionalString withPerl534    "./configure perl   --module=perl534  --perl=${perl534}/bin/perl"}
-     ${optionalString withPerl536    "./configure perl   --module=perl536  --perl=${perl536}/bin/perl"}
-     ${optionalString withPerldevel  "./configure perl   --module=perldev  --perl=${perldevel}/bin/perl"}
+> Oh, so is the `blesh` package switched from 0.4 (devel) to 0.3 ("stable")?
+> 
+> If it works fine, I have nothing to say, but ble-0.3 doesn't explicitly support NixOS. ble-0.4 is still in the devel state, but it includes many fixes for the nix-shell envrionment including [akinomyoga/ble.sh#169](https://github.com/akinomyoga/ble.sh/issues/169), [akinomyoga/ble.sh#171](https://github.com/akinomyoga/ble.sh/issues/171), [akinomyoga/ble.sh#179](https://github.com/akinomyoga/ble.sh/issues/179), [akinomyoga/ble.sh#300](https://github.com/akinomyoga/ble.sh/issues/300) ([akinomyoga/ble.sh#235](https://github.com/akinomyoga/ble.sh/issues/235) was backported to ble-0.3). But, as far as one doesn't use it inside the nix-shell, maybe there is not so much difference.
+> 
+> **edit**: The latest tagged version in the ble-0.4 stream is [0.4.0-devel3](https://github.com/akinomyoga/ble.sh/releases/tag/v0.4.0-devel3).
