@@ -1,42 +1,137 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: bundle treesitter parsers
-Date: Wed, 19 Apr 2023 23:09:20 +0000
-Message-ID: <227159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: bundle treesitter parsers
+Date: Wed, 19 Apr 2023 23:09:21 +0000
+Message-ID: <227159.patch.79a85d3ce548@nixpkgs.nixlore.dev>
+In-Reply-To: <227159@nixpkgs.nixlore.dev>
+References: <227159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227159/commits/79a85d3ce548122577aaf9f779e07ec4cba6faca
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this was added in 0.9.0 and might be mandatory in the future, see https://github.com/neovim/neovim/pull/22923 and https://github.com/NixOS/nixpkgs/pull/225152#issuecomment-1505341431
-
-tested with `:checkhealth` and by applying https://github.com/neovim/neovim/pull/22923/commits/23f77943eec70e1c0dead9f2d9346dcd064488ba
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227159
-base-commit: da5ff9ad57fe507e7822358ae2e97ff1430f2cdd
+ pkgs/applications/editors/neovim/default.nix  | 15 +++++-
+ .../editors/neovim/treesitter-parsers.nix     | 24 ++++++++++
+ .../neovim/update-treesitter-parsers.py       | 46 +++++++++++++++++++
+ 3 files changed, 84 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/editors/neovim/treesitter-parsers.nix
+ create mode 100755 pkgs/applications/editors/neovim/update-treesitter-parsers.py
+
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index fb850c7ca366..7d735421b07a 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -4,6 +4,8 @@
+ , unibilium, gperf
+ , libvterm-neovim
+ , tree-sitter
++, fetchurl
++, treesitter-parsers ? import ./treesitter-parsers.nix { inherit fetchurl; }
+ , CoreServices
+ , glibcLocales ? null, procps ? null
+ 
+@@ -119,7 +121,18 @@ in
+       )
+     '' + lib.optionalString stdenv.isDarwin ''
+       substituteInPlace src/nvim/CMakeLists.txt --replace "    util" ""
+-    '';
++    '' + ''
++      mkdir -p $out/lib/nvim/parser
++    '' + lib.concatStrings (lib.mapAttrsToList
++      (language: src: ''
++        ln -s \
++          ${tree-sitter.buildGrammar {
++            inherit language src;
++            version = "neovim-${version}";
++          }}/parser \
++          $out/lib/nvim/parser/${language}.so
++      '')
++      treesitter-parsers);
+ 
+     shellHook=''
+       export VIMRUNTIME=$PWD/runtime
+diff --git a/pkgs/applications/editors/neovim/treesitter-parsers.nix b/pkgs/applications/editors/neovim/treesitter-parsers.nix
+new file mode 100644
+index 000000000000..d36f8bda8542
+--- /dev/null
++++ b/pkgs/applications/editors/neovim/treesitter-parsers.nix
+@@ -0,0 +1,24 @@
++{ fetchurl }:
++
++{
++  c = fetchurl {
++    url = "https://github.com/tree-sitter/tree-sitter-c/archive/v0.20.2.tar.gz";
++    hash = "sha256:af66fde03feb0df4faf03750102a0d265b007e5d957057b6b293c13116a70af2";
++  };
++  lua = fetchurl {
++    url = "https://github.com/MunifTanjim/tree-sitter-lua/archive/v0.0.14.tar.gz";
++    hash = "sha256:930d0370dc15b66389869355c8e14305b9ba7aafd36edbfdb468c8023395016d";
++  };
++  vim = fetchurl {
++    url = "https://github.com/neovim/tree-sitter-vim/archive/v0.3.0.tar.gz";
++    hash = "sha256:403acec3efb7cdb18ff3d68640fc823502a4ffcdfbb71cec3f98aa786c21cbe2";
++  };
++  vimdoc = fetchurl {
++    url = "https://github.com/neovim/tree-sitter-vimdoc/archive/v2.0.0.tar.gz";
++    hash = "sha256:1ff8f4afd3a9599dd4c3ce87c155660b078c1229704d1a254433e33794b8f274";
++  };
++  query = fetchurl {
++    url = "https://github.com/nvim-treesitter/tree-sitter-query/archive/v0.1.0.tar.gz";
++    hash = "sha256:e2b806f80e8bf1c4f4e5a96248393fe6622fc1fc6189d6896d269658f67f914c";
++  };
++}
+diff --git a/pkgs/applications/editors/neovim/update-treesitter-parsers.py b/pkgs/applications/editors/neovim/update-treesitter-parsers.py
+new file mode 100755
+index 000000000000..27260ca64917
+--- /dev/null
++++ b/pkgs/applications/editors/neovim/update-treesitter-parsers.py
+@@ -0,0 +1,46 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p python3
++
++import re
++import subprocess
++from pathlib import Path
++
++parsers = {}
++dir = Path(__file__).parent
++regex = re.compile(r"^set\(TREESITTER_([A-Z_]+)_(URL|SHA256)\s+([^ \)]+)\s*\)\s*$")
++
++src = subprocess.check_output(
++    [
++        "nix-build",
++        dir.parent.parent.parent.parent,
++        "-A",
++        "neovim-unwrapped.src",
++        "--no-out-link",
++    ],
++    text=True,
++).strip()
++
++for line in open(f"{src}/cmake.deps/CMakeLists.txt"):
++    m = regex.fullmatch(line)
++    if m is None:
++        continue
++
++    lang = m[1].lower()
++    ty = m[2]
++    val = m[3]
++
++    if not lang in parsers:
++        parsers[lang] = {}
++    parsers[lang][ty] = val
++
++with open(dir / "treesitter-parsers.nix", "w") as f:
++    f.write("{ fetchurl }:\n\n{\n")
++    for lang, src in parsers.items():
++        f.write(
++            f"""  {lang} = fetchurl {{
++    url = "{src["URL"]}";
++    hash = "sha256:{src["SHA256"]}";
++  }};
++"""
++        )
++    f.write("}\n")
