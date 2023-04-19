@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "heshdotcc" <heshdotcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.riscv64.linux_6_2
-Date: Wed, 19 Apr 2023 14:57:16 +0000
-Message-ID: <225756.c1514888187@nixpkgs.nixlore.dev>
-In-Reply-To: <225756@nixpkgs.nixlore.dev>
-References: <225756@nixpkgs.nixlore.dev>
+Subject: Re: pdm: fails to create virtualenv
+Date: Wed, 19 Apr 2023 15:35:35 +0000
+Message-ID: <225730.c1514949711@nixpkgs.nixlore.dev>
+In-Reply-To: <225730@nixpkgs.nixlore.dev>
+References: <225730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225756#issuecomment-1514888187
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225730#issuecomment-1514949711
+X-GitHub-Login: heshdotcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: [won't make it into the next round of stable kernels](https://lore.kernel.org/stable/2023041944-marvelous-barge-ec64@gregkh/), but I'll aim for the following one.
+Here, same issue:
+
+```
+% nix-shell -p nix-info --run "nix-info -m"
+Python 3.11.1
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.93, NixOS, 23.05 (Stoat), 23.05.20230211.e5530ab`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
