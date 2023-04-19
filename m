@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsl-lite: 0.40.0 -> 0.41.0
-Date: Wed, 19 Apr 2023 01:01:01 +0000
-Message-ID: <226788.merged.1681866061@nixpkgs.nixlore.dev>
-In-Reply-To: <226788@nixpkgs.nixlore.dev>
-References: <226788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clair: 4.6.0 -> 4.6.1
+Date: Wed, 19 Apr 2023 01:01:35 +0000
+Message-ID: <226783.r1391119226@nixpkgs.nixlore.dev>
+In-Reply-To: <226783@nixpkgs.nixlore.dev>
+References: <226783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226783#pullrequestreview-1391119226
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f98df57da2f73d959d3dea75df28d790279ddd0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
