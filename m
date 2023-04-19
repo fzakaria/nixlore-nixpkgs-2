@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: only include Darwin target dependencies when targeting Darwin
-Date: Wed, 19 Apr 2023 04:44:40 +0000
-Message-ID: <225788.merged.1681879480@nixpkgs.nixlore.dev>
-In-Reply-To: <225788@nixpkgs.nixlore.dev>
-References: <225788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 142 -> 143.1
+Date: Wed, 19 Apr 2023 06:09:04 +0000
+Message-ID: <225703.merged.1681884544@nixpkgs.nixlore.dev>
+In-Reply-To: <225703@nixpkgs.nixlore.dev>
+References: <225703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225788
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225703
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ef6c3629272d6f9226cb5d32b74bd9979c82ab.
+Merged into master as 2fe0919eaf0b81e2db85441bdd220b117344314f.
