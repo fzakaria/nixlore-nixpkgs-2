@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update JAX and fix aarch64-darwin build
-Date: Wed, 19 Apr 2023 19:53:59 +0000
-Message-ID: <219778.merged.1681934039@nixpkgs.nixlore.dev>
-In-Reply-To: <219778@nixpkgs.nixlore.dev>
-References: <219778@nixpkgs.nixlore.dev>
+Subject: Re: [tor-browser] Proxy server refusing connections
+Date: Wed, 19 Apr 2023 23:47:14 +0000
+Message-ID: <219750.closed.1681948034@nixpkgs.nixlore.dev>
+In-Reply-To: <219750@nixpkgs.nixlore.dev>
+References: <219750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219778
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8faef6de41053478a5d8f46a5e3e70bffee528fe.
+Closed.
