@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wgautomesh: init at 0.1.0
-Date: Wed, 19 Apr 2023 06:26:09 +0000
-Message-ID: <223749.merged.1681885569@nixpkgs.nixlore.dev>
-In-Reply-To: <223749@nixpkgs.nixlore.dev>
-References: <223749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby: update default version to `ruby_3_1`
+Date: Wed, 19 Apr 2023 08:36:29 +0000
+Message-ID: <224018.merged.1681893389@nixpkgs.nixlore.dev>
+In-Reply-To: <224018@nixpkgs.nixlore.dev>
+References: <224018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223749
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224018
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa5e844de089b7c2dd9257436147d17fd361e69.
+Merged into staging-next as bf5b2a67bccd55572834c40a3c1c92530ab55673.
