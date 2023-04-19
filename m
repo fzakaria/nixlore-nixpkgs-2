@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-minimock: 3.1.2 -> 3.1.3
-Date: Wed, 19 Apr 2023 16:27:36 +0000
-Message-ID: <226975.merged.1681921656@nixpkgs.nixlore.dev>
-In-Reply-To: <226975@nixpkgs.nixlore.dev>
-References: <226975@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: isl_0_20
+Date: Wed, 19 Apr 2023 16:38:44 +0000
+Message-ID: <226578.c1515046482@nixpkgs.nixlore.dev>
+In-Reply-To: <226578@nixpkgs.nixlore.dev>
+References: <226578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226975
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226578#issuecomment-1515046482
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c11755a0ad0f3862abc8d5d720a700586852899.
+Broken since #209870. Maybe @amjoseph-nixpkgs knows what is wrong.
