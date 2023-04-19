@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Improvements to pathType, pathIsDirectory and pathIsRegularFile
-Date: Wed, 19 Apr 2023 12:48:20 +0000
-Message-ID: <224834.c1514677524@nixpkgs.nixlore.dev>
-In-Reply-To: <224834@nixpkgs.nixlore.dev>
-References: <224834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add RaitoBezarius to llvm tree
+Date: Wed, 19 Apr 2023 22:48:24 +0000
+Message-ID: <224643.c1515478340@nixpkgs.nixlore.dev>
+In-Reply-To: <224643@nixpkgs.nixlore.dev>
+References: <224643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#issuecomment-1514677524
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224643#issuecomment-1515478340
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I'd probably go for `directoryExists` instead of `existsDirectory`, this then also mimics `pathExists`
+I will self-merge this in the next days if I cannot get any review on it, I would prefer to avoid this though.
