@@ -1,53 +1,45 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirt dnsmasq conflicts with normal dnsmasq
-Date: Wed, 19 Apr 2023 14:45:02 +0000
-Message-ID: <227070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playwright-test: init at 1.31.1
+Date: Wed, 19 Apr 2023 14:47:57 +0000
+Message-ID: <227071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227070
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227071
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If dnsmasq from libvirt launches before system dnsmasq (services.dnsmasq), the latter fails to start
+Adds "playwright test" command.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable libvirt
-2. Enable dnsmasq
-3. Wake up libvirt (will launch libvirt dnsmasq)
-4. `systemctl start dnsmasq`
-5. `sudo kill -9 $(pkill dnsmask) && sudo systemctl start dnsmasq` "solves" the problem
+###### Description of changes
 
-### Expected behavior
-Both starting together without issues
+Raw dump of a package working in an out of tree project, still needs some polish
+Fixes  https://github.com/NixOS/nixpkgs/issues/217693
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+I've tried buildNpmPackage but doesn't seem ready yet to handle this kind of package.
 
-### Additional context
-```
-abr 19 11:30:36 riverwood dnsmasq[2955566]: FAILED to start up
-abr 19 11:30:36 riverwood dnsmasq[2955566]: failed to create listening socket for port 53: Address already in use
-```
-### Notify maintainers
+###### Things done
 
-@fpletz @globin @lovesegfault @edolstra
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-lucasew@riverwood ~/.dotfiles 0$ nix-shell -p nix-info --run 'nix-info -m'
-Shell setup complete!
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/6m1i0fw9z33yaxj67l5rmpz7y6n9yyds-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227070
+GitHub: https://github.com/NixOS/nixpkgs/pull/227071
+base-commit: 76a85de7a731a037f44f1fcc81165c934c66b0a2
