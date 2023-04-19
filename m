@@ -1,15 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
-Date: Wed, 19 Apr 2023 09:19:11 +0000
-Message-ID: <194281.c1514406995@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 09:40:51 +0000
+Message-ID: <194281.merged.1681897251@nixpkgs.nixlore.dev>
 In-Reply-To: <194281@nixpkgs.nixlore.dev>
 References: <194281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281#issuecomment-1514406995
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @peterhoeg ! Apologies if I'm being annoying, but I'd quite like to see this merged. If Peter is busy, can @adisbladis take a look?
+Merged into master as 8af8e36b65ff77e70899e6349c4e8af7f5d2a0e8.
