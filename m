@@ -1,27 +1,22 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Wed, 19 Apr 2023 23:55:19 +0000
-Message-ID: <207039.rc1171953209@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.rc1171929139@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.rc1171929139@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 23:56:26 +0000
+Message-ID: <207039.rc1171953703@nixpkgs.nixlore.dev>
+In-Reply-To: <207039.rc1171876892@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev> <207039.rc1171876892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171953209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171953703
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -362,25 +324,48 @@ in
-> [...]
->        };
+> diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+> @@ -108,9 +108,9 @@ in
+>        machine.start()
+>        machine.wait_for_unit("multi-user.target")
 >  
-> -    virtualisation.persistBootDevice =
-> +    virtualisation.rootDevice =
->        mkOption {
-> -        type = types.bool;
-> -        default = false;
-> +        type = types.path;
+> -      machine.succeed("test -e /run/current-system/bootspec/boot.json")
 
-Ah ok understood.
+Not too worried about it. From my perspective it can stay in this PR.
