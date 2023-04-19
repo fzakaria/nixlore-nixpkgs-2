@@ -1,24 +1,17 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vscode-extensions.ayqy.browser
-Date: Wed, 19 Apr 2023 17:31:13 +0000
-Message-ID: <227103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer: 2023.403.1 -> 2023.419.0
+Date: Wed, 19 Apr 2023 17:31:40 +0000
+Message-ID: <227094.r1392572919@nixpkgs.nixlore.dev>
+In-Reply-To: <227094@nixpkgs.nixlore.dev>
+References: <227094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227103
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227094#pullrequestreview-1392572919
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An embedded browser for your VS Code.
+Approved.
 
-**Metadata**
-
-* homepage URL: https://marketplace.visualstudio.com/items?itemName=ayqy.browser
-* source URL: https://github.com/ayqy/browser
-* license: mit
-* platforms: vscode
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227103
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
