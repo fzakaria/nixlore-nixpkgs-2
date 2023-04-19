@@ -1,42 +1,72 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flix: init at 0.35.0
-Date: Wed, 19 Apr 2023 09:52:43 +0000
-Message-ID: <227034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flix: init at 0.35.0
+Date: Wed, 19 Apr 2023 09:52:44 +0000
+Message-ID: <227034.patch.7425cd06fca7@nixpkgs.nixlore.dev>
+In-Reply-To: <227034@nixpkgs.nixlore.dev>
+References: <227034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227034/commits/7425cd06fca780f559d4a5e9782c25232e59c83f
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added derivation for the [Flix](https://github.com/flix/flix) compiler, a somewhat popular project (1700 stars on GitHub).
-
-Note that this derivation uses the upstream .jar file, as seems relatively common for Java-based derivations.  I suppose I can change the derivation to use `sbt` to build from source, if that is desirable, but I don't think I know of any existing derivations that use `sbt`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227034
-base-commit: bc3dc3e45cf4433cb1fce34b66cc077039d80eb0
+ pkgs/development/compilers/flix/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/compilers/flix/default.nix
+
+diff --git a/pkgs/development/compilers/flix/default.nix b/pkgs/development/compilers/flix/default.nix
+new file mode 100644
+index 000000000000..e4c21664b3ce
+--- /dev/null
++++ b/pkgs/development/compilers/flix/default.nix
+@@ -0,0 +1,33 @@
++{ lib, fetchurl, stdenvNoCC, makeWrapper, jre }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "flix";
++  version = "0.35.0";
++
++  src = fetchurl {
++    url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
++    sha256 = "sha256-liPOAQfdAYc2JlUb+BXQ5KhTOYexC1vBCIuO0nT2jhk=";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++    export JAR=$out/share/java/${pname}/${pname}.jar
++    install -D $src $JAR
++    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++      --add-flags "-jar $JAR"
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "The Flix Programming Language";
++    homepage = "https://github.com/flix/flix";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ athas ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d0a2fae172..5d8938ad6429 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2208,6 +2208,8 @@ with pkgs;
+ 
+   flycast = callPackage ../applications/emulators/flycast { };
+ 
++  flix = callPackage ../development/compilers/flix { };
++
+   fsrx = callPackage ../tools/misc/fsrx { };
+ 
+   fsuae = callPackage ../applications/emulators/fs-uae { };
