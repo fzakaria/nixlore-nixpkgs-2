@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: migrate to pcre2 on 1.8
-Date: Wed, 19 Apr 2023 06:09:51 +0000
-Message-ID: <226932.merged.1681884591@nixpkgs.nixlore.dev>
-In-Reply-To: <226932@nixpkgs.nixlore.dev>
-References: <226932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord-development: init at {0.0.216,0.0.8778}
+Date: Wed, 19 Apr 2023 06:15:47 +0000
+Message-ID: <226632.c1514186806@nixpkgs.nixlore.dev>
+In-Reply-To: <226632@nixpkgs.nixlore.dev>
+References: <226632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226932
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226632#issuecomment-1514186806
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efa78c18f08a5e5b077d08b56efa1dcf4c52ead6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2098
