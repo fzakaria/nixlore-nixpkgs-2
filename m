@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgphoto2: update udev rules version
-Date: Wed, 19 Apr 2023 19:13:18 +0000
-Message-ID: <227122.rc1171756615@nixpkgs.nixlore.dev>
-In-Reply-To: <227122.patch.b3970125b427@nixpkgs.nixlore.dev>
-References: <227122@nixpkgs.nixlore.dev> <227122.patch.b3970125b427@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 19:16:25 +0000
+Message-ID: <227122.rc1171759536@nixpkgs.nixlore.dev>
+In-Reply-To: <227122.rc1171756615@nixpkgs.nixlore.dev>
+References: <227122@nixpkgs.nixlore.dev> <227122.rc1171756615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227122#discussion_r1171756615
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227122#discussion_r1171759536
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          hwdb version 201 group camera \
 > +          >$out/lib/udev/hwdb.d/20-gphoto.conf
 
-Actually, both Fedora and Arch use hwdb as file extension, not sure if that is important.
+https://man.archlinux.org/man/core/systemd/hwdb.7.en
+> . hwdb files must have the extension .hwdb; other extensions are ignored.
