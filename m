@@ -1,36 +1,62 @@
 From: "Sven Mattsen" <sven@sven.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add scm2342
-Date: Wed, 19 Apr 2023 17:32:55 +0000
-Message-ID: <227104.patch.03865edfeee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubectl-klock: init at 0.3.1
+Date: Wed, 19 Apr 2023 17:32:56 +0000
+Message-ID: <227104.patch.cc34e8af5712@nixpkgs.nixlore.dev>
 In-Reply-To: <227104@nixpkgs.nixlore.dev>
 References: <227104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227104/commits/03865edfeee0e1d3d542bd1330ed429716a13cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227104/commits/cc34e8af5712b881424feefbe22ab96870577f46
 X-GitHub-Login: scm2342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../cluster/kubectl-klock/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubectl-klock/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 27325e6132c5..ae644398d987 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15081,6 +15081,13 @@
-       fingerprint = "30BB FF3F AB0B BB3E 0435  F83C 8E8F F66E 2AE8 D970";
-     }];
-   };
-+  scm2342 = {
-+    name = "Sven Mattsen";
-+    email = "nix@sven.cc";
-+    matrix = "@scm:matrix.sven.cc";
-+    github = "scm2342";
-+    githubId = 154108;
+diff --git a/pkgs/applications/networking/cluster/kubectl-klock/default.nix b/pkgs/applications/networking/cluster/kubectl-klock/default.nix
+new file mode 100644
+index 000000000000..b6abac2fc960
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubectl-klock/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubectl-klock";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "jillejr";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-zOdi2QUVvRPPiI22bm7Z5OeShslysjcnvkhroOjbZrU=";
 +  };
-   scode = {
-     email = "peter.schuller@infidyne.com";
-     github = "scode";
++
++  vendorSha256 = "sha256-r4oAmD/7CXYiWEWR/FC/Ab0LNxehWv6oCWjQ/fGU2rU=";
++
++  meta = with lib; {
++    description = "A kubectl plugin to render watch output in a more readable fashion";
++    homepage = "https://github.com/jillejr/kubectl-klock";
++    changelog = "https://github.com/jillejr/kubectl-klock/releases/tag/v${version}";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.scm2342 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5275f1a3e0d..1de6efba3b2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33026,6 +33026,8 @@ with pkgs;
+ 
+   kubectl-images = callPackage ../applications/networking/cluster/kubectl-images { };
+ 
++  kubectl-klock = callPackage ../applications/networking/cluster/kubectl-klock { };
++
+   kubectl-ktop = callPackage ../applications/networking/cluster/kubectl-ktop { };
+ 
+   kubectl-node-shell = callPackage ../applications/networking/cluster/kubectl-node-shell { };
