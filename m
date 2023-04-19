@@ -1,39 +1,52 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unityhub: 3.4.1 -> 3.4.2, add update script
-Date: Wed, 19 Apr 2023 23:47:17 +0000
-Message-ID: <227163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unityhub: add update script
+Date: Wed, 19 Apr 2023 23:47:18 +0000
+Message-ID: <227163.patch.64a3cb7347d6@nixpkgs.nixlore.dev>
+In-Reply-To: <227163@nixpkgs.nixlore.dev>
+References: <227163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227163/commits/64a3cb7347d64d37e1bea5a46f1c86213c4dcb9e
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Small version bump, add a update script that checks the debian repo's Packages file for new versions. Let me know if there's any issues with the update script!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227163
-base-commit: 4668b96d56d5c873448b325f69046597f9ac16f3
+ pkgs/development/tools/unityhub/default.nix |  2 ++
+ pkgs/development/tools/unityhub/update.sh   | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100755 pkgs/development/tools/unityhub/update.sh
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index af67ba03bcd4..c0ebebbfca37 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -119,6 +119,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     description = "Official Unity3D app to download and manage Unity Projects and installations";
+     homepage = "https://unity3d.com/";
+diff --git a/pkgs/development/tools/unityhub/update.sh b/pkgs/development/tools/unityhub/update.sh
+new file mode 100755
+index 000000000000..646652aa6fc4
+--- /dev/null
++++ b/pkgs/development/tools/unityhub/update.sh
+@@ -0,0 +1,13 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl common-updater-scripts
++# set -euo pipefail
++
++new_version="$(curl https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/dists/stable/main/binary-amd64/Packages --silent | sed -nE "s/^Version: ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p" | sort -V | tail -n 1)"
++old_version="$(sed -nE 's/^\s*version = "([0-9]+\.[0-9]+\.[0-9]+)";$/\1/p' ./default.nix)"
++
++if [[ "$new_version" == "$old_version" ]]; then
++    echo "Up to date"
++    exit 0
++fi
++
++update-source-version unityhub "$new_version"
