@@ -1,55 +1,58 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] libosmoabis: init at 1.4.0
-Date: Wed, 19 Apr 2023 20:24:38 +0000
-Message-ID: <227131.patch.7de385c2d2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] osmo-hlr: init at 1.6.1
+Date: Wed, 19 Apr 2023 20:24:39 +0000
+Message-ID: <227131.patch.84fe5ccedb37@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/7de385c2d2b0d36dda806c8977cd4ea5667c8dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/84fe5ccedb3793429b65d5f710ac8f086a471d42
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osmocom/libosmoabis/default.nix | 48 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/servers/osmocom/libosmoabis/default.nix
+ pkgs/servers/osmocom/osmo-hlr/default.nix | 51 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/osmo-hlr/default.nix
 
-diff --git a/pkgs/servers/osmocom/libosmoabis/default.nix b/pkgs/servers/osmocom/libosmoabis/default.nix
+diff --git a/pkgs/servers/osmocom/osmo-hlr/default.nix b/pkgs/servers/osmocom/osmo-hlr/default.nix
 new file mode 100644
-index 000000000000..1f55017d1892
+index 000000000000..8ecb1ad3780d
 --- /dev/null
-+++ b/pkgs/servers/osmocom/libosmoabis/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/servers/osmocom/osmo-hlr/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, stdenv
-+, autoreconfHook
 +, fetchFromGitHub
++, autoreconfHook
 +, pkg-config
 +, libosmocore
-+, ortp
-+, bctoolbox
++, libosmoabis
++, sqlite
 +}:
 +
++let
++  inherit (stdenv) isLinux;
++in
++
 +stdenv.mkDerivation rec {
-+  pname = "libosmoabis";
-+  version = "1.4.0";
++  pname = "osmo-hlr";
++  version = "1.6.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "libosmo-abis";
-+    rev = version;
-+    hash = "sha256-RKJis0Ur3Y0LximNQl+hm6GENg8t2E1S++2c+63D2pQ=";
++    repo = "osmo-hlr";
++    rev = "${version}";
++    hash = "sha256-lFIYoDaJbVcC0A0TukRO9KDTVx31WqPPz/Z3wACJBp0=";
 +  };
-+
-+  configureFlags = [ "enable_dahdi=false" ];
 +
 +  postPatch = ''
 +    echo "${version}" > .tarball-version
 +  '';
++
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
@@ -58,30 +61,30 @@ index 000000000000..1f55017d1892
 +
 +  buildInputs = [
 +    libosmocore
-+    ortp
-+    bctoolbox
++    libosmoabis
++    sqlite
 +  ];
 +
 +  enableParallelBuilding = true;
 +
-+  meta = with lib; {
-+    description = "Osmocom Abis interface library";
-+    homepage = "https://github.com/osmocom/libosmo-abis";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ janik ];
++  meta = {
++    description = "Osmocom implementation of 3GPP Home Location Registr (HLR)";
++    homepage = "https://osmocom.org/projects/osmo-hlr";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ janik ];
++    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93678023cbfb..d1b8db2f46d3 100644
+index d1b8db2f46d3..d3e4069b3c7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22002,6 +22002,8 @@ with pkgs;
+@@ -32854,6 +32854,8 @@ with pkgs;
  
-   libosmium = callPackage ../development/libraries/libosmium { };
+   osmo = callPackage ../applications/office/osmo { };
  
-+  libosmoabis = callPackage ../servers/osmocom/libosmoabis { };
++  osmo-hlr = callPackage ../servers/osmocom/osmo-hlr { };
 +
-   libosmocore = callPackage ../servers/osmocom/libosmocore { };
+   osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server { };
  
-   libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
+   palemoon = callPackage ../applications/networking/browsers/palemoon { };
