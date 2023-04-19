@@ -1,48 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-unwrapped: Apply patch for mozbz#1803016
-Date: Wed, 19 Apr 2023 11:25:18 +0000
-Message-ID: <227045.patch.b979f3be1f95@nixpkgs.nixlore.dev>
-In-Reply-To: <227045@nixpkgs.nixlore.dev>
-References: <227045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-stack: 0.10.14 -> 0.10.15
+Date: Wed, 19 Apr 2023 11:27:10 +0000
+Message-ID: <227007.r1391851663@nixpkgs.nixlore.dev>
+In-Reply-To: <227007@nixpkgs.nixlore.dev>
+References: <227007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045/commits/b979f3be1f956228058179315d56203e05fd679b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227007#pullrequestreview-1391851663
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugzilla.mozilla.org/show_bug.cgi?id=1803016
+Approved.
 
-Resolves crashes on wayland, when the either component of the window size
-wouldn't be divisible by the desktop scaling.
-
-Unfortunately marked wontfix for Firefox 112, so we apply this patch
-instead.
-
-Closes: #226539
----
- .../networking/browsers/firefox/common.nix             | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 306c344435a1..ce69742a3f6a 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -221,7 +221,15 @@ buildStdenv.mkDerivation ({
-     "profilingPhase"
-   ];
- 
--  patches = [ ]
-+  patches = lib.optionals (lib.versionAtLeast version "112.0" && lib.versionOlder version "113.0") [
-+    (fetchpatch {
-+      # Crash when desktop scaling does not divide window scale on Wayland
-+      # https://bugzilla.mozilla.org/show_bug.cgi?id=1803016
-+      name = "mozbz1803016.patch";
-+      url = "https://hg.mozilla.org/mozilla-central/raw-rev/1068e0955cfb";
-+      hash = "sha256-iPqmofsmgvlFNm+mqVPbdgMKmP68ANuzYu+PzfCpoNA=";
-+    })
-+  ]
-   ++ lib.optional (lib.versionOlder version "111") ./env_var_for_system_dir-ff86.patch
-   ++ lib.optional (lib.versionAtLeast version "111") ./env_var_for_system_dir-ff111.patch
-   ++ lib.optional (lib.versionAtLeast version "96") ./no-buildconfig-ffx96.patch
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>
