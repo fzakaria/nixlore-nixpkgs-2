@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gef: 2022.06 -> 2023.06
-Date: Wed, 19 Apr 2023 15:30:59 +0000
-Message-ID: <227078.patch.c1ad69f857a5@nixpkgs.nixlore.dev>
-In-Reply-To: <227078@nixpkgs.nixlore.dev>
-References: <227078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80Packages.psalm: 5.4.0 -> 5.9.0
+Date: Wed, 19 Apr 2023 15:31:28 +0000
+Message-ID: <227066.merged.1681918288@nixpkgs.nixlore.dev>
+In-Reply-To: <227066@nixpkgs.nixlore.dev>
+References: <227066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227078/commits/c1ad69f857a56252f270bcdd2f1dca7fb59a731a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227066
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/gef/default.nix b/pkgs/development/tools/misc/gef/default.nix
-index b814cd2b2351..a3b37d25ed89 100644
---- a/pkgs/development/tools/misc/gef/default.nix
-+++ b/pkgs/development/tools/misc/gef/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "gef";
--  version = "2022.06";
-+  version = "2023.06";
- 
-   src = fetchFromGitHub {
-     owner = "hugsy";
-     repo = "gef";
-     rev = version;
--    sha256 = "sha256-XMm4K5X3F5DDtI/usHxNZwqzYpjck8sVaZIYKGuE6Qc=";
-+    sha256 = "sha256-QfVtDGhnyvRWQhxRnDyQFiHD7DByTGC3fUKadTB2w/U=";
-   };
- 
-   dontBuild = true;
+Merged into master as 6708bfddc6413635777d9837469fb47c886feb53.
