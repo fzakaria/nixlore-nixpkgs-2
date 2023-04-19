@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fn-cli: 0.6.23 -> 0.6.24
-Date: Wed, 19 Apr 2023 17:18:14 +0000
-Message-ID: <227099.patch.bc79cb691c21@nixpkgs.nixlore.dev>
-In-Reply-To: <227099@nixpkgs.nixlore.dev>
-References: <227099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/fail2ban: add bantime option
+Date: Wed, 19 Apr 2023 17:19:09 +0000
+Message-ID: <227100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227099/commits/bc79cb691c218c6cc03b43f3dddb5b0b933f0f22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227100
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fn-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #226611.
 
-diff --git a/pkgs/applications/networking/cluster/fn-cli/default.nix b/pkgs/applications/networking/cluster/fn-cli/default.nix
-index 601f2412a0af..7083a8b10c67 100644
---- a/pkgs/applications/networking/cluster/fn-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/fn-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fn";
--  version = "0.6.23";
-+  version = "0.6.24";
- 
-   src = fetchFromGitHub {
-     owner = "fnproject";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-3g8S3cJ3RC06rvPMyQSKf8L4DkDTZ0Oe+6eh+rwyqg8=";
-+    hash = "sha256-em9Bfrk7jJdmg3N+zH0VTpCdKPEOBK8vc297V5vmKzM=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   subPackages = ["."];
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227100
+base-commit: 0197f14455d2ee6dc86accda57a813f9bccdaf37
