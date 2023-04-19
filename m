@@ -1,27 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 86Box: init at 3.11
-Date: Tue, 18 Apr 2023 15:47:08 +0000
-Message-ID: <224564.rc1170237963@nixpkgs.nixlore.dev>
-In-Reply-To: <224564.rc1170191703@nixpkgs.nixlore.dev>
-References: <224564@nixpkgs.nixlore.dev> <224564.rc1170191703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add text-to-speech
+Date: Wed, 19 Apr 2023 00:27:47 +0000
+Message-ID: <224565.merged.1681864067@nixpkgs.nixlore.dev>
+In-Reply-To: <224565@nixpkgs.nixlore.dev>
+References: <224565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224564#discussion_r1170237963
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224565
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  dontWrapQtApps = true;
-> +
-> +  meta = with lib; {
-> +    description = "Emulator of x86-based machines based on PCem.";
-> +    homepage = "https://86box.net/";
-> +    license = with licenses; [ gpl2Only ] ++ optional unfreeEnableDiscord unfree;
-> +    maintainers = [ maintainers.jchw ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-Thanks, applied. I did test this on macOS and it ran, so I'm not sure what I did wrong, but oh well.
+Merged into master as f6ebdfde5c5dde2a2243b0f015f3a0e37cb6d215.
