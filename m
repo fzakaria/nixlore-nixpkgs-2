@@ -1,163 +1,81 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] libosmocore: add janik as maintainer, move to osmocom dir
-Date: Wed, 19 Apr 2023 20:24:36 +0000
-Message-ID: <227131.patch.4f01c5e97213@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] libasn1c: init at 0.9.35
+Date: Wed, 19 Apr 2023 20:24:37 +0000
+Message-ID: <227131.patch.5bff386ace6e@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/4f01c5e97213a6d844f8db4384b6b917cc402f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/5bff386ace6ee1f6caeb39fe8c017f96a642cd47
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/libosmocore/default.nix | 56 -----------------
- pkgs/servers/osmocom/libosmocore/default.nix  | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 61 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/applications/misc/libosmocore/default.nix
- create mode 100644 pkgs/servers/osmocom/libosmocore/default.nix
+ pkgs/servers/osmocom/libasn1c/default.nix | 42 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/libasn1c/default.nix
 
-diff --git a/pkgs/applications/misc/libosmocore/default.nix b/pkgs/applications/misc/libosmocore/default.nix
-deleted file mode 100644
-index 5f9ce0a9a647..000000000000
---- a/pkgs/applications/misc/libosmocore/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv
--, autoreconfHook
--, fetchFromGitHub
--, gnutls
--, libmnl
--, libusb1
--, lksctp-tools
--, pcsclite
--, pkg-config
--, python3
--, talloc
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libosmocore";
--  version = "1.8.0";
--
--  src = fetchFromGitHub {
--    owner = "osmocom";
--    repo = "libosmocore";
--    rev = version;
--    hash = "sha256-xs8XI6xIUIZ7e0b+z4+FB6jNGY08t1wI4Ud8EHdi93I=";
--  };
--
--  postPatch = ''
--    echo "${version}" > .tarball-version
--  '';
--
--  propagatedBuildInputs = [
--    talloc
--    libmnl
--  ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    python3
--  ];
--
--  buildInputs = [
--    gnutls
--    libusb1
--    lksctp-tools
--    pcsclite
--  ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "Set of Osmocom core libraries";
--    homepage = "https://github.com/osmocom/libosmocore";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ mog ];
--  };
--}
-diff --git a/pkgs/servers/osmocom/libosmocore/default.nix b/pkgs/servers/osmocom/libosmocore/default.nix
+diff --git a/pkgs/servers/osmocom/libasn1c/default.nix b/pkgs/servers/osmocom/libasn1c/default.nix
 new file mode 100644
-index 000000000000..843f6786464c
+index 000000000000..36aae50bd836
 --- /dev/null
-+++ b/pkgs/servers/osmocom/libosmocore/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/servers/osmocom/libasn1c/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, stdenv
 +, autoreconfHook
 +, fetchFromGitHub
-+, gnutls
-+, libmnl
-+, libusb1
-+, lksctp-tools
-+, pcsclite
 +, pkg-config
-+, python3
 +, talloc
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libosmocore";
-+  version = "1.8.0";
++  pname = "libasn1c";
++  version = "0.9.35";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "libosmocore";
++    repo = "libasn1c";
 +    rev = version;
-+    hash = "sha256-xs8XI6xIUIZ7e0b+z4+FB6jNGY08t1wI4Ud8EHdi93I=";
++    hash = "sha256-mi97sWo42U/02xv4QDyUTRh26cyxhcOV5npqCuWsUOc=";
 +  };
 +
 +  postPatch = ''
 +    echo "${version}" > .tarball-version
 +  '';
 +
-+  propagatedBuildInputs = [
-+    talloc
-+    libmnl
-+  ];
-+
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    pkg-config
-+    python3
 +  ];
 +
 +  buildInputs = [
-+    gnutls
-+    libusb1
-+    lksctp-tools
-+    pcsclite
++    talloc
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with lib; {
-+    description = "Set of Osmocom core libraries";
-+    homepage = "https://github.com/osmocom/libosmocore";
-+    license = licenses.gpl2Plus;
++    description = "Runtime library of Lev Walkin's asn1c split out as separate library";
++    homepage = "github.com/osmocom/libasn1c/";
++    license = licenses.bsd2;
 +    platforms = platforms.linux;
-+    maintainers = with maintainers; [
-+      mog
-+      janik
-+    ];
++    maintainers = with maintainers; [ janik ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89d0a2fae172..a4e580f0dbb3 100644
+index a4e580f0dbb3..93678023cbfb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22000,7 +22000,7 @@ with pkgs;
+@@ -21109,6 +21109,8 @@ with pkgs;
  
-   libosmium = callPackage ../development/libraries/libosmium { };
+   libarchive-qt = libsForQt5.callPackage ../development/libraries/libarchive-qt { };
  
--  libosmocore = callPackage ../applications/misc/libosmocore { };
-+  libosmocore = callPackage ../servers/osmocom/libosmocore { };
++  libasn1c = callPackage ../servers/osmocom/libasn1c/default.nix { };
++
+   libasr = callPackage ../development/libraries/libasr { };
  
-   libosmscout = libsForQt5.callPackage ../development/libraries/libosmscout { };
- 
+   libass = callPackage ../development/libraries/libass { };
