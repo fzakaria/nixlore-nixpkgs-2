@@ -1,15 +1,15 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Packages.php-cs-fixer: 3.13.1 -> 3.16.0
-Date: Wed, 19 Apr 2023 05:25:54 +0000
-Message-ID: <226911.merged.1681881954@nixpkgs.nixlore.dev>
-In-Reply-To: <226911@nixpkgs.nixlore.dev>
-References: <226911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82Packages.composer: 2.5.4 -> 2.5.5
+Date: Wed, 19 Apr 2023 05:26:13 +0000
+Message-ID: <226908.merged.1681881973@nixpkgs.nixlore.dev>
+In-Reply-To: <226908@nixpkgs.nixlore.dev>
+References: <226908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226908
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58ff4243f7c96721212c7b4b56dfa532763e2838.
+Merged into master as b1d4d6bf113e4ce41e2c3162adcd558f79be095c.
