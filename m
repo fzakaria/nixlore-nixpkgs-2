@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add text-to-speech
-Date: Wed, 19 Apr 2023 00:27:47 +0000
-Message-ID: <224565.merged.1681864067@nixpkgs.nixlore.dev>
-In-Reply-To: <224565@nixpkgs.nixlore.dev>
-References: <224565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apptainer: 1.1.5 -> 1.1.7, singularity: 3.10.4 -> 3.11.1 and add test image-hello-cowsay
+Date: Wed, 19 Apr 2023 07:40:42 +0000
+Message-ID: <224683.r1391450348@nixpkgs.nixlore.dev>
+In-Reply-To: <224683@nixpkgs.nixlore.dev>
+References: <224683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224565
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224683#pullrequestreview-1391450348
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6ebdfde5c5dde2a2243b0f015f3a0e37cb6d215.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
