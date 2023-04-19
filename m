@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 2.0.10 -> 2.0.11
-Date: Wed, 19 Apr 2023 08:39:23 +0000
-Message-ID: <226915.merged.1681893563@nixpkgs.nixlore.dev>
-In-Reply-To: <226915@nixpkgs.nixlore.dev>
-References: <226915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-file-manager: 6.0.14 -> 6.0.15
+Date: Wed, 19 Apr 2023 08:41:09 +0000
+Message-ID: <227015.c1514354483@nixpkgs.nixlore.dev>
+In-Reply-To: <227015@nixpkgs.nixlore.dev>
+References: <227015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226915
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227015#issuecomment-1514354483
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d1278a6070b7042db56ba5d96150b79393b4148.
+![image](https://user-images.githubusercontent.com/22803888/233018791-d73e7908-5ea6-428d-9f89-9c3191e3393d.png)
+Can't understand why deepin-movie affects the icon，just remove it
+https://github.com/linuxdeepin/dde-file-manager/pull/848
