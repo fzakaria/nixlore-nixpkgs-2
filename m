@@ -1,29 +1,40 @@
-From: "John Chadwick" <john@jchw.io>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brother-ql: set meta.mainProgram
-Date: Wed, 19 Apr 2023 21:31:36 +0000
-Message-ID: <227143.patch.1eb302a63045@nixpkgs.nixlore.dev>
-In-Reply-To: <227143@nixpkgs.nixlore.dev>
-References: <227143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roadrunner: init at 2023.2.2
+Date: Wed, 19 Apr 2023 21:40:56 +0000
+Message-ID: <227144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227143/commits/1eb302a63045772d87e276abbdb5e7e35d769549
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227144
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/brother-ql/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/brother-ql/default.nix b/pkgs/development/python-modules/brother-ql/default.nix
-index c7b727c73a5f..f6cfe5868209 100644
---- a/pkgs/development/python-modules/brother-ql/default.nix
-+++ b/pkgs/development/python-modules/brother-ql/default.nix
-@@ -33,5 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pklaus/brother_ql";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ grahamc ];
-+    mainProgram = "brother_ql";
-   };
- }
+I want to use Roadrunner for my projects. So packaged also for Nixpkgs
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227144
+base-commit: c9921997c951aaf4b4582a24cdf133e93abd2ffb
