@@ -1,27 +1,32 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Wed, 19 Apr 2023 23:33:33 +0000
-Message-ID: <207039.rc1171943420@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.rc1171879727@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.rc1171879727@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 23:36:41 +0000
+Message-ID: <207039.rc1171944801@nixpkgs.nixlore.dev>
+In-Reply-To: <207039.rc1171917581@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev> <207039.rc1171917581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171943420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171944801
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -297,17 +238,38 @@ let
-> [...]
+> @@ -362,25 +324,48 @@ in
+>            '';
+>        };
 >  
->  {
->    imports = [
->      ../profiles/qemu-guest.nix
->      (mkRenamedOptionModule [ "virtualisation" "pathsInNixDB" ] [ "virtualisation" "additionalPaths" ])
-> +    (mkRemovedOptionModule [ "virtualisation" "bootDevice" ] "This option was renamed to `virtualisation.rootDevice`, as it was incorrectly named and misleading. Take the time to review what you want to do and look at the new options like `virtualisation.{bootLoaderDevice, bootPartition}`, open an issue in case of issues.")
-> +    (mkRemovedOptionModule [ "virtualisation" "efiVars" ] "This option was removed, it is possible to provide a template UEFI variable with `virtualisation.efi.variables` ; if this option is important to you, open an issue")
-> +    (mkRemovedOptionModule [ "virtualisation" "persistBootDevice" ] "Boot device is always persisted if you use a bootloader through the root disk image ; if this does not work for your usecase, please examine carefully what `virtualisation.{bootDevice, rootDevice, bootPartition}` options offers you and open an issue explaining your need.`")
+> -    virtualisation.bootDevice =
+> +    virtualisation.bootLoaderDevice =
 
-Not really AFAIK, otherwise you get newlines (?). But maybe someone knows how to achieve this.
+> rootDrive for the main drive of the system, e.g. /dev/vda (when booting on UEFI this contains the ESP and the rootfs, when booting in legacy mode this only really contains the rootfs)
+
+The problem with this naming is that it ignores that you can have a root drive that's different from your bootloader drive and what really matters is either:
+
+- you have a bootloader and you boot on the bootloader device/drive/disk, be it a boot partition (ESP) or the 512 sectors for MBR
+- you don't have it and bootLoaderDevice is absolutely irrelevant to you
+
+Naming it rootDrive seems to make it relevant when you don't have a bootloader.
+
+But really, what we want in bootloaderless mode is a "rootfs", kernel and initrd. Therefore, rootDrive is irrelevant.
