@@ -1,26 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Improvements to pathType, pathIsDirectory and pathIsRegularFile
-Date: Wed, 19 Apr 2023 11:18:00 +0000
-Message-ID: <224834.c1514558097@nixpkgs.nixlore.dev>
-In-Reply-To: <224834@nixpkgs.nixlore.dev>
-References: <224834@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 11:19:00 +0000
+Message-ID: <224834.rc1171193734@nixpkgs.nixlore.dev>
+In-Reply-To: <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
+References: <224834@nixpkgs.nixlore.dev> <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#issuecomment-1514558097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#discussion_r1171193734
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should consider having alternate functions with cleaner semantics in the future:
-> 
-> * `isDirectory :: Path -> Bool`: Returns `true` _iff_ the path is a directory, following symlinks. An error is thrown if the path doesn't exist.
-> * `isFile :: Path -> Bool`: Returns `true` _iff_ the path is a file, following symlinks. An error is thrown if the path doesn't exist.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -2,12 +2,90 @@
+> [...]
+> +      pathType /.
+> +      => "directory"
+> +
+> +      pathType /some/file.nix
+> +      => "regular"
+> +  */
+> +  pathType = path:
+> +    # TODO: Once Nix 2.14 is released, switch to `builtins.readFileType`:
 
-That's good. How about this?
-
-* `isDirectory :: Path -> Bool`: Returns `true` _iff_ the path is a directory, following symlinks. An error is thrown if the path doesn't exist.
-* `existsDirectory :: Path -> Bool`: Returns `pathExists f && isDirectory f`
-* same for `*File`
-
-`existsDirectory` is just a rename of `pathIsDirectory`, but less ambiguous.
+2.14 was not a success, but 2.15 is out now.
+This can be upgraded to a polyfill now.
