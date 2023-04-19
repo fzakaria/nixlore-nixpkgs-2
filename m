@@ -1,29 +1,29 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] osmo-sgsn: init at 1.10.0
-Date: Wed, 19 Apr 2023 20:24:48 +0000
-Message-ID: <227131.patch.5c6abb1c25be@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] osmo-bts: init at 1.6.0
+Date: Wed, 19 Apr 2023 20:24:49 +0000
+Message-ID: <227131.patch.405fe5f5b288@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/5c6abb1c25beed4a3ec26242b08b1f1693316f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/405fe5f5b2887f4ae5f02d85beb492cbd8e08ffe
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osmocom/osmo-sgsn/default.nix | 57 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/servers/osmocom/osmo-sgsn/default.nix
+ pkgs/servers/osmocom/osmo-bts/default.nix | 51 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/osmo-bts/default.nix
 
-diff --git a/pkgs/servers/osmocom/osmo-sgsn/default.nix b/pkgs/servers/osmocom/osmo-sgsn/default.nix
+diff --git a/pkgs/servers/osmocom/osmo-bts/default.nix b/pkgs/servers/osmocom/osmo-bts/default.nix
 new file mode 100644
-index 000000000000..89afa75209b6
+index 000000000000..c4a10f21abab
 --- /dev/null
-+++ b/pkgs/servers/osmocom/osmo-sgsn/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/servers/osmocom/osmo-bts/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
@@ -32,9 +32,6 @@ index 000000000000..89afa75209b6
 +, libosmocore
 +, libosmoabis
 +, libosmo-netif
-+, osmo-hlr
-+, osmo-ggsn
-+, c-ares
 +}:
 +
 +let
@@ -42,14 +39,14 @@ index 000000000000..89afa75209b6
 +in
 +
 +stdenv.mkDerivation rec {
-+  pname = "osmo-ggsn";
-+  version = "1.10.0";
++  pname = "osmo-bts";
++  version = "1.6.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "osmo-sgsn";
++    repo = "osmo-bts";
 +    rev = "${version}";
-+    hash = "sha256-tjExV8XigPEZ5gOCEoWfjhtGJVa5Ja3GHnpSovradak=";
++    hash = "sha256-RSWXWQn3DAPtThUbthyXrSFSQhHzKaH/m1f6/MCojzM=";
 +  };
 +
 +  postPatch = ''
@@ -66,31 +63,28 @@ index 000000000000..89afa75209b6
 +    libosmocore
 +    libosmoabis
 +    libosmo-netif
-+    osmo-hlr
-+    osmo-ggsn
-+    c-ares
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "Osmocom implementation of the 3GPP Serving GPRS Support Node (SGSN)";
-+    homepage = "https://osmocom.org/projects/osmosgsn";
++    description = "Osmocom GSM Base Transceiver Station (BTS)";
++    homepage = "https://osmocom.org/projects/osmobts";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ janik ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77f7854d1017..003b14cad2c4 100644
+index 003b14cad2c4..8b06c9e1a622 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32872,6 +32872,8 @@ with pkgs;
+@@ -32860,6 +32860,8 @@ with pkgs;
  
-   osmo-msc = callPackage ../servers/osmocom/osmo-msc { };
+   osmo-bsc = callPackage ../servers/osmocom/osmo-bsc { };
  
-+  osmo-sgsn = callPackage ../servers/osmocom/osmo-sgsn { };
++  osmo-bts = callPackage ../servers/osmocom/osmo-bts { };
 +
-   osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server { };
+   osmo-ggsn = callPackage ../servers/osmocom/osmo-ggsn { };
  
-   palemoon = callPackage ../applications/networking/browsers/palemoon { };
+   osmo-hlr = callPackage ../servers/osmocom/osmo-hlr { };
