@@ -1,40 +1,27 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 19 Apr 2023 14:45:04 +0000
-Message-ID: <226693.rc1171454773@nixpkgs.nixlore.dev>
-In-Reply-To: <226693.patch.c70dc0596b73@nixpkgs.nixlore.dev>
-References: <226693@nixpkgs.nixlore.dev> <226693.patch.c70dc0596b73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: init
+Date: Wed, 19 Apr 2023 14:46:47 +0000
+Message-ID: <226584.rc1171457156@nixpkgs.nixlore.dev>
+In-Reply-To: <226584.rc1171299279@nixpkgs.nixlore.dev>
+References: <226584@nixpkgs.nixlore.dev> <226584.rc1171299279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171454773
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1171457156
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -309,16 +317,14 @@ in
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -0,0 +1,198 @@
 > [...]
-> -        bantime.maxtime      = ${cfg.bantime-increment.maxtime}
-> -        bantime.factor       = ${cfg.bantime-increment.factor}
-> -        bantime.formula      = ${cfg.bantime-increment.formula}
-> -        bantime.multipliers  = ${cfg.bantime-increment.multipliers}
-> -        bantime.overalljails = ${boolToString cfg.bantime-increment.overalljails}
-> -      ''}
->        # Miscellaneous options
-> +      ${optionalString cfg.bantime-increment.enable "bantime.increment = true"}
+> +    regen-certs = ${boolToString cfg.regenCerts}
+> +    ${optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
+> +
+> +  '';
+> +  routesFile = routesFormat.generate "router.ini" cfg.routes;
+> +  configFile = pkgs.runCommand "config.ini" { } ''
+> +    cat ${globalFile} ${routesFile} > $out
+> +  '';
 
-We should either let the NixOS module do something smart, options written only if `cfg.bantime-increment.enable` is true (like it was before):
-
-```suggestion
-    ${optionalString cfg.bantime-increment.enable ''
-      bantime.increment = true
-      # other options here
-    ''
-```
-
-or we let the user decide entirely:
-
-```suggestion
-      bantime.increment = ${boolToString cfg.bantime-increment.enable}
-```
+I believe that's not currently possible for this package due to #107491 and stargazer requiring global ini values. etebase-server uses a section called "global", stargazer requires some setting to be sectionless, which `pkgs.formats.ini` does not currently support.
