@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply patch to fix the `#gsub!` directive
-Date: Wed, 19 Apr 2023 01:12:46 +0000
-Message-ID: <226323.c1513994983@nixpkgs.nixlore.dev>
-In-Reply-To: <226323@nixpkgs.nixlore.dev>
-References: <226323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn-ui: init at 3.10.14
+Date: Wed, 19 Apr 2023 01:14:33 +0000
+Message-ID: <226518.c1513996083@nixpkgs.nixlore.dev>
+In-Reply-To: <226518@nixpkgs.nixlore.dev>
+References: <226518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226323#issuecomment-1513994983
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518#issuecomment-1513996083
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to clarify this is a bugfix only patch that fixes a typo, without this `#gsub!` just doesn't work. I'm ok waiting a little longer since we might need to wait a bit before https://github.com/nvim-treesitter/nvim-treesitter/pull/4658 lands, but I don't see why we would need to reflect upstream's bugs
+Result of `nixpkgs-review pr 226518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ivpn-ui
