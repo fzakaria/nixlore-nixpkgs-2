@@ -1,40 +1,54 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fail2ban: add extraSettings option
-Date: Wed, 19 Apr 2023 12:16:07 +0000
-Message-ID: <227054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fail2ban: add extraSettings option
+Date: Wed, 19 Apr 2023 12:16:08 +0000
+Message-ID: <227054.patch.cc6f4a8fd2f2@nixpkgs.nixlore.dev>
+In-Reply-To: <227054@nixpkgs.nixlore.dev>
+References: <227054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227054/commits/cc6f4a8fd2f20eb352ea76a7adb4e28f1a14b60a
 X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-To be able to configure other options that are not part of the NixOS module (e.g.: `bantime`, `findtime`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227054
-base-commit: 17148b8f7d38afc105cf88d983d9b3ba1cd96997
+ nixos/modules/services/security/fail2ban.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index 1962d3f59c9f..93962d40ce4b 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -209,6 +209,20 @@ in
+        '';
+       };
+ 
++      extraSettings = mkOption {
++        type = with types; attrsOf (oneOf [ bool ints.positive str ]);
++        default = {};
++        description = lib.mdDoc ''
++          Extra default configuration for all jails (i.e. `[DEFAULT]`). See
++          <https://github.com/fail2ban/fail2ban/blob/master/config/jail.conf> for an overview.
++        '';
++        example = literalExpression ''
++          {
++            findtime = "15m";
++          }
++        '';
++      };
++
+       jails = mkOption {
+         default = { };
+         example = literalExpression ''
+@@ -335,6 +349,10 @@ in
+       # Actions
+       banaction   = ${cfg.banaction}
+       banaction_allports = ${cfg.banaction-allports}
++      ${optionalString (cfg.extraSettings != {}) ''
++        # Extra settings
++        ${generators.toKeyValue {} cfg.extraSettings}
++      ''}
+     '';
+     # Block SSH if there are too many failing connection attempts.
+     # Benefits from verbose sshd logging to observe failed login attempts,
