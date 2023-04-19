@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: 1.18.1 -> 1.21.0
-Date: Wed, 19 Apr 2023 17:12:11 +0000
-Message-ID: <226329.merged.1681924331@nixpkgs.nixlore.dev>
-In-Reply-To: <226329@nixpkgs.nixlore.dev>
-References: <226329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat-bootstrap: parameterize better
+Date: Wed, 19 Apr 2023 17:36:48 +0000
+Message-ID: <226179.c1515119467@nixpkgs.nixlore.dev>
+In-Reply-To: <226179@nixpkgs.nixlore.dev>
+References: <226179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226329
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226179#issuecomment-1515119467
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d32a852d2af256925ef1ec1a0024d650a77f9f86.
+This lgtm, but really only if https://github.com/NixOS/nixpkgs/pull/225191 is going to be merged. Otherwise not worth it imo.
