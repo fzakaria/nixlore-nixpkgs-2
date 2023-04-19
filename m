@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.29.2 -> 0.29.4
-Date: Wed, 19 Apr 2023 16:02:41 +0000
-Message-ID: <227083.patch.901994cd7a41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.29.2 -> 0.29.4
+Date: Wed, 19 Apr 2023 16:11:16 +0000
+Message-ID: <227083.r1392430138@nixpkgs.nixlore.dev>
 In-Reply-To: <227083@nixpkgs.nixlore.dev>
 References: <227083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227083/commits/901994cd7a41f37ff9170619efd8ffe586b83678
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227083#pullrequestreview-1392430138
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloud-nuke/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/cloud-nuke/default.nix b/pkgs/development/tools/cloud-nuke/default.nix
-index 6358d0bf6050..5ae0da1a1ef1 100644
---- a/pkgs/development/tools/cloud-nuke/default.nix
-+++ b/pkgs/development/tools/cloud-nuke/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.29.2";
-+  version = "0.29.4";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-hf86r5Q9fvk+vJsOjm6tqj6hT1eZpf8gtOmHA6wKwr0=";
-+    hash = "sha256-qQrgeUmsCOLlmeU4kwtovo/3cK9Vqzeng7W9M+j+hdk=";
-   };
- 
-   vendorHash = "sha256-6+uQAEp+fRlRrwfJR0eDMXs0mEQwzWadLxCrXrDREhs=";
+I compared the releases, and there doessn't appear to be any breaking changes. LGTM!
+
+Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
