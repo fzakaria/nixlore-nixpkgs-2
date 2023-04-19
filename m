@@ -1,51 +1,107 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: offer Linux kernel DRM circumvention option to enable ZFS on 6.2+
-Date: Wed, 19 Apr 2023 23:54:29 +0000
-Message-ID: <227165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: add option to restore kernel_neon for linux 6.2 support on aarch64
+Date: Wed, 19 Apr 2023 23:54:30 +0000
+Message-ID: <227165.patch.6d94dfc26020@nixpkgs.nixlore.dev>
+In-Reply-To: <227165@nixpkgs.nixlore.dev>
+References: <227165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165/commits/6d94dfc26020760642120ff5d479cb435b24962e
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Introduced in https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3 with the usual disdain for ZFS.
+Introduced in https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3
+with the usual disdain for ZFS.
 
 We have been there in the past with
-<https://www.phoronix.com/news/NixOS-Linux-5.0-ZFS-FPU-Drop> / https://github.com/NixOS/nixpkgs/pull/61076.
+<https://www.phoronix.com/news/NixOS-Linux-5.0-ZFS-FPU-Drop> /
+https://github.com/NixOS/nixpkgs/pull/61076.
 
 This fixes ZFS on aarch64 until the next breakage.
 
-See https://github.com/openzfs/zfs/issues/14555 for original upstream issue.
-
-I know this can have legal consequences for NixOS, I will submit myself to all scrutiny and bikeshedding :).
-
-###### Things done
-
-Tested through `pkgsCross.aarch64-multiplatform.linuxPackages_6_2.zfs`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/openzfs/zfs/issues/14555 for original upstream
+issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227165
-base-commit: 2c55bef565acef427a299bb4beadc7574f4de1e6
+ nixos/modules/tasks/filesystems/zfs.nix | 33 +++++++++++++++++++++++++
+ pkgs/os-specific/linux/zfs/default.nix  |  5 ++--
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 6c7759647517..5f8ca019d592 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -312,6 +312,24 @@ in
+           an interactive prompt (keylocation=prompt) and from a file (keylocation=file://).
+         '';
+       };
++
++      removeLinuxDRM = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mkDoc ''
++          Linux 6.2 dropped some kernel symbols required on aarch64 required by zfs.
++          Enabling this option will bring them back to allow this kernel version.
++          Note that in some jurisdictions this may be illegal as it might be considered
++          removing copyright protection from the code.
++          See https://www.ifross.org/?q=en/artikel/ongoing-dispute-over-value-exportsymbolgpl-function for further information.
++
++          Using this option also requires to set this:
++
++          ```
++          boot.kernelPackages = (config.boot.zfs.package.override { removeLinuxDRM = true; }).latestCompatibleLinuxPackages;
++          ```
++        '';
++      };
+     };
+ 
+     services.zfs.autoSnapshot = {
+@@ -643,6 +661,21 @@ in
+       services.udev.packages = [ cfgZfs.package ]; # to hook zvol naming, etc.
+       systemd.packages = [ cfgZfs.package ];
+ 
++      # Export kernel_neon_* symbols again.
++      # This change is necessary until ZFS figures out a solution
++      # with upstream or in their build system to fill the gap for
++      # this symbol.
++      # In the meantime, we restore what was once a working piece of code
++      # in the kernel.
++      boot.kernelPatches = lib.optional (cfgZfs.removeLinuxDRM && kernel.kernelAtLeast "6.2" && pkgs.stdenv.hostPlatform.system == "aarch64-linux") [{
++        name = "export-neon-symbols-as-gpl";
++        patch = pkgs.fetchpatch {
++          url = "https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3.patch";
++          hash = "sha256-L2g4G1tlWPIi/QRckMuHDcdWBcKpObSWSRTvbHRIwIk=";
++          revert = true;
++        };
++      }];
++
+       systemd.services = let
+         createImportService' = pool: createImportService {
+           inherit pool;
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 8655bd2ed323..720f63116142 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -14,6 +14,7 @@
+ # Kernel dependencies
+ , kernel ? null
+ , enablePython ? true
++, removeLinuxDRM ? false
+ 
+ # for determining the latest compatible linuxPackages
+ , linuxPackages_6_1 ? pkgs.linuxKernel.packages.linux_6_1
+@@ -238,11 +239,11 @@ in {
+     #   zfs-2.1.9<=x<=2.1.10 is broken with aarch64-linux-6.2
+     #   for future releases, please delete this condition.
+     kernelCompatible =
+-      if stdenv'.isx86_64
++      if (stdenv'.isx86_64 || removeLinuxDRM)
+       then kernel.kernelOlder "6.3"
+       else kernel.kernelOlder "6.2";
+     latestCompatibleLinuxPackages =
+-      if stdenv'.isx86_64
++      if (stdenv'.isx86_64 || removeLinuxDRM)
+       then linuxPackages_6_2
+       else linuxPackages_6_1;
+ 
