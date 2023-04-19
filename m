@@ -1,38 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rectangle: 0.67 -> 0.68
-Date: Wed, 19 Apr 2023 13:42:18 +0000
-Message-ID: <227061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rectangle: refactor
+Date: Wed, 19 Apr 2023 13:42:19 +0000
+Message-ID: <227061.patch.b344f6cee011@nixpkgs.nixlore.dev>
+In-Reply-To: <227061@nixpkgs.nixlore.dev>
+References: <227061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227061/commits/b344f6cee011f6e46514e25ba81d747021b2fa4c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227061
-base-commit: 5608f9dbad40f3a0495a351eceb8c4debb9e6099
+ pkgs/os-specific/darwin/rectangle/default.nix | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/rectangle/default.nix b/pkgs/os-specific/darwin/rectangle/default.nix
+index 884a50dc6434..e9eb6e5dc4e3 100644
+--- a/pkgs/os-specific/darwin/rectangle/default.nix
++++ b/pkgs/os-specific/darwin/rectangle/default.nix
+@@ -1,6 +1,11 @@
+-{ lib, stdenv, fetchurl, cpio, xar, undmg, ... }:
++{ lib
++, stdenvNoCC
++, fetchurl
++, undmg
++, gitUpdater
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "rectangle";
+   version = "0.67";
+ 
+@@ -9,15 +14,24 @@ stdenv.mkDerivation rec {
+     hash = "sha256-tvxGDfpHu86tZt7M055ehEG/lDdmdPmZwrDc2F/yUjk=";
+   };
+ 
+-  sourceRoot = "Rectangle.app";
++  sourceRoot = ".";
+ 
+   nativeBuildInputs = [ undmg ];
+ 
+   installPhase = ''
+-    mkdir -p $out/Applications/Rectangle.app
+-    cp -R . $out/Applications/Rectangle.app
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    mv Rectangle.app $out/Applications
++
++    runHook postInstall
+   '';
+ 
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/rxhanson/Rectangle";
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "Move and resize windows in macOS using keyboard shortcuts or snap areas";
+     homepage = "https://rectangleapp.com/";
