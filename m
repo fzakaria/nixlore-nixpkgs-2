@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Wed, 19 Apr 2023 06:40:33 +0000
-Message-ID: <207039.c1514206809@nixpkgs.nixlore.dev>
-In-Reply-To: <207039@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: BindMount certificate paths
+Date: Wed, 19 Apr 2023 20:55:23 +0000
+Message-ID: <206719.c1515368222@nixpkgs.nixlore.dev>
+In-Reply-To: <206719@nixpkgs.nixlore.dev>
+References: <206719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#issuecomment-1514206809
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206719#issuecomment-1515368222
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight Adressed and latest evaluation shows that it fixes the GRUB tests: https://hydra.nixos.org/eval/1793709
+Thanks for the heads-up! It’s fixed now.
+
+I didn’t see the warnings locally when using `nom-build`, `nix-build` did show them though.
