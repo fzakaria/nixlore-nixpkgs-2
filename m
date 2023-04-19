@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: use makeScopeWithSplicing
-Date: Tue, 18 Apr 2023 22:53:05 +0000
-Message-ID: <224107.merged.1681858385@nixpkgs.nixlore.dev>
-In-Reply-To: <224107@nixpkgs.nixlore.dev>
-References: <224107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moodle: use PHP 8.1
+Date: Wed, 19 Apr 2023 06:35:32 +0000
+Message-ID: <224491.merged.1681886132@nixpkgs.nixlore.dev>
+In-Reply-To: <224491@nixpkgs.nixlore.dev>
+References: <224491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224107
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224491
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0ac8942bda5df1ccfbec8acaa581d230a42aee0.
+Merged into master as 8ef336e870e3795a112bd9ea28a5cb945a981c1d.
