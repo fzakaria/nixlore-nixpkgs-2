@@ -1,27 +1,22 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Wed, 19 Apr 2023 21:39:02 +0000
-Message-ID: <207039.rc1171880170@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.rc1171879727@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.rc1171879727@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 21:39:38 +0000
+Message-ID: <207039.rc1171880509@nixpkgs.nixlore.dev>
+In-Reply-To: <207039.patch.e3a41f3fec8d@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev> <207039.patch.e3a41f3fec8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171880170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1171880509
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -297,17 +238,38 @@ let
-> [...]
+> diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+> @@ -108,9 +108,9 @@ in
+>        machine.start()
+>        machine.wait_for_unit("multi-user.target")
 >  
->  {
->    imports = [
->      ../profiles/qemu-guest.nix
->      (mkRenamedOptionModule [ "virtualisation" "pathsInNixDB" ] [ "virtualisation" "additionalPaths" ])
-> +    (mkRemovedOptionModule [ "virtualisation" "bootDevice" ] "This option was renamed to `virtualisation.rootDevice`, as it was incorrectly named and misleading. Take the time to review what you want to do and look at the new options like `virtualisation.{bootLoaderDevice, bootPartition}`, open an issue in case of issues.")
-> +    (mkRemovedOptionModule [ "virtualisation" "efiVars" ] "This option was removed, it is possible to provide a template UEFI variable with `virtualisation.efi.variables` ; if this option is important to you, open an issue")
-> +    (mkRemovedOptionModule [ "virtualisation" "persistBootDevice" ] "Boot device is always persisted if you use a bootloader through the root disk image ; if this does not work for your usecase, please examine carefully what `virtualisation.{bootDevice, rootDevice, bootPartition}` options offers you and open an issue explaining your need.`")
+> -      machine.succeed("test -e /run/current-system/bootspec/boot.json")
 
-Can these comments use multi line strings? Viewing in GitHub is otherwise kind of annoying.
+Shouldn't these changes/fixes be addressed elsewhere? It seems like it does not really belong here.
