@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: add extraSettings option
-Date: Wed, 19 Apr 2023 13:58:21 +0000
-Message-ID: <227054.r1392139028@nixpkgs.nixlore.dev>
-In-Reply-To: <227054@nixpkgs.nixlore.dev>
-References: <227054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.32.4 -> 1.32.5
+Date: Wed, 19 Apr 2023 13:58:54 +0000
+Message-ID: <227016.merged.1681912734@nixpkgs.nixlore.dev>
+In-Reply-To: <227016@nixpkgs.nixlore.dev>
+References: <227016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227054#pullrequestreview-1392139028
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227016
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into master as 5093fedf5f75db5ea13a55c786c999e97932d9fe.
