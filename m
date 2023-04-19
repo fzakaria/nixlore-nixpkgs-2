@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Improvements to pathType, pathIsDirectory and pathIsRegularFile
-Date: Wed, 19 Apr 2023 11:19:00 +0000
-Message-ID: <224834.rc1171193734@nixpkgs.nixlore.dev>
-In-Reply-To: <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
-References: <224834@nixpkgs.nixlore.dev> <224834.patch.378bf1a6192a@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 12:45:39 +0000
+Message-ID: <224834.rc1171285329@nixpkgs.nixlore.dev>
+In-Reply-To: <224834.rc1171193734@nixpkgs.nixlore.dev>
+References: <224834@nixpkgs.nixlore.dev> <224834.rc1171193734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#discussion_r1171193734
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#discussion_r1171285329
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pathType = path:
 > +    # TODO: Once Nix 2.14 is released, switch to `builtins.readFileType`:
 
-2.14 was not a success, but 2.15 is out now.
-This can be upgraded to a polyfill now.
+Done. Also take a look at https://github.com/NixOS/nix/pull/7447#issuecomment-1514636704
