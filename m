@@ -1,38 +1,70 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-hypervisor: 31.0 -> 31.1
-Date: Wed, 19 Apr 2023 17:55:38 +0000
-Message-ID: <227111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-hypervisor: 31.0 -> 31.1
+Date: Wed, 19 Apr 2023 17:55:39 +0000
+Message-ID: <227111.patch.37c96e4760d6@nixpkgs.nixlore.dev>
+In-Reply-To: <227111@nixpkgs.nixlore.dev>
+References: <227111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227111/commits/37c96e4760d6c494bba294928b17065b6b48c459
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227111
-base-commit: 0f7bd8cb494f1a718458d92310d05d3978754ebc
+ pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock | 5 ++---
+ .../applications/virtualization/cloud-hypervisor/default.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
+index 65175bd35aa3..5351b6c442a5 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
++++ b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
+@@ -179,7 +179,7 @@ checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+ 
+ [[package]]
+ name = "cloud-hypervisor"
+-version = "31.0.0"
++version = "31.1.0"
+ dependencies = [
+  "anyhow",
+  "api_client",
+@@ -545,8 +545,7 @@ dependencies = [
+ [[package]]
+ name = "kvm-ioctls"
+ version = "0.13.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b8f8dc9c1896e5f144ec5d07169bc29f39a047686d29585a91f30489abfaeb6b"
++source = "git+https://github.com/rust-vmm/kvm-ioctls?branch=main#23a3bb045a467e60bb00328a0b13cea13b5815d0"
+ dependencies = [
+  "kvm-bindings",
+  "libc",
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+index 7991b86c6936..abfa0b02d3eb 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
++++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cloud-hypervisor";
+-  version = "31.0";
++  version = "31.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "RDHrBu8ePpFkN7BkTbqe2EXNNW7q96zNrjo269K1Zdo=";
++    sha256 = "vQa43ic3pRzRfT8S9LQIO+VIo6AS2tEMT16CDrMw8R0=";
+   };
+ 
+   cargoLock = {
+@@ -16,6 +16,7 @@ rustPlatform.buildRustPackage rec {
+     outputHashes = {
+       "acpi_tables-0.1.0" = "sha256-hP9Fi1K6hX0PkOuomjIzY+oOiPO/5YSNzo0Z98Syz2A=";
+       "kvm-bindings-0.6.0" = "sha256-wGdAuPwsgRIqx9dh0m+hC9A/Akz9qg9BM+p06Fi5ACM=";
++      "kvm-ioctls-0.13.0" = "sha256-jHnFGwBWnAa2lRu4a5eRNy1Y26NX5MV8alJ86VR++QE=";
+       "micro_http-0.1.0" = "sha256-w2witqKXE60P01oQleujmHSnzMKxynUGKWyq5GEh1Ew=";
+       "mshv-bindings-0.1.1" = "sha256-NwLPzX23nOe00qGoj1rLCWsJ5xEMmPUEtPVZNAYorWQ=";
+       "versionize_derive-0.1.4" = "sha256-BPl294UqjVl8tThuvylXUFjFNjJx8OSfBGJLg8jIkWw=";
