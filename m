@@ -1,33 +1,42 @@
-From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vscode-extensions.catppuccin.catppuccin-vsc-icons: 0.11.0 -> 0.12.0
-Date: Wed, 19 Apr 2023 20:18:20 +0000
-Message-ID: <227129.patch.eef455c7f170@nixpkgs.nixlore.dev>
-In-Reply-To: <227129@nixpkgs.nixlore.dev>
-References: <227129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.261 -> 0.0.262
+Date: Wed, 19 Apr 2023 20:19:17 +0000
+Message-ID: <227130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227129/commits/eef455c7f17060dec75e17bd5b69a0f40d24d0b0
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227130
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.261...v0.0.262
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 30cd54530d92..eb5052d20bd4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -602,8 +602,8 @@ let
-           mktplcRef = {
-             name = "catppuccin-vsc-icons";
-             publisher = "catppuccin";
--            version = "0.11.0";
--            sha256 = "sha256-wu2E6ip6Ux314X8nsrPfnqscBYWWnmmP6XJVsEkry30=";
-+            version = "0.12.0";
-+            sha256 = "sha256-i47tY6DSVtV8Yf6AgZ6njqfhaUFGEpgbRcBF70l2Xe0=";
-           };
-           meta = {
-             description = "Soothing pastel icon theme for VSCode";
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.262
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227130
+base-commit: 8faef6de41053478a5d8f46a5e3e70bffee528fe
