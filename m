@@ -1,27 +1,29 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update JAX
-Date: Wed, 19 Apr 2023 21:47:49 +0000
-Message-ID: <227145.rc1171886095@nixpkgs.nixlore.dev>
-In-Reply-To: <227145.patch.fe108f01195a@nixpkgs.nixlore.dev>
-References: <227145@nixpkgs.nixlore.dev> <227145.patch.fe108f01195a@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 21:48:22 +0000
+Message-ID: <227145.rc1171886466@nixpkgs.nixlore.dev>
+In-Reply-To: <227145.patch.d24b7320e217@nixpkgs.nixlore.dev>
+References: <227145@nixpkgs.nixlore.dev> <227145.patch.d24b7320e217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1171886095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1171886466
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -282,13 +282,7 @@ let
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->            --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
-> -      '' + (if stdenv.cc.isGNU then ''
-> -        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-> -        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-> -      '' else if stdenv.cc.isClang then ''
-> -        sed -i 's@-lprotobuf@${protobuf}/lib/libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-> -        sed -i 's@-lprotoc@${protobuf}/lib/libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-> -      '' else throw "Unsupported stdenv.cc: ${stdenv.cc}");
+> +buildPythonPackage rec {
+> +  pname = "ml-dtypes";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jax-ml";
+> +    repo = "ml_dtypes";
+> +    rev = "v${version}";
 
-why is this no longer necessary?
+```suggestion
+    rev = "refs/tags/v${version}";
+```
