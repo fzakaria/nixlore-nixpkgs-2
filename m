@@ -1,43 +1,79 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qrplatba: init at 1.1.0
-Date: Wed, 19 Apr 2023 07:33:35 +0000
-Message-ID: <227017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qrplatba: init at 1.1.0
+Date: Wed, 19 Apr 2023 07:33:36 +0000
+Message-ID: <227017.patch.05d623e5ecd3@nixpkgs.nixlore.dev>
+In-Reply-To: <227017@nixpkgs.nixlore.dev>
+References: <227017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227017/commits/05d623e5ecd38a5daddcba7c8c3c41e7019c0992
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-QR platba SVG QR code generator
-https://github.com/ViktorStiskala/python-qrplatba
-
-relates #225872
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227017
-base-commit: 8daa70a676384a5af1f7241bd252dd71f595f91b
+ .../python-modules/qrplatba/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qrplatba/default.nix
+
+diff --git a/pkgs/development/python-modules/qrplatba/default.nix b/pkgs/development/python-modules/qrplatba/default.nix
+new file mode 100644
+index 000000000000..01e8e3c608a4
+--- /dev/null
++++ b/pkgs/development/python-modules/qrplatba/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, poetry-core
++, qrcode
++}:
++
++buildPythonPackage rec {
++  pname = "qrplatba";
++  version = "1.1.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "ViktorStiskala";
++    repo = "python-qrplatba";
++    rev = version;
++    hash = "sha256-6CUQxQsuTvoYGh5R5RrYIEcbovkBsRir535CD1oKugM=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    qrcode
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "QR platba SVG QR code generator";
++    homepage = "https://qr-platba.cz/pro-vyvojare";
++    changelog = "https://github.com/ViktorStiskala/python-qrplatba/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a63f8797aacc..f5dd25a5ec47 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10021,6 +10021,8 @@ self: super: with self; {
+ 
+   qreactor = callPackage ../development/python-modules/qreactor { };
+ 
++  qrplatba = callPackage ../development/python-modules/qrplatba { };
++
+   qscintilla-qt4 = callPackage ../development/python-modules/qscintilla-qt4 { };
+ 
+   qscintilla-qt5 = pkgs.libsForQt5.callPackage ../development/python-modules/qscintilla-qt5 {
