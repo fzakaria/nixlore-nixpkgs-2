@@ -1,19 +1,18 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Tue, 18 Apr 2023 09:20:41 +0000
-Message-ID: <206179.r1389676193@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 00:15:25 +0000
+Message-ID: <206179.c1513941269@nixpkgs.nixlore.dev>
 In-Reply-To: <206179@nixpkgs.nixlore.dev>
 References: <206179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#pullrequestreview-1389676193
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#issuecomment-1513941269
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks all for the reviews.
 
-Looks great!
-
-Reviewed-by: FlorianFranzen <FlorianFranzen@users.noreply.github.com>
+Am I supposed to do something to merge this?  
+GitHub says "Only those with write access to this repository can merge pull requests."
