@@ -1,68 +1,33 @@
 From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vscode-extensions.catppuccin.catppuccin-vsc-icons: init at 0.8.0
-Date: Wed, 19 Apr 2023 20:18:16 +0000
-Message-ID: <227129.patch.300dfa760bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vscode-extensions.catppuccin.catppuccin-vsc-icons: 0.8.0 -> 0.9.0
+Date: Wed, 19 Apr 2023 20:18:17 +0000
+Message-ID: <227129.patch.42146b38b42d@nixpkgs.nixlore.dev>
 In-Reply-To: <227129@nixpkgs.nixlore.dev>
 References: <227129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227129/commits/300dfa760bb1c173073f188b0b3e4ff2361f7b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227129/commits/42146b38b42d01c2469c7713ecf6ce4050522549
 X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 38 +++++++++++++------
- 1 file changed, 27 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 394c89c83191..eb79502b920c 100644
+index eb79502b920c..adb9c9d479ee 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -583,18 +583,34 @@ let
-         };
-       };
- 
--      catppuccin.catppuccin-vsc = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "catppuccin-vsc";
--          publisher = "catppuccin";
--          version = "2.6.1";
--          sha256 = "sha256-B56b7PeuVnkxEqvd4vL9TYO7s8fuA+LOCTbJQD9e7wY=";
-+      catppuccin = {
-+        catppuccin-vsc = buildVscodeMarketplaceExtension {
-+          mktplcRef = {
-+            name = "catppuccin-vsc";
-+            publisher = "catppuccin";
-+            version = "2.6.1";
-+            sha256 = "sha256-B56b7PeuVnkxEqvd4vL9TYO7s8fuA+LOCTbJQD9e7wY=";
-+          };
-+          meta = {
-+            description = "Soothing pastel theme for VSCode";
-+            license = lib.licenses.mit;
-+            downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc";
-+            maintainers = [ lib.maintainers.nullx76 ];
-+          };
-         };
--        meta = {
--          description = "Soothing pastel theme for VSCode";
--          license = lib.licenses.mit;
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc";
--          maintainers = [ lib.maintainers.nullx76 ];
-+        catppuccin-vsc-icons = buildVscodeMarketplaceExtension {
-+          mktplcRef = {
-+            name = "catppuccin-vsc-icons";
-+            publisher = "catppuccin";
-+            version = "0.8.0";
-+            sha256 = "sha256-yAiFlQZxVsYq7/TnLkvaknLA/szq8z1+zH8pCg9cs2w=";
-+          };
-+          meta = {
-+            description = "Soothing pastel icon theme for VSCode";
-+            license = lib.licenses.mit;
-+            downloadPage = "https://marketplace.visualstudio.com/items?itemName=Catppuccin.catppuccin-vsc-icons";
-+            maintainers = [ lib.maintainers.laurent-f1z1 ];
-+          };
-         };
-       };
- 
+@@ -602,8 +602,8 @@ let
+           mktplcRef = {
+             name = "catppuccin-vsc-icons";
+             publisher = "catppuccin";
+-            version = "0.8.0";
+-            sha256 = "sha256-yAiFlQZxVsYq7/TnLkvaknLA/szq8z1+zH8pCg9cs2w=";
++            version = "0.9.0";
++            sha256 = "sha256-CTR4lNm8MRjFCaBM8Euk2LAhszwV8n9rsNHGWL+cp84=";
+           };
+           meta = {
+             description = "Soothing pastel icon theme for VSCode";
