@@ -1,43 +1,42 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: disable libbpf if compiler-rt unsupported
-Date: Wed, 19 Apr 2023 18:48:22 +0000
-Message-ID: <227120.patch.e38687605a66@nixpkgs.nixlore.dev>
-In-Reply-To: <227120@nixpkgs.nixlore.dev>
-References: <227120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steamos-devkit: 0.20221101 -> 0.20230411.0
+Date: Wed, 19 Apr 2023 18:54:50 +0000
+Message-ID: <227121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227120/commits/e38687605a66352ba9271b7f5b7210e730f24133
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227121
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we can't build compiler-rt, we can't have a clang for that
-platform.  Example affected architecture: s390, which is useful for
-testing assumptions in Nixpkgs because it's a Linux architecture that
-we can't emulate.
+###### Description of changes
 
-I've written buildPackages.targetPackages.llvmPackages even though
-it's the same thing as llvmPackages because of the comment in this
-file that warns people against relying on splicing for llvmPackages.
-Taking llvmPackages as an input directly would make it easier for
-people to make that mistake without seeing the comment.
+Update to latest version.
+
+Changelog at: https://gitlab.steamos.cloud/devkit/steamos-devkit/-/blob/main/ChangeLog
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 57d339b0fbab..ac03320de766 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -100,6 +100,10 @@
- , withLibBPF ? lib.versionAtLeast buildPackages.llvmPackages.clang.version "10.0"
-     && (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") # assumes hard floats
-     && !stdenv.hostPlatform.isMips64   # see https://github.com/NixOS/nixpkgs/pull/194149#issuecomment-1266642211
-+    # buildPackages.targetPackages.llvmPackages is the same as llvmPackages,
-+    # but we do it this way to avoid taking llvmPackages as an input, and
-+    # risking making it too easy to ignore the above comment about llvmPackages.
-+    && lib.meta.availableOn stdenv.hostPlatform buildPackages.targetPackages.llvmPackages.compiler-rt
- , withLibidn2 ? true
- , withLocaled ? true
- , withLogind ? true
+GitHub: https://github.com/NixOS/nixpkgs/pull/227121
+base-commit: 969ef58f76083c92fec5c293440e055eff45d138
