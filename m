@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.notus-scanner: 22.4.5 -> 22.5.0
-Date: Wed, 19 Apr 2023 18:30:42 +0000
-Message-ID: <227107.c1515186708@nixpkgs.nixlore.dev>
-In-Reply-To: <227107@nixpkgs.nixlore.dev>
-References: <227107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] librewolf: 112.0-1 -> 112.0.1-1
+Date: Wed, 19 Apr 2023 18:36:58 +0000
+Message-ID: <227118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227107#issuecomment-1515186708
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227118
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #226799.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- notus-scanner (python310Packages.notus-scanner)
-- python311Packages.notus-scanner
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227118
+base-commit: 0197f14455d2ee6dc86accda57a813f9bccdaf37
