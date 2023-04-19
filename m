@@ -1,39 +1,79 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ada-url: init at 2.1.0
-Date: Wed, 19 Apr 2023 09:10:21 +0000
-Message-ID: <227030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ada-url: init at 2.1.0
+Date: Wed, 19 Apr 2023 09:10:22 +0000
+Message-ID: <227030.patch.f19500eb9cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <227030@nixpkgs.nixlore.dev>
+References: <227030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227030/commits/f19500eb9cc09d3baeaf11c438ed6a3d035f41d8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Add https://ada-url.github.io/ada/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227030
-base-commit: 57aad37a2eab85fb5522cbc8568fe27872071a1c
+ .../development/libraries/ada-url/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/ada-url/default.nix
+
+diff --git a/pkgs/development/libraries/ada-url/default.nix b/pkgs/development/libraries/ada-url/default.nix
+new file mode 100644
+index 000000000000..5c5a09195a5d
+--- /dev/null
++++ b/pkgs/development/libraries/ada-url/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchFromGitHub, cmake, cxxopts }:
++
++stdenv.mkDerivation rec {
++  pname = "ada";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "ada-url";
++    repo = "ada";
++    rev = "v${version}";
++    hash = "sha256-jIXZ8TSLMucwvZc+PMQvNBjvhv2S/0Dh6qTTazYv90A=";
++  };
++
++  postPatch = ''
++    substituteInPlace tools/CMakeLists.txt \
++      --replace "import_dependency(cxxopts" "#import_dependency(cxxopts" \
++      --replace "add_dependency(cxxopts)" "find_package(cxxopts REQUIRED)"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    cxxopts
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
++  ];
++
++  meta = with lib; {
++    description = "WHATWG-compliant URL parser written in modern C++";
++    homepage = "https://ada-url.github.io/ada/";
++    license = [ licenses.asl20 /* or */ licenses.mit ];
++    maintainers = [ maintainers.marsam ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d0a2fae172..5934733b26d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19256,6 +19256,8 @@ with pkgs;
+ 
+   activemq = callPackage ../development/libraries/apache-activemq { };
+ 
++  ada-url = callPackage ../development/libraries/ada-url { };
++
+   adns = callPackage ../development/libraries/adns { };
+ 
+   adslib = callPackage ../development/libraries/adslib { };
