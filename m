@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
-Date: Wed, 19 Apr 2023 09:40:30 +0000
-Message-ID: <226693.rc1171090103@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 09:46:05 +0000
+Message-ID: <226693.rc1171096602@nixpkgs.nixlore.dev>
 In-Reply-To: <226693.rc1171031885@nixpkgs.nixlore.dev>
 References: <226693@nixpkgs.nixlore.dev> <226693.rc1171031885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171090103
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171096602
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Can be renamed to `bantime-options/bantime-settings`
+These options/settings are specific to the ban increment or [prolongation](https://github.com/NixOS/nixpkgs/issues/226631#issuecomment-1511367610) so I guess the more meaningful names would be `bantime-increment` or `bantime-prolongation`. Since the upstream project uses the term increment, I would keep it as it is.
