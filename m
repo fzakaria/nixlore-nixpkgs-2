@@ -1,15 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
-Date: Wed, 19 Apr 2023 19:55:23 +0000
-Message-ID: <226297.c1515297239@nixpkgs.nixlore.dev>
-In-Reply-To: <226297@nixpkgs.nixlore.dev>
-References: <226297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radianWrapper: Explicitly set R_HOME and always have R in buildInputs
+Date: Wed, 19 Apr 2023 22:40:02 +0000
+Message-ID: <226447.r1392974652@nixpkgs.nixlore.dev>
+In-Reply-To: <226447@nixpkgs.nixlore.dev>
+References: <226447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297#issuecomment-1515297239
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226447#pullrequestreview-1392974652
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi do you have concerns about switching to nix-update instead of the bash script, given that it doesn't validate the GPG signature in any way? I'd appreciate your feedback/review on this if you have the time. Thanks!
+Changes requested.
+
+The problem doesn't seem to be resolved by this patch:
+```
+❯ nix shell -f . radianWrapper -c radian
+Traceback (most recent call last):
+  File "/nix/store/1jg72wki1ajjrg5pgllxayiiz4ibzwpy-python3.10-radian-0.6.4/bin/.radian-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/1jg72wki1ajjrg5pgllxayiiz4ibzwpy-python3.10-radian-0.6.4/lib/python3.10/site-packages/radian/app.py", line 52, in main
+    r_home = Rhome()
+  File "/nix/store/hzr9wissj81ji3czdl8vzxcq0ia3mhzr-python3.10-rchitect-0.3.40/lib/python3.10/site-packages/rchitect/utils.py", line 85, in Rhome
+    raise RuntimeError("Cannot determine R HOME.")
+RuntimeError: Cannot determine R HOME.
+```
