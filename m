@@ -1,41 +1,37 @@
 From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] osmo-hnodeb: init at 0.1.1
-Date: Wed, 19 Apr 2023 20:24:51 +0000
-Message-ID: <227131.patch.9933b4d78e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] osmo-sip-connector: init at 1.6.2
+Date: Wed, 19 Apr 2023 20:24:52 +0000
+Message-ID: <227131.patch.b475406db789@nixpkgs.nixlore.dev>
 In-Reply-To: <227131@nixpkgs.nixlore.dev>
 References: <227131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/9933b4d78e646a9f53cf45b70b27e4b9498f2279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227131/commits/b475406db789413f7063b66c29ca31f3e8e74f4a
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/osmocom/osmo-hnodeb/default.nix | 59 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/servers/osmocom/osmo-hnodeb/default.nix
+ .../osmocom/osmo-sip-connector/default.nix    | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/servers/osmocom/osmo-sip-connector/default.nix
 
-diff --git a/pkgs/servers/osmocom/osmo-hnodeb/default.nix b/pkgs/servers/osmocom/osmo-hnodeb/default.nix
+diff --git a/pkgs/servers/osmocom/osmo-sip-connector/default.nix b/pkgs/servers/osmocom/osmo-sip-connector/default.nix
 new file mode 100644
-index 000000000000..cf5c715ccddf
+index 000000000000..10546e95328d
 --- /dev/null
-+++ b/pkgs/servers/osmocom/osmo-hnodeb/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/servers/osmocom/osmo-sip-connector/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
 +, pkg-config
 +, libosmocore
-+, lksctp-tools
-+, libasn1c
-+, libosmoabis
-+, libosmo-netif
-+, libosmo-sccp
-+, osmo-iuh
++, sofia_sip
++, glib
 +}:
 +
 +let
@@ -43,14 +39,14 @@ index 000000000000..cf5c715ccddf
 +in
 +
 +stdenv.mkDerivation rec {
-+  pname = "osmo-hnodeb";
-+  version = "0.1.1";
++  pname = "osmo-sip-connector";
++  version = "1.6.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmocom";
-+    repo = "osmo-hnodeb";
++    repo = "osmo-sip-connector";
 +    rev = "${version}";
-+    hash = "sha256-Izivyw2HqRmrM68ehGqlIkJeuZ986d1WQ0yr6NWWTdA=";
++    hash = "sha256-vsPtNeh6Yi5fQb+E90OF4/Hnjl9T5nMf9EMBhzpIA2I=";
 +  };
 +
 +  postPatch = ''
@@ -65,34 +61,30 @@ index 000000000000..cf5c715ccddf
 +
 +  buildInputs = [
 +    libosmocore
-+    lksctp-tools
-+    libasn1c
-+    libosmoabis
-+    libosmo-netif
-+    libosmo-sccp
-+    osmo-iuh
++    sofia_sip
++    glib
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = {
-+    description = "(upper layers of) HomeNodeB";
-+    homepage = "https://osmocom.org/projects/osmo-hnodeb";
++    description = "This implements an interface between the MNCC (Mobile Network Call Control) interface of OsmoMSC (and also previously OsmoNITB) and SIP";
++    homepage = "https://osmocom.org/projects/osmo-sip-conector";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ janik ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c209e43ae7b4..51d6ef27d2a6 100644
+index 51d6ef27d2a6..e7d09d85f9e6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32868,6 +32868,8 @@ with pkgs;
+@@ -32880,6 +32880,8 @@ with pkgs;
  
-   osmo-hnbgw = callPackage ../servers/osmocom/osmo-hnbgw { };
+   osmo-sgsn = callPackage ../servers/osmocom/osmo-sgsn { };
  
-+  osmo-hnodeb = callPackage ../servers/osmocom/osmo-hnodeb { };
++  osmo-sip-connector = callPackage ../servers/osmocom/osmo-sip-connector { };
 +
-   osmo-iuh = callPackage ../servers/osmocom/osmo-iuh { };
+   osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server { };
  
-   osmo-mgw = callPackage ../servers/osmocom/osmo-mgw { };
+   palemoon = callPackage ../applications/networking/browsers/palemoon { };
