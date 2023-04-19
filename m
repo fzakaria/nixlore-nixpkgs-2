@@ -1,27 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stargazer: init
-Date: Wed, 19 Apr 2023 14:46:47 +0000
-Message-ID: <226584.rc1171457156@nixpkgs.nixlore.dev>
-In-Reply-To: <226584.rc1171299279@nixpkgs.nixlore.dev>
-References: <226584@nixpkgs.nixlore.dev> <226584.rc1171299279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.36.2 -> 1.36.3
+Date: Wed, 19 Apr 2023 15:16:53 +0000
+Message-ID: <226920.merged.1681917413@nixpkgs.nixlore.dev>
+In-Reply-To: <226920@nixpkgs.nixlore.dev>
+References: <226920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#discussion_r1171457156
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-> @@ -0,0 +1,198 @@
-> [...]
-> +    regen-certs = ${boolToString cfg.regenCerts}
-> +    ${optionalString (cfg.certLifetime != "") "cert-lifetime = ${cfg.certLifetime}"}
-> +
-> +  '';
-> +  routesFile = routesFormat.generate "router.ini" cfg.routes;
-> +  configFile = pkgs.runCommand "config.ini" { } ''
-> +    cat ${globalFile} ${routesFile} > $out
-> +  '';
-
-I believe that's not currently possible for this package due to #107491 and stargazer requiring global ini values. etebase-server uses a section called "global", stargazer requires some setting to be sectionless, which `pkgs.formats.ini` does not currently support.
+Merged into master as 29ae6a1f3d7a8886b3772df4dc42a13817875c7d.
