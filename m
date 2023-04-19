@@ -1,25 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update JAX
-Date: Wed, 19 Apr 2023 21:47:16 +0000
-Message-ID: <227145.rc1171885750@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2023 21:47:49 +0000
+Message-ID: <227145.rc1171886095@nixpkgs.nixlore.dev>
 In-Reply-To: <227145.patch.fe108f01195a@nixpkgs.nixlore.dev>
 References: <227145@nixpkgs.nixlore.dev> <227145.patch.fe108f01195a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1171885750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#discussion_r1171886095
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -137,9 +138,8 @@ let
->      src = fetchFromGitHub {
->        owner = "google";
->        repo = "jax";
-> -      # google/jax contains tags for jax and jaxlib. Only use jaxlib tags!
-> -      rev = "refs/tags/${pname}-v${version}";
-> -      hash = "sha256-DP68UwS9bg243iWU4MLHN0pwl8LaOcW3Sle1ZjsLOHo=";
-> +      rev = "${pname}-v${version}";
+> @@ -282,13 +282,7 @@ let
+> [...]
+>            --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
+> -      '' + (if stdenv.cc.isGNU then ''
+> -        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> -        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> -      '' else if stdenv.cc.isClang then ''
+> -        sed -i 's@-lprotobuf@${protobuf}/lib/libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> -        sed -i 's@-lprotoc@${protobuf}/lib/libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+> -      '' else throw "Unsupported stdenv.cc: ${stdenv.cc}");
 
-again please don't change rev
+why is this no longer necessary?
