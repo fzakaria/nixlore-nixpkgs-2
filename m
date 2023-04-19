@@ -1,25 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: init at 20.0.0
-Date: Wed, 19 Apr 2023 12:23:42 +0000
-Message-ID: <226983.rc1171259791@nixpkgs.nixlore.dev>
-In-Reply-To: <226983.rc1171143900@nixpkgs.nixlore.dev>
-References: <226983@nixpkgs.nixlore.dev> <226983.rc1171143900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-unwrapped: Apply patch for mozbz#1803016
+Date: Wed, 19 Apr 2023 12:25:04 +0000
+Message-ID: <227045.c1514643171@nixpkgs.nixlore.dev>
+In-Reply-To: <227045@nixpkgs.nixlore.dev>
+References: <227045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226983#discussion_r1171259791
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045#issuecomment-1514643171
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-> @@ -0,0 +1,22 @@
-> +{
-> +  callPackage,
-> +  openssl,
-> +  fetchpatch,
-> +  python3,
-> +  enableNpm ? true,
-> +}: let
-
-I'd argue it really does not matter, as we'll eventually have consistent formatting treewide. 🤷‍♀️
+I can split this up. The reason I dropped it is that it doesn't get applied to any version we have at this point.
