@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unicode character insertion broken with ibus input method
-Date: Wed, 19 Apr 2023 16:32:13 +0000
-Message-ID: <226526.closed.1681921933@nixpkgs.nixlore.dev>
-In-Reply-To: <226526@nixpkgs.nixlore.dev>
-References: <226526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.18.1 -> 1.21.0
+Date: Wed, 19 Apr 2023 17:12:01 +0000
+Message-ID: <226329.c1515087741@nixpkgs.nixlore.dev>
+In-Reply-To: <226329@nixpkgs.nixlore.dev>
+References: <226329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226526
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226329#issuecomment-1515087741
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+So.. the server automagically injects the streamlit module dependency for the script's execution? Perhaps..
