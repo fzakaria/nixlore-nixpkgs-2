@@ -1,15 +1,18 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: isl_0_20
-Date: Wed, 19 Apr 2023 16:38:44 +0000
-Message-ID: <226578.c1515046482@nixpkgs.nixlore.dev>
-In-Reply-To: <226578@nixpkgs.nixlore.dev>
-References: <226578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.{lwt,ocplib-endian}: fix for OCaml >= 5
+Date: Wed, 19 Apr 2023 17:04:12 +0000
+Message-ID: <227050.c1515077938@nixpkgs.nixlore.dev>
+In-Reply-To: <227050@nixpkgs.nixlore.dev>
+References: <227050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226578#issuecomment-1515046482
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227050#issuecomment-1515077938
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since #209870. Maybe @amjoseph-nixpkgs knows what is wrong.
+@toastal in the meantime you can use the OCaml overlays over at https://github.com/nix-ocaml/nix-overlays
+@anmonteiro have even started fixing things for OCaml 5.1.
+
+And we provide a cache so that you don't have to build everything.
