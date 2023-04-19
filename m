@@ -1,28 +1,53 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: davinci-resolve
-Date: Wed, 19 Apr 2023 20:30:31 +0000
-Message-ID: <226671.c1515339820@nixpkgs.nixlore.dev>
-In-Reply-To: <226671@nixpkgs.nixlore.dev>
-References: <226671@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tensorflow-datasets
+Date: Wed, 19 Apr 2023 21:31:37 +0000
+Message-ID: <226947.c1515410790@nixpkgs.nixlore.dev>
+In-Reply-To: <226947@nixpkgs.nixlore.dev>
+References: <226947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226671#issuecomment-1515339820
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226947#issuecomment-1515410790
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-davinci-resolve> rewriting symlink /nix/store/sm7rs52pinjfh47iwh7mspnrzp9qv2lw-davinci-resolve-17.4.3/libs/libcrypt.so.1 to be relative to /nix/store/sm7rs52pinjfh47iwh7mspnrzp9qv2lw-davinci-resolve-17.4.3
-git/nixpkgs git:(6b5a17c57d4)ls
-CONTRIBUTING.md  COPYING  default.nix  doc  flake.nix  lib  maintainers  nixos  pkgs  README.md  result
-git/nixpkgs git:(6b5a17c57d4)cd result
-nixpkgs/result ls
-bin
-nixpkgs/result cd bin
-result/bin ls
-davinci-resolve
-result/bin ./davinci-resolve
+BTW - I have an overlay that overrides the build to make it work:
 ```
-
-Tried building on `6b5a17c57d424baa3411fae0d321f94f4d85efe3` a commit shortly before #225748 and its working fine..
+{ pkgs ? import <nixpkgs> {} }:
+let
+  python = let
+    packageOverrides = self: super: {
+      tensorflow-datasets = super.tensorflow-datasets.overridePythonAttrs(old: rec {
+        propagatedBuildInputs = old.propagatedBuildInputs ++ (with super; [
+          absl-py
+          click
+          etils
+          psutil
+          toml
+          wrapt
+        ]);
+        nativeCheckInputs = old.nativeCheckInputs ++ (with super; [
+          datasets
+          pyyaml
+        ]);
+        disabledTestPaths = builtins.filter (p:
+        p != "tensorflow_datasets/audio/groove_test.py" && p != "tensorflow_datasets/audio/nsynth_test.py")
+        old.disabledTestPaths ++ [
+          "tensorflow_datasets/import_without_tf_test.py"
+          "tensorflow_datasets/core/registered_test.py"
+          "tensorflow_datasets/core/dataset_utils_test.py"
+          "tensorflow_datasets/core/dataset_builders/conll/conllu_dataset_builder_test.py"
+          "tensorflow_datasets/core/dataset_builders/huggingface_dataset_builder_test.py"
+          "tensorflow_datasets/core/features/audio_feature_test.py"
+          "tensorflow_datasets/core/features/sequence_feature_test.py"
+          "tensorflow_datasets/datasets/groove/groove_dataset_builder_test.py"
+          "tensorflow_datasets/datasets/universal_dependencies/universal_dependencies_dataset_builder_test.py"
+          "tensorflow_datasets/datasets/xtreme_pos/xtreme_pos_dataset_builder_test.py"
+          "tensorflow_datasets/datasets/nsynth/nsynth_dataset_builder_test.py"
+        ];
+      });
+    };
+  in pkgs.python39.override {inherit packageOverrides; self = python;};
+in (python.withPackages (p: with p; [ tensorflow-datasets ])).env;
+```
