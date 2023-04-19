@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httplib: 0.12.1 -> 0.12.2
-Date: Wed, 19 Apr 2023 16:15:37 +0000
-Message-ID: <227086.patch.85d9b0a3d5aa@nixpkgs.nixlore.dev>
-In-Reply-To: <227086@nixpkgs.nixlore.dev>
-References: <227086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: patch to fix xkb layout crash
+Date: Wed, 19 Apr 2023 16:18:10 +0000
+Message-ID: <227077.rc1171575122@nixpkgs.nixlore.dev>
+In-Reply-To: <227077.patch.df8e7b62b251@nixpkgs.nixlore.dev>
+References: <227077@nixpkgs.nixlore.dev> <227077.patch.df8e7b62b251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227086/commits/85d9b0a3d5aa338b4eec8bd7940e7305f769e2b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227077#discussion_r1171575122
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/httplib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+> @@ -131,6 +131,8 @@ qtModule {
+>    patches = [
+>      ../patches/qtwebengine-darwin-no-low-latency-flag.patch
+>      ../patches/qtwebengine-darwin-no-copy-certificate-chain.patch
+> +    # Don't assume /usr/share/x11, see https://github.com/NixOS/nixpkgs/issues/226484
 
-diff --git a/pkgs/development/libraries/httplib/default.nix b/pkgs/development/libraries/httplib/default.nix
-index e18808b753d6..221b18961db1 100644
---- a/pkgs/development/libraries/httplib/default.nix
-+++ b/pkgs/development/libraries/httplib/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "httplib";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${version}";
--    hash = "sha256-F0MXuScZP2kmyCWv+DVXOB9rRk2T7hMgum7Zbs8X7QI=";
-+    hash = "sha256-mpHw9fzGpYz04rgnfG/qTNrXIf6q+vFfIsjb56kJsLg=";
-   };
- 
-   # Header-only library.
+nit: I'd prefer a comment like „allow dynamic override of xkeyboard-config location via XKB_CONFIG_ROOT for custom layouts“ to make it clearer that the previously done static override doesn't work (without having to open the issue)
