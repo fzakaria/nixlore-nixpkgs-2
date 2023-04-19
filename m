@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: Apply patch for mozbz#1803016
-Date: Wed, 19 Apr 2023 13:25:14 +0000
-Message-ID: <227045.c1514732153@nixpkgs.nixlore.dev>
-In-Reply-To: <227045@nixpkgs.nixlore.dev>
-References: <227045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fail2ban: update bantime options
+Date: Wed, 19 Apr 2023 13:27:10 +0000
+Message-ID: <226693.rc1171342589@nixpkgs.nixlore.dev>
+In-Reply-To: <226693.rc1171025866@nixpkgs.nixlore.dev>
+References: <226693@nixpkgs.nixlore.dev> <226693.rc1171025866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045#issuecomment-1514732153
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226693#discussion_r1171342589
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far it looks uncertain whether Mozilla will backport this one to 112 themselves.
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -107,72 +107,72 @@ in
+> [...]
+> 
+> -      bantime-increment.formula = mkOption {
+> -        default = "ban.Time * (1<<(ban.Count if ban.Count<20 else 20)) * banFactor";
+> -        type = types.str;
+> +      bantime.formula = mkOption {
+> +        default = null;
+> +        type = types.nullOr types.str;
+>          example = "ban.Time * math.exp(float(ban.Count+1)*banFactor)/math.exp(1*banFactor)";
+
+The example you gave applies by default. This is one of suggested options from documentation.
