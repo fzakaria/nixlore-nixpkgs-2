@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limitcpu: 2.8 -> 2.9
-Date: Wed, 19 Apr 2023 21:15:06 +0000
-Message-ID: <227139.patch.c8df5649fbb6@nixpkgs.nixlore.dev>
-In-Reply-To: <227139@nixpkgs.nixlore.dev>
-References: <227139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.unisim_archisec: init at 0.0.5
+Date: Wed, 19 Apr 2023 21:15:55 +0000
+Message-ID: <227112.rc1171862933@nixpkgs.nixlore.dev>
+In-Reply-To: <227112.rc1171792026@nixpkgs.nixlore.dev>
+References: <227112@nixpkgs.nixlore.dev> <227112.rc1171792026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227139/commits/c8df5649fbb699d663232082bb7674b28757aa41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227112#discussion_r1171862933
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/limitcpu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/unisim_archisec/default.nix b/pkgs/development/ocaml-modules/unisim_archisec/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  version = "0.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "binsec";
+> +    repo = "unisim_archisec";
+> +    rev = "${version}";
+> +    hash = "sha256-ngOSpqQXegN70WxOYXd9p8GmMc9ABVi6RPgas6gy7uk=";
+> +  };
 
-diff --git a/pkgs/tools/misc/limitcpu/default.nix b/pkgs/tools/misc/limitcpu/default.nix
-index 75e50d8a78b1..b33f01dca90a 100644
---- a/pkgs/tools/misc/limitcpu/default.nix
-+++ b/pkgs/tools/misc/limitcpu/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "limitcpu";
--  version = "2.8";
-+  version = "2.9";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/limitcpu/cpulimit-${version}.tar.gz";
--    sha256 = "sha256-fjGbCR9QEVTmAFxd+WoEAGbuhtsiAdWDXQq9mOO2t/8=";
-+    sha256 = "sha256-W7fbTscqArOy0SfViQaGTgE1iw81pvGQuAlwN4ovjPY=";
-   };
- 
-   buildFlags = with stdenv; [ (
+Please use `fetchurl` instead.
