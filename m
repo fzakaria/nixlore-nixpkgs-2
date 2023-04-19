@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] web-eid-app: init at 2.2.0
-Date: Wed, 19 Apr 2023 08:35:38 +0000
-Message-ID: <226942.merged.1681893338@nixpkgs.nixlore.dev>
-In-Reply-To: <226942@nixpkgs.nixlore.dev>
-References: <226942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 2.0.10 -> 2.0.11
+Date: Wed, 19 Apr 2023 08:39:23 +0000
+Message-ID: <226915.merged.1681893563@nixpkgs.nixlore.dev>
+In-Reply-To: <226915@nixpkgs.nixlore.dev>
+References: <226915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226942
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226915
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada5d17b3c2f8abd75c82e263aa59e0ac7121a1e.
+Merged into master as 0d1278a6070b7042db56ba5d96150b79393b4148.
