@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-emoji-linux: init at 2.22.8.79-1
-Date: Wed, 19 Apr 2023 02:08:48 +0000
-Message-ID: <226690.rc1170732426@nixpkgs.nixlore.dev>
-In-Reply-To: <226690.patch.9b5332ffd972@nixpkgs.nixlore.dev>
-References: <226690@nixpkgs.nixlore.dev> <226690.patch.9b5332ffd972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] web-eid-app: init at 2.2.0
+Date: Wed, 19 Apr 2023 02:09:05 +0000
+Message-ID: <226942.rc1170732554@nixpkgs.nixlore.dev>
+In-Reply-To: <226942.patch.d2bb5407d3df@nixpkgs.nixlore.dev>
+References: <226942@nixpkgs.nixlore.dev> <226942.patch.d2bb5407d3df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226690#discussion_r1170732426
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226942#discussion_r1170732554
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/whatsapp-emoji/default.nix b/pkgs/data/fonts/whatsapp-emoji/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/tools/security/web-eid-app/default.nix b/pkgs/tools/security/web-eid-app/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  pname = "whatsapp-emoji-linux";
-> +  version = "2.22.8.79-1";
 > +
-> +  src = fetchFromGitHub {
-> +    rev = "refs/tags/2.22.8.79-1";
-> +    owner = "dmlls";
-> +    repo = pname;
-> +    sha256 = "sha256-AYdyNZYskBNT3v2wl+M0BAYi5piwmrVIDfucSZ3nfTE=";
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    gtest
 
-```suggestion
-    hash = "sha256-AYdyNZYskBNT3v2wl+M0BAYi5piwmrVIDfucSZ3nfTE=";
-```
+Shouldn't that be a checkInput?
