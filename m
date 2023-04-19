@@ -1,16 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-04-05
-Date: Wed, 19 Apr 2023 09:07:30 +0000
-Message-ID: <224806.c1514390501@nixpkgs.nixlore.dev>
-In-Reply-To: <224806@nixpkgs.nixlore.dev>
-References: <224806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Improvements to pathType, pathIsDirectory and pathIsRegularFile
+Date: Wed, 19 Apr 2023 11:18:00 +0000
+Message-ID: <224834.c1514558097@nixpkgs.nixlore.dev>
+In-Reply-To: <224834@nixpkgs.nixlore.dev>
+References: <224834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224806#issuecomment-1514390501
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224834#issuecomment-1514558097
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps bring that up on more specific places, e.g. PR https://github.com/NixOS/nixpkgs/pull/220373
-(seems to be the most likely culprit, at a quick glance)
+> We should consider having alternate functions with cleaner semantics in the future:
+> 
+> * `isDirectory :: Path -> Bool`: Returns `true` _iff_ the path is a directory, following symlinks. An error is thrown if the path doesn't exist.
+> * `isFile :: Path -> Bool`: Returns `true` _iff_ the path is a file, following symlinks. An error is thrown if the path doesn't exist.
+
+That's good. How about this?
+
+* `isDirectory :: Path -> Bool`: Returns `true` _iff_ the path is a directory, following symlinks. An error is thrown if the path doesn't exist.
+* `existsDirectory :: Path -> Bool`: Returns `pathExists f && isDirectory f`
+* same for `*File`
+
+`existsDirectory` is just a rename of `pathIsDirectory`, but less ambiguous.
