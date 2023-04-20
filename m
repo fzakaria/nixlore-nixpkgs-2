@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapmaker-luban: 4.7.0 -> 4.7.2
-Date: Thu, 20 Apr 2023 08:27:07 +0000
-Message-ID: <227219.patch.e342497ac7f2@nixpkgs.nixlore.dev>
-In-Reply-To: <227219@nixpkgs.nixlore.dev>
-References: <227219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gscan2pdf: disable a dubiously failing test
+Date: Thu, 20 Apr 2023 08:28:58 +0000
+Message-ID: <227220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227219/commits/e342497ac7f28511580d57bf08934e11682d7968
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227220
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/snapmaker-luban/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #224094.
 
-diff --git a/pkgs/applications/misc/snapmaker-luban/default.nix b/pkgs/applications/misc/snapmaker-luban/default.nix
-index 266eb511938e..2c01cf2a0e78 100644
---- a/pkgs/applications/misc/snapmaker-luban/default.nix
-+++ b/pkgs/applications/misc/snapmaker-luban/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snapmaker-luban";
--  version = "4.7.0";
-+  version = "4.7.2";
- 
-   src = fetchurl {
-     url = "https://github.com/Snapmaker/Luban/releases/download/v${version}/snapmaker-luban-${version}-linux-x64.tar.gz";
--    sha256 = "sha256-iIAK4XqxtdV+3FZHhzerMLcpfniKhNMGnfGA+W2inZc=";
-+    sha256 = "sha256-Orl3nKqkz1L1MTUEaxpnhD/nzQPDXxzgAP/GfC5tQ/o=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227220
+base-commit: 7c786944f801745310578d1cfc019923396f830c
