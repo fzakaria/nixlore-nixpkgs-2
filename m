@@ -1,36 +1,17 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcsh: 6.24.07 -> 6.24.10
-Date: Thu, 20 Apr 2023 14:02:38 +0000
-Message-ID: <227272.patch.12ad7a6e9669@nixpkgs.nixlore.dev>
-In-Reply-To: <227272@nixpkgs.nixlore.dev>
-References: <227272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update JAX
+Date: Thu, 20 Apr 2023 14:05:03 +0000
+Message-ID: <227145.c1516392681@nixpkgs.nixlore.dev>
+In-Reply-To: <227145@nixpkgs.nixlore.dev>
+References: <227145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227272/commits/12ad7a6e9669c0e9616a10db449b4057912a18bd
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#issuecomment-1516392681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/tcsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
-index 72c97a46e3c2..670dc749869c 100644
---- a/pkgs/shells/tcsh/default.nix
-+++ b/pkgs/shells/tcsh/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tcsh";
--  version = "6.24.07";
-+  version = "6.24.10";
- 
-   src = fetchurl {
-     url = "mirror://tcsh/${pname}-${version}.tar.gz";
--    hash = "sha256-dOTpgFy9lBPtNLT/odcvyNDvgaW3lHaFQJFBbOkzaZU=";
-+    hash = "sha256-E0dcD763QTnTPteTvwD/u7KsLcn7HURGekEHYKujZmQ=";
-   };
- 
-   strictDeps = true;
+@samuela I am having trouble making the build succeed with `cudaSupport = true`.
+Indeed, I get errors saying that `external/local_config_cuda/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc` is not a directory. Do you think that we need to introduce more patches ?
+I found an [old issue](https://github.com/google/jax/issues/9534) you submitted related to the cuda build failing with clang. Is it somehow linked ?
