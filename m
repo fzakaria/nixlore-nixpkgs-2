@@ -1,33 +1,34 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] python3Packages.opentelemetry-instrumentation-wsgi: init at 0.39b0
-Date: Thu, 20 Apr 2023 20:26:31 +0000
-Message-ID: <227333.patch.c242976296f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] python3Packages.opentelemetry-instrumentation-asgi: init at 0.39b0
+Date: Thu, 20 Apr 2023 20:26:32 +0000
+Message-ID: <227333.patch.24809a5b8dee@nixpkgs.nixlore.dev>
 In-Reply-To: <227333@nixpkgs.nixlore.dev>
 References: <227333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/c242976296f0bf4c25a4e6676042adb33dc752e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/24809a5b8dee018edba3d6487898bc3d1ed7c9ee
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 53 +++++++++++++++++++
+ .../default.nix                               | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
 new file mode 100644
-index 000000000000..b50674ea1b68
+index 000000000000..3fb18175ab22
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-asgi/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
++, asgiref
 +, hatchling
 +, opentelemetry-api
 +, opentelemetry-instrumentation
@@ -38,7 +39,7 @@ index 000000000000..b50674ea1b68
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opentelemetry-instrumentation-wsgi";
++  pname = "opentelemetry-instrumentation-asgi";
 +  version = "0.39b0";
 +  disabled = pythonOlder "3.7";
 +
@@ -46,7 +47,7 @@ index 000000000000..b50674ea1b68
 +    owner = "open-telemetry";
 +    repo = "opentelemetry-python-contrib";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-DBZGXY8Y208YC/guk0qUB04UA/JFAtiv3kjsikskTRs=";
++    hash = "sha256-BfNrbOQwyApdcKOVGF0LqzWOxzLkHZYiYdYVVPkGmdQ=";
 +    sparseCheckout = [ "/instrumentation/${pname}" ];
 +  } + "/instrumentation/${pname}";
 +
@@ -57,6 +58,7 @@ index 000000000000..b50674ea1b68
 +  ];
 +
 +  propagatedBuildInputs = [
++    asgiref
 +    opentelemetry-instrumentation
 +    opentelemetry-api
 +    opentelemetry-semantic-conventions
@@ -68,25 +70,25 @@ index 000000000000..b50674ea1b68
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.wsgi" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.asgi" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-wsgi";
-+    description = "WSGI Middleware for OpenTelemetry";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-asgi";
++    description = "ASGI instrumentation for OpenTelemetry";
 +    license = licenses.asl20;
 +    maintainers = teams.deshaw.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ad1f4df6719..fee4f669ab7e 100644
+index fee4f669ab7e..0a26e6eca366 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7108,6 +7108,8 @@ self: super: with self; {
  
    opentelemetry-instrumentation = callPackage ../development/python-modules/opentelemetry-instrumentation { };
  
-+  opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
++  opentelemetry-instrumentation-asgi = callPackage ../development/python-modules/opentelemetry-instrumentation-asgi { };
 +
-   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
+   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
  
-   opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
+   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
