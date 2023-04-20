@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-cli: 2.44.1 -> 2.49.0
-Date: Thu, 20 Apr 2023 22:00:43 +0000
-Message-ID: <226727.c1516995507@nixpkgs.nixlore.dev>
-In-Reply-To: <226727@nixpkgs.nixlore.dev>
-References: <226727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rapidfuzz: 2.15.0 -> 3.0.0
+Date: Thu, 20 Apr 2023 22:02:39 +0000
+Message-ID: <226763.merged.1682028159@nixpkgs.nixlore.dev>
+In-Reply-To: <226763@nixpkgs.nixlore.dev>
+References: <226763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226727#issuecomment-1516995507
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226763
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2108
+Merged into master as 40887bb328619f925920cf244581a93c2351c0cd.
