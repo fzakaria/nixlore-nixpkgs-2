@@ -1,42 +1,63 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: Relate import services to zfs-import.target instead of local-fs
-Date: Thu, 20 Apr 2023 07:13:00 +0000
-Message-ID: <227208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: Relate import services to zfs-import.target instead of local-fs
+Date: Thu, 20 Apr 2023 07:13:01 +0000
+Message-ID: <227208.patch.0ddc9d0250da@nixpkgs.nixlore.dev>
+In-Reply-To: <227208@nixpkgs.nixlore.dev>
+References: <227208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208/commits/0ddc9d0250da0a58a2a28b922f9db3b771b23ca7
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being wanted by and ordered before local-fs.target isn't strictly correct. And in systemd initrd, it's very incorrect because local-fs.target is for the initrd file system, not the real root file system.
-
-###### Description of changes
-
-This changes the import services to not be ordered before or wanted by local-fs.target.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Being wanted by and ordered before local-fs.target isn't strictly
+correct. And in systemd initrd, it's very incorrect because
+local-fs.target is for the initrd file system, not the real root file
+system.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227208
-base-commit: 3a91cdcf7c8d0f01d4b8a0e2ecf7084f0ed7e299
+ nixos/modules/tasks/filesystems/zfs.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 72b937f3732b..e148446540bd 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -119,8 +119,8 @@ let
+         "systemd-modules-load.service"
+         "systemd-ask-password-console.service"
+       ];
+-      wantedBy = (getPoolMounts prefix pool) ++ [ "local-fs.target" ];
+-      before = (getPoolMounts prefix pool) ++ [ "local-fs.target" ];
++      requiredBy = getPoolMounts prefix pool ++ [ "zfs-import.target" ];
++      before = getPoolMounts prefix pool ++ [ "zfs-import.target" ];
+       unitConfig = {
+         DefaultDependencies = "no";
+       };
+@@ -628,6 +628,8 @@ in
+             force = cfgZfs.forceImportRoot;
+             prefix = "/sysroot";
+           }) rootPools);
++          targets.zfs-import.wantedBy = [ "zfs.target" ];
++          targets.zfs.wantedBy = [ "initrd.target" ];
+           extraBin = {
+             # zpool and zfs are already in thanks to fsPackages
+             awk = "${pkgs.gawk}/bin/awk";
+@@ -739,15 +741,7 @@ in
+                       map createSyncService allPools ++
+                       map createZfsService [ "zfs-mount" "zfs-share" "zfs-zed" ]);
+ 
+-      systemd.targets.zfs-import =
+-        let
+-          services = map (pool: "zfs-import-${pool}.service") dataPools;
+-        in
+-          {
+-            requires = services;
+-            after = services;
+-            wantedBy = [ "zfs.target" ];
+-          };
++      systemd.targets.zfs-import.wantedBy = [ "zfs.target" ];
+ 
+       systemd.targets.zfs.wantedBy = [ "multi-user.target" ];
+     })
