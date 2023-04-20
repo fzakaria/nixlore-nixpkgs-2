@@ -1,15 +1,17 @@
-From: "thielema" <thielema@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update transitive-broken.yaml
-Date: Thu, 20 Apr 2023 08:06:11 +0000
-Message-ID: <226897.closed.1681977971@nixpkgs.nixlore.dev>
-In-Reply-To: <226897@nixpkgs.nixlore.dev>
-References: <226897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artyFX: unstable-2020-04-28 -> 1.3.1
+Date: Thu, 20 Apr 2023 08:44:35 +0000
+Message-ID: <227029.r1393508827@nixpkgs.nixlore.dev>
+In-Reply-To: <227029@nixpkgs.nixlore.dev>
+References: <227029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226897
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227029#pullrequestreview-1393508827
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
