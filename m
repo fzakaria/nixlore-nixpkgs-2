@@ -1,17 +1,20 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gscan2pdf
-Date: Thu, 20 Apr 2023 13:48:00 +0000
-Message-ID: <227265.c1516364088@nixpkgs.nixlore.dev>
-In-Reply-To: <227265@nixpkgs.nixlore.dev>
-References: <227265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: init at 0.18.0
+Date: Thu, 20 Apr 2023 13:48:21 +0000
+Message-ID: <227133.c1516364628@nixpkgs.nixlore.dev>
+In-Reply-To: <227133@nixpkgs.nixlore.dev>
+References: <227133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227265#issuecomment-1516364088
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227133#issuecomment-1516364628
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump of imagemagick broke the build:
+Result of `nixpkgs-review pr 227133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-f63627aaafb38eda3ab70404478495baa9c969e9
+  2 packages built:
+
+- python310Packages.accelerate
+- python310Packages.accelerate.dist
