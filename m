@@ -1,66 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: add missing darwin components
-Date: Thu, 20 Apr 2023 11:18:39 +0000
-Message-ID: <227242.patch.ff95913192ee@nixpkgs.nixlore.dev>
-In-Reply-To: <227242@nixpkgs.nixlore.dev>
-References: <227242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netbird: 0.14.6 -> 0.16.0
+Date: Thu, 20 Apr 2023 11:23:05 +0000
+Message-ID: <227243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227242/commits/ff95913192eea0f4b3d288347e062002c111a55e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227243
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/default.nix     | 9 +++++++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/netbirdio/netbird/releases/tag/v0.16.0
+https://github.com/netbirdio/netbird/compare/v0.14.6...v0.16.0
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index bf82e7d90350..38cb2c806f68 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -17,6 +17,8 @@
- , rustPlatform
- , writeShellScriptBin
- , yarn
-+, swift
-+, AVKit
- , CoreAudio
- }:
- 
-@@ -138,7 +140,7 @@ python3.pkgs.buildPythonApplication {
-     ninja
-     qt6.wrapQtAppsHook
-     rsync
--  ];
-+  ] ++ lib.optional stdenv.isDarwin swift;
-   nativeCheckInputs = with python3.pkgs; [ pytest mock astroid  ];
- 
-   buildInputs = [
-@@ -186,7 +188,10 @@ python3.pkgs.buildPythonApplication {
-     waitress
-     werkzeug
-     zipp
--  ] ++ lib.optionals stdenv.isDarwin [ CoreAudio ];
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    AVKit
-+    CoreAudio
-+  ];
- 
-   # Activate optimizations
-   RELEASE = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89d0a2fae172..15da810df8ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35689,7 +35689,7 @@ with pkgs;
-   angband = callPackage ../games/angband { };
- 
-   anki = callPackage ../games/anki {
--    inherit (darwin.apple_sdk.frameworks) CoreAudio;
-+    inherit (darwin.apple_sdk.frameworks) AVKit CoreAudio;
-   };
-   anki-bin = callPackage ../games/anki/bin.nix { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227243
+base-commit: 543700e8140313dd59c5473e4b1156e8fc003011
