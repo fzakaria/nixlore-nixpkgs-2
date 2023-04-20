@@ -1,15 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6ct: init at 0.8
-Date: Thu, 20 Apr 2023 07:49:43 +0000
-Message-ID: <226294.c1515879109@nixpkgs.nixlore.dev>
-In-Reply-To: <226294@nixpkgs.nixlore.dev>
-References: <226294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] typst-fmt: init at unstable-2023-04-16
+Date: Thu, 20 Apr 2023 08:27:33 +0000
+Message-ID: <226469.rc1172254848@nixpkgs.nixlore.dev>
+In-Reply-To: <226469.rc1171986198@nixpkgs.nixlore.dev>
+References: <226469@nixpkgs.nixlore.dev> <226469.rc1171986198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226294#issuecomment-1515879109
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226469#discussion_r1172254848
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already opened #220054 before. Would you be interested in co-maintaining?
+> diff --git a/pkgs/tools/typesetting/typst-fmt/default.nix b/pkgs/tools/typesetting/typst-fmt/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, rustPlatform, fetchFromGitHub }:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "typst-fmt";
+> +  version = "0.1.0";
+
+Thanks very much!
