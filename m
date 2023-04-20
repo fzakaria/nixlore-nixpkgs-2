@@ -1,40 +1,64 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <quentinjoly@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aiac: init at 2.2.0
-Date: Thu, 20 Apr 2023 09:32:55 +0000
-Message-ID: <227228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aiac: Init at 2.2.0
+Date: Thu, 20 Apr 2023 09:32:56 +0000
+Message-ID: <227228.patch.29f8a52d9fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <227228@nixpkgs.nixlore.dev>
+References: <227228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227228/commits/29f8a52d9fa98dcb7ca9a633f4e57af23e77d3db
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add aiac, an Infrastructure-as-Code Generator that use OpenAI API
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove doCheck=true;
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227228
-base-commit: 9938cdd812fda47042f17c02785281ef6d75ae9c
+ .../networking/cluster/aiac/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/aiac/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/aiac/default.nix b/pkgs/applications/networking/cluster/aiac/default.nix
+new file mode 100644
+index 000000000000..578eb0bca0d1
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/aiac/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "aiac";
++  version = "2.2.0";
++  excludedPackages = [".ci"];
++
++  src = fetchFromGitHub {
++    owner = "gofireflyio";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Ju2LoCDY4lQaiJ3OSkt01SaOqVLrDGiTAwxxRnbnz/0=";
++  };
++
++  vendorHash = "sha256-UaC3Ez/i+kPQGOJYtCRtaD2pn3kVZPTaoCcNG7LiFbY=";
++  ldflags = [ "-s" "-w" "-X github.com/gofireflyio/aiac/v3/libaiac.Version=v${version}" ];
++
++  meta = with lib; {
++    description = ''Artificial Intelligence Infrastructure-as-Code Generator.'';
++    homepage = "https://github.com/gofireflyio/aiac/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ qjoly ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d0a2fae172..db1480dafebb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38211,6 +38211,8 @@ with pkgs;
+ 
+   atmos = callPackage ../applications/networking/cluster/atmos { };
+ 
++  aiac = callPackage ../applications/networking/cluster/aiac { };
++
+   fn-cli = callPackage ../applications/networking/cluster/fn-cli { };
+ 
+   areca = callPackage ../applications/backup/areca {
