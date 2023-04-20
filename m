@@ -1,15 +1,15 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ocamlformat 0 25 1
-Date: Thu, 20 Apr 2023 10:09:00 +0000
-Message-ID: <227229.c1516069072@nixpkgs.nixlore.dev>
-In-Reply-To: <227229@nixpkgs.nixlore.dev>
-References: <227229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spacy: 3.5.1 -> 3.5.2
+Date: Thu, 20 Apr 2023 10:09:49 +0000
+Message-ID: <227200.c1516070156@nixpkgs.nixlore.dev>
+In-Reply-To: <227200@nixpkgs.nixlore.dev>
+References: <227200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#issuecomment-1516069072
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227200#issuecomment-1516070156
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed.
+@ofborg build python310Packages.spacy python310Packages.spacy.passthru.tests
