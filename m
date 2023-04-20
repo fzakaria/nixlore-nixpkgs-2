@@ -1,15 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
-Date: Thu, 20 Apr 2023 01:30:10 +0000
-Message-ID: <226297.r1393081388@nixpkgs.nixlore.dev>
-In-Reply-To: <226297@nixpkgs.nixlore.dev>
-References: <226297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_enchant:_2.3.3_=E2=86=92_2.3.4?=
+Date: Thu, 20 Apr 2023 01:30:40 +0000
+Message-ID: <226400.merged.1681954240@nixpkgs.nixlore.dev>
+In-Reply-To: <226400@nixpkgs.nixlore.dev>
+References: <226400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297#pullrequestreview-1393081388
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226400
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except for format error, LGTM, and works fine on darwin-aarch64.
+Merged into master as 0a1eb3fc35ab99bff812f84d46451dc63af348d8.
