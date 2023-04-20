@@ -1,26 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arianna: init at 1.0.0
-Date: Thu, 20 Apr 2023 08:59:25 +0000
-Message-ID: <226105.r1393535139@nixpkgs.nixlore.dev>
-In-Reply-To: <226105@nixpkgs.nixlore.dev>
-References: <226105@nixpkgs.nixlore.dev>
+Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
+Date: Thu, 20 Apr 2023 11:33:34 +0000
+Message-ID: <226355.c1516174155@nixpkgs.nixlore.dev>
+In-Reply-To: <226355@nixpkgs.nixlore.dev>
+References: <226355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226105#pullrequestreview-1393535139
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1516174155
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Fails to start when running in Gnome:
-```console
-❯ arianna
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
-QApplication: invalid style override 'adwaita' passed, ignoring it.
-        Available styles: Windows, Fusion
-QQmlApplicationEngine failed to load component
-qrc:/content/ui/main.qml:31:22: Type LibraryPage unavailable
-qrc:/content/ui/LibraryPage.qml:10:1: module "org.kde.quickcharts" is not installed
-```
+I see this issue as well on nixos-unstable. I'm using a Wayland session.
