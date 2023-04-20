@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: 0.25.1 -> 0.33.0
-Date: Thu, 20 Apr 2023 18:48:02 +0000
-Message-ID: <226552.r1394577781@nixpkgs.nixlore.dev>
-In-Reply-To: <226552@nixpkgs.nixlore.dev>
-References: <226552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] typst-fmt: init at unstable-2023-04-16
+Date: Thu, 20 Apr 2023 18:57:31 +0000
+Message-ID: <226469.closed.1682017051@nixpkgs.nixlore.dev>
+In-Reply-To: <226469@nixpkgs.nixlore.dev>
+References: <226469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226552#pullrequestreview-1394577781
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226469
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Closed without merging.
