@@ -1,30 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/pipewire: exclude infinite loop test
-Date: Thu, 20 Apr 2023 15:04:51 +0000
-Message-ID: <227281.patch.eefccb4d4719@nixpkgs.nixlore.dev>
-In-Reply-To: <227281@nixpkgs.nixlore.dev>
-References: <227281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 31.0 -> 31.1
+Date: Thu, 20 Apr 2023 15:09:06 +0000
+Message-ID: <227111.r1394225560@nixpkgs.nixlore.dev>
+In-Reply-To: <227111@nixpkgs.nixlore.dev>
+References: <227111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227281/commits/eefccb4d47195633f63dfa7d3a3c01c3fb86c5fe
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227111#pullrequestreview-1394225560
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installed-tests/pipewire.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/tests/installed-tests/pipewire.nix b/nixos/tests/installed-tests/pipewire.nix
-index b04265658fcf..13ac35628373 100644
---- a/nixos/tests/installed-tests/pipewire.nix
-+++ b/nixos/tests/installed-tests/pipewire.nix
-@@ -2,6 +2,7 @@
- 
- makeInstalledTest {
-   tested = pkgs.pipewire;
-+  excludeTestRegex = "alsa-stress";
-   testConfig = {
-     hardware.pulseaudio.enable = false;
-     services.pipewire = {
+Reviewed-by: astro <astro@users.noreply.github.com>
