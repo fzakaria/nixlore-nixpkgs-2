@@ -1,42 +1,348 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud: 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1, remove nc24
-Date: Thu, 20 Apr 2023 10:22:27 +0000
-Message-ID: <227235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloud: remove nextcloud24, 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1
+Date: Thu, 20 Apr 2023 10:22:28 +0000
+Message-ID: <227235.patch.430f1dcdbd36@nixpkgs.nixlore.dev>
+In-Reply-To: <227235@nixpkgs.nixlore.dev>
+References: <227235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227235/commits/430f1dcdbd362d9c37ba516edbb395570df47339
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also added a warning that `enableBrokenCiphersForSSE` doesn't need to be set to `true` anymore when using nc26.
-
-__Note:__ we should backport the non-breaking things to 22.11, i.e. the updates of nc25/nc26 and also update nc24 on stable (there was a final patch-release today, but I figured we should remove it here, because it won't be supported during 23.05's lifespan).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227235
-base-commit: ba0027bc70ae3294250cb662516b6571c3f406c9
+ nixos/modules/services/web-apps/nextcloud.nix |   2 +-
+ nixos/tests/nextcloud/default.nix             |   2 +-
+ pkgs/servers/nextcloud/default.nix            |  23 +-
+ pkgs/servers/nextcloud/packages/24.json       | 242 ------------------
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 5 files changed, 18 insertions(+), 255 deletions(-)
+ delete mode 100644 pkgs/servers/nextcloud/packages/24.json
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 76a0172747ff..da1c4b9eae23 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -204,7 +204,7 @@ in {
+     package = mkOption {
+       type = types.package;
+       description = lib.mdDoc "Which package to use for the Nextcloud instance.";
+-      relatedPackages = [ "nextcloud24" "nextcloud25" "nextcloud26" ];
++      relatedPackages = [ "nextcloud25" "nextcloud26" ];
+     };
+     phpPackage = mkOption {
+       type = types.package;
+diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+index 350486e8c733..78fe026b4a84 100644
+--- a/nixos/tests/nextcloud/default.nix
++++ b/nixos/tests/nextcloud/default.nix
+@@ -26,4 +26,4 @@ foldl
+     };
+   })
+ { }
+-  [ 24 25 26 ]
++  [ 25 26 ]
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index c6385d6dd744..7c22008e8dbc 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -39,19 +39,26 @@ let
+     };
+   };
+ in {
+-  nextcloud24 = generic {
+-    version = "24.0.11";
+-    sha256 = "sha256-ipsg4rulhRnatEW9VwUJLvOEtX5ZiK7MXK3AU8Q9qIo=";
+-  };
++  nextcloud24 = throw ''
++    Nextcloud v24 has been removed from `nixpkgs` as the support for is dropped
++    by upstream in 2023-04. Please upgrade to at least Nextcloud v25 by declaring
++
++        services.nextcloud.package = pkgs.nextcloud25;
++
++    in your NixOS config.
++
++    WARNING: if you were on Nextcloud 23 you have to upgrade to Nextcloud 24
++    first on 22.11 because Nextcloud doesn't support upgrades across multiple major versions!
++  '';
+ 
+   nextcloud25 = generic {
+-    version = "25.0.5";
+-    sha256 = "sha256-xtxjLYPGK9V0GvUzXcE7awzeYQZNPNmlHuDmtHeMqaU=";
++    version = "25.0.6";
++    sha256 = "sha256-fYtO3CZ5oNpaIs+S+emMrxqYNlck0AC43fxdiomsjDg=";
+   };
+ 
+   nextcloud26 = generic {
+-    version = "26.0.0";
+-    sha256 = "sha256-8WMVA2Ou6TZuy1zVJZv2dW7U8HPOp4tfpRXK2noNDD0=";
++    version = "26.0.1";
++    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
+   };
+ 
+   # tip: get the sha with:
+diff --git a/pkgs/servers/nextcloud/packages/24.json b/pkgs/servers/nextcloud/packages/24.json
+deleted file mode 100644
+index 83eac3d156f3..000000000000
+--- a/pkgs/servers/nextcloud/packages/24.json
++++ /dev/null
+@@ -1,242 +0,0 @@
+-{
+-  "bookmarks": {
+-    "sha256": "1jkbwzig4xd042jcbdbdh4whkpxb87f7ba0c89c78bdgcqzjv1a3",
+-    "url": "https://github.com/nextcloud/bookmarks/releases/download/v11.0.4/bookmarks-11.0.4.tar.gz",
+-    "version": "11.0.4",
+-    "description": "- 📂 Sort bookmarks into folders\n- 🏷 Add tags and personal notes\n- 🔍 Full-text search\n- 📲 Synchronize with all your browsers and devices\n- 👪 Share bookmarks with other users and publicly\n- ☠ Find broken links\n- ⚛ Generate RSS feeds of your collections\n- 📔 Read archived versions of your links in case they are depublished\n- 💬 Create new bookmarks directly from within Nextcloud Talk\n- 💼 Built-in Dashboard widgets for frequent and recent links\n\nRequirements:\n - PHP v7.4+\n - PHP extensions:\n   - intl: *\n   - mbstring: *\n - when using MySQL, use at least v8.0",
+-    "homepage": "https://github.com/nextcloud/bookmarks",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "calendar": {
+-    "sha256": "0zzq556727yryxa0zas6agm6azl1898gbjx4wnl8d8m9hczf6xr2",
+-    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v3.5.7/calendar-v3.5.7.tar.gz",
+-    "version": "3.5.7",
+-    "description": "The Calendar app is a user interface for Nextcloud's CalDAV server. Easily sync events from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Contacts - more to come.\n* 🌐 **WebCal Support!** Want to see your favorite team’s matchdays in your calendar? No problem!\n* 🙋 **Attendees!** Invite people to your events\n* ⌚️ **Free/Busy!** See when your attendees are available to meet\n* ⏰ **Reminders!** Get alarms for events inside your browser and via email\n* 🔍 Search! Find your events at ease\n* ☑️ Tasks! See tasks with a due date directly in the calendar\n* 🙈 **We’re not reinventing the wheel!** Based on the great [c-dav library](https://github.com/nextcloud/cdav-library), [ical.js](https://github.com/mozilla-comm/ical.js) and [fullcalendar](https://github.com/fullcalendar/fullcalendar) libraries.",
+-    "homepage": "https://github.com/nextcloud/calendar/",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "contacts": {
+-    "sha256": "1r0z0ldywzaw7a87hlsbn1f9pxqndqpxxa6khn70yh02cjrzh03m",
+-    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v4.2.5/contacts-v4.2.5.tar.gz",
+-    "version": "4.2.5",
+-    "description": "The Nextcloud contacts app is a user interface for Nextcloud's CardDAV server. Easily sync contacts from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Mail and Calendar – more to come.\n* 🎉 **Never forget a birthday!** You can sync birthdays and other recurring events with your Nextcloud Calendar.\n* 👥 **Sharing of Adressbooks!** You want to share your contacts with your friends or coworkers? No problem!\n* 🙈 **We’re not reinventing the wheel!** Based on the great and open SabreDAV library.",
+-    "homepage": "https://github.com/nextcloud/contacts#readme",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "deck": {
+-    "sha256": "1q21vpq9fv6p9harn96fq7cn68qixw3d08s9yf25mnxzpynrwv50",
+-    "url": "https://github.com/nextcloud-releases/deck/releases/download/v1.7.3/deck-v1.7.3.tar.gz",
+-    "version": "1.7.3",
+-    "description": "Deck is a kanban style organization tool aimed at personal planning and project organization for teams integrated with Nextcloud.\n\n\n- 📥 Add your tasks to cards and put them in order\n- 📄 Write down additional notes in Markdown\n- 🔖 Assign labels for even better organization\n- 👥 Share with your team, friends or family\n- 📎 Attach files and embed them in your Markdown description\n- 💬 Discuss with your team using comments\n- ⚡ Keep track of changes in the activity stream\n- 🚀 Get your project organized",
+-    "homepage": "https://github.com/nextcloud/deck",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "files_markdown": {
+-    "sha256": "1dhl83vxk6aznakmvbcx52gl8slhy6jz1vqwiv8nwfjh75aczzxy",
+-    "url": "https://github.com/icewind1991/files_markdown/releases/download/v2.3.6/files_markdown.tar.gz",
+-    "version": "2.3.6",
+-    "description": "Markdown Editor extends the Nextcloud text editor with a live preview for markdown files.\n\nA full list of features can be found [in the README](https://github.com/icewind1991/files_markdown)",
+-    "homepage": "https://github.com/icewind1991/files_markdown",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "files_texteditor": {
+-    "sha256": "0rmk14iw34pd81snp3lm01k07wm5j2nh9spcd4j0m43l20b7kxss",
+-    "url": "https://github.com/nextcloud-releases/files_texteditor/releases/download/v2.15.0/files_texteditor.tar.gz",
+-    "version": "2.15.0",
+-    "description": "This application enables Nextcloud users to open, save and edit text files in the web browser. If enabled, an entry called \"Text file\" in the \"New\" button menu at the top of the web browser appears. When clicked, a new text file opens in the browser and the file can be saved into the current Nextcloud directory. Further, when a text file is clicked in the web browser, it will be opened and editable. If the privileges allow, a user can also edit shared files and save these changes back into the web browser.\nMore information is available in the text editor documentation.",
+-    "homepage": "https://github.com/nextcloud/files_texteditor",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "forms": {
+-    "sha256": "1payxppd2j0n67kcswb3dkk2a467fahwakxs7wqsfqgqgr9mcbl4",
+-    "url": "https://github.com/nextcloud/forms/releases/download/v2.5.2/forms.tar.gz",
+-    "version": "2.5.2",
+-    "description": "**Simple surveys and questionnaires, self-hosted!**\n\n- **📝 Simple design:** No mass of options, only the essentials. Works well on mobile of course.\n- **📊 View & export results:** Results are visualized and can also be exported as CSV in the same format used by Google Forms.\n- **🔒 Data under your control!** Unlike in Google Forms, Typeform, Doodle and others, the survey info and responses are kept private on your instance.\n- **🧑‍💻 Connect to your software:** Easily integrate Forms into your service with our full-fledged [REST-API](https://github.com/nextcloud/forms/blob/main/docs/API.md).\n- **🙋 Get involved!** We have lots of stuff planned like more question types, collaboration on forms, [and much more](https://github.com/nextcloud/forms/milestones)!",
+-    "homepage": "https://github.com/nextcloud/forms",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "groupfolders": {
+-    "sha256": "09lz63n9i040lndzmpm6rdlpviaa8m9skpjw98m18miamdmqbf0d",
+-    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v12.0.3/groupfolders-v12.0.3.tar.gz",
+-    "version": "12.0.3",
+-    "description": "Admin configured folders shared with everyone in a group.\n\nFolders can be configured from *Group folders* in the admin settings.\n\nAfter a folder is created, the admin can give access to the folder to one or more groups, control their write/sharing permissions and assign a quota for the folder.\n\nNote: Encrypting the contents of group folders is currently not supported.",
+-    "homepage": "https://github.com/nextcloud/groupfolders",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "impersonate": {
+-    "sha256": "1kjibw5rigij51j6vjmx7ykrk61lg98syp7kkr0fzgwzvxrdniah",
+-    "url": "https://github.com/nextcloud-releases/impersonate/releases/download/v1.11.1/impersonate-v1.11.1.tar.gz",
+-    "version": "1.11.1",
+-    "description": "By installing the impersonate app of your Nextcloud you enable administrators to impersonate other users on the Nextcloud server. This is especially useful for debugging issues reported by users.\n\nTo impersonate a user an administrator has to simply follow the following four steps:\n\n1. Login as administrator to Nextcloud.\n2. Open users administration interface.\n3. Select the impersonate button on the affected user.\n4. Confirm the impersonation.\n\nThe administrator is then logged-in as the user, to switch back to the regular user account they simply have to press the logout button.\n\n**Note:**\n\n- This app is not compatible with instances that have encryption enabled.\n- While impersonate actions are logged note that actions performed impersonated will be logged as the impersonated user.\n- Impersonating a user is only possible after their first login.",
+-    "homepage": "https://github.com/nextcloud/impersonate",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "keeweb": {
+-    "sha256": "19wzp588p3a87bi7ajn2r8jmsjjzzc1g8bkpwkidv66gi87gv9sr",
+-    "url": "https://github.com/jhass/nextcloud-keeweb/releases/download/v0.6.12/keeweb-0.6.12.tar.gz",
+-    "version": "0.6.12",
+-    "description": "Open Keepass stores inside Nextcloud with Keeweb just by clicking on an *.kdbx file in your Nextcloud.",
+-    "homepage": "https://github.com/jhass/nextcloud-keeweb",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "mail": {
+-    "sha256": "1a697wf2lq596dk04acd6qpmx9immh6v8npj0kf43m31kc3hm0rs",
+-    "url": "https://github.com/nextcloud-releases/mail/releases/download/v1.15.3/mail-v1.15.3.tar.gz",
+-    "version": "1.15.3",
+-    "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!",
+-    "homepage": "https://github.com/nextcloud/mail#readme",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "news": {
+-    "sha256": "1zyn6rs24f5dsb4z65dzx2mdkw8gy8n3adk9dgyyd4cjjhhixhsm",
+-    "url": "https://github.com/nextcloud/news/releases/download/21.2.0-beta3/news.tar.gz",
+-    "version": "21.2.0-beta3",
+-    "description": "📰 A RSS/Atom Feed reader App for Nextcloud\n\n- 📲 Synchronize your feeds with multiple mobile or desktop [clients](https://nextcloud.github.io/news/clients/)\n- 🔄 Automatic updates of your news feeds\n- 🆓 Free and open source under AGPLv3, no ads or premium functions\n\n**System Cron is currently required for this app to work**\n\nRequirements can be found [here](https://nextcloud.github.io/news/install/#dependencies)\n\nThe Changelog is available [here](https://github.com/nextcloud/news/blob/master/CHANGELOG.md)\n\nCreate a [bug report](https://github.com/nextcloud/news/issues/new/choose)\n\nCreate a [feature request](https://github.com/nextcloud/news/discussions/new)\n\nReport a [feed issue](https://github.com/nextcloud/news/discussions/new)",
+-    "homepage": "https://github.com/nextcloud/news",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "notes": {
+-    "sha256": "0b88xsznfi31la7iyj4b7j1qlb8wvrmq49z9dgdrwja3r81mxnsr",
+-    "url": "https://github.com/nextcloud/notes/releases/download/v4.5.1/notes.tar.gz",
+-    "version": "4.5.1",
+-    "description": "The Notes app is a distraction free notes taking app for [Nextcloud](https://www.nextcloud.com/). It provides categories for better organization and supports formatting using [Markdown](https://en.wikipedia.org/wiki/Markdown) syntax. Notes are saved as files in your Nextcloud, so you can view and edit them with every Nextcloud client. Furthermore, a separate [REST API](https://github.com/nextcloud/notes/blob/master/docs/api/README.md) allows for an easy integration into third-party apps (currently, there are notes apps for [Android](https://github.com/nextcloud/notes-android), [iOS](https://github.com/nextcloud/notes-ios) and the [console](https://git.danielmoch.com/nncli/about) which allow convenient access to your Nextcloud notes). Further features include marking notes as favorites.",
+-    "homepage": "https://github.com/nextcloud/notes",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "notify_push": {
+-    "sha256": "1fz6wi5nb4c2w33vp9ry2mk4lmv7aa3axyfxzldf5w4glfzaymzw",
+-    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.2/notify_push-v0.6.2.tar.gz",
+-    "version": "0.6.2",
+-    "description": "Push update support for desktop app.\n\nOnce the app is installed, the push binary needs to be setup. You can either use the setup wizard with `occ notify_push:setup` or see the [README](http://github.com/nextcloud/notify_push) for detailed setup instructions",
+-    "homepage": "",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "onlyoffice": {
+-    "sha256": "0hscbm7jcnxyg7ib0g16b0sw8nz7rl6qzx90qmki5knhzrf6hf1j",
+-    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v7.7.0/onlyoffice.tar.gz",
+-    "version": "7.7.0",
+-    "description": "ONLYOFFICE connector allows you to view, edit and collaborate on text documents, spreadsheets and presentations within Nextcloud using ONLYOFFICE Docs. This will create a new Edit in ONLYOFFICE action within the document library for Office documents. This allows multiple users to co-author documents in real time from the familiar web interface and save the changes back to your file storage.",
+-    "homepage": "https://www.onlyoffice.com",
+-    "licenses": [
+-      "apache"
+-    ]
+-  },
+-  "polls": {
+-    "sha256": "0qdm0hnljkv0df1s929awyjj1gsp3d6xv9llr52cxv66kkfx086y",
+-    "url": "https://github.com/nextcloud/polls/releases/download/v3.8.4/polls.tar.gz",
+-    "version": "3.8.4",
+-    "description": "A polls app, similar to Doodle/Dudle with the possibility to restrict access (members, certain groups/users, hidden and public).",
+-    "homepage": "https://github.com/nextcloud/polls",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "previewgenerator": {
+-    "sha256": "0vwlx3z80i12f9hm0qrm014a0wybjk2j5is7vyn9wcizhr6mpzjv",
+-    "url": "https://github.com/nextcloud-releases/previewgenerator/releases/download/v5.2.2/previewgenerator-v5.2.2.tar.gz",
+-    "version": "5.2.2",
+-    "description": "The Preview Generator app allows admins to pre-generate previews. The app listens to edit events and stores this information. Once a cron job is triggered it will generate start preview generation. This means that you can better utilize your system by pre-generating previews when your system is normally idle and thus putting less load on your machine when the requests are actually served.\n\nThe app does not replace on demand preview generation so if a preview is requested before it is pre-generated it will still be shown.\nThe first time you install this app, before using a cron job, you properly want to generate all previews via:\n**./occ preview:generate-all -vvv**\n\n**Important**: To enable pre-generation of previews you must add **php /var/www/nextcloud/occ preview:pre-generate** to a system cron job that runs at times of your choosing.",
+-    "homepage": "https://github.com/nextcloud/previewgenerator",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "registration": {
+-    "sha256": "0m45limwsk8a86fqjxj2w1753hd2vc5icpv0wcbwrlr0mxxdc46f",
+-    "url": "https://github.com/nextcloud-releases/registration/releases/download/v1.5.0/registration-v1.5.0.tar.gz",
+-    "version": "1.5.0",
+-    "description": "User registration\n\nThis app allows users to register a new account.\n\n# Features\n\n- Add users to a given group\n- Allow-list with email domains (including wildcard) to register with\n- Administrator will be notified via email for new user creation or require approval\n- Supports Nextcloud's Client Login Flow v1 and v2 - allowing registration in the mobile Apps and Desktop clients\n\n# Web form registration flow\n\n1. User enters their email address\n2. Verification link is sent to the email address\n3. User clicks on the verification link\n4. User is lead to a form where they can choose their username and password\n5. New account is created and is logged in automatically",
+-    "homepage": "https://github.com/nextcloud/registration",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "spreed": {
+-    "sha256": "1r2n312kxx6ymlwrvqsj230x4zsg6im4xrss04zagiflvfljr5da",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v14.0.10/spreed-v14.0.10.tar.gz",
+-    "version": "14.0.10",
+-    "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat integration!** Nextcloud Talk comes with a simple text chat. Allowing you to share files from your Nextcloud and mentioning other participants.\n* 👥 **Private, group, public and password protected calls!** Just invite somebody, a whole group or send a public link to invite to a call.\n* 💻 **Screen sharing!** Share your screen with participants of your call. You just need to use Firefox version 66 (or newer), latest Edge or Chrome 72 (or newer, also possible using Chrome 49 with this [Chrome extension](https://chrome.google.com/webstore/detail/screensharing-for-nextclo/kepnpjhambipllfmgmbapncekcmabkol)).\n* 🚀 **Integration with other Nextcloud apps** like Files, Contacts and Deck. More to come.\n\nAnd in the works for the [coming versions](https://github.com/nextcloud/spreed/milestones/):\n* ✋ [Federated calls](https://github.com/nextcloud/spreed/issues/21), to call people on other Nextclouds",
+-    "homepage": "https://github.com/nextcloud/spreed",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "tasks": {
+-    "sha256": "0jm13d6nm7cfsw27yfiq1il9xjlh0qrq8xby2yz9dmggn7lk1dx5",
+-    "url": "https://github.com/nextcloud/tasks/releases/download/v0.14.5/tasks.tar.gz",
+-    "version": "0.14.5",
+-    "description": "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar.",
+-    "homepage": "https://github.com/nextcloud/tasks/",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "twofactor_nextcloud_notification": {
+-    "sha256": "1zdx7khsa22k6g9zhcxrgr1mykl16064z0scr5jbgq5ms3hh2q9w",
+-    "url": "https://github.com/nextcloud-releases/twofactor_nextcloud_notification/releases/download/v3.4.0/twofactor_nextcloud_notification-v3.4.0.tar.gz",
+-    "version": "3.4.0",
+-    "description": "Allows using any of your logged in devices as second factor",
+-    "homepage": "https://github.com/nextcloud/twofactor_nextcloud_notification",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "twofactor_totp": {
+-    "sha256": "189cwq78dqanqxhsl69dahdkh230zhz2r285lvf0b7pg0sxcs0yc",
+-    "url": "https://github.com/nextcloud-releases/twofactor_totp/releases/download/v6.4.1/twofactor_totp-v6.4.1.tar.gz",
+-    "version": "6.4.1",
+-    "description": "A Two-Factor-Auth Provider for TOTP (RFC 6238)",
+-    "homepage": "https://github.com/nextcloud/twofactor_totp#readme",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "twofactor_webauthn": {
+-    "sha256": "10f6dm9cxljicmfk9l4ncg6r7c1jy1pvm0b5kvz35q9jgniq0hcs",
+-    "url": "https://github.com/nextcloud-releases/twofactor_webauthn/releases/download/v0.3.3/twofactor_webauthn-v0.3.3.tar.gz",
+-    "version": "0.3.3",
+-    "description": "A two-factor provider for WebAuthn devices",
+-    "homepage": "https://github.com/nextcloud/twofactor_webauthn#readme",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  },
+-  "unsplash": {
+-    "sha256": "1xlqpzry2qq0msrq8alg0mywlhjh09m3z5glh4rgwmh3p5b0777c",
+-    "url": "https://github.com/nextcloud/unsplash/releases/download/v2.0.1/unsplash.tar.gz",
+-    "version": "2.0.1",
+-    "description": "Show a new random featured nature photo in your nextcloud. Now with choosable motives!",
+-    "homepage": "https://github.com/nextcloud/unsplash/",
+-    "licenses": [
+-      "agpl"
+-    ]
+-  }
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93290034e458..f8e53aa3e23b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10260,9 +10260,7 @@ with pkgs;
+   inherit (callPackage ../servers/nextcloud {})
+     nextcloud24 nextcloud25 nextcloud26;
+ 
+-  nextcloud24Packages = ( callPackage ../servers/nextcloud/packages {
+-    apps = lib.importJSON ../servers/nextcloud/packages/24.json;
+-  });
++  nextcloud24Packages = throw "Nextcloud24 is EOL!";
+   nextcloud25Packages = ( callPackage ../servers/nextcloud/packages {
+     apps = lib.importJSON ../servers/nextcloud/packages/25.json;
+   });
