@@ -1,44 +1,211 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k6: 0.42.0 -> 0.43.1
-Date: Thu, 20 Apr 2023 18:13:45 +0000
-Message-ID: <227308.patch.8093c0935e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <227308@nixpkgs.nixlore.dev>
-References: <227308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plasma5Packages: relax platforms
+Date: Thu, 20 Apr 2023 18:16:52 +0000
+Message-ID: <227274.c1516754594@nixpkgs.nixlore.dev>
+In-Reply-To: <227274@nixpkgs.nixlore.dev>
+References: <227274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227308/commits/8093c0935e9f3398a75188dda46f19a571babe2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227274#issuecomment-1516754594
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/k6/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 227274` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/k6/default.nix b/pkgs/development/tools/k6/default.nix
-index 82255b249ec7..f73d1dfdcaf4 100644
---- a/pkgs/development/tools/k6/default.nix
-+++ b/pkgs/development/tools/k6/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "k6";
--  version = "0.42.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DlB1oTE5RkxSyNupZ2U+dmr7qNPq8xJU3R0pAjm5EFQ=";
-+    sha256 = "sha256-JiXVDdCbXCsOSgYXIjJwXcgsbFPPoF/bY4nftaSgtdM=";
-   };
- 
-   subPackages = [ "./" ];
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  2 packages failed to build:
+
+- drawpile
+- qelectrotech
+
+  188 packages built:
+
+- dfilemanager
+- drawpile-server-headless
+- kbibtex
+- kdbg
+- krename
+- kronometer
+- krusader
+- ktextaddons
+- ktimetracker
+- kwalletcli
+- libsForQt5.attica
+- libsForQt5.attica.dev
+- libsForQt5.breeze-icons
+- libsForQt5.frameworkintegration
+- libsForQt5.frameworkintegration.bin
+- libsForQt5.frameworkintegration.dev
+- libsForQt5.kactivities
+- libsForQt5.kactivities.bin
+- libsForQt5.kactivities.dev
+- libsForQt5.kapidox
+- libsForQt5.karchive
+- libsForQt5.karchive.dev
+- libsForQt5.kauth
+- libsForQt5.kauth.dev
+- libsForQt5.kbookmarks
+- libsForQt5.kbookmarks.dev
+- libsForQt5.kcalendarcore
+- libsForQt5.kcalendarcore.dev
+- libsForQt5.kcmutils
+- libsForQt5.kcmutils.bin
+- libsForQt5.kcmutils.dev
+- libsForQt5.kcodecs
+- libsForQt5.kcodecs.dev
+- libsForQt5.kcompletion
+- libsForQt5.kcompletion.dev
+- libsForQt5.kconfig
+- libsForQt5.kconfig.bin
+- libsForQt5.kconfig.dev
+- libsForQt5.kconfigwidgets
+- libsForQt5.kconfigwidgets.dev
+- libsForQt5.kcontacts
+- libsForQt5.kcontacts.dev
+- libsForQt5.kcoreaddons
+- libsForQt5.kcoreaddons.bin
+- libsForQt5.kcoreaddons.dev
+- libsForQt5.kcrash
+- libsForQt5.kcrash.dev
+- libsForQt5.kdav
+- libsForQt5.kdav.dev
+- libsForQt5.kdbusaddons
+- libsForQt5.kdbusaddons.bin
+- libsForQt5.kdbusaddons.dev
+- libsForQt5.kdeclarative
+- libsForQt5.kdeclarative.bin
+- libsForQt5.kdeclarative.dev
+- libsForQt5.kdesignerplugin
+- libsForQt5.kdesignerplugin.bin
+- libsForQt5.kdesignerplugin.dev
+- libsForQt5.kdnssd
+- libsForQt5.kdnssd.dev
+- libsForQt5.kdoctools
+- libsForQt5.kdoctools.dev
+- libsForQt5.kemoticons
+- libsForQt5.kemoticons.bin
+- libsForQt5.kemoticons.dev
+- libsForQt5.kfilemetadata
+- libsForQt5.kfilemetadata.bin
+- libsForQt5.kfilemetadata.dev
+- libsForQt5.kglobalaccel
+- libsForQt5.kglobalaccel.dev
+- libsForQt5.kguiaddons
+- libsForQt5.kguiaddons.dev
+- libsForQt5.kholidays
+- libsForQt5.kholidays.dev
+- libsForQt5.khtml
+- libsForQt5.khtml.bin
+- libsForQt5.khtml.dev
+- libsForQt5.ki18n
+- libsForQt5.ki18n.bin
+- libsForQt5.ki18n.dev
+- libsForQt5.kiconthemes
+- libsForQt5.kiconthemes.bin
+- libsForQt5.kiconthemes.dev
+- libsForQt5.kidletime
+- libsForQt5.kidletime.bin
+- libsForQt5.kidletime.dev
+- libsForQt5.kimageformats
+- libsForQt5.kinit
+- libsForQt5.kinit.dev
+- libsForQt5.kio
+- libsForQt5.kio.dev
+- libsForQt5.kirigami-addons
+- libsForQt5.kirigami2
+- libsForQt5.kirigami2.dev
+- libsForQt5.kitemmodels
+- libsForQt5.kitemmodels.dev
+- libsForQt5.kitemviews
+- libsForQt5.kitemviews.dev
+- libsForQt5.kjobwidgets
+- libsForQt5.kjobwidgets.bin
+- libsForQt5.kjobwidgets.dev
+- libsForQt5.kjs
+- libsForQt5.kjs.bin
+- libsForQt5.kjs.dev
+- libsForQt5.kjsembed
+- libsForQt5.kjsembed.bin
+- libsForQt5.kjsembed.dev
+- libsForQt5.kmediaplayer
+- libsForQt5.kmediaplayer.bin
+- libsForQt5.kmediaplayer.dev
+- libsForQt5.knewstuff
+- libsForQt5.knewstuff.bin
+- libsForQt5.knewstuff.dev
+- libsForQt5.knotifications
+- libsForQt5.knotifications.bin
+- libsForQt5.knotifications.dev
+- libsForQt5.knotifyconfig
+- libsForQt5.knotifyconfig.dev
+- libsForQt5.kpackage
+- libsForQt5.kpackage.bin
+- libsForQt5.kpackage.dev
+- libsForQt5.kparts
+- libsForQt5.kparts.bin
+- libsForQt5.kparts.dev
+- libsForQt5.kpeople
+- libsForQt5.kpeople.bin
+- libsForQt5.kpeople.dev
+- libsForQt5.kpeoplevcard
+- libsForQt5.kplotting
+- libsForQt5.kplotting.dev
+- libsForQt5.kpty
+- libsForQt5.kpty.dev
+- libsForQt5.kquickcharts
+- libsForQt5.kquickcharts.dev
+- libsForQt5.kross
+- libsForQt5.kross.bin
+- libsForQt5.kross.dev
+- libsForQt5.kservice
+- libsForQt5.kservice.bin
+- libsForQt5.kservice.dev
+- libsForQt5.ktexteditor
+- libsForQt5.ktexteditor.bin
+- libsForQt5.ktexteditor.dev
+- libsForQt5.ktextwidgets
+- libsForQt5.ktextwidgets.bin
+- libsForQt5.ktextwidgets.dev
+- libsForQt5.kunitconversion
+- libsForQt5.kunitconversion.dev
+- libsForQt5.kwallet
+- libsForQt5.kwallet.bin
+- libsForQt5.kwallet.dev
+- libsForQt5.kweathercore
+- libsForQt5.kwidgetsaddons
+- libsForQt5.kwidgetsaddons.dev
+- libsForQt5.kwindowsystem
+- libsForQt5.kwindowsystem.dev
+- libsForQt5.kxmlgui
+- libsForQt5.kxmlgui.bin
+- libsForQt5.kxmlgui.dev
+- libsForQt5.kxmlrpcclient
+- libsForQt5.kxmlrpcclient.dev
+- libsForQt5.oxygen-icons5
+- libsForQt5.phonon
+- libsForQt5.phonon.dev
+- libsForQt5.prison
+- libsForQt5.prison.dev
+- libsForQt5.qqc2-desktop-style
+- libsForQt5.qqc2-desktop-style.bin
+- libsForQt5.qqc2-desktop-style.dev
+- libsForQt5.solid
+- libsForQt5.solid.bin
+- libsForQt5.solid.dev
+- libsForQt5.sonnet
+- libsForQt5.sonnet.bin
+- libsForQt5.sonnet.dev
+- libsForQt5.syndication
+- libsForQt5.syndication.bin
+- libsForQt5.syndication.dev
+- libsForQt5.syntax-highlighting
+- libsForQt5.syntax-highlighting.bin
+- libsForQt5.syntax-highlighting.dev
+- libsForQt5.threadweaver
+- libsForQt5.threadweaver.dev
+- photoqt
+- qt6Packages.kcoreaddons
+- qt6Packages.kcoreaddons.bin
+- qt6Packages.kcoreaddons.dev
+- rsibreak
