@@ -1,41 +1,58 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authenticator: 4.2.0 -> 4.3.0
-Date: Thu, 20 Apr 2023 23:29:43 +0000
-Message-ID: <227362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authenticator: 4.2.0 -> 4.3.0
+Date: Thu, 20 Apr 2023 23:29:44 +0000
+Message-ID: <227362.patch.f1a55a6c3f9d@nixpkgs.nixlore.dev>
+In-Reply-To: <227362@nixpkgs.nixlore.dev>
+References: <227362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227362/commits/f1a55a6c3f9d301c6a0142527422c05f624acb42
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/Authenticator/-/compare/4.2.0...4.3.0?from_project_id=4706&straight=false
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227362
-base-commit: f54628f4cf851d2cfe3420778f510a86112f1698
+ pkgs/applications/misc/authenticator/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
+index 5f6d1c419567..34f75268cf42 100644
+--- a/pkgs/applications/misc/authenticator/default.nix
++++ b/pkgs/applications/misc/authenticator/default.nix
+@@ -22,20 +22,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "authenticator";
+-  version = "4.2.0";
++  version = "4.3.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Authenticator";
+     rev = version;
+-    hash = "sha256-Nv4QE6gyh42Na/stAgTIapV8GQuUHCdL6IEO//J8dV8=";
++    hash = "sha256-WR5gXGry4wti2M4D/IQvwI7OSak1p+O+XAhr01hdv2Q=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-IS9jdr19VvgX6M1OqM6rjE8veujZcwBuOTuDm5mDXso=";
++    hash = "sha256-ZVDKTJojblVCbbdtnqcL+UVW1vkmu99AXCbgyCGNHCM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -67,11 +67,6 @@ stdenv.mkDerivation rec {
+     zbar
+   ];
+ 
+-  # https://gitlab.gnome.org/World/Authenticator/-/issues/362
+-  preBuild = ''
+-    export BINDGEN_EXTRA_CLANG_ARGS="$BINDGEN_EXTRA_CLANG_ARGS -DPW_ENABLE_DEPRECATED"
+-  '';
+-
+   meta = {
+     description = "Two-factor authentication code generator for GNOME";
+     homepage = "https://gitlab.gnome.org/World/Authenticator";
