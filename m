@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: 0.6.0 -> 0.7.0
-Date: Thu, 20 Apr 2023 15:50:23 +0000
-Message-ID: <226520.merged.1682005823@nixpkgs.nixlore.dev>
-In-Reply-To: <226520@nixpkgs.nixlore.dev>
-References: <226520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: allow overriding source with hadrian
+Date: Thu, 20 Apr 2023 17:01:24 +0000
+Message-ID: <226200.c1516662966@nixpkgs.nixlore.dev>
+In-Reply-To: <226200@nixpkgs.nixlore.dev>
+References: <226200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226520
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226200#issuecomment-1516662966
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15064e8130d67dc47e195ad0ca69f574234c45ce.
+@sternenseemann Do you want to merge as-is or should I rework this to use `finalAttrs`?
