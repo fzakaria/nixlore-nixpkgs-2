@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.28.2 -> 0.28.3
-Date: Thu, 20 Apr 2023 12:18:58 +0000
-Message-ID: <227174.merged.1681993138@nixpkgs.nixlore.dev>
-In-Reply-To: <227174@nixpkgs.nixlore.dev>
-References: <227174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.4.0 -> 23.4.6
+Date: Thu, 20 Apr 2023 12:19:01 +0000
+Message-ID: <227237.c1516230212@nixpkgs.nixlore.dev>
+In-Reply-To: <227237@nixpkgs.nixlore.dev>
+References: <227237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227174
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227237#issuecomment-1516230212
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf742a8b4daec0c67688601c51a108700cf0b061.
+> For this update that would mean "qownnotes: 23.4.0 -> 23.4.6"
+
+Ah, thank you! Should I close this PR and open a new one?
