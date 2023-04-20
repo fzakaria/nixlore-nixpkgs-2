@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ankit-gautam23" <ankit-gautam23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.3846 -> 0.20.3920
-Date: Thu, 20 Apr 2023 19:03:32 +0000
-Message-ID: <226664.c1516808338@nixpkgs.nixlore.dev>
-In-Reply-To: <226664@nixpkgs.nixlore.dev>
-References: <226664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.36.2 -> 1.36.3
+Date: Thu, 20 Apr 2023 19:07:40 +0000
+Message-ID: <226819.r1394604627@nixpkgs.nixlore.dev>
+In-Reply-To: <226819@nixpkgs.nixlore.dev>
+References: <226819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226664#issuecomment-1516808338
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226819#pullrequestreview-1394604627
+X-GitHub-Login: ankit-gautam23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 226664` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- jackett
+Reviewed-by: ankit-gautam23 <ankit-gautam23@users.noreply.github.com>
