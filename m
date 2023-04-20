@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eos-installer: 4.0.3 -> 5.0.2
-Date: Thu, 20 Apr 2023 13:24:26 +0000
-Message-ID: <227072.merged.1681997066@nixpkgs.nixlore.dev>
-In-Reply-To: <227072@nixpkgs.nixlore.dev>
-References: <227072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.29.0 -> 0.30.0
+Date: Thu, 20 Apr 2023 13:24:27 +0000
+Message-ID: <227250.c1516325656@nixpkgs.nixlore.dev>
+In-Reply-To: <227250@nixpkgs.nixlore.dev>
+References: <227250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227072
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227250#issuecomment-1516325656
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98b6f726100db2a979c91a3bbce0568ce832f42d.
+The diff looks good.
+Why not use the PR template?
