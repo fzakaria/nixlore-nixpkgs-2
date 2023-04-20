@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: patch to fix xkb layout crash
-Date: Thu, 20 Apr 2023 09:50:25 +0000
-Message-ID: <227077.merged.1681984225@nixpkgs.nixlore.dev>
-In-Reply-To: <227077@nixpkgs.nixlore.dev>
-References: <227077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtklock-*-module: init at 2.0.{0,1}
+Date: Thu, 20 Apr 2023 09:50:52 +0000
+Message-ID: <227087.r1393629035@nixpkgs.nixlore.dev>
+In-Reply-To: <227087@nixpkgs.nixlore.dev>
+References: <227087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227077
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227087#pullrequestreview-1393629035
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e1a6dc890731df8eb3dc6e7000ba296b24b174f.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
