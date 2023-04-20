@@ -1,45 +1,36 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "Philip Wilk" <wiryfuture@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.pnpm: 8.2.0 -> 8.3.1
-Date: Thu, 20 Apr 2023 20:42:00 +0000
-Message-ID: <227335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.pnpm: 8.2.0 -> 8.3.1
+Date: Thu, 20 Apr 2023 20:42:01 +0000
+Message-ID: <227335.patch.1285659f2cdb@nixpkgs.nixlore.dev>
+In-Reply-To: <227335@nixpkgs.nixlore.dev>
+References: <227335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227335/commits/1285659f2cdbfb0776aab89997d61c17f058e5bf
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[8.2 -> 8.3](https://github.com/pnpm/pnpm/releases/tag/v8.3.0)
-- use hard links instead of symlinks for node executable on windows
-- Warn user when ``publishConfig.directory`` of an injected workspace dependency does not exist
-
-[8.3->8.3.1](https://github.com/pnpm/pnpm/releases/tag/v8.3.1)
-- patches node-fetch to fix an error on nodejs 20
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227335
-base-commit: dc6be426df9249d1d25f2b49ef118694aa78a8bd
+ pkgs/development/node-packages/node-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index f18d8cec849d..0f7e61dcb753 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -132176,10 +132176,10 @@ in
+   pnpm = nodeEnv.buildNodePackage {
+     name = "pnpm";
+     packageName = "pnpm";
+-    version = "8.2.0";
++    version = "8.3.1";
+     src = fetchurl {
+-      url = "https://registry.npmjs.org/pnpm/-/pnpm-8.2.0.tgz";
+-      sha512 = "f2/abl6GycxLgVZQtWA2zBJKMXcv2L86HGRwJ4qnS02gVzLgtFegC25qWKFtUunCY74GUwxq2A7yGAJEyOuCYg==";
++      url = "https://registry.npmjs.org/pnpm/-/pnpm-8.3.1.tgz";
++      sha512 = "sha512-0mT2ZAv08J3nz8xUdWhRW88GE89IWgPo/xZhb6acQXK2+aCikl7kT7Bg31ZcnJqOrwYXSed68xjLd/ZoSnBR8w==";
+     };
+     buildInputs = globalBuildInputs;
+     meta = {
