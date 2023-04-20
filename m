@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 5.7.2921.63 -> 6.0.2979.15
-Date: Thu, 20 Apr 2023 19:06:32 +0000
-Message-ID: <227317.c1516812048@nixpkgs.nixlore.dev>
-In-Reply-To: <227317@nixpkgs.nixlore.dev>
-References: <227317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtklock-*-module: init at 2.0.{0,1}
+Date: Thu, 20 Apr 2023 19:07:18 +0000
+Message-ID: <227087.c1516813008@nixpkgs.nixlore.dev>
+In-Reply-To: <227087@nixpkgs.nixlore.dev>
+References: <227087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227317#issuecomment-1516812048
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227087#issuecomment-1516813008
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/914
+Done.
