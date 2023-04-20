@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spacy: 3.5.1 -> 3.5.2
-Date: Thu, 20 Apr 2023 06:10:13 +0000
-Message-ID: <226409.closed.1681971013@nixpkgs.nixlore.dev>
-In-Reply-To: <226409@nixpkgs.nixlore.dev>
-References: <226409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6ct: init at 0.8
+Date: Thu, 20 Apr 2023 07:49:43 +0000
+Message-ID: <226294.c1515879109@nixpkgs.nixlore.dev>
+In-Reply-To: <226294@nixpkgs.nixlore.dev>
+References: <226294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226409
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226294#issuecomment-1515879109
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I already opened #220054 before. Would you be interested in co-maintaining?
