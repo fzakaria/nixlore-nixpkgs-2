@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_enchant:_2.3.3_=E2=86=92_2.3.4?=
-Date: Thu, 20 Apr 2023 01:30:40 +0000
-Message-ID: <226400.merged.1681954240@nixpkgs.nixlore.dev>
-In-Reply-To: <226400@nixpkgs.nixlore.dev>
-References: <226400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
+Date: Thu, 20 Apr 2023 02:05:30 +0000
+Message-ID: <226297.rc1172008217@nixpkgs.nixlore.dev>
+In-Reply-To: <226297.rc1171935982@nixpkgs.nixlore.dev>
+References: <226297@nixpkgs.nixlore.dev> <226297.rc1171935982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226400
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297#discussion_r1172008217
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1eb3fc35ab99bff812f84d46451dc63af348d8.
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -99,16 +100,16 @@ buildPythonApplication rec {
+>    CGO_ENABLED = 0;
+>    GOFLAGS = "-trimpath";
+>  
+> -  configurePhase = let
+> -    goModules = (buildGoModule {
+> +  go-modules =(buildGoModule {
+
+Fixed. I look forward to a formatting standard...
