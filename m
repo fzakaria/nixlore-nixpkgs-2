@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireplumber: start wireplumber after xdg-deskop-portal if enabled
-Date: Thu, 20 Apr 2023 13:25:32 +0000
-Message-ID: <227257.c1516327218@nixpkgs.nixlore.dev>
-In-Reply-To: <227257@nixpkgs.nixlore.dev>
-References: <227257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.29.0 -> 0.30.0
+Date: Thu, 20 Apr 2023 13:25:54 +0000
+Message-ID: <227250.c1516327747@nixpkgs.nixlore.dev>
+In-Reply-To: <227250@nixpkgs.nixlore.dev>
+References: <227250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227257#issuecomment-1516327218
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227250#issuecomment-1516327747
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change itself seems OK, but I don't really see why we should add another serialization point to the startup process just to avoid one racy log message.
+Result of `nixpkgs-review pr 227250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.ducc0
+- python310Packages.ducc0.dist
+- python311Packages.ducc0
+- python311Packages.ducc0.dist
