@@ -1,22 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated Catppuccin gtk theme version from v0.4.1 -> v0.5.0
-Date: Thu, 20 Apr 2023 12:13:45 +0000
-Message-ID: <226725.c1516223699@nixpkgs.nixlore.dev>
-In-Reply-To: <226725@nixpkgs.nixlore.dev>
-References: <226725@nixpkgs.nixlore.dev>
+Subject: Re: BROKEN PACKAGE: Bottles doesn't start at all after the last update
+Date: Thu, 20 Apr 2023 12:14:48 +0000
+Message-ID: <226766.c1516224929@nixpkgs.nixlore.dev>
+In-Reply-To: <226766@nixpkgs.nixlore.dev>
+References: <226766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226725#issuecomment-1516223699
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226766#issuecomment-1516224929
+X-GitHub-Login: saikatdas0790
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple version bump is not enough. Something changed in the build scripts that broke theme generation. Instead, we get the Colloid themes in the result directory instead.
+> About the Library tab, it seems that Bottles depends on `programs.dconf.enable` for it to work. Looking upstream, the cause seems to be [these lines](https://github.com/bottlesdevs/Bottles/blob/084a7987859fcc455f2675e6bdce8c499ac14b13/bottles/frontend/windows/main_window.py#L206-L211).
+> 
+> I'm not knowledgeable on how it should be fixed, though.
 
-```
-$ l result/share/themes/
-dr-xr-xr-x - root  1 Jan  1970  Colloid-Dark
-dr-xr-xr-x - root  1 Jan  1970  Colloid-Dark-hdpi
-dr-xr-xr-x - root  1 Jan  1970  Colloid-Dark-xhdpi
-```
+So, if I manually add `programs.dconf.enable = true` to my `configuration.nix`, will that fix it?
