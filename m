@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] desktopToDarwinBundle: Parsing & icon conversion fixes
-Date: Wed, 19 Apr 2023 13:31:06 +0000
-Message-ID: <223759.c1514740868@nixpkgs.nixlore.dev>
-In-Reply-To: <223759@nixpkgs.nixlore.dev>
-References: <223759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchpatch: always output in unified format
+Date: Thu, 20 Apr 2023 03:34:46 +0000
+Message-ID: <223966.c1515665355@nixpkgs.nixlore.dev>
+In-Reply-To: <223966@nixpkgs.nixlore.dev>
+References: <223966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223759#issuecomment-1514740868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223966#issuecomment-1515665355
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/darwin-maintainers
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2102
