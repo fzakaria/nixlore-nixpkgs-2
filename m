@@ -1,43 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.116.2 -> 0.116.3
-Date: Thu, 20 Apr 2023 12:21:16 +0000
-Message-ID: <227252.patch.4c74dfe77477@nixpkgs.nixlore.dev>
-In-Reply-To: <227252@nixpkgs.nixlore.dev>
-References: <227252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.4.0 -> 23.4.6
+Date: Thu, 20 Apr 2023 12:21:52 +0000
+Message-ID: <227237.c1516233602@nixpkgs.nixlore.dev>
+In-Reply-To: <227237@nixpkgs.nixlore.dev>
+References: <227237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227252/commits/4c74dfe77477deb2715d764d635f9801e620a80b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227237#issuecomment-1516233602
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.116.3
----
- pkgs/servers/home-automation/evcc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Ah, thank you! Should I close this PR and open a new one?
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index 9ba9a904a987..dcbf21fffe6f 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,16 +16,16 @@
- 
- buildGo120Module rec {
-   pname = "evcc";
--  version = "0.116.2";
-+  version = "0.116.3";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-SZwfXoIJRdkr0jQSizmXGOWZYteqa2IWrJNSTOQ3OQ8=";
-+    hash = "sha256-w4AExQmItvSbUSGBOnoyP4rGnEYsyFUU9Y+lF+0xGVc=";
-   };
- 
--  vendorHash = "sha256-V0etgtYoU5a6OexoHmy4rKv2J9qvNlT57utJp1Nxyas=";
-+  vendorHash = "sha256-lu6/tRf9o0n13lVsT9OBxc6Ytz3IVEE16vLZ+pZ4Czk=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
+No need, just reword the commit and force push to your branch :)
+Then rename the PR to the same since it only contains this change.
