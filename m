@@ -1,31 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kent: add missing information to the meta
-Date: Thu, 20 Apr 2023 07:09:43 +0000
-Message-ID: <227207.patch.23205d28d2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <227207@nixpkgs.nixlore.dev>
-References: <227207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: Relate import services to zfs-import.target instead of local-fs
+Date: Thu, 20 Apr 2023 07:13:00 +0000
+Message-ID: <227208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227207/commits/23205d28d2c0d134508ae0b6d79ba0f9a53835ab
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/kent/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Being wanted by and ordered before local-fs.target isn't strictly correct. And in systemd initrd, it's very incorrect because local-fs.target is for the initrd file system, not the real root file system.
 
-diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
-index 8f3e312b20c1..a41cdfc5dee4 100644
---- a/pkgs/applications/science/biology/kent/default.nix
-+++ b/pkgs/applications/science/biology/kent/default.nix
-@@ -80,6 +80,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "UCSC Genome Bioinformatics Group's suite of biological analysis tools, i.e. the kent utilities";
-+    homepage = "http://genome.ucsc.edu";
-+    changelog = "https://github.com/ucscGenomeBrowser/kent/releases/tag/v${version}_base";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ scalavision ];
-     platforms = platforms.linux;
+###### Description of changes
+
+This changes the import services to not be ordered before or wanted by local-fs.target.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227208
+base-commit: 3a91cdcf7c8d0f01d4b8a0e2ecf7084f0ed7e299
