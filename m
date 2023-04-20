@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pjsip: add tests and darwin compatiblity
-Date: Wed, 19 Apr 2023 23:08:12 +0000
-Message-ID: <224482.rc1171931581@nixpkgs.nixlore.dev>
-In-Reply-To: <224482.patch.072cd2ab7a15@nixpkgs.nixlore.dev>
-References: <224482@nixpkgs.nixlore.dev> <224482.patch.072cd2ab7a15@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2023 07:18:29 +0000
+Message-ID: <224482.rc1172178460@nixpkgs.nixlore.dev>
+In-Reply-To: <224482.rc1171931581@nixpkgs.nixlore.dev>
+References: <224482@nixpkgs.nixlore.dev> <224482.rc1171931581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482#discussion_r1171931581
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482#discussion_r1172178460
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      install_name_tool "''${change_args[@]}" "$executable"
 > +    done
 
-This should only be done on darwin.
+It is :+1: See line 73 `'' + lib.optionalString stdenv.isDarwin ''`
