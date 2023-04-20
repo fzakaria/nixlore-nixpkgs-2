@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-jsonapi: 1.15.4 -> 1.15.5
-Date: Thu, 20 Apr 2023 01:23:24 +0000
-Message-ID: <227074.merged.1681953804@nixpkgs.nixlore.dev>
-In-Reply-To: <227074@nixpkgs.nixlore.dev>
-References: <227074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.7.4 -> 5.7.5
+Date: Thu, 20 Apr 2023 01:24:16 +0000
+Message-ID: <227067.r1393077889@nixpkgs.nixlore.dev>
+In-Reply-To: <227067@nixpkgs.nixlore.dev>
+References: <227067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227067#pullrequestreview-1393077889
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3233d71c3f31aea169ee92268d3bf344213a2547.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
