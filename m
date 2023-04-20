@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord-vencord: init at 4.1.1
-Date: Thu, 20 Apr 2023 15:40:50 +0000
-Message-ID: <226343.c1516553576@nixpkgs.nixlore.dev>
-In-Reply-To: <226343@nixpkgs.nixlore.dev>
-References: <226343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: 0.6.0 -> 0.7.0
+Date: Thu, 20 Apr 2023 15:50:23 +0000
+Message-ID: <226520.merged.1682005823@nixpkgs.nixlore.dev>
+In-Reply-To: <226520@nixpkgs.nixlore.dev>
+References: <226520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226343#issuecomment-1516553576
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226520
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2107
+Merged into master as 15064e8130d67dc47e195ad0ca69f574234c45ce.
