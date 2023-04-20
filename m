@@ -1,32 +1,56 @@
-From: "maralorn" <mail@maralorn.de>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/72] haskellPackages.med-module: Temporarily disable examples to fix build
-Date: Thu, 20 Apr 2023 15:32:10 +0000
-Message-ID: <227288.patch.ddcad4495c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/72] haskellPackages.libfuse3: disable tests
+Date: Thu, 20 Apr 2023 15:32:11 +0000
+Message-ID: <227288.patch.46b2d38933fa@nixpkgs.nixlore.dev>
 In-Reply-To: <227288@nixpkgs.nixlore.dev>
 References: <227288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288/commits/ddcad4495c9ef24431b9082c598247d8a31df947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288/commits/46b2d38933fa947ac1867b494b173f3218f4b11c
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 ++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 3 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9e49b30fbc1c..069f06411859 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -180,7 +180,8 @@ self: super: builtins.intersectAttrs super {
-   audacity = enableCabalFlag "buildExamples" (overrideCabal (drv: {
-       executableHaskellDepends = [self.optparse-applicative self.soxlib];
-     }) super.audacity);
--  med-module = enableCabalFlag "buildExamples" super.med-module;
-+  # 2023-04-27: Deactivating examples for now because they cause a non-trivial build failure.
-+  # med-module = enableCabalFlag "buildExamples" super.med-module;
-   spreadsheet = enableCabalFlag "buildExamples" (overrideCabal (drv: {
-       executableHaskellDepends = [self.optparse-applicative self.shell-utility];
-     }) super.spreadsheet);
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4a2616ef9b1c..107dd6658406 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2629,4 +2629,6 @@ self: super: {
+   llvm-ffi = super.llvm-ffi.override {
+     LLVM = pkgs.llvmPackages_13.libllvm;
+   };
++
++  libfuse3 = dontCheck super.libfuse3;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 1f63ae066d72..91907d2f1f01 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3074,7 +3074,6 @@ broken-packages:
+   - lhslatex
+   - LibClang
+   - libexpect
+-  - libfuse3
+   - libGenI
+   - libhbb
+   - libinfluxdb
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index bd06868ac0e1..4af8d86ec84f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -180486,8 +180486,6 @@ self: {
+        benchmarkHaskellDepends = [ base bytestring criterion unix ];
+        description = "A Haskell binding for libfuse-3.x";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {inherit (pkgs) fuse3;};
+ 
+   "libgit" = callPackage
