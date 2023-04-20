@@ -1,42 +1,119 @@
-From: "badele" <badele@users.noreply.github.com>
+From: =?utf-8?q?Bruno_Adel=C3=A9?= <brunoadele@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/smokeping: fix smokeping symbolic links
-Date: Thu, 20 Apr 2023 06:32:27 +0000
-Message-ID: <227203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/smokeping: Format smokeping source code
+Date: Thu, 20 Apr 2023 06:32:28 +0000
+Message-ID: <227203.patch.7af8ace239b1@nixpkgs.nixlore.dev>
+In-Reply-To: <227203@nixpkgs.nixlore.dev>
+References: <227203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227203/commits/7af8ace239b12d21a3f1aef32b87f1fd79c00c36
 X-GitHub-Login: badele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When we reloading the smokeping systemd service, we receive the error message "ln: failed to create symbolic link '/var/lib/smokeping/css/css': Read-only file system", because the preStart section can't recreate symbolic links"
-
-We remove the symbolic links before recreate them
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227203
-base-commit: f04dbdd29e954e51e98d2a0896c13180f5247143
+ .../modules/services/networking/smokeping.nix | 69 ++++++++++---------
+ 1 file changed, 35 insertions(+), 34 deletions(-)
+
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 19ab3f1aa48c..e0821e38c079 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -8,36 +8,36 @@ let
+   smokepingPidDir = "/run";
+   configFile =
+     if cfg.config == null
+-      then
+-        ''
+-          *** General ***
+-          cgiurl   = ${cfg.cgiUrl}
+-          contact = ${cfg.ownerEmail}
+-          datadir  = ${smokepingHome}/data
+-          imgcache = ${smokepingHome}/cache
+-          imgurl   = ${cfg.imgUrl}
+-          linkstyle = ${cfg.linkStyle}
+-          ${lib.optionalString (cfg.mailHost != "") "mailhost = ${cfg.mailHost}"}
+-          owner = ${cfg.owner}
+-          pagedir = ${smokepingHome}/cache
+-          piddir  = ${smokepingPidDir}
+-          ${lib.optionalString (cfg.sendmail != null) "sendmail = ${cfg.sendmail}"}
+-          smokemail = ${cfg.smokeMailTemplate}
+-          *** Presentation ***
+-          template = ${cfg.presentationTemplate}
+-          ${cfg.presentationConfig}
+-          *** Alerts ***
+-          ${cfg.alertConfig}
+-          *** Database ***
+-          ${cfg.databaseConfig}
+-          *** Probes ***
+-          ${cfg.probeConfig}
+-          *** Targets ***
+-          ${cfg.targetConfig}
+-          ${cfg.extraConfig}
+-        ''
+-      else
+-        cfg.config;
++    then
++      ''
++        *** General ***
++        cgiurl   = ${cfg.cgiUrl}
++        contact = ${cfg.ownerEmail}
++        datadir  = ${smokepingHome}/data
++        imgcache = ${smokepingHome}/cache
++        imgurl   = ${cfg.imgUrl}
++        linkstyle = ${cfg.linkStyle}
++        ${lib.optionalString (cfg.mailHost != "") "mailhost = ${cfg.mailHost}"}
++        owner = ${cfg.owner}
++        pagedir = ${smokepingHome}/cache
++        piddir  = ${smokepingPidDir}
++        ${lib.optionalString (cfg.sendmail != null) "sendmail = ${cfg.sendmail}"}
++        smokemail = ${cfg.smokeMailTemplate}
++        *** Presentation ***
++        template = ${cfg.presentationTemplate}
++        ${cfg.presentationConfig}
++        *** Alerts ***
++        ${cfg.alertConfig}
++        *** Database ***
++        ${cfg.databaseConfig}
++        *** Probes ***
++        ${cfg.probeConfig}
++        *** Targets ***
++        ${cfg.targetConfig}
++        ${cfg.extraConfig}
++      ''
++    else
++      cfg.config;
+ 
+   configPath = pkgs.writeText "smokeping.conf" configFile;
+   cgiHome = pkgs.writeScript "smokeping.fcgi" ''
+@@ -141,7 +141,7 @@ in
+         '';
+       };
+       linkStyle = mkOption {
+-        type = types.enum ["original" "absolute" "relative"];
++        type = types.enum [ "original" "absolute" "relative" ];
+         default = "relative";
+         example = "absolute";
+         description = lib.mdDoc "DNS name for the urls generated in the cgi.";
+@@ -301,7 +301,8 @@ in
+     ];
+     security.wrappers = {
+       fping =
+-        { setuid = true;
++        {
++          setuid = true;
+           owner = "root";
+           group = "root";
+           source = "${pkgs.fping}/bin/fping";
+@@ -347,8 +348,8 @@ in
+       '';
+     };
+     systemd.services.thttpd = mkIf cfg.webService {
+-      requiredBy = [ "multi-user.target"];
+-      requires = [ "smokeping.service"];
++      requiredBy = [ "multi-user.target" ];
++      requires = [ "smokeping.service" ];
+       path = with pkgs; [ bash rrdtool smokeping thttpd ];
+       serviceConfig = {
+         Restart = "always";
