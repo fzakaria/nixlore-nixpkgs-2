@@ -1,19 +1,15 @@
-From: "simonkampe" <simonkampe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapmaker-luban: 4.7.0 -> 4.7.2
-Date: Thu, 20 Apr 2023 08:58:50 +0000
-Message-ID: <227219.r1393534147@nixpkgs.nixlore.dev>
-In-Reply-To: <227219@nixpkgs.nixlore.dev>
-References: <227219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtklock-*-module: init at 2.0.{0,1}
+Date: Thu, 20 Apr 2023 09:00:03 +0000
+Message-ID: <227087.c1515973199@nixpkgs.nixlore.dev>
+In-Reply-To: <227087@nixpkgs.nixlore.dev>
+References: <227087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227219#pullrequestreview-1393534147
-X-GitHub-Login: simonkampe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227087#issuecomment-1515973199
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested the binary, ready for merge.
-
-Reviewed-by: simonkampe <simonkampe@users.noreply.github.com>
+@ofborg build gtklock-playerctl-module gtklock-powerbar-module gtklock-userinfo-module
