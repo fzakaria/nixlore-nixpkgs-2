@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: 19_beta -> 20
-Date: Thu, 20 Apr 2023 19:21:12 +0000
-Message-ID: <225875.merged.1682018472@nixpkgs.nixlore.dev>
-In-Reply-To: <225875@nixpkgs.nixlore.dev>
-References: <225875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
+Date: Thu, 20 Apr 2023 19:45:09 +0000
+Message-ID: <226048.c1516858685@nixpkgs.nixlore.dev>
+In-Reply-To: <226048@nixpkgs.nixlore.dev>
+References: <226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1516858685
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06085dae1122601e327c592fbbe35c7da0866dc2.
+I agree this PR needs wide testing before merging. What's the procedure for a hydra test run?
