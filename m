@@ -1,73 +1,139 @@
 From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.pybeam: init at 0.7
-Date: Thu, 20 Apr 2023 20:38:20 +0000
-Message-ID: <227334.patch.39995e491566@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] rpmlint: init at 2.4.0
+Date: Thu, 20 Apr 2023 20:38:21 +0000
+Message-ID: <227334.patch.77011cc86687@nixpkgs.nixlore.dev>
 In-Reply-To: <227334@nixpkgs.nixlore.dev>
 References: <227334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227334/commits/39995e491566f76b9004aaab18372b70e4ef7dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227334/commits/77011cc86687704d8a1e636f65a356bac5a68ed7
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybeam/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybeam/default.nix
+ pkgs/tools/package-management/rpm/lint.nix | 87 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  1 +
+ pkgs/top-level/python-packages.nix         |  2 +
+ 3 files changed, 90 insertions(+)
+ create mode 100644 pkgs/tools/package-management/rpm/lint.nix
 
-diff --git a/pkgs/development/python-modules/pybeam/default.nix b/pkgs/development/python-modules/pybeam/default.nix
+diff --git a/pkgs/tools/package-management/rpm/lint.nix b/pkgs/tools/package-management/rpm/lint.nix
 new file mode 100644
-index 000000000000..536b87b56753
+index 000000000000..388db8e45bd0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybeam/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/tools/package-management/rpm/lint.nix
+@@ -0,0 +1,87 @@
 +{ buildPythonPackage
-+, construct
++, checkbashisms # Not in README
++, cpio
 +, fetchFromGitHub
++, fetchpatch
 +, lib
-+, six
++, pybeam
++, pyenchant
++, pytestCheckHook
++, pytest-cov
++, pytest-xdist
++, python
++, python-magic
++, pyxdg
++, rpm
++, tomli
++, tomli-w
++, zstandard
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pybeam";
-+  version = "0.7";
++  pname = "rpmlint";
++  version = "2.4.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "matwey";
++    owner = "rpm-software-management";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-Wmo4RlHpzVsmytidF9/YIeSlWy0P3zkG28ZUp9w5ieQ=";
++    hash = "sha256-NzPGIwbxZ7WyVGxdNTIaYbznvZ4WnFuVEgdwlgmJrx4=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    construct
-+    six
++  patches = [
++    (fetchpatch {
++      name = "drop pytest-flake8";
++      url = "https://github.com/rpm-software-management/rpmlint/pull/1054.patch";
++      hash = "sha256-Pa6wnW+JFYaVqZwZ756dvd7idAU+5r0tZ4IXfmynR/Q=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace test/test_ldd_parser.py --replace 'def test_ldd_parser_failure():' '@pytest.mark.skipif(True, reason="Inside sandbox /bin/sh is busybox and does not support bash localized string")
++    def test_ldd_parser_failure():'
++  '';
++
++  preBuild = ''
++    substituteInPlace setup.py --replace "   'rpm'," ""
++  '';
++
++  buildInputs = [
++    pybeam
++    pyenchant
++    python-magic
++    pyxdg
++    rpm
++  ]
++  ++ lib.optionals (lib.versionOlder python.version "3.11") [ tomli ]
++  ++ [
++    tomli-w
++    zstandard
++  ];
++
++  nativeCheckInputs = [
++    checkbashisms
++    cpio
++    pytestCheckHook
++    pytest-cov
++    pytest-xdist
++    rpm
 +  ];
 +
 +  meta = with lib; {
 +    # metadata from https://rpmfind.net/linux/RPM/fedora/devel/rawhide/x86_64/r/rpmlint-2.4.0-4.fc38.noarch.html
-+    description = "Python module to parse Erlang BEAM files";
-+    homepage = "https://github.com/matwey/pybeam";
-+    downloadPage = "https://github.com/matwey/pybeam/releases";
-+    license = licenses.mit;
++    description = "Tool for checking common errors in RPM packages";
++    longDescription = ''
++        rpmlint is a tool for checking common errors in RPM packages. Binary
++        and source packages as well as spec files can be checked.
++      '';
++    homepage = "https://github.com/rpm-software-management/rpmlint";
++    downloadPage = "https://github.com/rpm-software-management/rpmlint/releases";
++    changelog = "https://github.com/rpm-software-management/rpmlint/releases/tag/${version}";
++    license = licenses.gpl2Only;
 +    maintainers = [];
++    mainProgram = "rpmlint"; # Most tutorials only explain this tools but it is used one time
 +    platforms = platforms.unix;
 +    sourceProvenance = with sourceTypes; [ fromSource ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01d2e6b48b9a..c65fa6803ab5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12036,6 +12036,7 @@ with pkgs;
+   };
+ 
+   rpmdevtools = callPackage ../tools/package-management/rpm/devtools.nix { };
++  rpmlint = with python3Packages; toPythonApplication rpmlint;
+ 
+   rpm-ostree = callPackage ../tools/misc/rpm-ostree {
+     gperf = gperf_3_0;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7fef6b0d2445..95587911da54 100644
+index 95587911da54..a5409ecc208c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8218,6 +8218,8 @@ self: super: with self; {
+@@ -10701,6 +10701,8 @@ self: super: with self; {
  
-   pybase64 = callPackage ../development/python-modules/pybase64 { };
+   rpmfluff = callPackage ../development/python-modules/rpmfluff { };
  
-+  pybeam = callPackage ../development/python-modules/pybeam { };
++  rpmlint = callPackage ../tools/package-management/rpm/lint.nix { };
 +
-   pybids = callPackage ../development/python-modules/pybids { };
+   rpy2 = callPackage ../development/python-modules/rpy2 { };
  
-   pybigwig = callPackage ../development/python-modules/pybigwig { };
+   rpyc = callPackage ../development/python-modules/rpyc { };
