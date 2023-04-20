@@ -1,12 +1,12 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtwebengine: patch to fix xkb layout crash
-Date: Thu, 20 Apr 2023 09:36:39 +0000
-Message-ID: <227077.rc1172337199@nixpkgs.nixlore.dev>
-In-Reply-To: <227077.rc1171570542@nixpkgs.nixlore.dev>
-References: <227077@nixpkgs.nixlore.dev> <227077.rc1171570542@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2023 09:37:04 +0000
+Message-ID: <227077.rc1172337657@nixpkgs.nixlore.dev>
+In-Reply-To: <227077.rc1171575122@nixpkgs.nixlore.dev>
+References: <227077@nixpkgs.nixlore.dev> <227077.rc1171575122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227077#discussion_r1172337199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227077#discussion_r1172337657
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,6 @@ Content-Transfer-Encoding: 8bit
 >      ../patches/qtwebengine-darwin-no-low-latency-flag.patch
 >      ../patches/qtwebengine-darwin-no-copy-certificate-chain.patch
 > +    # Don't assume /usr/share/x11, see https://github.com/NixOS/nixpkgs/issues/226484
-> +    ../patches/qtwebengine-xkb-includes.patch
->    ];
 
-Yup, indeed, done!
+Updated both of those, thanks!
+You're right that the original comment wasn't very clear/precise.
