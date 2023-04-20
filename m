@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "clairew" <clairew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konstraint: 0.27.0 -> 0.27.1
-Date: Thu, 20 Apr 2023 19:52:06 +0000
-Message-ID: <227325.patch.e14c31bb5f52@nixpkgs.nixlore.dev>
-In-Reply-To: <227325@nixpkgs.nixlore.dev>
-References: <227325@nixpkgs.nixlore.dev>
+Subject: Persist added wifi network in nix os minimal installer to installed os
+Date: Thu, 20 Apr 2023 19:53:17 +0000
+Message-ID: <227326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227325/commits/e14c31bb5f52182e9c94235dada8bf59f997855c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227326
+X-GitHub-Login: clairew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/konstraint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+Hi after adding my wifi network in the minimal installer, when I boot the installed OS - I didn't have my wifi configuration copied over and on the installed os, I didn't have network manager installed and wasn't able to use wpa_cli. I also didn't have an ethernet cable with me at the moment. In order to get around this, I modified my configuration.nix file to install network manager, and reinstalled again. 
 
-diff --git a/pkgs/development/tools/konstraint/default.nix b/pkgs/development/tools/konstraint/default.nix
-index d08aee214a96..2a3eb62f4e98 100644
---- a/pkgs/development/tools/konstraint/default.nix
-+++ b/pkgs/development/tools/konstraint/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "konstraint";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "plexsystems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8n9VDFDpadbToHeefZLsqlRMwKPxDbQtjuDiOpts3qc=";
-+    sha256 = "sha256-Ax85ePUzwzOP0dFtNxNj7/UvoyijuCnlqZokl4rGRZk=";
-   };
--  vendorHash = "sha256-fQZNQiyDpkPqwZXGEFPsUbEK7qvTObfDeA4PbS0TxAo=";
-+  vendorHash = "sha256-9CDond0OMnqvsLipEqnxbXZD6v/w+CJkPophBUchb7s=";
- 
-   # Exclude go within .github folder
-   excludedPackages = ".github";
+To a beginner, was unintuitive how I was able to add my wifi network in order to install nix os. And when I used my installation of nix os, I needed to add my wifi network again to be able to install any packages, and I wasn't able to add my wifi network because I didn't think of adding network manager ahead of time while installing. 
+
+Would be nice to copy the added wifi network used in the installer to the installed OS. 
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227326
