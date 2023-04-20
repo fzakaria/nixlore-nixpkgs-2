@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: build from source
-Date: Thu, 20 Apr 2023 22:00:38 +0000
-Message-ID: <226974.c1516995439@nixpkgs.nixlore.dev>
-In-Reply-To: <226974@nixpkgs.nixlore.dev>
-References: <226974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure-cli: 2.44.1 -> 2.49.0
+Date: Thu, 20 Apr 2023 22:00:43 +0000
+Message-ID: <226727.c1516995507@nixpkgs.nixlore.dev>
+In-Reply-To: <226727@nixpkgs.nixlore.dev>
+References: <226727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226974#issuecomment-1516995439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226727#issuecomment-1516995507
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
