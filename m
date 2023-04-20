@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgit2: 1.6.3 -> 1.6.4
-Date: Thu, 20 Apr 2023 09:24:32 +0000
-Message-ID: <227227.patch.0131a9a6b0d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pygit2: 1.11.1 -> 1.12.0
+Date: Thu, 20 Apr 2023 09:24:33 +0000
+Message-ID: <227227.patch.d5295e6c9df3@nixpkgs.nixlore.dev>
 In-Reply-To: <227227@nixpkgs.nixlore.dev>
 References: <227227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227227/commits/0131a9a6b0d4587968b848008e7e7be2b7d8964d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227227/commits/d5295e6c9df3eb4540f40ca774424b45d122e4f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgit2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygit2/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index f5b0ff72ff0d..3d7b6ff9e012 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index a9b9ed15b6ba..ba8b2577986a 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -6,7 +6,7 @@
+ , cffi
+ , fetchPypi
+ , isPyPy
+-, libgit2_1_5
++, libgit2
+ , pycparser
+ , pytestCheckHook
+ , pythonOlder
+@@ -14,22 +14,22 @@
  
- stdenv.mkDerivation rec {
-   pname = "libgit2";
--  version = "1.6.3";
-+  version = "1.6.4";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+ buildPythonPackage rec {
+   pname = "pygit2";
+-  version = "1.11.1";
++  version = "1.12.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    hash = "sha256-MiEw5UbmcPfW0SlqLdYEnBdOp29YIVdKXE588uUjqck=";
-+    hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eT9YP9M2IPCsODdtsPV3aO8pIribRZ51saxEA3frZOw=";
++    hash = "sha256-6UQNCGZeNSeJiZOVkKU/N6k46tpPlEaESTCqLuMNc74=";
    };
  
-   cmakeFlags = [
+   preConfigure = lib.optionalString stdenv.isDarwin ''
+-    export DYLD_LIBRARY_PATH="${libgit2_1_5}/lib"
++    export DYLD_LIBRARY_PATH="${libgit2}/lib"
+   '';
+ 
+   buildInputs = [
+-    libgit2_1_5
++    libgit2
+   ];
+ 
+   propagatedBuildInputs = [
