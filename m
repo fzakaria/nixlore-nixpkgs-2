@@ -1,15 +1,18 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireplumber: start wireplumber after xdg-deskop-portal if enabled
-Date: Thu, 20 Apr 2023 13:42:28 +0000
-Message-ID: <227257.c1516352872@nixpkgs.nixlore.dev>
-In-Reply-To: <227257@nixpkgs.nixlore.dev>
-References: <227257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.12.1 -> 0.13.3
+Date: Thu, 20 Apr 2023 13:42:34 +0000
+Message-ID: <227126.c1516353017@nixpkgs.nixlore.dev>
+In-Reply-To: <227126@nixpkgs.nixlore.dev>
+References: <227126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227257#issuecomment-1516352872
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227126#issuecomment-1516353017
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough - if this isn't really a problem I guess it's fine to just close this. It seemed odd to me that we wouldn't just start wireplumber once everything it needs is up and running, but I'm by no means an expert on this particular stack :)
+It looks like dalle-mini and shap were already failing before this update - I'm not sure about vqgan-jax though, because it has an unfree license.
+
+- https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.dalle-mini.x86_64-linux
+- https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.shap.x86_64-linux
