@@ -1,43 +1,44 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] python3Packages.opentelemetry-util-http: init at 0.39b0
-Date: Thu, 20 Apr 2023 20:26:30 +0000
-Message-ID: <227333.patch.fe3877185b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] python3Packages.opentelemetry-instrumentation-wsgi: init at 0.39b0
+Date: Thu, 20 Apr 2023 20:26:31 +0000
+Message-ID: <227333.patch.c242976296f0@nixpkgs.nixlore.dev>
 In-Reply-To: <227333@nixpkgs.nixlore.dev>
 References: <227333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/fe3877185b417c5c33f6c3f282a9ba65bec42762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/c242976296f0bf4c25a4e6676042adb33dc752e4
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opentelemetry-util-http/default.nix       | 51 +++++++++++++++++++
+ .../default.nix                               | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-util-http/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-util-http/default.nix b/pkgs/development/python-modules/opentelemetry-util-http/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
 new file mode 100644
-index 000000000000..ddd25dccb784
+index 000000000000..b50674ea1b68
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-util-http/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-wsgi/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
 +, hatchling
++, opentelemetry-api
 +, opentelemetry-instrumentation
-+, opentelemetry-sdk
 +, opentelemetry-semantic-conventions
 +, opentelemetry-test-utils
++, opentelemetry-util-http
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opentelemetry-util-http";
++  pname = "opentelemetry-instrumentation-wsgi";
 +  version = "0.39b0";
 +  disabled = pythonOlder "3.7";
 +
@@ -45,9 +46,9 @@ index 000000000000..ddd25dccb784
 +    owner = "open-telemetry";
 +    repo = "opentelemetry-python-contrib";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-C20/M5wimQec/8tTKx7+jkIYgfgNPtU9lkPKliIM3Uk=";
-+    sparseCheckout = [ "/util/${pname}" ];
-+  } + "/util/${pname}";
++    hash = "sha256-DBZGXY8Y208YC/guk0qUB04UA/JFAtiv3kjsikskTRs=";
++    sparseCheckout = [ "/instrumentation/${pname}" ];
++  } + "/instrumentation/${pname}";
 +
 +  format = "pyproject";
 +
@@ -57,8 +58,9 @@ index 000000000000..ddd25dccb784
 +
 +  propagatedBuildInputs = [
 +    opentelemetry-instrumentation
-+    opentelemetry-sdk
++    opentelemetry-api
 +    opentelemetry-semantic-conventions
++    opentelemetry-util-http
 +  ];
 +
 +  nativeCheckInputs = [
@@ -66,25 +68,25 @@ index 000000000000..ddd25dccb784
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.util.http" ];
++  pythonImportsCheck = [ "opentelemetry.instrumentation.wsgi" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/util/opentelemetry-util-http";
-+    description = "Web util for OpenTelemetry";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-wsgi";
++    description = "WSGI Middleware for OpenTelemetry";
 +    license = licenses.asl20;
 +    maintainers = teams.deshaw.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33f25e0dc102..1ad1f4df6719 100644
+index 1ad1f4df6719..fee4f669ab7e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7116,6 +7116,8 @@ self: super: with self; {
+@@ -7108,6 +7108,8 @@ self: super: with self; {
  
-   opentelemetry-test-utils = callPackage ../development/python-modules/opentelemetry-test-utils { };
+   opentelemetry-instrumentation = callPackage ../development/python-modules/opentelemetry-instrumentation { };
  
-+  opentelemetry-util-http = callPackage ../development/python-modules/opentelemetry-util-http { };
++  opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
 +
-   openturns = toPythonModule (pkgs.openturns.override {
-     python3Packages = self;
-     enablePython = true;
+   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
+ 
+   opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
