@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hipcub: 5.4.2 -> 5.4.4
-Date: Thu, 20 Apr 2023 19:55:56 +0000
-Message-ID: <226943.merged.1682020556@nixpkgs.nixlore.dev>
-In-Reply-To: <226943@nixpkgs.nixlore.dev>
-References: <226943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.14.5 -> 1.15.0
+Date: Thu, 20 Apr 2023 19:57:31 +0000
+Message-ID: <226946.merged.1682020651@nixpkgs.nixlore.dev>
+In-Reply-To: <226946@nixpkgs.nixlore.dev>
+References: <226946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226946
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6493e7d2dd46952128b0bb52c33e3388f2fcf0d.
+Merged into master as bcdaae9592a1567a94096947e0fd4c66f47c3537.
