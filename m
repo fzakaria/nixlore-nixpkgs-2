@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/consul: fix package reference in service `$PATH`, use `lib.getExe`
-Date: Thu, 20 Apr 2023 22:00:41 +0000
-Message-ID: <225829.c1516995475@nixpkgs.nixlore.dev>
-In-Reply-To: <225829@nixpkgs.nixlore.dev>
-References: <225829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ktop: init at 0.3.5
+Date: Thu, 20 Apr 2023 22:00:42 +0000
+Message-ID: <226032.c1516995491@nixpkgs.nixlore.dev>
+In-Reply-To: <226032@nixpkgs.nixlore.dev>
+References: <226032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225829#issuecomment-1516995475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226032#issuecomment-1516995491
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
