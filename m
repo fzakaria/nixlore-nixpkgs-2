@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ungoogled-chromium,chromium+llvm: use versionhistory.googleapis.com over omahaproxy.appspot.com, fix various update script issues
-Date: Thu, 20 Apr 2023 18:54:34 +0000
-Message-ID: <225281.rc1172974193@nixpkgs.nixlore.dev>
-In-Reply-To: <225281.patch.81a44e02bc38@nixpkgs.nixlore.dev>
-References: <225281@nixpkgs.nixlore.dev> <225281.patch.81a44e02bc38@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2023 19:09:29 +0000
+Message-ID: <225281.rc1172987572@nixpkgs.nixlore.dev>
+In-Reply-To: <225281.rc1172974193@nixpkgs.nixlore.dev>
+References: <225281@nixpkgs.nixlore.dev> <225281.rc1172974193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225281#discussion_r1172974193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225281#discussion_r1172987572
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    """Returns the latest ungoogled-chromium tag for linux using the GitHub API."""
 > +    api_tag_url = 'https://api.github.com/repos/ungoogled-software/ungoogled-chromium/tags'
 
-Does this take a github token?
+I mean technically yes but I would assume that the package maintainers don't run the script to an extent that would require a token
