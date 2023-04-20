@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.unittest-xml-reporting: Disable failing tests
-Date: Thu, 20 Apr 2023 20:09:30 +0000
-Message-ID: <227329.patch.93a48d2bf967@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.sentry-sdk: 1.18.0 -> 1.20.0
+Date: Thu, 20 Apr 2023 20:09:31 +0000
+Message-ID: <227329.patch.5ae746ffbde9@nixpkgs.nixlore.dev>
 In-Reply-To: <227329@nixpkgs.nixlore.dev>
 References: <227329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227329/commits/93a48d2bf96757bd52c56019f5d2e9692c776030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227329/commits/5ae746ffbde9b79335a9f796f6a41bf82023b9bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/getsentry/sentry-python/releases/tag/1.19.0
+https://github.com/getsentry/sentry-python/releases/tag/1.19.1
+https://github.com/getsentry/sentry-python/releases/tag/1.20.0
 ---
- .../python-modules/unittest-xml-reporting/default.nix      | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unittest-xml-reporting/default.nix b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
-index fb4a3b543ce0..8497d17a5f37 100644
---- a/pkgs/development/python-modules/unittest-xml-reporting/default.nix
-+++ b/pkgs/development/python-modules/unittest-xml-reporting/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , buildPythonPackage
- , lxml
-+, pythonAtLeast
- , pythonOlder
- , pytestCheckHook
- }:
-@@ -26,6 +27,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index 34b0524a3a3f..557a77b1f3cd 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -40,7 +40,7 @@
  
-+  pytestFlagsArray = lib.optionals (pythonAtLeast "3.11") [
-+    # AttributeError: 'tuple' object has no attribute 'shortDescription'
-+    "--deselect=tests/testsuite.py::XMLTestRunnerTestCase::test_basic_unittest_constructs"
-+    "--deselect=tests/testsuite.py::XMLTestRunnerTestCase::test_unexpected_success"
-+  ];
-+
-   pythonImportsCheck = [ "xmlrunner" ];
+ buildPythonPackage rec {
+   pname = "sentry-sdk";
+-  version = "1.18.0";
++  version = "1.20.0";
+   format = "setuptools";
  
-   meta = with lib; {
+   disabled = pythonOlder "3.7";
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     owner = "getsentry";
+     repo = "sentry-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4HOJ6ouUU6RqtxYOsnoojT4aQ/h8YzcLHTO8lFZecZw=";
++    hash = "sha256-fAlEh3S95Dyw1xHK2XaqbA6xUsASXbhzELGZTH/G+kg=";
+   };
+ 
+   propagatedBuildInputs = [
