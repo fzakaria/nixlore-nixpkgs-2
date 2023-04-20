@@ -1,16 +1,28 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
-Date: Thu, 20 Apr 2023 23:41:47 +0000
-Message-ID: <227301.c1517063896@nixpkgs.nixlore.dev>
-In-Reply-To: <227301@nixpkgs.nixlore.dev>
-References: <227301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python3Packages.pip_23.0.1_=E2=86=92_23.1?=
+Date: Thu, 20 Apr 2023 23:46:32 +0000
+Message-ID: <227364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301#issuecomment-1517063896
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227364
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master after version update got merged.
-Removed dependency `qtxmlpatterns`.
+- Package name: pip
+- Latest released version: 23.1
+
+- Current version on the unstable channel: 23.0.1
+- Current version on the stable/release channel: 22.2.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227364
