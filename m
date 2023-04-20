@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dsmr-parser: 1.2.1 -> 1.2.3
-Date: Thu, 20 Apr 2023 09:51:46 +0000
-Message-ID: <227231.patch.0a94a26e1da9@nixpkgs.nixlore.dev>
-In-Reply-To: <227231@nixpkgs.nixlore.dev>
-References: <227231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ocamlformat 0 25 1
+Date: Thu, 20 Apr 2023 09:55:13 +0000
+Message-ID: <227229.c1516047687@nixpkgs.nixlore.dev>
+In-Reply-To: <227229@nixpkgs.nixlore.dev>
+References: <227229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227231/commits/0a94a26e1da94dcf8342af3179ff774753bc78ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#issuecomment-1516047687
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index 5cc301708736..eea6e4894a39 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "1.2.1";
-+  version = "1.2.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-a02bpC9CVecAtIfWbLM74K4thaGI2GferEnJQKtIiu8=";
-+    hash = "sha256-M6ztqENIeD5foagKUXtJiGfFZPHsczlB0/AH4FMIsLY=";
-   };
- 
-   propagatedBuildInputs = [
+Please fix the commit messages according to [this](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) and [this](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes), thanks!
