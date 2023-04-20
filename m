@@ -1,17 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 23.4.0 -> 23.4.6
-Date: Thu, 20 Apr 2023 12:29:36 +0000
-Message-ID: <227237.c1516243727@nixpkgs.nixlore.dev>
-In-Reply-To: <227237@nixpkgs.nixlore.dev>
-References: <227237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix options type
+Date: Thu, 20 Apr 2023 12:30:28 +0000
+Message-ID: <227232.r1393882293@nixpkgs.nixlore.dev>
+In-Reply-To: <227232@nixpkgs.nixlore.dev>
+References: <227232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227237#issuecomment-1516243727
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227232#pullrequestreview-1393882293
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need, just reword the commit and force push to your branch :)
+Approved.
 
-Seems like I need to pull those ~~10+GB~~ 3.5GB git repo down anyway... I hate do do that on multiple machines, so I can work everywhere (some of them are small VMs)... 😅
+Thanks for spotting that!
+
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
