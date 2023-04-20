@@ -1,17 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stargazer: init
-Date: Thu, 20 Apr 2023 15:48:42 +0000
-Message-ID: <226584.c1516565152@nixpkgs.nixlore.dev>
-In-Reply-To: <226584@nixpkgs.nixlore.dev>
-References: <226584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles: backport GTK 4.10 fix
+Date: Thu, 20 Apr 2023 17:02:27 +0000
+Message-ID: <226829.merged.1682010147@nixpkgs.nixlore.dev>
+In-Reply-To: <226829@nixpkgs.nixlore.dev>
+References: <226829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#issuecomment-1516565152
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226829
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ping me 3 days to merge.
-
-Are you asking me to ping you at some point or is this for like a bot or something?
+Merged into master as 2e89670a4c341def0cf6c4241eda0b33b8b3155f.
