@@ -1,15 +1,15 @@
-From: "naggie" <naggie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libedgetpu: package and provide nixos module
-Date: Sun, 09 Apr 2023 12:34:16 +0000
-Message-ID: <188719.c1501119721@nixpkgs.nixlore.dev>
-In-Reply-To: <188719@nixpkgs.nixlore.dev>
-References: <188719@nixpkgs.nixlore.dev>
+Subject: Re: filebot: `--mode interactive` doesn't work due to hardcoded `stty` path
+Date: Thu, 20 Apr 2023 01:18:32 +0000
+Message-ID: <188828.closed.1681953512@nixpkgs.nixlore.dev>
+In-Reply-To: <188828@nixpkgs.nixlore.dev>
+References: <188828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1501119721
-X-GitHub-Login: naggie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188828
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @yorickvP
+Closed.
