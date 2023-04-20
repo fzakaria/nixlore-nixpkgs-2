@@ -1,26 +1,16 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pjsip: add tests and darwin compatiblity
-Date: Thu, 20 Apr 2023 07:26:20 +0000
-Message-ID: <224482.rc1172186380@nixpkgs.nixlore.dev>
-In-Reply-To: <224482.rc1171931581@nixpkgs.nixlore.dev>
-References: <224482@nixpkgs.nixlore.dev> <224482.rc1171931581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: disable a dubiously failing test
+Date: Thu, 20 Apr 2023 08:28:59 +0000
+Message-ID: <224094.c1515932348@nixpkgs.nixlore.dev>
+In-Reply-To: <224094@nixpkgs.nixlore.dev>
+References: <224094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224482#discussion_r1172186380
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224094#issuecomment-1515932348
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-> @@ -98,11 +98,26 @@ stdenv.mkDerivation rec {
->          install_name_tool -id $lib "''${change_args[@]}" $lib
->        fi
->      done
-> +
-> +    # Rewrite library references for all executables.
-> +    find "$out" -executable -type f | while read executable; do
-> +      install_name_tool "''${change_args[@]}" "$executable"
-> +    done
-
-Thanks! :partying_face:
+Successfully created backport PR for `release-22.11`:
+- #227220
