@@ -1,29 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-cryptography: fix cross
-Date: Thu, 20 Apr 2023 19:48:49 +0000
-Message-ID: <226120.rc1173023532@nixpkgs.nixlore.dev>
-In-Reply-To: <226120.rc1166493222@nixpkgs.nixlore.dev>
-References: <226120@nixpkgs.nixlore.dev> <226120.rc1166493222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Fix the function locations always pointing to master
+Date: Thu, 20 Apr 2023 20:27:06 +0000
+Message-ID: <226057.c1516904273@nixpkgs.nixlore.dev>
+In-Reply-To: <226057@nixpkgs.nixlore.dev>
+References: <226057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226120#discussion_r1173023532
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057#issuecomment-1516904273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -46,15 +51,26 @@ buildPythonPackage rec {
-> [...]
->    nativeBuildInputs = lib.optionals (!isPyPy) [
->      cffi
->    ] ++ [
-> -    rustPlatform.cargoSetupHook
-> -    setuptools-rust
-> -  ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
-> +    cargo
-> +    rustc
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Your passthru hack is the same kind of thing: sure, it works, but for reasons that 99% of the people reading the code will not understand. It is a footgun.
-
-It's not a hack, it's just for inspecting the attrset and showing that the package attrs have __spliced.
+https://discourse.nixos.org/t/2023-04-20-documentation-team-meeting-notes-42/27470/1
