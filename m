@@ -1,15 +1,15 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
-Date: Thu, 20 Apr 2023 19:45:09 +0000
-Message-ID: <226048.c1516858685@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2023 19:45:59 +0000
+Message-ID: <226048.c1516859507@nixpkgs.nixlore.dev>
 In-Reply-To: <226048@nixpkgs.nixlore.dev>
 References: <226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1516858685
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1516859507
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree this PR needs wide testing before merging. What's the procedure for a hydra test run?
+Paging @vcunat, can we get a jobset? :)
