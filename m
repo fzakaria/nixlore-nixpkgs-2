@@ -1,42 +1,43 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] python3Packages.opentelemetry-test-utils: init at 1.18.0
-Date: Thu, 20 Apr 2023 20:26:23 +0000
-Message-ID: <227333.patch.fb9fef4b11c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] python3Packages.opentelemetry-exporter-prometheus: init at 1.18.0
+Date: Thu, 20 Apr 2023 20:26:24 +0000
+Message-ID: <227333.patch.a1e5c9322fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <227333@nixpkgs.nixlore.dev>
 References: <227333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/fb9fef4b11c66a31b8dd32c9cdf948985e78cd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227333/commits/a1e5c9322fdc6043ebe52a2d4fa7888a3b1b9462
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opentelemetry-test-utils/default.nix      | 45 +++++++++++++++++++
+ .../default.nix                               | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
 new file mode 100644
-index 000000000000..0f78e511a885
+index 000000000000..003241d74c1c
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/opentelemetry-exporter-prometheus/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
-+, callPackage
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, asgiref
 +, hatchling
 +, opentelemetry-api
 +, opentelemetry-sdk
++, opentelemetry-test-utils
++, prometheus-client
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opentelemetry-test-utils";
++  pname = "opentelemetry-exporter-prometheus";
 +  version = "1.18.0";
 +  disabled = pythonOlder "3.7";
 +
@@ -44,9 +45,9 @@ index 000000000000..0f78e511a885
 +    owner = "open-telemetry";
 +    repo = "opentelemetry-python";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-WRcKTE3eVqOSQUi5gZ3du+RGw8CrMazXHrctdrjgzHo=";
-+    sparseCheckout = [ "/tests/${pname}" ];
-+  } + "/tests/${pname}";
++    hash = "sha256-vWVLUt3Ett04kqUyoTOBNvRj51/M35X83saBBxeOTZI=";
++    sparseCheckout = [ "/exporter/${pname}" ];
++  } + "/exporter/${pname}";
 +
 +  format = "pyproject";
 +
@@ -55,30 +56,35 @@ index 000000000000..0f78e511a885
 +  ];
 +
 +  propagatedBuildInputs = [
-+    asgiref
 +    opentelemetry-api
 +    opentelemetry-sdk
++    prometheus-client
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.test" ];
++  nativeCheckInputs = [
++    opentelemetry-test-utils
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "opentelemetry.exporter.prometheus" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/tests/opentelemetry-test-utils";
-+    description = "Test utilities for OpenTelemetry unit tests";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-prometheus";
++    description = "Prometheus Metric Exporter for OpenTelemetry";
 +    license = licenses.asl20;
 +    maintainers = teams.deshaw.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d55d0c8d3f60..f97d56022cdb 100644
+index f97d56022cdb..91371f887742 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7102,6 +7102,8 @@ self: super: with self; {
+@@ -7096,6 +7096,8 @@ self: super: with self; {
  
-   opentelemetry-sdk = callPackage ../development/python-modules/opentelemetry-sdk { };
+   opentelemetry-api = callPackage ../development/python-modules/opentelemetry-api { };
  
-+  opentelemetry-test-utils = callPackage ../development/python-modules/opentelemetry-test-utils { };
++  opentelemetry-exporter-prometheus = callPackage ../development/python-modules/opentelemetry-exporter-prometheus { };
 +
-   openturns = toPythonModule (pkgs.openturns.override {
-     python3Packages = self;
-     enablePython = true;
+   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
+ 
+   opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
