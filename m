@@ -1,38 +1,31 @@
-From: "Netruk44" <Netruk44@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmakeFlags cannot parse spaces
-Date: Sat, 11 Mar 2023 15:15:01 +0000
-Message-ID: <114044.c1464932419@nixpkgs.nixlore.dev>
-In-Reply-To: <114044@nixpkgs.nixlore.dev>
-References: <114044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Thu, 20 Apr 2023 17:27:25 +0000
+Message-ID: <114024.rc1172896700@nixpkgs.nixlore.dev>
+In-Reply-To: <114024.patch.12c2eae2c50f@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev> <114024.patch.12c2eae2c50f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114044#issuecomment-1464932419
-X-GitHub-Login: Netruk44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#discussion_r1172896700
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hitting this issue while trying to specify a generator for cmake. It appears to be impossible unless you want to use `Ninja` because most of them have spaces in them:
+> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+> @@ -112,8 +138,26 @@ let
+> [...]
+> +      --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
+> +      --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
+> +      --remount-ro ${glibc}/etc \
+> +      --tmpfs ${pkgsi686Linux.glibc}/etc \
+> +      --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
+> +      --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
+> +      --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
+> +      --remount-ro ${pkgsi686Linux.glibc}/etc \
+
+This broke fhsenv bubblewrap usage on non x86 systems.
+
 ```
-Generators
-* Unix Makefiles               = Generates standard UNIX makefiles.
-  Ninja                        = Generates build.ninja files.
-  Ninja Multi-Config           = Generates build-<Config>.ninja files.
-  Watcom WMake                 = Generates Watcom WMake makefiles.
-  Xcode                        = Generate Xcode project files.
-  CodeBlocks - Ninja           = Generates CodeBlocks project files.
-  CodeBlocks - Unix Makefiles  = Generates CodeBlocks project files.
-  CodeLite - Ninja             = Generates CodeLite project files.
-  CodeLite - Unix Makefiles    = Generates CodeLite project files.
-  Eclipse CDT4 - Ninja         = Generates Eclipse CDT 4.0 project files.
-  Eclipse CDT4 - Unix Makefiles= Generates Eclipse CDT 4.0 project files.
-  Kate - Ninja                 = Generates Kate project files.
-  Kate - Unix Makefiles        = Generates Kate project files.
-  Sublime Text 2 - Ninja       = Generates Sublime Text 2 project files.
-  Sublime Text 2 - Unix Makefiles
-                               = Generates Sublime Text 2 project files.
-```
-Attempting to specify `-G"Unix Makefiles"` always fails:
-```
-CMake Error: Could not create named generator "Unix
-```
+❯ nix-build -A platformio --system aarch64-linux
+error: i686 Linux package set can only be used with the x86 family.
