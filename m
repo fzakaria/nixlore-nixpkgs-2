@@ -1,22 +1,40 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: munin should not pull in Ruby, Python and Java unconditionally
-Date: Thu, 20 Apr 2023 23:48:45 +0000
-Message-ID: <227366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pip: 23.0.1 -> 23.1
+Date: Thu, 20 Apr 2023 23:52:12 +0000
+Message-ID: <227367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227366
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227367
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[munin](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/monitoring/munin/default.nix) currently depends hard on Perl, Python, Ruby -- and Java. This adds quite a lot of bloat to a system, even though only Perl is a hard requirement.
+###### Description of changes
 
-Looking to other distros (example: [Arch](https://github.com/archlinux/svntogit-community/blob/packages/munin/trunk/PKGBUILD)), only Perl is required.
+Update pip. This closes #227364.
 
-Suggestion:
-- make python, ruby and java configurable [the latter should probably default to `false`]
-- provide a munin-minimal package that has all three disabled
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227366
+GitHub: https://github.com/NixOS/nixpkgs/pull/227367
+base-commit: 0a0f9e92de0adb1a225177451a41bc4f8901f335
