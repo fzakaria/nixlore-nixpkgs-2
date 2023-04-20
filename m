@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "seam345" <seam345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_rhythmbox:_3.4.6_=E2=86=92_3.4.7?=
-Date: Thu, 20 Apr 2023 09:57:23 +0000
-Message-ID: <226880.merged.1681984643@nixpkgs.nixlore.dev>
-In-Reply-To: <226880@nixpkgs.nixlore.dev>
-References: <226880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook fixes
+Date: Thu, 20 Apr 2023 10:10:44 +0000
+Message-ID: <227005.rc1172377789@nixpkgs.nixlore.dev>
+In-Reply-To: <227005.rc1172335343@nixpkgs.nixlore.dev>
+References: <227005@nixpkgs.nixlore.dev> <227005.rc1172335343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226880
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227005#discussion_r1172377789
+X-GitHub-Login: seam345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dac98952eb49a8eba0f1db26d4fa1d8107587e5.
+> diff --git a/pkgs/applications/editors/texmaker/default.nix b/pkgs/applications/editors/texmaker/default.nix
+
+ohhh oki, thanks for spotting, I'll also go back and check Hugin #217828 with that command
