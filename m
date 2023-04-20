@@ -1,17 +1,17 @@
-From: "seam345" <seam345@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wrapGAppsHook fixes
-Date: Thu, 20 Apr 2023 07:32:20 +0000
-Message-ID: <227005.rc1172192608@nixpkgs.nixlore.dev>
-In-Reply-To: <227005.rc1171778707@nixpkgs.nixlore.dev>
-References: <227005@nixpkgs.nixlore.dev> <227005.rc1171778707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] mullvad-browser: init at 12.0.4
+Date: Thu, 20 Apr 2023 07:38:58 +0000
+Message-ID: <226881.c1515864751@nixpkgs.nixlore.dev>
+In-Reply-To: <226881@nixpkgs.nixlore.dev>
+References: <226881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227005#discussion_r1172192608
-X-GitHub-Login: seam345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226881#issuecomment-1515864751
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Added in 769e70bd3e1 wasn't 100% where best to put it so put it above postFixup, happy to move it elsewhere if preferred.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2104
