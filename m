@@ -1,147 +1,144 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers/scripts/update.nix: avoid deadlock
-Date: Thu, 20 Apr 2023 07:15:22 +0000
-Message-ID: <227209.patch.fa8e76f61ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers/scripts/update.nix: make exec helper more amenable to static analysis
+Date: Thu, 20 Apr 2023 07:15:23 +0000
+Message-ID: <227209.patch.3fc1f7fa5fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <227209@nixpkgs.nixlore.dev>
 References: <227209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227209/commits/fa8e76f61ad4f926a3738bbe4222aef742e60580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227209/commits/3fc1f7fa5fc308d29492eb36e5b2032326cd5140
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `Process.communicate()` instead of `Process.wait()` to ensure the
-`stdin` and `stdout` OS pipe buffers don't get full and cause a deadlock
-waiting for the buffers to get emptied.
 ---
- maintainers/scripts/update.py | 42 ++++++++++++++++++-----------------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+ maintainers/scripts/update.py | 69 ++++++++++++++++++++++++++---------
+ 1 file changed, 52 insertions(+), 17 deletions(-)
 
 diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-index bbed2bda5e03..c50d636082c9 100644
+index c50d636082c9..f7580d69a316 100644
 --- a/maintainers/scripts/update.py
 +++ b/maintainers/scripts/update.py
-@@ -12,6 +12,7 @@ import tempfile
- 
- class CalledProcessError(Exception):
-     process: asyncio.subprocess.Process
-+    stderr: Optional[bytes]
- 
- class UpdateFailedException(Exception):
-     pass
-@@ -19,20 +20,23 @@ class UpdateFailedException(Exception):
+@@ -20,11 +20,21 @@ class UpdateFailedException(Exception):
  def eprint(*args, **kwargs):
      print(*args, file=sys.stderr, **kwargs)
  
--async def check_subprocess(*args, **kwargs):
-+async def check_subprocess_output(*args, **kwargs) -> Optional[bytes]:
+-async def check_subprocess_output(*args, **kwargs) -> Optional[bytes]:
++async def check_subprocess_output(
++    cmd: list[str],
++    capture_stdout: bool = False,
++    capture_stderr: bool = False,
++    cwd: Optional[str] = None,
++) -> Optional[bytes]:
      """
--    Emulate check argument of subprocess.run function.
-+    Emulate check and capture_output arguments of subprocess.run function.
+     Emulate check and capture_output arguments of subprocess.run function.
      """
-     process = await asyncio.create_subprocess_exec(*args, **kwargs)
--    returncode = await process.wait()
-+    # We need to use communicate() instead of wait(), as the OS pipe buffers
-+    # can fill up and cause a deadlock.
-+    stdout, stderr = await process.communicate()
- 
--    if returncode != 0:
-+    if process.returncode != 0:
-         error = CalledProcessError()
-         error.process = process
-+        error.stderr = stderr
- 
-         raise error
- 
--    return process
-+    return stdout
- 
- async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_dir: Optional[Tuple[str, str]], package: Dict, keep_going: bool):
-     worktree: Optional[str] = None
-@@ -43,7 +47,7 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+-    process = await asyncio.create_subprocess_exec(*args, **kwargs)
++    process = await asyncio.create_subprocess_exec(
++        *cmd,
++        stdout=asyncio.subprocess.PIPE if capture_stdout else None,
++        stderr=asyncio.subprocess.PIPE if capture_stderr else None,
++        cwd=cwd,
++    )
+     # We need to use communicate() instead of wait(), as the OS pipe buffers
+     # can fill up and cause a deadlock.
+     stdout, stderr = await process.communicate()
+@@ -47,7 +57,10 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
          worktree, _branch = temp_dir
  
          # Ensure the worktree is clean before update.
--        await check_subprocess('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
-+        await check_subprocess_output('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
+-        await check_subprocess_output('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
++        await check_subprocess_output(
++            ['git', 'reset', '--hard', '--quiet', 'HEAD'],
++            cwd=worktree,
++        )
  
          # Update scripts can use $(dirname $0) to get their location but we want to run
          # their clones in the git worktree, not in the main nixpkgs repo.
-@@ -52,7 +56,7 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
-     eprint(f" - {package['name']}: UPDATING ...")
+@@ -57,14 +70,16 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
  
      try:
--        update_process = await check_subprocess(
-+        update_info = await check_subprocess_output(
-             'env',
-             f"UPDATE_NIX_NAME={package['name']}",
-             f"UPDATE_NIX_PNAME={package['pname']}",
-@@ -63,7 +67,6 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
-             stderr=asyncio.subprocess.PIPE,
+         update_info = await check_subprocess_output(
+-            'env',
+-            f"UPDATE_NIX_NAME={package['name']}",
+-            f"UPDATE_NIX_PNAME={package['pname']}",
+-            f"UPDATE_NIX_OLD_VERSION={package['oldVersion']}",
+-            f"UPDATE_NIX_ATTR_PATH={package['attrPath']}",
+-            *update_script_command,
+-            stdout=asyncio.subprocess.PIPE,
+-            stderr=asyncio.subprocess.PIPE,
++            [
++                'env',
++                f"UPDATE_NIX_NAME={package['name']}",
++                f"UPDATE_NIX_PNAME={package['pname']}",
++                f"UPDATE_NIX_OLD_VERSION={package['oldVersion']}",
++                f"UPDATE_NIX_ATTR_PATH={package['attrPath']}",
++                *update_script_command,
++            ],
++            capture_stdout=True,
++            capture_stderr=True,
              cwd=worktree,
          )
--        update_info = await update_process.stdout.read()
  
-         await merge_changes(merge_lock, package, update_info, temp_dir)
-     except KeyboardInterrupt as e:
-@@ -74,10 +77,9 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
-         eprint()
-         eprint(f"--- SHOWING ERROR LOG FOR {package['name']} ----------------------")
-         eprint()
--        stderr = await e.process.stderr.read()
--        eprint(stderr.decode('utf-8'))
-+        eprint(e.stderr.decode('utf-8'))
-         with open(f"{package['pname']}.log", 'wb') as logfile:
--            logfile.write(stderr)
-+            logfile.write(e.stderr)
-         eprint()
-         eprint(f"--- SHOWING ERROR LOG FOR {package['name']} ----------------------")
- 
-@@ -99,14 +101,14 @@ async def commit_changes(name: str, merge_lock: asyncio.Lock, worktree: str, bra
+@@ -101,14 +116,22 @@ async def commit_changes(name: str, merge_lock: asyncio.Lock, worktree: str, bra
      for change in changes:
          # Git can only handle a single index operation at a time
          async with merge_lock:
--            await check_subprocess('git', 'add', *change['files'], cwd=worktree)
-+            await check_subprocess_output('git', 'add', *change['files'], cwd=worktree)
+-            await check_subprocess_output('git', 'add', *change['files'], cwd=worktree)
++            await check_subprocess_output(
++                ['git', 'add', *change['files']],
++                cwd=worktree,
++            )
              commit_message = '{attrPath}: {oldVersion} -> {newVersion}'.format(**change)
              if 'commitMessage' in change:
                  commit_message = change['commitMessage']
              elif 'commitBody' in change:
                  commit_message = commit_message + '\n\n' + change['commitBody']
--            await check_subprocess('git', 'commit', '--quiet', '-m', commit_message, cwd=worktree)
--            await check_subprocess('git', 'cherry-pick', branch)
-+            await check_subprocess_output('git', 'commit', '--quiet', '-m', commit_message, cwd=worktree)
-+            await check_subprocess_output('git', 'cherry-pick', branch)
+-            await check_subprocess_output('git', 'commit', '--quiet', '-m', commit_message, cwd=worktree)
+-            await check_subprocess_output('git', 'cherry-pick', branch)
++            await check_subprocess_output(
++                ['git', 'commit', '--quiet', '-m', commit_message],
++                cwd=worktree,
++            )
++            await check_subprocess_output(
++                ['git', 'cherry-pick', branch],
++            )
  
  async def check_changes(package: Dict, worktree: str, update_info: str):
      if 'commit' in package['supportedFeatures']:
-@@ -127,12 +129,12 @@ async def check_changes(package: Dict, worktree: str, update_info: str):
+@@ -129,11 +152,20 @@ async def check_changes(package: Dict, worktree: str, update_info: str):
  
          if 'newVersion' not in changes[0]:
              attr_path = changes[0]['attrPath']
--            obtain_new_version_process = await check_subprocess('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
--            changes[0]['newVersion'] = json.loads((await obtain_new_version_process.stdout.read()).decode('utf-8'))
-+            obtain_new_version_output = await check_subprocess_output('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
-+            changes[0]['newVersion'] = json.loads(obtain_new_version_output.decode('utf-8'))
+-            obtain_new_version_output = await check_subprocess_output('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
++            obtain_new_version_output = await check_subprocess_output(
++                ['nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json'],
++                capture_stdout=True,
++                capture_stderr=True,
++                cwd=worktree,
++            )
+             changes[0]['newVersion'] = json.loads(obtain_new_version_output.decode('utf-8'))
  
          if 'files' not in changes[0]:
--            changed_files_process = await check_subprocess('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
--            changed_files = (await changed_files_process.stdout.read()).splitlines()
-+            changed_files_output = await check_subprocess_output('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
-+            changed_files = changed_files_output.splitlines()
+-            changed_files_output = await check_subprocess_output('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
++            changed_files_output = await check_subprocess_output(
++                ['git', 'diff', '--name-only', 'HEAD'],
++                capture_stdout=True,
++                cwd=worktree,
++            )
+             changed_files = changed_files_output.splitlines()
              changes[0]['files'] = changed_files
  
-             if len(changed_files) == 0:
-@@ -174,8 +176,8 @@ async def start_updates(max_workers: int, keep_going: bool, commit: bool, packag
+@@ -176,7 +208,10 @@ async def start_updates(max_workers: int, keep_going: bool, commit: bool, packag
          # Do not create more workers than there are packages.
          num_workers = min(max_workers, len(packages))
  
--        nixpkgs_root_process = await check_subprocess('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
--        nixpkgs_root = (await nixpkgs_root_process.stdout.read()).decode('utf-8').strip()
-+        nixpkgs_root_output = await check_subprocess_output('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
-+        nixpkgs_root = nixpkgs_root_output.decode('utf-8').strip()
+-        nixpkgs_root_output = await check_subprocess_output('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
++        nixpkgs_root_output = await check_subprocess_output(
++            ['git', 'rev-parse', '--show-toplevel'],
++            capture_stdout=True,
++        )
+         nixpkgs_root = nixpkgs_root_output.decode('utf-8').strip()
  
          # Set up temporary directories when using auto-commit.
-         for i in range(num_workers):
