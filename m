@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.strings: Prevent paths as inputs in some functions
-Date: Tue, 18 Apr 2023 13:10:22 +0000
-Message-ID: <221204.c1513108550@nixpkgs.nixlore.dev>
-In-Reply-To: <221204@nixpkgs.nixlore.dev>
-References: <221204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry-wayland: set SDL environment variables
+Date: Thu, 20 Apr 2023 05:03:18 +0000
+Message-ID: <221396.c1515717834@nixpkgs.nixlore.dev>
+In-Reply-To: <221396@nixpkgs.nixlore.dev>
+References: <221396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221204#issuecomment-1513108550
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221396#issuecomment-1515717834
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-47/27387/1
+@chkno @fgaz @TheKostins Any feedback on this?
