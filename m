@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] forgejo: build from source
-Date: Thu, 20 Apr 2023 22:41:06 +0000
-Message-ID: <226974.rc1173151583@nixpkgs.nixlore.dev>
-In-Reply-To: <226974.patch.e6a04bc9eff5@nixpkgs.nixlore.dev>
-References: <226974@nixpkgs.nixlore.dev> <226974.patch.e6a04bc9eff5@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2023 22:50:13 +0000
+Message-ID: <226974.rc1173156149@nixpkgs.nixlore.dev>
+In-Reply-To: <226974.rc1173151583@nixpkgs.nixlore.dev>
+References: <226974@nixpkgs.nixlore.dev> <226974.rc1173151583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226974#discussion_r1173151583
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226974#discussion_r1173156149
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  ## $data is not available in go-modules.drv and preBuild isn't needed
 
-```suggestion
-  # $data is not available in go-modules.drv and preBuild isn't needed
-```
+yeah, double `#` is a bit of a habit of mine :sweat_smile: 
 
-even if it isn't required, if it does nothing undesirable we should just leave it as is.
+will remove it :+1:
