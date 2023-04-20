@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orbiton: 2.60.5 -> 2.60.6
-Date: Thu, 20 Apr 2023 18:56:17 +0000
-Message-ID: <227315.patch.3a2a54468aea@nixpkgs.nixlore.dev>
-In-Reply-To: <227315@nixpkgs.nixlore.dev>
-References: <227315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] lib: add missing removeAttrs builtin
+Date: Thu, 20 Apr 2023 18:59:05 +0000
+Message-ID: <227316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227315/commits/3a2a54468aeabbe02fc1547e9ed4c6bdc03af7dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227316
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/orbiton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #227124.
 
-diff --git a/pkgs/applications/editors/orbiton/default.nix b/pkgs/applications/editors/orbiton/default.nix
-index ec8eb24073c2..321bd1358e2f 100644
---- a/pkgs/applications/editors/orbiton/default.nix
-+++ b/pkgs/applications/editors/orbiton/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.60.5";
-+  version = "2.60.6";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     rev = "v${version}";
--    hash = "sha256-gCE4mrZXLFteZKUPDsAc1hS1I/WTns9I9oZE5bAF7fU=";
-+    hash = "sha256-uDxdv7HlswGsuM4UewZOO45/P9jIOo4bb0T1RrQqtpg=";
-   };
- 
-   vendorHash = null;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227316
+base-commit: 0519f6c5137778c5c2c9a1ea0a09b21c90e1b4fb
