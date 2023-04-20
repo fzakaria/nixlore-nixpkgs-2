@@ -1,72 +1,35 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netbird: 0.14.6 -> 0.16.0
-Date: Thu, 20 Apr 2023 11:23:07 +0000
-Message-ID: <227243.patch.3288cbdd097d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/netbird: allow configuring dns
+Date: Thu, 20 Apr 2023 11:23:08 +0000
+Message-ID: <227243.patch.d5bb5259e4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <227243@nixpkgs.nixlore.dev>
 References: <227243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227243/commits/3288cbdd097da51b371e6d6d1cabe72644d69c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227243/commits/d5bb5259e4ea86ab1e472dc4d1bcf897d0f6fba8
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add updateScript
 ---
- pkgs/tools/networking/netbird/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/netbird.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index eaa905939c06..93ce3a08308a 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , nixosTests
-+, nix-update-script
- , buildGoModule
- , fetchFromGitHub
- , installShellFiles
-@@ -29,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.14.6";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-S11PshEVwOYPb8RGs5joC3Cr8CNKAenK6JRd/oV4LNQ=";
-+    sha256 = "sha256-HtkMwy+8Af69vOz9VYMozOzW/W7CFSXlWR0vLlmYCeY=";
-   };
- 
--  vendorHash = "sha256-RyTfEZPwr2CNb9M8vGmo4gtbqQDh2KWApyz2Yx6qPmk=";
-+  vendorHash = "sha256-lag/usfAvpZhWeVe1wB3SJJsTCLcBeh04RvkE803OqQ=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
-@@ -61,7 +62,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/netbirdio/netbird/client/system.version=${version}"
-+    "-X github.com/netbirdio/netbird/version.version=${version}"
-     "-X main.builtBy=nix"
-   ];
- 
-@@ -97,7 +98,10 @@ buildGoModule rec {
-       --replace "Exec=/usr/bin/netbird-ui" "Exec=$out/bin/netbird-ui"
-   '';
- 
--  passthru.tests.netbird = nixosTests.netbird;
-+  passthru = {
-+    tests.netbird = nixosTests.netbird;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = with lib; {
-     homepage = "https://netbird.io";
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+index 5bd9e9ca6169..647c0ce3e6d1 100644
+--- a/nixos/modules/services/networking/netbird.nix
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -41,9 +41,10 @@ in {
+       documentation = [ "https://netbird.io/docs/" ];
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
++      path = with pkgs; [
++        openresolv
++      ];
+       serviceConfig = {
+-        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
+-        DynamicUser = true;
+         Environment = [
+           "NB_CONFIG=/var/lib/netbird/config.json"
+           "NB_LOG_FILE=console"
