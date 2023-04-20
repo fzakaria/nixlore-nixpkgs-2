@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BROKEN PACKAGE: Bottles doesn't start at all after the last update
-Date: Thu, 20 Apr 2023 12:55:57 +0000
-Message-ID: <226766.c1516279518@nixpkgs.nixlore.dev>
-In-Reply-To: <226766@nixpkgs.nixlore.dev>
-References: <226766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: widen cross support using emulation
+Date: Thu, 20 Apr 2023 13:25:04 +0000
+Message-ID: <226922.merged.1681997104@nixpkgs.nixlore.dev>
+In-Reply-To: <226922@nixpkgs.nixlore.dev>
+References: <226922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226766#issuecomment-1516279518
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226922
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes to both questions. (Though not *immediately after* the merge, you must wait for [the channel](https://status.nixos.org/) to update)
+Merged into staging as fda9058affd73baa6379743da7a4b463b12849b4.
