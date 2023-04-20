@@ -1,27 +1,32 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ukmm: init at 0.7.1
-Date: Thu, 20 Apr 2023 23:48:11 +0000
-Message-ID: <226992.rc1173182453@nixpkgs.nixlore.dev>
-In-Reply-To: <226992@nixpkgs.nixlore.dev>
-References: <226992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zbar: 0.23.90 -> 0.23.92 (+ enable checkPhase)
+Date: Thu, 20 Apr 2023 23:59:36 +0000
+Message-ID: <226968.c1517075234@nixpkgs.nixlore.dev>
+In-Reply-To: <226968@nixpkgs.nixlore.dev>
+References: <226968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226992#discussion_r1173182453
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226968#issuecomment-1517075234
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/ukmm/default.nix b/pkgs/applications/emulators/ukmm/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +        "egui_dock-0.2.1" = "sha256-gGIO0boXKxLu0ABDH/uJhEZEoE/ql8E65LRmr0Xhv3s=";
-> +        "junction-0.2.0" = "sha256-6+pPp5wG1NoIj16Z+OvO4Pvy0jnQibn/A9cTaHAEVq4=";
-> +        "msbt-0.1.1" = "sha256-PtBs60xgYrwS7yPnRzXpExwYUD3azIaqObRnnJEL5dE=";
-> +        "msyt-1.2.1" = "sha256-aw5whCoQBhO0u9Fx2rTO1sRuPdGnAAlmPWv5q8CbQcI=";
-> +      };
-> +  };
-> +
-> +  doCheck = false;
-
-I'm also curious - what was wrong with the tests?
+Fails for me on macos 10.15:
+```
+make[3]: Entering directory '/private/tmp/nix-build-zbar-0.23.92.drv-0/source'
+  CC       test/test_images.o
+  CXX      test/test_cpp.o
+  CC       test/test_decode-test_decode.o
+  CXX      test/test_cpp_img.o
+  CC       test/test_proc.o
+  CC       test/test_jpeg.o
+  CC       test/test_convert.o
+test/test_jpeg.c:25:10: fatal error: 'argp.h' file not found
+#include <argp.h>
+         ^~~~~~~~
+test/test_decode.c:24:10: fatal error: 'argp.h' file not found
+#include <argp.h>
+         ^~~~~~~~
+```
+ofborg seems to agree.
