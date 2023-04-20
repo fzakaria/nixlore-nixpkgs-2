@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
-Date: Thu, 20 Apr 2023 17:32:45 +0000
-Message-ID: <227301.rc1172902090@nixpkgs.nixlore.dev>
-In-Reply-To: <227301.rc1172900216@nixpkgs.nixlore.dev>
-References: <227301@nixpkgs.nixlore.dev> <227301.rc1172900216@nixpkgs.nixlore.dev>
+Subject: firefox module: unable to pass third-party native messaging hosts
+Date: Thu, 20 Apr 2023 17:34:15 +0000
+Message-ID: <227303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301#discussion_r1172902090
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227303
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11522,9 +11522,13 @@ with pkgs;
-> [...]
-> -  qownnotes = darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
-> +  qownnotes-qt5 = if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
->      inherit (libsForQt5) qmake qtbase qtdeclarative qtsvg qttools qtwayland qtwebsockets qtx11extras qtxmlpatterns wrapQtAppsHook;
-> -  };
-> +  } else libsForQt5.callPackage ../applications/office/qownnotes { };
-> +  qownnotes-qt6 = if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
-> +    inherit (qt6Packages) qmake qtbase qtdeclarative qtsvg qttools qtwayland qtwebsockets qt5compat wrapQtAppsHook;
-> +  } else qt6Packages.callPackage ../applications/office/qownnotes { };
+### Describe the bug
+I'd like to use an out-of-tree (or to-be-PR'ed) native messaging host package. 
 
-The `stdenv` override is needed for `libsForQt5.callPackage`, but not necessarily for `qt6Packages.callPackage`, I guess.
+The way https://github.com/NixOS/nixpkgs/pull/201033 currently sets this up requires me to edit `nixos/modules/programs/firefox.nix` and add a custom NixOS option to enable that specific application - it's not possible to just configure an additional native messaging host by passing another derivation via `nixpkgs.config.firefox`.
+
+IMHO `nixpkgs.config.firefox.nativeMessagingHosts` should be a list of packages (or paths pointing to the JSON files themselves), allowing to add arbitrary native messaging hosts, and the current options should just add to it.
+
+Pinging @linsui @danth @AndersonTorres, WDYT?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227303
