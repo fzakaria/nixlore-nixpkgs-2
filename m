@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.3.1 -> 0.4.3
-Date: Thu, 20 Apr 2023 01:18:55 +0000
-Message-ID: <227048.merged.1681953535@nixpkgs.nixlore.dev>
-In-Reply-To: <227048@nixpkgs.nixlore.dev>
-References: <227048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flix: init at 0.35.0
+Date: Thu, 20 Apr 2023 01:19:07 +0000
+Message-ID: <227034.c1515579470@nixpkgs.nixlore.dev>
+In-Reply-To: <227034@nixpkgs.nixlore.dev>
+References: <227034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227048
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227034#issuecomment-1515579470
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83a0b3472c409eb1777361fc3225b1f8d8090665.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/912
