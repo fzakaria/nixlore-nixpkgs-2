@@ -1,41 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iptsd: 1.1.1 -> 1.2.0
-Date: Thu, 20 Apr 2023 00:40:44 +0000
-Message-ID: <227172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iptsd: 1.1.1 -> 1.2.0
+Date: Thu, 20 Apr 2023 00:40:45 +0000
+Message-ID: <227172.patch.bbf43798b904@nixpkgs.nixlore.dev>
+In-Reply-To: <227172@nixpkgs.nixlore.dev>
+References: <227172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227172/commits/bbf43798b904cc963f4515f86a32d20caa124c24
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/linux-surface/iptsd/compare/v1.1.1...v1.2.0
 
 Changelog: https://github.com/linux-surface/iptsd/releases/tag/v1.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227172
-base-commit: 603e89eef935b22754e1406364ba0921997c71c4
+ pkgs/applications/misc/iptsd/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
+index e117313861f5..1cd2da0099c4 100644
+--- a/pkgs/applications/misc/iptsd/default.nix
++++ b/pkgs/applications/misc/iptsd/default.nix
+@@ -6,6 +6,8 @@
+ , ninja
+ , pkg-config
+ , cli11
++, eigen
++, fmt
+ , hidrd
+ , inih
+ , microsoft_gsl
+@@ -15,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iptsd";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-surface";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-IwvoqmqJTM6xtEp7AzLgT4dZgRsmXYmu6Zivx3oSm+Q=";
++    hash = "sha256-8RE93pIg5fVAYOOq8zHlWy0uTxep7hrJlowPu48beTs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,6 +37,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     cli11
++    eigen
++    fmt
+     hidrd
+     inih
+     microsoft_gsl
+@@ -47,7 +51,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace etc/meson.build \
+       --replace "install_dir: unitdir" "install_dir: '$out/etc/systemd/system'" \
+       --replace "install_dir: rulesdir" "install_dir: '$out/etc/udev/rules.d'"
+-    substituteInPlace etc/udev/50-ipts.rules \
++    substituteInPlace etc/udev/50-iptsd.rules.in \
+       --replace "/bin/systemd-escape" "${systemd}/bin/systemd-escape"
+   '';
+ 
