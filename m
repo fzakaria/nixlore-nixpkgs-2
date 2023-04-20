@@ -1,58 +1,27 @@
-From: "Jules Aguillon" <jules@j3s.fr>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlformat: add maintainer Julow
-Date: Thu, 20 Apr 2023 09:42:35 +0000
-Message-ID: <227229.patch.3833306fc4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <227229@nixpkgs.nixlore.dev>
-References: <227229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: patch to fix xkb layout crash
+Date: Thu, 20 Apr 2023 09:43:29 +0000
+Message-ID: <227077.rc1172345174@nixpkgs.nixlore.dev>
+In-Reply-To: <227077.patch.df8e7b62b251@nixpkgs.nixlore.dev>
+References: <227077@nixpkgs.nixlore.dev> <227077.patch.df8e7b62b251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229/commits/3833306fc4c166e54062c99796b6bc309a0defef
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227077#discussion_r1172345174
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocamlformat/ocamlformat-lib.nix  | 2 +-
- .../ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix           | 2 +-
- pkgs/development/tools/ocaml/ocamlformat/generic.nix            | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/patches/qtwebengine-xkb-includes.patch b/pkgs/development/libraries/qt-6/patches/qtwebengine-xkb-includes.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> ++++ b/src/3rdparty/chromium/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc	2023-04-19 22:01:35.860196284 +0900
+> +@@ -637,8 +637,7 @@
+> +                           .variant = layout_variant.c_str(),
+> +                           .options = ""};
+> +   std::unique_ptr<xkb_context, XkbContextDeleter> context;
+> +-  context.reset(xkb_context_new(XKB_CONTEXT_NO_DEFAULT_INCLUDES));
+> +-  xkb_context_include_path_append(context.get(), "/usr/share/X11/xkb");
+> ++  context.reset(xkb_context_new(XKB_CONTEXT_NO_FLAGS));
 
-diff --git a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-lib.nix b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-lib.nix
-index af8b574d5d6f..a95f8d9a410b 100644
---- a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-lib.nix
-+++ b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-lib.nix
-@@ -20,7 +20,7 @@ buildDunePackage {
-   meta = {
-     homepage = "https://github.com/ocaml-ppx/ocamlformat";
-     description = "Auto-formatter for OCaml code (library)";
--    maintainers = [ lib.maintainers.Zimmi48 lib.maintainers.marsam ];
-+    maintainers = with lib.maintainers; [ Zimmi48 marsam Julow ];
-     license = lib.licenses.mit;
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix
-index 81328dc78df6..abd3a33dde8e 100644
---- a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix
-+++ b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix
-@@ -30,6 +30,6 @@ buildDunePackage rec {
-     homepage = "https://github.com/ocaml-ppx/ocamlformat";
-     description = "Auto-formatter for OCaml code (RPC mode)";
-     license = licenses.mit;
--    maintainers = with maintainers; [ Zimmi48 marsam ];
-+    maintainers = with maintainers; [ Zimmi48 marsam Julow ];
-   };
- }
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-index 0d38d2e0ac02..d63d0d9894b0 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-@@ -25,7 +25,7 @@ in buildDunePackage {
-   meta = {
-     homepage = "https://github.com/ocaml-ppx/ocamlformat";
-     description = "Auto-formatter for OCaml code";
--    maintainers = [ lib.maintainers.Zimmi48 lib.maintainers.marsam ];
-+    maintainers = with lib.maintainers; [ Zimmi48 marsam Julow ];
-     license = lib.licenses.mit;
-   };
- }
+So how are the relevant files (set in the NixOS module) located with this patch applied? According to https://xkbcommon.org/doc/current/group__context.html, the context is created with an empty search path.
