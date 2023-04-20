@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_i3lock-fancy-rapid_2019-10-09_=E2=86=92_202?= =?utf-8?q?1-04-21?=
-Date: Thu, 20 Apr 2023 18:50:55 +0000
-Message-ID: <221298.closed.1682016655@nixpkgs.nixlore.dev>
-In-Reply-To: <221298@nixpkgs.nixlore.dev>
-References: <221298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] base16384: init at 2.2.2
+Date: Thu, 20 Apr 2023 21:09:15 +0000
+Message-ID: <221060.closed.1682024955@nixpkgs.nixlore.dev>
+In-Reply-To: <221060@nixpkgs.nixlore.dev>
+References: <221060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221060
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
