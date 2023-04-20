@@ -1,55 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium-desktop: 0.59.2 -> 0.59.4
-Date: Thu, 20 Apr 2023 17:38:45 +0000
-Message-ID: <227305.patch.ed4ed0c0e141@nixpkgs.nixlore.dev>
-In-Reply-To: <227305@nixpkgs.nixlore.dev>
-References: <227305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: don't start until network is online
+Date: Thu, 20 Apr 2023 17:45:46 +0000
+Message-ID: <227271.c1516716738@nixpkgs.nixlore.dev>
+In-Reply-To: <227271@nixpkgs.nixlore.dev>
+References: <227271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227305/commits/ed4ed0c0e141094f3ff643bbbb1ecc21db26f018
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227271#issuecomment-1516716738
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/desktop.nix | 6 +++---
- pkgs/applications/office/trilium/server.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+This should be unnecessary, and in some cases can be harmful to tailscale working. network-online.target is kind of a legacy antipattern in systemd, it only exists because pre-systemd init systems had this idea that the network becomes "online" at some point and then is always there and never changing ever again.
 
-diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
-index 97f8586894dc..c376d4151406 100644
---- a/pkgs/applications/office/trilium/desktop.nix
-+++ b/pkgs/applications/office/trilium/desktop.nix
-@@ -6,13 +6,13 @@
- 
- let
-   pname = "trilium-desktop";
--  version = "0.59.2";
-+  version = "0.59.4";
- 
-   linuxSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--  linuxSource.sha256 = "1mnggfb16vi02dikhnsc3nbdrb0m25f9lch4d1r65lr6svw7sxjp";
-+  linuxSource.sha256 = "0vv58bcwx62slrc6f7ra61m71nqh6pb2rg4h99f8krj2h56zhrij";
- 
-   darwinSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-mac-x64-${version}.zip";
--  darwinSource.sha256 = "0j07yxfgvqn76bfpbqlvabdkbfrhp5g4f58w9gf6g1n9ky7w7dzj";
-+  darwinSource.sha256 = "18jdz32i0blh3hrdyh558fmqncjrnv1j1g3hwjcph8hi90pqycdr";
- 
-   meta = metaCommon // {
-     mainProgram = "trilium";
-diff --git a/pkgs/applications/office/trilium/server.nix b/pkgs/applications/office/trilium/server.nix
-index bb785c4ef4c6..6db1f4e036a0 100644
---- a/pkgs/applications/office/trilium/server.nix
-+++ b/pkgs/applications/office/trilium/server.nix
-@@ -3,8 +3,8 @@
- 
- let
-   serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--  serverSource.sha256 = "1i7rrzj40ixi4l4hhxdn9n0b8zmm40ycprhaklh9kk39v38rai3y";
--  version = "0.59.2";
-+  serverSource.sha256 = "1ys9vnxrxhy52accqxkmvf63kqwaf3ba6ysk3a8wfn2rwxa766g8";
-+  version = "0.59.4";
- in stdenv.mkDerivation rec {
-   pname = "trilium-server";
-   inherit version;
+But in reality, "network online-ness" is a very fuzzy concept that breaks down in all but the most trivial configurations. Even more "fun", pulling network-online.target into the bootup sequence creates a forced synchronization point that removes a lot of parallelism and greatly slows down bootup a lot in less-than-perfect environments. For example, if you boot a laptop someplace where you don't have wifi settings saved yet, network-online.target will block boot for several minutes until it gives up, and all the stuff that depends on network-online.target will not start at all until started manually.
+
+The modern recommendation for network-enabled daemons, is to start as soon as it is safe to (after network-pre.target, because firewalls etc. order themselves before network-pre) and dynamically react to changes in the network stack, so that they notice when they need to do stuff. Tailscale does this, it monitors interface and routing table state via netlink and changes states/retries/goes quiescent depending on the network state it sees.
+
+If you're seeing tailscale not doing that, then that's a bug that should be looked into upstream, because Tailscale should start correctly right after network-pre and adapt gracefully as the network stack comes up and changes. Papering over those issues during boot with network-online.target will just lead to even more subtle, hard to debug problems when networking state changes at runtime after boot (e.g. network interface flaps, or a new network interface is connected, or a sysadmin run a BGP daemon that causes a mass reconfiguration of the network...).
