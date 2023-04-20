@@ -1,32 +1,19 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rivet: fix rivet-mkhtml
-Date: Thu, 20 Apr 2023 20:13:49 +0000
-Message-ID: <227331.patch.c80820ba4774@nixpkgs.nixlore.dev>
-In-Reply-To: <227331@nixpkgs.nixlore.dev>
-References: <227331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.11?=
+Date: Thu, 20 Apr 2023 20:19:28 +0000
+Message-ID: <227279.r1394703666@nixpkgs.nixlore.dev>
+In-Reply-To: <227279@nixpkgs.nixlore.dev>
+References: <227279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227331/commits/c80820ba477410ba702a53f7677bf27a844bfab6
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227279#pullrequestreview-1394703666
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/rivet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
-index 6357c6752717..4c1c7f454466 100644
---- a/pkgs/development/libraries/physics/rivet/default.nix
-+++ b/pkgs/development/libraries/physics/rivet/default.nix
-@@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
-       --replace '"less"' '"${less}/bin/less"'
-     substituteInPlace bin/rivet-mkhtml \
-       --replace '"make-plots"' \"$out/bin/make-plots\" \
--      --replace '"rivet-cmphistos"' \"$out/bin/rivet-cmphistos\"
-+      --replace '"rivet-cmphistos"' \"$out/bin/rivet-cmphistos\" \
-+      --replace 'ch_cmd = [sys.executable, os.path.join(os.path.dirname(__file__),' 'ch_cmd = [('
-   '';
- 
-   configureFlags = [
+running that the evening on my desktop, looks good so far for my simple usecase on a 6.1.24-xanmod
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
