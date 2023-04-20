@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktunnel: 1.4.8 -> 1.5.2
-Date: Thu, 20 Apr 2023 08:12:05 +0000
-Message-ID: <227217.patch.5154219752cf@nixpkgs.nixlore.dev>
-In-Reply-To: <227217@nixpkgs.nixlore.dev>
-References: <227217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktop: init at 0.3.5
+Date: Thu, 20 Apr 2023 08:16:20 +0000
+Message-ID: <227199.rc1172240568@nixpkgs.nixlore.dev>
+In-Reply-To: <227199.patch.67fcbcf33c93@nixpkgs.nixlore.dev>
+References: <227199@nixpkgs.nixlore.dev> <227199.patch.67fcbcf33c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227217/commits/5154219752cf5a85a173d92cec480fe46bd5109e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227199#discussion_r1172240568
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/ktunnel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/ktop/default.nix b/pkgs/applications/networking/cluster/ktop/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    owner = "vladimirvivien";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-nkIRVt2kqsE9QBYvvHmupohnzH+OBcwWwV16rMePw4I=";
+> +  };
+> +
+> +  vendorHash = "sha256-IiAMmHOq69WMT2B1q9ZV2fGDnLr7AbRm1P7ACSde2FE=";
+> +  ldflags = [ "-s" "-w" ];
 
-diff --git a/pkgs/applications/networking/cluster/ktunnel/default.nix b/pkgs/applications/networking/cluster/ktunnel/default.nix
-index 368532dbef4e..449301c0602e 100644
---- a/pkgs/applications/networking/cluster/ktunnel/default.nix
-+++ b/pkgs/applications/networking/cluster/ktunnel/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, buildGoModule, fetchFromGitHub }:
- let
--  version = "1.4.8";
-+  version = "1.5.2";
- in
- buildGoModule {
-   pname = "ktunnel";
-@@ -10,14 +10,14 @@ buildGoModule {
-     owner  = "omrikiei";
-     repo   = "ktunnel";
-     rev    = "v${version}";
--    sha256 = "sha256-Iw7Z4iuKxmRrS51KP3k/ouXW4xssdNgxDDzNQR2Zygg=";
-+    sha256 = "sha256-QZL3TSvxSPuBjjATAqoAOZNBSB6NCGfHHG2dq8C4Wwk=";
-   };
- 
-   ldflags = [
-     "-s" "-w"
-   ];
- 
--  vendorSha256 = "sha256-p9AYZWNO2oqLich0qzZYuAk55HqB6ttS66ORuNZ4rJg=";
-+  vendorHash = "sha256-Q8t/NWGeUB1IpxdsxvyvbYh/adtcA4p+7bcCy9YFjsw=";
- 
-   preCheck = "export HOME=$(mktemp -d)";
- 
+Upstream sets the version using ldflags. (See https://github.com/vladimirvivien/ktop/blob/cb3a80f1ea70c6fbc1207c2b2340314aa19962b8/.goreleaser.yml#L34)
+
+We should probably do the same here.
+
+Upstream also sets the commit sha, but we don't have immediate access to that here so setting the version should be fine enough.
+
+```suggestion
+  ldflags = [ "-s" "-w" "-X github.com/vladimirvivien/ktop/buildinfo.Version=v${version}" ];
+```
