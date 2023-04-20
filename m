@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: 19_beta -> 20
-Date: Thu, 20 Apr 2023 13:37:28 +0000
-Message-ID: <225875.c1516345432@nixpkgs.nixlore.dev>
-In-Reply-To: <225875@nixpkgs.nixlore.dev>
-References: <225875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trackpoint: make activateScript recursive
+Date: Thu, 20 Apr 2023 13:37:29 +0000
+Message-ID: <225942.c1516345455@nixpkgs.nixlore.dev>
+In-Reply-To: <225942@nixpkgs.nixlore.dev>
+References: <225942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225875#issuecomment-1516345432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225942#issuecomment-1516345455
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
