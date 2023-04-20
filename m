@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libite: 2.5.2 -> 2.5.3
-Date: Thu, 20 Apr 2023 17:55:20 +0000
-Message-ID: <227306.patch.9984bf867672@nixpkgs.nixlore.dev>
-In-Reply-To: <227306@nixpkgs.nixlore.dev>
-References: <227306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva-minimal: 2.17.0 -> 2.18.0
+Date: Thu, 20 Apr 2023 18:03:16 +0000
+Message-ID: <227146.closed.1682013796@nixpkgs.nixlore.dev>
+In-Reply-To: <227146@nixpkgs.nixlore.dev>
+References: <227146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227306/commits/9984bf867672fb52851ef0ae1e0b5848575a9806
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libite/default.nix b/pkgs/development/libraries/libite/default.nix
-index 7dfb66dced90..900146f6b011 100644
---- a/pkgs/development/libraries/libite/default.nix
-+++ b/pkgs/development/libraries/libite/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libite";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "troglobit";
-     repo = "libite";
-     rev = "v${version}";
--    sha256 = "sha256-iviHxGXYUMjTgafkG4aqeHd9cnHA2VNhYG2eUta9R0Q=";
-+    sha256 = "sha256-orxmd6yItB6XLj650RQb0CP/EnN9563v+P9xz9LEJkY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Closed without merging.
