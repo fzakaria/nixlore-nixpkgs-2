@@ -1,15 +1,17 @@
-From: "kiberOgur4ik" <kiberOgur4ik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-jellyfin: 1.0.2 -> 1.0.4
-Date: Thu, 20 Apr 2023 09:54:55 +0000
-Message-ID: <225590.closed.1681984495@nixpkgs.nixlore.dev>
-In-Reply-To: <225590@nixpkgs.nixlore.dev>
-References: <225590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn3: 19_beta -> 20
+Date: Thu, 20 Apr 2023 13:37:28 +0000
+Message-ID: <225875.c1516345432@nixpkgs.nixlore.dev>
+In-Reply-To: <225875@nixpkgs.nixlore.dev>
+References: <225875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225590
-X-GitHub-Login: kiberOgur4ik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225875#issuecomment-1516345432
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2106
