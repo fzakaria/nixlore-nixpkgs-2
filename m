@@ -1,37 +1,15 @@
-From: "kiber_ogur4ik" <abrew1330@gmail.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-jellyfin: 1.0.2 -> 1.0.4
-Date: Thu, 20 Apr 2023 10:07:08 +0000
-Message-ID: <227234.patch.3348bc45086f@nixpkgs.nixlore.dev>
-In-Reply-To: <227234@nixpkgs.nixlore.dev>
-References: <227234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ocamlformat 0 25 1
+Date: Thu, 20 Apr 2023 10:09:00 +0000
+Message-ID: <227229.c1516069072@nixpkgs.nixlore.dev>
+In-Reply-To: <227229@nixpkgs.nixlore.dev>
+References: <227229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227234/commits/3348bc45086f65404ecb71adc7d85f7d68246332
-X-GitHub-Login: kiberOgur4ik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227229#issuecomment-1516069072
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/jellyfin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/mopidy/jellyfin.nix b/pkgs/applications/audio/mopidy/jellyfin.nix
-index 7790380f9b76..33218cf86812 100644
---- a/pkgs/applications/audio/mopidy/jellyfin.nix
-+++ b/pkgs/applications/audio/mopidy/jellyfin.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-jellyfin";
--  version = "1.0.2";
-+  version = "1.0.4";
- 
-   src = python3Packages.fetchPypi {
-     inherit version;
-     pname = "Mopidy-Jellyfin";
--    sha256 = "0j7v5xx3c401r5dw1sqm1n2263chjga1d3ml85rg79hjhhhacy75";
-+    sha256 = "ny0u6HdOlZCsmIzZuQ1rql+bvHU3xkh8IdwhJVHNH9c=";
-   };
- 
-   propagatedBuildInputs = [ mopidy python3Packages.unidecode python3Packages.websocket-client ];
+Fixed.
