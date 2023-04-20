@@ -1,43 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-smokeping-prober: 0.4.2 -> 0.6.1
-Date: Thu, 20 Apr 2023 17:29:31 +0000
-Message-ID: <227302.patch.d8c569237cea@nixpkgs.nixlore.dev>
-In-Reply-To: <227302@nixpkgs.nixlore.dev>
-References: <227302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: correct libfakeXinerama path
+Date: Thu, 20 Apr 2023 17:29:47 +0000
+Message-ID: <227155.rc1172899352@nixpkgs.nixlore.dev>
+In-Reply-To: <227155.patch.11abc1fba02b@nixpkgs.nixlore.dev>
+References: <227155@nixpkgs.nixlore.dev> <227155.patch.11abc1fba02b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227302/commits/d8c569237cea41a3451914ea86ecd3be886a5975
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227155#discussion_r1172899352
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/smokeping-prober.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/X11/xpra/fix-paths.patch b/pkgs/tools/X11/xpra/fix-paths.patch
+> @@ -31,7 +31,7 @@ index d5c1c8bb10..88c77e8142 100755
+>  -            log.error("Error: cannot launch ldconfig -p to locate libfakeXinerama:")
+>  -            log.error(" %s", e)
+>  -    return find_lib("libfakeXinerama.so.1")
+> -+    return "@libfakeXinerama@/lib/libfakeXinerama.so.1"
+> ++    return "@libfakeXinerama@/lib/libfakeXinerama.so.1.0"
 
-diff --git a/pkgs/servers/monitoring/prometheus/smokeping-prober.nix b/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
-index 617af9b8998e..8515bcdd59a4 100644
---- a/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
-+++ b/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "smokeping_prober";
--  version = "0.4.2";
-+  version = "0.6.1";
- 
-   ldflags = let
-     setVars = rec {
-@@ -20,9 +20,9 @@ buildGoModule rec {
-     owner = "SuperQ";
-     repo = "smokeping_prober";
-     rev = "v${version}";
--    sha256 = "1lpcjip6qxhalldgm6i2kgbajfqy3vwfyv9jy0jdpii13lv6mzlz";
-+    sha256 = "sha256-tph9TZwMWKlJC/YweO9BU3+QRIugqc3ob5rqXThyR1c=";
-   };
--  vendorSha256 = "0p2jmlxpvpaqc445j39b4z4i3mnjrm25khv3sq6ylldcgfd31vz8";
-+  vendorHash = "sha256-emabuOm5tuPNZWmPHJWUWzFVjuLrY7biv8V/3ru73aU=";
- 
-   doCheck = true;
- 
+it got broken in https://github.com/NixOS/nixpkgs/pull/156183
