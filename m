@@ -1,39 +1,18 @@
-From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pip: 23.0.1 -> 23.1
-Date: Thu, 20 Apr 2023 23:52:13 +0000
-Message-ID: <227367.patch.9c7d0fc4267d@nixpkgs.nixlore.dev>
-In-Reply-To: <227367@nixpkgs.nixlore.dev>
-References: <227367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwm: 2022-12-14 -> 2023-04-20
+Date: Thu, 20 Apr 2023 23:53:24 +0000
+Message-ID: <227360.c1517070260@nixpkgs.nixlore.dev>
+In-Reply-To: <227360@nixpkgs.nixlore.dev>
+References: <227360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227367/commits/9c7d0fc4267df262d808d43f13697d9f10765d52
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227360#issuecomment-1517070260
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Checked it, ~~works just fine. They've sorted out 4-finger swipes :з~~
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index ebac5724d66f..a51631390b48 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "pip";
--  version = "23.0.1";
-+  version = "23.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-BSonlwKmegrlrQTTIL0avPi61/TY2M0f7kOZpSzPRQk=";
-+    hash = "sha256-f99lUcMUs60NIMStv+SsstBEWNJK7i54LzLOK0SYMdA=";
-     name = "${pname}-${version}-source";
-   };
- 
+**UPD:** actually taking that back — incredibly buggy with window switching. quite unusably so. Probably will need to find some other version to switch to.
+four finger swipes do work better — but don't return you back to normal mode after navigation, and you are getting stuck in gesture limbo)
