@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Fix the function locations always pointing to master
-Date: Thu, 20 Apr 2023 20:27:06 +0000
-Message-ID: <226057.c1516904273@nixpkgs.nixlore.dev>
-In-Reply-To: <226057@nixpkgs.nixlore.dev>
-References: <226057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: build full TEXMFROOT for non-relocated packages
+Date: Thu, 20 Apr 2023 20:42:36 +0000
+Message-ID: <226536.merged.1682023356@nixpkgs.nixlore.dev>
+In-Reply-To: <226536@nixpkgs.nixlore.dev>
+References: <226536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226057#issuecomment-1516904273
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226536
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-04-20-documentation-team-meeting-notes-42/27470/1
+Merged into master as 9a6f2869b6646e67f01e8211a4c5497214a5a604.
