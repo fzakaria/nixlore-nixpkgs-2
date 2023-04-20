@@ -1,40 +1,47 @@
-From: "K900" <me@0upti.me>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/pipewire: don't enable pipewire in test VM
-Date: Thu, 20 Apr 2023 12:49:27 +0000
-Message-ID: <227255.patch.7a86a7f9edb0@nixpkgs.nixlore.dev>
-In-Reply-To: <227255@nixpkgs.nixlore.dev>
-References: <227255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireplumber: start wireplumber after xdg-deskop-portal if enabled
+Date: Thu, 20 Apr 2023 12:52:45 +0000
+Message-ID: <227256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227255/commits/7a86a7f9edb07a5f8e5025acbac44a87223281f7
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227256
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not actually used
----
- nixos/tests/installed-tests/pipewire.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/installed-tests/pipewire.nix b/nixos/tests/installed-tests/pipewire.nix
-index b04265658fcf..6e69ada8612f 100644
---- a/nixos/tests/installed-tests/pipewire.nix
-+++ b/nixos/tests/installed-tests/pipewire.nix
-@@ -1,15 +1,5 @@
--{ pkgs, lib, makeInstalledTest, ... }:
-+{ pkgs, makeInstalledTest, ... }:
- 
- makeInstalledTest {
-   tested = pkgs.pipewire;
--  testConfig = {
--    hardware.pulseaudio.enable = false;
--    services.pipewire = {
--      enable = true;
--      pulse.enable = true;
--      jack.enable = true;
--      alsa.enable = true;
--      alsa.support32Bit = true;
--    };
--  };
- }
+A simple change that ensures that if `xdg-desktop-portal` is enabled in system config, then wireplumber is started after it. On all my machines, I get the following journal messages on each boot:
+```
+Apr 20 13:46:28 loki wireplumber[2477]: Can't find org.freedesktop.portal.Desktop. Is xdg-desktop-portal running?
+Apr 20 13:46:28 loki wireplumber[2477]: found session bus but no portal
+```
+After this change, I no longer see this issue. I do still see errors like so, but will target those in another PR:
+```
+Apr 20 13:46:30 loki wireplumber[2477]: <WpPortalPermissionStorePlugin:0x4c7c40> Failed to call Lookup: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for camera
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227256
+base-commit: 555daa9d339b3df75e58ee558a4fec98ea92521e
