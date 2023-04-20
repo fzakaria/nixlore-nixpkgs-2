@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umlet: 15.0.0 -> 15.1.0
-Date: Thu, 20 Apr 2023 09:17:51 +0000
-Message-ID: <225177.rc1172314168@nixpkgs.nixlore.dev>
-In-Reply-To: <225177.rc1160902597@nixpkgs.nixlore.dev>
-References: <225177@nixpkgs.nixlore.dev> <225177.rc1160902597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.hack_parallel: disable for OCaml < 4.08 (broken)
+Date: Thu, 20 Apr 2023 09:28:32 +0000
+Message-ID: <225376.rc1172327754@nixpkgs.nixlore.dev>
+In-Reply-To: <225376.patch.b920a01f9f8f@nixpkgs.nixlore.dev>
+References: <225376@nixpkgs.nixlore.dev> <225376.patch.b920a01f9f8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225177#discussion_r1172314168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225376#discussion_r1172327754
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/umlet/default.nix b/pkgs/tools/misc/umlet/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
->    src = fetchurl {
-> -    url = "https://www.umlet.com/umlet_${major}_${minor}/umlet-standalone-${version}.zip";
-> -    sha256 = "sha256-gdvhqYGyrFuQhhrkF26wXb3TQLRCLm59/uSxTPmHdAE=";
-> +    # NOTE: The download URL breaks consistency - sometimes w/ patch versions
-> +    # and sometimes w/o. Furthermore, for 15.1.0 they moved everything to the
-> +    # new /download subfolder.
-> +    # As releases are very rarely, just modify it by hand..
-> +    url = "https://www.umlet.com/download/umlet_15_1/umlet-standalone-15.1.zip";
+> diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
+> @@ -8,7 +8,7 @@ buildDunePackage rec {
+>     pname = "ocaml-migrate-parsetree";
+>     version = "1.8.0";
+>  
+> -   useDune2 = lib.versionAtLeast ocaml.version "4.08";
+> +   duneVersion = if lib.versionAtLeast ocaml.version "4.08" then "3" else "1";
 
-https://web.archive.org/web/20230420091733/https://www.umlet.com/download/umlet_15_1/umlet-standalone-15.1.zip
+@vbgl this seems to break coq-nix-toolbox for Coq 8.11 and 8.12 (using OCaml 4.10.2): https://github.com/coq-community/coq-nix-toolbox/actions/runs/4752181770/jobs/8442234540?pr=143
