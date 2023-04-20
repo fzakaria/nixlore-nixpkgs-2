@@ -1,40 +1,33 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wdisplays: fix icon in desktop file
-Date: Thu, 20 Apr 2023 13:09:53 +0000
-Message-ID: <227260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wdisplays: fix icon in desktop file
+Date: Thu, 20 Apr 2023 13:09:54 +0000
+Message-ID: <227260.patch.0a2d0991316d@nixpkgs.nixlore.dev>
+In-Reply-To: <227260@nixpkgs.nixlore.dev>
+References: <227260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227260/commits/0a2d0991316db415f26bdde1d6fa8728bb90d48e
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes the path of the icon for wdisplays. Until this change, the icon was unfound due to the name of the icon not representing the name of the icon.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227260
-base-commit: 10a0be03de97933b0e550b244cafa81834ac459d
+ pkgs/tools/graphics/wdisplays/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/graphics/wdisplays/default.nix b/pkgs/tools/graphics/wdisplays/default.nix
+index a0803ff2132a..b05aa13ea601 100644
+--- a/pkgs/tools/graphics/wdisplays/default.nix
++++ b/pkgs/tools/graphics/wdisplays/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-cOF3+T34zPro58maWUouGG+vlLm2C5NfcH7PZhSvApE=";
+   };
+ 
++  patchPhase = ''
++    substituteInPlace ./resources/wdisplays.desktop.in --replace "@app_id@" "wdisplays"
++  '';
++
+   meta = with lib; {
+     description = "A graphical application for configuring displays in Wayland compositors";
+     homepage = "https://github.com/luispabon/wdisplays";
