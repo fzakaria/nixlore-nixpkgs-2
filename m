@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update JAX
-Date: Thu, 20 Apr 2023 14:05:03 +0000
-Message-ID: <227145.c1516392681@nixpkgs.nixlore.dev>
-In-Reply-To: <227145@nixpkgs.nixlore.dev>
-References: <227145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: disable failing test
+Date: Thu, 20 Apr 2023 14:06:33 +0000
+Message-ID: <227241.r1394086390@nixpkgs.nixlore.dev>
+In-Reply-To: <227241@nixpkgs.nixlore.dev>
+References: <227241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227145#issuecomment-1516392681
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227241#pullrequestreview-1394086390
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela I am having trouble making the build succeed with `cudaSupport = true`.
-Indeed, I get errors saying that `external/local_config_cuda/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc` is not a directory. Do you think that we need to introduce more patches ?
-I found an [old issue](https://github.com/google/jax/issues/9534) you submitted related to the cuda build failing with clang. Is it somehow linked ?
+Approved.
+
+Builds for me
+
+Reviewed-by: nomeata <nomeata@users.noreply.github.com>
