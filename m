@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: widen cross support using emulation
-Date: Thu, 20 Apr 2023 13:25:04 +0000
-Message-ID: <226922.merged.1681997104@nixpkgs.nixlore.dev>
-In-Reply-To: <226922@nixpkgs.nixlore.dev>
-References: <226922@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: isl_0_20
+Date: Thu, 20 Apr 2023 13:30:05 +0000
+Message-ID: <226578.c1516334050@nixpkgs.nixlore.dev>
+In-Reply-To: <226578@nixpkgs.nixlore.dev>
+References: <226578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226922
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226578#issuecomment-1516334050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fda9058affd73baa6379743da7a4b463b12849b4.
+Try adding `autoreconfHook` to nativeBuildInputs
