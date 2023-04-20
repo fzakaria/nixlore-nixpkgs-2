@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 2.24.2 -> 2.24.3
-Date: Thu, 20 Apr 2023 12:28:03 +0000
-Message-ID: <227236.merged.1681993683@nixpkgs.nixlore.dev>
-In-Reply-To: <227236@nixpkgs.nixlore.dev>
-References: <227236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.4.0 -> 23.4.6
+Date: Thu, 20 Apr 2023 12:29:36 +0000
+Message-ID: <227237.c1516243727@nixpkgs.nixlore.dev>
+In-Reply-To: <227237@nixpkgs.nixlore.dev>
+References: <227237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227236
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227237#issuecomment-1516243727
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51cea54f0677952fd503f88826dec0c25c01896e.
+> No need, just reword the commit and force push to your branch :)
+
+Seems like I need to pull those ~~10+GB~~ 3.5GB git repo down anyway... I hate do do that on multiple machines, so I can work everywhere (some of them are small VMs)... 😅
