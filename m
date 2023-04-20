@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] SDL2: default drmSupport to false
-Date: Thu, 20 Apr 2023 13:42:13 +0000
-Message-ID: <227223.merged.1681998133@nixpkgs.nixlore.dev>
-In-Reply-To: <227223@nixpkgs.nixlore.dev>
-References: <227223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireplumber: start wireplumber after xdg-deskop-portal if enabled
+Date: Thu, 20 Apr 2023 13:42:28 +0000
+Message-ID: <227257.c1516352872@nixpkgs.nixlore.dev>
+In-Reply-To: <227257@nixpkgs.nixlore.dev>
+References: <227257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227223
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227257#issuecomment-1516352872
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 6ae5dc6f745d745c5ff583f9eb425717ec322f75.
+Fair enough - if this isn't really a problem I guess it's fine to just close this. It seemed odd to me that we wouldn't just start wireplumber once everything it needs is up and running, but I'm by no means an expert on this particular stack :)
