@@ -1,43 +1,32 @@
 From: "Tristan Cacqueray" <tdecacqu@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/72] haskell.packages.text-time: remove broken attribute
-Date: Thu, 20 Apr 2023 15:31:26 +0000
-Message-ID: <227288.patch.a9c8570af480@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/72] haskell.packages.ghc96.newtype-generics: relax base bound
+Date: Thu, 20 Apr 2023 15:31:27 +0000
+Message-ID: <227288.patch.09de6885112e@nixpkgs.nixlore.dev>
 In-Reply-To: <227288@nixpkgs.nixlore.dev>
 References: <227288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288/commits/a9c8570af48006685d46582d8a372cbfcf2275c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288/commits/09de6885112ec46a451ee0782ec94fa0b760bea0
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
- 2 files changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 0280da36f9a9..d356e37928da 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5326,7 +5326,6 @@ broken-packages:
-   - text-offset
-   - text-position
-   - text-register-machine
--  - text-time
-   - text-trie
-   - textual
-   - text-utf7
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 222ab07aa6c1..9a513dd5a53b 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -290649,7 +290649,6 @@ self: {
-        description = "Library for Time parsing from Text into UTCTime";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index c7e7ce62219c..743510d81987 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -93,6 +93,9 @@ self: super: {
+   # Forbids base >= 4.18
+   lukko = doJailbreak super.lukko;
  
-   "text-trie" = callPackage
++  # Forbids base >= 4.18, fix proposed: https://github.com/sjakobi/newtype-generics/pull/25
++  newtype-generics = assert !(self ? newtype-generics_0_6_2); doJailbreak super.newtype-generics;
++
+   #
+   # Too strict bounds, waiting on Hackage release in nixpkgs
+   #
