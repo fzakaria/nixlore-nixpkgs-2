@@ -1,48 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] plasma5Packages.ktexteditor: add darwin support
-Date: Thu, 20 Apr 2023 14:34:34 +0000
-Message-ID: <227274.patch.8f7d2c182909@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] plasma5Packages: relax platforms
+Date: Thu, 20 Apr 2023 14:34:35 +0000
+Message-ID: <227274.patch.b9ed2ba5165e@nixpkgs.nixlore.dev>
 In-Reply-To: <227274@nixpkgs.nixlore.dev>
 References: <227274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227274/commits/8f7d2c182909a46058deaf56903aeee032684222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227274/commits/b9ed2ba5165ec0a18f0c338074fe22a05b7f32d3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks/ktexteditor.nix          | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/kde-frameworks/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
-index 5788c07cb05c..ccc9f76b237a 100644
---- a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
-+++ b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
-@@ -1,12 +1,12 @@
- {
--  mkDerivation,
-+  mkDerivation, lib, stdenv,
-   extra-cmake-modules, perl,
-   karchive, kconfig, kguiaddons, ki18n, kiconthemes, kio, kparts, libgit2,
-   qtscript, qtxmlpatterns, sonnet, syntax-highlighting, qtquickcontrols,
-   editorconfig-core-c
- }:
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index abb11662a433..4245aa0ed20e 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -82,7 +82,7 @@ let
+                 homepage = meta.homepage or "https://kde.org";
+                 license = meta.license or license;
+                 maintainers = (meta.maintainers or []) ++ maintainers;
+-                platforms = meta.platforms or lib.platforms.linux;
++                platforms = meta.platforms or lib.platforms.all;
+               };
  
--mkDerivation {
-+mkDerivation ({
-   pname = "ktexteditor";
-   nativeBuildInputs = [ extra-cmake-modules perl ];
-   buildInputs = [
-@@ -15,4 +15,9 @@ mkDerivation {
-     editorconfig-core-c
-   ];
-   propagatedBuildInputs = [ kparts ];
--}
-+} // lib.optionalAttrs stdenv.isDarwin {
-+  postPatch = ''
-+    substituteInPlace src/part/CMakeLists.txt \
-+      --replace "kpart.desktop" "${kparts}/share/kservicetypes5/kpart.desktop"
-+  '';
-+})
+           in mkDerivation (args // {
