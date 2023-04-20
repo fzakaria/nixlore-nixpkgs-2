@@ -1,40 +1,89 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/installed-tests: allow excluding tests
-Date: Thu, 20 Apr 2023 15:04:49 +0000
-Message-ID: <227281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/installed-tests: allow excluding tests by regexp
+Date: Thu, 20 Apr 2023 15:04:50 +0000
+Message-ID: <227281.patch.00cddb32a2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <227281@nixpkgs.nixlore.dev>
+References: <227281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227281/commits/00cddb32a2a16c6e7b7ec0103bd1996c764e9181
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Oof.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a disgusting hack but upstream ginsttest-runner doesn't have an --exclude flag so...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227281
-base-commit: 364c7d4b9ec327237f10d05f3a031c85a3b5aa65
+ nixos/tests/installed-tests/default.nix | 32 ++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/tests/installed-tests/default.nix b/nixos/tests/installed-tests/default.nix
+index 78a6325a245e..44bd9095d84a 100644
+--- a/nixos/tests/installed-tests/default.nix
++++ b/nixos/tests/installed-tests/default.nix
+@@ -30,13 +30,15 @@ let
+       # Extra flags to pass to gnome-desktop-testing-runner.
+     , testRunnerFlags ? []
+ 
++    , excludeTestRegex ? null
++
+       # Extra attributes to pass to makeTest.
+       # They will be recursively merged into the attrset created by this function.
+     , ...
+     }@args:
+     makeTest
+       (recursiveUpdate
+-        rec {
++        {
+           name = tested.name;
+ 
+           meta = {
+@@ -48,7 +50,15 @@ let
+               testConfig
+             ] ++ optional withX11 ../common/x11.nix;
+ 
+-            environment.systemPackages = with pkgs; [ gnome-desktop-testing ];
++            environment.systemPackages = [
++              (pkgs.writeShellScriptBin "nixos-installed-tests-runner" ''
++                runner() {
++                  ${pkgs.gnome-desktop-testing}/bin/gnome-desktop-testing-runner ${escapeShellArgs testRunnerFlags} -d '${tested.installedTests}/share' "$@"
++                }
++
++                runner ${optionalString (excludeTestRegex != null) "$(runner --list | cut -d ' ' -f 1 | grep -v ${escapeShellArg excludeTestRegex})"}
++              '')
++            ];
+ 
+             # The installed tests need to be added to the test VM’s closure.
+             # Otherwise, their dependencies might not actually be registered
+@@ -58,18 +68,11 @@ let
+             environment.variables.TESTED_PACKAGE_INSTALLED_TESTS = "${tested.installedTests}/share";
+           };
+ 
+-          testScript =
+-            optionalString withX11 ''
+-              machine.wait_for_x()
+-            '' +
+-            optionalString (preTestScript != "") ''
+-              ${preTestScript}
+-            '' +
+-            ''
+-              machine.succeed(
+-                  "gnome-desktop-testing-runner ${escapeShellArgs testRunnerFlags} -d '${tested.installedTests}/share'"
+-              )
+-            '';
++          testScript = concatLines [
++            (optionalString withX11 "machine.wait_for_x()")
++            preTestScript
++            "machine.succeed('nixos-installed-tests-runner')"
++          ];
+         }
+ 
+         (removeAttrs args [
+@@ -78,6 +81,7 @@ let
+           "preTestScript"
+           "withX11"
+           "testRunnerFlags"
++          "excludeTestRegex"
+         ])
+       );
+ 
