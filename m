@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 4.1.1 -> 4.4.0
-Date: Thu, 20 Apr 2023 04:17:40 +0000
-Message-ID: <227192.patch.cbd00705169c@nixpkgs.nixlore.dev>
-In-Reply-To: <227192@nixpkgs.nixlore.dev>
-References: <227192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: offer Linux kernel DRM circumvention option to enable ZFS on 6.2+
+Date: Thu, 20 Apr 2023 04:18:01 +0000
+Message-ID: <227165.c1515690160@nixpkgs.nixlore.dev>
+In-Reply-To: <227165@nixpkgs.nixlore.dev>
+References: <227165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227192/commits/cbd00705169c4c5ddb58b80f7490599ef51d025d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165#issuecomment-1515690160
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 3081bea8633c..36855410fa65 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "4.1.1";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-P3OxqJNhzO/aPC4Nj3vvBy5cxaahQv0IsjlIKya0p1w=";
-+    sha256 = "sha256-g2l/XeSyFem2Xi/lVgfbWW+nWHxAcQV/v+2AIqB0apM=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   nativeBuildInputs = [
-     makeWrapper
+I feel like a better approach is to hold off on shipping these packages for aarch64 until this is fixed upstream rather than effectively re-licensing code under the GPL without permission. This isn't as bad as patching ZFS to report that it is GPL, as suggested at https://github.com/openzfs/zfs/issues/11357#issuecomment-1115486147 but it's definitely not a great idea, IMO.
