@@ -1,40 +1,61 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.spacy: 3.5.1 -> 3.5.2
-Date: Thu, 20 Apr 2023 06:07:52 +0000
-Message-ID: <227200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.spacy: 3.5.1 -> 3.5.2
+Date: Thu, 20 Apr 2023 06:07:53 +0000
+Message-ID: <227200.patch.ad5b82d76a68@nixpkgs.nixlore.dev>
+In-Reply-To: <227200@nixpkgs.nixlore.dev>
+References: <227200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227200/commits/ad5b82d76a6826fe5b6738318eb77934e01693f3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #226409.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227200
-base-commit: 01cbd79e2f9661366bac7c387a4b395d9f9797a1
+ .../python-modules/spacy/annotation-test/annotate.py          | 4 ++--
+ pkgs/development/python-modules/spacy/default.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/annotation-test/annotate.py b/pkgs/development/python-modules/spacy/annotation-test/annotate.py
+index 515b8f57b7ef..5acc3ddc60fd 100644
+--- a/pkgs/development/python-modules/spacy/annotation-test/annotate.py
++++ b/pkgs/development/python-modules/spacy/annotation-test/annotate.py
+@@ -29,7 +29,8 @@ def test_entities(doc_en_core_web_sm):
+         ('Google', 'ORG'),
+         ('2007', 'DATE'),
+         ('American', 'NORP'),
+-        ('Thrun', 'GPE'),
++        ('Thrun', 'PERSON'),
++        ('Recode', 'ORG'),
+         ('earlier this week', 'DATE'),
+     ]
+ 
+@@ -64,6 +65,5 @@ def test_verbs(doc_en_core_web_sm):
+         'tell',
+         'shake',
+         'turn',
+-        'be',
+         'talk',
+         'say']
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 9cf03ce4f2dd..f6ecf1d7ebe7 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -36,14 +36,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "spacy";
+-  version = "3.5.1";
++  version = "3.5.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-gRrhRoxYuX/JqjEYfWtVMXeEJY8KR+v2nYHKtjnj+hU=";
++    hash = "sha256-IsH/qrKFt0dwA9S1sDhBTMMkaKaQ1HkBW5ppjFMcgTs=";
+   };
+ 
+   propagatedBuildInputs = [
