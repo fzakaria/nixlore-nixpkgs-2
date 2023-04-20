@@ -1,27 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.5.2 -> 1.6.0
-Date: Thu, 20 Apr 2023 21:45:06 +0000
-Message-ID: <227321.r1394805905@nixpkgs.nixlore.dev>
-In-Reply-To: <227321@nixpkgs.nixlore.dev>
-References: <227321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kanidm: 1.1.0-alpha.10 -> 1.1.0-alpha.11
+Date: Thu, 20 Apr 2023 21:45:37 +0000
+Message-ID: <227345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227321#pullrequestreview-1394805905
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227345
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #221332.
 
-Builds and runs :+1:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-
-Result of `nixpkgs-review pr 227321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- speedtest-go
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/227345
+base-commit: 8e20bbef04e7542515059e313b7831d0d7cd0630
