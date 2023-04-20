@@ -1,19 +1,30 @@
-From: "kangaroo" <kangaroo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: isl_0_20
-Date: Thu, 20 Apr 2023 22:50:26 +0000
-Message-ID: <226578.c1517033158@nixpkgs.nixlore.dev>
-In-Reply-To: <226578@nixpkgs.nixlore.dev>
-References: <226578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure-cli: 2.44.1 -> 2.49.0
+Date: Thu, 20 Apr 2023 22:56:15 +0000
+Message-ID: <226727.rc1173158900@nixpkgs.nixlore.dev>
+In-Reply-To: <226727.patch.07f1e43b3daa@nixpkgs.nixlore.dev>
+References: <226727@nixpkgs.nixlore.dev> <226727.patch.07f1e43b3daa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226578#issuecomment-1517033158
-X-GitHub-Login: kangaroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226727#discussion_r1173158900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leifhelm It looks like you didn't provision enough ram: 
+> diff --git a/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix b/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, msrest
+> +, msrestazure
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  version = "2.0.0";
+> +  pname = "azure-mgmt-appcontainers";
+> +  disabled = isPy27;
 
+```suggestion
+  disabled = pythonOlder "3.7";
 ```
-***MEMORY-ERROR***: qemu-riscv64[332896]: GSlice: failed to allocate 496 bytes (alignment: 512): Cannot allocate memory
-```
+https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/appcontainers/azure-mgmt-appcontainers/setup.py#L54
