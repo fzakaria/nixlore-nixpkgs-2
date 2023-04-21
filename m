@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
-Date: Fri, 21 Apr 2023 12:10:33 +0000
-Message-ID: <226355.c1517726151@nixpkgs.nixlore.dev>
-In-Reply-To: <226355@nixpkgs.nixlore.dev>
-References: <226355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zookeeper: 3.6.3 -> 3.7.1
+Date: Fri, 21 Apr 2023 12:22:59 +0000
+Message-ID: <226167.c1517750626@nixpkgs.nixlore.dev>
+In-Reply-To: <226167@nixpkgs.nixlore.dev>
+References: <226167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1517726151
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226167#issuecomment-1517750626
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to reproduce it with
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Inhibit 'org.gnome.Boxes' 'uint32 0' 'Downloading media' 'uint32 0'
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2112
