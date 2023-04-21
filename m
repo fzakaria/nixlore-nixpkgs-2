@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.65 -> 1.66
-Date: Fri, 21 Apr 2023 17:41:21 +0000
-Message-ID: <226416.closed.1682098881@nixpkgs.nixlore.dev>
-In-Reply-To: <226416@nixpkgs.nixlore.dev>
-References: <226416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Fri, 21 Apr 2023 17:53:16 +0000
+Message-ID: <226299.rc1174033022@nixpkgs.nixlore.dev>
+In-Reply-To: <226299.rc1168424636@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev> <226299.rc1168424636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226416
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174033022
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
+> @@ -9,11 +9,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace ./configure --replace "CONFIGDIR='HOME>>'" "CONFIGDIR='HOME>>/.config/${pname}/'";
+> +  '';
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/${meta.mainProgram} \
+> +      --run "mkdir -p ~/.config/${pname}" \
+> +      --add-flags "-scores ~/.config/${pname}"
+> +  '';
+
+Is that *necessary* for operation (i.e. it fixes some issue)?
