@@ -1,46 +1,69 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [22.11] gscan2pdf: backport various build fixes
-Date: Fri, 21 Apr 2023 13:36:50 +0000
-Message-ID: <227446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gscan2pdf: 2.12.8 -> 2.13.2
+Date: Fri, 21 Apr 2023 13:36:51 +0000
+Message-ID: <227446.patch.8c366f300a95@nixpkgs.nixlore.dev>
+In-Reply-To: <227446@nixpkgs.nixlore.dev>
+References: <227446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446/commits/8c366f300a95746605b692fc3dbd6ea278310b5e
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This also removes a patch that has been upstreamed.
 
-Upgrades to imagemagick broke gscan2pdf, also on stable. This PR backports three changes from unstable that fixes things:
-
-* https://github.com/NixOS/nixpkgs/pull/219541 by @pacien
-* https://github.com/NixOS/nixpkgs/pull/224094 by @pacien
-* https://github.com/NixOS/nixpkgs/pull/227241 by @gador
-
-The branch has the three `cherry-pick -x`’ed commits.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://sourceforge.net/p/gscan2pdf/mailman/message/37764345/
+(cherry picked from commit fd3b885482be9dce44080151ed1ec8ad16293de5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227446
-base-commit: 44dc472df6d169e10e0c5b0068063ba86dde45ef
+ pkgs/applications/graphics/gscan2pdf/default.nix  |  8 ++------
+ .../graphics/gscan2pdf/ffmpeg5-compat.patch       | 15 ---------------
+ 2 files changed, 2 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/gscan2pdf/ffmpeg5-compat.patch
+
+diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
+index fc686ad1f212..66f22302e8c1 100644
+--- a/pkgs/applications/graphics/gscan2pdf/default.nix
++++ b/pkgs/applications/graphics/gscan2pdf/default.nix
+@@ -10,17 +10,13 @@ with lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "gscan2pdf";
+-  version = "2.12.8";
++  version = "2.13.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
+-    hash = "sha256-dmN2fMBDZqgvdHQryQgjmBHeH/h2dihRH8LkflFYzTk=";
++    hash = "sha256-NGz6DUa7TdChpgwmD9pcGdvYr3R+Ft3jPPSJpybCW4Q=";
+   };
+ 
+-  patches = [
+-    ./ffmpeg5-compat.patch
+-  ];
+-
+   nativeBuildInputs = [ wrapGAppsHook ];
+ 
+   buildInputs =
+diff --git a/pkgs/applications/graphics/gscan2pdf/ffmpeg5-compat.patch b/pkgs/applications/graphics/gscan2pdf/ffmpeg5-compat.patch
+deleted file mode 100644
+index ff522735fe35..000000000000
+--- a/pkgs/applications/graphics/gscan2pdf/ffmpeg5-compat.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+---- a/t/351_unpaper.t
+-+++ b/t/351_unpaper.t
+-@@ -88,8 +88,10 @@
+- 
+-                         # if we use unlike, we no longer
+-                         # know how many tests there will be
+--                        if ( $msg !~
+--/(deprecated|Encoder did not produce proper pts, making some up)/
+-+                        if ( $msg !~ /( deprecated |
+-+                            \Qdoes not contain an image sequence pattern\E |
+-+                            \QEncoder did not produce proper pts, making some up\E |
+-+                            \Quse the -update option\E )/x
+-                           )
+-                         {
+-                             fail 'no warnings';
