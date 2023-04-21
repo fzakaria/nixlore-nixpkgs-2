@@ -1,38 +1,30 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.elixir-tools-nvim: init at 2023-04-20
-Date: Fri, 21 Apr 2023 15:40:10 +0000
-Message-ID: <227456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.elixir-tools-nvim: init at 2023-04-20
+Date: Fri, 21 Apr 2023 15:40:11 +0000
+Message-ID: <227456.patch.92a47311bede@nixpkgs.nixlore.dev>
+In-Reply-To: <227456@nixpkgs.nixlore.dev>
+References: <227456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227456/commits/92a47311bede8848bfcc961d0bf1d6c826cd67c2
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227456
-base-commit: d67390c8d9c992bb62ff7d6154f002f087e3c2b6
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 933d2af2662a..d1fe57c41ddd 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -238,6 +238,7 @@ https://github.com/Shougo/echodoc.vim/,,
+ https://github.com/sainnhe/edge/,,
+ https://github.com/editorconfig/editorconfig-vim/,,
+ https://github.com/gpanders/editorconfig.nvim/,,
++https://github.com/elixir-tools/elixir-tools.nvim/,HEAD,
+ https://github.com/elmcast/elm-vim/,,
+ https://github.com/dmix/elvish.vim/,,
+ https://github.com/mattn/emmet-vim/,,
