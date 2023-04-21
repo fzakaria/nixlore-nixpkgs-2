@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
-Date: Fri, 21 Apr 2023 18:02:54 +0000
-Message-ID: <227383.r1396204066@nixpkgs.nixlore.dev>
-In-Reply-To: <227383@nixpkgs.nixlore.dev>
-References: <227383@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: boinc
+Date: Fri, 21 Apr 2023 18:03:14 +0000
+Message-ID: <227462.c1518168239@nixpkgs.nixlore.dev>
+In-Reply-To: <227462@nixpkgs.nixlore.dev>
+References: <227462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#pullrequestreview-1396204066
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227462#issuecomment-1518168239
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you!
 
-@kangaroo, thank you for taking the time (and doing the rebuilds) to track this down and fixing it.  This is the right solution for this kind of problem.
-
-@vcunat, is it okay to merge this to `staging`?
-
-Built on:
-- [x] `x86_64-linux`
-- [x] `powerpc64le-linux`
-- [x] `aarch64-linux`
-- [x] `mips64el-linux` (cross from `x86_64-linux`)
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Yes, that builds successfully.
