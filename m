@@ -1,40 +1,60 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnutls: remove Guile bindings, guile-gnutls: init at 3.7.11
-Date: Fri, 21 Apr 2023 16:19:11 +0000
-Message-ID: <227463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnutls: remove Guile bindings
+Date: Fri, 21 Apr 2023 16:19:12 +0000
+Message-ID: <227463.patch.39e2454c1408@nixpkgs.nixlore.dev>
+In-Reply-To: <227463@nixpkgs.nixlore.dev>
+References: <227463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227463/commits/39e2454c1408209caba27a8770e59c66d7ae3a99
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[GnuTLS has dropped its Guile bindings since 3.8.0](https://gitlab.com/gnutls/gnutls/-/blob/3.8.0/NEWS?ref_type=tags#L45-47) and now lives in [a separate repository](https://gitlab.com/gnutls/guile/).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Guile bindings have been moved into its own repository.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227463
-base-commit: 414e10385a7682218eb123066199dacfc1ed082d
+ pkgs/development/libraries/gnutls/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index 2c6e74d0fa1a..2a6d0d1088ba 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -2,7 +2,6 @@
+ , perl, gmp, autoconf, automake, libidn2, libiconv
+ , unbound, dns-root-data, gettext, util-linux
+ , cxxBindings ? !stdenv.hostPlatform.isStatic # tries to link libstdc++.so
+-, guileBindings ? config.gnutls.guile or false, guile
+ , tpmSupport ? false, trousers, which, nettools, libunistring
+ , withP11-kit ? !stdenv.hostPlatform.isStatic, p11-kit
+ , Security  # darwin Security.framework
+@@ -22,7 +21,6 @@
+ , samba
+ }:
+ 
+-assert guileBindings -> guile != null;
+ let
+ 
+   # XXX: Gnulib's `test-select' fails on FreeBSD:
+@@ -74,19 +72,13 @@ stdenv.mkDerivation rec {
+     "--with-unbound-root-key-file=${dns-root-data}/root.key"
+     (lib.withFeature withP11-kit "p11-kit")
+     (lib.enableFeature cxxBindings "cxx")
+-  ] ++ lib.optionals guileBindings [
+-    "--enable-guile"
+-    "--with-guile-site-dir=\${out}/share/guile/site"
+-    "--with-guile-site-ccache-dir=\${out}/share/guile/site"
+-    "--with-guile-extension-dir=\${out}/share/guile/site"
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+   buildInputs = [ lzo lzip libtasn1 libidn2 zlib gmp libunistring unbound gettext libiconv ]
+     ++ lib.optional (withP11-kit) p11-kit
+-    ++ lib.optional (tpmSupport && stdenv.isLinux) trousers
+-    ++ lib.optional guileBindings guile;
++    ++ lib.optional (tpmSupport && stdenv.isLinux) trousers;
+ 
+   nativeBuildInputs = [ perl pkg-config ]
+     ++ lib.optionals doCheck [ which nettools util-linux ];
