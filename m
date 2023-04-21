@@ -1,43 +1,135 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "Christoph Herzog" <chris@theduke.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: 22.8.5.29 -> 23.3.1.2823
-Date: Fri, 21 Apr 2023 23:44:12 +0000
-Message-ID: <227520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 22.8.5.29 -> 23.3.1.2823
+Date: Fri, 21 Apr 2023 23:44:13 +0000
+Message-ID: <227520.patch.85c182b9cef9@nixpkgs.nixlore.dev>
+In-Reply-To: <227520@nixpkgs.nixlore.dev>
+References: <227520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227520/commits/85c182b9cef9b6f02b6ebf0c8a8e2e41e9fe81d0
 X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade Clickhouse to v23.3.1.2823-lts
+Upgrade clickhouse
 
 Closes #227435
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227520
-base-commit: 8607b0587c465414ee716810cdfa8662a0ef2d9b
+ pkgs/servers/clickhouse/default.nix | 86 ++++++++++++++++++++++++-----
+ 1 file changed, 71 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 6c0d6064c98e..9607e5bba30a 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,31 +1,83 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libtool, llvm-bintools, ninja
+-, boost, brotli, capnproto, cctz, clang-unwrapped, double-conversion
+-, icu, jemalloc, libcpuid, libxml2, lld, llvm, lz4, libmysqlclient, openssl, perl
+-, poco, protobuf, python3, rapidjson, re2, rdkafka, readline, sparsehash, unixODBC
+-, xxHash, zstd
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libtool
++, ninja
++, boost
++, brotli
++, capnproto
++, cctz
++, double-conversion
++, icu
++, jemalloc
++, libcpuid
++, libxml2
++, lld
++, lz4
++, libmysqlclient
++, openssl
++, perl
++, poco
++, protobuf
++, python3
++, rapidjson
++, re2
++, rdkafka
++, readline
++, sparsehash
++, unixODBC
++, llvmPackages_15
++, xxHash
++, zstd
++, yasm
+ , nixosTests
++, ...
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "22.8.16.32";
++  version = "23.3.2.37";
+ 
+   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+ 
+   src = fetchFromGitHub {
+-    owner  = "ClickHouse";
+-    repo   = "ClickHouse";
+-    rev    = "v${version}-lts";
++    owner = "ClickHouse";
++    repo = "ClickHouse";
++    rev = "v${version}-lts";
+     fetchSubmodules = true;
+-    sha256 = "sha256-LArHbsu2iaEP+GrCxdTrfpGDDfwcg1mlvbAceXNZyz8=";
++    sha256 = "sha256-t6aW3wYmD4UajVaUhIE96wCqr6JbOtoBt910nD9IVsk=";
+   };
+ 
+-  nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
++  nativeBuildInputs = [ cmake libtool llvmPackages_15.bintools llvmPackages_15.llvm llvmPackages_15.clang ninja ];
+   buildInputs = [
+-    boost brotli capnproto cctz clang-unwrapped double-conversion
+-    icu jemalloc libxml2 lld llvm lz4 libmysqlclient openssl perl
+-    poco protobuf python3 rapidjson re2 rdkafka readline sparsehash unixODBC
+-    xxHash zstd
++    yasm
++    llvmPackages_15.llvm
++    llvmPackages_15.clang-unwrapped
++    boost
++    brotli
++    capnproto
++    cctz
++    double-conversion
++    icu
++    jemalloc
++    libxml2
++    lld
++    lz4
++    libmysqlclient
++    openssl
++    perl
++    poco
++    protobuf
++    python3
++    rapidjson
++    re2
++    rdkafka
++    readline
++    sparsehash
++    unixODBC
++    xxHash
++    zstd
+   ] ++ lib.optional stdenv.hostPlatform.isx86 libcpuid;
+ 
+   postPatch = ''
+@@ -50,6 +102,10 @@ stdenv.mkDerivation rec {
+     "-USE_INTERNAL_LLVM_LIBRARY=OFF"
+   ];
+ 
++
++  CC = "clang-15";
++  CXX = "clang++-15";
++
+   postInstall = ''
+     rm -rf $out/share/clickhouse-test
+ 
