@@ -1,27 +1,15 @@
-From: "Rampoina" <Rampoina@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
-Date: Fri, 21 Apr 2023 18:00:02 +0000
-Message-ID: <226299.rc1174038210@nixpkgs.nixlore.dev>
-In-Reply-To: <226299.rc1168424636@nixpkgs.nixlore.dev>
-References: <226299@nixpkgs.nixlore.dev> <226299.rc1168424636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmad: split headers to "dev" output
+Date: Fri, 21 Apr 2023 18:29:29 +0000
+Message-ID: <226483.merged.1682101769@nixpkgs.nixlore.dev>
+In-Reply-To: <226483@nixpkgs.nixlore.dev>
+References: <226483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174038210
-X-GitHub-Login: Rampoina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226483
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
-> @@ -9,11 +9,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +    substituteInPlace ./configure --replace "CONFIGDIR='HOME>>'" "CONFIGDIR='HOME>>/.config/${pname}/'";
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/${meta.mainProgram} \
-> +      --run "mkdir -p ~/.config/${pname}" \
-> +      --add-flags "-scores ~/.config/${pname}"
-> +  '';
-
-Yes, it fixes https://github.com/NixOS/nixpkgs/issues/29111
+Merged into staging as 7eb23aef070182f892f1c186349b730c97f4540a.
