@@ -1,25 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.4.2 -> 2.5.0a
-Date: Fri, 21 Apr 2023 12:56:45 +0000
-Message-ID: <227249.c1517796880@nixpkgs.nixlore.dev>
-In-Reply-To: <227249@nixpkgs.nixlore.dev>
-References: <227249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
+Date: Fri, 21 Apr 2023 13:06:11 +0000
+Message-ID: <227301.rc1173745851@nixpkgs.nixlore.dev>
+In-Reply-To: <227301.patch.57de621aaef7@nixpkgs.nixlore.dev>
+References: <227301@nixpkgs.nixlore.dev> <227301.patch.57de621aaef7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227249#issuecomment-1517796880
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301#discussion_r1173745851
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will want to keep this as draft until a non-alpha release is pushed. `qmplay2` failure I think comes from the alpha-level of the release.
-```
-/build/source/src/modules/Chiptune/SIDPlay.cpp:223:72: error: user-defined literal in preprocessor expression
-  223 | #if ((LIBSIDPLAYFP_VERSION_MAJ << 16 | LIBSIDPLAYFP_VERSION_MIN << 8 | LIBSIDPLAYFP_VERSION_LEV) > 0x010800)
-      |                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~
-```
-```c
-#define LIBSIDPLAYFP_VERSION_MAJ 2
-#define LIBSIDPLAYFP_VERSION_MIN 5
-#define LIBSIDPLAYFP_VERSION_LEV 0a
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11526,9 +11526,13 @@ with pkgs;
+> [...]
+> -  qownnotes = darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+> +  qownnotes-qt5 = if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+>      inherit (libsForQt5) qmake qtbase qtdeclarative qtsvg qttools qtwayland qtwebsockets qtx11extras qtxmlpatterns wrapQtAppsHook;
+> -  };
+> +  } else libsForQt5.callPackage ../applications/office/qownnotes { };
+> +  qownnotes-qt6 = if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+> +    inherit (qt6Packages) qmake qtbase qtdeclarative qtsvg qttools qtwayland qtwebsockets qt5compat wrapQtAppsHook;
+> +  } else qt6Packages.callPackage ../applications/office/qownnotes { };
+
+```suggestion
+  qownnotes-qt6 = qt6Packages.callPackage ../applications/office/qownnotes { };
 ```
