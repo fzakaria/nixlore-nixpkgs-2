@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-cli: 2.44.1 -> 2.49.0
-Date: Fri, 21 Apr 2023 14:22:52 +0000
-Message-ID: <226727.rc1173831606@nixpkgs.nixlore.dev>
-In-Reply-To: <226727.rc1173159559@nixpkgs.nixlore.dev>
-References: <226727@nixpkgs.nixlore.dev> <226727.rc1173159559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: fix cross
+Date: Fri, 21 Apr 2023 16:47:00 +0000
+Message-ID: <226680.merged.1682095620@nixpkgs.nixlore.dev>
+In-Reply-To: <226680@nixpkgs.nixlore.dev>
+References: <226680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226727#discussion_r1173831606
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226680
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix b/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    msrest
-> +    msrestazure
-> +  ];
-> +
-> +  # no tests included
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "azure.common" "azure.mgmt.appcontainers" ];
-
-Do we check if the namespacing works? That could be an exception I missed.
+Merged into master as 3a9a093dc67517a05f250e981c1487774c2caeac.
