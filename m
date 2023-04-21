@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bin-paste: init at 2.0.0
-Date: Sat, 01 Apr 2023 23:58:49 +0000
-Message-ID: <165488.rc1155214857@nixpkgs.nixlore.dev>
-In-Reply-To: <165488.patch.97cd0ec4a8d2@nixpkgs.nixlore.dev>
-References: <165488@nixpkgs.nixlore.dev> <165488.patch.97cd0ec4a8d2@nixpkgs.nixlore.dev>
+Subject: Re: autoResize and autoFormat should use mount options x-systemd.makefs and x-systemd.growfs instead of custom units
+Date: Fri, 21 Apr 2023 17:40:08 +0000
+Message-ID: <165256.c1518144757@nixpkgs.nixlore.dev>
+In-Reply-To: <165256@nixpkgs.nixlore.dev>
+References: <165256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165488#discussion_r1155214857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165256#issuecomment-1518144757
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bin-paste.nix b/nixos/modules/services/web-apps/bin-paste.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  options.services.bin-paste = {
-> +    enable = mkEnableOption "bin-paste";
-> +    bindAddress = mkOption {
-> +      default = "[::]:8000";
-> +      description = "Address and port to listen on";
-> +      type = types.str;
-> +    };
-> +    package = mkOption {
-
-Please use mkPackageOption
+Is this all done for systemd-in-initrd?
