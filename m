@@ -1,39 +1,32 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pbek
-Date: Fri, 21 Apr 2023 06:45:25 +0000
-Message-ID: <227399.patch.4c273c98fdb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qownnotes: add pbek as maintainer
+Date: Fri, 21 Apr 2023 06:45:26 +0000
+Message-ID: <227399.patch.f4fb71c8b150@nixpkgs.nixlore.dev>
 In-Reply-To: <227399@nixpkgs.nixlore.dev>
 References: <227399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227399/commits/4c273c98fdb8c1c2c29f1b17092c098bf8a94d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227399/commits/f4fb71c8b150501cce3c1735a340356b327a88df
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit fa94b1dfce307999e2f33af8892e6a6519117b45)
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/office/qownnotes/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fa3f2990b9f6..fca35a582d96 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11906,6 +11906,16 @@
-     githubId = 26949935;
-     name = "Pierce Bartine";
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index c7bc47a9f045..e00af4d56f98 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation {
+     changelog = "https://www.qownnotes.org/changelog.html";
+     downloadPage = "https://github.com/pbek/QOwnNotes/releases/tag/v${version}";
+     license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ totoroot ];
++    maintainers = with maintainers; [ pbek totoroot ];
+     platforms = platforms.unix;
    };
-+  pbek = {
-+    email = "patrizio@bekerle.com";
-+    matrix = "@patrizio:bekerle.com";
-+    github = "pbek";
-+    githubId = 1798101;
-+    name = "Patrizio Bekerle";
-+    keys = [{
-+      fingerprint = "E005 48D5 D6AC 812C AAD2  AFFA 9C42 B05E 5913 60DC";
-+    }];
-+  };
-   pblkt = {
-     email = "pebblekite@gmail.com";
-     github = "pblkt";
+ }
