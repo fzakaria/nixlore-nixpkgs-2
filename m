@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.9.0 -> 2.9.1
-Date: Fri, 21 Apr 2023 15:32:54 +0000
-Message-ID: <227259.merged.1682091174@nixpkgs.nixlore.dev>
-In-Reply-To: <227259@nixpkgs.nixlore.dev>
-References: <227259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery: 3.9.0 -> 3.10.0
+Date: Fri, 21 Apr 2023 15:36:50 +0000
+Message-ID: <227453.r1395997360@nixpkgs.nixlore.dev>
+In-Reply-To: <227453@nixpkgs.nixlore.dev>
+References: <227453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227259
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227453#pullrequestreview-1395997360
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d67390c8d9c992bb62ff7d6154f002f087e3c2b6.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
