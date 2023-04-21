@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mysql80
-Date: Fri, 21 Apr 2023 01:25:49 +0000
-Message-ID: <226673.c1517128306@nixpkgs.nixlore.dev>
-In-Reply-To: <226673@nixpkgs.nixlore.dev>
-References: <226673@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pytorch with vulkan support
+Date: Fri, 21 Apr 2023 01:27:40 +0000
+Message-ID: <226998.c1517129551@nixpkgs.nixlore.dev>
+In-Reply-To: <226998@nixpkgs.nixlore.dev>
+References: <226998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226673#issuecomment-1517128306
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226998#issuecomment-1517129551
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> probably this can be worked around with gcc10StdenvCompat
+It looks like the Vulkan backend is a prototype feature: https://pytorch.org/tutorials//prototype/vulkan_workflow.html.
 
-Some dependencies of mysql80, protobuf and icu, use symbols of libstdc++ from gcc 12; mysql80 fails to build with gcc10StdenvCompat or gcc11Stdenv (unless the dependencies are also built with older gcc).
+Have you tried `torchWithRocm` for AMD cards or `torchWithCuda` for NVIDIA cards?
