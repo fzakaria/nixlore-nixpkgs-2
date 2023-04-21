@@ -1,37 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-python-dateutil: 2.8.19.10 -> 2.8.19.12
-Date: Fri, 21 Apr 2023 21:10:11 +0000
-Message-ID: <227508.c1518338687@nixpkgs.nixlore.dev>
-In-Reply-To: <227508@nixpkgs.nixlore.dev>
-References: <227508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Relate import services to zfs-import.target instead of local-fs
+Date: Fri, 21 Apr 2023 21:12:19 +0000
+Message-ID: <227208.rc1174166315@nixpkgs.nixlore.dev>
+In-Reply-To: <227208.rc1174021248@nixpkgs.nixlore.dev>
+References: <227208@nixpkgs.nixlore.dev> <227208.rc1174021248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227508#issuecomment-1518338687
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227208#discussion_r1174166315
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -582,6 +582,8 @@ in
+>              force = cfgZfs.forceImportRoot;
+>              prefix = "/sysroot";
+>            }) rootPools);
+> +          targets.zfs-import.wantedBy = [ "zfs.target" ];
+> +          targets.zfs.wantedBy = [ "initrd.target" ];
 
-  12 packages failed to build:
-
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.cirq-rigetti.dist
-- python310Packages.cirq.dist
-- python310Packages.pyquil
-- python310Packages.pyquil.dist
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.cirq.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-
-  4 packages built:
-
-- python310Packages.types-python-dateutil
-- python310Packages.types-python-dateutil.dist
-- python311Packages.types-python-dateutil
-- python311Packages.types-python-dateutil.dist
+Hm, I suppose I changed `wantedBy = ... ["local-fs.target"]` to `requiredBy = ... ["zfs-import.target"]`. So if any pool fails to import, then `zfs-import.target` will fail. But that is only *wanted* by `zfs.target`, so that would still be reached. Also, our `zfs-import-${pool}.service` *does* attempt to import pools degraded if possible.
