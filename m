@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-theme: 2022-11-09 -> 2023-02-27
-Date: Fri, 21 Apr 2023 15:54:45 +0000
-Message-ID: <227422.r1396021834@nixpkgs.nixlore.dev>
-In-Reply-To: <227422@nixpkgs.nixlore.dev>
-References: <227422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 6.15.1 -> 6.16.0
+Date: Fri, 21 Apr 2023 15:55:58 +0000
+Message-ID: <227440.merged.1682092558@nixpkgs.nixlore.dev>
+In-Reply-To: <227440@nixpkgs.nixlore.dev>
+References: <227440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227422#pullrequestreview-1396021834
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227440
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as 51d0f9f821c0f9c056981e265ddf19a619793e19.
