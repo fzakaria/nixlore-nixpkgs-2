@@ -1,19 +1,16 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: Define RequiresMountsFor as a list
-Date: Fri, 21 Apr 2023 18:07:48 +0000
-Message-ID: <227467.c1518173557@nixpkgs.nixlore.dev>
-In-Reply-To: <227467@nixpkgs.nixlore.dev>
-References: <227467@nixpkgs.nixlore.dev>
+Subject: update-luarocks-packages script broken
+Date: Fri, 21 Apr 2023 18:08:48 +0000
+Message-ID: <227475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227467#issuecomment-1518173557
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227475
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I am trying to use `maintainers/scripts/update-luarocks-packages` but I cannot get it to run on either Linux or macOS. How are Lua packages getting updated without a working update script? I'd like to add a few packages and this script seems to be *the* way to do it.
 
-  1 package blacklisted:
-
-- nixos-install-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227475
