@@ -1,52 +1,40 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: boinc
-Date: Fri, 21 Apr 2023 16:17:54 +0000
-Message-ID: <227462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnutls: remove Guile bindings, guile-gnutls: init at 3.7.11
+Date: Fri, 21 Apr 2023 16:19:11 +0000
+Message-ID: <227463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227462
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227463
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-1. in configuration.nix on aarch64:
-```
-  services.boinc = {
-    enable = true;
-    dataDir = "/var/lib/boinc";    # default location where data is stored
-  };
-```
-### Build log
-```
-error: i686 Linux package set can only be used with the x86 family.
-```
-NixOS build trace here: https://github.com/NixOS/nixpkgs/commit/f63a12f296b806a1b838d6fd8eef99fa65929649#commitcomment-110009622
+[GnuTLS has dropped its Guile bindings since 3.8.0](https://gitlab.com/gnutls/gnutls/-/blob/3.8.0/NEWS?ref_type=tags#L45-47) and now lives in [a separate repository](https://gitlab.com/gnutls/guile/).
 
-### Additional context
+###### Things done
 
-My system is aarch64.
-
-I think the error started in this commit: https://github.com/NixOS/nixpkgs/commit/f63a12f296b806a1b838d6fd8eef99fa65929649#commitcomment-110009622
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.24, NixOS, 23.05 (Stoat), 23.05pre474054.85b081528b9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227462
+GitHub: https://github.com/NixOS/nixpkgs/pull/227463
+base-commit: 414e10385a7682218eb123066199dacfc1ed082d
