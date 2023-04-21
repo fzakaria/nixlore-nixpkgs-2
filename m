@@ -1,18 +1,45 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Dan-Theriault" <Dan-Theriault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockbarx: 1.0-beta -> 1.0-beta2, xfce4-dockbarx-plugin: 0.6 -> 0.7.2
-Date: Fri, 21 Apr 2023 03:03:12 +0000
-Message-ID: <227372.c1517192505@nixpkgs.nixlore.dev>
-In-Reply-To: <227372@nixpkgs.nixlore.dev>
-References: <227372@nixpkgs.nixlore.dev>
+Subject: Tailscale: support nginx-auth
+Date: Fri, 21 Apr 2023 03:09:18 +0000
+Message-ID: <227380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227372#issuecomment-1517192505
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227380
+X-GitHub-Login: Dan-Theriault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, the panel plugin seems to work now.
+## Issue description
 
-Screenshot
-![](https://user-images.githubusercontent.com/20080233/233530514-ea5383f7-4208-437f-ad11-18a0757bafd0.jpg)
+The nixpkgs tailscale package (and the NixOS module)  should support the [tailscale nginx-auth proxy](https://tailscale.com/blog/tailscale-auth-nginx/).
+
+I have a working configuration with nginx-auth enabled:
+
+```
+  services.tailscale = {
+    enable = true;
+    permitCertUid = "caddy";
+    package = pkgs.tailscale.override {
+      buildGoModule = args: pkgs.buildGoModule (args // {
+        subPackages = args.subPackages ++ [ "cmd/nginx-auth" ];
+        postInstall = args.postInstall + ''
+          sed -i -e "s#/usr/sbin/tailscale.#$out/bin/#" ./cmd/nginx-auth/tailscale.nginx-auth.service
+          install -D -m0444 -t $out/lib/systemd/system ./cmd/nginx-auth/tailscale.nginx-auth.service
+          sed -i -e "s#/var/run#/run#" ./cmd/nginx-auth/tailscale.nginx-auth.socket
+          sed -i -e "/^Wants/d" ./cmd/nginx-auth/tailscale.nginx-auth.service
+          sed -i -e "/^After/d" ./cmd/nginx-auth/tailscale.nginx-auth.service
+          install -D -m0444 -t $out/lib/systemd/system ./cmd/nginx-auth/tailscale.nginx-auth.socket
+        '';
+      });
+    };
+  };
+  systemd.sockets."tailscale.nginx-auth".wantedBy = [ "multi-user.target" ];
+  systemd.services."tailscale.nginx-auth".after = [ ];
+  systemd.services."tailscale.nginx-auth".wants = [ ];
+```
+
+Is there interest in getting this into nixpkgs?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227380
