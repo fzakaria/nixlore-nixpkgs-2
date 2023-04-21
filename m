@@ -1,57 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libdecor: disable unused demo
-Date: Fri, 21 Apr 2023 16:28:11 +0000
-Message-ID: <227464.patch.fcde5da649b1@nixpkgs.nixlore.dev>
-In-Reply-To: <227464@nixpkgs.nixlore.dev>
-References: <227464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Fri, 21 Apr 2023 16:38:02 +0000
+Message-ID: <227420.rc1173972675@nixpkgs.nixlore.dev>
+In-Reply-To: <227420.patch.8c168726c51e@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev> <227420.patch.8c168726c51e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227464/commits/fcde5da649b19e2887e855399ada005e40b4c105
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1173972675
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdecor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/openai-triton/bin.nix b/pkgs/development/python-modules/openai-triton/bin.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    homepage = "https://github.com/openai/triton/";
+> +    changelog = "https://github.com/openai/triton/releases/tag/v${version}";
+> +    # Includes ptxas, but redistributions of the binary are not limited.
+> +    # https://docs.nvidia.com/cuda/eula/index.html
+> +    # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+> +    # torch's license is BSD3.
+> +    # torch-bin includes CUDA and MKL binaries, therefore unfreeRedistributable is set.
+> +    license = licenses.unfreeRedistributable;
 
-diff --git a/pkgs/development/libraries/libdecor/default.nix b/pkgs/development/libraries/libdecor/default.nix
-index c1018a48481b..803040e516a7 100644
---- a/pkgs/development/libraries/libdecor/default.nix
-+++ b/pkgs/development/libraries/libdecor/default.nix
-@@ -7,11 +7,9 @@
- , wayland
- , wayland-protocols
- , wayland-scanner
--, egl-wayland
- , cairo
- , dbus
- , pango
--, libxkbcommon
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,6 +26,10 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
-+  mesonFlags = [
-+    (lib.mesonBool "demo" false)
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -38,11 +40,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     wayland
-     wayland-protocols
--    egl-wayland
-     cairo
-     dbus
-     pango
--    libxkbcommon
-   ];
- 
-   meta = with lib; {
+Btw, I only recently realized that `license` is `either licenseType (listOf licenseType)`. So we can include both the openai/triton license and the unfreeRedistributable marker for ptxas
