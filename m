@@ -1,16 +1,27 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.compiler.ghcjs fails to build on macOS
-Date: Wed, 19 Apr 2023 16:05:38 +0000
-Message-ID: <207527.c1514994323@nixpkgs.nixlore.dev>
-In-Reply-To: <207527@nixpkgs.nixlore.dev>
-References: <207527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Fri, 21 Apr 2023 15:39:41 +0000
+Message-ID: <207194.rc1173920929@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.rc1148684842@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.rc1148684842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207527#issuecomment-1514994323
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1173920929
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was present in 22.05, to reproduce use
-`nix build --rebuild github:NixOS/nixpkgs/22.05#legacyPackages.aarch64-darwin.haskellPackages.http2`
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -0,0 +1,472 @@
+> [...]
+> +
+> +      database = {
+> +        createLocally = mkEnableOption
+> +          (lib.mdDoc "a local database using UNIX socket authentication") // {
+> +            default = true;
+> +          };
+> +        automaticMigrations = mkEnableOption
+> +          (lib.mdDoc "automatic migrations for database schema and data");
+
+Addressed.
