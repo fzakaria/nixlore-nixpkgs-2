@@ -1,17 +1,19 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: boinc
-Date: Fri, 21 Apr 2023 18:03:14 +0000
-Message-ID: <227462.c1518168239@nixpkgs.nixlore.dev>
-In-Reply-To: <227462@nixpkgs.nixlore.dev>
-References: <227462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Define RequiresMountsFor as a list
+Date: Fri, 21 Apr 2023 18:07:48 +0000
+Message-ID: <227467.c1518173557@nixpkgs.nixlore.dev>
+In-Reply-To: <227467@nixpkgs.nixlore.dev>
+References: <227467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227462#issuecomment-1518168239
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227467#issuecomment-1518173557
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Result of `nixpkgs-review pr 227467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, that builds successfully.
+  1 package blacklisted:
+
+- nixos-install-tools
