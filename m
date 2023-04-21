@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix darwin-specific callPackage combinations
-Date: Fri, 21 Apr 2023 11:36:05 +0000
-Message-ID: <227428.c1517690756@nixpkgs.nixlore.dev>
-In-Reply-To: <227428@nixpkgs.nixlore.dev>
-References: <227428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.116.2 -> 0.116.3
+Date: Fri, 21 Apr 2023 11:42:41 +0000
+Message-ID: <227252.merged.1682077361@nixpkgs.nixlore.dev>
+In-Reply-To: <227252@nixpkgs.nixlore.dev>
+References: <227252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227428#issuecomment-1517690756
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qownnotes qscintilla
+Merged into master as 93fad08267c30bee49e78567c564cd8e2dcca377.
