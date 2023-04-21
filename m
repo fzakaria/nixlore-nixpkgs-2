@@ -1,21 +1,15 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
-Date: Fri, 21 Apr 2023 19:07:09 +0000
-Message-ID: <226048.c1518234996@nixpkgs.nixlore.dev>
-In-Reply-To: <226048@nixpkgs.nixlore.dev>
-References: <226048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: 2.15.0 -> 2.15.1
+Date: Fri, 21 Apr 2023 20:25:30 +0000
+Message-ID: <225810.closed.1682108730@nixpkgs.nixlore.dev>
+In-Reply-To: <225810@nixpkgs.nixlore.dev>
+References: <225810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1518234996
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225810
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
-
-I'm unsure how to interpret the results: there are thousands of "newly failing" jobs, but they seem to be timeouts. I used "compare to..." to compare with "aarch64-darwin", giving me
-
-https://hydra.nixos.org/eval/1793921?compare=aarch64-darwin&full=0
-
-The result is 130 "newly failing", but the few I sampled were also timeouts.
+Closed without merging.
