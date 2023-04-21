@@ -1,28 +1,24 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-cjk: does not display correctly since #166600
-Date: Wed, 05 Apr 2023 14:11:11 +0000
-Message-ID: <171976.c1497559444@nixpkgs.nixlore.dev>
-In-Reply-To: <171976@nixpkgs.nixlore.dev>
-References: <171976@nixpkgs.nixlore.dev>
+Subject: Re: Kitty leaks packages into system environment
+Date: Fri, 21 Apr 2023 04:39:21 +0000
+Message-ID: <171972.c1517246577@nixpkgs.nixlore.dev>
+In-Reply-To: <171972@nixpkgs.nixlore.dev>
+References: <171972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171976#issuecomment-1497559444
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1517246577
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can (vaguely) reproduce @lilyinstarlight's comment:
-
-In the Chromium Devtools console with "Electron Isolated Context" selected, for `process.versions.electron` I see "13.6.6" on stable and "22.2.0" on canary.
-
-![CJK text not rendering in Discord message on stable](https://user-images.githubusercontent.com/25263210/230104432-79c243ee-8ad6-4d98-8c0a-4b365bae4d51.png)
-![CJK text rendering in Discord message on canary](https://user-images.githubusercontent.com/25263210/230104598-a856e588-4031-41fe-91ee-d1d7c9ffc559.png)
-
+I am from #186243.
+After a day of trial and error, I got a method that works for me and I share it with you.
+It is simple though, just append 
 ```
-ckie@cookiemonster ~ -> cat ~/.config/discord/settings.json | rg DEV
-  "DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING": true,
+PATH=$(echo "$PATH" | sed 's/\/nix\/store\/[a-zA-Z._0-9-]\+\/bin:\?//g' | sed 's/:$//')
+export PATH="$PATH"
 ```
-
-
-I suppose we continue to wait. They changed their built-in font stack so that seems to be why the missing glyph glyph changed.
+to your .zshrc or .bashrc.
+This is in response to the fact that the only PATH included in the wrapper is /nix/store,
+It is only valid within a shell session, so side effects may be minimal.
