@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.27.1 -> 0.28.1
-Date: Fri, 21 Apr 2023 14:13:16 +0000
-Message-ID: <226297.merged.1682086396@nixpkgs.nixlore.dev>
-In-Reply-To: <226297@nixpkgs.nixlore.dev>
-References: <226297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] elastic: init at 0.1.3
+Date: Fri, 21 Apr 2023 14:34:37 +0000
+Message-ID: <226428.merged.1682087677@nixpkgs.nixlore.dev>
+In-Reply-To: <226428@nixpkgs.nixlore.dev>
+References: <226428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226297
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226428
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8878d8199a973784ca5ee13d6f4a5a813079fb24.
+Merged into master as d3b42598eb10e586126bf8520f025ef2bc052d9a.
