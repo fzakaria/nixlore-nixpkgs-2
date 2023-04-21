@@ -1,25 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tillitis-{gateware,firmware,qemu}: init at 23.03.1
-Date: Fri, 21 Apr 2023 21:41:28 +0000
-Message-ID: <227404.c1518359567@nixpkgs.nixlore.dev>
-In-Reply-To: <227404@nixpkgs.nixlore.dev>
-References: <227404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: Fix hwdb conflict handling; build with systemdb-hwdb
+Date: Fri, 21 Apr 2023 21:42:09 +0000
+Message-ID: <227499.rc1174181050@nixpkgs.nixlore.dev>
+In-Reply-To: <227499.patch.0fce0749b546@nixpkgs.nixlore.dev>
+References: <227499@nixpkgs.nixlore.dev> <227499.patch.0fce0749b546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404#issuecomment-1518359567
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227499#discussion_r1174181050
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The emulator works!
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -160,7 +160,7 @@ let
+>  
+>        echo "Generating hwdb database..."
+>        # hwdb --update doesn't return error code even on errors!
+> -      res="$(${pkgs.buildPackages.udev}/bin/udevadm hwdb --update --root=$(pwd) 2>&1)"
+> +      res="$(${config.systemd.package}/bin/systemd-hwdb --root=$(pwd) update 2>&1)"
 
-```
-$ nix build -f . -L on_kgpe.tillitis-qemu.passthru.run && ./result
-char device redirected to /dev/pts/19 (label chrid)
-Hello, I'm firmware with tk1_name0:0x746b3120 tk1_name1:0x6d6b6466 tk1_version:0x00000001
-```
-
-PR submitted upstream to rebase their qemu fork to v8.0.0:
-
-- https://github.com/tillitis/qemu/pull/16
+will break cross because systemd.package will be for host
