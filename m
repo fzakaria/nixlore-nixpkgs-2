@@ -1,105 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cudaPackages: .pc files should not contain /usr paths
-Date: Thu, 20 Apr 2023 23:30:53 +0000
-Message-ID: <224119.c1517057936@nixpkgs.nixlore.dev>
+Date: Fri, 21 Apr 2023 01:25:34 +0000
+Message-ID: <224119.c1517128096@nixpkgs.nixlore.dev>
 In-Reply-To: <224119@nixpkgs.nixlore.dev>
 References: <224119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224119#issuecomment-1517057936
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224119#issuecomment-1517128096
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hellol! I was looking for good first bug issues and tried this. 
+@dooygoy hi, and thank you for taking interest in this issue! In the hindsight, I see I didn't include all of the inputs in the description, sorry about that. I also should warn you in advance that although I added the good-first-bug label, merging a PR to close this issue might take a little time and a bit of experimenting. The individual steps should be very simple though!
 
-## Describe the bug:
+I won't assume how familiar you are with nixpkgs, so I'll include details that may possibly be (probably are) redundant.
 
-The pkg-config files for the `cuda_cudart` package in the Nix package repository nixpkgs contain incorrect paths. The paths should be relative to the package outputs, but they currently point to fixed paths like `/usr/local/cuda-11.7`.
+A note on impact: hypothetically, we could just delete the pkg-config files, because most of our downstream packages seem to be using cmake, meson, or bazel for builds, and they either rely on proper mechanisms like `FindCUDAToolkit.cmake` to discover CUDA, or they hard-code paths like `/opt/something/cuda`. However, the upstream keeps publishing the `.pc` files, so some people we don't see may be relying on them, so it's reasonable for us to keep them, as long as making them correct isn't too much of a burden. I think we should.
 
-## Steps to reproduce the bug:
+Also, do not worry if you decide to spend your time elsewhere: I think it's good to have these notes written up anyway
 
-Build and install the `cuda_cudart` package using the following command:
+You guessed right, most of our CUDA-related expressions live in [pkgs/development/compilers/cudatoolkit](https://github.com/NixOS/nixpkgs/tree/0a0f9e92de0adb1a225177451a41bc4f8901f335/pkgs/development/compilers/cudatoolkit), and the actual `cudaPackages.cuda_cudart` package (and all other cudatoolkit components from recent releases) is built from [build-cuda-redist-package.nix](https://github.com/NixOS/nixpkgs/blob/0a0f9e92de0adb1a225177451a41bc4f8901f335/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix), which you also have already found[^1]. The expression in `build-cuda-redist-package.nix` is re-used for every CUDA package, and the actual hashes (package names, URLs, hashes) come from [JSON files](https://github.com/NixOS/nixpkgs/blob/0a0f9e92de0adb1a225177451a41bc4f8901f335/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_11.7.0.json#L32) published by nvidia along with cudatoolkit. It should be sufficient that we edit `build-cuda-redist-package.nix` appropriately
 
-```nix
-NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#cudaPackages.cuda_cudart
-```
+- [ ] It might be sufficient that we simply patch the existing `.pc` files to replace `/usr/local/cuda-XX.Y` with `$out`. This can be done in the `installPhase` before `runHook postInstall`. I imagine we could start by just trying `sed`, e.g. `sed -i 's|^cudaroot=.*$|cudaroot=${placeholder "out"}|' $out/pkg-config/*.pc`.
+- [ ] While we're at it, we [probably should](https://nixos.org/manual/nixpkgs/unstable/#pkg-config-writing-packages) start using the [validatePkgConfig](https://github.com/NixOS/nixpkgs/blob/7367fb6ee708aceadbbfe6df674ed141948149c4/pkgs/build-support/setup-hooks/validate-pkg-config.sh) and [testMetaPkgConfig](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/testers/testMetaPkgConfig/tester.nix) hooks: in `build-cuda-redist-package.nix` we'd need to append `validatePkgConfig` to the `nativeBuildInputs` list. We'll take `validatePkgConfig` as an argument: you add it after `autoAddOpenGLRunpathHook` at the top of the file, and it should get auto-wired from there. The hook itself is defined in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/3c4d1ef08a9b23a5467bb46d5aa1922f2d9628dc/pkgs/top-level/all-packages.nix#L1219).
+  - [ ] The `testMetaPkgConfig` is more useful: we can expose "test derivations" that verify availability of specific pkg-config targets e.g. as `cudaPackages.cuda_cudart.tests.pkg-config`, and we can configure our CI to run these tests. However, `testMetaPkgConfig` is also a little more complicated. We'd need to populate the `pkgConfigModules` list in `meta`, cf. the [example](https://nixos.org/manual/nixpkgs/unstable/#pkg-config-writing-packages). E.g. `cuda_cudart` includes a `pkg-config/cuda-11.7.pc` file that defines a `Name: cuda` target, so it would go in the list as `meta.pkgConfigModules = [ "cuda" ];`. However, different cuda components define different pkg-config targets and under different file names: e.g. `cuda_nvrtc` includes a `pkg-config/nvrtc-11.7.pc` with `Name: nvrtc`, and `cudaPackages.libcublas` contains `pkg-config/cublas-11.7.pc` with `Name: cublas`. I think we'd have write these out by hand, and it would also cumbersome to do that in `build-cuda-redist-package.nix` (we want to keep that generic expression simple). For per-package modifications we have the [`overrides.nix`](https://github.com/NixOS/nixpkgs/blob/3c4d1ef08a9b23a5467bb46d5aa1922f2d9628dc/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L114) file. But we can chat about this one in details later, and there's enough stuff to do before we touch `testMetaPkgConfig`
+- [ ] Some packages do not ship any `.pc` files, e.g. `cuda_nvcc` doesn't seem to. We don't want to break them with our hooks
+- [ ] You can also test the `.pc` files manually by entering a nix-shell such as `mkShell { packages = [ pkg-config ]; buildInputs = with cudaPackages; [ cuda_cudart cuda_nvrtc cuda_nvtx libcublas libcufft ]; }` and running `pkg-config --list-all`, `pkg-config --cflags --libs cuda cudart nvrtc ...`
+- [ ] We'd want to verify that the configured flags actually are correct in the sense that we can use them to build a cuda program. Ideally we'd find a package that uses `pkg-config` to discover cuda, although, as I mentioned, people mostly use CMake (amen!)
+- [ ] Eventually we'd run a [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review/) on the PR to verify we haven't broken any builds
 
-Check the contents of the `pkg-config` file for the package:
+This should be enough to get started
 
-```nix
-cat result/pkg-config/cudart-11.7.pc
-cudaroot=/usr/local/cuda-11.7
-libdir=${cudaroot}/targets/x86_64-linux/lib
-includedir=${cudaroot}/targets/x86_64-linux/include
-
-Name: cudart
-Description: CUDA Runtime Library
-Version: 11.7
-Libs: -L${libdir} -lcudart
-Cflags: -I${includedir}
-```
-
-Observe that the cudaroot path is set to `/usr/local/cuda-11.7`, which is incorrect.
-
-## Expected behavior
-
-The paths in the `pkg-config` files should be relative to the package outputs, rather than fixed paths like `/usr/local/cuda-11.7` . For instance, the `cudaroot` path should be replaced with the correct output path in the Nix store.
-
-
-
-## Let's begin:
-
-Fork the `nixpkgs` repository:
-
-```nix
-git clone https://github.com/dooygoy/nixpkgs.git
-Cloning into 'nixpkgs'...
-remote: Enumerating objects: 3783643, done.
-remote: Counting objects: 100% (458/458), done.
-remote: Compressing objects: 100% (172/172), done.
-remote: Total 3783643 (delta 332), reused 390 (delta 286), pack-reused 3783185
-Receiving objects: 100% (3783643/3783643), 3.11 GiB | 6.33 MiB/s, done.
-Resolving deltas: 100% (2576941/2576941), done.
-Updating files: 100% (34603/34603), done.
-
-cd nixpkgs/
-```
-
-Search for the package: 
-
-```nix
-grep -r --include='*.nix' -l 'cuda_cudart' .
-./pkgs/applications/science/math/mathematica/generic.nix
-./pkgs/development/libraries/science/math/tiny-cuda-nn/default.nix
-./pkgs/development/libraries/science/math/nccl/default.nix
-./pkgs/development/libraries/science/math/faiss/default.nix
-./pkgs/development/libraries/science/math/magma/generic.nix
-./pkgs/development/libraries/opencv/4.x.nix
-./pkgs/development/libraries/nvidia-thrust/default.nix
-./pkgs/development/python-modules/torchvision/default.nix
-./pkgs/development/python-modules/openai-triton/default.nix
-./pkgs/development/python-modules/bitsandbytes/default.nix
-```
-
-I see there is the `cudatoolkit` but I am not sure if this is the package I have to fix:
-
-```nix
-https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/development/compilers/cudatoolkit/
-```
-
-There is also the `build-cuda-redist-package.nix` with the:
-
-```nix
-# TODO: choose whether to install static/dynamic libs
-  installPhase = ''
-    runHook preInstall
-    rm LICENSE
-    mkdir -p $out
-    mv * $out
-    runHook postInstall
-  '';
-```
-
-How should I go from here? I am not sure how to continue for now or whether I am looking at the correct file:
+[^1]: By the way, there's a quick way to locate the expression for a package: `nix edit nixpkgs#cudaPackages.cuda_cudart` opens `build-cuda-redist-package.nix` in your editor.
