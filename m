@@ -1,35 +1,38 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texinfo: apply gnulib patch only to version 6.7
-Date: Fri, 21 Apr 2023 17:49:09 +0000
-Message-ID: <227471.patch.02a0c74e9719@nixpkgs.nixlore.dev>
-In-Reply-To: <227471@nixpkgs.nixlore.dev>
-References: <227471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.levenshtein: fix hash
+Date: Fri, 21 Apr 2023 17:49:10 +0000
+Message-ID: <227472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227471/commits/02a0c74e97194edc557e1945a188b2e8cad73dd3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227472
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the version of gnulib which is problematic for
-IEEE-standard long doubles on PowerPC only shipped with texinfo
-version 6.7.  I have verified that versions 6.5 and 6.8 build
-without the patch.
----
- pkgs/development/tools/misc/texinfo/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index 51df8c555e63..364f9b148d8c 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-   # This patch is needed for IEEE-standard long doubles on
-   # powerpc64; it does not apply cleanly to texinfo 5.x or
-   # earlier.  It is merged upstream in texinfo 6.8.
--  + lib.optionalString (with lib.strings; versionAtLeast version "6.0" && versionOlder version "6.8") ''
-+  + lib.optionalString (version == "6.7") ''
-     patch -p1 -d gnulib < ${gnulib.passthru.longdouble-redirect-patch}
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227472
+base-commit: 89d59988a72a14e190280ef7f33c2c749bad37b0
