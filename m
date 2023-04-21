@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neomutt: 20220429 -> 20230407
-Date: Fri, 21 Apr 2023 15:24:24 +0000
-Message-ID: <222716.c1517996654@nixpkgs.nixlore.dev>
-In-Reply-To: <222716@nixpkgs.nixlore.dev>
-References: <222716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: add passthru.updateScript
+Date: Fri, 21 Apr 2023 19:57:09 +0000
+Message-ID: <222631.c1518274791@nixpkgs.nixlore.dev>
+In-Reply-To: <222631@nixpkgs.nixlore.dev>
+References: <222631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222716#issuecomment-1517996654
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222631#issuecomment-1518274791
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I knew I forgot about something! Testing locally....
+Another pull request was merged with a version update, so I've rebased and removed that part of my pull request; now it only makes the update script fully automated.
