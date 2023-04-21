@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: Apply patch for mozbz#1803016
-Date: Fri, 21 Apr 2023 07:55:35 +0000
-Message-ID: <227045.c1517425151@nixpkgs.nixlore.dev>
-In-Reply-To: <227045@nixpkgs.nixlore.dev>
-References: <227045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pgadmin: 6.21 -> 7.0
+Date: Fri, 21 Apr 2023 07:58:00 +0000
+Message-ID: <226675.c1517428153@nixpkgs.nixlore.dev>
+In-Reply-To: <226675@nixpkgs.nixlore.dev>
+References: <226675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227045#issuecomment-1517425151
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226675#issuecomment-1517428153
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it will get to 112:
-https://bugzilla.mozilla.org/show_bug.cgi?id=1826583#c38
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2110
