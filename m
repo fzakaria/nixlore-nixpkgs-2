@@ -1,70 +1,83 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] tillitis-qemu: 7.2.1 -> 8.0.0
-Date: Fri, 21 Apr 2023 07:30:02 +0000
-Message-ID: <227404.patch.40b71a8a3306@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] tillitis-firmware-usb2serial: init at 23.03.1
+Date: Fri, 21 Apr 2023 07:30:03 +0000
+Message-ID: <227404.patch.ac84126b8cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <227404@nixpkgs.nixlore.dev>
 References: <227404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404/commits/40b71a8a33069b21daedcf0f5d2e939926164e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404/commits/ac84126b8cb0ae6cb7634dceab9fe0ebf687b483
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/tillitis/qemu.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/misc/tillitis/firmware-usb2serial.nix | 45 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  1 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/misc/tillitis/firmware-usb2serial.nix
 
-diff --git a/pkgs/misc/tillitis/qemu.nix b/pkgs/misc/tillitis/qemu.nix
-index 4425c945ab4e..dddc5e16d326 100644
---- a/pkgs/misc/tillitis/qemu.nix
-+++ b/pkgs/misc/tillitis/qemu.nix
-@@ -5,14 +5,17 @@
- , qemu
- , git
- , buildPackages
-+, writeScript
-+, tillitis-qemu               # for passthru
-+, tillitis-firmware-softcpu   # for passthru
- }:
- 
- (qemu.override { enableDocs = false; })
-   .overrideAttrs(previousAttrs: {
--  version = "7.2.1";
-+  version = "8.0.0";
- 
-   # This is just `git rebase` of the tillitis fork forward to
--  # upstream v7.2.1, with a few very small and very obvious merge
-+  # upstream v8.0.0, with a few very small and very obvious merge
-   # conflicts fixed.
-   #
-   # An official rebase from tillits has been requested:
-@@ -21,8 +24,8 @@
-   src = fetchFromGitHub {
-     owner = "amjoseph-nixpkgs";
-     repo = "qemu";
--    rev = "e17b37e28046c7ca089db90dd3fa168cc0c02fce";
--    hash = "sha256-hQcEHU9dS5Z0z9YjUJdXJfkm42U3SXF4n0DcEleIeac=";
-+    rev = "8464ccca2dfcad85b22821a10d4ff8e1740b9e4b";
-+    hash = "sha256-AyCuszTHwlHlx/gYQzDBy6btWWSK8zCvmNjBgzPbSe4=";
-     fetchSubmodules = true;
-   };
- 
-@@ -46,4 +49,16 @@
-     description = previousAttrs.meta.description + "(tillitis fork)";
-     homepage = "https://github.com/tillitis/qemu/";
-   };
+diff --git a/pkgs/misc/tillitis/firmware-usb2serial.nix b/pkgs/misc/tillitis/firmware-usb2serial.nix
+new file mode 100644
+index 000000000000..af2d32c175d3
+--- /dev/null
++++ b/pkgs/misc/tillitis/firmware-usb2serial.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, callPackage
++, sdcc
++}:
 +
-+  passthru = {
-+    run = writeScript "tillitis-qemu-run" ''
-+      exec \
-+        ${tillitis-qemu}/bin/qemu-system-riscv32 \
-+        -nographic \
-+        -M tk1,fifo=chrid \
-+        -bios ${tillitis-firmware-softcpu}/firmware.elf \
-+        -chardev pty,id=chrid \
-+        "$@"
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tillitis-key1-firmware-usb2serial";
++  inherit (finalAttrs.src.passthru) version;
++
++  src = callPackage ./src.nix { };
++
++  sourceRoot = "source/hw/boards/mta1-usb-v1/ch552_fw";
++
++  hardeningDisable = [ "all" ];
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    sdcc
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    cp usb_device_cdc.{bin,hex} $out/
++    runHook postInstall
++  '';
++
++  dontFixup = true;
++
++  meta = import ./meta.nix { inherit lib; } // {
++    description = "Tillitis Key1 USB-to-Serial Chip Firmware";
++    longDescription = ''
++      This builds the firmware which is flashed to the Tillitis
++      Key1's on-board USB-to-Serial adapter chip.  You can use the
++      nixpkgs `chprog` tool to write this firmware into the adapter
++      chip's internal flash storage.
 +    '';
 +  };
- })
++})
++
++
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3268d227ba6..a1c8ded4c9dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39751,6 +39751,7 @@ with pkgs;
+   };
+ 
+   tillitis-firmware-softcpu = callPackage ../misc/tillitis/firmware-softcpu.nix { };
++  tillitis-firmware-usb2serial = callPackage ../misc/tillitis/firmware-usb2serial.nix { };
+   tillitis-gateware = callPackage ../misc/tillitis/gateware.nix { };
+   tillitis-qemu = callPackage ../misc/tillitis/qemu.nix { };
+ 
