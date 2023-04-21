@@ -1,50 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.pydantic: Expose optional dependencies
-Date: Fri, 21 Apr 2023 16:45:30 +0000
-Message-ID: <227465.patch.ad25ec8ecbbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.pydantic: 1.10.5 -> 1.10.7
+Date: Fri, 21 Apr 2023 16:45:31 +0000
+Message-ID: <227465.patch.0cebfbc80e94@nixpkgs.nixlore.dev>
 In-Reply-To: <227465@nixpkgs.nixlore.dev>
 References: <227465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227465/commits/ad25ec8ecbbb2c4eea92bb250052b09fcd4adaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227465/commits/0cebfbc80e94de86066f7d38edbbc257d45149f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and don't propagate themn by default.
+https://github.com/pydantic/pydantic/releases/tag/v1.10.6
+https://github.com/pydantic/pydantic/releases/tag/v1.10.7
 ---
- .../development/python-modules/pydantic/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pydantic/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index 2de8e95d8b20..7247420e9dfc 100644
+index 7247420e9dfc..3674c0d74974 100644
 --- a/pkgs/development/python-modules/pydantic/default.nix
 +++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -75,16 +75,23 @@ buildPythonPackage rec {
+@@ -31,7 +31,8 @@
  
-   propagatedBuildInputs = [
-     devtools
--    email-validator
-     pyupgrade
--    python-dotenv
-     typing-extensions
-   ];
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "1.10.5";
++  version = "1.10.7";
++  format = "setuptools";
  
-+  passthru.optional-dependencies = {
-+    dotenv = [
-+      python-dotenv
-+    ];
-+    email = [
-+      email-validator
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-     pytest-mock
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+   outputs = [
+     "out"
+@@ -45,7 +46,7 @@ buildPythonPackage rec {
+     owner = "samuelcolvin";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hcjnFqHTQiCIJh7L9JfpHHTm8GEZ+Vac6HO59cbEpWM=";
++    hash = "sha256-7X7rlHJ5Q01CuB9FZzoUfyfwx6AMXtE1BV5t+LnZKIM=";
+   };
  
-   pytestFlagsArray = [
-     # https://github.com/pydantic/pydantic/issues/4817
+   postPatch = ''
