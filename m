@@ -1,16 +1,18 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arianna: init at 1.0.0
-Date: Fri, 21 Apr 2023 15:44:05 +0000
-Message-ID: <226105.c1518019021@nixpkgs.nixlore.dev>
-In-Reply-To: <226105@nixpkgs.nixlore.dev>
-References: <226105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
+Date: Fri, 21 Apr 2023 16:47:00 +0000
+Message-ID: <226237.c1518090216@nixpkgs.nixlore.dev>
+In-Reply-To: <226237@nixpkgs.nixlore.dev>
+References: <226237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226105#issuecomment-1518019021
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237#issuecomment-1518090216
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, looking at the official screenshots, the icons are missing.
-UPDATE: I think I've seen missing icons with other Qt apps on my setup. I guess it's probably because I don't have `qt5.enable` set.
+@arianvp I wasn't expecting the networkd PR to be merged first! :P There's a couple of things to change here now.
+
+1. The network module should no longer claim to be incompatible.
+2. I should also make the `boot.initrd.systemd.network` options shallow to some extent.
