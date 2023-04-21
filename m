@@ -1,21 +1,15 @@
 From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ifcfg: init at 0.23
-Date: Fri, 21 Apr 2023 22:03:42 +0000
-Message-ID: <164515.rc1174190247@nixpkgs.nixlore.dev>
-In-Reply-To: <164515.patch.da56430378f8@nixpkgs.nixlore.dev>
-References: <164515@nixpkgs.nixlore.dev> <164515.patch.da56430378f8@nixpkgs.nixlore.dev>
+Date: Fri, 21 Apr 2023 22:04:50 +0000
+Message-ID: <164515.r1396437168@nixpkgs.nixlore.dev>
+In-Reply-To: <164515@nixpkgs.nixlore.dev>
+References: <164515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164515#discussion_r1174190247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164515#pullrequestreview-1396437168
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ifcfg/default.nix b/pkgs/development/python-modules/ifcfg/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, python3Packages
-
-This was correct before; the dependencies should be listed as separate arguments. Sorry, I should have mentioned this when commenting on @azahi's patch.
+Changes requested.
