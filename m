@@ -1,33 +1,50 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "materusPL" <materusPL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.esbenp.prettier-vscode: 9.10.4 -> 9.12.0
-Date: Fri, 21 Apr 2023 13:41:19 +0000
-Message-ID: <227448.patch.232a6bec6b81@nixpkgs.nixlore.dev>
-In-Reply-To: <227448@nixpkgs.nixlore.dev>
-References: <227448@nixpkgs.nixlore.dev>
+Subject: Spotify, can't override nss
+Date: Fri, 21 Apr 2023 13:53:57 +0000
+Message-ID: <227449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227448/commits/232a6bec6b81f9ddf6f22422ed7bdb1812851391
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227449
+X-GitHub-Login: materusPL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I'm overriding nss package to nss_latest for spotify to be able to open links in firefox. After updating inputs for my config fails.
+I have `(pkgs.spotify.override {nss = pkgs.nss_latest;});` in config.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 76bc3fb3b13c..8aa1b09ae6e2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1079,8 +1079,8 @@ let
-         mktplcRef = {
-           name = "prettier-vscode";
-           publisher = "esbenp";
--          version = "9.10.4";
--          sha256 = "sha256-khtyB0Qbm+iuM1GsAaF32YRv1VBTIy7daeCKdgwCIC8=";
-+          version = "9.12.0";
-+          sha256 = "sha256-b7EaYYJNZQBqhyKJ04tytmD9DDRcvA68HTo5JHTr9Fo=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. override nss for spotify
+2. try to rebuild config
+
+
+### Expected behavior
+Nss should get overridden successfully, not fail.
+
+### Screenshots
+![obraz](https://user-images.githubusercontent.com/28183516/233651249-72990a00-02d6-46da-b462-77c3f00e42fb.png)
+
+### Additional context
+It seems to be caused by commit adding support for macos. It seems I can only override default.nix arguments which are now `{ lib, stdenv, callPackage }:`
+
+### Notify maintainers
+
+@Enzime 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.11-zen1, NixOS, 23.05 (Stoat), 23.05.20230417.f00994e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227449
