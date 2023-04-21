@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
-Date: Fri, 21 Apr 2023 15:09:31 +0000
-Message-ID: <226048.c1517979452@nixpkgs.nixlore.dev>
-In-Reply-To: <226048@nixpkgs.nixlore.dev>
-References: <226048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
+Date: Fri, 21 Apr 2023 15:19:22 +0000
+Message-ID: <225748.c1517990965@nixpkgs.nixlore.dev>
+In-Reply-To: <225748@nixpkgs.nixlore.dev>
+References: <225748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1517979452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1517990965
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so let's do just aarch64-darwin in the first step, I guess: https://hydra.nixos.org/eval/1793921?compare=1793915
+`git bisect` led me here.
+
+I've been using bazel within a `buildFHSUserEnv` which suddenly started failing.
+the failure seems to be related to this upstream issue: https://github.com/GoogleChromeLabs/bubblewrap/issues/611
+
+~switching to using `buildFHSEnvChroot` got me back to a working situation for now.~
+using `unsharePid` got me a a working situation.
