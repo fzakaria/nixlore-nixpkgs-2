@@ -1,15 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
-Date: Fri, 21 Apr 2023 17:36:11 +0000
-Message-ID: <226237.c1518141270@nixpkgs.nixlore.dev>
-In-Reply-To: <226237@nixpkgs.nixlore.dev>
-References: <226237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Fri, 21 Apr 2023 17:37:36 +0000
+Message-ID: <226299.rc1174021573@nixpkgs.nixlore.dev>
+In-Reply-To: <226299.rc1168424636@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev> <226299.rc1168424636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237#issuecomment-1518141270
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174021573
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not *exactly* happy with the ugly changes to `networkd.nix`, so please let me know if anyone has a better idea for how to do that.
+> diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
+> @@ -9,11 +9,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    substituteInPlace ./configure --replace "CONFIGDIR='HOME>>'" "CONFIGDIR='HOME>>/.config/${pname}/'";
+> +  '';
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/${meta.mainProgram} \
+> +      --run "mkdir -p ~/.config/${pname}" \
+> +      --add-flags "-scores ~/.config/${pname}"
+> +  '';
+
+Do you mean adding a comment in the source? Sure.
+Do you think saving the scores in ~/.config/kobodeluxe is still ok?
