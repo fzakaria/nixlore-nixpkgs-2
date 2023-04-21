@@ -1,40 +1,70 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "Quentin JOLY" <82603435+QJoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubexit: Init at 0.3.2
-Date: Fri, 21 Apr 2023 13:40:04 +0000
-Message-ID: <227447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubexit: Init at 0.3.2
+Date: Fri, 21 Apr 2023 13:40:05 +0000
+Message-ID: <227447.patch.a683a04ebe4c@nixpkgs.nixlore.dev>
+In-Reply-To: <227447@nixpkgs.nixlore.dev>
+References: <227447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447/commits/a683a04ebe4c3123eb8530aaee9eda28350c4e26
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Update pkgs/applications/networking/cluster/kubexit/default.nix
 
-Add kubexit
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 
-###### Things done
+Good description (previous one was wrong)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/applications/networking/cluster/kubexit/default.nix
 
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227447
-base-commit: 9938cdd812fda47042f17c02785281ef6d75ae9c
+ .../networking/cluster/kubexit/default.nix    | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubexit/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kubexit/default.nix b/pkgs/applications/networking/cluster/kubexit/default.nix
+new file mode 100644
+index 000000000000..bf086de6d78b
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubexit/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kubexit";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "karlkfi";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Kzom+/Xad6SI9czw4xvmTbJ+bNB9mF2oSq37IFn384U=";
++  };
++
++  vendorHash = "sha256-RA3+S5Pad+4mNUgcZ2Z0K0FKA3Za5o1ko049GM4yQQ8=";
++  ldflags = [ "-s" "-w" ];
++  meta = with lib; {
++    description = "Command supervisor for coordinated Kubernetes pod container termination.";
++    homepage = "https://github.com/karlkfi/kubexit/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ qjoly ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d0a2fae172..25f7f2f75297 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31602,6 +31602,8 @@ with pkgs;
+ 
+   kubetail = callPackage ../applications/networking/cluster/kubetail { } ;
+ 
++  kubexit = callPackage ../applications/networking/cluster/kubexit { } ;
++
+   kup = libsForQt5.callPackage ../applications/misc/kup { };
+ 
+   kupfer = callPackage ../applications/misc/kupfer { };
