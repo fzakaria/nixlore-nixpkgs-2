@@ -1,50 +1,57 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdecor: 0.1.0 -> 0.1.1
-Date: Fri, 21 Apr 2023 16:28:10 +0000
-Message-ID: <227464.patch.25a7e7d93416@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libdecor: disable unused demo
+Date: Fri, 21 Apr 2023 16:28:11 +0000
+Message-ID: <227464.patch.fcde5da649b1@nixpkgs.nixlore.dev>
 In-Reply-To: <227464@nixpkgs.nixlore.dev>
 References: <227464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227464/commits/25a7e7d93416fc45817aec9fe63331eaa0d4a5cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227464/commits/fcde5da649b19e2887e855399ada005e40b4c105
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdecor/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libdecor/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/libdecor/default.nix b/pkgs/development/libraries/libdecor/default.nix
-index 34b4e021b0f1..c1018a48481b 100644
+index c1018a48481b..803040e516a7 100644
 --- a/pkgs/development/libraries/libdecor/default.nix
 +++ b/pkgs/development/libraries/libdecor/default.nix
-@@ -16,14 +16,14 @@
+@@ -7,11 +7,9 @@
+ , wayland
+ , wayland-protocols
+ , wayland-scanner
+-, egl-wayland
+ , cairo
+ , dbus
+ , pango
+-, libxkbcommon
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "libdecor";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "jadahl";
-+    domain = "gitlab.freedesktop.org";
-+    owner = "libdecor";
-     repo = "libdecor";
-     rev = "${version}";
--    sha256 = "0qdg3r7k086wzszr969s0ljlqdvfqm31zpl8p5h397bw076zr6p2";
-+    hash = "sha256-8b6qCqOSDDbhYwAeAaUyI71tSopTkGtCJaxZaJw1vQQ=";
-   };
+@@ -28,6 +26,10 @@ stdenv.mkDerivation rec {
  
    strictDeps = true;
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+ 
++  mesonFlags = [
++    (lib.mesonBool "demo" false)
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -38,11 +40,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     wayland
+     wayland-protocols
+-    egl-wayland
+     cairo
+     dbus
+     pango
+-    libxkbcommon
    ];
  
    meta = with lib; {
--    homepage = "https://gitlab.gnome.org/jadahl/libdecor";
-+    homepage = "https://gitlab.freedesktop.org/libdecor/libdecor";
-     description = "Client-side decorations library for Wayland clients";
-     license = licenses.mit;
-     platforms = platforms.linux;
