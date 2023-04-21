@@ -1,27 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
-Date: Fri, 21 Apr 2023 12:21:25 +0000
-Message-ID: <224489.rc1173703617@nixpkgs.nixlore.dev>
-In-Reply-To: <224489.rc1157314855@nixpkgs.nixlore.dev>
-References: <224489@nixpkgs.nixlore.dev> <224489.rc1157314855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_:otter:_NixOS_23.05_=E2=80=94_Feature_Freeze_&_Release_Bloc?= =?utf-8?q?kers?=
+Date: Fri, 21 Apr 2023 13:20:28 +0000
+Message-ID: <224457.c1517826582@nixpkgs.nixlore.dev>
+In-Reply-To: <224457@nixpkgs.nixlore.dev>
+References: <224457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1173703617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224457#issuecomment-1517826582
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-> @@ -79,9 +75,18 @@ let
->  in
->  {
->    options.boot.bootspec = {
-> -    enable = lib.mkEnableOption (lib.mdDoc "Enable generation of RFC-0125 bootspec in $system/bootspec, e.g. /run/current-system/bootspec");
-> +    enable = lib.mkEnableOption (lib.mdDoc "the generation of RFC-0125 bootspec in $system/boot.json, e.g. /run/current-system/boot.json")
-> +      // { default = true; };
-> +    enableValidation = lib.mkEnableOption (
-> +      lib.mdDoc ''the validation of bootspec documents for each build.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4764549907/jobs/8469269246
-that's not the case AFAIK
+https://github.com/NixOS/nixpkgs/issues/227431 is a blocker, I advise to try https://github.com/medhefgo/systemd/commit/3ed1d966f00b002ed822ca9de116252bd91fe6c3 and for people who have too much time in life, to patch OVMF to cripple their EFI read API, reproduce the bug and test the fix properly with a NixOS test.
