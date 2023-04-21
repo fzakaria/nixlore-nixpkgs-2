@@ -1,32 +1,84 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdcc: enableParallelBuilding = true
-Date: Fri, 21 Apr 2023 21:05:18 +0000
-Message-ID: <227509.patch.67bf779b6842@nixpkgs.nixlore.dev>
-In-Reply-To: <227509@nixpkgs.nixlore.dev>
-References: <227509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yara: 4.3.0 -> 4.3.1
+Date: Fri, 21 Apr 2023 21:05:43 +0000
+Message-ID: <227503.c1518335481@nixpkgs.nixlore.dev>
+In-Reply-To: <227503@nixpkgs.nixlore.dev>
+References: <227503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227509/commits/67bf779b684257306fab2fd09ca646e43c2adcbf
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227503#issuecomment-1518335481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is quite a large compile; we should use more than one core to do it.
----
- pkgs/development/compilers/sdcc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 227503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/sdcc/default.nix b/pkgs/development/compilers/sdcc/default.nix
-index 584c0e7a6604..5e5a0bee51fc 100644
---- a/pkgs/development/compilers/sdcc/default.nix
-+++ b/pkgs/development/compilers/sdcc/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-tJuuHSO81gV6gsT/5WE/nNDLz9HpQOnYTEv+nfCowFM=";
-   };
- 
-+  enableParallelBuilding = true;
-+
-   buildInputs = [ boost gputils texinfo zlib ];
- 
-   nativeBuildInputs = [ autoconf bison flex ];
+  12 packages failed to build:
+
+- python310Packages.karton-autoit-ripper
+- python310Packages.karton-autoit-ripper.dist
+- python310Packages.karton-config-extractor
+- python310Packages.karton-config-extractor.dist
+- python310Packages.malduck
+- python310Packages.malduck.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.malduck
+- python311Packages.malduck.dist
+
+  51 packages built:
+
+- aaxtomp3
+- acquire (python310Packages.acquire)
+- acquire.dist (python310Packages.acquire.dist)
+- apkid
+- apkid.dist
+- arch-install-scripts
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- dgoss
+- git-ftp
+- imhex
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- pdfmm
+- python310Packages.dissect
+- python310Packages.dissect-target
+- python310Packages.dissect-target.dist
+- python310Packages.dissect.dist
+- python310Packages.karton-yaramatcher
+- python310Packages.karton-yaramatcher.dist
+- python310Packages.yara-python
+- python310Packages.yara-python.dist
+- python311Packages.acquire
+- python311Packages.acquire.dist
+- python311Packages.dissect
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
+- python311Packages.yara-python
+- python311Packages.yara-python.dist
+- s0ix-selftest-tool
+- shunit2
+- spyre
+- stacs
+- stacs.dist
+- volatility3
+- volatility3.dist
+- wgnord
+- yadm
+- yara
+- yaralyzer
+- yaralyzer.dist
+- zxfer
