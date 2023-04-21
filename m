@@ -1,40 +1,41 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "jackyliu16" <18922251299@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extension.spellright: init 3.0.112
-Date: Fri, 21 Apr 2023 03:51:23 +0000
-Message-ID: <227388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extension.spellright: init 3.0.112
+Date: Fri, 21 Apr 2023 03:51:24 +0000
+Message-ID: <227388.patch.0dc10fe5b9fe@nixpkgs.nixlore.dev>
+In-Reply-To: <227388@nixpkgs.nixlore.dev>
+References: <227388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227388/commits/0dc10fe5b9fecb7bd2d73740ea3eb5e92841d257
 X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-add a vscode-extensions.spellright 
-homepage: https://ban.gallery.vsassets.io/_apis/public/gallery/publisher/ban/extension/spellright/3.0.112/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227388
-base-commit: 6062acb728bf967ea5f3ab9cc55e7ca7317aa39d
+ .../editors/vscode/extensions/default.nix            | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 45a69a7dce32..d0620f1efe10 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -412,6 +412,18 @@ let
+         };
+       };
+ 
++      ban.spellright = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          publisher = "ban";
++          name = "spellright";
++          version = "3.0.112";
++          sha256 = "sha256-79Yg4I0OkfG7PaDYnTA8HK8jrSxre4FGriq0Baiq7wA=";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       bbenoist.nix = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "Nix";
