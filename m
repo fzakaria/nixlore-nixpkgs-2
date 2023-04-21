@@ -1,29 +1,26 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ifcfg: init at 0.23
-Date: Fri, 21 Apr 2023 16:50:19 +0000
-Message-ID: <225976.rc1173982077@nixpkgs.nixlore.dev>
-In-Reply-To: <225976.patch.791355e38063@nixpkgs.nixlore.dev>
-References: <225976@nixpkgs.nixlore.dev> <225976.patch.791355e38063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
+Date: Fri, 21 Apr 2023 17:56:49 +0000
+Message-ID: <225904.rc1174035674@nixpkgs.nixlore.dev>
+In-Reply-To: <225904.rc1168103521@nixpkgs.nixlore.dev>
+References: <225904@nixpkgs.nixlore.dev> <225904.rc1168103521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225976#discussion_r1173982077
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1174035674
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ifcfg/default.nix b/pkgs/development/python-modules/ifcfg/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "ftao";
-> +    repo = "python-ifcfg";
-> +    rev = "releases/${version}";
-> +    hash = "sha256-j621Yx/LjLaHPZ1N95cUSGxl0qESISS+HeQJRETLeoo=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ iproute2 ];
-> +
+> diff --git a/pkgs/development/libraries/xtensor/default.nix b/pkgs/development/libraries/xtensor/default.nix
+> @@ -2,36 +2,49 @@
+>  , stdenv
+>  , fetchFromGitHub
+>  , cmake
+> -, gtest
+> +, doctest
+> +, useXsimd ? true # Test with xsimd on hydra
+> +, enableAssertions ? true
+> +, enableBoundChecks ? true # Verify that the test-suite passes bound checks
 
-I think this can be removed.
-```suggestion
-```
+As https://github.com/xtensor-stack/xtensor/issues/2685#issuecomment-1511922726 points out, `enableBoundChecks` are expected to break the test-suite ✅
