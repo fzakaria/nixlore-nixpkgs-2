@@ -1,21 +1,17 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
-Date: Fri, 21 Apr 2023 15:19:22 +0000
-Message-ID: <225748.c1517990965@nixpkgs.nixlore.dev>
-In-Reply-To: <225748@nixpkgs.nixlore.dev>
-References: <225748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ifcfg: init at 0.23
+Date: Fri, 21 Apr 2023 16:49:57 +0000
+Message-ID: <225976.c1518093241@nixpkgs.nixlore.dev>
+In-Reply-To: <225976@nixpkgs.nixlore.dev>
+References: <225976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1517990965
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225976#issuecomment-1518093241
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git bisect` led me here.
+> Not sure about this but usully we add `pytestCheckHook` to `checkInputs` to enforce running tests the nixpkgs way.
 
-I've been using bazel within a `buildFHSUserEnv` which suddenly started failing.
-the failure seems to be related to this upstream issue: https://github.com/GoogleChromeLabs/bubblewrap/issues/611
-
-~switching to using `buildFHSEnvChroot` got me back to a working situation for now.~
-using `unsharePid` got me a a working situation.
+`pytestCheckHook` doesn't work here.
