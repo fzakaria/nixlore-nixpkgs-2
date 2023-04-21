@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.pnpm: 8.2.0 -> 8.3.1
-Date: Fri, 21 Apr 2023 17:33:39 +0000
-Message-ID: <227335.c1518139180@nixpkgs.nixlore.dev>
-In-Reply-To: <227335@nixpkgs.nixlore.dev>
-References: <227335@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: boinc
+Date: Fri, 21 Apr 2023 17:35:35 +0000
+Message-ID: <227462.c1518140823@nixpkgs.nixlore.dev>
+In-Reply-To: <227462@nixpkgs.nixlore.dev>
+References: <227462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227335#issuecomment-1518139180
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227462#issuecomment-1518140823
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master should have the pnpm update, if it's missing anything, feel free to update, I would be happy to merge.
+Can you confirm whether it works on https://github.com/NixOS/nixpkgs/commit/327a9c55a3294d58a28ddc6ca7eac5cd10b55aec?
