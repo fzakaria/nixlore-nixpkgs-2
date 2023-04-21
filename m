@@ -1,137 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
-Date: Fri, 21 Apr 2023 12:25:15 +0000
-Message-ID: <227420.c1517755953@nixpkgs.nixlore.dev>
-In-Reply-To: <227420@nixpkgs.nixlore.dev>
-References: <227420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lhs2tex: Build user's guide
+Date: Fri, 21 Apr 2023 12:30:00 +0000
+Message-ID: <227408.c1517762838@nixpkgs.nixlore.dev>
+In-Reply-To: <227408@nixpkgs.nixlore.dev>
+References: <227408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1517755953
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227408#issuecomment-1517762838
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why `python311Packages.openai-triton-bin` is failing to build whereas `python310Packages.openai-triton-bin` is doing fine.
-It complains about not finding the `wheel` module...
+Hmm, the trial-and-error required to find out the right packages is rather … tedious. Especially for fonts-related packages where the error message bears no relation to the package name you need to include.
 
-Log of `nix-buid . -A python310Packages.openai-triton-bin`:```
-  checking outputs of '/nix/store/7448m1w6n6qvn8l3fnnsi0jfih9bd3f1-python3.10-triton-2.0.0.drv'...
-  Sourcing python-remove-tests-dir-hook
-  Sourcing python-catch-conflicts-hook.sh
-  Sourcing python-remove-bin-bytecode-hook.sh
-  Sourcing wheel setup hook
-  Using wheelUnpackPhase
-  Sourcing pip-install-hook
-  Using pipInstallPhase
-  Sourcing python-imports-check-hook.sh
-  Using pythonImportsCheckPhase
-  Sourcing python-namespaces-hook
-  Sourcing python-catch-conflicts-hook.sh
-  unpacking sources
-  Executing wheelUnpackPhase
-  Finished executing wheelUnpackPhase
-  patching sources
-  configuring
-  no configure script, doing nothing
-  building
-  no Makefile or custom buildPhase, doing nothing
-  /build/dist /build
-  Unpacking to: unpacked/triton-2.0.0...OK
-  Repacking wheel as ./triton-2.0.0-1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl...creating './triton-2.0.0-1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl' and adding 'unpacked/triton-2.0.0' to it
-  adding 'triton/__init__.py'
-  adding 'triton/compiler.py'
-  adding 'triton/testing.py'
-  adding 'triton/utils.py'
-  adding 'triton/_C/libtriton.so'
-  adding 'triton/impl/__init__.py'
-  adding 'triton/impl/base.py'
-  adding 'triton/language/__init__.py'
-  adding 'triton/language/core.py'
-  adding 'triton/language/extern.py'
-  adding 'triton/language/libdevice.py'
-  adding 'triton/language/random.py'
-  adding 'triton/language/semantic.py'
-  adding 'triton/ops/__init__.py'
-  adding 'triton/ops/cross_entropy.py'
-  adding 'triton/ops/flash_attention.py'
-  adding 'triton/ops/matmul.py'
-  adding 'triton/ops/matmul_perf_model.py'
-  adding 'triton/ops/blocksparse/__init__.py'
-  adding 'triton/ops/blocksparse/matmul.py'
-  adding 'triton/ops/blocksparse/softmax.py'
-  adding 'triton/runtime/__init__.py'
-  adding 'triton/runtime/autotuner.py'
-  adding 'triton/runtime/jit.py'
-  adding 'triton/third_party/cuda/bin/ptxas'
-  adding 'triton/third_party/cuda/include/cuda.h'
-  adding 'triton/third_party/cuda/lib/libdevice.10.bc'
-  adding 'triton/tools/__init__.py'
-  adding 'triton/tools/aot.py'
-  adding 'triton/tools/build_extern.py'
-  adding 'triton/tools/disasm.py'
-  adding 'triton-2.0.0.dist-info/METADATA'
-  adding 'triton-2.0.0.dist-info/WHEEL'
-  adding 'triton-2.0.0.dist-info/top_level.txt'
-  adding 'triton-2.0.0.dist-info/RECORD'
-  OK
-  /build
-  installing
-  Executing pipInstallPhase
-  /build/dist /build
-  Processing ./triton-2.0.0-1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-  Requirement already satisfied: lit in /nix/store/722h8lw117y0fw427j067a6h5dj33wpc-lit-15.0.6/lib/python3.10/site-packages (from triton==2.0.0) (15.0.6)
-  Requirement already satisfied: filelock in /nix/store/74zbf7wf5xjba0ngxmbsfsf31caqbyn9-python3.10-filelock-3.9.0/lib/python3.10/site-packages (from triton==2.0.0) (3.9.0)
-  Installing collected packages: triton
-  Successfully installed triton-2.0.0
-  /build
-  Finished executing pipInstallPhase
-  pythonOutputDistPhase
-  Executing pythonOutputDistPhase
-  Finished executing pythonOutputDistPhase
-  post-installation fixup
-  shrinking RPATHs of ELF executables and libraries in /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0
-  shrinking /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0/lib/python3.10/site-packages/triton/third_party/cuda/bin/ptxas
-  shrinking /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0/lib/python3.10/site-packages/triton/_C/libtriton.so
-  checking for references to /build/ in /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0...
-  patching script interpreter paths in /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0
-  shrinking RPATHs of ELF executables and libraries in /nix/store/nmagcixvp61kxgyrjlhjygg76zcz1a15-python3.10-triton-2.0.0-dist
-  checking for references to /build/ in /nix/store/nmagcixvp61kxgyrjlhjygg76zcz1a15-python3.10-triton-2.0.0-dist...
-  patching script interpreter paths in /nix/store/nmagcixvp61kxgyrjlhjygg76zcz1a15-python3.10-triton-2.0.0-dist
-  Executing pythonRemoveTestsDir
-  Finished executing pythonRemoveTestsDir
-  running install tests
-  no Makefile or custom installCheckPhase, doing nothing
-  pythonCatchConflictsPhase
-  pythonRemoveBinBytecodePhase
-  pythonImportsCheckPhase
-  Executing pythonImportsCheckPhase
-  /nix/store/nwmhzm0p2wg9j3cjx97a3v4kaf90j9iv-python3.10-triton-2.0.0
-  ```
-Log of `nix-buid . -A python311Packages.openai-triton-bin`:```
-  this derivation will be built:
-    /nix/store/gfzvy35821v9l6yc0wywdw8x6jxqi0a1-python3.11-triton-2.0.0.drv
-  building '/nix/store/gfzvy35821v9l6yc0wywdw8x6jxqi0a1-python3.11-triton-2.0.0.drv'...
-  Sourcing python-remove-tests-dir-hook
-  Sourcing python-catch-conflicts-hook.sh
-  Sourcing python-remove-bin-bytecode-hook.sh
-  Sourcing wheel setup hook
-  Using wheelUnpackPhase
-  Sourcing pip-install-hook
-  Using pipInstallPhase
-  Sourcing python-imports-check-hook.sh
-  Using pythonImportsCheckPhase
-  Sourcing python-namespaces-hook
-  Sourcing python-catch-conflicts-hook.sh
-  unpacking sources
-  Executing wheelUnpackPhase
-  Finished executing wheelUnpackPhase
-  patching sources
-  configuring
-  no configure script, doing nothing
-  building
-  no Makefile or custom buildPhase, doing nothing
-  /build/dist /build
-  /nix/store/hx2c957wpwa6i3fz0wiwhg72sfgq62k1-python3-3.11.2/bin/python3.11: No module named wheel
-  /nix/store/5s1yg5l36wzgy1dj0vv1ibarc4g7vrdr-stdenv-linux/setup: line 136: pop_var_context: head of shell_variables not a function context
-  ```
+I got so far:
+```
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f31162129a0..575b9f52814 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -746,7 +746,22 @@ self: super: {
+   Southpaw = dontDistribute super.Southpaw;
+
+   # Add pdflatex to let it build docs (ends up in lhs2tex.doc)
+-  lhs2tex = addBuildTools [ pkgs.texlive.combined.scheme-full ] super.lhs2tex;
++  lhs2tex = addBuildTools [
++    (pkgs.texlive.combine { inherit (pkgs.texlive)
++      scheme-basic
++      koma-script
++      stmaryrd
++      paralist
++      relsize
++      psnfss
++      palatino
++      mathpazo
++      rsfs
++      ec
++      ;
++    })
++  ] super.lhs2tex;
+
+   # https://ghc.haskell.org/trac/ghc/ticket/9825
+   vimus = overrideCabal (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; }) super.vimus;
+```
+but it still tries to generate some files (that are present in the `-full` scheme, but I don’t know why):
+
+```
+(see the transcript file for additional information){/nix/store/cvyjh5ibckjfp2f
+syz5mb1nsn82mxzjv-texlive-combined-2022-texmf/fonts/enc/dvips/lm/lm-rmtt.enc}{/
+nix/store/cvyjh5ibckjfp2fsyz5mb1nsn82mxzjv-texlive-combined-2022-texmf/fonts/en
+c/dvips/lm/lm-rm.enc}{/nix/store/cvyjh5ibckjfp2fsyz5mb1nsn82mxzjv-texlive-combi
+ned-2022-texmf/fonts/enc/dvips/base/8r.enc}
+kpathsea: Running mktexpk --mfmode / --bdpi 600 --mag 1+0/600 --dpi 600 tcrm0900
+/nix/store/wh5793360vpvyf6xr4n538mf6yzzswk8-texlive-texlive-scripts-66570/scripts/texlive/mktexpk: line 123: mf: command not found
+mktexpk: Mismatched mode ljfour and resolution 600; ignoring mode.
+mkdir: cannot create directory ‘././homeless-shelter’: Permission denied
+mktexpk: /nix/store/cvyjh5ibckjfp2fsyz5mb1nsn82mxzjv-texlive-combined-2022-texmf/web2c/mktexdir /homeless-shelter/.texlive2022/texmf-var/fonts/pk/ljfour/jknappen/ec failed.
+kpathsea: Appending font creation commands to missfont.log.
+
+!pdfTeX error: /nix/store/bfqag6y6n762lwfs6j1q28siawc2dr0c-texlive-combined-202
+2/bin/pdflatex (file tcrm0900): Font tcrm0900 at 600 not found
+ ==> Fatal error occurred, no output PDF file produced!
+```
+
+I’m let it sit, the chances someone actually finding the user guide in the `lhs2tex.doc` attribute, rather than online via google, are rather slim anyways.
