@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.65 -> 1.66
-Date: Fri, 21 Apr 2023 12:10:30 +0000
-Message-ID: <226416.c1517726112@nixpkgs.nixlore.dev>
-In-Reply-To: <226416@nixpkgs.nixlore.dev>
-References: <226416@nixpkgs.nixlore.dev>
+Subject: Re: GNOME shell 44 crashes if GNOME boxes from Nix shell installs Debian 11 x86_64 (netinst)
+Date: Fri, 21 Apr 2023 12:10:33 +0000
+Message-ID: <226355.c1517726151@nixpkgs.nixlore.dev>
+In-Reply-To: <226355@nixpkgs.nixlore.dev>
+References: <226355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226416#issuecomment-1517726112
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226355#issuecomment-1517726151
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. The interface did not change, but the OCR stopped recognizing it... I should probably add a list of alternative strings like in other packages I maintain: https://github.com/NixOS/nixpkgs/blob/789bb04f46b562f7ffa0d6f5a8291e6dfd295b27/nixos/tests/warzone2100.nix#L23
+I managed to reproduce it with
+
+```
+gdbus call --session -d org.gnome.SessionManager -o /org/gnome/SessionManager -m org.gnome.SessionManager.Inhibit 'org.gnome.Boxes' 'uint32 0' 'Downloading media' 'uint32 0'
+```
