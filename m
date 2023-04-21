@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theduke" <theduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xml2rfc: 3.17.0 -> 3.17.1
-Date: Fri, 21 Apr 2023 12:08:53 +0000
-Message-ID: <227434.patch.e3421f59c7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <227434@nixpkgs.nixlore.dev>
-References: <227434@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Clickhouse_22_=E2=86=92_23.3?=
+Date: Fri, 21 Apr 2023 12:11:33 +0000
+Message-ID: <227435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227434/commits/e3421f59c7f7b2695345ace1aaf433f3e97e5b8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227435
+X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: clickhouse
+- Latest released version: 23.3
+- Current version on the unstable channel: 22.8.16.32
+- Current version on the stable/release channel:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index 54b462203bfd..e6dd24956586 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.17.0";
-+  version = "3.17.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xG0MCAOA5LmyX5LgJVOKfZS7xM7sJHs9L4kZP2lmlnY=";
-+    hash = "sha256-C5bc32XbAqJtzUbITj1U1ItaY2ZMEXM9z+B7dQadoIs=";
-   };
- 
-   postPatch = ''
+**Notify maintainers**
+
+@orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227435
