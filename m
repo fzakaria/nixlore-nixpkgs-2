@@ -1,15 +1,15 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_6: 6.1.1->6.1.2
-Date: Fri, 21 Apr 2023 12:36:40 +0000
-Message-ID: <227426.c1517770850@nixpkgs.nixlore.dev>
-In-Reply-To: <227426@nixpkgs.nixlore.dev>
-References: <227426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: 0.72.0 -> 0.72.1
+Date: Fri, 21 Apr 2023 12:37:22 +0000
+Message-ID: <227421.merged.1682080642@nixpkgs.nixlore.dev>
+In-Reply-To: <227421@nixpkgs.nixlore.dev>
+References: <227421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227426#issuecomment-1517770850
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227421
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.tensorflow-probability
+Merged into master as 052eabdcb15dff97a742b3a43fda1fe4ce305275.
