@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose-language-service: init at 0.1.3
-Date: Fri, 21 Apr 2023 05:17:14 +0000
-Message-ID: <225844.c1517274238@nixpkgs.nixlore.dev>
-In-Reply-To: <225844@nixpkgs.nixlore.dev>
-References: <225844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ktop: init at 0.3.5
+Date: Fri, 21 Apr 2023 05:48:57 +0000
+Message-ID: <226032.rc1173326925@nixpkgs.nixlore.dev>
+In-Reply-To: <226032.rc1173158399@nixpkgs.nixlore.dev>
+References: <226032@nixpkgs.nixlore.dev> <226032.rc1173158399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225844#issuecomment-1517274238
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226032#discussion_r1173326925
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/cluster/kubectl-ktop/default.nix b/pkgs/applications/networking/cluster/kubectl-ktop/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "-X github.com/vladimirvivien/ktop/buildinfo.Version=v${version}"
+> +    "-X github.com/vladimirvivien/ktop/buildinfo.GitSHA=${src.rev}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/ktop $out/bin/kubectl-ktop
+> +  '';
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2109
+We already do similar manipulations for other kubectl plugins.
+
+Even though ktop works normally as a single binary, I would probably keep the kubectl-<plugin> naming scheme as @IndeedNotJames suggests.
