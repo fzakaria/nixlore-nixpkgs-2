@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vmware-horizon-client shows black screen on connect to remote client
-Date: Fri, 21 Apr 2023 07:56:09 +0000
-Message-ID: <227262.closed.1682063769@nixpkgs.nixlore.dev>
-In-Reply-To: <227262@nixpkgs.nixlore.dev>
-References: <227262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: disable failing test
+Date: Fri, 21 Apr 2023 07:58:31 +0000
+Message-ID: <227241.c1517429158@nixpkgs.nixlore.dev>
+In-Reply-To: <227241@nixpkgs.nixlore.dev>
+References: <227241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227262
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227241#issuecomment-1517429158
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/915
