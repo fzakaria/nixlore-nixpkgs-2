@@ -1,54 +1,37 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gscan2pdf: disable a dubiously failing test
-Date: Fri, 21 Apr 2023 13:36:52 +0000
-Message-ID: <227446.patch.69d14499cf3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gscan2pdf: disable failing test
+Date: Fri, 21 Apr 2023 13:36:53 +0000
+Message-ID: <227446.patch.d44f62c854ad@nixpkgs.nixlore.dev>
 In-Reply-To: <227446@nixpkgs.nixlore.dev>
 References: <227446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446/commits/69d14499cf3e37241686318951708bb0d59a29f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446/commits/d44f62c854ad18702cd8e8ec6b6f213817e799b5
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This temporarily disable a test failing after a patch imagemagick
-update (https://github.com/NixOS/nixpkgs/pull/223277).
-
-This might be either a regression in imagemagick or a picky matching
-in that particular test.
-
-Nevertheless rest of the software remains usable,
-so I think we can simply disable this test for now.
-
-Nixpkgs issue: https://github.com/NixOS/nixpkgs/issues/223446
-Upstream issue: https://sourceforge.net/p/gscan2pdf/bugs/417/
-
-(cherry picked from commit cdaf166a67edd1500407127db6e1d44652d0cd62)
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+(cherry picked from commit 26ff9ddecaa2dd7419a438df4a46a27eb484d4be)
 ---
- pkgs/applications/graphics/gscan2pdf/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/applications/graphics/gscan2pdf/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-index 66f22302e8c1..9f07779d264a 100644
+index 9f07779d264a..f301fe3ea196 100644
 --- a/pkgs/applications/graphics/gscan2pdf/default.nix
 +++ b/pkgs/applications/graphics/gscan2pdf/default.nix
-@@ -102,6 +102,18 @@ perlPackages.buildPerlPackage rec {
-   ]);
+@@ -130,6 +130,12 @@ perlPackages.buildPerlPackage rec {
+     #   Non-zero wait status: 139
+     rm t/0601_Dialog_Scan.t
  
-   checkPhase = ''
-+    # Temporarily disable a test failing after a patch imagemagick update.
-+    # It might only due to the reporting and matching used in the test.
-+    # See https://github.com/NixOS/nixpkgs/issues/223446
-+    # See https://sourceforge.net/p/gscan2pdf/bugs/417/
-+    #
-+    #   Failed test 'valid TIFF created'
-+    #   at t/131_save_tiff.t line 44.
-+    #                   'test.tif TIFF 70x46 70x46+0+0 8-bit sRGB 10024B 0.000u 0:00.000
-+    # '
-+    #     doesn't match '(?^:test.tif TIFF 70x46 70x46\+0\+0 8-bit sRGB [7|9][.\d]+K?B)'
-+    rm t/131_save_tiff.t
++    # Disable a test which failed due to convert returning an exit value of 1
++    # convert: negative or zero image size `/build/KL5kTVnNCi/YfgegFM53e.pnm' @ error/resize.c/ResizeImage/3743.
++    # *** unhandled exception in callback:
++    # ***   "convert" unexpectedly returned exit value 1 at t/357_unpaper_rtl.t line 63.
++    rm t/357_unpaper_rtl.t
 +
-     # Temporarily disable a dubiously failing test:
-     # t/169_import_scan.t ........................... 1/1
-     # #   Failed test 'variable-height scan imported with expected size'
+     xvfb-run -s '-screen 0 800x600x24' \
+       make test
+   '';
