@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox module: unable to pass third-party native messaging hosts
-Date: Fri, 21 Apr 2023 14:25:06 +0000
-Message-ID: <227303.c1517915239@nixpkgs.nixlore.dev>
-In-Reply-To: <227303@nixpkgs.nixlore.dev>
-References: <227303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asana: 3.2.0 -> 3.2.1
+Date: Fri, 21 Apr 2023 14:25:55 +0000
+Message-ID: <227398.r1395884100@nixpkgs.nixlore.dev>
+In-Reply-To: <227398@nixpkgs.nixlore.dev>
+References: <227398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227303#issuecomment-1517915239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227398#pullrequestreview-1395884100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While changing this, can we remove the reliance on the module system and nixpkgs.config. It is kinda redundant and not really done somewhere else.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
