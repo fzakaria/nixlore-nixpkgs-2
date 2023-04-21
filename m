@@ -1,15 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubexit: Init at 0.3.2
-Date: Fri, 21 Apr 2023 20:25:22 +0000
-Message-ID: <227447.c1518299907@nixpkgs.nixlore.dev>
-In-Reply-To: <227447@nixpkgs.nixlore.dev>
-References: <227447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] rivet: fix rivet-mkhtml
+Date: Fri, 21 Apr 2023 20:26:38 +0000
+Message-ID: <227504.merged.1682108798@nixpkgs.nixlore.dev>
+In-Reply-To: <227504@nixpkgs.nixlore.dev>
+References: <227504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447#issuecomment-1518299907
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227504
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squash the commit tomorrow (it's 10PM in my country)
+Merged into release-22.11 as 100cf8a69f8a83220f16321c7cfd628aafa73367.
