@@ -1,13 +1,13 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] asterisk: add sub-package with ldap support
-Date: Fri, 21 Apr 2023 19:14:21 +0000
-Message-ID: <220892.rc1174091180@nixpkgs.nixlore.dev>
-In-Reply-To: <220892.patch.3266f88f3dd3@nixpkgs.nixlore.dev>
-References: <220892@nixpkgs.nixlore.dev> <220892.patch.3266f88f3dd3@nixpkgs.nixlore.dev>
+Date: Fri, 21 Apr 2023 19:58:21 +0000
+Message-ID: <220892.rc1174120394@nixpkgs.nixlore.dev>
+In-Reply-To: <220892.rc1174091180@nixpkgs.nixlore.dev>
+References: <220892@nixpkgs.nixlore.dev> <220892.rc1174091180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220892#discussion_r1174091180
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220892#discussion_r1174120394
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  asterisk-ldap = lowPrio (asterisk.override { ldapSupport = true; });
 
-why the `lowPrio`?
+because if there is no prio set and there is more then one bin with the same name from different packages. It will link the one with the higher prio, if you ripgrep through nixpkgs it seems like setting lowPrio for overrides is commen practice.
