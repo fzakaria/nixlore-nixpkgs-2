@@ -1,38 +1,46 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ft2-clone: 1.65 -> 1.66
-Date: Fri, 21 Apr 2023 13:36:17 +0000
-Message-ID: <227445.patch.03e737930cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <227445@nixpkgs.nixlore.dev>
-References: <227445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [22.11] gscan2pdf: backport various build fixes
+Date: Fri, 21 Apr 2023 13:36:50 +0000
+Message-ID: <227446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227445/commits/03e737930cf592de66e5c4ce0d436c17c4b12ed3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index e5d132ac6a69..814dbed3d8a4 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.65";
-+  version = "1.66";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-Jo1qs0d8/o9FWR7jboWCJ7ntawBGTlm7yPzxxUnZLsI=";
-+    sha256 = "sha256-glLgjZFWvz/bJe9R8KTDu4+778dueC9tw3nVKF3xcps=";
-   };
- 
-   # Adapt the linux-only CMakeLists to darwin (more reliable than make-macos.sh)
+Upgrades to imagemagick broke gscan2pdf, also on stable. This PR backports three changes from unstable that fixes things:
+
+* https://github.com/NixOS/nixpkgs/pull/219541 by @pacien
+* https://github.com/NixOS/nixpkgs/pull/224094 by @pacien
+* https://github.com/NixOS/nixpkgs/pull/227241 by @gador
+
+The branch has the three `cherry-pick -x`’ed commits.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227446
+base-commit: 44dc472df6d169e10e0c5b0068063ba86dde45ef
