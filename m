@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lhs2tex: Build user's guide
-Date: Fri, 21 Apr 2023 09:13:50 +0000
-Message-ID: <227408.c1517527503@nixpkgs.nixlore.dev>
-In-Reply-To: <227408@nixpkgs.nixlore.dev>
-References: <227408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1, remove nc24
+Date: Fri, 21 Apr 2023 09:14:29 +0000
+Message-ID: <227235.merged.1682068469@nixpkgs.nixlore.dev>
+In-Reply-To: <227235@nixpkgs.nixlore.dev>
+References: <227235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227408#issuecomment-1517527503
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227235
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everyone who builds `lhs2tex` would have to pull the huge data (thousands of packages).  EDIT: which applies to Hydra's builders, too.
+Merged into master as 636e9f7418c691ed48e39a139711c5f89f0302f5.
