@@ -1,48 +1,82 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 24.0.11 -> 24.0.12, 25.0.5 -> 25.0.6, 26.0.0 -> 26.0.1
-Date: Fri, 21 Apr 2023 09:23:02 +0000
-Message-ID: <227415.patch.428fd61a21ca@nixpkgs.nixlore.dev>
-In-Reply-To: <227415@nixpkgs.nixlore.dev>
-References: <227415@nixpkgs.nixlore.dev>
+Subject: proxmox-lxc: interface configuration through proxmox does not work
+Date: Fri, 21 Apr 2023 09:26:02 +0000
+Message-ID: <227416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227415/commits/428fd61a21ca90fc4ee1c7c31becbcdf6dfd8edf
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227416
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #227235.
----
- pkgs/servers/nextcloud/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
+Using proxmox-lxc , I want to configure the interface through proxmox, but  this does not work
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 050683428e99..ccc5e35886fe 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -52,18 +52,18 @@ in {
-   '';
- 
-   nextcloud24 = generic {
--    version = "24.0.11";
--    sha256 = "sha256-ipsg4rulhRnatEW9VwUJLvOEtX5ZiK7MXK3AU8Q9qIo=";
-+    version = "24.0.12";
-+    sha256 = "sha256-Lwk73300+vONIvOKXhHzruMnRv9K3T3xfHkLmzY5CDY=";
-   };
- 
-   nextcloud25 = generic {
--    version = "25.0.5";
--    sha256 = "sha256-xtxjLYPGK9V0GvUzXcE7awzeYQZNPNmlHuDmtHeMqaU=";
-+    version = "25.0.6";
-+    sha256 = "sha256-fYtO3CZ5oNpaIs+S+emMrxqYNlck0AC43fxdiomsjDg=";
-   };
- 
-   nextcloud26 = generic {
--    version = "26.0.0";
--    sha256 = "sha256-8WMVA2Ou6TZuy1zVJZv2dW7U8HPOp4tfpRXK2noNDD0=";
-+    version = "26.0.1";
-+    sha256 = "sha256-b5xqEkjXyK9K1HPXOkJWX2rautRTHFz6V7w0l7K2T0g=";
-   };
- 
-   # tip: get the sha with:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. configure your nixos-lxc container as follows:
+```
+cat /etc/nixos/configuration.nix 
+{ config, pkgs, modulesPath,  ... }:
+
+{
+  imports = [ 
+        (modulesPath + "/virtualisation/proxmox-lxc.nix")
+  ];
+  proxmoxLXC = {
+    # manageNetwork = false;
+    # privileged = false;
+  };
+  system.stateVersion = "23.05";
+
+  environment.systemPackages = with pkgs; [
+    vim
+  ];  
+  programs.vim.defaultEditor = true;
+  # Auto update
+  system.autoUpgrade.enable = true;
+  # Auto delete old generations
+  nix.gc.automatic = true;
+  nix.gc.options = "--delete-older-than 2d";
+}
+```
+2. Set interface configuration through proxmox:
+![grafik](https://user-images.githubusercontent.com/723199/233598206-b0bcb7b6-9f9d-4081-a3d2-3a3400e9d69d.png)
+
+### Expected behavior
+The nixos container uses the configuration supplied via proxmox. It doesn't:
+```
+ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if146: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether be:37:6c:15:13:9f brd ff:ff:ff:ff:ff:ff link-netnsid 0
+```
+### Additional context
+I am following the following guide:
+https://nixos.wiki/wiki/Proxmox_Virtual_Environment
+
+### Notify maintainers
+@illustris
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+I needed to fake the network setup to get this running...
+```console
+[root@nixtplnew:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.85-1-pve, NixOS, 23.05 (Stoat), 23.05pre475225.645bc49f34f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227416
