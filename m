@@ -1,38 +1,54 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix darwin-specific callPackage combinations
-Date: Fri, 21 Apr 2023 10:55:15 +0000
-Message-ID: <227428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix darwin-specific callPackage combinations
+Date: Fri, 21 Apr 2023 10:55:16 +0000
+Message-ID: <227428.patch.2fd522fb6236@nixpkgs.nixlore.dev>
+In-Reply-To: <227428@nixpkgs.nixlore.dev>
+References: <227428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227428/commits/2fd522fb62366dd5ca1aa5072a765041c1f2edf4
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227428
-base-commit: 13ea5dc163f5abde5ed5954b75179eee7c420a8e
+ pkgs/top-level/all-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9cae64ed9a9..ca4aec2a569b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11526,16 +11526,16 @@ with pkgs;
+ 
+   qovery-cli = callPackage ../tools/admin/qovery-cli { };
+ 
+-  qownnotes = darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+-    inherit (libsForQt5) qmake qtbase qtdeclarative qtsvg qttools qtwayland qtwebsockets qtx11extras qtxmlpatterns wrapQtAppsHook;
++  qownnotes = libsForQt5.callPackage ../applications/office/qownnotes {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+   };
+ 
+   qpdf = callPackage ../development/libraries/qpdf { };
+ 
+   qprint = callPackage ../tools/text/qprint { };
+ 
+-  qscintilla = darwin.apple_sdk_11_0.callPackage ../development/libraries/qscintilla {
+-    inherit (libsForQt5) qmake qtbase qtmacextras;
++  qscintilla = libsForQt5.callPackage ../development/libraries/qscintilla {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+   };
+ 
+   qscintilla-qt4 = callPackage ../development/libraries/qscintilla-qt4 { };
+@@ -33283,8 +33283,8 @@ with pkgs;
+ 
+   quantomatic = callPackage ../applications/science/physics/quantomatic { };
+ 
+-  quassel = darwin.apple_sdk_11_0.callPackage ../applications/networking/irc/quassel {
+-    inherit (libsForQt5) kconfigwidgets kcoreaddons knotifications knotifyconfig ktextwidgets kwidgetsaddons kxmlgui phonon qtbase qtscript mkDerivation qca-qt5;
++  quassel = libsForQt5.callPackage ../applications/networking/irc/quassel {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+   };
+ 
+   quasselClient = quassel.override {
