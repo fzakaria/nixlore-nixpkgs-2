@@ -1,39 +1,63 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spotifyd: 0.3.4 -> 0.3.5
-Date: Fri, 21 Apr 2023 03:24:33 +0000
-Message-ID: <227382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spotifyd: 0.3.4 -> 0.3.5
+Date: Fri, 21 Apr 2023 03:24:34 +0000
+Message-ID: <227382.patch.bccc72930ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <227382@nixpkgs.nixlore.dev>
+References: <227382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227382/commits/bccc72930ffc04edc27788a1c8c7cd5d9bfc9caa
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/Spotifyd/spotifyd/releases/tag/v0.3.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227382
-base-commit: d5c01181b948e416e0a4de5aad3336096724a2e6
+ pkgs/applications/audio/spotifyd/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+index 274b054955b7..d0a77ab06497 100644
+--- a/pkgs/applications/audio/spotifyd/default.nix
++++ b/pkgs/applications/audio/spotifyd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPackages, pkg-config, openssl
++{ lib, stdenv, fetchFromGitHub, rustPackages, pkg-config, openssl
+ , withALSA ? true, alsa-lib
+ , withPulseAudio ? false, libpulseaudio
+ , withPortAudio ? false, portaudio
+@@ -9,20 +9,20 @@
+ 
+ rustPackages.rustPlatform.buildRustPackage rec {
+   pname = "spotifyd";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Spotifyd";
+     repo = "spotifyd";
+     rev = "v${version}";
+-    sha256 = "sha256-9zwHBDrdvE2R/cdrWgjsfHlm3wEZ9SB2VNcqezB/Op0=";
++    hash = "sha256-+P85FWJIsfAv8/DnQFxfoWvNY8NpbZ2xUidfwN8tiA8=";
+   };
+ 
+-  cargoSha256 = "sha256-fQm7imXpm5AcKdg0cU/Rf2mAeg2ebZKRisJZSnG0REI=";
++  cargoHash = "sha256-j+2yEtn3D+vNRcY4+NnqSX4xRQIE5Sq7bentxTh6kMI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ]
++  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+     ++ lib.optional withALSA alsa-lib
+     ++ lib.optional withPulseAudio libpulseaudio
+     ++ lib.optional withPortAudio portaudio
+@@ -39,7 +39,7 @@ rustPackages.rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "An open source Spotify client running as a UNIX daemon";
+-    homepage = "https://github.com/Spotifyd/spotifyd";
++    homepage = "https://spotifyd.rs/";
+     changelog = "https://github.com/Spotifyd/spotifyd/raw/v${version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ anderslundstedt Br1ght0ne marsam ];
