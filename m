@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pysigma-backend-elasticsearch: 1.0.1 -> 1.0.3
-Date: Fri, 21 Apr 2023 19:48:26 +0000
-Message-ID: <227490.patch.f5309f4caaad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pysigma-backend-opensearch: 0.1.6 -> 1.0.0
+Date: Fri, 21 Apr 2023 19:48:27 +0000
+Message-ID: <227490.patch.eac9772c0a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <227490@nixpkgs.nixlore.dev>
 References: <227490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227490/commits/f5309f4caaadc964cb70486f5c8200055c043ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227490/commits/eac9772c0a9e5fc10d7561cc4b65bab6ac60405b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma-backend-elasticsearch/compare/refs/tags/v1.0.1...v1.0.3
+Diff: https://github.com/SigmaHQ/pySigma-backend-opensearch/compare/refs/tags/v0.1.6...v1.0.0
 
-Changelog: https://github.com/SigmaHQ/pySigma-backend-elasticsearch/releases/tag/v1.0.3
+Changelog: https://github.com/SigmaHQ/pySigma-backend-opensearch/releases/tag/v1.0.0
 ---
- .../pysigma-backend-elasticsearch/default.nix            | 9 +++++++--
+ .../pysigma-backend-opensearch/default.nix               | 9 +++++++--
  1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-index 11e237b26e6c..fa14fae70707 100644
---- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+index b123f1f376d9..2252d619d030 100644
+--- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "pysigma-backend-elasticsearch";
--  version = "1.0.1";
-+  version = "1.0.3";
+   pname = "pysigma-backend-opensearch";
+-  version = "0.1.6";
++  version = "1.0.0";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -19,9 +19,14 @@ buildPythonPackage rec {
+@@ -20,9 +20,14 @@ buildPythonPackage rec {
      owner = "SigmaHQ";
-     repo = "pySigma-backend-elasticsearch";
+     repo = "pySigma-backend-opensearch";
      rev = "refs/tags/v${version}";
--    hash = "sha256-7uaU4CYLqylVWsHPvQXQe5cATV6O5OgzkHQwbJhqkPo=";
-+    hash = "sha256-NjMfJgM8YaJiQp8rucR099y4ZFG98XnxK1KZlnZb+MI=";
+-    hash = "sha256-Vn0H6yDHo0zzAx9CtKCYmXxpWRd2g1Y2GZWkpPFvihs=";
++    hash = "sha256-erqKAtTNMQQy/zUkpOd0LoQT2MY2mgz5yGuSQJ0QTjI=";
    };
  
 +  postPatch = ''
