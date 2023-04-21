@@ -1,15 +1,15 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use the GitHub Copilot plugin in Rider
-Date: Thu, 20 Apr 2023 15:16:17 +0000
-Message-ID: <223399.c1516516050@nixpkgs.nixlore.dev>
-In-Reply-To: <223399@nixpkgs.nixlore.dev>
-References: <223399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
+Date: Fri, 21 Apr 2023 05:58:43 +0000
+Message-ID: <223271.c1517302063@nixpkgs.nixlore.dev>
+In-Reply-To: <223271@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223399#issuecomment-1516516050
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#issuecomment-1517302063
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Krutonium Have a look at #223593
+Things have changed a lot due to the reworked packaging, would you like to take another look and see if the qt tools are now able to be located without patching?
