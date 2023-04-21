@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Rampoina" <Rampoina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
-Date: Fri, 21 Apr 2023 17:53:16 +0000
-Message-ID: <226299.rc1174033022@nixpkgs.nixlore.dev>
+Date: Fri, 21 Apr 2023 18:00:02 +0000
+Message-ID: <226299.rc1174038210@nixpkgs.nixlore.dev>
 In-Reply-To: <226299.rc1168424636@nixpkgs.nixlore.dev>
 References: <226299@nixpkgs.nixlore.dev> <226299.rc1168424636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174033022
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174038210
+X-GitHub-Login: Rampoina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --add-flags "-scores ~/.config/${pname}"
 > +  '';
 
-Is that *necessary* for operation (i.e. it fixes some issue)?
+Yes, it fixes https://github.com/NixOS/nixpkgs/issues/29111
