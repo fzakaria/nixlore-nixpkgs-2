@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.72.0 -> 0.72.1
-Date: Fri, 21 Apr 2023 12:37:22 +0000
-Message-ID: <227421.merged.1682080642@nixpkgs.nixlore.dev>
-In-Reply-To: <227421@nixpkgs.nixlore.dev>
-References: <227421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_5: 5.4.0->5.4.1
+Date: Fri, 21 Apr 2023 12:44:19 +0000
+Message-ID: <227432.c1517781628@nixpkgs.nixlore.dev>
+In-Reply-To: <227432@nixpkgs.nixlore.dev>
+References: <227432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227421
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227432#issuecomment-1517781628
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 052eabdcb15dff97a742b3a43fda1fe4ce305275.
+@ofborg build python3Packages.tensorflow
+@ofborg build python3Packages.tensorflowWithCuda
+@ofborg build envoy
+@ofborg build bazel-watcher
