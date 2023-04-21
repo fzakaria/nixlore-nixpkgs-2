@@ -1,32 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "anonrig" <anonrig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zbar: 0.23.90 -> 0.23.92 (+ enable checkPhase)
-Date: Thu, 20 Apr 2023 23:59:36 +0000
-Message-ID: <226968.c1517075234@nixpkgs.nixlore.dev>
-In-Reply-To: <226968@nixpkgs.nixlore.dev>
-References: <226968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ada-url: init at 2.1.0
+Date: Fri, 21 Apr 2023 00:13:29 +0000
+Message-ID: <227030.rc1173192396@nixpkgs.nixlore.dev>
+In-Reply-To: <227030.rc1173104550@nixpkgs.nixlore.dev>
+References: <227030@nixpkgs.nixlore.dev> <227030.rc1173104550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226968#issuecomment-1517075234
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227030#discussion_r1173192396
+X-GitHub-Login: anonrig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails for me on macos 10.15:
-```
-make[3]: Entering directory '/private/tmp/nix-build-zbar-0.23.92.drv-0/source'
-  CC       test/test_images.o
-  CXX      test/test_cpp.o
-  CC       test/test_decode-test_decode.o
-  CXX      test/test_cpp_img.o
-  CC       test/test_proc.o
-  CC       test/test_jpeg.o
-  CC       test/test_convert.o
-test/test_jpeg.c:25:10: fatal error: 'argp.h' file not found
-#include <argp.h>
-         ^~~~~~~~
-test/test_decode.c:24:10: fatal error: 'argp.h' file not found
-#include <argp.h>
-         ^~~~~~~~
-```
-ofborg seems to agree.
+> diff --git a/pkgs/development/libraries/ada-url/default.nix b/pkgs/development/libraries/ada-url/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    hash = "sha256-jIXZ8TSLMucwvZc+PMQvNBjvhv2S/0Dh6qTTazYv90A=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace tools/CMakeLists.txt \
+> +      --replace "import_dependency(cxxopts" "#import_dependency(cxxopts" \
+> +      --replace "add_dependency(cxxopts)" "find_package(cxxopts REQUIRED)"
+> +  '';
+
+I just released `v2.2.0`. Can you update your PR @marsam?
