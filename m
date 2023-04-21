@@ -1,135 +1,208 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Junji Hashimoto" <junji.hashimoto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lit: move to python-modules
-Date: Fri, 21 Apr 2023 09:50:55 +0000
-Message-ID: <227420.patch.608908ed7a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.triton-bin: init at 2.0.0
+Date: Fri, 21 Apr 2023 09:50:56 +0000
+Message-ID: <227420.patch.8c168726c51e@nixpkgs.nixlore.dev>
 In-Reply-To: <227420@nixpkgs.nixlore.dev>
 References: <227420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420/commits/608908ed7a44d8c4bebdd95832b6bdb27d10ab92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420/commits/8c168726c51e47303eedf7ab782e25d2874ede38
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/klee/default.nix            |  2 +-
- .../python-modules/lit/default.nix            | 32 +++++++++++++++++++
- pkgs/development/tools/misc/lit/default.nix   | 28 ----------------
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            |  2 ++
- 5 files changed, 36 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/development/python-modules/lit/default.nix
- delete mode 100644 pkgs/development/tools/misc/lit/default.nix
+ .../python-modules/openai-triton/bin.nix      | 82 +++++++++++++++++++
+ .../openai-triton/binary-hashes.nix           | 31 +++++++
+ .../python-modules/openai-triton/prefetch.sh  | 40 +++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 155 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openai-triton/bin.nix
+ create mode 100644 pkgs/development/python-modules/openai-triton/binary-hashes.nix
+ create mode 100755 pkgs/development/python-modules/openai-triton/prefetch.sh
 
-diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 898e344f2a45..a82d9c51e3be 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -75,7 +75,7 @@ in stdenv.mkDerivation rec {
-     # Should appear BEFORE lit, since lit passes through python rather
-     # than the python environment we make.
-     kleePython
--    (lit.override { python3 = kleePython; })
-+    (lit.override { python = kleePython; })
-   ];
- 
-   cmakeFlags = let
-diff --git a/pkgs/development/python-modules/lit/default.nix b/pkgs/development/python-modules/lit/default.nix
+diff --git a/pkgs/development/python-modules/openai-triton/bin.nix b/pkgs/development/python-modules/openai-triton/bin.nix
 new file mode 100644
-index 000000000000..b4dee1e20b55
+index 000000000000..a1a04fcf944b
 --- /dev/null
-+++ b/pkgs/development/python-modules/lit/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/openai-triton/bin.nix
+@@ -0,0 +1,82 @@
 +{ lib
++, stdenv
++, addOpenGLRunpath
++, cudaPackages
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, isPy38
++, isPy39
++, isPy310
++, isPy311
 +, python
++, autoPatchelfHook
++, filelock
++, lit
++, pythonRelaxDepsHook
++, zlib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lit";
-+  version = "15.0.6";
++  pname = "triton";
++  version = "2.0.0";
++  format = "wheel";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-S06OQfDmDyutls21HxyQ016ku3FTTsDOP8Di67d9f+k=";
-+  };
++  src =
++    let pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] python.pythonVersion;
++        unsupported = throw "Unsupported system";
++        srcs = (import ./binary-hashes.nix version)."${stdenv.system}-${pyVerNoDot}" or unsupported;
++    in fetchurl srcs;
 +
-+  passthru = {
-+    inherit python;
-+  };
++  disabled = !(isPy38 || isPy39 || isPy310 || isPy311);
 +
-+  # Non-standard test suite. Needs custom checkPhase.
-+  # Needs LLVM's `FileCheck` and `not`: `$out/bin/lit tests`
-+  # There should be `llvmPackages.lit` since older LLVM versions may
-+  # have the possibility of not correctly interfacing with newer lit versions
-+  doCheck = false;
++  pythonRemoveDeps = [ "cmake" "torch" ];
 +
-+  meta = {
-+    description = "Portable tool for executing LLVM and Clang style test suites";
-+    homepage = "http://llvm.org/docs/CommandGuide/lit.html";
-+    license = lib.licenses.ncsa;
-+    maintainers = with lib.maintainers; [ dtzWill ];
++  buildInputs = [ zlib ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook # torch and triton refer to each other so this hook is included to mitigate that.
++    autoPatchelfHook
++  ];
++
++  propagatedBuildInputs = [
++    filelock
++    lit
++    zlib
++  ];
++
++  dontStrip = true;
++
++  # If this breaks, consider replacing with "${cuda_nvcc}/bin/ptxas"
++  postFixup = ''
++    chmod +x "$out/${python.sitePackages}/triton/third_party/cuda/bin/ptxas"
++  '' +
++  (let
++    # Bash was getting weird without linting,
++    # but basically upstream contains [cc, ..., "-lcuda", ...]
++    # and we replace it with [..., "-lcuda", "-L/run/opengl-driver/lib", "-L$stubs", ...]
++    old = [ "-lcuda" ];
++    new = [ "-lcuda" "-L${addOpenGLRunpath.driverLink}" "-L${cudaPackages.cuda_cudart}/lib/stubs/" ];
++
++    quote = x: ''"${x}"'';
++    oldStr = lib.concatMapStringsSep ", " quote old;
++    newStr = lib.concatMapStringsSep ", " quote new;
++  in
++    ''
++      substituteInPlace $out/${python.sitePackages}/triton/compiler.py \
++        --replace '${oldStr}' '${newStr}'
++    '');
++
++  meta = with lib; {
++    description = "A language and compiler for custom Deep Learning operations";
++    homepage = "https://github.com/openai/triton/";
++    changelog = "https://github.com/openai/triton/releases/tag/v${version}";
++    # Includes NVIDIA's ptxas, but redistributions of the binary are not limited.
++    # https://docs.nvidia.com/cuda/eula/index.html
++    # triton's license is MIT.
++    # openai-triton-bin includes ptxas binary, therefore unfreeRedistributable is set.
++    license = with licenses; [ unfreeRedistributable mit ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ junjihashimoto ];
 +  };
 +}
-diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
-deleted file mode 100644
-index 5a255df46806..000000000000
---- a/pkgs/development/tools/misc/lit/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, python3 }:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "lit";
--  version = "15.0.6";
--
--  src = python3.pkgs.fetchPypi {
--    inherit pname version;
--    hash = "sha256-S06OQfDmDyutls21HxyQ016ku3FTTsDOP8Di67d9f+k=";
--  };
--
--  passthru = {
--    python = python3;
--  };
--
--  # Non-standard test suite. Needs custom checkPhase.
--  # Needs LLVM's `FileCheck` and `not`: `$out/bin/lit tests`
--  # There should be `llvmPackages.lit` since older LLVM versions may
--  # have the possibility of not correctly interfacing with newer lit versions
--  doCheck = false;
--
--  meta = {
--    description = "Portable tool for executing LLVM and Clang style test suites";
--    homepage = "http://llvm.org/docs/CommandGuide/lit.html";
--    license = lib.licenses.ncsa;
--    maintainers = with lib.maintainers; [ dtzWill ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab2a07cf481e..84c9d382f3d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18517,7 +18517,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  lit = callPackage ../development/tools/misc/lit { };
-+  lit = with python3Packages; toPythonApplication lit;
- 
-   litecli = callPackage ../development/tools/database/litecli { };
- 
+diff --git a/pkgs/development/python-modules/openai-triton/binary-hashes.nix b/pkgs/development/python-modules/openai-triton/binary-hashes.nix
+new file mode 100644
+index 000000000000..a6baea5942b0
+--- /dev/null
++++ b/pkgs/development/python-modules/openai-triton/binary-hashes.nix
+@@ -0,0 +1,31 @@
++# Warning: Need to update at the same time as torch-bin
++#
++# Precompiled wheels can be found at:
++# https://download.pytorch.org/whl/torch_stable.html
++
++# To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
++
++version : builtins.getAttr version {
++  "2.0.0" = {
++    x86_64-linux-38 = {
++      name = "triton-2.0.0-1-cp38-cp38-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/triton-2.0.0-1-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
++      hash = "sha256-nUl4KYt0/PWadf5x5TXAkrAjCIkzsvHfkz7DJhXkvu8=";
++    };
++    x86_64-linux-39 = {
++      name = "triton-2.0.0-1-cp39-cp39-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/triton-2.0.0-1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
++      hash = "sha256-dPEYwStDf7LKJeGgR1kXO1F1gvz0x74RkTMWx2QhNlY=";
++    };
++    x86_64-linux-310 = {
++      name = "triton-2.0.0-1-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/triton-2.0.0-1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
++      hash = "sha256-OIBu6WY/Sw981keQ6WxXk3QInlj0mqxKZggSGqVeJQU=";
++    };
++    x86_64-linux-311 = {
++      name = "triton-2.0.0-1-cp311-cp311-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/triton-2.0.0-1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl";
++      hash = "sha256-ImlBx7hZUhnd71mh/bgh6MdEKJoTJBXd1YT6zt60dbE=";
++    };
++  };
++}
+diff --git a/pkgs/development/python-modules/openai-triton/prefetch.sh b/pkgs/development/python-modules/openai-triton/prefetch.sh
+new file mode 100755
+index 000000000000..07e39e176dba
+--- /dev/null
++++ b/pkgs/development/python-modules/openai-triton/prefetch.sh
+@@ -0,0 +1,40 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-prefetch-scripts
++
++set -eou pipefail
++
++version=$1
++
++linux_bucket="https://download.pytorch.org/whl"
++
++url_and_key_list=(
++  "x86_64-linux-38 $linux_bucket/triton-${version}-1-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.whl triton-${version}-cp38-cp38-linux_x86_64.whl"
++  "x86_64-linux-39 $linux_bucket/triton-${version}-1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl triton-${version}-cp39-cp39-linux_x86_64.whl"
++  "x86_64-linux-310 $linux_bucket/triton-${version}-1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl triton-${version}-cp310-cp310-linux_x86_64.whl"
++  "x86_64-linux-311 $linux_bucket/triton-${version}-1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl triton-${version}-cp311-cp311-linux_x86_64.whl"
++)
++
++hashfile=binary-hashes-"$version".nix
++echo "  \"$version\" = {" >> $hashfile
++
++for url_and_key in "${url_and_key_list[@]}"; do
++  key=$(echo "$url_and_key" | cut -d' ' -f1)
++  url=$(echo "$url_and_key" | cut -d' ' -f2)
++  name=$(echo "$url_and_key" | cut -d' ' -f3)
++
++  echo "prefetching ${url}..."
++  hash=$(nix hash to-sri --type sha256 `nix-prefetch-url "$url" --name "$name"`)
++
++  cat << EOF >> $hashfile
++    $key = {
++      name = "$name";
++      url = "$url";
++      hash = "$hash";
++    };
++EOF
++
++  echo
++done
++
++echo "  };" >> $hashfile
++echo "done."
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d0b350e983bf..428ef9bf5249 100644
+index 428ef9bf5249..e91ed3e5ae78 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5678,6 +5678,8 @@ self: super: with self; {
-     python3 = python;
-   });
+@@ -6856,6 +6856,8 @@ self: super: with self; {
  
-+  lit = callPackage ../development/python-modules/lit { };
+   openai-triton = callPackage ../development/python-modules/openai-triton { llvmPackages = pkgs.llvmPackages_rocm; };
+ 
++  openai-triton-bin = callPackage ../development/python-modules/openai-triton/bin.nix { };
 +
-   littleutils = callPackage ../development/python-modules/littleutils { };
- 
-   livelossplot = callPackage ../development/python-modules/livelossplot { };
+   openai-whisper = callPackage ../development/python-modules/openai-whisper {
+     cudaSupport = pkgs.config.cudaSupport or false;
+   };
