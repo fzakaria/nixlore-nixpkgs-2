@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.11] netbird: 0.14.6 -> 0.16.0
-Date: Fri, 21 Apr 2023 10:41:24 +0000
-Message-ID: <227394.merged.1682073684@nixpkgs.nixlore.dev>
-In-Reply-To: <227394@nixpkgs.nixlore.dev>
-References: <227394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: Load qemu profile for Hetzner VMs
+Date: Fri, 21 Apr 2023 10:44:41 +0000
+Message-ID: <227356.c1517637197@nixpkgs.nixlore.dev>
+In-Reply-To: <227356@nixpkgs.nixlore.dev>
+References: <227356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227394
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227356#issuecomment-1517637197
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as ea2742eb36a2b36d2502319348be767df5d35a24.
+I was told that Hetzner VMs will be detected as `kvm` starting sometime in the next week.
