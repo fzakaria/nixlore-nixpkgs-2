@@ -1,92 +1,87 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] tillitis-gateware: init at 23.03.1
-Date: Fri, 21 Apr 2023 07:30:00 +0000
-Message-ID: <227404.patch.11a5f9145b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tillitis-qemu: init at 7.2.1
+Date: Fri, 21 Apr 2023 07:30:01 +0000
+Message-ID: <227404.patch.4ffb01204002@nixpkgs.nixlore.dev>
 In-Reply-To: <227404@nixpkgs.nixlore.dev>
 References: <227404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404/commits/11a5f9145b1e0d24c7085f4e6d2308cafb466f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404/commits/4ffb012040025541c53028caafe497ca836e1acd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/tillitis/gateware.nix | 54 +++++++++++++++++++++++++++++++++
+ pkgs/misc/tillitis/qemu.nix     | 49 +++++++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/misc/tillitis/gateware.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/misc/tillitis/qemu.nix
 
-diff --git a/pkgs/misc/tillitis/gateware.nix b/pkgs/misc/tillitis/gateware.nix
+diff --git a/pkgs/misc/tillitis/qemu.nix b/pkgs/misc/tillitis/qemu.nix
 new file mode 100644
-index 000000000000..bfaccba98f39
+index 000000000000..4425c945ab4e
 --- /dev/null
-+++ b/pkgs/misc/tillitis/gateware.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/misc/tillitis/qemu.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, callPackage
-+
-+# Gateware compilation/synthesis tools
-+, yosys
-+, nextpnr
-+, icestorm  # for icebram
++, fetchpatch
++, qemu
++, git
++, buildPackages
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tillitis-key1-gateware";
-+  inherit (finalAttrs.src.passthru) version;
++(qemu.override { enableDocs = false; })
++  .overrideAttrs(previousAttrs: {
++  version = "7.2.1";
 +
-+  src = callPackage ./src.nix { };
++  # This is just `git rebase` of the tillitis fork forward to
++  # upstream v7.2.1, with a few very small and very obvious merge
++  # conflicts fixed.
++  #
++  # An official rebase from tillits has been requested:
++  # https://github.com/tillitis/qemu/issues/13
++  #
++  src = fetchFromGitHub {
++    owner = "amjoseph-nixpkgs";
++    repo = "qemu";
++    rev = "e17b37e28046c7ca089db90dd3fa168cc0c02fce";
++    hash = "sha256-hQcEHU9dS5Z0z9YjUJdXJfkm42U3SXF4n0DcEleIeac=";
++    fetchSubmodules = true;
++  };
 +
-+  sourceRoot = "source/hw/application_fpga";
-+
-+  nativeBuildInputs = [
-+    yosys
++  naiveBuildInputs = previousAttrs.nativeBuildInputs ++ [
++    git
 +  ];
 +
-+  buildInputs = [
-+    nextpnr
-+    icestorm
++  configureFlags = previousAttrs.configureFlags ++ [
++    "--with-git=${buildPackages.git}/bin/git"
++
++    # https://github.com/tillitis/tillitis-key1-apps#running-device-apps-in-qemu
++    "--target-list=riscv32-softmmu"
++
++    # https://github.com/tillitis/qemu/issues/3
++    "--disable-werror"
 +  ];
 +
-+  enableParallelBuilding = true;
++  NIX_CFLAGS_COMPILE = (previousAttrs.NIX_CFLAGS_COMPILE or "") + "-Wno-error=discarded-qualifiers";
 +
-+  # TODO: udev rules for `1207:8887 Tillitis MTA1-USB-V1`
-+  # `make secret` runs `../tools/tpt/tpt.py` -- this generates your unique device secret
-+  # `make prog_flash` runs `tillitis-iceprog application_fpga.bin`
-+
-+  makeFlags = [
-+    #"application_fpga.bin" # combined firmware+gateware
-+    "application_fpga.asc" # gateware
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp application_fpga.asc $out/
-+    runHook postInstall
-+  '';
-+
-+  dontFixup = true;
-+
-+  meta = import ./meta.nix { inherit lib; } // {
-+    description = "Tillitis Key1 FPGA Gateware";
++  meta = previousAttrs.meta // {
++    description = previousAttrs.meta.description + "(tillitis fork)";
++    homepage = "https://github.com/tillitis/qemu/";
 +  };
 +})
-+
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index baea80aed25f..555dc7427448 100644
+index 555dc7427448..b3268d227ba6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39751,6 +39751,7 @@ with pkgs;
-   };
+@@ -39752,6 +39752,7 @@ with pkgs;
  
    tillitis-firmware-softcpu = callPackage ../misc/tillitis/firmware-softcpu.nix { };
-+  tillitis-gateware = callPackage ../misc/tillitis/gateware.nix { };
+   tillitis-gateware = callPackage ../misc/tillitis/gateware.nix { };
++  tillitis-qemu = callPackage ../misc/tillitis/qemu.nix { };
  
    duti = callPackage ../os-specific/darwin/duti {
      inherit (darwin.apple_sdk.frameworks) ApplicationServices;
