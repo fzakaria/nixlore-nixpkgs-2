@@ -1,31 +1,15 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainer-list: fix mateodd25's github id
-Date: Fri, 21 Apr 2023 07:49:09 +0000
-Message-ID: <227407.patch.13bb674e9548@nixpkgs.nixlore.dev>
-In-Reply-To: <227407@nixpkgs.nixlore.dev>
-References: <227407@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python310Packages.django-haystack
+Date: Fri, 21 Apr 2023 07:51:07 +0000
+Message-ID: <227395.c1517420219@nixpkgs.nixlore.dev>
+In-Reply-To: <227395@nixpkgs.nixlore.dev>
+References: <227395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227407/commits/13bb674e9548760bb707aaeef1b035d86d5e713b
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227395#issuecomment-1517420219
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 068269395d87..eaa7e93f3f05 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9590,7 +9590,7 @@
-   mateodd25 = {
-     email = "mateodd@icloud.com";
-     github = "mateodd25";
--    githubId = 854770;
-+    githubId = 7878181;
-     name = "Mateo Diaz";
-   };
-   math-42 = {
+According to Hydra, the last successful build was in Nixpkgs version cc443761cbe4abfb6b0808c48de99622ffab0f14. I've tried to use "git bisect" to find the first failure of the build but didn't have much success because there is a stretch where many other packages are broken that are dependencies of python and these build failures might be hiding the underlying reason for the broken haystack package.
