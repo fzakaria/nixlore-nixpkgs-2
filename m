@@ -1,15 +1,25 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: boinc
-Date: Fri, 21 Apr 2023 17:09:22 +0000
-Message-ID: <227462.c1518113411@nixpkgs.nixlore.dev>
-In-Reply-To: <227462@nixpkgs.nixlore.dev>
-References: <227462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Fri, 21 Apr 2023 17:14:36 +0000
+Message-ID: <227420.rc1174003636@nixpkgs.nixlore.dev>
+In-Reply-To: <227420.patch.b5a3a12884b5@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev> <227420.patch.b5a3a12884b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227462#issuecomment-1518113411
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1174003636
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reasonable way to work around this issue meanwhile? Aside from using nixos-stable, which package might I override in my nixos configuration to pin a working revision prior to this change as a work-around, if any?
+> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+> @@ -74,7 +93,9 @@ in buildPythonPackage {
+>      # Includes CUDA and Intel MKL, but redistributions of the binary are not limited.
+>      # https://docs.nvidia.com/cuda/eula/index.html
+>      # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+> -    license = licenses.bsd3;
+> +    # torch's license is BSD3.
+> +    # torch-bin includes CUDA and MKL binaries, therefore unfreeRedistributable is set.
+> +    license = licenses.unfreeRedistributable;
+
+We can update this to `[bsd3 issl unfreeRedistributable]` too
