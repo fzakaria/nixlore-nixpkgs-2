@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wdisplays: fix icon in desktop file
-Date: Fri, 21 Apr 2023 08:05:31 +0000
-Message-ID: <227260.merged.1682064331@nixpkgs.nixlore.dev>
-In-Reply-To: <227260@nixpkgs.nixlore.dev>
-References: <227260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 0.11.0 -> 0.11.2
+Date: Fri, 21 Apr 2023 08:06:05 +0000
+Message-ID: <227374.r1395292363@nixpkgs.nixlore.dev>
+In-Reply-To: <227374@nixpkgs.nixlore.dev>
+References: <227374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227260
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227374#pullrequestreview-1395292363
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4f333173b1b6f9ef54df9122bf74994e308750.
+Approved.
+
+https://media0.giphy.com/media/3o7aD2yQmy5bn4AitO/giphy.gif
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
