@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.5.2 -> 1.6.0
-Date: Fri, 21 Apr 2023 02:16:43 +0000
-Message-ID: <227321.merged.1682043403@nixpkgs.nixlore.dev>
-In-Reply-To: <227321@nixpkgs.nixlore.dev>
-References: <227321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konstraint: 0.27.0 -> 0.27.1
+Date: Fri, 21 Apr 2023 02:17:38 +0000
+Message-ID: <227325.r1394966097@nixpkgs.nixlore.dev>
+In-Reply-To: <227325@nixpkgs.nixlore.dev>
+References: <227325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227325#pullrequestreview-1394966097
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 454db3a2596f478d3a8c4ed29f283a1e2f4f7a44.
+Approved.
+
+just dep bump
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
