@@ -1,32 +1,17 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Distribute lhs2tex again
-Date: Fri, 21 Apr 2023 07:41:14 +0000
-Message-ID: <227406.patch.a1d3a26d2406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lhs2tex: distribute again
+Date: Fri, 21 Apr 2023 07:41:22 +0000
+Message-ID: <227406.c1517409170@nixpkgs.nixlore.dev>
 In-Reply-To: <227406@nixpkgs.nixlore.dev>
 References: <227406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227406/commits/a1d3a26d2406c33dd0064471ef1a4fa79f3f6145
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227406#issuecomment-1517409170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b166dd14de73..1ef33cc5cc8c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -745,9 +745,6 @@ self: super: {
-   inline-c-win32 = dontDistribute super.inline-c-win32;
-   Southpaw = dontDistribute super.Southpaw;
- 
--  # Hydra no longer allows building texlive packages.
--  lhs2tex = dontDistribute super.lhs2tex;
--
-   # https://ghc.haskell.org/trac/ghc/ticket/9825
-   vimus = overrideCabal (drv: { broken = pkgs.stdenv.isLinux && pkgs.stdenv.isi686; }) super.vimus;
- 
+https://discourse.nixos.org/t/which-packages-make-it-to-the-hydra-jobset/27465/5
