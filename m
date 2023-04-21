@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.3.11 -> 4.3.12
-Date: Fri, 21 Apr 2023 07:06:59 +0000
-Message-ID: <227397.merged.1682060819@nixpkgs.nixlore.dev>
-In-Reply-To: <227397@nixpkgs.nixlore.dev>
-References: <227397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
+Date: Fri, 21 Apr 2023 07:07:59 +0000
+Message-ID: <227301.rc1173386878@nixpkgs.nixlore.dev>
+In-Reply-To: <227301.rc1173246493@nixpkgs.nixlore.dev>
+References: <227301@nixpkgs.nixlore.dev> <227301.rc1173246493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227397
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301#discussion_r1173386878
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eadf6c6e37d1f99433fb8145ea35093a5c1e750.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11526,9 +11526,13 @@ with pkgs;
+>  
+>    qovery-cli = callPackage ../tools/admin/qovery-cli { };
+>  
+> -  qownnotes = darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+> +  qownnotes-qt5 = if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage ../applications/office/qownnotes {
+
+@totoroot, @wineee, just for my understanding, is there an advantage in keeping both the qt5 and qt6 versions instead of just switching to qt6?
