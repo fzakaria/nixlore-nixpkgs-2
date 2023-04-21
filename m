@@ -1,21 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
-Date: Fri, 21 Apr 2023 21:51:35 +0000
-Message-ID: <226048.c1518365851@nixpkgs.nixlore.dev>
-In-Reply-To: <226048@nixpkgs.nixlore.dev>
-References: <226048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ifcfg: init at 0.23
+Date: Fri, 21 Apr 2023 23:30:53 +0000
+Message-ID: <225976.c1518421596@nixpkgs.nixlore.dev>
+In-Reply-To: <225976@nixpkgs.nixlore.dev>
+References: <225976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1518365851
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225976#issuecomment-1518421596
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliasnaur, you should compare to an evaluation of the specific commit you based your changes on. If you base a branch on master you'll sift through evaluation of nixpkgs:trunk to find that.
-
-And yes, sampling a couple failures is pretty much what you do and then follow the propagated from links usually.
-
-I'm not sure how expected the timeouts are or what to do about them.
-
-Due to the PR veprbl linked I'm unsure whether we would actually see failures from this change. I think it might just link to system frameworks impurely?
+The original author of #164515 responded today, so I think we should use that PR. In any case, I left some more review comments there, some of which apply to this PR as well.
