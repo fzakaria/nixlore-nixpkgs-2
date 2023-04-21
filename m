@@ -1,38 +1,77 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.opcua-widgets: init, opcua-client-gui: init
-Date: Fri, 21 Apr 2023 15:59:46 +0000
-Message-ID: <227460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.opcua-widgets: init at 0.6.1
+Date: Fri, 21 Apr 2023 15:59:47 +0000
+Message-ID: <227460.patch.ca4e408aadd2@nixpkgs.nixlore.dev>
+In-Reply-To: <227460@nixpkgs.nixlore.dev>
+References: <227460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227460/commits/ca4e408aadd277d4f6c751f39609f2e77e066086
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227460
-base-commit: 9ec180ee4e77840f26e23bc4f39e260399302d02
+ .../python-modules/opcua-widgets/default.nix  | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opcua-widgets/default.nix
+
+diff --git a/pkgs/development/python-modules/opcua-widgets/default.nix b/pkgs/development/python-modules/opcua-widgets/default.nix
+new file mode 100644
+index 000000000000..386ced76a918
+--- /dev/null
++++ b/pkgs/development/python-modules/opcua-widgets/default.nix
+@@ -0,0 +1,38 @@
++{ pkgs
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pyqt5
++, asyncua
++}:
++
++buildPythonPackage rec {
++  pname = "opcua-widgets";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "FreeOpcUa";
++    repo = pname;
++    rev = version;
++    hash = "sha256-ABJlKYN5H/1k8ynvSTSoJBX12vTTyavuNUAmTJ84mn0=";
++  };
++
++  disabled = pythonOlder "3.10";
++
++  propagatedBuildInputs = [
++    pyqt5
++    asyncua
++  ];
++
++  pythonImportChecks = [ "opcua-widgets" ];
++
++  #This test is broken, when updating this package check if the test was fixed.
++  doCheck = false;
++
++  meta = with pkgs.lib; {
++    description = "Common widgets for opcua-modeler og opcua-client-gui";
++    homepage = "https://github.com/FreeOpcUa/opcua-widgets";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ janik ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6585c109103..d21c53bac0f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6954,6 +6954,8 @@ self: super: with self; {
+ 
+   oocsi = callPackage ../development/python-modules/oocsi { };
+ 
++  opcua-widgets = callPackage ../development/python-modules/opcua-widgets { };
++
+   open-garage = callPackage ../development/python-modules/open-garage { };
+ 
+   open-meteo = callPackage ../development/python-modules/open-meteo { };
