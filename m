@@ -1,44 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: restrict pkgsi686Linux to x86_64-linux
-Date: Fri, 21 Apr 2023 21:22:46 +0000
-Message-ID: <227510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: restrict pkgsi686Linux to x86_64-linux
+Date: Fri, 21 Apr 2023 21:22:47 +0000
+Message-ID: <227510.patch.3c6e26b2ee80@nixpkgs.nixlore.dev>
+In-Reply-To: <227510@nixpkgs.nixlore.dev>
+References: <227510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227510/commits/3c6e26b2ee808e3a895a83713904b63ba5dbc3bf
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Required for `nextflow` to build and run on aarch64-linux.
-
-- For `boinc`: Closes #227462. Closes #227479.
-- For `plex`: Closes #187904.
-- For `vscode-fhs`: Closes #156244.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227510
-base-commit: 3a44e21cb13246e3c0c5081b36a9676d93d389ce
+ pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix | 2 +-
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix     | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+index 78da74c82849..305a959a35dd 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+@@ -64,7 +64,7 @@ let
+ 
+   ldconfig = writeShellScriptBin "ldconfig" ''
+     # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we're using 32-bit ldconfig
+-    exec ${pkgsi686Linux.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
++    exec ${if stdenv.isx86_64 && stdenv.isLinux then pkgsi686Linux.glibc.bin else pkgs.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
+   '';
+   etcProfile = writeText "profile" ''
+     export PS1='${name}-chrootenv:\u@\h:\w\$ '
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index 5d94c309fe08..6c9b71624c2b 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , callPackage
+ , runCommandLocal
+ , writeShellScript
+@@ -113,6 +114,7 @@ let
+     exec ${run} "$@"
+   '';
+ 
++  indentLines = str: lib.concatLines (map (s: "  " + s) (filter (s: s != "") (lib.splitString "\n" str)));
+   bwrapCmd = { initArgs ? "" }: ''
+     ignored=(/nix /dev /proc /etc)
+     ro_mounts=()
+@@ -202,11 +204,13 @@ let
+       --symlink /etc/ld.so.cache ${glibc}/etc/ld.so.cache \
+       --ro-bind ${glibc}/etc/rpc ${glibc}/etc/rpc \
+       --remount-ro ${glibc}/etc \
++  '' + lib.optionalString (stdenv.isx86_64 && stdenv.isLinux) (indentLines ''
+       --tmpfs ${pkgsi686Linux.glibc}/etc \
+       --symlink /etc/ld.so.conf ${pkgsi686Linux.glibc}/etc/ld.so.conf \
+       --symlink /etc/ld.so.cache ${pkgsi686Linux.glibc}/etc/ld.so.cache \
+       --ro-bind ${pkgsi686Linux.glibc}/etc/rpc ${pkgsi686Linux.glibc}/etc/rpc \
+       --remount-ro ${pkgsi686Linux.glibc}/etc \
++  '') + ''
+       "''${ro_mounts[@]}"
+       "''${symlinks[@]}"
+       "''${auto_mounts[@]}"
