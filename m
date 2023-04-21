@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] terraform-providers.kubernetes: 2.19.0 -> 2.20.0
-Date: Fri, 21 Apr 2023 03:36:20 +0000
-Message-ID: <227386.patch.03490fde8b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] terraform-providers.nomad: 1.4.19 -> 1.4.20
+Date: Fri, 21 Apr 2023 03:36:21 +0000
+Message-ID: <227386.patch.19b598285610@nixpkgs.nixlore.dev>
 In-Reply-To: <227386@nixpkgs.nixlore.dev>
 References: <227386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227386/commits/03490fde8b2f27637ad08ab717b1c50ca4914ba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227386/commits/19b598285610a81a356e0824e8109b4e988398d9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cb4e9e4445bb..26b9ffb01f4b 100644
+index 26b9ffb01f4b..24a71c15d480 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -638,11 +638,11 @@
-     "vendorHash": "sha256-lXQHo66b9X0jZhoF+5Ix5qewQGyI82VPJ7gGzc2CHao="
+@@ -773,13 +773,13 @@
+     "vendorHash": "sha256-WF4AdTu6lxoNSCsFKLMeQbHgH6j+hM0VNBRsue+azJA="
    },
-   "kubernetes": {
--    "hash": "sha256-FV5FoEd0zjXa8x77r/z8Tn/I1lZI1NZ4a8yisAuAhNQ=",
-+    "hash": "sha256-B13jQTZqFb5o/GRTf4iQWUbOPhbb4uYKUy35nQrKGLI=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
+   "nomad": {
+-    "hash": "sha256-oHY+jM4JQgLlE1wd+/H9H8H2g0e9ZuxI6OMlz3Izfjg=",
++    "hash": "sha256-1TmcFS+ul7xpSGqQohcCdeQ2zuDD429xGI0X2Add5HQ=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/nomad",
      "owner": "hashicorp",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v2.19.0",
-+    "rev": "v2.20.0",
+     "repo": "terraform-provider-nomad",
+-    "rev": "v1.4.19",
++    "rev": "v1.4.20",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+-    "vendorHash": "sha256-3t8pUAwuVeZN5cYGs72YsdRvJunudSmKSldFWEFVA/4="
++    "vendorHash": "sha256-jnZ7LzKgyPVCnYoWp+nDeQy2w91sBVX43KjInzqRWqc="
    },
+   "ns1": {
+     "hash": "sha256-F7nKtDlVnW7jDPTeszYv9aYMAnHo2/k+MxsXdjghS88=",
