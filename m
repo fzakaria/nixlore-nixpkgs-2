@@ -1,37 +1,39 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyqt6-sip: 13.4.0 -> 13.5.1
-Date: Fri, 21 Apr 2023 07:28:48 +0000
-Message-ID: <227403.patch.21f280bf8b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyqt6: 6.4.2 -> 6.5.0
+Date: Fri, 21 Apr 2023 07:28:49 +0000
+Message-ID: <227403.patch.c9aa99204cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <227403@nixpkgs.nixlore.dev>
 References: <227403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227403/commits/21f280bf8b0346ce184a63544dcee45ff82830d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227403/commits/c9aa99204cb3c6cfcd55de5093d436597a49f83f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/pyqt6-sip.nix | 4 ++--
+ pkgs/development/python-modules/pyqt/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/pyqt6-sip.nix b/pkgs/development/python-modules/pyqt/pyqt6-sip.nix
-index e0ee6cb7b754..e03db542afe7 100644
---- a/pkgs/development/python-modules/pyqt/pyqt6-sip.nix
-+++ b/pkgs/development/python-modules/pyqt/pyqt6-sip.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+index efd47df61da1..cac7d2915035 100644
+--- a/pkgs/development/python-modules/pyqt/6.x.nix
++++ b/pkgs/development/python-modules/pyqt/6.x.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage rec {
-   pname = "pyqt6-sip";
--  version = "13.4.0";
-+  version = "13.5.1";
+   pname = "PyQt6";
+-  version = "6.4.2";
++  version = "6.5.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     pname = "PyQt6_sip";
-     inherit version;
--    hash = "sha256-bYej7lhy11EbdpV9aKMhCTUsrzt6QqAdnuIAMrNQ2Xk=";
-+    hash = "sha256-0ekUF1KWZmlXbQSze6CxIqu8QcycNUk3UQKNfZHE3Uk=";
+     inherit pname version;
+-    hash = "sha256-dAJE9gj+Fe4diWlcQ/MaFMrspBxPAqw2yG37pKXVgT0=";
++    hash = "sha256-uXy0vpssiZeQTqZozzsKSuWCIZb3eSWQ0F7N5iFqn7w=";
    };
  
-   # There is no test code and the check phase fails with:
+   patches = [
