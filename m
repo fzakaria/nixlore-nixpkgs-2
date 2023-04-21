@@ -1,15 +1,17 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artyFX: unstable-2020-04-28 -> 1.3.1
-Date: Fri, 21 Apr 2023 01:06:06 +0000
-Message-ID: <227029.merged.1682039166@nixpkgs.nixlore.dev>
-In-Reply-To: <227029@nixpkgs.nixlore.dev>
-References: <227029@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mysql80
+Date: Fri, 21 Apr 2023 01:25:49 +0000
+Message-ID: <226673.c1517128306@nixpkgs.nixlore.dev>
+In-Reply-To: <226673@nixpkgs.nixlore.dev>
+References: <226673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227029
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226673#issuecomment-1517128306
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e910b5d5f15a05edc9512baf3844a0a7cec21775.
+> probably this can be worked around with gcc10StdenvCompat
+
+Some dependencies of mysql80, protobuf and icu, use symbols of libstdc++ from gcc 12; mysql80 fails to build with gcc10StdenvCompat or gcc11Stdenv (unless the dependencies are also built with older gcc).
