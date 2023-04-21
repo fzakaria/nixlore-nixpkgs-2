@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtrx: 8.4.0 -> 8.5.0
-Date: Fri, 21 Apr 2023 14:32:34 +0000
-Message-ID: <225953.merged.1682087554@nixpkgs.nixlore.dev>
-In-Reply-To: <225953@nixpkgs.nixlore.dev>
-References: <225953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
+Date: Fri, 21 Apr 2023 15:09:31 +0000
+Message-ID: <226048.c1517979452@nixpkgs.nixlore.dev>
+In-Reply-To: <226048@nixpkgs.nixlore.dev>
+References: <226048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225953
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1517979452
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aec122af561a5ed998a47e7d1f5194338eff44de.
+OK, so let's do just aarch64-darwin in the first step, I guess: https://hydra.nixos.org/eval/1793921?compare=1793915
