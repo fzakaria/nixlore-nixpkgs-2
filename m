@@ -1,19 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [22.11] Linux kernel updates 2023-04-20
-Date: Fri, 21 Apr 2023 15:09:47 +0000
-Message-ID: <227414.r1395955138@nixpkgs.nixlore.dev>
-In-Reply-To: <227414@nixpkgs.nixlore.dev>
-References: <227414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.11] gscan2pdf: backport various build fixes
+Date: Fri, 21 Apr 2023 15:10:59 +0000
+Message-ID: <227446.c1517981181@nixpkgs.nixlore.dev>
+In-Reply-To: <227446@nixpkgs.nixlore.dev>
+References: <227446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227414#pullrequestreview-1395955138
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446#issuecomment-1517981181
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-lgtm
+Result of `nixpkgs-review pr 227446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+2 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
