@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux kernel updates 2023-04-20
-Date: Fri, 21 Apr 2023 09:12:11 +0000
-Message-ID: <227353.c1517525352@nixpkgs.nixlore.dev>
-In-Reply-To: <227353@nixpkgs.nixlore.dev>
-References: <227353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lhs2tex: Build user's guide
+Date: Fri, 21 Apr 2023 09:13:50 +0000
+Message-ID: <227408.c1517527503@nixpkgs.nixlore.dev>
+In-Reply-To: <227408@nixpkgs.nixlore.dev>
+References: <227408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227353#issuecomment-1517525352
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227408#issuecomment-1517527503
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-227353-to-release-22.11 origin/release-22.11
-cd .worktree/backport-227353-to-release-22.11
-git checkout -b backport-227353-to-release-22.11
-ancref=$(git merge-base 40887bb328619f925920cf244581a93c2351c0cd c717b15f18f3a2f6dd28aa0304c6746de3920817)
-git cherry-pick -x $ancref..c717b15f18f3a2f6dd28aa0304c6746de3920817
-```
+Everyone who builds `lhs2tex` would have to pull the huge data (thousands of packages).  EDIT: which applies to Hydra's builders, too.
