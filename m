@@ -1,38 +1,38 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-musicfox: 4.0.3 -> 4.0.4
-Date: Fri, 21 Apr 2023 12:17:54 +0000
-Message-ID: <227436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-musicfox: 4.0.3 -> 4.0.4
+Date: Fri, 21 Apr 2023 12:17:55 +0000
+Message-ID: <227436.patch.7f4751869acd@nixpkgs.nixlore.dev>
+In-Reply-To: <227436@nixpkgs.nixlore.dev>
+References: <227436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227436/commits/7f4751869acdaed3e35b005d768b9817ca6e77f0
 X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227436
-base-commit: 22dbd72d6596ff921a57d9028f275ff4c570a9bf
+ pkgs/applications/audio/go-musicfox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/go-musicfox/default.nix b/pkgs/applications/audio/go-musicfox/default.nix
+index a2e3cbc44cf7..a1bb5bcef5c4 100644
+--- a/pkgs/applications/audio/go-musicfox/default.nix
++++ b/pkgs/applications/audio/go-musicfox/default.nix
+@@ -10,13 +10,13 @@
+ # gcc only supports objc on darwin
+ buildGoModule.override { stdenv = clangStdenv; } rec {
+   pname = "go-musicfox";
+-  version = "4.0.3";
++  version = "4.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "anhoder";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-6JOD0RsZY79jLYJqPrzc43jgR03XQEfa8B0mGvlIkF4=";
++    hash = "sha256-EPORD8jDmTnCm/ON1Vz2R7DpFVyAR8q7r2KZyKTiGr4=";
+   };
+ 
+   deleteVendor = true;
