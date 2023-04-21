@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kangaroo" <kangaroo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 112.0.5615.121 -> 112.0.5615.165
-Date: Fri, 21 Apr 2023 22:16:05 +0000
-Message-ID: <227495.c1518384777@nixpkgs.nixlore.dev>
-In-Reply-To: <227495@nixpkgs.nixlore.dev>
-References: <227495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: Fix isl 0.20 on riscv due to out of date config.guess
+Date: Fri, 21 Apr 2023 22:16:23 +0000
+Message-ID: <227383.c1518384987@nixpkgs.nixlore.dev>
+In-Reply-To: <227383@nixpkgs.nixlore.dev>
+References: <227383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227495#issuecomment-1518384777
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227383#issuecomment-1518384987
+X-GitHub-Login: kangaroo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #227514
+Commit msg was updated
