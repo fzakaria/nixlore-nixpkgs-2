@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2023-03-23T20-03-04Z -> 2023-04-12T02-21-51Z
-Date: Fri, 21 Apr 2023 06:25:52 +0000
-Message-ID: <227291.merged.1682058352@nixpkgs.nixlore.dev>
-In-Reply-To: <227291@nixpkgs.nixlore.dev>
-References: <227291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangareader: 2.0.4 -> 2.1.0
+Date: Fri, 21 Apr 2023 06:31:54 +0000
+Message-ID: <227387.r1395132927@nixpkgs.nixlore.dev>
+In-Reply-To: <227387@nixpkgs.nixlore.dev>
+References: <227387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227291
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227387#pullrequestreview-1395132927
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d82c9c90f465b4ef4ca111b7307702e229401a3.
+Approved.
+
+Reviewed-by: zendo <zendo@users.noreply.github.com>
