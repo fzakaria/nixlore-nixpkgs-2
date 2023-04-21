@@ -1,41 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 112.0.5615.121 -> 112.0.5615.165
-Date: Fri, 21 Apr 2023 20:14:45 +0000
-Message-ID: <227495.patch.e74172b19d52@nixpkgs.nixlore.dev>
-In-Reply-To: <227495@nixpkgs.nixlore.dev>
-References: <227495@nixpkgs.nixlore.dev>
+Subject: Re: munin should not pull in Ruby, Python and Java unconditionally
+Date: Fri, 21 Apr 2023 20:14:49 +0000
+Message-ID: <227366.c1518291849@nixpkgs.nixlore.dev>
+In-Reply-To: <227366@nixpkgs.nixlore.dev>
+References: <227366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227495/commits/e74172b19d524e9a3327192d5011ddfdc43b5ede
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227366#issuecomment-1518291849
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/04/stable-channel-update-for-desktop_18.html
+@bjornfor Pinging you, as you are the munin maintainer.
 
-This update includes 8 security fixes. Google is aware that an exploit
-for CVE-2023-2136 exists in the wild.
-
-CVEs:
-CVE-2023-2133 CVE-2023-2134 CVE-2023-2135 CVE-2023-2136 CVE-2023-2137
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7d2dc69d236d..aa9b6001193b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "112.0.5615.121",
--    "sha256": "1qbsgcsw3jgy9b76i8ypiq91fkm9zy1hy77l52w2xbw53ghjfwlw",
--    "sha256bin64": "1zh674vpczs1nyzbijpcgs2j2r0hdgp7bkwyn5l8w1hcj6az6k3n",
-+    "version": "112.0.5615.165",
-+    "sha256": "1zbrgkzcb211y1mvi9g35421dnp5bskkczwnpygzja7lm7z6530n",
-+    "sha256bin64": "16da3zi0qy2nc92jf90zvncss3xk9ggiys3ld9j0ghbsrs1jxbvm",
-     "deps": {
-       "gn": {
-         "version": "2023-02-17",
+I can probably create a PR for this.
