@@ -1,22 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.11] gscan2pdf: backport various build fixes
-Date: Fri, 21 Apr 2023 15:10:59 +0000
-Message-ID: <227446.c1517981181@nixpkgs.nixlore.dev>
-In-Reply-To: <227446@nixpkgs.nixlore.dev>
-References: <227446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: init at 0.0.3
+Date: Fri, 21 Apr 2023 15:16:13 +0000
+Message-ID: <227150.r1395964927@nixpkgs.nixlore.dev>
+In-Reply-To: <227150@nixpkgs.nixlore.dev>
+References: <227150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227446#issuecomment-1517981181
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227150#pullrequestreview-1395964927
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 227446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- gscan2pdf
-- gscan2pdf.man
+Reviewed-by: felschr <felschr@users.noreply.github.com>
