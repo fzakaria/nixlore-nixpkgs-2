@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainer-list: fix a few changed github usernames
-Date: Fri, 21 Apr 2023 08:20:44 +0000
-Message-ID: <227407.c1517460503@nixpkgs.nixlore.dev>
-In-Reply-To: <227407@nixpkgs.nixlore.dev>
-References: <227407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lhs2tex: distribute again
+Date: Fri, 21 Apr 2023 08:21:28 +0000
+Message-ID: <227406.merged.1682065288@nixpkgs.nixlore.dev>
+In-Reply-To: <227406@nixpkgs.nixlore.dev>
+References: <227406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227407#issuecomment-1517460503
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227406
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess that Mateo Diaz is using my GitHub id
+Merged into master as 63a73a2e802a723be2919cbaade1644dc8d1c338.
