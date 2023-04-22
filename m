@@ -1,36 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lswt: fix cross
-Date: Sat, 22 Apr 2023 11:00:52 +0000
-Message-ID: <227587.patch.a27b9b91cd42@nixpkgs.nixlore.dev>
-In-Reply-To: <227587@nixpkgs.nixlore.dev>
-References: <227587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/jitsi-meet: updated prosody, support secure domain setup and Excalidraw whiteboards
+Date: Sat, 22 Apr 2023 11:02:05 +0000
+Message-ID: <227588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227587/commits/a27b9b91cd422d603852eb6aab59ed509a7f502a
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lswt/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/lswt/default.nix b/pkgs/applications/misc/lswt/default.nix
-index d6bdf77a8bdb..59315ec9b7fd 100644
---- a/pkgs/applications/misc/lswt/default.nix
-+++ b/pkgs/applications/misc/lswt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromSourcehut, nixos, wayland }:
-+{ lib, stdenv, fetchFromSourcehut, wayland-scanner, wayland }:
- 
- stdenv.mkDerivation rec {
-   pname = "lswt";
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-Orwa7sV56AeznEcq/Xj5qj4PALMxq0CI+ZnXuY4JYE0=";
-   };
- 
-+  nativeBuildInputs = [ wayland-scanner ];
-   buildInputs = [ wayland ];
- 
-   makeFlags = [
+This:
+- updates the default Prosody config according to more recent version of Prosody example config (https://github.com/jitsi/jitsi-meet/blob/master/doc/debian/jitsi-meet-prosody/prosody.cfg.lua-jvb.example).
+- adds the package ```jitsi-excalidraw``` which is the back-end server for whiteboard-enabled conference rooms.
+- adds support for whiteboards in the jitsi-meet module
+- adds support for secure domain setup (authenticated room creation).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227588
+base-commit: e1edd8155895c800bc2172f6a542947f2972ed5e
