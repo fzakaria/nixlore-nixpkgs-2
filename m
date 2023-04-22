@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: add extensions search path to setup hook
-Date: Sat, 22 Apr 2023 05:58:39 +0000
-Message-ID: <188616.c1518524674@nixpkgs.nixlore.dev>
-In-Reply-To: <188616@nixpkgs.nixlore.dev>
-References: <188616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default-crate-overrides: prost-build needs protobuf
+Date: Sat, 22 Apr 2023 12:41:46 +0000
+Message-ID: <189026.rc1174407462@nixpkgs.nixlore.dev>
+In-Reply-To: <189026.patch.66ba8b81a56c@nixpkgs.nixlore.dev>
+References: <189026@nixpkgs.nixlore.dev> <189026.patch.66ba8b81a56c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188616#issuecomment-1518524674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189026#discussion_r1174407462
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+> @@ -202,6 +203,11 @@ in
+>      buildInputs = [ pango ];
+>    };
+>  
+> +  prost-build = attrs: {
+> +    nativeBuildInputs = [ protobuf ];
+> +    PROTOC = "${lib.getBin protobuf}/bin/protoc";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2114
+```suggestion
+    PROTOC = lib.getExe buildPackages.protobuf;
+```
