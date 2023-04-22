@@ -1,70 +1,42 @@
-From: "name_snrl" <Demogorgon-74@ya.ru>
+From: "rogarb" <rogarb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/openvpn3: generate default configuration
-Date: Sat, 22 Apr 2023 21:12:31 +0000
-Message-ID: <227687.patch.22a1bea971b8@nixpkgs.nixlore.dev>
-In-Reply-To: <227687@nixpkgs.nixlore.dev>
-References: <227687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] toot: 0.34.1 -> 0.36.0
+Date: Sat, 22 Apr 2023 21:13:07 +0000
+Message-ID: <227688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227687/commits/22a1bea971b8cc3b4d74821af8199b0dc165b41d
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227688
+X-GitHub-Login: rogarb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/openvpn3.nix | 34 ++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+https://github.com/ihabunek/toot/releases/tag/0.36.0
 
-diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
-index df7e9ef22c10..a39deb364eae 100644
---- a/nixos/modules/programs/openvpn3.nix
-+++ b/nixos/modules/programs/openvpn3.nix
-@@ -7,7 +7,14 @@ let
- in
- {
-   options.programs.openvpn3 = {
--    enable = mkEnableOption (lib.mdDoc "the openvpn3 client");
-+    enable = mkEnableOption (mdDoc "the openvpn3 client");
-+
-+    package = mkOption {
-+      default = pkgs.openvpn3;
-+      defaultText = literalExpression "pkgs.openvpn3";
-+      type = types.package;
-+      description = mdDoc "The openvpn3 package.";
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -25,6 +32,31 @@ in
-       gid = config.ids.gids.openvpn;
-     };
- 
-+    systemd.tmpfiles.rules = [
-+      "d /var/lib/openvpn3 0750 openvpn openvpn - -"
-+    ];
-+
-+    systemd.services.openvpn3-netcfg-setup = {
-+      description = "Generate openvpn3 configuration";
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig.Type = "oneshot";
-+      script = ''
-+        ${cfg.package}/bin/openvpn3-admin init-config --write-configs
-+        ${if config.services.resolved.enable
-+        then ''
-+          ${cfg.package}/bin/openvpn3-admin netcfg-service --config-unset resolv-conf
-+          ${cfg.package}/bin/openvpn3-admin netcfg-service --config-set systemd-resolved yes
-+        ''
-+        else ''
-+          ${cfg.package}/bin/openvpn3-admin netcfg-service --config-unset systemd-resolved
-+          ${cfg.package}/bin/openvpn3-admin netcfg-service --config-set resolv-conf /etc/resolv.conf
-+        ''}
-+        service="$(busctl status net.openvpn.v3.netcfg | grep Unit=dbus | cut -d= -f2)"
-+        systemctl restart "$service"
-+      '';
-+    };
-+
-     environment.systemPackages = with pkgs; [
-       openvpn3
-     ];
+###### Description of changes
+
+[https://github.com/ihabunek/toot/releases/tag/0.36.0]()
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227688
+base-commit: d2cf4b6580893a25a7208fd3fd2558577ca00e6c
