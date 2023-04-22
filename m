@@ -1,23 +1,32 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates
-Date: Sat, 22 Apr 2023 11:36:01 +0000
-Message-ID: <227595.r1396700711@nixpkgs.nixlore.dev>
-In-Reply-To: <227595@nixpkgs.nixlore.dev>
-References: <227595@nixpkgs.nixlore.dev>
+Subject: terminus_font: does not reliably include `fonts.dir` and `fonts.scale`
+Date: Sat, 22 Apr 2023 11:38:23 +0000
+Message-ID: <227599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595#pullrequestreview-1396700711
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227599
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-Looks good, changes are solely fixes.
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
 
-Could we cherry-pick https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/1155 into nautilus before 23.05, since it's unclear when 44.1 will happen?
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A terminus_font --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
 
-Edit(bobby285271): 6d001ab
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A terminus_font)
+```
+### Additional context
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+/cc @astsmtl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227599
