@@ -1,74 +1,77 @@
 From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python10Packages.flask-sessionstore: init at 0.4.5
-Date: Sat, 22 Apr 2023 16:02:09 +0000
-Message-ID: <227642.patch.687190464212@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.flask-session-captcha: init at 1.3.0
+Date: Sat, 22 Apr 2023 16:02:10 +0000
+Message-ID: <227642.patch.fbe371c01960@nixpkgs.nixlore.dev>
 In-Reply-To: <227642@nixpkgs.nixlore.dev>
 References: <227642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227642/commits/6871904642122b9135e97bf4e41103d6bff97b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227642/commits/fbe371c0196088ac03a186a5c343d137a780362c
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-sessionstore/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-sessionstore/default.nix
+ .../flask-session-captcha/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-session-captcha/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-sessionstore/default.nix b/pkgs/development/python-modules/flask-sessionstore/default.nix
+diff --git a/pkgs/development/python-modules/flask-session-captcha/default.nix b/pkgs/development/python-modules/flask-session-captcha/default.nix
 new file mode 100644
-index 000000000000..12f3ff51b425
+index 000000000000..a720d2a4b555
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-sessionstore/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/flask-session-captcha/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, buildPythonPackage
 +, flask
-+, nose
++, flask-sessionstore
++, flask-sqlalchemy
++, captcha
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-sessionstore";
-+  version = "0.4.5";
++  pname = "flask-session-captcha";
++  version = "1.3.0";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    pname = "Flask-Sessionstore";
-+    inherit version;
-+    hash = "sha256-AQ3jWrnw2UI8L3nFEx4AhDwGP4R8Tr7iBMsDS5jLQPQ=";
++  src = fetchFromGitHub {
++    owner = "Tethik";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-V0f3mXCfqwH2l3OtJKOHGdrlKAFxs2ynqXvNve7Amkc=";
 +  };
 +
-+  propagatedBuildInputs = [ flask ];
++  propagatedBuildInputs = [ flask flask-sessionstore captcha ];
 +
-+  pythonImportsCheck = [ "flask_sessionstore" ];
++  pythonImportsCheck = [ "flask_session_captcha" ];
 +
-+  nativeCheckInputs = [ nose ];
++  nativeCheckInputs = [ flask-sqlalchemy pytestCheckHook ];
 +
-+  checkPhase = ''
-+    nosetests -s
-+  '';
++  # RuntimeError: Working outside of application context.
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Session Storage Backends for Flask";
-+    homepage = "https://github.com/mcrowson/flask-sessionstore";
-+    license = licenses.bsd3;
++    description = "A captcha implemention for flask";
++    homepage = "https://github.com/Tethik/flask-session-captcha";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ Flakebi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f46c4165a2a7..e7d769ae02d2 100644
+index e7d769ae02d2..0299bdfb50e8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -3625,6 +3625,8 @@ self: super: with self; {
  
    flask-session = callPackage ../development/python-modules/flask-session { };
  
-+  flask-sessionstore = callPackage ../development/python-modules/flask-sessionstore { };
++  flask-session-captcha = callPackage ../development/python-modules/flask-session-captcha { };
 +
-   flask-security-too = callPackage ../development/python-modules/flask-security-too { };
+   flask-sessionstore = callPackage ../development/python-modules/flask-sessionstore { };
  
-   flask-silk = callPackage ../development/python-modules/flask-silk { };
+   flask-security-too = callPackage ../development/python-modules/flask-security-too { };
