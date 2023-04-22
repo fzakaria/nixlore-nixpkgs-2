@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_osmosdr_0.2.3_=E2=86=92_0.2.4_and_support_l?= =?utf-8?q?atest_gnuradio?=
-Date: Fri, 21 Apr 2023 21:48:39 +0000
-Message-ID: <226296.closed.1682113719@nixpkgs.nixlore.dev>
-In-Reply-To: <226296@nixpkgs.nixlore.dev>
-References: <226296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
+Date: Sat, 22 Apr 2023 01:54:06 +0000
+Message-ID: <226237.c1518466545@nixpkgs.nixlore.dev>
+In-Reply-To: <226237@nixpkgs.nixlore.dev>
+References: <226237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226296
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237#issuecomment-1518466545
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ok I think that's a little better for networkd.
+
+/cc @arianvp
