@@ -1,45 +1,72 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3005.1 -> 3006.0
-Date: Sat, 22 Apr 2023 16:33:02 +0000
-Message-ID: <227649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3005.1 -> 3006.0
+Date: Sat, 22 Apr 2023 16:33:03 +0000
+Message-ID: <227649.patch.eae2c5ee9544@nixpkgs.nixlore.dev>
+In-Reply-To: <227649@nixpkgs.nixlore.dev>
+References: <227649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227649/commits/eae2c5ee954407681ca489f4338d08979e9fa30d
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Changelog: https://docs.saltproject.io/en/latest/topics/releases/3006.0.html
-
-Includes the looseversion package from #214807.
-cc @pelme
-
-Tested and works.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227649
-base-commit: fb54110dd4f17872b0b7648838c4821a3783bac1
+ pkgs/tools/admin/salt/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index dba07ab52036..747628aaad5e 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , python3
+ , openssl
+-, fetchpatch
+   # Many Salt modules require various Python modules to be installed,
+   # passing them in this array enables Salt to find them.
+ , extraInputs ? []
+@@ -10,19 +9,21 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3005.1";
++  version = "3006.0";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+hTF2HP4Y7UJUBIdfiOiRJUCdFSQx8SMDPBFQGz+V8E=";
++    hash = "sha256-7iw4s06oYUCQE8gc8KqFKX1pzxB3O3PuegcQtclC3Mo=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     distro
+     jinja2
+     jmespath
++    looseversion
+     markupsafe
+     msgpack
++    packaging
+     psutil
+     pycryptodomex
+     pyyaml
+@@ -44,14 +45,9 @@ python3.pkgs.buildPythonApplication rec {
+     # `extraInputs` like on any other platform
+     echo -n > "requirements/darwin.txt"
+ 
+-    # 3004.1: requirement of pyzmq was restricted to <22.0.0; looks like that req was incorrect
+-    # https://github.com/saltstack/salt/commit/070597e525bb7d56ffadede1aede325dfb1b73a4
+-    # https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=259279
+-    # https://github.com/saltstack/salt/pull/61163
++    # Remove windows-only requirement
+     substituteInPlace "requirements/zeromq.txt" \
+-      --replace 'pyzmq<=20.0.0 ; python_version < "3.6"' "" \
+-      --replace 'pyzmq>=17.0.0,<22.0.0 ; python_version < "3.9"' 'pyzmq>=17.0.0 ; python_version < "3.9"' \
+-      --replace 'pyzmq>19.0.2,<22.0.0 ; python_version >= "3.9"' 'pyzmq>19.0.2 ; python_version >= "3.9"'
++      --replace 'pyzmq==25.0.2 ; sys_platform == "win32"' ""
+   '';
+ 
+   # Don't use fixed dependencies on Darwin
