@@ -1,19 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: delete the NIX_COREFOUNDATION_RPATH sledgehammer
-Date: Sat, 22 Apr 2023 07:23:49 +0000
-Message-ID: <226048.c1518545404@nixpkgs.nixlore.dev>
-In-Reply-To: <226048@nixpkgs.nixlore.dev>
-References: <226048@nixpkgs.nixlore.dev>
+Subject: Re: autoPatchelfHook does not understand dlopen()
+Date: Sat, 22 Apr 2023 08:53:55 +0000
+Message-ID: <225963.c1518567783@nixpkgs.nixlore.dev>
+In-Reply-To: <225963@nixpkgs.nixlore.dev>
+References: <225963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226048#issuecomment-1518545404
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225963#issuecomment-1518567783
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you should compare to an evaluation of the specific commit you based your changes on.
+> This diff works for me:
+> 
+> ```diff
+> --- a/pkgs/top-level/all-packages.nix
+> +++ b/pkgs/top-level/all-packages.nix
+> @@ -186,3 +186,3 @@
+>      name = "auto-patchelf-hook";
+> -    propagatedBuildInputs = [ bintools ];
+> +    propagatedBuildInputs = [ bintools (stdenv.cc.cc.libgcc or null) ];
+>      substitutions = {
+> ```
+> 
+> but I'm not very sure about it. I mean, e.g. people may get burned in case they use a different stdenv for that derivation.
 
-That's the link I posted.
-
-Such timeouts are normal.  The darwin builders are just less reliable than linux ones 🤷🏽  But this time it was unlucky to happen during stdenv bootstrapping, so everything got failed.  I'll make sure it gets built and then restart everything.
+FYI it should be in `depsTargetTargetPropagated` https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs.makeSetupHook
