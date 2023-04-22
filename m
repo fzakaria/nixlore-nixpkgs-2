@@ -1,46 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] gnome.nautilus: Backport crash fix for search after copy/cut
-Date: Sat, 22 Apr 2023 11:28:44 +0000
-Message-ID: <227595.patch.6d001ab31a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <227595@nixpkgs.nixlore.dev>
-References: <227595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.itemloaders: 1.0.6 -> 1.1.0
+Date: Sat, 22 Apr 2023 11:31:41 +0000
+Message-ID: <227596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595/commits/6d001ab31a7fc1b2bd9d8d155d253928dada0b59
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227596
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/227595#pullrequestreview-1396700711
----
- pkgs/desktops/gnome/core/nautilus/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
+https://github.com/scrapy/itemloaders/releases/tag/v1.1.0
 
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index 11dac0484ba2..b0832180b38d 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch2
- , meson
- , ninja
- , pkg-config
-@@ -56,6 +57,14 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit tracker;
-     })
-+
-+    # Fix crash during search after "copy"/"cut" action selection
-+    # Can be removed in 44.1
-+    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/1155
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/f0f6c372802aabe7ba098d3af1f81cbc03eba27b.patch";
-+      sha256 = "mlrLvNgDQvi4maa81ozu6DsDBVx9NrsgYzWN+oSboVQ=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227596
+base-commit: d50ecb629677912c00f58fc897e6b7b1b1c3621a
