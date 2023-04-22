@@ -1,36 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim: does not build reproducibly
-Date: Sat, 22 Apr 2023 11:35:30 +0000
-Message-ID: <227598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] GNOME updates
+Date: Sat, 22 Apr 2023 11:36:01 +0000
+Message-ID: <227595.r1396700711@nixpkgs.nixlore.dev>
+In-Reply-To: <227595@nixpkgs.nixlore.dev>
+References: <227595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227598
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595#pullrequestreview-1396700711
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
+Approved.
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+Looks good, changes are solely fixes.
 
-### Steps To Reproduce
-```
-nix-build '<nixpkgs>' -A vim --check --keep-failed
-```
-You can use `diffoscope` to analyze the differences in the output of the two builds.
+Could we cherry-pick https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/1155 into nautilus before 23.05, since it's unclear when 44.1 will happen?
 
-To view the build log of the build that produced the artifact in the binary cache:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A vim)
-```
-### Additional context
+Edit(bobby285271): 6d001ab
 
-It seems for me locally it creates a `vimdiff` symlink to the `vim` executable, where in the nix cache that only exists for the `vim-full` derivation
-
-This package is part of the minimal iso build closure, so it shows up in http://reproducible.nixos.org/nixos-iso-minimal-r13y/
-
-/cc @dasJ @equirosa
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227598
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
