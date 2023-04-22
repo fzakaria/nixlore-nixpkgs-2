@@ -1,32 +1,58 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sniproxy: render homepage visible in the nix expression
-Date: Sat, 22 Apr 2023 13:14:20 +0000
-Message-ID: <227614.patch.46a7e1d394e1@nixpkgs.nixlore.dev>
-In-Reply-To: <227614@nixpkgs.nixlore.dev>
-References: <227614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aioesphomeapi: 13.7.0 -> 13.7.2
+Date: Sat, 22 Apr 2023 13:21:20 +0000
+Message-ID: <227613.c1518656357@nixpkgs.nixlore.dev>
+In-Reply-To: <227613@nixpkgs.nixlore.dev>
+References: <227613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227614/commits/46a7e1d394e1dd2f7bf4f26543096e607f6b14fa
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227613#issuecomment-1518656357
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f83d8d46cb19db5eaafe8434411d8d2e54d301c2)
----
- pkgs/applications/networking/sniproxy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 227613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/sniproxy/default.nix b/pkgs/applications/networking/sniproxy/default.nix
-index c93ca42db258..8d2b619ab718 100644
---- a/pkgs/applications/networking/sniproxy/default.nix
-+++ b/pkgs/applications/networking/sniproxy/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gettext libev pcre udns ];
- 
-   meta = with lib; {
--    inherit (src.meta) homepage;
-+    homepage = "https://github.com/dlundquist/sniproxy";
-     description = "Transparent TLS and HTTP layer 4 proxy with SNI support";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ womfoo raitobezarius ];
+  3 packages failed to build:
+
+- esphome
+- esphome.dist
+- home-assistant-component-tests.snooz
+
+  34 packages built:
+
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
