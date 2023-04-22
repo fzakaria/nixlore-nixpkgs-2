@@ -1,30 +1,33 @@
 From: "jackyliu16" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] bintools: set dynamic linker
-Date: Sat, 22 Apr 2023 07:48:40 +0000
-Message-ID: <227560.patch.b522b5a88767@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/binfmt: add loongarch64-linux
+Date: Sat, 22 Apr 2023 07:48:41 +0000
+Message-ID: <227560.patch.15e3a50bd354@nixpkgs.nixlore.dev>
 In-Reply-To: <227560@nixpkgs.nixlore.dev>
 References: <227560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227560/commits/b522b5a8876761363bc024c3a279b0ded9620bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227560/commits/15e3a50bd354dfa561eaae222159832829834f65
 X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/system/boot/binfmt.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 00375db220fe..6389985717f4 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -88,6 +88,7 @@ let
-     else if targetPlatform.isMips                     then "${sharedLibraryLoader}/lib/ld.so.1"
-     # `ld-linux-riscv{32,64}-<abi>.so.1`
-     else if targetPlatform.isRiscV                    then "${sharedLibraryLoader}/lib/ld-linux-riscv*.so.1"
-+    else if targetPlatform.isLoongArch64              then "${sharedLibraryLoader}/lib/ld-linux-loongarch*.so.1"
-     else if targetPlatform.isDarwin                   then "/usr/lib/dyld"
-     else if targetPlatform.isFreeBSD                  then "/libexec/ld-elf.so.1"
-     else if lib.hasSuffix "pc-gnu" targetPlatform.config then "ld.so.1"
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index cceb02c1a73b..b003d983d2be 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -125,6 +125,10 @@ let
+       magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xf3\x00'';
+       mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
+     };
++    loongarch64-linux = {
++      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x02\x01'';
++      mask = ''\xff\xff\xff\xff\xff\xff\xff\xfc\x00\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
++    };
+     wasm32-wasi = {
+       magicOrExtension = ''\x00asm'';
+       mask = ''\xff\xff\xff\xff'';
