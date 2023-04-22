@@ -1,38 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/strip.sh: preserve file dates
-Date: Fri, 21 Apr 2023 18:57:32 +0000
-Message-ID: <224669.c1518225496@nixpkgs.nixlore.dev>
-In-Reply-To: <224669@nixpkgs.nixlore.dev>
-References: <224669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phantomsocks: init at unstable-2023-04-05
+Date: Sat, 22 Apr 2023 09:59:45 +0000
+Message-ID: <224793.rc1174357400@nixpkgs.nixlore.dev>
+In-Reply-To: <224793.patch.a5165e99c800@nixpkgs.nixlore.dev>
+References: <224793@nixpkgs.nixlore.dev> <224793.patch.a5165e99c800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224669#issuecomment-1518225496
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224793#discussion_r1174357400
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, sounds about right. I'm surprised that `strip.sh` is used as is on `darwin`. But that makes sense after the fact.
+> diff --git a/pkgs/tools/networking/phantomsocks/default.nix b/pkgs/tools/networking/phantomsocks/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "phantomsocks";
+> +  version = "2023-03-16";
 
-I see that today we have a hack to override `stripAll` in `pkgs/stdenv/darwin/default.nix` as:
-
-```
-stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
-```
-
-I wonder if you add `stripDebugFlags` to the mix. Something like (untested):
-
-```diff
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -63,6 +63,7 @@ rec {
-     unset SDKROOT
-
-     stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
-+    stripDebugFlags="-S" # the Darwin "strip" command does something odd with "-p"
-   '';
-
-   bootstrapTools = derivation ({
-```
-
-Maybe it's enough to untangle from non-`llvm` `strip`.
+The versioning convention for unstable packages is `unstable-YYYY-MM-DD`
