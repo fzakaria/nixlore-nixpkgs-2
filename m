@@ -1,51 +1,40 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: memory leak when building: cargo-geiger
-Date: Sat, 22 Apr 2023 16:13:03 +0000
-Message-ID: <227644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc96.hedgehog: distribute v1.2
+Date: Sat, 22 Apr 2023 16:15:33 +0000
+Message-ID: <227645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227644
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227645
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-Steps to reproduce the behavior:
-```console
-nix build nixpkgs#cargo-geiger
-```
-It takes a while to compile, but when finished the memory usage goes really high in the testphase,
-during `Running tests/integration_tests.rs (target/x86_64-unknown-linux-gnu/release/deps/integration_tests-93b3a92f54ea3b19)`
-in the step `test test_package::case_1 ... ok`.
-I have to keyboard interrupt before oom-killer nukes my GUI.
-I have 16 GiB of RAM, so low memory shouldn't be the problem.
+This PR enables building hedgehog: `nix build -L .#haskell.packages.ghc96.tasty-hedgehog`
 
-### Build log
+###### Things done
 
-[gist](https://gist.github.com/Quantenzitrone/552012f5d6c8145e82b02ee89c5b88ae)
-
-### Additional context
-
-### Notify maintainers
-
-@06kellyjac
-@evanjs
-
-### Metadata
-```console
-[user@system:~]$ nix-info -m
-- system: `"x86_64-linux"`
-- host os: `Linux 6.2.9-zen1, NixOS, 23.05 (Stoat), 23.05.20230411.3fb8eed`
-- multi-user?: `no`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.13.3`
-- channels(qz): `""`
-- channels(root): `""`
-- nixpkgs: `not found`
-```
-I'm on a flake based system, so no channels.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227644
+GitHub: https://github.com/NixOS/nixpkgs/pull/227645
+base-commit: 70ff147052f629874b7b32e9f493d891a45e2599
