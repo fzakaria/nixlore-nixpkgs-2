@@ -1,29 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubexit: Init at 0.3.2
-Date: Sat, 22 Apr 2023 18:12:45 +0000
-Message-ID: <227447.rc1174446404@nixpkgs.nixlore.dev>
-In-Reply-To: <227447.patch.a683a04ebe4c@nixpkgs.nixlore.dev>
-References: <227447@nixpkgs.nixlore.dev> <227447.patch.a683a04ebe4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: only use buildFHSEnvBubblewrap on x86
+Date: Sat, 22 Apr 2023 18:23:16 +0000
+Message-ID: <227479.rc1174447372@nixpkgs.nixlore.dev>
+In-Reply-To: <227479.patch.3d75bb70e732@nixpkgs.nixlore.dev>
+References: <227479@nixpkgs.nixlore.dev> <227479.patch.3d75bb70e732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447#discussion_r1174446404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227479#discussion_r1174447372
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubexit/default.nix b/pkgs/applications/networking/cluster/kubexit/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    hash = "sha256-Kzom+/Xad6SI9czw4xvmTbJ+bNB9mF2oSq37IFn384U=";
-> +  };
-> +
-> +  vendorHash = "sha256-RA3+S5Pad+4mNUgcZ2Z0K0FKA3Za5o1ko049GM4yQQ8=";
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  doCheck = true;
-> +
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -371,7 +371,7 @@ with pkgs;
+>  
+>    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
+>  
+> -  buildFHSEnv = buildFHSEnvBubblewrap;
+> +  buildFHSEnv = if stdenv.hostPlatform.isx86 then buildFHSEnvBubblewrap else buildFHSEnvChroot;
+>    buildFHSEnvChroot = callPackage ../build-support/build-fhsenv-chroot { }; # Deprecated; use buildFHSEnv/buildFHSEnvBubblewrap
 
-```suggestion
+`buildFHSEnvChroot` is still... deprecated. Also, ofborg does not pass.
 
-```
+@ak2k Would you please check if #227510 works? I created that PR in the context of `nextflow`, but `boinc` ~might~ also works.
