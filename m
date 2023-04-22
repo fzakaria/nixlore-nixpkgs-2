@@ -1,90 +1,109 @@
 From: "genesis" <camillemondon@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/jitsi-meet: support Excalidraw whiteboard
-Date: Sat, 22 Apr 2023 11:02:08 +0000
-Message-ID: <227588.patch.84ab09c3b12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/jitsi-meet: support secure domain setup
+Date: Sat, 22 Apr 2023 11:02:09 +0000
+Message-ID: <227588.patch.1f438f858fea@nixpkgs.nixlore.dev>
 In-Reply-To: <227588@nixpkgs.nixlore.dev>
 References: <227588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588/commits/84ab09c3b12ce4691b8ab5a2c48b8a8801f1d72a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588/commits/1f438f858fea2cb895c337ff22e5d9c199e31176
 X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/jitsi-meet.nix  | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ .../modules/services/web-apps/jitsi-meet.nix  | 52 ++++++++++++++-----
+ 1 file changed, 38 insertions(+), 14 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index d1288aaba27c..6f60b9d057ad 100644
+index 6f60b9d057ad..f2cfdf10fc77 100644
 --- a/nixos/modules/services/web-apps/jitsi-meet.nix
 +++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -169,6 +169,13 @@ in
-         off if you want to configure it manually.
-       '';
+@@ -176,6 +176,8 @@ in
+       default = 3002;
+       description = lib.mdDoc ''The port which the Excalidraw backend for Jitsi should listen to.'';
      };
 +
-+    excalidraw.enable = mkEnableOption (lib.mdDoc "Excalidraw collaboration backend for Jitsi");
-+    excalidraw.port = mkOption {
-+      type = types.port;
-+      default = 3002;
-+      description = lib.mdDoc ''The port which the Excalidraw backend for Jitsi should listen to.'';
-+    };
++    secureDomain.enable = mkEnableOption (lib.mdDoc "Authenticated room creation");
    };
  
    config = mkIf cfg.enable {
-@@ -246,6 +253,7 @@ in
-         "muc_rate_limit"
-         "limits_exception"
-         "persistent_lobby"
-+        "room_metadata"
-       ];
-       extraPluginPaths = [ "${pkgs.jitsi-meet-prosody}/share/prosody-plugins" ];
-       extraConfig = lib.mkMerge [
-@@ -393,6 +401,20 @@ in
-       '';
-     };
- 
-+    systemd.services.jitsi-excalidraw = mkIf cfg.excalidraw.enable {
-+      description = "Excalidraw collaboration backend for Jitsi";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      environment.PORT = toString cfg.excalidraw.port;
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${pkgs.jitsi-excalidraw}/bin/jitsi-excalidraw-backend";
-+        Restart = "on-failure";
-+        Group = "jitsi-meet";
-+      };
-+    };
-+
-     services.nginx = mkIf cfg.nginx.enable {
-       enable = mkDefault true;
-       virtualHosts.${cfg.hostName} = {
-@@ -434,6 +456,10 @@ in
-         locations."=/interface_config.js" = mkDefault {
-           alias = overrideJs "${pkgs.jitsi-meet}/interface_config.js" "interfaceConfig" cfg.interfaceConfig "";
-         };
-+        locations."/socket.io/" = mkIf cfg.excalidraw.enable {
-+          proxyPass = "http://127.0.0.1:${toString cfg.excalidraw.port}";
-+          proxyWebsockets = true;
-+        };
+@@ -293,7 +295,7 @@ in
+         enabled = true;
+         domain = cfg.hostName;
+         extraConfig = ''
+-          authentication = "jitsi-anonymous"
++          authentication = ${if cfg.secureDomain.enable then "\"internal_hashed\"" else "\"jitsi-anonymous\""}
+           c2s_require_encryption = false
+           admins = { "focus@auth.${cfg.hostName}" }
+           smacks_max_unacked_stanzas = 5
+@@ -336,6 +338,14 @@ in
+           c2s_require_encryption = false
+         '';
        };
-     };
- 
-@@ -473,6 +499,13 @@ in
-       };
-     };
- 
-+    services.jitsi-meet.config = mkIf cfg.excalidraw.enable {
-+      whiteboard = {
++      virtualHosts."guest.${cfg.hostName}" = {
 +        enabled = true;
-+        collabServerBaseUrl = "https://${cfg.hostName}";
++        domain = "guest.${cfg.hostName}";
++        extraConfig = ''
++          authentication = "anonymous"
++          c2s_require_encryption = false
++        '';
 +      };
-+    };
-+
+     };
+     systemd.services.prosody = mkIf cfg.prosody.enable {
+       preStart = let
+@@ -499,12 +509,16 @@ in
+       };
+     };
+ 
+-    services.jitsi-meet.config = mkIf cfg.excalidraw.enable {
+-      whiteboard = {
+-        enabled = true;
+-        collabServerBaseUrl = "https://${cfg.hostName}";
+-      };
+-    };
++    services.jitsi-meet.config = recursiveUpdate
++      (mkIf cfg.excalidraw.enable {
++        whiteboard = {
++          enabled = true;
++          collabServerBaseUrl = "https://${cfg.hostName}";
++        };
++      })
++      (mkIf cfg.secureDomain.enable {
++        hosts.anonymousdomain = "guest.${cfg.hostName}";
++      });
+ 
      services.jitsi-videobridge = mkIf cfg.videobridge.enable {
        enable = true;
-       xmppConfigs."localhost" = {
+@@ -529,13 +543,23 @@ in
+       config = mkMerge [{
+         jicofo.xmpp.service.disable-certificate-verification = true;
+         jicofo.xmpp.client.disable-certificate-verification = true;
+-      #} (lib.mkIf cfg.jibri.enable {
+-       } (lib.mkIf (config.services.jibri.enable || cfg.jibri.enable) {
+-         jicofo.jibri = {
+-           brewery-jid = "JibriBrewery@internal.auth.${cfg.hostName}";
+-           pending-timeout = "90";
+-         };
+-      })];
++      }
++        (lib.mkIf (config.services.jibri.enable || cfg.jibri.enable) {
++          jicofo.jibri = {
++            brewery-jid = "JibriBrewery@internal.auth.${cfg.hostName}";
++            pending-timeout = "90";
++          };
++        })
++        (lib.mkIf cfg.secureDomain.enable {
++          jicofo = {
++            authentication = {
++              enabled = "true";
++              type = "XMPP";
++              login-url = cfg.hostName;
++            };
++            xmpp.client.client-proxy = "focus.${cfg.hostName}";
++          };
++        })];
+     };
+ 
+     services.jibri = mkIf cfg.jibri.enable {
