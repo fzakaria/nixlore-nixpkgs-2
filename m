@@ -1,30 +1,40 @@
-From: "0xMRTT" <0xMRTT@proton.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boatswain: add Darwin as broken
-Date: Sat, 22 Apr 2023 23:56:17 +0000
-Message-ID: <227709.patch.cf5de3e5bb0a@nixpkgs.nixlore.dev>
-In-Reply-To: <227709@nixpkgs.nixlore.dev>
-References: <227709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: (cross) invoke ungoogled-chromium via buildPackages
+Date: Sat, 22 Apr 2023 23:58:31 +0000
+Message-ID: <227710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709/commits/cf5de3e5bb0a44fb4a1285b6d98b8af8ad57b6e5
-X-GitHub-Login: 0xMRTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227710
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/applications/misc/boatswain/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/boatswain/default.nix b/pkgs/applications/misc/boatswain/default.nix
-index 5f77d19b7a23..955c479faf90 100644
---- a/pkgs/applications/misc/boatswain/default.nix
-+++ b/pkgs/applications/misc/boatswain/default.nix
-@@ -60,5 +60,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ _0xMRTT ];
-+    broken = stdenv.isDarwin;
-   };
- }
+What we call `ungoogled-chromium` is, contrary to its name, not a build of chromium.  It is a copy of chromium's source code upon which `patchShebangs` has already been performed.  Therefore it needs to come from buildPackages, because it contains python scripts which get `/nix/store/.../bin/python3` patched into their shebangs.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227710
+base-commit: 377f81e4005731502e76abd238eff4fde0f3ec5e
