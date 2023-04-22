@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.3.150 -> 2.3.192
-Date: Sat, 22 Apr 2023 18:06:24 +0000
-Message-ID: <227659.c1518719047@nixpkgs.nixlore.dev>
-In-Reply-To: <227659@nixpkgs.nixlore.dev>
-References: <227659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.26.0 -> 1.26.1
+Date: Sat, 22 Apr 2023 18:18:55 +0000
+Message-ID: <227559.merged.1682187535@nixpkgs.nixlore.dev>
+In-Reply-To: <227559@nixpkgs.nixlore.dev>
+References: <227559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227659#issuecomment-1518719047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- checkov
-- checkov.dist
+Merged into master as 675d30fb7a4438f03ef70d1ae7c4cbdc18c1c80f.
