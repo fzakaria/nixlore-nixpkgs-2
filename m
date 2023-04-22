@@ -1,16 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnp: 0.16.2 -> 0.16.3
-Date: Sat, 22 Apr 2023 13:08:45 +0000
-Message-ID: <227225.c1518653910@nixpkgs.nixlore.dev>
-In-Reply-To: <227225@nixpkgs.nixlore.dev>
-References: <227225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua/updater: fix a few issues
+Date: Sat, 22 Apr 2023 13:17:36 +0000
+Message-ID: <227513.c1518655589@nixpkgs.nixlore.dev>
+In-Reply-To: <227513@nixpkgs.nixlore.dev>
+References: <227513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227225#issuecomment-1518653910
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227513#issuecomment-1518655589
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-29479
-https://nvd.nist.gov/vuln/detail/CVE-2023-29480
+running the updater fails because lua-iconv's rockspec indicates a wrong url but that's an orthogonal problem that has always existed. I have done preliminary work to work around that but let's merge this for now.
