@@ -1,15 +1,19 @@
-From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc96.hourglass: pull test fix
-Date: Sat, 22 Apr 2023 14:43:53 +0000
-Message-ID: <227625.c1518676389@nixpkgs.nixlore.dev>
-In-Reply-To: <227625@nixpkgs.nixlore.dev>
-References: <227625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add 6 vscode extensions
+Date: Sat, 22 Apr 2023 14:44:36 +0000
+Message-ID: <227581.r1396747688@nixpkgs.nixlore.dev>
+In-Reply-To: <227581@nixpkgs.nixlore.dev>
+References: <227581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227625#issuecomment-1518676389
-X-GitHub-Login: TristanCacqueray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581#pullrequestreview-1396747688
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we already accepted such fix for foundation, I'm proposing a similar patch for hourglass. Though this time it's just affecting the tests, so I'd be happy to use `dontCheck` instead if you prefer.
+Changes requested.
+
+There are missing metadata and the descriptions must be updated.
+
+See this comment and PR, it might help: https://github.com/NixOS/nixpkgs/pull/223717#discussion_r1152615779
