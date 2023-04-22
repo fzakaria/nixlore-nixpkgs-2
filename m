@@ -1,26 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phantomsocks: init at unstable-2023-04-05
-Date: Sat, 22 Apr 2023 09:59:45 +0000
-Message-ID: <224793.rc1174357400@nixpkgs.nixlore.dev>
-In-Reply-To: <224793.patch.a5165e99c800@nixpkgs.nixlore.dev>
-References: <224793@nixpkgs.nixlore.dev> <224793.patch.a5165e99c800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: disable tests if cross
+Date: Sat, 22 Apr 2023 13:01:38 +0000
+Message-ID: <224903.rc1174411922@nixpkgs.nixlore.dev>
+In-Reply-To: <224903.rc1160419688@nixpkgs.nixlore.dev>
+References: <224903@nixpkgs.nixlore.dev> <224903.rc1160419688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224793#discussion_r1174357400
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224903#discussion_r1174411922
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/phantomsocks/default.nix b/pkgs/tools/networking/phantomsocks/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "phantomsocks";
-> +  version = "2023-03-16";
+> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+> @@ -15,28 +18,28 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "-Dtests=enabled"
+> +    (lib.mesonEnable "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+>    ] ++ lib.optional (!stdenv.isLinux) "-Dseccomp=disabled";
+>  
+>    nativeBuildInputs = [
+> -    meson ninja pkg-config desktop-file-utils python3.pkgs.sphinx
+> -    gettext wrapGAppsHook libxml2 check appstream-glib
+> +    meson ninja pkg-config desktop-file-utils buildPackages.python3Packages.sphinx
 
-The versioning convention for unstable packages is `unstable-YYYY-MM-DD`
+```suggestion
+    meson ninja pkg-config desktop-file-utils python3.pythonForBuild.pkgs.sphinx
+```
