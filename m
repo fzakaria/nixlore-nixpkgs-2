@@ -1,50 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.38.5_=E2=86=92_2.38.6?=
-Date: Sat, 22 Apr 2023 11:21:11 +0000
-Message-ID: <227592.patch.1f8a9f711cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <227592@nixpkgs.nixlore.dev>
-References: <227592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlclock: fix cross
+Date: Sat, 22 Apr 2023 11:23:09 +0000
+Message-ID: <227593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227592/commits/1f8a9f711cc153c0892f96bf5ee220a7cf0b695b
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227593
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2023/04/20/webkitgtk2.38.6-released.html
-https://webkitgtk.org/security/WSA-2023-0003.html
+###### Description of changes
 
-CVE-2022-0108
-CVE-2022-32885
-CVE-2023-27932
-CVE-2023-27954
-CVE-2023-28205
+###### Things done
 
-(nixos-unstable will ship webkitgtk 2.40.1)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 3c1b0655cdee..7e41b37d775d 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -68,7 +68,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.38.5";
-+  version = "2.38.6";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "5.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QMIMQwIidN9Yk/IrEFT6iUw+6gVzibsIruCMWwuwwac=";
-+    hash = "sha256-HGFMlYk4nbGnnqm6QpO76Kw6sKIjTKxwCTX64HJK1Is=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+GitHub: https://github.com/NixOS/nixpkgs/pull/227593
+base-commit: c4fcf9a2cc4abde8a2525691962b2df6e7327bd3
