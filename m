@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-error-reporting: 1.9.0 -> 1.9.1
-Date: Sat, 22 Apr 2023 14:41:54 +0000
-Message-ID: <227624.c1518675864@nixpkgs.nixlore.dev>
-In-Reply-To: <227624@nixpkgs.nixlore.dev>
-References: <227624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-stage-1: Revert assertions about initrd commands
+Date: Sat, 22 Apr 2023 14:42:52 +0000
+Message-ID: <227623.r1396747528@nixpkgs.nixlore.dev>
+In-Reply-To: <227623@nixpkgs.nixlore.dev>
+References: <227623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227624#issuecomment-1518675864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227623#pullrequestreview-1396747528
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.google-cloud-error-reporting
-- python310Packages.google-cloud-error-reporting.dist
-- python311Packages.google-cloud-error-reporting
-- python311Packages.google-cloud-error-reporting.dist
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
