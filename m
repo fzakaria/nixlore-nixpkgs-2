@@ -1,40 +1,95 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flowtime: init at 3.0
-Date: Sat, 22 Apr 2023 06:41:57 +0000
-Message-ID: <227553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flowtime: init at 3.0
+Date: Sat, 22 Apr 2023 06:41:58 +0000
+Message-ID: <227553.patch.ee81a6dc7d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <227553@nixpkgs.nixlore.dev>
+References: <227553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227553/commits/ee81a6dc7d4bfde4f4d012fbebfe3ec04be9cf4d
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [Flowtime](https://github.com/Diego-Ivan/Flowtime), a Flowtime technique timer for GNOME desktop.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227553
-base-commit: 414e10385a7682218eb123066199dacfc1ed082d
+ pkgs/applications/misc/flowtime/default.nix | 56 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/applications/misc/flowtime/default.nix
+
+diff --git a/pkgs/applications/misc/flowtime/default.nix b/pkgs/applications/misc/flowtime/default.nix
+new file mode 100644
+index 000000000000..e08e12032700
+--- /dev/null
++++ b/pkgs/applications/misc/flowtime/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, vala
++, meson
++, ninja
++, wrapGAppsHook4
++, libadwaita
++, libxml2
++, libgee
++, gst_all_1
++, gobject-introspection
++, desktop-file-utils
++, glib
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "flowtime";
++  version = "3.0";
++
++  src = fetchFromGitHub {
++    owner = "Diego-Ivan";
++    repo = "Flowtime";
++    rev = "v${version}";
++    hash = "sha256-op643yU7KdkTO9hT0iYTIqBP4oPe0MT1R5I3FAtN0/I=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    glib
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++    libxml2
++    libgee
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-bad
++  ]);
++
++  meta = with lib; {
++    description = "Get what motivates you done, without losing concentration";
++    homepage = "https://github.com/Diego-Ivan/Flowtime";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ foo-dogsquared ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68a68431ac68..3a4d4cdae66d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29880,6 +29880,8 @@ with pkgs;
+ 
+   expenses = callPackage ../applications/misc/expenses { };
+ 
++  flowtime = callPackage ../applications/misc/flowtime { };
++
+   fnott = callPackage ../applications/misc/fnott { };
+ 
+   furnace = callPackage ../applications/audio/furnace {
