@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_6: 6.1.1->6.1.2
-Date: Sat, 22 Apr 2023 07:00:13 +0000
-Message-ID: <227426.merged.1682146813@nixpkgs.nixlore.dev>
-In-Reply-To: <227426@nixpkgs.nixlore.dev>
-References: <227426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.timetagger: 23.2.1 -> 23.4.1
+Date: Sat, 22 Apr 2023 07:00:16 +0000
+Message-ID: <227551.r1396596586@nixpkgs.nixlore.dev>
+In-Reply-To: <227551@nixpkgs.nixlore.dev>
+References: <227551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227426
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227551#pullrequestreview-1396596586
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03e220cddb7f9e32ac09f6a68af8fdae99841922.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
