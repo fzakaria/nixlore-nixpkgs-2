@@ -1,43 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udpx: init at 1.0.7
-Date: Sat, 22 Apr 2023 22:39:05 +0000
-Message-ID: <227698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udpx: init at 1.0.7
+Date: Sat, 22 Apr 2023 22:39:06 +0000
+Message-ID: <227698.patch.00ee240c5e95@nixpkgs.nixlore.dev>
+In-Reply-To: <227698@nixpkgs.nixlore.dev>
+References: <227698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227698/commits/00ee240c5e950cbb981806d9621beaae6e8bc27b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Single-packet UDP scanner
-
-https://github.com/nullt3r/udpx
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227698
-base-commit: 2282f5aa1d9c95e410a5cc437d1ccb0198abcae3
+ pkgs/tools/security/udpx/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/security/udpx/default.nix
+
+diff --git a/pkgs/tools/security/udpx/default.nix b/pkgs/tools/security/udpx/default.nix
+new file mode 100644
+index 000000000000..081c002a09e5
+--- /dev/null
++++ b/pkgs/tools/security/udpx/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "udpx";
++  version = "1.0.7";
++
++  src = fetchFromGitHub {
++    owner = "nullt3r";
++    repo = "udpx";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-IRnGi3TmCyxmJKAd8ZVRoSHDao+3Xt4F5QfHvNahvGo=";
++  };
++
++  vendorHash = null;
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "Single-packet UDP scanner";
++    homepage = "https://github.com/nullt3r/udpx";
++    changelog = "https://github.com/nullt3r/udpx/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96a42f49ceed..6f04f9d8cc5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13125,6 +13125,8 @@ with pkgs;
+ 
+   udptunnel = callPackage ../tools/networking/udptunnel { };
+ 
++  udpx = callPackage ../tools/security/udpx { };
++
+   uftrace = callPackage ../development/tools/uftrace { };
+ 
+   uget = callPackage ../tools/networking/uget { };
