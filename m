@@ -1,47 +1,36 @@
-From: "mrtuxa" <mrtuxa@leipzig.freifunk.net>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yarsi: init at 0.1.0
-Date: Sat, 22 Apr 2023 11:35:09 +0000
-Message-ID: <227597.patch.44c30a32dbd8@nixpkgs.nixlore.dev>
-In-Reply-To: <227597@nixpkgs.nixlore.dev>
-References: <227597@nixpkgs.nixlore.dev>
+Subject: vim: does not build reproducibly
+Date: Sat, 22 Apr 2023 11:35:30 +0000
+Message-ID: <227598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227597/commits/44c30a32dbd8acea3a57f175d31de0cd154a33b6
-X-GitHub-Login: transgirllucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227598
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yarsi/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/tools/misc/yarsi/default.nix
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/tools/misc/yarsi/default.nix b/pkgs/tools/misc/yarsi/default.nix
-new file mode 100644
-index 000000000000..6076d2e26a0f
---- /dev/null
-+++ b/pkgs/tools/misc/yarsi/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, rustPlatform, fetchCrate }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "yarsi";
-+  version = "0.1.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
-+  };
-+
-+  cargoSha256 = "sha256-yr43w53SrdFR2LhYwt6lh4mdNV98vc8XEAFn2JUsfn8=";
-+
-+
-+  meta = with lib; {
-+    description = "Yet another rust system info fetch. ";
-+    homepage = "https://github.com/bytehunt/yarsi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mrtuxa ];
-+  };
-+}
-\ No newline at end of file
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+```
+nix-build '<nixpkgs>' -A vim --check --keep-failed
+```
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A vim)
+```
+### Additional context
+
+It seems for me locally it creates a `vimdiff` symlink to the `vim` executable, where in the nix cache that only exists for the `vim-full` derivation
+
+This package is part of the minimal iso build closure, so it shows up in http://reproducible.nixos.org/nixos-iso-minimal-r13y/
+
+/cc @dasJ @equirosa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227598
