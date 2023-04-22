@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.arc4: 0.3.0 -> 0.4.0
-Date: Sat, 22 Apr 2023 09:53:13 +0000
-Message-ID: <227563.merged.1682157193@nixpkgs.nixlore.dev>
-In-Reply-To: <227563@nixpkgs.nixlore.dev>
-References: <227563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.16 -> 0.5.17
+Date: Sat, 22 Apr 2023 09:54:36 +0000
+Message-ID: <227558.rc1174356425@nixpkgs.nixlore.dev>
+In-Reply-To: <227558.patch.fd42fb3bdb5d@nixpkgs.nixlore.dev>
+References: <227558@nixpkgs.nixlore.dev> <227558.patch.fd42fb3bdb5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227558#discussion_r1174356425
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acc35d2cdcb32187642946dacf701f779cbdd645.
+> diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> -  version = "0.5.16";
+> +  version = "0.5.17";
+>  
+>    src = fetchzip {
+>      url = "https://crates.io/api/v1/crates/${pname}/${version}/download#${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-aVvYQ9/04juse89EzYY6f9HEwRHjZxbDnuJpX6jzlbc=";
+> +    sha256 = "sha256-kU8Wq0BRE/Tajmi/PV6dja9HJy0lbZwzGuMIXDnFUw0=";
+>    };
+
+Or use `fetchCrate`?
