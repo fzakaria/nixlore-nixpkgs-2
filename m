@@ -1,32 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openimageio_1: add CVE-2023-22845, CVE-2023-24472 & CVE-2023-24473 to knownVulnerabilities
-Date: Sat, 22 Apr 2023 14:59:50 +0000
-Message-ID: <227632.patch.990a9d2e71e6@nixpkgs.nixlore.dev>
-In-Reply-To: <227632@nixpkgs.nixlore.dev>
-References: <227632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Systemd stage 1 assert initrd commands are empty
+Date: Sat, 22 Apr 2023 15:05:32 +0000
+Message-ID: <227633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227632/commits/990a9d2e71e6b40f75bbee667aebbebe37a20a27
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227633
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openimageio/1.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/openimageio/1.x.nix b/pkgs/development/libraries/openimageio/1.x.nix
-index 62dd3f4cc2c9..90d8df5f5a5a 100644
---- a/pkgs/development/libraries/openimageio/1.x.nix
-+++ b/pkgs/development/libraries/openimageio/1.x.nix
-@@ -72,6 +72,9 @@ stdenv.mkDerivation rec {
-       "CVE-2022-43601"
-       "CVE-2022-43602"
-       "CVE-2022-43603"
-+      "CVE-2023-22845"
-+      "CVE-2023-24472"
-+      "CVE-2023-24473"
-     ];
-   };
- }
+#227623 reverted the initrd commands assertions because it wasn't as broadly implemented as it needed to be. This PR should add any necessary `mkIf`s, warnings, and assertions to correct that. We need to go over things with a fine tooth comb to make sure this is complete.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227633
+base-commit: ac1dd9de6ce5e3040c49101f21f204744905f418
