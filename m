@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use more lib.optionalString
-Date: Fri, 21 Apr 2023 15:27:16 +0000
-Message-ID: <222080.rc1173908575@nixpkgs.nixlore.dev>
-In-Reply-To: <222080.rc1173821662@nixpkgs.nixlore.dev>
-References: <222080@nixpkgs.nixlore.dev> <222080.rc1173821662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authenticator: fix aarch64 build
+Date: Sat, 22 Apr 2023 01:14:51 +0000
+Message-ID: <222432.c1518455301@nixpkgs.nixlore.dev>
+In-Reply-To: <222432@nixpkgs.nixlore.dev>
+References: <222432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222080#discussion_r1173908575
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222432#issuecomment-1518455301
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -318,15 +318,15 @@ let
-> [...]
->            + optionalString vhost.default "default_server "
->            + optionalString vhost.reuseport "reuseport "
->            + optionalString (extraParameters != []) (concatStringsSep " " (
->              let inCompatibleParameters = [ "ssl" "proxy_protocol" "http2" ];
->                  isCompatibleParameter = param: !(any (p: p == param) inCompatibleParameters);
->              in filter isCompatibleParameter extraParameters))
-> -          + ";" else "")
-> +          + ";")
-
-Already applied in e25dc4a95ed69f37ce443b8fcad00fb9337e6eed
+Fixed by #https://github.com/NixOS/nixpkgs/pull/227486
