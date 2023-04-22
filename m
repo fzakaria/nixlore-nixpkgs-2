@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyasn1-modules: 0.2.8 -> 0.3.0, python310Packages.pyasn1: 0.4.8 -> 0.5.0
-Date: Sat, 22 Apr 2023 15:55:37 +0000
-Message-ID: <227630.c1518691501@nixpkgs.nixlore.dev>
-In-Reply-To: <227630@nixpkgs.nixlore.dev>
-References: <227630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atari patches
+Date: Sat, 22 Apr 2023 15:57:13 +0000
+Message-ID: <227610.merged.1682179033@nixpkgs.nixlore.dev>
+In-Reply-To: <227610@nixpkgs.nixlore.dev>
+References: <227610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227630#issuecomment-1518691501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227610
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as ada2485ff397bc4adcae778bdfa0b242e8dcc4d4.
