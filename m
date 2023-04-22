@@ -1,55 +1,32 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openimageio: 2.4.6.1 -> 2.4.10.0
-Date: Sat, 22 Apr 2023 14:59:49 +0000
-Message-ID: <227632.patch.f50df512b6a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openimageio_1: add CVE-2023-22845, CVE-2023-24472 & CVE-2023-24473 to knownVulnerabilities
+Date: Sat, 22 Apr 2023 14:59:50 +0000
+Message-ID: <227632.patch.990a9d2e71e6@nixpkgs.nixlore.dev>
 In-Reply-To: <227632@nixpkgs.nixlore.dev>
 References: <227632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227632/commits/f50df512b6a454af1131c3b9dbeef3b5280debc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227632/commits/990a9d2e71e6b40f75bbee667aebbebe37a20a27
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openimageio/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/openimageio/1.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/openimageio/default.nix b/pkgs/development/libraries/openimageio/default.nix
-index 88d99a0fae76..9f589bfe1a72 100644
---- a/pkgs/development/libraries/openimageio/default.nix
-+++ b/pkgs/development/libraries/openimageio/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , boost
- , cmake
- , giflib
-@@ -17,23 +16,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openimageio";
--  version = "2.4.6.1";
-+  version = "2.4.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenImageIO";
-     repo = "oiio";
-     rev = "v${version}";
--    sha256 = "sha256-oBICukkborxXFHXyM2rIn5qSbCWECjwDQI9MUg13IRU=";
-+    sha256 = "sha256-EQ9/G41AZJJ+KMIwDRZDf5V0VOx5fewmebeHlPWSPCQ=";
+diff --git a/pkgs/development/libraries/openimageio/1.x.nix b/pkgs/development/libraries/openimageio/1.x.nix
+index 62dd3f4cc2c9..90d8df5f5a5a 100644
+--- a/pkgs/development/libraries/openimageio/1.x.nix
++++ b/pkgs/development/libraries/openimageio/1.x.nix
+@@ -72,6 +72,9 @@ stdenv.mkDerivation rec {
+       "CVE-2022-43601"
+       "CVE-2022-43602"
+       "CVE-2022-43603"
++      "CVE-2023-22845"
++      "CVE-2023-24472"
++      "CVE-2023-24473"
+     ];
    };
- 
--  patches = [
--    (fetchpatch {
--      name = "arm-fix-signed-unsigned-simd-mismatch.patch";
--      url = "https://github.com/OpenImageIO/oiio/commit/726c51181a2888b0bd1edbef5ac8451e9cc3f893.patch";
--      hash = "sha256-G4vexf0OHZ/sbcRob5X92tajkmAv72ok8rcVQtIE9XE=";
--    })
--  ];
--
-   outputs = [ "bin" "out" "dev" "doc" ];
- 
-   nativeBuildInputs = [
+ }
