@@ -1,40 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcsh: 6.24.07 -> 6.24.10
-Date: Sat, 22 Apr 2023 11:17:25 +0000
-Message-ID: <227590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcsh: 6.24.07 -> 6.24.10
+Date: Sat, 22 Apr 2023 11:17:26 +0000
+Message-ID: <227590.patch.5878cedc0132@nixpkgs.nixlore.dev>
+In-Reply-To: <227590@nixpkgs.nixlore.dev>
+References: <227590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227590/commits/5878cedc0132bd1d520d35de090dca04143e3f30
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Triggered by https://github.com/NixOS/nixpkgs/pull/227272
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Gabriel Arazas <foodogsquared@foodogsquared.one>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227590
-base-commit: c4fcf9a2cc4abde8a2525691962b2df6e7327bd3
+ pkgs/shells/tcsh/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
+index 72c97a46e3c2..4fa358fbb7c3 100644
+--- a/pkgs/shells/tcsh/default.nix
++++ b/pkgs/shells/tcsh/default.nix
+@@ -6,13 +6,13 @@
+ , buildPackages
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tcsh";
+-  version = "6.24.07";
++  version = "6.24.10";
+ 
+   src = fetchurl {
+-    url = "mirror://tcsh/${pname}-${version}.tar.gz";
+-    hash = "sha256-dOTpgFy9lBPtNLT/odcvyNDvgaW3lHaFQJFBbOkzaZU=";
++    url = "mirror://tcsh/tcsh-${finalAttrs.version}.tar.gz";
++    hash = "sha256-E0dcD763QTnTPteTvwD/u7KsLcn7HURGekEHYKujZmQ=";
+   };
+ 
+   strictDeps = true;
+@@ -26,7 +26,9 @@ stdenv.mkDerivation rec {
+     ncurses
+   ];
+ 
+-  meta = with lib; {
++  passthru.shellPath = "/bin/tcsh";
++
++  meta = {
+     homepage = "https://www.tcsh.org/";
+     description = "An enhanced version of the Berkeley UNIX C shell (csh)";
+     longDescription = ''
+@@ -41,10 +43,8 @@ stdenv.mkDerivation rec {
+       - history mechanism
+       - job control
+     '';
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
+-
+-  passthru.shellPath = "/bin/tcsh";
+-}
++})
