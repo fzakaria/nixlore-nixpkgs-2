@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: set LLVM
-Date: Sat, 22 Apr 2023 20:28:58 +0000
-Message-ID: <227424.rc1174459806@nixpkgs.nixlore.dev>
-In-Reply-To: <227424.patch.57bc5c6e1837@nixpkgs.nixlore.dev>
-References: <227424@nixpkgs.nixlore.dev> <227424.patch.57bc5c6e1837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: remove Guile bindings, guile-gnutls: init at 3.7.11
+Date: Sat, 22 Apr 2023 20:36:19 +0000
+Message-ID: <227463.rc1174460564@nixpkgs.nixlore.dev>
+In-Reply-To: <227463.patch.14b362eb2272@nixpkgs.nixlore.dev>
+References: <227463@nixpkgs.nixlore.dev> <227463.patch.14b362eb2272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227424#discussion_r1174459806
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227463#discussion_r1174460564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2621,4 +2621,6 @@ self: super: {
->    # compatability with other gi- packages.
->    # Take another look when gi-webkit2 updates as it may have become compatible with libsoup-3
->    gi-soup = assert versions.major self.gi-webkit2.version == "4"; self.gi-soup_2_4_28;
+> diff --git a/pkgs/development/guile-modules/guile-gnutls/default.nix b/pkgs/development/guile-modules/guile-gnutls/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
 > +
-> +  llvm-ffi = super.llvm-ffi.override {LLVM = pkgs.llvmPackages_13.libllvm;};
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/gnutls/guile/";
+> +    description = "Guile bindings for GnuTLS library";
+> +    license = licenses.lgpl21Plus;
+> +    maintainers = with maintainers; [ foo-dogsquared ];
+> +    platforms = platforms.gnu ++ platforms.linux;
 
-Does it more sense to use the default LLVM (i.e. `self.llvmPackages.libllvm`) used for the compiler (maybe just to reduce closure size in some cases)? Seems like llvm-ffi supports multiple versions.
+Do you mean everything that is gnu *and* linux? Right now this means everything under gnu and linux, so even linux that are none gnu.
