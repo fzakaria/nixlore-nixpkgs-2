@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] terraform-providers.buildkite: 0.15.0 -> 0.16.0
-Date: Sat, 22 Apr 2023 03:21:20 +0000
-Message-ID: <227542.patch.9b821dce818a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] terraform-providers.digitalocean: 2.27.1 -> 2.28.0
+Date: Sat, 22 Apr 2023 03:21:21 +0000
+Message-ID: <227542.patch.81d178f1adba@nixpkgs.nixlore.dev>
 In-Reply-To: <227542@nixpkgs.nixlore.dev>
 References: <227542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/9b821dce818abb15632cc910ba9aec03db41599b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/81d178f1adba0d6c4eff914451c7bf08f4c54418
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a2dcc1f14efd..7295fb96a79c 100644
+index 7295fb96a79c..6616c4373eeb 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -182,13 +182,13 @@
-     "vendorHash": "sha256-dm+2SseBeS49/QoepRwJ1VFwPCtU+6VymvyEH/sLkvI="
+@@ -300,11 +300,11 @@
+     "vendorHash": "sha256-BpXhKjfxyCLdGRHn1GexW0MoLj4/C6Bn7scZ76JARxQ="
    },
-   "buildkite": {
--    "hash": "sha256-gITbMnNrqkef+giXXm9RVSLZJdWpKkqPT0rifF+0l1U=",
-+    "hash": "sha256-/LTUDnE5XB8Gwbs+CroJW+3pM7opNSVQFWvRQWQjFqc=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v0.15.0",
-+    "rev": "v0.16.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-X79ZrkKWhbyozSr3fhMmIRKZnB5dY/T1oQ7haaXuhEI="
-+    "vendorHash": "sha256-ZXjmR1maiiLeWipXGOAGfLEuot9TsrzAX4EPRNQ5Gbo="
+   "digitalocean": {
+-    "hash": "sha256-fnABnzEMDJBzUl6/K1rgWdW4oCqrKZ+3RSXVvT1sHVk=",
++    "hash": "sha256-n3aem1oP5Pzd5J4Xot7HtixNhdXqKBeGRp8k79bEfr4=",
+     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
+     "owner": "digitalocean",
+     "repo": "terraform-provider-digitalocean",
+-    "rev": "v2.27.1",
++    "rev": "v2.28.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },
-   "checkly": {
-     "hash": "sha256-tdimESlkfRO/kdA6JOX72vQNXFLJZ9VKwPRxsJo5WFI=",
