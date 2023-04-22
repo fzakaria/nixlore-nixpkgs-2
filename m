@@ -1,15 +1,15 @@
-From: "theduke" <theduke@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 22.8.5.29 -> 23.3.1.2823
-Date: Sat, 22 Apr 2023 11:21:57 +0000
-Message-ID: <227520.c1518609306@nixpkgs.nixlore.dev>
-In-Reply-To: <227520@nixpkgs.nixlore.dev>
-References: <227520@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_webkitgtk:_2.40.0_=E2=86=92_2.40.1?=
+Date: Sat, 22 Apr 2023 11:24:37 +0000
+Message-ID: <227488.c1518610128@nixpkgs.nixlore.dev>
+In-Reply-To: <227488@nixpkgs.nixlore.dev>
+References: <227488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227520#issuecomment-1518609306
-X-GitHub-Login: theduke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227488#issuecomment-1518610128
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if the two passthru test failures are something to be concerned about?
+- Opened #227592 for 22.11
