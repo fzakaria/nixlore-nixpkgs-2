@@ -1,15 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.gio & haskellPackages.gtk Fixes
-Date: Sat, 22 Apr 2023 21:54:33 +0000
-Message-ID: <227690.c1518832315@nixpkgs.nixlore.dev>
-In-Reply-To: <227690@nixpkgs.nixlore.dev>
-References: <227690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: fix completion cmd
+Date: Sat, 22 Apr 2023 21:56:18 +0000
+Message-ID: <227689.r1396790965@nixpkgs.nixlore.dev>
+In-Reply-To: <227689@nixpkgs.nixlore.dev>
+References: <227689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690#issuecomment-1518832315
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227689#pullrequestreview-1396790965
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hold on, building `.#haskell.packages.ghc94.gtk` still fails... let me see if I can piggyback this in.
+Approved.
+
+Thanks, I should have paid more attention.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
