@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authenticator: fix aarch64 build
-Date: Sat, 22 Apr 2023 03:21:23 +0000
-Message-ID: <222432.closed.1682133683@nixpkgs.nixlore.dev>
-In-Reply-To: <222432@nixpkgs.nixlore.dev>
-References: <222432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgx: 0.6.1 -> 0.7.4, keep 0.6.1, add 0.7.1
+Date: Sat, 22 Apr 2023 10:27:28 +0000
+Message-ID: <222173.c1518591784@nixpkgs.nixlore.dev>
+In-Reply-To: <222173@nixpkgs.nixlore.dev>
+References: <222173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222432
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222173#issuecomment-1518591784
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upstream renamed cargo-pgx to cargo-pgrx. https://crates.io/crates/cargo-pgrx
