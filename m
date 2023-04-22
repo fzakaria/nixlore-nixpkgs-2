@@ -1,39 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "0xMRTT" <0xMRTT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: take gnChromium from buildPackages
-Date: Sat, 22 Apr 2023 23:48:13 +0000
-Message-ID: <227708.patch.58c67d2bdb91@nixpkgs.nixlore.dev>
-In-Reply-To: <227708@nixpkgs.nixlore.dev>
-References: <227708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boatswain: init at 0.3.0
+Date: Sat, 22 Apr 2023 23:56:15 +0000
+Message-ID: <227709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227708/commits/58c67d2bdb911fb62f8efa142ef0b2a670a54c5c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709
+X-GitHub-Login: 0xMRTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-${gnChromium}/bin/gn needs to be compiled for the buildPlatform
-since it is run at build time.
----
- pkgs/applications/networking/browsers/chromium/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 77f4def41f33..3b4826930ec0 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,4 +1,5 @@
- { newScope, config, stdenv, fetchurl, makeWrapper
-+, buildPackages
- , llvmPackages_16
- , ed, gnugrep, coreutils, xdg-utils
- , glib, gtk3, gtk4, gnome, gsettings-desktop-schemas, gn, fetchgit
-@@ -47,7 +48,7 @@ let
-       inherit channel chromiumVersionAtLeast versionRange;
-       inherit proprietaryCodecs
-               cupsSupport pulseSupport ungoogled;
--      gnChromium = gn.overrideAttrs (oldAttrs: {
-+      gnChromium = buildPackages.gn.overrideAttrs (oldAttrs: {
-         inherit (upstream-info.deps.gn) version;
-         src = fetchgit {
-           inherit (upstream-info.deps.gn) url rev sha256;
+Control Elgato Stream Deck devices.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227709
+base-commit: 7dce69012dd912beaa37b59a8cec3941e66a5499
