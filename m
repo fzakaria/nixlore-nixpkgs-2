@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] terraform-providers.dnsimple: 1.0.0 -> 1.1.0
-Date: Sat, 22 Apr 2023 03:21:23 +0000
-Message-ID: <227542.patch.cf31f67f752a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] terraform-providers.jetstream: 0.0.34 -> 0.0.35
+Date: Sat, 22 Apr 2023 03:21:24 +0000
+Message-ID: <227542.patch.b9378aed1538@nixpkgs.nixlore.dev>
 In-Reply-To: <227542@nixpkgs.nixlore.dev>
 References: <227542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/cf31f67f752a70fd322abd9a7c84d9cb19bc963e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/b9378aed15380458520796b5126d85f98c4237f7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 095a7d7a207d..b5c7063d4086 100644
+index b5c7063d4086..6b131ed252f0 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -327,13 +327,13 @@
-     "vendorHash": "sha256-wx8BXlobu86Nk9D8o5loKhbO14ANI+shFQ2i7jswKgE="
+@@ -593,13 +593,13 @@
+     "vendorHash": null
    },
-   "dnsimple": {
--    "hash": "sha256-d3kbHf17dBnQC5FOCcqGeZ/6+qV1pxvEJ9IZwXoodFc=",
-+    "hash": "sha256-I5TUhq8OZqcLQs/jr8LB22Uc9s5M/WH9LRzV8EsgRnc=",
-     "homepage": "https://registry.terraform.io/providers/dnsimple/dnsimple",
-     "owner": "dnsimple",
-     "repo": "terraform-provider-dnsimple",
--    "rev": "v1.0.0",
-+    "rev": "v1.1.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-LXRNq5nxoZ6xZdKioT6cjyLaYChRAN28PzKsJ5BRako="
-+    "vendorHash": "sha256-2FZWc+i4mSLDo143CULLmsVhjs2otN8bSqcfZROZPTM="
+   "jetstream": {
+-    "hash": "sha256-XFJo01AK5UCraIzi/KkOoVbZznJwaA8BrRAIomK3U7Q=",
++    "hash": "sha256-CFjgF02JZJ072mAMvRnObaq3t+SPeT2uXqkRvlRrG5c=",
+     "homepage": "https://registry.terraform.io/providers/nats-io/jetstream",
+     "owner": "nats-io",
+     "repo": "terraform-provider-jetstream",
+-    "rev": "v0.0.34",
++    "rev": "v0.0.35",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-vSIeSEzyJQzh9Aid/FWsF4xDYXMOhbsaLQ31mtfH7/Y="
++    "vendorHash": "sha256-OMDMpL9ox6tI9tkoSU0oVuFzRObmUGgGQy6RtsNbyIg="
    },
-   "docker": {
-     "hash": "sha256-UyHOI8C0eDV5YllAi9clHp/CEldHjIp3FHHMPy1rK58=",
+   "kafka": {
+     "hash": "sha256-IG0xgMs0j2jRJBa52Wsx7/r4s9DRnw5b+AfYpZAewxI=",
