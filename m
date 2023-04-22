@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages: update tiers
-Date: Sat, 22 Apr 2023 19:13:47 +0000
-Message-ID: <227489.merged.1682190827@nixpkgs.nixlore.dev>
-In-Reply-To: <227489@nixpkgs.nixlore.dev>
-References: <227489@nixpkgs.nixlore.dev>
+Subject: Re: munin should not pull in Ruby, Python and Java unconditionally
+Date: Sat, 22 Apr 2023 19:19:13 +0000
+Message-ID: <227366.c1518737899@nixpkgs.nixlore.dev>
+In-Reply-To: <227366@nixpkgs.nixlore.dev>
+References: <227366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227366#issuecomment-1518737899
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d895ea03631464db704bc973f27537c91b268aa3.
+> Maybe the ./nixos/tests/munin.nix catches that?
+
+This test is btw also broken: it yields an empty result. 
+
+(@domenkozar, @edolstra: You are listed as maintainers on the `tests/munin.nix`. Are you ok when I include the test in my "munin cleanup"-spree? Do you want to remain as maintainer of this test?)
