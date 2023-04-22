@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: update darwin deps hash
-Date: Sat, 22 Apr 2023 22:13:21 +0000
-Message-ID: <227497.c1518873508@nixpkgs.nixlore.dev>
-In-Reply-To: <227497@nixpkgs.nixlore.dev>
-References: <227497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-d2: init at unstable-2023-03-30
+Date: Sat, 22 Apr 2023 23:04:32 +0000
+Message-ID: <227324.r1396801939@nixpkgs.nixlore.dev>
+In-Reply-To: <227324@nixpkgs.nixlore.dev>
+References: <227324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227497#issuecomment-1518873508
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227324#pullrequestreview-1396801939
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash is `sha256-lllqCkqyBUwy1xIpqzp2FPoAs5xJtSATfYoD9QBZvzs=` on my aarch64-darwin machine, but ofborg reported `sha256-US7uunEBDo2NKI9UHvgThbQ7rA05HjQlUthw0gIINaI=`...
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
