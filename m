@@ -1,59 +1,40 @@
-From: "mrtuxa" <mrtuxa@leipzig.freifunk.net>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yarsi: init at 0.1.0
-Date: Sat, 22 Apr 2023 13:57:33 +0000
-Message-ID: <227619.patch.cbf6ac668208@nixpkgs.nixlore.dev>
-In-Reply-To: <227619@nixpkgs.nixlore.dev>
-References: <227619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.text-time: remove broken attribute
+Date: Sat, 22 Apr 2023 14:02:06 +0000
+Message-ID: <227620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227619/commits/cbf6ac668208c9d40ba13d829e688ee076caa1be
-X-GitHub-Login: transgirllucy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227620
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yarsi/default.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/tools/misc/yarsi/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/yarsi/default.nix b/pkgs/tools/misc/yarsi/default.nix
-new file mode 100644
-index 000000000000..6076d2e26a0f
---- /dev/null
-+++ b/pkgs/tools/misc/yarsi/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, rustPlatform, fetchCrate }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "yarsi";
-+  version = "0.1.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-jyiKB2VdCRUzLjD8XaFQOIkgI6gE8uM0ztx4vqd6SrM=";
-+  };
-+
-+  cargoSha256 = "sha256-yr43w53SrdFR2LhYwt6lh4mdNV98vc8XEAFn2JUsfn8=";
-+
-+
-+  meta = with lib; {
-+    description = "Yet another rust system info fetch. ";
-+    homepage = "https://github.com/bytehunt/yarsi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mrtuxa ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 909612e042c1..0f8aaa139da8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40060,4 +40060,6 @@ with pkgs;
-   zf = callPackage ../tools/misc/zf { };
- 
-   isolate = callPackage ../tools/security/isolate { };
-+  
-+  yarsi = callPackage ../tools/misc/yarsi { };
- }
+The latest text-time version builds with: `(import ./. {}).haskell.packages.ghc961.ghcWithPackages (p: [ p.text-time ])`
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227620
+base-commit: 86bb552bfbc90e544072b22d27486cc3bf258d01
