@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activemq: 5.17.3 -> 5.18.1
-Date: Sat, 22 Apr 2023 07:35:40 +0000
-Message-ID: <226472.merged.1682148940@nixpkgs.nixlore.dev>
-In-Reply-To: <226472@nixpkgs.nixlore.dev>
-References: <226472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Systemd stage 1: Unhide docs and round out assertions about unsupported features.
+Date: Sat, 22 Apr 2023 08:02:23 +0000
+Message-ID: <226237.merged.1682150543@nixpkgs.nixlore.dev>
+In-Reply-To: <226237@nixpkgs.nixlore.dev>
+References: <226237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226237
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f362b87edfca438b3d2e03e68e66a9d09d30bb29.
+Merged into master as 7ad24e96ea93fb9329961ce3885a8f0be1ac24ee.
