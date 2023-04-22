@@ -1,39 +1,38 @@
-From: "Jeffrey Lau" <jeffrey.lau@ribose.com>
+From: "betalars" <betalars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnp: 0.16.2 -> 0.16.3
-Date: Sat, 22 Apr 2023 12:24:55 +0000
-Message-ID: <227606.patch.ec51d80a156d@nixpkgs.nixlore.dev>
-In-Reply-To: <227606@nixpkgs.nixlore.dev>
-References: <227606@nixpkgs.nixlore.dev>
+Subject: Please patch numpy versioning issue in blender
+Date: Sat, 22 Apr 2023 12:25:02 +0000
+Message-ID: <227607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227606/commits/ec51d80a156de0ba5da41a8385da35f9fb719001
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227607
+X-GitHub-Login: betalars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 398334d76a3aac744a847a2982fe60684d4d3404)
----
- pkgs/tools/security/rnp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+[See bug report in the gltf importer]( https://github.com/KhronosGroup/glTF-Blender-IO/issues/1844)
 
-diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
-index 7d96c4f60e26..32006a9bc4f6 100644
---- a/pkgs/tools/security/rnp/default.nix
-+++ b/pkgs/tools/security/rnp/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rnp";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "rnpgp";
-     repo = "rnp";
-     rev = "v${version}";
--    sha256 = "sha256-KHItrpuKXaLGF1mcpju/RJFnm2yPZyYq4eIoRGqf5Y8=";
-+    sha256 = "sha256-kM3gBc5rbLJU7UXvWz4a9c+Ahi/d0z8R9S5t0B9Fts0=";
-   };
- 
-   buildInputs = [ zlib bzip2 json_c botan2 ];
+### Steps To Reproduce
+1. open blender
+2. try to import a gltf model
+3. you get a huge error, but no model
+
+### Additional context
+[This is already patched in arch](https://bugs.archlinux.org/task/77376) and will be fixed with blender 3.5. But as that is probably still a few months away, I would actually quite like to continue using blender on nix until then.
+
+### Notify maintainers
+@goibhniu @veprbl
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.24, NixOS, 23.05 (Stoat), 23.05pre475225.645bc49f34f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(betalars): `"nixos, nixpkgs"`
+ - nixpkgs: `/home/betalars/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227607
