@@ -1,37 +1,65 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vkd3d and vkd3d-proton: init
-Date: Sat, 22 Apr 2023 05:06:50 +0000
-Message-ID: <227546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vkd3d: init at 1.7
+Date: Sat, 22 Apr 2023 05:06:51 +0000
+Message-ID: <227546.patch.7d7d95d871f3@nixpkgs.nixlore.dev>
+In-Reply-To: <227546@nixpkgs.nixlore.dev>
+References: <227546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227546/commits/7d7d95d871f35d3d8e54ce705d9ae665227daa9e
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227546
-base-commit: 418f71e9e222788b4d0e1fd0a3415796b7c65155
+ pkgs/development/libraries/vkd3d/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/vkd3d/default.nix
+
+diff --git a/pkgs/development/libraries/vkd3d/default.nix b/pkgs/development/libraries/vkd3d/default.nix
+new file mode 100644
+index 000000000000..f06efd6c1cb7
+--- /dev/null
++++ b/pkgs/development/libraries/vkd3d/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, wine, flex, bison
++, vulkan-headers, spirv-headers, vulkan-loader }:
++
++stdenv.mkDerivation rec {
++  pname = "vkd3d";
++  version = "1.7";
++
++  nativeBuildInputs = [ autoreconfHook pkg-config wine flex bison ];
++  buildInputs = [ vulkan-loader vulkan-headers spirv-headers ];
++
++  src = fetchFromGitLab {
++    domain = "gitlab.winehq.org";
++    owner = "wine";
++    repo = pname;
++    rev = "${pname}-${version}";
++    sha256 = "sha256-s5YNA+CjWoYk1tkBYYGfOsI2eXtXPtd1oHVeFFJIWn8=";
++  };
++
++  meta = with lib; {
++    homepage = "https://gitlab.winehq.org/wine/vkd3d";
++    description = "A 3D graphics library with an API very similar, but not identical, to Direct3D 12";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ expipiplus1 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab2a07cf481e..b001e9f93f7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24154,6 +24154,8 @@ with pkgs;
+     hdf5 = hdf5.override { usev110Api = true; };
+   };
+ 
++  vkd3d = callPackage ../development/libraries/vkd3d {};
++
+   vkdisplayinfo = callPackage ../tools/graphics/vkdisplayinfo { };
+ 
+   vkdt = callPackage ../applications/graphics/vkdt { };
