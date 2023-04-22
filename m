@@ -1,40 +1,103 @@
-From: "0xMRTT" <0xMRTT@users.noreply.github.com>
+From: "0xMRTT" <0xMRTT@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boatswain: init at 0.3.0
-Date: Sat, 22 Apr 2023 23:56:15 +0000
-Message-ID: <227709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boatswain: init at 0.3.0
+Date: Sat, 22 Apr 2023 23:56:16 +0000
+Message-ID: <227709.patch.287aeb99dc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <227709@nixpkgs.nixlore.dev>
+References: <227709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709/commits/287aeb99dc2c280bfea56f9410ed21827781443c
 X-GitHub-Login: 0xMRTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Control Elgato Stream Deck devices.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227709
-base-commit: 7dce69012dd912beaa37b59a8cec3941e66a5499
+ pkgs/applications/misc/boatswain/default.nix | 64 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/misc/boatswain/default.nix
+
+diff --git a/pkgs/applications/misc/boatswain/default.nix b/pkgs/applications/misc/boatswain/default.nix
+new file mode 100644
+index 000000000000..5f77d19b7a23
+--- /dev/null
++++ b/pkgs/applications/misc/boatswain/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, gtk4
++, libgee
++, libadwaita
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++, libpeas
++, libportal-gtk4
++, gusb
++, hidapi
++, json-glib
++, libsecret
++, libsoup_3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "boatswain";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "boatswain";
++    rev = version;
++    hash = "sha256-Q16ooTaCgwbwEqa0iRzAoaS5OHCSi6dXaiVgC3uc/zc=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    libgee
++    libpeas
++    libportal-gtk4
++    gusb
++    hidapi
++    json-glib
++    libsecret
++    libsoup_3
++  ];
++
++  meta = with lib; {
++    description = "Control Elgato Stream Deck devices.";
++    homepage = "https://gitlab.gnome.org/World/boatswain";
++    mainProgram = "boatswain";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ _0xMRTT ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75faa47cf8e6..84fea5461ec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38258,6 +38258,8 @@ with pkgs;
+ 
+   avell-unofficial-control-center = python3Packages.callPackage ../applications/misc/avell-unofficial-control-center { };
+ 
++  boatswain = callPackage ../applications/misc/boatswain { };
++
+   beep = callPackage ../misc/beep { };
+ 
+   bees = callPackage ../tools/filesystems/bees { };
