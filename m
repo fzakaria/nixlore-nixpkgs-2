@@ -1,48 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "thistechguy" <thistechguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.12.4 -> 1.12.5
-Date: Sat, 22 Apr 2023 21:41:33 +0000
-Message-ID: <227692.patch.38de6e1059d7@nixpkgs.nixlore.dev>
-In-Reply-To: <227692@nixpkgs.nixlore.dev>
-References: <227692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Vivaldi_5.4.2753.47_=E2=86=92_6.0.2979.15-1?=
+Date: Sat, 22 Apr 2023 21:46:53 +0000
+Message-ID: <227693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227692/commits/38de6e1059d7fe4c5cd109dfd75fe73059901fe5
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227693
+X-GitHub-Login: thistechguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+- Package name: Vivaldi
+- Latest released version: 6.0.2979.15-1
 
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index 2d3c86f369e2..5b9b4a3ee432 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.12.4";
-+  version = "1.12.5";
- 
-   src =
-     let
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-rUaEbLcCpgI79jAqRLIRVvne/Fpw/+d4N7VZf1e2x1w=";
--        aarch64-linux = "sha256-Qvw5LzuUWxLuYGro47jezmNB7JFyd2l9PQ8HISm/tUo=";
--        i686-linux = "sha256-XHGC4yCm+fs8V12yjCsunB0vC8zwRuRGJMJslgZ5HFY=";
--        x86_64-darwin = "sha256-N8mTiDI0VyfVm/mFUgSVPyMR5RgVeTlrVDPUXYEd6o4=";
--        aarch64-darwin = "sha256-vkotMh/PH109YxW3plTayR8LMMgUdsWhjUaKATdnOXg=";
-+        x86_64-linux = "sha256-L6sdDh+xEHm2JDo/lR668LtavHJuKE7qHukW2mhgAQ0=";
-+        aarch64-linux = "sha256-YUlhdZHJuCcK5EgGjyUSB/P5u+9Ye71L+S8y3kocnb8=";
-+        i686-linux = "sha256-JqYKzJRPacOYXAMwcfjSKk9NhS9sywn5Aqk+Z7wJUt8=";
-+        x86_64-darwin = "sha256-asQInbCHj9FVqVBoqGzamLsl9izw/cerq56Farpiipk=";
-+        aarch64-darwin = "sha256-TfbHj/6QP/NBbfn/1+Y4N36k4rrrcGzvmMc1WivlM/g=";
-       };
-     in
-     fetchzip {
+- Current version on the unstable channel: 5.7.2921.63
+- Current version on the stable/release channel: 5.4.2753.47
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Doesn't appear to have been added to unstable channel.
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227693
