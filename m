@@ -1,31 +1,40 @@
-From: "thielema" <git@henning-thielemann.de>
+From: "ernestre" <ernestre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update configuration-common.nix
-Date: Sat, 22 Apr 2023 19:13:02 +0000
-Message-ID: <227671.patch.4f807b798ee9@nixpkgs.nixlore.dev>
-In-Reply-To: <227671@nixpkgs.nixlore.dev>
-References: <227671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helm-unittest: init at 0.3.2
+Date: Sat, 22 Apr 2023 19:15:22 +0000
+Message-ID: <227672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227671/commits/4f807b798ee98944669c3487c658f33cebe68728
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227672
+X-GitHub-Login: ernestre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jailbreak comfort-fftw for fixed tests
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 04bfc94ef82f..a498e2b3a1f2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -217,6 +217,7 @@ self: super: {
- 
-   # There are numerical tests on random data, that may fail occasionally
-   lapack = dontCheck super.lapack;
-+  comfort-fftw = dontCheck super.comfort-fftw;
- 
-   # fix tests failure for base≥4.15 (https://github.com/kim/leveldb-haskell/pull/41)
-   leveldb-haskell = appendPatch (fetchpatch {
+Add helm-unittest helm plugin
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227672
+base-commit: 423204a9821710b7f85af25aefea83aaef1ed0f3
