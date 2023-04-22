@@ -1,45 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-taggit: Fix django 4.2 support
-Date: Sat, 22 Apr 2023 17:32:08 +0000
-Message-ID: <227655.patch.459b4494c868@nixpkgs.nixlore.dev>
-In-Reply-To: <227655@nixpkgs.nixlore.dev>
-References: <227655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tts: 0.13.2 -> 0.13.3
+Date: Sat, 22 Apr 2023 17:41:28 +0000
+Message-ID: <227656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227655/commits/459b4494c86812e7d23b406d36449141c55e6659
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227656
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/django-taggit/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/django-taggit/default.nix b/pkgs/development/python-modules/django-taggit/default.nix
-index a5e93201bf37..4260f76e03c5 100644
---- a/pkgs/development/python-modules/django-taggit/default.nix
-+++ b/pkgs/development/python-modules/django-taggit/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, fetchpatch
- , django
- , djangorestframework
- , python
-@@ -19,6 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-yPLk6uOHk5CJs9ddHYZJ4AiICXDAaM6dDoL4f9XilQg=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Django 4.2 support; https://github.com/jazzband/django-taggit/pull/850
-+      url = "https://github.com/jazzband/django-taggit/commit/5f19cfbaa14e8d6d4d1679529eb168a87ca97908.patch";
-+      hash = "sha256-KcsiACLy3+1JoFquu//Kz+iAySZQAVIuBEKzNZaaR9s=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     django
-   ];
+Diff: https://github.com/coqui-ai/TTS/compare/refs/tags/v0.13.2...v0.13.3
+
+Changelog: https://github.com/coqui-ai/TTS/releases/tag/v0.13.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227656
+base-commit: 013bd5a87d933ab6642f89f022612fb2f2183143
