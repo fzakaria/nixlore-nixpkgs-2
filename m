@@ -1,37 +1,43 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wifi network connection is not started automatically by NetworkManager using linux kernels higher than version >6.1
-Date: Sat, 22 Apr 2023 11:18:53 +0000
-Message-ID: <227591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[22.11]_webkitgtk:_2.38.5_=E2=86=92_2.38.6?=
+Date: Sat, 22 Apr 2023 11:21:10 +0000
+Message-ID: <227592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227591
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227592
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi NixOS Team,
+nixos-unstable will ship webkitgtk 2.40.1
 
-A few days ago I completely reinstalled my system and the kernel is in the stable zone, but I notice a difference compared to 6.1. 
+###### Description of changes
 
-On the 6.1 kernel, Network Manager is correctly initialized for wifi connections, I am not asked for the password for the wifi connection every time I turn on the laptop; on 6.2 and 6.3 I see that every time the system starts it asks for my password.
+https://webkitgtk.org/2023/04/20/webkitgtk2.38.6-released.html
+https://webkitgtk.org/security/WSA-2023-0003.html
 
-From what I can see, it would be a kernel issue, because adjustments were made in the wifi area 6, 6E and 7.
-But I think that the Network Manager should realize the new changes in the kernel and automatically adjust the authentication and control operations for wifi connections.
+###### Things done
 
-I think that this problem should be investigated on several kernel versions, desktop environments and new wifi modules.
-
-At the moment I use:
-Kernel: 6.2.11 #1-NixOS SMP PREEMPT_DYNAMIC Thu Apr 13 15:02:59 UTC 2023 x86_64 GNU/Linux
-OS: 23.05pre475225.645bc49f34 / 23.05 (Stoat) / system.stateVersion = "23.05";
-Wifi Controller: Network controller: MEDIATEK Corp. MT7921 802.11ax PCI Express Wireless Network Adapter (mt7921e)
-DE: KDE 5.27.4
-
-In configuration.nix i have: boot.kernelPackages = pkgs.linuxPackages_latest;
-
-In this case, until this issue is clarified, I will stay on 6.1 kernel version/lts zone.
-
-Ticket without using template.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227591
+GitHub: https://github.com/NixOS/nixpkgs/pull/227592
+base-commit: 92534f7e1bdb7b4220fc0bace0b383af0a560bff
