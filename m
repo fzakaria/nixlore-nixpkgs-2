@@ -1,39 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.myst-nb: 0.17.1 -> 0.17.2
-Date: Sat, 22 Apr 2023 11:59:10 +0000
-Message-ID: <227603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.myst-nb: 0.17.1 -> 0.17.2
+Date: Sat, 22 Apr 2023 11:59:11 +0000
+Message-ID: <227603.patch.96864488ce6d@nixpkgs.nixlore.dev>
+In-Reply-To: <227603@nixpkgs.nixlore.dev>
+References: <227603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227603/commits/96864488ce6d0d667c6c4a42f01e50d1578f4b20
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/executablebooks/MyST-NB/releases/tag/v0.17.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227603
-base-commit: 3e042b788fb27a64b0687005d805b3bf70e12ccf
+ pkgs/development/python-modules/myst-nb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/myst-nb/default.nix b/pkgs/development/python-modules/myst-nb/default.nix
+index 871c882e5572..a5694987abd5 100644
+--- a/pkgs/development/python-modules/myst-nb/default.nix
++++ b/pkgs/development/python-modules/myst-nb/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "myst-nb";
+-  version = "0.17.1";
++  version = "0.17.2";
+ 
+   format = "flit";
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-FN9yXz4Ay17+9PhjvwwnNJDIxmLf7jntins3S/JWGTM=";
++    hash = "sha256-D2E4ZRX6sHxzZGrcqX//L2n0HpDTE6JgIXxbvkGdhYs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "A Jupyter Notebook Sphinx reader built on top of the MyST markdown parser";
+-    homepage = "https://github.com/executablebooks/myst-nb";
++    homepage = "https://github.com/executablebooks/MyST-NB";
+     changelog = "https://github.com/executablebooks/MyST-NB/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ marsam ];
