@@ -1,49 +1,77 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-cts: 1.3.5.1 -> 1.3.5.2
-Date: Sat, 22 Apr 2023 16:43:12 +0000
-Message-ID: <227650.patch.42b044893ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <227650@nixpkgs.nixlore.dev>
-References: <227650@nixpkgs.nixlore.dev>
+Subject: metabase: Cannot run program "java": error=2, No such file or directory
+Date: Sat, 22 Apr 2023 16:47:35 +0000
+Message-ID: <227651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227650/commits/42b044893ee8a7a6a748b11f67daaad1623b6afc
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227651
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/VK-GL-CTS/compare/vulkan-cts-1.3.5.1...vulkan-cts-1.3.5.2
+### Describe the bug
+Starting the Metabase NixOS service fails.
 
-Changelog: https://github.com/KhronosGroup/VK-GL-CTS/releases/tag/vulkan-cts-1.3.5.2
+```
+Caused by: java.io.IOException: Cannot run program "java": error=2, No such file or directory
+        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1128)
+        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1071)
+        at java.base/java.lang.Runtime.exec(Runtime.java:592)
+        at clojure.java.shell$sh.invokeStatic(shell.clj:113)
+        at clojure.java.shell$sh.doInvoke(shell.clj:79)
+        at clojure.lang.RestFn.invoke(RestFn.java:619)
+        at metabase.db.update_h2$update_BANG_.invokeStatic(update_h2.clj:75)
+        at metabase.db.update_h2$update_BANG_.invoke(update_h2.clj:68)
+        at metabase.db.update_h2$update_if_needed.invokeStatic(update_h2.clj:98)
+        at metabase.db.update_h2$update_if_needed.invoke(update_h2.clj:90)
+        at metabase.db.data_source.DataSource.getConnection(data_source.clj:29)
+        at com.mchange.v2.c3p0.WrapperConnectionPoolDataSource.getPooledConnection(WrapperConnectionPoolDataSource.java:161)
+        at com.mchange.v2.c3p0.impl.C3P0PooledConnectionPool$1PooledConnectionResourcePoolManager.acquireResource(C3P0PooledConnectionPool.java:213)
+        at com.mchange.v2.resourcepool.BasicResourcePool.doAcquire(BasicResourcePool.java:1176)
+        at com.mchange.v2.resourcepool.BasicResourcePool.doAcquireAndDecrementPendingAcquiresWithinLockOnSuccess(BasicResourcePool.java:1163)
+        at com.mchange.v2.resourcepool.BasicResourcePool.access$700(BasicResourcePool.java:44)
+        at com.mchange.v2.resourcepool.BasicResourcePool$ScatteredAcquireTask.run(BasicResourcePool.java:1908)
+        at com.mchange.v2.async.ThreadPoolAsynchronousRunner$PoolThread.run(ThreadPoolAsynchronousRunner.java:696)
+```
+
+Full log: [metabase.log](https://github.com/NixOS/nixpkgs/files/11301828/metabase.log)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Have an h1 metabase database
+
+```nix
+	services.metabase = {
+		enable = true;
+		listen.ip = "localhost";
+	};
+```
+
+### Expected behavior
+The service starts.
+
+### Additional context
+
+This could probably be mitigated by adding `java` to the service path, but ideally the package itself would be patched to avoid replying on the PATH (maybe using a wrapper if required).
+
+Maybe related to https://github.com/NixOS/nixpkgs/pull/225033/files
+
+### Notify maintainers
+
+@schneefux @thoughtpolice @mmahut 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.11, NixOS, 23.05 (Stoat), 23.05pre474575.f00994e78cd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(kevincox): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/tools/graphics/vulkan-cts/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-index 432c59bd02a3..87eb76030e06 100644
---- a/pkgs/tools/graphics/vulkan-cts/default.nix
-+++ b/pkgs/tools/graphics/vulkan-cts/default.nix
-@@ -76,13 +76,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-cts";
--  version = "1.3.5.1";
-+  version = "1.3.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "VK-GL-CTS";
-     rev = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-QxRtslteGb45xlLclyg5i5+w2+QGTgieAJeqjjCvaIA=";
-+    hash = "sha256-79N0DX+yQhTuAhspBmeqM/iFQpJ1LabKyFfzHoLLbeg=";
-   };
- 
-   outputs = [ "out" "lib" ];
-@@ -151,6 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "Khronos Vulkan Conformance Tests";
-     homepage = "https://github.com/KhronosGroup/VK-GL-CTS/blob/main/external/vulkancts/README.md";
-+    changelog = "https://github.com/KhronosGroup/VK-GL-CTS/releases/tag/${finalAttrs.pname}-${finalAttrs.version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ Flakebi ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/227651
