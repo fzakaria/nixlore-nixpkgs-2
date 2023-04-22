@@ -1,68 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] gnome.gnome-control-center: Re-apply fix for hardcode usermod
-Date: Sat, 22 Apr 2023 11:28:39 +0000
-Message-ID: <227595.patch.611e58030ce5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/7]_gnome.gnome-maps:_44.0_=E2=86=92_44.1?=
+Date: Sat, 22 Apr 2023 11:28:40 +0000
+Message-ID: <227595.patch.894123d8e2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <227595@nixpkgs.nixlore.dev>
 References: <227595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595/commits/611e58030ce5c93cd54cfadf03ab917ced2c72af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595/commits/894123d8e2fdf929c85a2c8ac0d83405ae8aebe8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To keep this consistent with accountsservice and budgie-control-center,
-assuming it has no harm.
-
-https://github.com/NixOS/nixpkgs/pull/216737/files#r1109247859
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v44.0...v44.1
 ---
- .../gnome/core/gnome-control-center/default.nix     |  3 ++-
- .../gnome/core/gnome-control-center/paths.patch     | 13 +++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome/apps/gnome-maps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index 5a2a3e2409eb..ac623014e831 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -49,6 +49,7 @@
- , polkit
- , python3
- , samba
-+, shadow
- , shared-mime-info
- , sound-theme-freedesktop
- , tracker
-@@ -75,7 +76,7 @@ stdenv.mkDerivation rec {
-     (substituteAll {
-       src = ./paths.patch;
-       gcm = gnome-color-manager;
--      inherit glibc libgnomekbd tzdata;
-+      inherit glibc libgnomekbd tzdata shadow;
-       inherit cups networkmanagerapplet;
-     })
-   ];
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/paths.patch b/pkgs/desktops/gnome/core/gnome-control-center/paths.patch
-index 565d6ecdef0f..a1852811d400 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/paths.patch
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/paths.patch
-@@ -166,6 +166,19 @@ index 86f53d4fc..0b052856f 100644
-          argv[1] = NULL;
-  
-          envp = g_get_environ ();
-+diff --git a/panels/user-accounts/user-utils.c b/panels/user-accounts/user-utils.c
-+index 83d4cd091..e8784c722 100644
-+--- a/panels/user-accounts/user-utils.c
-++++ b/panels/user-accounts/user-utils.c
-+@@ -486,7 +486,7 @@ is_valid_username_async (const gchar *username,
-+          * future, so it would be nice to have some official way for this
-+          * instead of relying on the current "--login" implementation.
-+          */
-+-        argv[0] = "/usr/sbin/usermod";
-++        argv[0] = "@shadow@/bin/usermod";
-+         argv[1] = "--login";
-+         argv[2] = data->username;
-+         argv[3] = "--";
- diff --git a/tests/datetime/test-endianess.c b/tests/datetime/test-endianess.c
- index 9cb92007a..84d2f0fa3 100644
- --- a/tests/datetime/test-endianess.c
+diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+index 9ec1e46de36e..7bbe0c331e2e 100644
+--- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+@@ -27,11 +27,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-maps";
+-  version = "44.0";
++  version = "44.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-YAPrc92f0mm0qRvtm/A+6askDFEk7tq/KL4io/77pZU=";
++    sha256 = "sha256-tmeG6mr/kRH3WDVu4qEV9jR9Q3lTt77Kq+FDORnzGf8=";
+   };
+ 
+   doCheck = true;
