@@ -1,31 +1,42 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-desktop: support ozone
-Date: Sat, 22 Apr 2023 19:30:31 +0000
-Message-ID: <227673.rc1174453935@nixpkgs.nixlore.dev>
-In-Reply-To: <227673.rc1174453425@nixpkgs.nixlore.dev>
-References: <227673@nixpkgs.nixlore.dev> <227673.rc1174453425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscontrol: 3.31.1 -> 3.31.2
+Date: Sat, 22 Apr 2023 19:30:52 +0000
+Message-ID: <227674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227673#discussion_r1174453935
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227674
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/github-desktop/default.nix b/pkgs/applications/version-management/github-desktop/default.nix
-> @@ -45,7 +46,7 @@ stdenv.mkDerivation rec {
->      alsa-lib
->      cups
->      mesa
-> -    openssl
-> +    openssl_1_1
+Diff: https://github.com/StackExchange/dnscontrol/compare/v3.31.1...v3.31.2
 
-Otherwise building fails with
-```
-auto-patchelf: 2 dependencies could not be satisfied
-> error: auto-patchelf could not satisfy dependency libssl.so.1.1 wanted by /nix/store/syjc2z3p6k2cnqm11lqfm597mf82akrs-github-desktop-3.2.1/opt/resources/app/git/libexec/git-core/git-imap-send
-> error: auto-patchelf could not satisfy dependency libcrypto.so.1.1 wanted by /nix/store/syjc2z3p6k2cnqm11lqfm597mf82akrs-github-desktop-3.2.1/opt/resources/app/git/libexec/git-core/git-imap-send
-> auto-patchelf failed to find all the required dependencies.
-```
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v3.31.2
 
-I don't really understand why it builds on Hydra though, maybe an impurity?
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227674
+base-commit: 423204a9821710b7f85af25aefea83aaef1ed0f3
