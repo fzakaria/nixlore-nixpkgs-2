@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wf-config: fix cross
-Date: Sat, 22 Apr 2023 21:40:03 +0000
-Message-ID: <227691.patch.b2cc67bdb532@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wayfire: fix cross
+Date: Sat, 22 Apr 2023 21:40:04 +0000
+Message-ID: <227691.patch.83cf0c54e268@nixpkgs.nixlore.dev>
 In-Reply-To: <227691@nixpkgs.nixlore.dev>
 References: <227691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227691/commits/b2cc67bdb532acbe9d0343645b73fb8b4869f3b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227691/commits/83cf0c54e2683e76b44ef7006df514c0f96a3cb5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,18 @@ We need to tell meson we won't be running the tests when
 nativeCheckInputs won't be included, or it will fail when it can't
 find doctest.
 ---
- pkgs/applications/window-managers/wayfire/wf-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/window-managers/wayfire/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
-index 0a8e5c0bcd71..19435a87395b 100644
---- a/pkgs/applications/window-managers/wayfire/wf-config.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
-@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
-   # CMake is just used for finding doctest.
-   dontUseCmakeConfigure = true;
+diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+index f5238180f593..ab68bc58ee06 100644
+--- a/pkgs/applications/window-managers/wayfire/default.nix
++++ b/pkgs/applications/window-managers/wayfire/default.nix
+@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
+     "--sysconfdir /etc"
+     "-Duse_system_wlroots=enabled"
+     "-Duse_system_wfconfig=enabled"
++    (lib.mesonEnable "wf-touch:tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+   ];
  
-+  mesonFlags = [
-+    (lib.mesonEnable "tests" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
-+  ];
-+
-   doCheck = true;
- 
-   meta = with lib; {
+   passthru.providedSessions = [ "wayfire" ];
