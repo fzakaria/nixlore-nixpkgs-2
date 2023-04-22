@@ -1,62 +1,38 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: error: Target specification with 3 components is ambiguous - stuck at old configuration
-Date: Sat, 22 Apr 2023 10:56:59 +0000
-Message-ID: <227585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] somebar: fix cross
+Date: Sat, 22 Apr 2023 10:59:59 +0000
+Message-ID: <227586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227585
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227586
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi NixOS Team,
+###### Description of changes
 
-I have a issue with changing an option in the configuration I created in configuration.nix.
-I tried to check if I can change the psABI for the nix binary, but now I've stuck it and I can't bring it back to its original state.
-I tried to comment, the option to invalidate it, but this does not happen. Syntax errors occur during rebuild.
+###### Things done
 
-Is there any possibility to invalidate the option and rebuild with a new generation?
-
-If not, then I should install the OS, because I don't have previous generations saved.
-
-This is option when cause new error:
-   nix.settings.system = "x86_64-v3-linux";
-
-configuration.nix (snip):
-```
-...
-{ config, pkgs, ... }:
-
-let
-   unstableTarball =
-      fetchTarball
-         https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz;
-in
-{
-  imports = [ 
-     ./hardware-configuration.nix
-  ];
-  nix.settings.max-jobs = 10;
-  nix.settings.system = "x86_64-v3-linux";
-...
-```
-
-
-output console with error:
-```
-nixos-rebuild build 
-building Nix...
-building the system configuration...
-error: Target specification with 3 components is ambiguous
-(use '--show-trace' to show detailed location information)
-```
-
-file with error(--show-trace option used):
-[error-nixos-build1.txt](https://github.com/NixOS/nixpkgs/files/11301132/error-nixos-build1.txt)
-
-
-Ticket without using template.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227585
+GitHub: https://github.com/NixOS/nixpkgs/pull/227586
+base-commit: 1a4919b6a16266ed87e8d94e21e75b87ae1ae9e4
