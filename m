@@ -1,40 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: use python3 for build to work towards working cross
-Date: Sat, 22 Apr 2023 23:47:42 +0000
-Message-ID: <227707.patch.1de8d2f180af@nixpkgs.nixlore.dev>
-In-Reply-To: <227707@nixpkgs.nixlore.dev>
-References: <227707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: (cross) take gnChromium from buildPackages
+Date: Sat, 22 Apr 2023 23:48:12 +0000
+Message-ID: <227708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227707/commits/1de8d2f180afe1f1eac7548080cbcf8082f4d4fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227708
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index e6dcf83e3f3e..fe32ea2b0ab8 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -55,7 +55,7 @@
- buildFun:
- 
- let
--  python3WithPackages = python3.withPackages(ps: with ps; [
-+  python3WithPackages = python3.pythonForBuild.withPackages(ps: with ps; [
-     ply jinja2 setuptools
-   ]);
-   clangFormatPython3 = fetchurl {
-@@ -314,7 +314,7 @@ let
- 
-       # This is to ensure expansion of $out.
-       libExecPath="${libExecPath}"
--      ${python3}/bin/python3 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
-+      ${python3.pythonForBuild}/bin/python3 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
-       ${gnChromium}/bin/gn gen --args=${lib.escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
- 
-       # Fail if `gn gen` contains a WARNING.
+${gnChromium}/bin/gn needs to be compiled for the buildPlatform since it is run at build time.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227708
+base-commit: 249a450670fe77fb1c3f4aca1ccde2e3ea51ac82
