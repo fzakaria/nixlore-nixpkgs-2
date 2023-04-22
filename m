@@ -1,138 +1,38 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xscreensaver: 6.04 -> 6.06
-Date: Sat, 22 Apr 2023 16:23:43 +0000
-Message-ID: <227646.patch.cb1814a681ec@nixpkgs.nixlore.dev>
-In-Reply-To: <227646@nixpkgs.nixlore.dev>
-References: <227646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.ligo-mode: fixup meta
+Date: Sat, 22 Apr 2023 16:23:47 +0000
+Message-ID: <227647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227646/commits/cb1814a681ec7c6199d379e8da3908dd5dc27968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227647
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../screensavers/xscreensaver/default.nix     | 84 ++++++++++++++-----
- 1 file changed, 62 insertions(+), 22 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index ea8ba9d042bc..1ec3b6905a65 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -1,32 +1,71 @@
--{ lib, stdenv, fetchurl, makeWrapper
--, pkg-config, intltool
--, perl, perlPackages, gettext, libX11, libXext, libXi, libXt
--, libXft, libXinerama, libXrandr, libXxf86vm, libGL, libGLU, gle
--, gtk2, gdk-pixbuf, gdk-pixbuf-xlib, libxml2, pam
--, systemd, coreutils
-+{ lib
-+, stdenv
-+, fetchurl
-+, coreutils
-+, gdk-pixbuf
-+, gdk-pixbuf-xlib
-+, gettext
-+, gle
-+, gtk3
-+, intltool
-+, libGL
-+, libGLU
-+, libX11
-+, libXext
-+, libXft
-+, libXi
-+, libXinerama
-+, libXrandr
-+, libXt
-+, libXxf86vm
-+, libxml2
-+, makeWrapper
-+, pam
-+, perlPackages
-+, pkg-config
-+, systemd
- , forceInstallAllHacks ? false
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
- }:
- 
--stdenv.mkDerivation rec {
--  version = "6.04";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xscreensaver";
-+  version = "6.06";
- 
-   src = fetchurl {
--    url = "https://www.jwz.org/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eHAUsp8MV5Pswtk+EQmgSf9IqwwpuFHas09oPO72sVI=";
-+    url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-9TT6uFqDbeW4vo6R/CG4DKfWpO2ThuviB9S+ek50mac=";
-   };
- 
-   nativeBuildInputs = [
--    pkg-config intltool makeWrapper
-+    intltool
-+    makeWrapper
-+    pkg-config
-   ];
- 
-   buildInputs = [
--    perl gettext libX11 libXext libXi libXt
--    libXft libXinerama libXrandr libXxf86vm libGL libGLU gle
--    gtk2 gdk-pixbuf gdk-pixbuf-xlib libxml2 pam
--    perlPackages.LWPProtocolHttps perlPackages.MozillaCA
--  ] ++ lib.optional withSystemd systemd;
-+    gdk-pixbuf
-+    gdk-pixbuf-xlib
-+    gettext
-+    gle
-+    gtk3
-+    libGL
-+    libGLU
-+    libX11
-+    libXext
-+    libXft
-+    libXi
-+    libXinerama
-+    libXrandr
-+    libXt
-+    libXxf86vm
-+    libxml2
-+    pam
-+    perlPackages.LWPProtocolHttps
-+    perlPackages.MozillaCA
-+    perlPackages.perl
-+  ]
-+  ++ lib.optional withSystemd systemd;
- 
-   preConfigure = ''
-     # Fix installation paths for GTK resources.
-@@ -45,10 +84,11 @@ stdenv.mkDerivation rec {
-     for bin in $out/bin/*; do
-       wrapProgram "$bin" \
-         --prefix PATH : "$out/libexec/xscreensaver" \
--        --prefix PATH : "${lib.makeBinPath [ coreutils perl ]}" \
-+        --prefix PATH : "${lib.makeBinPath [ coreutils perlPackages.perl ]}" \
-         --prefix PERL5LIB ':' $PERL5LIB
-     done
--  '' + lib.optionalString forceInstallAllHacks ''
-+  ''
-+  + lib.optionalString forceInstallAllHacks ''
-     make -j$NIX_BUILD_CORES -C hacks/glx dnalogo
-     cat hacks/Makefile.in \
-       | grep -E '([a-z0-9]+):[[:space:]]*\1[.]o' | cut -d : -f 1 | xargs make -j$NIX_BUILD_CORES -C hacks
-@@ -60,9 +100,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://www.jwz.org/xscreensaver/";
-     description = "A set of screensavers";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ raskin ];
--    platforms = lib.platforms.unix; # Once had cygwin problems
-     downloadPage = "https://www.jwz.org/xscreensaver/download.html";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ raskin AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227647
+base-commit: 6c43a3495a11e261e5f41e5d7eda2d71dae1b2fe
