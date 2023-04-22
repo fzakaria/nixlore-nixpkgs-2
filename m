@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 2.0.5 -> 2.0.7
-Date: Sat, 22 Apr 2023 21:30:07 +0000
-Message-ID: <227507.c1518828921@nixpkgs.nixlore.dev>
-In-Reply-To: <227507@nixpkgs.nixlore.dev>
-References: <227507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: only use buildFHSEnvBubblewrap on x86
+Date: Sat, 22 Apr 2023 21:31:28 +0000
+Message-ID: <227479.rc1174466349@nixpkgs.nixlore.dev>
+In-Reply-To: <227479.rc1174447372@nixpkgs.nixlore.dev>
+References: <227479@nixpkgs.nixlore.dev> <227479.rc1174447372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227507#issuecomment-1518828921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227479#discussion_r1174466349
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -371,7 +371,7 @@ with pkgs;
+>  
+>    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
+>  
+> -  buildFHSEnv = buildFHSEnvBubblewrap;
+> +  buildFHSEnv = if stdenv.hostPlatform.isx86 then buildFHSEnvBubblewrap else buildFHSEnvChroot;
+>    buildFHSEnvChroot = callPackage ../build-support/build-fhsenv-chroot { }; # Deprecated; use buildFHSEnv/buildFHSEnvBubblewrap
 
-  1 package built:
-
-- sqlfluff
+That PR will land in nix{pkgs,os}-unstable in a few days at most: https://status.nixos.org
