@@ -1,48 +1,30 @@
 From: "0xMRTT" <0xMRTT@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] schemes: init at 0.2.0
-Date: Sat, 22 Apr 2023 23:33:40 +0000
-Message-ID: <227706.patch.4b023330dc65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] schemes: add main program to meta
+Date: Sat, 22 Apr 2023 23:33:41 +0000
+Message-ID: <227706.patch.374637008ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <227706@nixpkgs.nixlore.dev>
 References: <227706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227706/commits/4b023330dc6562e107ec57f9780ef76535f28d92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227706/commits/374637008ae21b0f3e2b66b3e6c7f80f162c7cf4
 X-GitHub-Login: 0xMRTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/schemes/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/schemes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/misc/schemes/default.nix b/pkgs/applications/misc/schemes/default.nix
-index 0fb4b67533ce..9d9195f0ea57 100644
+index 9d9195f0ea57..5abcb7865002 100644
 --- a/pkgs/applications/misc/schemes/default.nix
 +++ b/pkgs/applications/misc/schemes/default.nix
-@@ -14,6 +14,7 @@
- , appstream-glib
- , desktop-file-utils
- , glib
-+, libpanel
- }:
- 
- stdenv.mkDerivation rec {
-@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "chergert";
-     repo = "schemes";
-     rev = version;
--    sha256 = "sha256-1mCTw+nJ1w7RdCXfPCO31t1aYOq9Bki3EaXsHiiveD0=";
-+    sha256 = "sha256-XUC24KzZSU4+F2JZMsydukvAwEGdMxCnkPG6QHnCw6w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,6 +44,8 @@ stdenv.mkDerivation rec {
-     glib
-     gtk4
-     libadwaita
-+    gtksourceview5
-+    libpanel
-   ];
- 
+@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
+     description = "Edit GtkSourceView style-schemes for an application or platform";
+     homepage = "https://gitlab.gnome.org/chergert/schemes";
++    mainProgram = "schemes";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ _0xMRTT ];
+     platforms = platforms.linux;
