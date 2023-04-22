@@ -1,25 +1,15 @@
-From: "Johann-Tree" <Johann-Tree@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Loook
-Date: Sat, 22 Apr 2023 18:52:53 +0000
-Message-ID: <227667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: update repo.json with a new strategy to expire
+Date: Sat, 22 Apr 2023 18:55:36 +0000
+Message-ID: <227666.c1518730654@nixpkgs.nixlore.dev>
+In-Reply-To: <227666@nixpkgs.nixlore.dev>
+References: <227666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227667
-X-GitHub-Login: Johann-Tree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227666#issuecomment-1518730654
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Full text search for by files created by OpenOffice.org, Libreoffice, Apache OpenOffice or other programs, creating ODF files. Find strings in ODF and OOXML documents, based on Python3, small program with GUI
-
-**Metadata**
-
-* homepage URL: http://mechtilde.de/Loook/
-* source URL: http://mechtilde.de/Loook/Downloads/loook-0.9.0-sources.zip
-* license: gpl2+ 
-* platforms: linux, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227667
+@numinit Hey Morgan, if you have time please review this one. Thanks.
