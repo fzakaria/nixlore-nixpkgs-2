@@ -1,26 +1,27 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: only use buildFHSEnvBubblewrap on x86
-Date: Sat, 22 Apr 2023 21:15:13 +0000
-Message-ID: <227479.rc1174464710@nixpkgs.nixlore.dev>
-In-Reply-To: <227479.rc1174447372@nixpkgs.nixlore.dev>
-References: <227479@nixpkgs.nixlore.dev> <227479.rc1174447372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: init at 0.0.3
+Date: Sat, 22 Apr 2023 21:16:40 +0000
+Message-ID: <227150.rc1174464875@nixpkgs.nixlore.dev>
+In-Reply-To: <227150.patch.3ba00f021aeb@nixpkgs.nixlore.dev>
+References: <227150@nixpkgs.nixlore.dev> <227150.patch.3ba00f021aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227479#discussion_r1174464710
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227150#discussion_r1174464875
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -371,7 +371,7 @@ with pkgs;
->  
->    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
->  
-> -  buildFHSEnv = buildFHSEnvBubblewrap;
-> +  buildFHSEnv = if stdenv.hostPlatform.isx86 then buildFHSEnvBubblewrap else buildFHSEnvChroot;
->    buildFHSEnvChroot = callPackage ../build-support/build-fhsenv-chroot { }; # Deprecated; use buildFHSEnv/buildFHSEnvBubblewrap
+> diff --git a/pkgs/development/tools/language-servers/helm-ls/default.nix b/pkgs/development/tools/language-servers/helm-ls/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +    "-X main.Version=${version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/helm-ls $out/bin/helm_ls
+> +    installShellCompletion --cmd roxctl \
 
-> @ak2k Would you please check if #227510 works? I created that PR in the context of `nextflow`, but `boinc` ~might~ also works.
-
-Yes, indeed, https://github.com/NixOS/nixpkgs/pull/227510 works for me, thank you
+roxctl?
