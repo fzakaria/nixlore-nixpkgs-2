@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mysql80
-Date: Sat, 22 Apr 2023 19:10:56 +0000
-Message-ID: <226673.c1518736612@nixpkgs.nixlore.dev>
-In-Reply-To: <226673@nixpkgs.nixlore.dev>
-References: <226673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
+Date: Sat, 22 Apr 2023 20:34:10 +0000
+Message-ID: <226627.merged.1682195650@nixpkgs.nixlore.dev>
+In-Reply-To: <226627@nixpkgs.nixlore.dev>
+References: <226627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226673#issuecomment-1518736612
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have been resolved in `staging-next`, see https://hydra.nixos.org/job/nixpkgs/staging-next/mysql80.x86_64-linux.
+Merged into master as c03aeee3f406a84ba6751f9d2d0f08a2c8aeceb5.
