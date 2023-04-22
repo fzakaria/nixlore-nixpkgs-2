@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] terraform-providers.jetstream: 0.0.34 -> 0.0.35
-Date: Sat, 22 Apr 2023 03:21:24 +0000
-Message-ID: <227542.patch.b9378aed1538@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] terraform-providers.spotinst: 1.112.0 -> 1.113.0
+Date: Sat, 22 Apr 2023 03:21:25 +0000
+Message-ID: <227542.patch.dd000fb2cd21@nixpkgs.nixlore.dev>
 In-Reply-To: <227542@nixpkgs.nixlore.dev>
 References: <227542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/b9378aed15380458520796b5126d85f98c4237f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227542/commits/dd000fb2cd2145feb282960e55dfc5227e851418
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b5c7063d4086..6b131ed252f0 100644
+index 6b131ed252f0..89bcdb364345 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -593,13 +593,13 @@
-     "vendorHash": null
+@@ -1044,13 +1044,13 @@
+     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
    },
-   "jetstream": {
--    "hash": "sha256-XFJo01AK5UCraIzi/KkOoVbZznJwaA8BrRAIomK3U7Q=",
-+    "hash": "sha256-CFjgF02JZJ072mAMvRnObaq3t+SPeT2uXqkRvlRrG5c=",
-     "homepage": "https://registry.terraform.io/providers/nats-io/jetstream",
-     "owner": "nats-io",
-     "repo": "terraform-provider-jetstream",
--    "rev": "v0.0.34",
-+    "rev": "v0.0.35",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-vSIeSEzyJQzh9Aid/FWsF4xDYXMOhbsaLQ31mtfH7/Y="
-+    "vendorHash": "sha256-OMDMpL9ox6tI9tkoSU0oVuFzRObmUGgGQy6RtsNbyIg="
+   "spotinst": {
+-    "hash": "sha256-+vETa0dX9iHgif8Q0dePEQp0JK9XJ+ACEyrR7LlSJT8=",
++    "hash": "sha256-A9YPAIVH7kNQSirvxZYr8L1N4W5b/AJwWmatt3b/vBk=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.112.0",
++    "rev": "v1.113.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-HX9UrtefNIVfsREJq6NiV4Zy/PjweQXmVP6HFygwX7s="
++    "vendorHash": "sha256-pN1GVA63sYs52IKkQ/jfeDOzAlH0fN9a9ZCgRjrQ+8E="
    },
-   "kafka": {
-     "hash": "sha256-IG0xgMs0j2jRJBa52Wsx7/r4s9DRnw5b+AfYpZAewxI=",
+   "stackpath": {
+     "hash": "sha256-7KQUddq+M35WYyAIAL8sxBjAaXFcsczBRO1R5HURUZg=",
