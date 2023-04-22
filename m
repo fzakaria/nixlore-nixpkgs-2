@@ -1,79 +1,90 @@
 From: "genesis" <camillemondon@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] jitsi-excalidraw: init at x17
-Date: Sat, 22 Apr 2023 11:02:07 +0000
-Message-ID: <227588.patch.2465ddb85b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/jitsi-meet: support Excalidraw whiteboard
+Date: Sat, 22 Apr 2023 11:02:08 +0000
+Message-ID: <227588.patch.84ab09c3b12c@nixpkgs.nixlore.dev>
 In-Reply-To: <227588@nixpkgs.nixlore.dev>
 References: <227588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588/commits/2465ddb85b90d1f06e888dcc3473aeaae13cbd5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227588/commits/84ab09c3b12ce4691b8ab5a2c48b8a8801f1d72a
 X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jitsi-excalidraw/default.nix | 40 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/servers/jitsi-excalidraw/default.nix
+ .../modules/services/web-apps/jitsi-meet.nix  | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/pkgs/servers/jitsi-excalidraw/default.nix b/pkgs/servers/jitsi-excalidraw/default.nix
-new file mode 100644
-index 000000000000..bb8bb6c2dfa7
---- /dev/null
-+++ b/pkgs/servers/jitsi-excalidraw/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, nodejs
-+, python3
-+}:
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index d1288aaba27c..6f60b9d057ad 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -169,6 +169,13 @@ in
+         off if you want to configure it manually.
+       '';
+     };
 +
-+buildNpmPackage rec {
-+  pname = "jitsi-excalidraw-backend";
-+  version = "17";
-+
-+  src = fetchFromGitHub {
-+    owner = "jitsi";
-+    repo = "excalidraw-backend";
-+    rev = "x${version}";
-+    hash = "sha256-aQePkVA8KRL06VewiD0ePRpj88pAItcV7B2SBnRRtCs=";
-+  };
-+
-+  npmDepsHash = "sha256-BJqjaqTeg5i+ECGMuiBYVToK2i2XCOVP9yeDFz6nP4k=";
-+
-+  nativeBuildInputs = [ python3 ];
-+
-+  installPhase = ''
-+    mkdir -p $out/share
-+    cp -r {node_modules,dist} $out/share
-+  '';
-+
-+  postFixup = ''
-+    makeWrapper ${nodejs}/bin/node $out/bin/jitsi-excalidraw-backend \
-+      --add-flags dist/index.js \
-+      --chdir $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "Excalidraw collaboration backend for Jitsi";
-+    homepage = "https://github.com/jitsi/excalidraw-backend";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ camillemndn ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89d0a2fae172..db22eec29659 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25149,6 +25149,8 @@ with pkgs;
++    excalidraw.enable = mkEnableOption (lib.mdDoc "Excalidraw collaboration backend for Jitsi");
++    excalidraw.port = mkOption {
++      type = types.port;
++      default = 3002;
++      description = lib.mdDoc ''The port which the Excalidraw backend for Jitsi should listen to.'';
++    };
+   };
  
-   jicofo = callPackage ../servers/jicofo { };
+   config = mkIf cfg.enable {
+@@ -246,6 +253,7 @@ in
+         "muc_rate_limit"
+         "limits_exception"
+         "persistent_lobby"
++        "room_metadata"
+       ];
+       extraPluginPaths = [ "${pkgs.jitsi-meet-prosody}/share/prosody-plugins" ];
+       extraConfig = lib.mkMerge [
+@@ -393,6 +401,20 @@ in
+       '';
+     };
  
-+  jitsi-excalidraw = callPackage ../servers/jitsi-excalidraw { };
++    systemd.services.jitsi-excalidraw = mkIf cfg.excalidraw.enable {
++      description = "Excalidraw collaboration backend for Jitsi";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      environment.PORT = toString cfg.excalidraw.port;
 +
-   jitsi-meet = callPackage ../servers/web-apps/jitsi-meet { };
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${pkgs.jitsi-excalidraw}/bin/jitsi-excalidraw-backend";
++        Restart = "on-failure";
++        Group = "jitsi-meet";
++      };
++    };
++
+     services.nginx = mkIf cfg.nginx.enable {
+       enable = mkDefault true;
+       virtualHosts.${cfg.hostName} = {
+@@ -434,6 +456,10 @@ in
+         locations."=/interface_config.js" = mkDefault {
+           alias = overrideJs "${pkgs.jitsi-meet}/interface_config.js" "interfaceConfig" cfg.interfaceConfig "";
+         };
++        locations."/socket.io/" = mkIf cfg.excalidraw.enable {
++          proxyPass = "http://127.0.0.1:${toString cfg.excalidraw.port}";
++          proxyWebsockets = true;
++        };
+       };
+     };
  
-   jitsi-meet-prosody = callPackage ../misc/jitsi-meet-prosody { };
+@@ -473,6 +499,13 @@ in
+       };
+     };
+ 
++    services.jitsi-meet.config = mkIf cfg.excalidraw.enable {
++      whiteboard = {
++        enabled = true;
++        collabServerBaseUrl = "https://${cfg.hostName}";
++      };
++    };
++
+     services.jitsi-videobridge = mkIf cfg.videobridge.enable {
+       enable = true;
+       xmppConfigs."localhost" = {
