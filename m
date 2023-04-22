@@ -1,21 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Change self to finalAttrs
-Date: Sat, 22 Apr 2023 14:57:02 +0000
-Message-ID: <227459.c1518679504@nixpkgs.nixlore.dev>
-In-Reply-To: <227459@nixpkgs.nixlore.dev>
-References: <227459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Sat, 22 Apr 2023 15:08:50 +0000
+Message-ID: <227420.rc1174426987@nixpkgs.nixlore.dev>
+In-Reply-To: <227420.rc1174423191@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev> <227420.rc1174423191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227459#issuecomment-1518679504
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1174426987
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Was there any discussion of this anywhere ? If there is a consensus I dont mind but one could see "self" in overlays, and I prefer it because it's shorter to type.  The fact there are already so many self may hint at this. It's tough to search for "self" though as it may refer to something else:
- ```
- ➜ rg -l finalAttrs | wc -l
-269
-➜ rg -l self | wc -l      
-1420
-```
+> diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
+> @@ -34,12 +42,14 @@ buildPythonPackage rec {
+> [...]
+> +  postFixup = let
+> +    rpath = lib.makeLibraryPath [ stdenv.cc.cc.lib ];
+> +  in ''
+> +    find $out/${python.sitePackages}/torchaudio/lib -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+> +      echo "setting rpath for $lib..."
+> +      patchelf --set-rpath "${rpath}:$out/${python.sitePackages}/torchaudio/lib" "$lib"
+> +      addOpenGLRunpath "$lib"
+> +    done
+
+Done
