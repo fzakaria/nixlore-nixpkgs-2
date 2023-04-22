@@ -1,28 +1,29 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: munin should not pull in Ruby, Python and Java unconditionally
-Date: Sat, 22 Apr 2023 18:12:12 +0000
-Message-ID: <227366.c1518720042@nixpkgs.nixlore.dev>
-In-Reply-To: <227366@nixpkgs.nixlore.dev>
-References: <227366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubexit: Init at 0.3.2
+Date: Sat, 22 Apr 2023 18:12:45 +0000
+Message-ID: <227447.rc1174446404@nixpkgs.nixlore.dev>
+In-Reply-To: <227447.patch.a683a04ebe4c@nixpkgs.nixlore.dev>
+References: <227447@nixpkgs.nixlore.dev> <227447.patch.a683a04ebe4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227366#issuecomment-1518720042
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447#discussion_r1174446404
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. As far as I can see,
+> diff --git a/pkgs/applications/networking/cluster/kubexit/default.nix b/pkgs/applications/networking/cluster/kubexit/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    hash = "sha256-Kzom+/Xad6SI9czw4xvmTbJ+bNB9mF2oSq37IFn384U=";
+> +  };
+> +
+> +  vendorHash = "sha256-RA3+S5Pad+4mNUgcZ2Z0K0FKA3Za5o1ko049GM4yQQ8=";
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  doCheck = true;
+> +
 
-- Java is required by exactly *one* plugin (for monitoring Tomcat instances).
-- Ruby is required by exactly *one* plugin (again: Tomcat... WTF?)
-- Python is required by multiple plugins
-- Perl is a hard requirement (munin is written in Perl). What needs some scrutinizing, are the required Perl libs. (The [Gentoo ebuild ](https://gitweb.gentoo.org/repo/gentoo.git/tree/net-analyzer/munin/munin-2.0.69-r1.ebuild) contains a comment that the official listing is wrong.)
+```suggestion
 
-I'd argue: disabling Java and Ruby by default and mentioning this change in the NixOS changelog should be sufficient.
-Perl and Python, I'd leave be. So the usecase of the "just enable it"-user should stil work out of the box. I'd even add some more Perl deps, that are currently missing (e.g. DBD-mysql)
-
-I then can envision two more package variants:
-
--  `munin-minimal` which also disables Python and some larger Perl Libraries (DBD-mysql, DBD-pg, ...?). As this requires manual intervention, it is also safe to add a "Please ensure you manually add all deps that are required by the plugins you intend to use".
--  `munin-with-java` which re-enables java and ruby
+```
