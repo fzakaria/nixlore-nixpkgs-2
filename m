@@ -1,15 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/munin: Add munin-node options `port` and `openFirewall`
-Date: Sat, 22 Apr 2023 17:27:02 +0000
-Message-ID: <227470.closed.1682184422@nixpkgs.nixlore.dev>
-In-Reply-To: <227470@nixpkgs.nixlore.dev>
-References: <227470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bc-detect-secrets: 1.4.19 -> 1.4.20
+Date: Sat, 22 Apr 2023 17:27:36 +0000
+Message-ID: <227109.merged.1682184456@nixpkgs.nixlore.dev>
+In-Reply-To: <227109@nixpkgs.nixlore.dev>
+References: <227109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227470
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a4ee149b2fdace2c0ae67ae7482bc29038734cd4.
