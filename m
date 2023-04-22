@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
-Date: Sat, 22 Apr 2023 08:31:16 +0000
-Message-ID: <226627.c1518560959@nixpkgs.nixlore.dev>
-In-Reply-To: <226627@nixpkgs.nixlore.dev>
-References: <226627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpg123: move headers out to "dev" output, mans to "man"
+Date: Sat, 22 Apr 2023 14:24:13 +0000
+Message-ID: <226608.r1396745860@nixpkgs.nixlore.dev>
+In-Reply-To: <226608@nixpkgs.nixlore.dev>
+References: <226608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627#issuecomment-1518560959
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226608#pullrequestreview-1396745860
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2115
+`libsndfile` builds
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
