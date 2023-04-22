@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] brave: 1.50.114 -> 1.50.125
-Date: Sat, 22 Apr 2023 05:03:32 +0000
-Message-ID: <227541.merged.1682139812@nixpkgs.nixlore.dev>
-In-Reply-To: <227541@nixpkgs.nixlore.dev>
-References: <227541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] signal-desktop: 6.14.0 -> 6.15.0; signal-desktop-beta: 6.15.0-beta.1 ->
+Date: Sat, 22 Apr 2023 05:04:31 +0000
+Message-ID: <227540.merged.1682139871@nixpkgs.nixlore.dev>
+In-Reply-To: <227540@nixpkgs.nixlore.dev>
+References: <227540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227540
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 4694f201de9e90e5d94024ba0497bbd4a1797636.
+Merged into release-22.11 as fdca329ce6e14d745ea8999a781d886e216be73a.
