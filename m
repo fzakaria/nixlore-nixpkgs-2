@@ -1,26 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vscode: bump some extensions
-Date: Sat, 22 Apr 2023 17:18:37 +0000
-Message-ID: <227038.rc1174440906@nixpkgs.nixlore.dev>
-In-Reply-To: <227038.rc1174436022@nixpkgs.nixlore.dev>
-References: <227038@nixpkgs.nixlore.dev> <227038.rc1174436022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmpg123: move headers out to "dev" output, mans to "man"
+Date: Sat, 22 Apr 2023 18:12:55 +0000
+Message-ID: <226608.merged.1682187175@nixpkgs.nixlore.dev>
+In-Reply-To: <226608@nixpkgs.nixlore.dev>
+References: <226608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227038#discussion_r1174440906
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226608
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -821,9 +824,24 @@ let
->          mktplcRef = {
->            name = "phptools-vscode";
->            publisher = "devsense";
-> -          version = "1.33.12924";
-> -          sha256 = "sha256-ImaGkIe+MTO/utfVh3Giu0+jTSN0mmhgg6LvOod1suE=";
-> +          version = "1.33.12980";
-> +          sha256 = "sha256-wypPXiykubY33Ve/EMgmbvQe+KYaY70BZsZW77GuqDs=";
-> +          arch = "linux-x64";
-
-Bruteforce way is to download each one of them using nix prefetch url
+Merged into staging as 64cbddd7a8d52ac53b685a546e0271992d578655.
