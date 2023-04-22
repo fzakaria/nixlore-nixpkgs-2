@@ -1,26 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: only use buildFHSEnvBubblewrap on x86
-Date: Sat, 22 Apr 2023 18:23:16 +0000
-Message-ID: <227479.rc1174447372@nixpkgs.nixlore.dev>
-In-Reply-To: <227479.patch.3d75bb70e732@nixpkgs.nixlore.dev>
-References: <227479@nixpkgs.nixlore.dev> <227479.patch.3d75bb70e732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] haskellPackages: update stackage and hackage
+Date: Sat, 22 Apr 2023 18:24:31 +0000
+Message-ID: <227288.c1518722175@nixpkgs.nixlore.dev>
+In-Reply-To: <227288@nixpkgs.nixlore.dev>
+References: <227288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227479#discussion_r1174447372
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288#issuecomment-1518722175
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -371,7 +371,7 @@ with pkgs;
->  
->    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
->  
-> -  buildFHSEnv = buildFHSEnvBubblewrap;
-> +  buildFHSEnv = if stdenv.hostPlatform.isx86 then buildFHSEnvBubblewrap else buildFHSEnvChroot;
->    buildFHSEnvChroot = callPackage ../build-support/build-fhsenv-chroot { }; # Deprecated; use buildFHSEnv/buildFHSEnvBubblewrap
 
-`buildFHSEnvChroot` is still... deprecated. Also, ofborg does not pass.
+On Sat, 22 Apr 2023, maralorn wrote:
 
-@ak2k Would you please check if #227510 works? I created that PR in the context of `nextflow`, but `boinc` ~might~ also works.
+>     Maintained Linux packages with build failure
+>
+>  *  [📱❌] [🐧❌] haskellPackages.audacity @thielema
+
+hackage-packages.nix lacks libraryHaskellDepends for optparse-applicative 
+and soxlib. These are activated in the Cabal file conditionally, depending 
+on the buildExamples flag.
+
+>  *  [📱❌] [🐧❌] haskellPackages.spreadsheet @thielema
+
+Relaxed version bounds on optparse-applicative and shell-utility at 
+Hackage.
+
+>  *  [📱❗] [🐧❗] haskellPackages.cutter @thielema
+>  *  [📱❗] [🐧❗] haskellPackages.mbox-utility @thielema
+
+They fail because of their dependency on `spreadsheet`.
