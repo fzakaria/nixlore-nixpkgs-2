@@ -1,77 +1,40 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: metabase: Cannot run program "java": error=2, No such file or directory
-Date: Sat, 22 Apr 2023 16:47:35 +0000
-Message-ID: <227651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zen-kernels: 6.2.11 -> 6.2.12
+Date: Sat, 22 Apr 2023 16:50:46 +0000
+Message-ID: <227652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227651
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227652
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Starting the Metabase NixOS service fails.
+###### Description of changes
 
-```
-Caused by: java.io.IOException: Cannot run program "java": error=2, No such file or directory
-        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1128)
-        at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1071)
-        at java.base/java.lang.Runtime.exec(Runtime.java:592)
-        at clojure.java.shell$sh.invokeStatic(shell.clj:113)
-        at clojure.java.shell$sh.doInvoke(shell.clj:79)
-        at clojure.lang.RestFn.invoke(RestFn.java:619)
-        at metabase.db.update_h2$update_BANG_.invokeStatic(update_h2.clj:75)
-        at metabase.db.update_h2$update_BANG_.invoke(update_h2.clj:68)
-        at metabase.db.update_h2$update_if_needed.invokeStatic(update_h2.clj:98)
-        at metabase.db.update_h2$update_if_needed.invoke(update_h2.clj:90)
-        at metabase.db.data_source.DataSource.getConnection(data_source.clj:29)
-        at com.mchange.v2.c3p0.WrapperConnectionPoolDataSource.getPooledConnection(WrapperConnectionPoolDataSource.java:161)
-        at com.mchange.v2.c3p0.impl.C3P0PooledConnectionPool$1PooledConnectionResourcePoolManager.acquireResource(C3P0PooledConnectionPool.java:213)
-        at com.mchange.v2.resourcepool.BasicResourcePool.doAcquire(BasicResourcePool.java:1176)
-        at com.mchange.v2.resourcepool.BasicResourcePool.doAcquireAndDecrementPendingAcquiresWithinLockOnSuccess(BasicResourcePool.java:1163)
-        at com.mchange.v2.resourcepool.BasicResourcePool.access$700(BasicResourcePool.java:44)
-        at com.mchange.v2.resourcepool.BasicResourcePool$ScatteredAcquireTask.run(BasicResourcePool.java:1908)
-        at com.mchange.v2.async.ThreadPoolAsynchronousRunner$PoolThread.run(ThreadPoolAsynchronousRunner.java:696)
-```
+Latest cut for latest kernel bump.
 
-Full log: [metabase.log](https://github.com/NixOS/nixpkgs/files/11301828/metabase.log)
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Have an h1 metabase database
-
-```nix
-	services.metabase = {
-		enable = true;
-		listen.ip = "localhost";
-	};
-```
-
-### Expected behavior
-The service starts.
-
-### Additional context
-
-This could probably be mitigated by adding `java` to the service path, but ideally the package itself would be patched to avoid replying on the PATH (maybe using a wrapper if required).
-
-Maybe related to https://github.com/NixOS/nixpkgs/pull/225033/files
-
-### Notify maintainers
-
-@schneefux @thoughtpolice @mmahut 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.11, NixOS, 23.05 (Stoat), 23.05pre474575.f00994e78cd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(kevincox): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/227651
+GitHub: https://github.com/NixOS/nixpkgs/pull/227652
+base-commit: 6c43a3495a11e261e5f41e5d7eda2d71dae1b2fe
