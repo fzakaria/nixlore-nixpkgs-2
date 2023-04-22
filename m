@@ -1,40 +1,43 @@
-From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
+From: "Tristan Cacqueray" <tdecacqu@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.text-time: remove broken attribute
-Date: Sat, 22 Apr 2023 14:02:06 +0000
-Message-ID: <227620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.text-time: remove broken attribute
+Date: Sat, 22 Apr 2023 14:02:07 +0000
+Message-ID: <227620.patch.a9c8570af480@nixpkgs.nixlore.dev>
+In-Reply-To: <227620@nixpkgs.nixlore.dev>
+References: <227620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227620/commits/a9c8570af48006685d46582d8a372cbfcf2275c4
 X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The latest text-time version builds with: `(import ./. {}).haskell.packages.ghc961.ghcWithPackages (p: [ p.text-time ])`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227620
-base-commit: 86bb552bfbc90e544072b22d27486cc3bf258d01
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 0280da36f9a9..d356e37928da 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5326,7 +5326,6 @@ broken-packages:
+   - text-offset
+   - text-position
+   - text-register-machine
+-  - text-time
+   - text-trie
+   - textual
+   - text-utf7
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 222ab07aa6c1..9a513dd5a53b 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -290649,7 +290649,6 @@ self: {
+        description = "Library for Time parsing from Text into UTCTime";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "text-trie" = callPackage
