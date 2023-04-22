@@ -1,30 +1,15 @@
-From: "Johann-Tree" <Johann-Tree@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Gnote
-Date: Sat, 22 Apr 2023 20:40:31 +0000
-Message-ID: <227679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ibm-cloud-sdk-core: 3.16.2 -> 3.16.5
+Date: Sat, 22 Apr 2023 20:40:59 +0000
+Message-ID: <227626.merged.1682196059@nixpkgs.nixlore.dev>
+In-Reply-To: <227626@nixpkgs.nixlore.dev>
+References: <227626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227679
-X-GitHub-Login: Johann-Tree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Gnote is a simple note-taking application for GNOME desktop environment. It allows you to capture your ideas, link them together using CamelCase-style links, group together in notebooks and some extra features for everyday use.
-
-Notes can be printed or exported as HTML documents.
-
-Gnote also supports synchronization, making it simple to use it on multiple devices.
-
-Gnote started as a C++ port of Tomboy and has moved its own path later.
-
-**Metadata**
-
-* homepage URL: https://wiki.gnome.org/Apps/Gnote
-* source URL: https://gitlab.gnome.org/GNOME/gnote
-* license: gpl3+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227679
+Merged into master as 38594268d2e0eadf5e519d85b08e7f4f6721ab58.
