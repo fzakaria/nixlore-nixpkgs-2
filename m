@@ -1,34 +1,17 @@
-From: "thielema" <thielema@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] haskellPackages: update stackage and hackage
-Date: Sat, 22 Apr 2023 18:24:31 +0000
-Message-ID: <227288.c1518722175@nixpkgs.nixlore.dev>
-In-Reply-To: <227288@nixpkgs.nixlore.dev>
-References: <227288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: offer Linux kernel DRM circumvention option to enable ZFS on 6.2+
+Date: Sat, 22 Apr 2023 18:27:53 +0000
+Message-ID: <227165.c1518722752@nixpkgs.nixlore.dev>
+In-Reply-To: <227165@nixpkgs.nixlore.dev>
+References: <227165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227288#issuecomment-1518722175
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227165#issuecomment-1518722752
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> but it's definitely not a great idea, IMO.
 
-On Sat, 22 Apr 2023, maralorn wrote:
-
->     Maintained Linux packages with build failure
->
->  *  [📱❌] [🐧❌] haskellPackages.audacity @thielema
-
-hackage-packages.nix lacks libraryHaskellDepends for optparse-applicative 
-and soxlib. These are activated in the Cabal file conditionally, depending 
-on the buildExamples flag.
-
->  *  [📱❌] [🐧❌] haskellPackages.spreadsheet @thielema
-
-Relaxed version bounds on optparse-applicative and shell-utility at 
-Hackage.
-
->  *  [📱❗] [🐧❗] haskellPackages.cutter @thielema
->  *  [📱❗] [🐧❗] haskellPackages.mbox-utility @thielema
-
-They fail because of their dependency on `spreadsheet`.
+There is zero impact on other users. This has nothing to do with re-licensing. The whole of the linux kernel is under the GPL before and after applying this patch. We don't need any permission to apply patches to Linux kernel. The license allows us to change code as long as we publish the changes, which is done by publishing the patch. If we would introduce a new kernel symbol that would expose the old function under a different name this would be also perfectly compliant with the GPL.
