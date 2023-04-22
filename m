@@ -1,15 +1,15 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix "Couldn't find any versions that matches in our cache"
-Date: Thu, 06 Apr 2023 10:43:44 +0000
-Message-ID: <190681.closed.1680777824@nixpkgs.nixlore.dev>
-In-Reply-To: <190681@nixpkgs.nixlore.dev>
-References: <190681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default-crate-overrides.nix: add gtk-sys (gtk3)
+Date: Sat, 22 Apr 2023 12:45:56 +0000
+Message-ID: <190610.merged.1682167556@nixpkgs.nixlore.dev>
+In-Reply-To: <190610@nixpkgs.nixlore.dev>
+References: <190610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190681
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190610
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5fd9ce4fa7992cf66016a890c566d675e3e37ffb.
