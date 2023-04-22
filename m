@@ -1,43 +1,58 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] havoc: fix cross
-Date: Sat, 22 Apr 2023 11:13:54 +0000
-Message-ID: <227589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] havoc: fix cross
+Date: Sat, 22 Apr 2023 11:13:55 +0000
+Message-ID: <227589.patch.2f3c3a5e7ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <227589@nixpkgs.nixlore.dev>
+References: <227589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227589/commits/2f3c3a5e7ecb147db97e70a03e9f59aac10e82b9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Uses literal "pkg-config" rather than $PKG_CONFIG, but that's fine,
 because the only thing it uses for is wayland-protocols, which is
 architecture-independent, so we just move it into nativeBuildInputs
 and get pkg-config from pkgsBuildBuild.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227589
-base-commit: 1a4919b6a16266ed87e8d94e21e75b87ae1ae9e4
+ .../applications/terminal-emulators/havoc/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/havoc/default.nix b/pkgs/applications/terminal-emulators/havoc/default.nix
+index 80ede664b5b1..ca2f7b07a17f 100644
+--- a/pkgs/applications/terminal-emulators/havoc/default.nix
++++ b/pkgs/applications/terminal-emulators/havoc/default.nix
+@@ -3,8 +3,9 @@
+ , fetchFromGitHub
+ , libxkbcommon
+ , pkg-config
+-, wayland
+ , wayland-protocols
++, wayland-scanner
++, wayland
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,14 +19,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
+   };
+ 
+-  nativeBuildInputs = [
++  depsBuildBuild = [
+     pkg-config
+   ];
+ 
++  nativeBuildInputs = [
++    wayland-protocols
++    wayland-scanner
++  ];
++
+   buildInputs = [
+     libxkbcommon
+     wayland
+-    wayland-protocols
+   ];
+ 
+   dontConfigure = true;
