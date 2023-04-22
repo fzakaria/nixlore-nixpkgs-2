@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates
-Date: Sat, 22 Apr 2023 13:38:48 +0000
-Message-ID: <227595.merged.1682170728@nixpkgs.nixlore.dev>
-In-Reply-To: <227595@nixpkgs.nixlore.dev>
-References: <227595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: remove extra `"` in prestart
+Date: Sat, 22 Apr 2023 13:49:55 +0000
+Message-ID: <227557.merged.1682171395@nixpkgs.nixlore.dev>
+In-Reply-To: <227557@nixpkgs.nixlore.dev>
+References: <227557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227595
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227557
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e9f92ab23f54cd207ef5eb211c44293a5955ef0.
+Merged into master as f9391cf53863fe026c0461ed13cee3df52a7a93d.
