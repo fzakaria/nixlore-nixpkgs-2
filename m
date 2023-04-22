@@ -1,19 +1,15 @@
-From: "baduhai" <baduhai@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: 2.0-32 -> 2.0-36
-Date: Sat, 22 Apr 2023 17:39:09 +0000
-Message-ID: <226399.r1396764888@nixpkgs.nixlore.dev>
-In-Reply-To: <226399@nixpkgs.nixlore.dev>
-References: <226399@nixpkgs.nixlore.dev>
+Subject: Re: androidenv.emulateApp is bringing very old revisions of android images
+Date: Sat, 22 Apr 2023 17:42:36 +0000
+Message-ID: <226133.c1518714923@nixpkgs.nixlore.dev>
+In-Reply-To: <226133@nixpkgs.nixlore.dev>
+References: <226133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226399#pullrequestreview-1396764888
-X-GitHub-Login: baduhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226133#issuecomment-1518714923
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: baduhai <baduhai@users.noreply.github.com>
+I confirm that it's reproducible, but I cannot figure out why they are so old! I fetched the newest emulators, but it doesn't look like it's related to the reversions we have in the `androidenv` directory! My research isn't finished though, so I'll update you later.
