@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.optax: 0.1.4 -> 0.1.5
-Date: Sat, 22 Apr 2023 13:07:17 +0000
-Message-ID: <227418.merged.1682168837@nixpkgs.nixlore.dev>
-In-Reply-To: <227418@nixpkgs.nixlore.dev>
-References: <227418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnp: 0.16.2 -> 0.16.3
+Date: Sat, 22 Apr 2023 13:08:45 +0000
+Message-ID: <227225.c1518653910@nixpkgs.nixlore.dev>
+In-Reply-To: <227225@nixpkgs.nixlore.dev>
+References: <227225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227225#issuecomment-1518653910
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d503b6e1938c6cc7646b33547da4da779ba104c5.
+https://nvd.nist.gov/vuln/detail/CVE-2023-29479
+https://nvd.nist.gov/vuln/detail/CVE-2023-29480
