@@ -1,15 +1,21 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc96.newtype-generics: relax base bound
-Date: Sat, 22 Apr 2023 14:52:33 +0000
-Message-ID: <227621.merged.1682175153@nixpkgs.nixlore.dev>
-In-Reply-To: <227621@nixpkgs.nixlore.dev>
-References: <227621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add 6 vscode extensions
+Date: Sat, 22 Apr 2023 14:53:25 +0000
+Message-ID: <227581.r1396748517@nixpkgs.nixlore.dev>
+In-Reply-To: <227581@nixpkgs.nixlore.dev>
+References: <227581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227621
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581#pullrequestreview-1396748517
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 306bf7b9ceec0279eeb61a4e714f841628fdb634.
+Changes requested.
+
+Please complete meta information:
+
+- Start description as "A Visual Studio Code extension...."
+- Consider adding yourself as maintainer.
+- Use English language
