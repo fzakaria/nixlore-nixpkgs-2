@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator-qt6: 9.0.2 -> 10.0.0
-Date: Sat, 22 Apr 2023 21:42:16 +0000
-Message-ID: <225306.c1518830593@nixpkgs.nixlore.dev>
-In-Reply-To: <225306@nixpkgs.nixlore.dev>
-References: <225306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/generators: add toLua/mkLuaInline
+Date: Sat, 22 Apr 2023 23:50:48 +0000
+Message-ID: <225496.c1518898375@nixpkgs.nixlore.dev>
+In-Reply-To: <225496@nixpkgs.nixlore.dev>
+References: <225496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225306#issuecomment-1518830593
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225496#issuecomment-1518898375
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this PR?
+Thank you for suggestion on tests. Was able to catch use of wrong `toJSON` (from generators) rather than from `builtins`.
+And thank you for suggestion trying re-factoring `generateLuarocksConfig`. See https://github.com/NixOS/nixpkgs/pull/227714 for results of re-factoring.
