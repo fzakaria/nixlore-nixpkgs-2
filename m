@@ -1,59 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.webcolors: 1.12 -> 1.13
-Date: Sat, 22 Apr 2023 16:12:35 +0000
-Message-ID: <227643.patch.13fe9e4d097c@nixpkgs.nixlore.dev>
-In-Reply-To: <227643@nixpkgs.nixlore.dev>
-References: <227643@nixpkgs.nixlore.dev>
+Subject: memory leak when building: cargo-geiger
+Date: Sat, 22 Apr 2023 16:13:03 +0000
+Message-ID: <227644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227643/commits/13fe9e4d097c1819ae404ad3ec69591d4c39fad0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227644
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/webcolors/default.nix        | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/webcolors/default.nix b/pkgs/development/python-modules/webcolors/default.nix
-index 5ec245676a6a..7775228b5a5a 100644
---- a/pkgs/development/python-modules/webcolors/default.nix
-+++ b/pkgs/development/python-modules/webcolors/default.nix
-@@ -2,24 +2,31 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools
- , unittestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "webcolors";
--  version = "1.12";
--  format = "setuptools";
-+  version = "1.13";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FtBD06CP1qGxt+Pp5iZA0JeQ3OgNK91HkqF1s1/nlKk=";
-+    hash = "sha256-wiW2dMg/qSO+k9I1MwzgMANz0CiFzvIyOIE7DVZoMEo=";
-   };
- 
--  nativeCheckInputs = [ unittestCheckHook ];
-+  nativeCheckInputs = [
-+    setuptools
-+    unittestCheckHook
-+  ];
- 
--  unittestFlagsArray = [ "-s" "tests" ];
-+  unittestFlagsArray = [
-+    "-s"
-+    "tests"
-+  ];
- 
-   pythonImportsCheck = [
-     "webcolors"
+Steps to reproduce the behavior:
+```console
+nix build nixpkgs#cargo-geiger
+```
+It takes a while to compile, but when finished the memory usage goes really high in the testphase,
+during `Running tests/integration_tests.rs (target/x86_64-unknown-linux-gnu/release/deps/integration_tests-93b3a92f54ea3b19)`
+in the step `test test_package::case_1 ... ok`.
+I have to keyboard interrupt before oom-killer nukes my GUI.
+I have 16 GiB of RAM, so low memory shouldn't be the problem.
+
+### Build log
+
+[gist](https://gist.github.com/Quantenzitrone/552012f5d6c8145e82b02ee89c5b88ae)
+
+### Additional context
+
+### Notify maintainers
+
+@06kellyjac
+@evanjs
+
+### Metadata
+```console
+[user@system:~]$ nix-info -m
+- system: `"x86_64-linux"`
+- host os: `Linux 6.2.9-zen1, NixOS, 23.05 (Stoat), 23.05.20230411.3fb8eed`
+- multi-user?: `no`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.13.3`
+- channels(qz): `""`
+- channels(root): `""`
+- nixpkgs: `not found`
+```
+I'm on a flake based system, so no channels.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227644
