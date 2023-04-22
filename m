@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] vscode: bump some extensions
-Date: Sat, 22 Apr 2023 17:10:38 +0000
-Message-ID: <227038.rc1174440155@nixpkgs.nixlore.dev>
+Date: Sat, 22 Apr 2023 17:16:57 +0000
+Message-ID: <227038.rc1174440741@nixpkgs.nixlore.dev>
 In-Reply-To: <227038.rc1174436022@nixpkgs.nixlore.dev>
 References: <227038@nixpkgs.nixlore.dev> <227038.rc1174436022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227038#discussion_r1174440155
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227038#discussion_r1174440741
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,15 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +          sha256 = "sha256-wypPXiykubY33Ve/EMgmbvQe+KYaY70BZsZW77GuqDs=";
 > +          arch = "linux-x64";
 
-```nix
-let
-sources = {
- "x86_64-linux" = {
-    arch = "linux-x86"; url = "..."; hash = "...";
-  };
-};
-in sources.${stdenv.system}
-```
+Ok, that I can do.
 
-
-But look for more detailed examples elsewhere in nixpkgs
+But what method would you suggest to compute the hashes of each extension for each architecture ?
