@@ -1,20 +1,27 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
-Date: Sat, 22 Apr 2023 15:45:12 +0000
-Message-ID: <223271.c1518689615@nixpkgs.nixlore.dev>
-In-Reply-To: <223271@nixpkgs.nixlore.dev>
-References: <223271@nixpkgs.nixlore.dev>
+Date: Sat, 22 Apr 2023 16:06:13 +0000
+Message-ID: <223271.rc1174433000@nixpkgs.nixlore.dev>
+In-Reply-To: <223271.rc1166190212@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev> <223271.rc1166190212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#issuecomment-1518689615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1174433000
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Things have changed a lot due to the reworked packaging, would you like to take another look and see if the qt tools are now able to be located without patching?
+> diff --git a/pkgs/development/libraries/qt-6/patches/qtbase-find-tools-in-QTTOOLSPATH.patch b/pkgs/development/libraries/qt-6/patches/qtbase-find-tools-in-QTTOOLSPATH.patch
+> @@ -0,0 +1,46 @@
+> [...]
+> +-    set(qdoc_bin "${doc_tools_bin}/qdoc${CMAKE_EXECUTABLE_SUFFIX}")
+> +-    set(qtattributionsscanner_bin "${doc_tools_libexec}/qtattributionsscanner${CMAKE_EXECUTABLE_SUFFIX}")
+> +-    set(qhelpgenerator_bin "${doc_tools_libexec}/qhelpgenerator${CMAKE_EXECUTABLE_SUFFIX}")
+> ++    set(tool_dependencies_enabled FALSE)
+> ++
+> ++    find_path(qdoc_path name qdoc PATHS ENV QTTOOLSPATH)
+> ++    find_path(qtattributionsscanner_path name qtattributionsscanner PATHS ENV QTTOOLSPATH)
+> ++    find_path(qhelpgenerator_path name qhelpgenerator PATHS ENV QTTOOLSPATH)
 
->/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash: line 1: /nix/store/gv50hjc8an8vv95h4bd4w3dymbw1nn4a-qtbase-6.5.0/libexec/qtattributionsscanner: No such file or directory
-/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash: line 1: /nix/store/gv50hjc8an8vv95h4bd4w3dymbw1nn4a-qtbase-6.5.0/libexec/qtattributionsscanner: No such file or directory
-
-Still need patch to find the correct file path
+REGISTRY_VIEW is only meaningful on Windows platforms
