@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unciv: 4.5.15 -> 4.6.4-patch2
-Date: Sat, 22 Apr 2023 01:00:10 +0000
-Message-ID: <227529.patch.ffac060d027a@nixpkgs.nixlore.dev>
-In-Reply-To: <227529@nixpkgs.nixlore.dev>
-References: <227529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: set LLVM
+Date: Sat, 22 Apr 2023 01:09:28 +0000
+Message-ID: <227424.c1518453926@nixpkgs.nixlore.dev>
+In-Reply-To: <227424@nixpkgs.nixlore.dev>
+References: <227424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227529/commits/ffac060d027a8c2ac2b9253c0181f8d154f78975
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227424#issuecomment-1518453926
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/unciv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just managed to properly unmark llvm-ffi as broken.
 
-diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-index 8cd220aa2b16..1a827686eee6 100644
---- a/pkgs/games/unciv/default.nix
-+++ b/pkgs/games/unciv/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "4.5.15";
-+  version = "4.6.4-patch2";
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    hash = "sha256-tZsWJ3Icd5c+NU0WK1wCz2+0fk5uL6frCEd+nc5VxpQ=";
-+    hash = "sha256-LI0PfSQq90f4Ci4np5Z+JgfVgU2b380pSIqNIpm2UKQ=";
-   };
- 
-   dontUnpack = true;
+In case anyone else wants to unmark a package as broken the steps are
+
+1. update pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml to remove the fixed package
+2. run `maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh` to update transitive-broken.yaml
+3. run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` to update hackage-packages.nix
+
+The documented method in HACKING.md does not cover removing packages from broken.yaml
