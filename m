@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Systemd stage 1 networkd
-Date: Fri, 21 Apr 2023 16:41:00 +0000
-Message-ID: <169116.merged.1682095260@nixpkgs.nixlore.dev>
+Date: Sat, 22 Apr 2023 15:40:21 +0000
+Message-ID: <169116.c1518688626@nixpkgs.nixlore.dev>
 In-Reply-To: <169116@nixpkgs.nixlore.dev>
 References: <169116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169116#issuecomment-1518688626
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b27ed3229a9a3f6a093a5bc32bba8e728999c50.
+:confetti_ball: :rocket: I've been excited for this one for a while, thank you to everyone!
