@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: only use buildFHSEnvBubblewrap on x86
-Date: Sat, 22 Apr 2023 21:31:28 +0000
-Message-ID: <227479.rc1174466349@nixpkgs.nixlore.dev>
-In-Reply-To: <227479.rc1174447372@nixpkgs.nixlore.dev>
-References: <227479@nixpkgs.nixlore.dev> <227479.rc1174447372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 1.36.3 -> 1.36.4
+Date: Sat, 22 Apr 2023 21:44:23 +0000
+Message-ID: <227454.merged.1682199863@nixpkgs.nixlore.dev>
+In-Reply-To: <227454@nixpkgs.nixlore.dev>
+References: <227454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227479#discussion_r1174466349
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227454
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -371,7 +371,7 @@ with pkgs;
->  
->    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
->  
-> -  buildFHSEnv = buildFHSEnvBubblewrap;
-> +  buildFHSEnv = if stdenv.hostPlatform.isx86 then buildFHSEnvBubblewrap else buildFHSEnvChroot;
->    buildFHSEnvChroot = callPackage ../build-support/build-fhsenv-chroot { }; # Deprecated; use buildFHSEnv/buildFHSEnvBubblewrap
-
-That PR will land in nix{pkgs,os}-unstable in a few days at most: https://status.nixos.org
+Merged into master as 41f44bc0a7bdfce9135512a087fbad3af3f94b48.
