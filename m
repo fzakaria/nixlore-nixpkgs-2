@@ -1,38 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "TristanCacqueray" <TristanCacqueray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.ligo-mode: fixup meta
+Subject: [PATCH 0/1] haskell.packages.ghc96.http-api-data: distribute v0.5.1
 Date: Sat, 22 Apr 2023 16:23:48 +0000
-Message-ID: <227647.patch.61af8fa09fd9@nixpkgs.nixlore.dev>
-In-Reply-To: <227647@nixpkgs.nixlore.dev>
-References: <227647@nixpkgs.nixlore.dev>
+Message-ID: <227648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227647/commits/61af8fa09fd9c4e28e898687c4f48e2cd7d4040e
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227648
+X-GitHub-Login: TristanCacqueray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/ligo-mode/default.nix              | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix
-index 0ab249474766..a81ffcc37e7c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix
-@@ -34,10 +34,10 @@ melpaBuild {
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
--  meta = with lib; {
--    description = "A blazingly fast LSP client for Emacs";
--    homepage = "https://github.com/manateelazycat/lsp-bridge";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ ];
-+  meta = {
-+    description = "A major mode for editing LIGO source code";
-+    homepage = "https://gitlab.com/ligolang/ligo";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-   };
- }
+This PR enables building http-api-data: `nix build -L .#haskell.packages.ghc96.http-api-data`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227648
+base-commit: 70ff147052f629874b7b32e9f493d891a45e2599
