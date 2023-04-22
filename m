@@ -1,39 +1,34 @@
 From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.gio: fix build
-Date: Sat, 22 Apr 2023 21:38:44 +0000
-Message-ID: <227690.patch.355cb4ce6bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.gtk: fix build
+Date: Sat, 22 Apr 2023 21:38:45 +0000
+Message-ID: <227690.patch.e7ec5e110c85@nixpkgs.nixlore.dev>
 In-Reply-To: <227690@nixpkgs.nixlore.dev>
 References: <227690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690/commits/355cb4ce6bbc3f6f238b8a92d61332b2bec753a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690/commits/e7ec5e110c85fcffb5d920a7fb538bb6c0318069
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - More addPkgconfigDepends
+- doJailbreak
 - Tested pkgsets:
-  - [x] .#haskell.packages.ghc92.gio
-  - [x] .#haskell.packages.ghc94.gio
+  - [x] .#haskell.packages.ghc92.gtk
+  - [x] .#haskell.packages.ghc94.gtk
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 42424065e251..5dba71644c5d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -260,7 +260,11 @@ self: super: builtins.intersectAttrs super {
-   heist = addTestToolDepend pkgs.pandoc super.heist;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index a8e9c4623e2b..3721b10227c6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -225,4 +225,6 @@ in {
+   # failing during the Setup.hs phase: https://github.com/gtk2hs/gtk2hs/issues/323.
+   gtk2hs-buildtools = appendPatch ./patches/gtk2hs-buildtools-fix-ghc-9.4.x.patch super.gtk2hs-buildtools;
  
-   # https://github.com/NixOS/cabal2nix/issues/136 and https://github.com/NixOS/cabal2nix/issues/216
--  gio = disableHardening ["fortify"] (addPkgconfigDepend pkgs.glib (addBuildTool self.buildHaskellPackages.gtk2hs-buildtools super.gio));
-+  gio = lib.pipe super.gio
-+    [ (disableHardening ["fortify"])
-+      (addBuildTool self.buildHaskellPackages.gtk2hs-buildtools)
-+      (addPkgconfigDepends (with pkgs; [ glib pcre2 util-linux libselinux libsepol pcre ]))
-+    ];
-   glib = disableHardening ["fortify"] (addPkgconfigDepend pkgs.glib (addBuildTool self.buildHaskellPackages.gtk2hs-buildtools super.glib));
-   gtk3 = disableHardening ["fortify"] (super.gtk3.override { inherit (pkgs) gtk3; });
-   gtk = lib.pipe super.gtk (
++  # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
++  gtk = doJailbreak super.gtk;
+ }
