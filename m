@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.dbus-fast: 1.84.2 -> 1.85.0
-Date: Sat, 22 Apr 2023 07:51:00 +0000
-Message-ID: <227561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.9.1 -> 2.9.2
+Date: Sat, 22 Apr 2023 07:52:24 +0000
+Message-ID: <227562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227562
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/refs/tags/v1.84.2...v1.85.0
+Diff: https://github.com/projectdiscovery/nuclei/compare/v2.9.1...v2.9.2
 
-Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v1.85.0
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.9.2
 
 ###### Description of changes
 
@@ -38,5 +38,5 @@ Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v1.85.0
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227561
-base-commit: aeb61d31ff3f7a39208eadf7e7cab2d661a60081
+GitHub: https://github.com/NixOS/nixpkgs/pull/227562
+base-commit: f362b87edfca438b3d2e03e68e66a9d09d30bb29
