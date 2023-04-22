@@ -1,32 +1,28 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asterisk failed after upgrade from 22.05 to 22.11
-Date: Wed, 19 Apr 2023 10:29:46 +0000
-Message-ID: <208165.c1514500889@nixpkgs.nixlore.dev>
-In-Reply-To: <208165@nixpkgs.nixlore.dev>
-References: <208165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: add meta section to modules
+Date: Sat, 22 Apr 2023 16:31:27 +0000
+Message-ID: <208161.rc1174435783@nixpkgs.nixlore.dev>
+In-Reply-To: <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
+References: <208161@nixpkgs.nixlore.dev> <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208165#issuecomment-1514500889
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208161#discussion_r1174435783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-here's the code that sets up the dirs:
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -126,6 +162,13 @@ let self = {
+>        rev = "2.5.1";
+>        sha256 = "0va4jz36mxj76nmq05n3fgnpdad30cslg7c10vnlhdmmic9vqncd";
+>      };
+> +
+> +    meta = with lib; {
+> +      description = "Adds ability to purge content from FastCGI, proxy, SCGI and uWSGI caches";
+> +      homepage = "https://github.com/nginx-modules/ngx_cache_purge";
+> +      license = with licenses; [ bsd3 ];
 
+```suggestion
+      license = with licenses; [ bsd2 ];
 ```
-        # Copy skeleton directory tree to /var
-        for d in '${varlibdir}' '${spooldir}' '${logdir}'; do
-          # TODO: Make exceptions for /var directories that likely should be updated
-          if [ ! -e "$d" ]; then
-            mkdir -p "$d"
-            cp --recursive ${cfg.package}/"$d"/* "$d"/
-            chown --recursive ${asteriskUser}:${asteriskGroup} "$d"
-            find "$d" -type d | xargs chmod 0755
-          fi
-        done
-```
-
-note the todo :)
-
-[for the next asterisk upgrade](https://github.com/NixOS/nixpkgs/pull/227039), I've added a release note
