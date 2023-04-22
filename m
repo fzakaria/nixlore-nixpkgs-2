@@ -1,29 +1,18 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Change self to finalAttrs
-Date: Sat, 22 Apr 2023 16:04:27 +0000
-Message-ID: <227459.c1518693184@nixpkgs.nixlore.dev>
-In-Reply-To: <227459@nixpkgs.nixlore.dev>
-References: <227459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Sat, 22 Apr 2023 16:14:10 +0000
+Message-ID: <227420.rc1174433876@nixpkgs.nixlore.dev>
+In-Reply-To: <227420.rc1174412008@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev> <227420.rc1174412008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227459#issuecomment-1518693184
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#discussion_r1174433876
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The times I came across this particular issue were here:
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
 
-- https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1086946120
-- https://github.com/NixOS/nixpkgs/pull/215860#discussion_r1103897193
-
-There are others but I don't remember perfectly.
-
-About the ripgrep command, this is not the typical searching for this:
-
-```
-➜ rg -l 'mkDerivation *\( *finalAttrs' | wc -l      
-298
-➜ rg -l 'mkDerivation *\( *self' | wc -l      
-42
-```
+(can be marked as resolved)
+(also I opened the thread in the wrong place, the change was for torchaudio)
