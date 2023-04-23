@@ -1,44 +1,37 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] syncthing: 1.20.2 -> 1.20.3
-Date: Sun, 23 Apr 2023 10:54:03 +0000
-Message-ID: <227773.patch.9e96b1562d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] diffoscope: 213 -> 214
+Date: Sun, 23 Apr 2023 10:54:04 +0000
+Message-ID: <227773.patch.028ecf4eb2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/9e96b1562d67a90ca2f7cfb919f1e86b76a65a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/028ecf4eb2d9fddb04d25a33a9e35ff235812f27
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/syncthing/syncthing/releases/tag/v1.20.3
-(cherry picked from commit 6fd9b1f9cdbb09e68fefa5e74802c529f80fe6bb)
+(cherry picked from commit 54e5a04e8c0f384262b7e2e9a790f58f55e4c1ed)
 ---
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/diffoscope/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index a87f1dfdc44f..f09f9fb45ab3 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,16 +4,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.20.2";
-+      version = "1.20.3";
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 6bac37c98e75..3e087b7ab4d1 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -11,11 +11,11 @@
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "213";
++  version = "214";
  
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-U9sM7c2jCEVzTLBawRQGXZTS0jYbFH3OVFk7IkWk2bo=";
-+        hash = "sha256-8sxCTPFdf5VDysANUYqic6zq5gipTL6wmPXstJc+6bA=";
-       };
+   src = fetchurl {
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "sha256-l2kdV1QUGsS3D6Y/b485iDmQcBNIzaBywxhqfRDINX8=";
++    sha256 = "sha256-ap+U9b+pCfQ2UwqQDTx0mQ0nvXJsl4D89Q/Ecl7w+8c=";
+   };
  
--      vendorSha256 = "sha256-NuiT2GytWaGkgSyl+qoe9DjCCL7wSHc6FU8C6rsy6Vc=";
-+      vendorSha256 = "sha256-CJFKY69Iz8GrVpvUdDveMQQFj6RXApfgYjP7B1wfgfo=";
- 
-       doCheck = false;
- 
+   outputs = [ "out" "man" ];
