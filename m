@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3005.1 -> 3006.0
-Date: Sun, 23 Apr 2023 17:38:57 +0000
-Message-ID: <227649.r1396941904@nixpkgs.nixlore.dev>
-In-Reply-To: <227649@nixpkgs.nixlore.dev>
-References: <227649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: 1.0.2.2592 -> 1.1.4.3027
+Date: Sun, 23 Apr 2023 18:08:16 +0000
+Message-ID: <227750.merged.1682273296@nixpkgs.nixlore.dev>
+In-Reply-To: <227750@nixpkgs.nixlore.dev>
+References: <227750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227649#pullrequestreview-1396941904
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227750
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 8c5ec460034ec26ce37dd71e0c4d8fd79b7b48d3.
