@@ -1,18 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator-qt6: 9.0.2 -> 10.0.0
-Date: Sun, 23 Apr 2023 01:46:34 +0000
-Message-ID: <225306.c1518915898@nixpkgs.nixlore.dev>
-In-Reply-To: <225306@nixpkgs.nixlore.dev>
-References: <225306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: 1.1.77 -> 1.1.80
+Date: Sun, 23 Apr 2023 02:07:35 +0000
+Message-ID: <225257.merged.1682215655@nixpkgs.nixlore.dev>
+In-Reply-To: <225257@nixpkgs.nixlore.dev>
+References: <225257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225306#issuecomment-1518915898
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225257
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still haven't tested the situation under qt 6.5,  qtwebengine inevitably needs to be recompiled，qt6 packaging has changed a lot
-
-
-Refer to the experience of Arch, there should be no need to adjust： https://github.com/archlinux/svntogit-packages/commit/6058cf5d5f09b6f0bc821d53c944ad8478475313
+Merged into master as 873acdc9ed4cc2d92470f68b1be6521457fd2147.
