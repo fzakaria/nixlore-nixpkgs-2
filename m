@@ -1,43 +1,71 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.combine: wrap all time-dependent commands with faketime
-Date: Sun, 23 Apr 2023 19:44:39 +0000
-Message-ID: <227873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.combine: wrap all time-dependent commands with faketime
+Date: Sun, 23 Apr 2023 19:44:40 +0000
+Message-ID: <227873.patch.01379d9b2f89@nixpkgs.nixlore.dev>
+In-Reply-To: <227873@nixpkgs.nixlore.dev>
+References: <227873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227873/commits/01379d9b2f892806a439461a18c6d9d934ee1c59
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Best effort attempt at making `texlive.combine` reproducible, by adding `faketime` in front of the entire `fmtutil` call, and in front of `mtxrun`. This is instead of generating the offending formats twice.
-
-Neither is enough for full reproducibility due to bugs in LuaTeX (which embeds non-deterministic hash tables in the formats – something which is being worked on, as far as I remember) and `mtxrun` which uses a random UUID for the cache. For the latter, we may consider not generating the cache at all, as it seems like it gets regenerated for each user anyway.
-
-Supersedes #224855, should still fix #209449, and preempt other reports of this type.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227873
-base-commit: 3d3cfd0e91ed486d40484b2f1685f81e3991b9d4
+ .../tools/typesetting/tex/texlive/combine.nix | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 80070cc6cfaa..9ccd2cfe7614 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -235,19 +235,13 @@ in (buildEnv {
+     ln -sf fmtutil "$out/bin/mktexfmt"
+ 
+     texlinks "$out/bin" && wrapBin
+-    FORCE_SOURCE_DATE=1 fmtutil --sys --all | grep '^fmtutil' # too verbose
+-    #texlinks "$out/bin" && wrapBin # do we need to regenerate format links?
+ 
+-    # tex intentionally ignores SOURCE_DATE_EPOCH even when FORCE_SOURCE_DATE=1
+-    # https://salsa.debian.org/live-team/live-build/-/blob/master/examples/hooks/reproducible/0139-reproducible-texlive-binaries-fmt-files.hook.chroot#L52
+-    if [[ -f "$TEXMFSYSVAR"/web2c/tex/tex.fmt ]]
+-    then
+-      faketime $(date --utc -d@$SOURCE_DATE_EPOCH --iso-8601=seconds) tex -output-directory "$TEXMFSYSVAR"/web2c/tex -ini -jobname=tex -progname=tex tex.ini
+-    fi
+-    if [[ -f "$TEXMFSYSVAR"/web2c/luahbtex/lualatex.fmt ]]
+-    then
+-      faketime $(date --utc -d@$SOURCE_DATE_EPOCH --iso-8601=seconds) luahbtex --output-directory="$TEXMFSYSVAR"/web2c/luahbtex -ini -jobname=lualatex -progname=lualatex lualatex.ini
+-    fi
++    # many formats still ignore SOURCE_DATE_EPOCH even when FORCE_SOURCE_DATE=1
++    # libfaketime fixes non-determinism related to timestamps ignoring FORCE_SOURCE_DATE
++    # we cannot fix further randomness caused by luatex; for further details, see
++    # https://salsa.debian.org/live-team/live-build/-/blob/master/examples/hooks/reproducible/2006-reproducible-texlive-binaries-fmt-files.hook.chroot#L52
++    FORCE_SOURCE_DATE=1 TZ= faketime -f '@1980-01-01 00:00:00 x0.001' fmtutil --sys --all | grep '^fmtutil' # too verbose
++    #texlinks "$out/bin" && wrapBin # do we need to regenerate format links?
+ 
+     # Disable unavailable map files
+     echo y | updmap --sys --syncwithtrees --force
+@@ -298,14 +292,20 @@ in (buildEnv {
+ 
+   # MkIV uses its own lookup mechanism and we need to initialize
+   # caches for it.
++  # We use faketime to fix the embedded timestamps and patch the uuids
++  # with some random but constant values.
+   ''
+     if [[ -e "$out/bin/mtxrun" ]]; then
+-      mtxrun --generate
++      substitute "$TEXMFDIST"/scripts/context/lua/mtxrun.lua mtxrun.lua \
++        --replace 'cache_uuid=osuuid()' 'cache_uuid="e2402e51-133d-4c73-a278-006ea4ed734f"' \
++        --replace 'uuid=osuuid(),' 'uuid="242be807-d17e-4792-8e39-aa93326fc871",'
++      FORCE_SOURCE_DATE=1 TZ= faketime -f '@1980-01-01 00:00:00 x0.001' luatex --luaonly mtxrun.lua --generate
+     fi
+   ''
+     + bin.cleanBrokenLinks +
+   # Get rid of all log files. They are not needed, but take up space
+-  # and render the build unreproducible by their embedded timestamps.
++  # and render the build unreproducible by their embedded timestamps
++  # and other non-deterministic diagnostics.
+   ''
+     find "$TEXMFSYSVAR"/web2c -name '*.log' -delete
+   ''
