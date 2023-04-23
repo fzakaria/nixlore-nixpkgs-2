@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: apitrace doesn't work
-Date: Sun, 23 Apr 2023 17:11:40 +0000
-Message-ID: <227727.c1519113171@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 17:24:37 +0000
+Message-ID: <227727.c1519115523@nixpkgs.nixlore.dev>
 In-Reply-To: <227727@nixpkgs.nixlore.dev>
 References: <227727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227727#issuecomment-1519113171
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227727#issuecomment-1519115523
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really doubt it'll work with browsers like that, given they don't even do GPU stuff in the main process.
+Even trying the commands like `apitrace trace --api gl /home/l911p/.nix-profile/bin/google-chrome-stable --ignore-gpu-blacklist --single-process` that are on the
+[apitrace wiki for google chrome](https://github.com/apitrace/apitrace/wiki/Google-Chrome-Browser) don't work, as the browser crashes, and [here](https://gitlab.freedesktop.org/mesa/mesa/-/issues/8853) i was told that it does work with just apitrace trace <binary>
