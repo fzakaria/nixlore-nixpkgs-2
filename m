@@ -1,12 +1,12 @@
 From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
-Date: Sun, 23 Apr 2023 20:22:31 +0000
-Message-ID: <226181.rc1174638261@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 20:26:08 +0000
+Message-ID: <226181.rc1174638847@nixpkgs.nixlore.dev>
 In-Reply-To: <226181.rc1174628856@nixpkgs.nixlore.dev>
 References: <226181@nixpkgs.nixlore.dev> <226181.rc1174628856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#discussion_r1174638261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#discussion_r1174638847
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://owncloud.org";
 > +    maintainers = [ maintainers.qknight ];
 
-I wouldn't mind, I was waiting for the original author to reply.
+added
