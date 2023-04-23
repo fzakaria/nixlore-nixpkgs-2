@@ -1,16 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
-Date: Sun, 23 Apr 2023 12:41:30 +0000
-Message-ID: <227785.c1519058544@nixpkgs.nixlore.dev>
-In-Reply-To: <227785@nixpkgs.nixlore.dev>
-References: <227785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.simple-salesforce: add pyjwt as input
+Date: Sun, 23 Apr 2023 12:43:15 +0000
+Message-ID: <227792.c1519058897@nixpkgs.nixlore.dev>
+In-Reply-To: <227792@nixpkgs.nixlore.dev>
+References: <227792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1519058544
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227792#issuecomment-1519058897
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, it seems staging 8.6 is broken but fixed upstream as 8.6.1.
-The nix expression asserts that `assert lib.getVersion wineUnstable == patch.version` so I couldn't just add a different version for staging. Disabling the patchset entirely when there is already a fix seems like a waste, so I opted for this temporary workaround.
+Result of `nixpkgs-review pr 227792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.simple-salesforce
+- python310Packages.simple-salesforce.dist
+- python311Packages.simple-salesforce
+- python311Packages.simple-salesforce.dist
