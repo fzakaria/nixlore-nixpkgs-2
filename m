@@ -1,15 +1,27 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qc: init at 0.0.4
-Date: Sun, 23 Apr 2023 12:31:19 +0000
-Message-ID: <226157.c1519056557@nixpkgs.nixlore.dev>
-In-Reply-To: <226157@nixpkgs.nixlore.dev>
-References: <226157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kobodeluxe: fix game being stuck in the pause state
+Date: Sun, 23 Apr 2023 14:25:18 +0000
+Message-ID: <226299.rc1174590947@nixpkgs.nixlore.dev>
+In-Reply-To: <226299.patch.93caf78c6977@nixpkgs.nixlore.dev>
+References: <226299@nixpkgs.nixlore.dev> <226299.patch.93caf78c6977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157#issuecomment-1519056557
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226299#discussion_r1174590947
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least there should be no CI-complains about me not being a maintainer any more. 😉
+> diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
+> @@ -9,14 +9,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +      url = "https://sources.debian.org/data/main/k/${pname}/${version}-10/debian/patches/04_enemies-pipe-decl.patch";
+> +      sha256 = "sha256-myMhB7+7y6EeD+xIfeHTbJPLrulyQmzpTxuNX1azpSY=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/k/${pname}/${version}-10/debian/patches/ignore-appinputfocus.patch";
+> +      sha256 = "sha256-RTLeF2hvQJ4F9+dJvTL25VXD1RFrJsmcDsZSIYOhYYo=";
+> +    })
+> +  ];
+
+These need comments why they're necessary.
