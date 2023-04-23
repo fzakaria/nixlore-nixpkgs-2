@@ -1,47 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: angelfish
-Date: Sun, 23 Apr 2023 15:15:15 +0000
-Message-ID: <227824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/roundcube: fix remote postgresql server
+Date: Sun, 23 Apr 2023 15:15:54 +0000
+Message-ID: <227782.c1519090701@nixpkgs.nixlore.dev>
+In-Reply-To: <227782@nixpkgs.nixlore.dev>
+References: <227782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227824
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227782#issuecomment-1519090701
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build angelfish
-
-### Build log
-
-```
-error: angelfish package update is incomplete.
-              Hash for cargo dependencies is declared for version 23.03.80, but we're building 23.04.0.
-              Update the cargoSha256 and cargoShaForVersion for angelfish.
-```
-
-### Notify maintainers
-
-@dotlambda @K900 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.24, NixOS, 23.05 (Stoat), 23.05pre475225.645bc49f34f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(aroun): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/227824
+Rereading the documentation of .pgpass, the file may contain several lines and commented lines. We can document that several lines are not supported, but this PR should probably be amended to strip newlines from passwords (many text editors silently add trailing newlines to files) and to ignore comments.
