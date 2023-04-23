@@ -1,49 +1,39 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: invoke ungoogled-chromium via buildPackages
-Date: Sat, 22 Apr 2023 23:58:32 +0000
-Message-ID: <227710.patch.c86f70d0074b@nixpkgs.nixlore.dev>
-In-Reply-To: <227710@nixpkgs.nixlore.dev>
-References: <227710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-7 -> 7.1.1-8
+Date: Sun, 23 Apr 2023 00:02:27 +0000
+Message-ID: <227711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227710/commits/c86f70d0074b37599d3b13980f48284a298fc729
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227711
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ungoogled-chromium is, contrary to its name, not a build of
-chromium.  It is a patched copy of chromium's *source
-code*. Therefore, it needs to come from pkgsBuildBuild, because it
-contains python scripts which get /nix/store/.../bin/python3 patched
-into their shebangs.
----
- .../applications/networking/browsers/chromium/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-7...7.1.1-8
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 47b768cfb307..9075c405d4b5 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -15,6 +15,7 @@
- , cupsSupport ? true
- , pulseSupport ? config.pulseaudio or stdenv.isLinux
- , commandLineArgs ? ""
-+, pkgsBuildBuild
- }:
- 
- let
-@@ -59,7 +60,12 @@ let
-       inherit channel chromiumVersionAtLeast enableWideVine ungoogled;
-     };
- 
--    ungoogled-chromium = callPackage ./ungoogled.nix {};
-+    # ungoogled-chromium is, contrary to its name, not a build of
-+    # chromium.  It is a patched copy of chromium's *source code*.
-+    # Therefore, it needs to come from buildPackages, because it
-+    # contains python scripts which get /nix/store/.../bin/python3
-+    # patched into their shebangs.
-+    ungoogled-chromium = pkgsBuildBuild.callPackage ./ungoogled.nix {};
-   };
- 
-   pkgSuffix = if channel == "dev" then "unstable" else
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227711
+base-commit: 7dce69012dd912beaa37b59a8cec3941e66a5499
