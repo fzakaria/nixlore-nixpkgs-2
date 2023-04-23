@@ -1,41 +1,37 @@
-From: "figsoda" <figsoda@pm.me>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zine: 0.13.0 -> 0.14.0
-Date: Sun, 23 Apr 2023 13:41:33 +0000
-Message-ID: <227806.patch.13c90a1bfed5@nixpkgs.nixlore.dev>
-In-Reply-To: <227806@nixpkgs.nixlore.dev>
-References: <227806@nixpkgs.nixlore.dev>
+Subject: Documentation: pkgsStatic, pkgsMusl missing
+Date: Sun, 23 Apr 2023 13:41:39 +0000
+Message-ID: <227807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227806/commits/13c90a1bfed55320d2f8e7e89da82f7edfa53d3b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227807
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zineland/zine/releases/tag/v0.14.0
----
- pkgs/applications/misc/zine/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/misc/zine/default.nix b/pkgs/applications/misc/zine/default.nix
-index 939611a5628b..0659fecfc071 100644
---- a/pkgs/applications/misc/zine/default.nix
-+++ b/pkgs/applications/misc/zine/default.nix
-@@ -10,14 +10,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zine";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-N+0FEZ8TUbMs9cwPmURr39wRA+m7B4UbUOkpNmF1p9A=";
-+    sha256 = "sha256-ydcrU2nIlu7Jx7S00DZmD2lAwLIFNzfv4zzM4SwJLVc=";
-   };
- 
--  cargoHash = "sha256-2Mc1hrVJ3a1tE/Jo6MYjCfd03889raVTyLBzhCQi8ck=";
-+  cargoHash = "sha256-j87mpWuYOx7oQyUIlvqKeQ/LZ2lRxz4hyPC0TsrgX2g=";
- 
-   nativeBuildInputs = [
-     pkg-config
+pkgsStatic, pkgsMusl and probably other similar package sets are not documented at all. people don't know they exist, so all effort to maintain them is kind of wasted
+
+## Proposal
+
+Document that they exist, what they are and how and when to use them.
+
+Also show such package variants in the package search.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227807
