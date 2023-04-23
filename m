@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] hexdiff: init at unstable-2018-01-24
-Date: Sun, 23 Apr 2023 15:29:06 +0000
-Message-ID: <227680.c1519093309@nixpkgs.nixlore.dev>
-In-Reply-To: <227680@nixpkgs.nixlore.dev>
-References: <227680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.gio & haskellPackages.gtk Fixes
+Date: Sun, 23 Apr 2023 15:59:04 +0000
+Message-ID: <227690.c1519099046@nixpkgs.nixlore.dev>
+In-Reply-To: <227690@nixpkgs.nixlore.dev>
+References: <227690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227680#issuecomment-1519093309
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690#issuecomment-1519099046
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use rebase instead of merge.
+This looks good to me, and building `.#haskell.packages.ghc9{2,4}.g{io,tk}` works. 
+
+* You haven’t actually split converting into pipe and adding one override into different commits, like sterni asked.
+* You have unneccessary parentheses around doJailbreak
+* The jailbreak should have a comment with a link to an upstream issue about the restrictive text bound or a link about the unreleased fix or something. If neccessary you need to open an issue like that.
