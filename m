@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyasn1-modules: 0.2.8 -> 0.3.0, python310Packages.pyasn1: 0.4.8 -> 0.5.0
-Date: Sun, 23 Apr 2023 21:00:22 +0000
-Message-ID: <227630.c1519166907@nixpkgs.nixlore.dev>
-In-Reply-To: <227630@nixpkgs.nixlore.dev>
-References: <227630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.gio & haskellPackages.gtk Fixes
+Date: Sun, 23 Apr 2023 21:01:30 +0000
+Message-ID: <227690.c1519167213@nixpkgs.nixlore.dev>
+In-Reply-To: <227690@nixpkgs.nixlore.dev>
+References: <227690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227630#issuecomment-1519166907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690#issuecomment-1519167213
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need to split the commits that much, three would already be enough IMO
+Sorry, forgot this earlier, but I have one last change request. The `doJailbreak` does not belong in this file but into configuration-ghc-9.4.x.nix if you move it into a separate override there I will merge this.
