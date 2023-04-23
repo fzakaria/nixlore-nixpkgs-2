@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2socks: 2.4.1 -> 2.5.0
-Date: Sun, 23 Apr 2023 09:50:01 +0000
-Message-ID: <227745.merged.1682243401@nixpkgs.nixlore.dev>
-In-Reply-To: <227745@nixpkgs.nixlore.dev>
-References: <227745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.16 -> 0.5.17
+Date: Sun, 23 Apr 2023 09:53:29 +0000
+Message-ID: <227558.r1396877925@nixpkgs.nixlore.dev>
+In-Reply-To: <227558@nixpkgs.nixlore.dev>
+References: <227558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227558#pullrequestreview-1396877925
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 758f9a685ecbfcac6cd62b36dd6aa7d6c2500c63.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
