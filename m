@@ -1,38 +1,29 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "jankaifer" <jankaifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octopus: 12.1 -> 12.2
-Date: Sun, 23 Apr 2023 19:54:21 +0000
-Message-ID: <227874.patch.94add426514a@nixpkgs.nixlore.dev>
-In-Reply-To: <227874@nixpkgs.nixlore.dev>
-References: <227874@nixpkgs.nixlore.dev>
+Subject: Re: Hyper fails with `innerError Error: Cannot find module '../build/Debug/pty.node'`
+Date: Sun, 23 Apr 2023 19:56:10 +0000
+Message-ID: <227872.c1519143216@nixpkgs.nixlore.dev>
+In-Reply-To: <227872@nixpkgs.nixlore.dev>
+References: <227872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227874/commits/94add426514aab7e9c9dd39e5631f5a49a8c8722
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227872#issuecomment-1519143216
+X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/octopus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
-index cc145baef037..4fb077e4985d 100644
---- a/pkgs/applications/science/chemistry/octopus/default.nix
-+++ b/pkgs/applications/science/chemistry/octopus/default.nix
-@@ -12,13 +12,13 @@ assert (blas.isILP64 == arpack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "octopus";
--  version = "12.1";
-+  version = "12.2";
- 
-   src = fetchFromGitLab {
-     owner = "octopus-code";
-     repo = "octopus";
-     rev = version;
--    sha256 = "sha256-dQdb4wGKOQefrgtQVorq6EH9IiAh1tMmj3GiZOXgTBY=";
-+    sha256 = "sha256-tM3D0geOT+8X3EofI+iPR48z8LKFSxQMoO/W/be+OFg=";
-   };
- 
-   nativeBuildInputs = [
+Oh, It rethrows the original error, so the relevant part of the log is just this:
+```
+Uncaught Exception:
+Error: `node-pty` failed to load. Typically this means that it was built incorrectly. Please check the `readme.md` to more info.
+    at createNodePtyError (/nix/store/w7xdsx4cpzvvlp2c85k89l1lgvn42mnl-hyper-3.4.1/opt/Hyper/resources/app.asar/session.js:39:34)
+    at Object.<anonymous> (/nix/store/w7xdsx4cpzvvlp2c85k89l1lgvn42mnl-hyper-3.4.1/opt/Hyper/resources/app.asar/session.js:46:11)
+    at Module._compile (node:internal/modules/cjs/loader:1120:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1175:10)
+    at Module.load (node:internal/modules/cjs/loader:988:32)
+    at Module._load (node:internal/modules/cjs/loader:829:12)
+    at c._load (node:electron/js2c/asar_bundle:5:13343)
+    at Function._load (/nix/store/w7xdsx4cpzvvlp2c85k89l1lgvn42mnl-hyper-3.4.1/opt/Hyper/resources/app.asar/plugins.js:103:37)
+    at Module.require (node:internal/modules/cjs/loader:1012:19)
+    at require (node:internal/modules/cjs/helpers:102:18)
+```
