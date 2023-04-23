@@ -1,17 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/roundcube: fix remote postgresql server
-Date: Sun, 23 Apr 2023 16:55:08 +0000
-Message-ID: <227782.c1519109609@nixpkgs.nixlore.dev>
-In-Reply-To: <227782@nixpkgs.nixlore.dev>
-References: <227782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netassert: init at 2.0.1
+Date: Sun, 23 Apr 2023 16:56:34 +0000
+Message-ID: <227838.c1519109873@nixpkgs.nixlore.dev>
+In-Reply-To: <227838@nixpkgs.nixlore.dev>
+References: <227838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227782#issuecomment-1519109609
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227838#issuecomment-1519109873
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would suggest, to add a warning to the documentation, that only a single line and no comments are supportet. I could also replace file_get_contents with file(..)[0] to only read the first line.
+Result of `nixpkgs-review pr 227838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Either is fine by me.
+  1 package built:
+
+- netassert
