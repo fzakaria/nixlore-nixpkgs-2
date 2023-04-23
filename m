@@ -1,37 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: Fix install phase parallelism and harden against future failures
-Date: Sun, 23 Apr 2023 09:20:00 +0000
-Message-ID: <227677.r1396872352@nixpkgs.nixlore.dev>
-In-Reply-To: <227677@nixpkgs.nixlore.dev>
-References: <227677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add 6 vscode extensions
+Date: Sun, 23 Apr 2023 09:23:02 +0000
+Message-ID: <227581.c1519008557@nixpkgs.nixlore.dev>
+In-Reply-To: <227581@nixpkgs.nixlore.dev>
+References: <227581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227677#pullrequestreview-1396872352
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581#issuecomment-1519008557
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, but the build is failing for me with:
+> Matching request, @drupol could you provide the specify Community Guidelines or a kind of RFC about the vscode-extension should start by `A Visual Studio Code extension` ? This doesn't look like a community norms , because I found there are only 35 descriptions of compliance throughout the document.
 
-```
-if test -d /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/icons/locolor/16x16/apps -a -w /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/icons/locolor/16x16/apps \
-        -a ! -f /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/icons/locolor/16x16/apps/gvim.png; then \
-   cp ../runtime/vim16x16.png /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/icons/locolor/16x16/apps/gvim.png; \
-fi
-if test -d /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/applications -a -w /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/applications; then \
-   if test -f po/vim.desktop -a -f po/gvim.desktop; then \
-        cp po/vim.desktop po/gvim.desktop \
-                /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/applications; \
-   else \
-        cp ../runtime/vim.desktop \
-                ../runtime/gvim.desktop \
-                /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/applications; \
-   fi; \
-   if test -z "" -a -x ""; then \
-       -q /nix/store/3aip4s6qj3v0bkvp7p37g84n4iyan4r2-vim-9.0.1441/share/applications; \
-   fi \
-fi
-make[1]: Leaving directory '/build/source/src'
-/nix/store/5s1yg5l36wzgy1dj0vv1ibarc4g7vrdr-stdenv-linux/setup: eval: line 131: syntax error: unexpected end of file
-```
+While there may not be any official community guidelines or RFC specifically about the naming conventions for Visual Studio Code extensions, it's important to maintain consistency and follow the general best practices for extension descriptions.
+
+Considering your past experiences and to ensure a consistent style across different extensions, it's reasonable to suggest that the extension's description should start with "A Visual Studio Code extension". I asked you to fix your PR since it was asked to me when I submitted the same kind of PR (see my previous comments about it).
