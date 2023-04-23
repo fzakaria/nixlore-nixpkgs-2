@@ -1,47 +1,42 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cinnabar: 0.6.0 -> 0.6.1
-Date: Sun, 23 Apr 2023 13:33:10 +0000
-Message-ID: <227802.patch.d509c7a3e1df@nixpkgs.nixlore.dev>
-In-Reply-To: <227802@nixpkgs.nixlore.dev>
-References: <227802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texlive: unpack and expose useful tlpkg/ content; run postaction scripts
+Date: Sun, 23 Apr 2023 13:35:20 +0000
+Message-ID: <227803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227802/commits/d509c7a3e1dfc29f40e74320e626125d5b2a8dad
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227803
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-cinnabar/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Bring `texlive` closer to a native install by exposing the content of the `tlpkg/` folder of some (just 8) packages, including `texlive.infra` that was previously absent, and by running the `postaction` scripts which the TeX Live installer would normally do.
 
-diff --git a/pkgs/applications/version-management/git-cinnabar/default.nix b/pkgs/applications/version-management/git-cinnabar/default.nix
-index 18d4d58fd6a8..1e935a900e9a 100644
---- a/pkgs/applications/version-management/git-cinnabar/default.nix
-+++ b/pkgs/applications/version-management/git-cinnabar/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-cinnabar";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "glandium";
-     repo = "git-cinnabar";
-     rev = version;
--    sha256 = "IV7K/49IN2HMek247GWr5ybZRozHsnCm8RItC9sqFXc=";
-+    sha256 = "VvfoMypiFT68YJuGpEyPCxGOjdbDoF6FXtzLWlw0uxY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    sha256 = "YWhGAp64GAlySgUvDrD6qaNlc09swe1xCkvEpFR1ytg=";
-+    sha256 = "GApYgE7AezKmcGWNY+dF1Yp1TZmEeUdq3CsjvMvo/Rw=";
-   };
- 
-   ZSTD_SYS_USE_PKG_CONFIG = true;
+We do not need to set `PERL5LIB` anymore, nor we need `${bin.core}/share/texmf-dist` (to the point that we could delete it altogether).
+
+Edit: updated description.
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227803
+base-commit: 859cd545bbb51695e84e60b43c8c15a393618734
