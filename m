@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjack2: move headers to "dev" outputs
-Date: Sun, 23 Apr 2023 11:56:58 +0000
-Message-ID: <226315.c1519048199@nixpkgs.nixlore.dev>
-In-Reply-To: <226315@nixpkgs.nixlore.dev>
-References: <226315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qc: init at 0.0.4
+Date: Sun, 23 Apr 2023 12:31:19 +0000
+Message-ID: <226157.c1519056557@nixpkgs.nixlore.dev>
+In-Reply-To: <226157@nixpkgs.nixlore.dev>
+References: <226157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226315#issuecomment-1519048199
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226157#issuecomment-1519056557
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed `timidity` cleanup as https://github.com/NixOS/nixpkgs/pull/227789
+At least there should be no CI-complains about me not being a maintainer any more. 😉
