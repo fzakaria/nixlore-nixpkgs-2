@@ -1,17 +1,44 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: change 'sha256'-style attributes 'hash'-style attributes
-Date: Sun, 23 Apr 2023 21:30:11 +0000
-Message-ID: <227783.c1519172670@nixpkgs.nixlore.dev>
-In-Reply-To: <227783@nixpkgs.nixlore.dev>
-References: <227783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: introduce `virtualisation.mountHostNixStore` option
+Date: Sun, 23 Apr 2023 21:30:23 +0000
+Message-ID: <227881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227783#issuecomment-1519172670
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227881
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually we haven't decided whether SRI hash and the hash attribute is the preferred way forward ([NixOS/rfcs#131](https://github.com/NixOS/rfcs/pull/131)), but `hash` looks nicer/DRYer than `sha256` anyway. ¯_(ツ)_/¯
+###### Description of changes
 
-Okay, I was told to keep them unchanged (`hash` and `vendorHash`) in https://github.com/NixOS/nixpkgs/pull/227351#discussion_r1174387536 . So, people seem to have different opinions about what should be.
+Now that `useBootLoader` produces a full system image, moving disk images can be slow because they have a full Nix store in them.
+
+It does not make sense to keep the 9p mountpoint to shadow the /nix/store of the VM.
+
+We disable it if we have `useBootLoader` and introduce an option for easy overrides.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227881
+base-commit: ca5a4e8b6647a6511a39092725d0a8ad442c1c69
