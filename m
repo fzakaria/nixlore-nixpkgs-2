@@ -1,43 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxxy: 0.6.3 -> 0.6.4
-Date: Sun, 23 Apr 2023 18:59:59 +0000
-Message-ID: <227862.patch.2d248b097854@nixpkgs.nixlore.dev>
-In-Reply-To: <227862@nixpkgs.nixlore.dev>
-References: <227862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-iodine: 2019-11-05 -> 2022-07-28
+Date: Sun, 23 Apr 2023 19:07:27 +0000
+Message-ID: <227788.rc1174629112@nixpkgs.nixlore.dev>
+In-Reply-To: <227788.patch.1fba9f5fed5b@nixpkgs.nixlore.dev>
+References: <227788@nixpkgs.nixlore.dev> <227788.patch.1fba9f5fed5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227862/commits/2d248b097854b17a553ca3e131b5efa5b68cf17f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227788#discussion_r1174629112
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/queer/boxxy/compare/v0.6.3...v0.6.4
----
- pkgs/tools/misc/boxxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/networkmanager/iodine/default.nix b/pkgs/tools/networking/networkmanager/iodine/default.nix
+> @@ -3,28 +3,23 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.gnome.org";
+>      owner = "GNOME";
+>      repo = "network-manager-iodine";
+> -    rev = "2ef0abf089b00a0546f214dde0d45e63f2990b79";
+> -    sha256 = "1ps26fr9b1yyafj7lrzf2kmaxb0ipl0mhagch5kzrjdsc5xkajz7";
+> +    rev = "8ca3e0dc";
 
-diff --git a/pkgs/tools/misc/boxxy/default.nix b/pkgs/tools/misc/boxxy/default.nix
-index b43685513fa8..1de9bd0469d1 100644
---- a/pkgs/tools/misc/boxxy/default.nix
-+++ b/pkgs/tools/misc/boxxy/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "boxxy";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "queer";
-     repo = "boxxy";
-     rev = "v${version}";
--    hash = "sha256-c1AZz5WwSie0lenH0LoPOvR4VWd7pYd59WWmjFn6HiQ=";
-+    hash = "sha256-OUnvjn58jVMg4wYwoSMsqQvy5yveF+KeRjkjvB1W/Q4=";
-   };
- 
--  cargoHash = "sha256-840W5wyOV+nTr9HzftOUlUwZ1JRe7+FWTG4Q2L+yCXM=";
-+  cargoHash = "sha256-UhtxvEK3hknBdLS1eOlEPng+THoPuhYGIFhYz4LpF5E=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Please use the full hash to reduce the chance of collisions in the future.
