@@ -1,41 +1,41 @@
-From: =?utf-8?q?=EF=BD=88=EF=BD=89=EF=BD=8C=EF=BD=8A=EF=BD=95=EF=BD=93=EF=BD=94?= =?utf-8?q?=EF=BD=89?= <hiljusti@so.dang.cool>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] sigi: 3.4.0 -> 3.4.2
-Date: Sun, 23 Apr 2023 10:53:30 +0000
-Message-ID: <227773.patch.0a242ce1f8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] atlassian-jira: 8.22.2 -> 8.22.4
+Date: Sun, 23 Apr 2023 10:53:31 +0000
+Message-ID: <227773.patch.d95d417ffd1a@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/0a242ce1f8a6b03d0ac9cad5708d85ccdf8b7c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/d95d417ffd1af24292988da9b26119ca9570f340
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4cbc03186a339351bf78eae7a36905ce3ee8252)
----
- pkgs/applications/misc/sigi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+includes fix for CVE-2022-26135
 
-diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
-index 827c1b71ff2d..28aaf9dd72c8 100644
---- a/pkgs/applications/misc/sigi/default.nix
-+++ b/pkgs/applications/misc/sigi/default.nix
-@@ -2,14 +2,14 @@
+https://confluence.atlassian.com/jira/jira-server-security-advisory-29nd-june-2022-1142430667.html
+https://confluence.atlassian.com/jirasoftware/issues-resolved-in-8-22-4-1141486890.html
+(cherry picked from commit 50dff7c678cf9f17ae27f6465a21ff366eb18f08)
+---
+ pkgs/servers/atlassian/jira.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index e9d38a41c029..6434a756bcd8 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -8,11 +8,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "sigi";
--  version = "3.4.0";
-+  version = "3.4.2";
+ stdenv.mkDerivation rec {
+   pname = "atlassian-jira";
+-  version = "8.22.2";
++  version = "8.22.4";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-wqdgrFeB3YuMo/r4ndqRZCz+M1WuUvX2pHHkyNMdnvo=";
-+    sha256 = "sha256-YlTawz09i7k5QxaybKSo4IhECs6UdDSNV+ylIJgKPt4=";
+   src = fetchurl {
+     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "sha256-j9JUIK4GOdY9rMLPZcWbjWUh/s2ZkoVEQBNAIqHhdYI=";
++    sha256 = "sha256-Zog0m8tsx8mDLU1rsW5zhhHgyRmi4JGWuy9DV8yp9nY=";
    };
  
--  cargoSha256 = "sha256-103zhlskzhEj6oUam7YDRWiSPTaV2PPJhzP7QeMBtDQ=";
-+  cargoSha256 = "sha256-L4eIGxQTM+sZWXWZDGtSwsCT54CWLbyPQ9b+Jf6s94U=";
-   nativeBuildInputs = [ installShellFiles ];
- 
-   # In case anything goes wrong.
+   buildPhase = ''
