@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: 0.15.0 -> 0.15.1
-Date: Sun, 23 Apr 2023 09:26:19 +0000
-Message-ID: <227758.patch.b65f68fdcdd3@nixpkgs.nixlore.dev>
-In-Reply-To: <227758@nixpkgs.nixlore.dev>
-References: <227758@nixpkgs.nixlore.dev>
+Subject: nginxModules.lua is broken.
+Date: Sun, 23 Apr 2023 09:42:17 +0000
+Message-ID: <227759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227758/commits/b65f68fdcdd3194191bdc922ce23c382fe4fb361
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227759
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index 189105ab5452..7924d7f70f6f 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "lima";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "lima-vm";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jmVgrrbxkvzDkUYpNivz3jOOEEkr90iS5W4aY3L7Cug=";
-+    sha256 = "sha256-uZE827dc79i7JPxHDI3kmAANN9XUIuhR0c9BUe92DyQ=";
-   };
- 
--  vendorHash = "sha256-8YmApeijOmWFfLu4UJTa1Ufn0RbaO4TKe7QHvjluMRg=";
-+  vendorHash = "sha256-CysPzlup8TVVR4rCm3cWTjnxwJznMv0wbaeCC0ofWSU=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ]
-     ++ lib.optionals stdenv.isDarwin [ xcbuild.xcrun sigtool ];
+I have this in my configuration.nix:
+```nix 
+  services.nginx = {
+    enable = true;
+    additionalModules = [ pkgs.nginxModules.lua ];
+};
+```
+gives me this error when trying to use the module:
+```
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './lib/lua/5.1/loadall.so') in /nix/store/w5b5p6pqjsp3iqvmbnrg1s9v8pjdyx33-nginx.conf>
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './resty.so'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './lib/lua/5.1/resty.so'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './lib/lua/5.1/loadall.so'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './resty/core.so'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './lib/lua/5.1/resty/core.so'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './resty/core/init.lua'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './resty/core.lua'
+Apr 23 21:09:00 Selene nginx[1314676]:         no file './share/lua/5.1/resty/core.lua'
+Apr 23 21:09:00 Selene nginx[1314676]:         no field package.preload['resty.core']
+Apr 23 21:09:00 Selene nginx[1314676]: nginx: [alert] failed to load the 'resty.core' module (https://github.com/openresty/lua-resty-core); >
+Apr 23 21:09:00 Selene nginx[1314676]: nginx: [alert] detected a LuaJIT version which is not OpenResty's; many optimizations will be disable>
+Apr 23 21:09:00 Selene systemd[1]: Started Nginx Web Server.
+```
+### Additional context
+https://github.com/openresty/lua-nginx-module/issues/1633
+
+This mentions a `lua_package_path` directive requirement, but I can't seem to find what variable to use for this.
+
+### Notify maintainers
+@thoughtpolice @raskin @fpletz @globin @ajs124
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.7, NixOS, 23.05 (Stoat), 23.05pre447289.9b97ad7b433`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227759
