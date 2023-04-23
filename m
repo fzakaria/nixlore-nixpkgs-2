@@ -1,25 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleearth-pro: Avoid dragging in stdenv
-Date: Sun, 23 Apr 2023 21:13:53 +0000
-Message-ID: <227793.c1519170000@nixpkgs.nixlore.dev>
-In-Reply-To: <227793@nixpkgs.nixlore.dev>
-References: <227793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darling: init at unstable-2023-05-02
+Date: Sun, 23 Apr 2023 21:16:33 +0000
+Message-ID: <227765.rc1174653821@nixpkgs.nixlore.dev>
+In-Reply-To: <227765.patch.29bca808c170@nixpkgs.nixlore.dev>
+References: <227765@nixpkgs.nixlore.dev> <227765.patch.29bca808c170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227793#issuecomment-1519170000
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227765#discussion_r1174653821
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By only copying the directories from the upstream package, the number of paths
-in the closure is reduced noticably (size not so much):
+> diff --git a/pkgs/applications/emulators/darling/default.nix b/pkgs/applications/emulators/darling/default.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +, dbus
+> +, libGLU
+> +, fuse
+> +, ffmpeg
+> +, pulseaudio
+> +
+> +, makeWrapper
+> +, python2 ? null
 
-But if you look at the size of the whole closure, there _is_ a big size difference:
-
-```
-$ du -sch $(nix-store -qR result-before) | grep total
-1.5G    total
-$ du -sch $(nix-store -qR result) | grep total
-894M    total
+```suggestion
+, python2
 ```
