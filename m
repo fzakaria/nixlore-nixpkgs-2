@@ -1,19 +1,15 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.gio & haskellPackages.gtk Fixes
-Date: Sun, 23 Apr 2023 15:59:04 +0000
-Message-ID: <227690.c1519099046@nixpkgs.nixlore.dev>
-In-Reply-To: <227690@nixpkgs.nixlore.dev>
-References: <227690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Integrate transitive-broken into regeneration script
+Date: Sun, 23 Apr 2023 16:00:21 +0000
+Message-ID: <227662.merged.1682265621@nixpkgs.nixlore.dev>
+In-Reply-To: <227662@nixpkgs.nixlore.dev>
+References: <227662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690#issuecomment-1519099046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227662
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me, and building `.#haskell.packages.ghc9{2,4}.g{io,tk}` works. 
-
-* You haven’t actually split converting into pipe and adding one override into different commits, like sterni asked.
-* You have unneccessary parentheses around doJailbreak
-* The jailbreak should have a comment with a link to an upstream issue about the restrictive text bound or a link about the unreleased fix or something. If neccessary you need to open an issue like that.
+Merged into haskell-updates as 4f3418e4d0e8374423a4ef93fd3b7625b207ba3e.
