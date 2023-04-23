@@ -1,17 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [NVIDIA] Missing hardware acceleration libraries (Wayland)?
-Date: Sun, 23 Apr 2023 11:52:19 +0000
-Message-ID: <224332.c1519047218@nixpkgs.nixlore.dev>
-In-Reply-To: <224332@nixpkgs.nixlore.dev>
-References: <224332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: make faust2sc script available
+Date: Sun, 23 Apr 2023 12:36:15 +0000
+Message-ID: <224395.c1519057504@nixpkgs.nixlore.dev>
+In-Reply-To: <224395@nixpkgs.nixlore.dev>
+References: <224395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1519047218
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#issuecomment-1519057504
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know the drivers in `/run/opengl-driver/lib/dri/` are only used by `libva` for video acceleration. If those drivers can't be loaded it should fall back on software decoding without affecting the program itself and unless it is trying to play a video it shouldn't result in a black screen.
+hi @magnetophon  
 
-@SuperSandro2000 - you're listed as maintainer on `libva`, have you seen these errors before?
+i am also still learning how to use flakes. But it was a good exercise to create a test environment to test a faust generated UGen. You can use this repository as described in the readme to test this PR https://github.com/olafklingt/faust2sc_test 
+
+if it doesn't work please tell me here or on matrix
