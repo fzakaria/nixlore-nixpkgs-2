@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.8.9 -> 10.8.10
-Date: Sun, 23 Apr 2023 16:53:14 +0000
-Message-ID: <227830.c1519109293@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 16:53:16 +0000
+Message-ID: <227830.c1519109298@nixpkgs.nixlore.dev>
 In-Reply-To: <227830@nixpkgs.nixlore.dev>
 References: <227830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830#issuecomment-1519109293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830#issuecomment-1519109298
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
