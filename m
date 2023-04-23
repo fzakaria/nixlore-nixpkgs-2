@@ -1,114 +1,288 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texlive: execute postaction scripts
-Date: Sun, 23 Apr 2023 13:35:22 +0000
-Message-ID: <227803.patch.1623309ee2df@nixpkgs.nixlore.dev>
-In-Reply-To: <227803@nixpkgs.nixlore.dev>
-References: <227803@nixpkgs.nixlore.dev>
+Subject: nodejs builds different on my system, compared to inside a docker container
+Date: Sun, 23 Apr 2023 13:39:08 +0000
+Message-ID: <227804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227803/commits/1623309ee2df85e952f79ea7ed7c75137b48f48b
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227804
+X-GitHub-Login: aaronpkelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 11 +++++++++++
- pkgs/tools/typesetting/tex/texlive/default.nix |  2 ++
- pkgs/tools/typesetting/tex/texlive/tl2nix.sed  |  3 +++
- pkgs/tools/typesetting/tex/texlive/tlpdb.nix   |  5 +++++
- 4 files changed, 21 insertions(+)
+## Issue description
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 540ac10cfc52..76f4f9ba841b 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -248,6 +248,17 @@ in (buildEnv {
-     done
-     }
-   '' +
-+  # texlive postactions (see TeXLive::TLUtils::_do_postaction_script)
-+  (lib.concatMapStrings (pkg: ''
-+    postaction='${pkg.postactionScript}'
-+    case "$postaction" in
-+      *.pl) postInterp=perl ;;
-+      *.texlua) postInterp=texlua ;;
-+      *) postInterp= ;;
-+    esac
-+    echo "postaction install script for ${pkg.pname}: ''${postInterp:+$postInterp }$postaction install $TEXMFROOT"
-+    $postInterp "$TEXMFROOT/$postaction" install "$TEXMFROOT"
-+  '') (lib.filter (pkg: pkg ? postactionScript) pkgList.tlpkg)) +
-   # texlive post-install actions
-   ''
-     ln -sf "$TEXMFDIST"/scripts/texlive/updmap.pl "$out"/bin/updmap
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index ec0c79ab1ab5..972462c1d5db 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -178,6 +178,8 @@ let
-           } // lib.optionalAttrs (tlType == "run") {
-             hasFormats = args.hasFormats or false;
-             hasHyphens = args.hasHyphens or false;
-+          } // lib.optionalAttrs (tlType == "tlpkg" && args ? postactionScript) {
-+            postactionScript = args.postactionScript;
-           };
-         } // lib.optionalAttrs (fixedHash != null) {
-           outputHash = fixedHash;
-diff --git a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-index c4317a7aea93..94b10ba6f776 100644
---- a/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-+++ b/pkgs/tools/typesetting/tex/texlive/tl2nix.sed
-@@ -66,6 +66,9 @@ $a}
-     s/^.*\n//          # remove saved lines, resume processing
-   }
- 
-+  # extract postaction scripts (right now, at most one per package, so a string suffices)
-+  s/^postaction script file=(.*)$/  postactionScript = "\1";/p
-+
-   # extract hyphenation patterns and formats
-   # (this may create duplicate lines, use uniq to remove them)
-   /^execute\sAddHyphen/i\  hasHyphens = true;
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
-index fc11112cf682..2d932c76d1b2 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
-@@ -13966,6 +13966,7 @@
-   deps = [
-     "glyphlist"
-   ];
-+  postactionScript = "tlpkg/tlpostcode/dvipdfmx.pl";
-   sha512.run = "6dd78f4b5cabb51c3bd9988fa46bf90a5a79b3d3293257a4c563a8a76a5a03eb167ce3ec0d4ce6ed05412a551eb201f2379a50a97ac5355ebe833f7b34cee4b4";
-   sha512.doc = "00dce9b36eefd1788bbe455b2e5104efd9afc8bd891aeafb2cd9bdee406eeb25ab520e42e614e9d2363eb6a7273232bc3c4805bacd82a22099c5ffc438e852cb";
-   hasRunfiles = true;
-@@ -18806,6 +18807,7 @@
- };
- "haranoaji" = {
-   revision = 66119;
-+  postactionScript = "tlpkg/tlpostcode/haranoaji-tlpost.pl";
-   sha512.run = "96100a78ab4292a4dc656fb70e2973f75ece3964f3a0d85d9f9153b7052ea90c14f074b195d31e46465dc52ea0516541a16981239abf552861dbca16fac3ab1d";
-   sha512.doc = "bb4161c95b760c9c103f086c134d7f7528dafd92f82623dd95322ea644b86c35e2baef05170c3c67a7f1c4905dc8a5fd40108db1c65074b558eec69f0e3c6910";
-   hasRunfiles = true;
-@@ -31282,6 +31284,7 @@
- };
- "ptex-fontmaps" = {
-   revision = 59711;
-+  postactionScript = "tlpkg/tlpostcode/ptex-fontmaps-tlpost.pl";
-   sha512.run = "16afa97812d830b2b98f657f67ef690da420afe63ccf6f002131101f3ce9a03ff6e5170db1b316e9db521e4cdf89c7aedf26c57be162bf1c5b48fa4226e5e029";
-   sha512.doc = "affd6dde30276fa680a0d99d0a51650ee95260535dff717801d61ccb8165c5526047e46ad6478367a439e9a84721500128062b8cb6a1f33a25a65fadae4547f1";
-   sha512.source = "eb450119b3897f9e8374d29a3a9512819a05263d5829c81d56dc00dd35995133d1a3cfcadc59ce2aea52ac8b5bc195d27446f159356e63b433e235d1098e93b5";
-@@ -31304,6 +31307,7 @@
- };
- "ptex2pdf" = {
-   revision = 64072;
-+  postactionScript = "tlpkg/tlpostcode/ptex2pdf-tlpost.pl";
-   sha512.run = "1893a49eb389914d7a9247dece7f67d9d6af05efca77801130726d6422b1a0150b56f29d3f133f433d70989f6ffcc2b44d209cd044c84ee0833c2f77b87f3e46";
-   sha512.doc = "f193b44004b487d93f025b34b72a17cbaf4111b1a6e1ceb4ac1b69c6c07aa4dce46cde510cbd01fb71fb08c06f7bbb415a4a8051de5861f1f586b756060f386f";
-   hasRunfiles = true;
-@@ -39929,6 +39933,7 @@
-     "xetexconfig"
-   ];
-   hasFormats = true;
-+  postactionScript = "tlpkg/tlpostcode/xetex.pl";
-   sha512.run = "e9f0aebda0a7fb36e2cbce4dd49e965335438c4ebf2d41eb8e19eabe29617239dd67e7e3433a8c75fd40f072a2c6753a7d0762afd34fca4130929e51888aaabf";
-   sha512.doc = "31f03ee1ae00bc7883109ab7b7374feedc384d86b491873e90797658eae12299dd60b95edc1c86f1faa61a0b7a952cca23993e991863b37e49c27afd6c21c034";
-   hasRunfiles = true;
+When I try to run nodejs on my nixos system, it attempts to build nodejs from source, rather than use the binary cache
+
+### Steps to reproduce
+
+Run this command on my system, you can see it attempts to build nodejs from source, this is bad:
+```
+$ nix-shell -p nodejs --dry-run
+these derivations will be built:
+  /nix/store/gxr007lvkx23j75pdp94pr44ivgrwyy3-nodejs-18.15.0.drv
+these paths will be fetched (38.69 MiB download, 39.19 MiB unpacked):
+  /nix/store/3fah1gvzz9a1la4dr1qp4r8jvk22iz82-pkg-config-0.29.2
+  /nix/store/7g1ahlh4arijw4gzggbcjdz00gjpp4b2-node-v18.15.0.tar.xz
+  /nix/store/9fqaqjjjvgk8fcy05319dhpgg7zwhvfx-http-parser-2.9.4
+  /nix/store/liawqp5fjqna6gnrpp8rs3x1gfb5fxjj-pkg-config-wrapper-0.29.2
+```
+Here is the derivation that's being used for nodejs, `nix show-derivation /nix/store/gxr007lvkx23j75pdp94pr44ivgrwyy3-nodejs-18.15.0.drv`:
+```
+{
+  "/nix/store/gxr007lvkx23j75pdp94pr44ivgrwyy3-nodejs-18.15.0.drv": {
+    "outputs": {
+      "libv8": {
+        "path": "/nix/store/9ip3sqyc3f0m1306rqsny84hlgxsbcf9-nodejs-18.15.0-libv8"
+      },
+      "out": {
+        "path": "/nix/store/q8pgawgndzhjfxns3mrcb7aahkr8kxc6-nodejs-18.15.0"
+      }
+    },
+    "inputSrcs": [
+      "/nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh",
+      "/nix/store/ay9ps6p97mf12nybf9d4r3nyina81b87-setup-hook.sh",
+      "/nix/store/cg9pf70w99aa7nbwm08kwchplb6rqshc-revert-arm64-pointer-auth.patch",
+      "/nix/store/cqn0y2wklslppakf9zwrwm6c139mh9dj-disable-darwin-v8-system-instrumentation.patch",
+      "/nix/store/z3xpyq84lw3ij13g0g3khcy136da1g7g-bypass-darwin-xcrun-node16.patch"
+    ],
+    "inputDrvs": {
+      "/nix/store/06z6fgi6pxznzasvyqg8za3rv2bqkgcp-python3-3.10.10.drv": [
+        "out"
+      ],
+      "/nix/store/5l92g2q5ymaii3pz7s36y88madg6rs54-pkg-config-wrapper-0.29.2.drv": [
+        "out"
+      ],
+      "/nix/store/97qra9ndw8pyfi55m2d6898gqr5nk3fq-which-2.21.drv": [
+        "out"
+      ],
+      "/nix/store/fvhxsrg9vbabmyh7xirgcrmfmg31pma2-libuv-1.44.2.drv": [
+        "out"
+      ],
+      "/nix/store/mbw46idlsjk79gx4w91kv7q1sqjx9rzh-openssl-3.0.8.drv": [
+        "dev",
+        "out"
+      ],
+      "/nix/store/p38k93galz1wjbz7icw6plg8gznlbgbm-http-parser-2.9.4.drv": [
+        "out"
+      ],
+      "/nix/store/pc8gk9qcc2jmfsjlrvjx2h0yvlciq82g-icu4c-72.1.drv": [
+        "dev"
+      ],
+      "/nix/store/q0ml0xhn7vlranc9h2gh7kwy357jmr4h-bash-5.2-p15.drv": [
+        "out"
+      ],
+      "/nix/store/w184rg11rf6ridzdxhq6w9jm70706wf0-stdenv-linux.drv": [
+        "out"
+      ],
+      "/nix/store/wfb8f6nsrnfhpw7ya1dwj3k9d4vx6li1-gcc-wrapper-12.2.0.drv": [
+        "out"
+      ],
+      "/nix/store/whrmqngan2zssd4cw9pfzrw686v13cc9-zlib-1.2.13.drv": [
+        "dev",
+        "out"
+      ],
+      "/nix/store/wvkdnjafainbrlmn3kxh3zgvcpypda0k-node-v18.15.0.tar.xz.drv": [
+        "out"
+      ],
+      "/nix/store/xhrw8ihf1s7x971xmhc84i3p2xmxc4hq-coreutils-9.1.drv": [
+        "out"
+      ]
+    },
+    "platform": "x86_64-linux",
+    "builder": "/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash",
+    "args": [
+      "-e",
+      "/nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh"
+    ],
+    "env": {
+      "CC_host": "cc",
+      "CXX_host": "c++",
+      "__contentAddressed": "",
+      "__structuredAttrs": "",
+      "buildInputs": "/nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2 /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev /nix/store/9fqaqjjjvgk8fcy05319dhpgg7zwhvfx-http-parser-2.9.4 /nix/store/4kzp60197xfqmnz6iqnwx5zk7w24qwk9-icu4c-72.1-dev",
+      "builder": "/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash",
+      "cmakeFlags": "",
+      "configureFlags": "--shared-libuv --shared-libuv-libpath=/nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2/lib --shared-openssl --shared-openssl-libpath=/nix/store/ijk9j536zs30kha06rr966gplwxd7fbg-openssl-3.0.8/lib --shared-zlib --shared-zlib-libpath=/nix/store/2ldgh1qis9p4zf8bgsdm7897gw8vv36g-zlib-1.2.13/lib --with-intl=system-icu --without-dtrace",
+      "configurePlatforms": "",
+      "depsBuildBuild": "/nix/store/nlgyw2fv0cm8rkz8qm1jyw78vyif1bl9-gcc-wrapper-12.2.0 /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2 /nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev",
+      "depsBuildBuildPropagated": "",
+      "depsBuildTarget": "",
+      "depsBuildTargetPropagated": "",
+      "depsHostHost": "",
+      "depsHostHostPropagated": "",
+      "depsTargetTarget": "",
+      "depsTargetTargetPropagated": "",
+      "doCheck": "",
+      "doInstallCheck": "",
+      "dontDisableStatic": "1",
+      "enableParallelBuilding": "1",
+      "enableParallelChecking": "1",
+      "enableParallelInstalling": "1",
+      "libv8": "/nix/store/9ip3sqyc3f0m1306rqsny84hlgxsbcf9-nodejs-18.15.0-libv8",
+      "mesonFlags": "",
+      "moveToDev": "",
+      "name": "nodejs-18.15.0",
+      "nativeBuildInputs": "/nix/store/41z9sjq6821qbfiqcqz9y67mkjr9d7cs-which-2.21 /nix/store/liawqp5fjqna6gnrpp8rs3x1gfb5fxjj-pkg-config-wrapper-0.29.2 /nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10",
+      "out": "/nix/store/q8pgawgndzhjfxns3mrcb7aahkr8kxc6-nodejs-18.15.0",
+      "outputs": "out libv8",
+      "patches": "/nix/store/cqn0y2wklslppakf9zwrwm6c139mh9dj-disable-darwin-v8-system-instrumentation.patch /nix/store/z3xpyq84lw3ij13g0g3khcy136da1g7g-bypass-darwin-xcrun-node16.patch /nix/store/cg9pf70w99aa7nbwm08kwchplb6rqshc-revert-arm64-pointer-auth.patch",
+      "pname": "nodejs",
+      "postInstall": "PATH=$out/bin:$PATH patchShebangs $out\n\nmkdir -p $out/share/bash-completion/completions/\nHOME=$TMPDIR $out/bin/npm completion > $out/share/bash-completion/completions/npm\nfor dir in \"$out/lib/node_modules/npm/man/\"*; do\n  mkdir -p $out/share/man/$(basename \"$dir\")\n  for page in \"$dir\"/*; do\n    ln -rs $page $out/share/man/$(basename \"$dir\")\n  done\ndone\n\n\n# install the missing headers for node-gyp\ncp -r /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2/include/* /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev/include/* /nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev/include/* $out/include/node\n\n# assemble a static v8 library and put it in the 'libv8' output\nmkdir -p $libv8/lib\npushd out/Release/obj.target\nfind . -path \"./torque_*/**/*.o\" -or -path \"./v8*/**/*.o\" | sort -u >files\nar -cqs $libv8/lib/libv8.a @files\n\npopd\n\n# copy v8 headers\ncp -r deps/v8/include $libv8/\n\n# create a pkgconfig file for v8\nmajor=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)\nminor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)\npatch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)\nmkdir -p $libv8/lib/pkgconfig\ncat > $libv8/lib/pkgconfig/v8.pc << EOF\nName: v8\nDescription: V8 JavaScript Engine\nVersion: $major.$minor.$patch\nLibs: -L$libv8/lib -lv8 -pthread -licui18n\nCflags: -I$libv8/include\nEOF\n",
+      "postPatch": "patchShebangs .\n\n# fix tests\nfor a in test/parallel/test-child-process-env.js \\\n         test/parallel/test-child-process-exec-env.js \\\n         test/parallel/test-child-process-default-options.js \\\n         test/fixtures/syntax/good_syntax_shebang.js \\\n         test/fixtures/syntax/bad_syntax_shebang.js ; do\n  substituteInPlace $a \\\n    --replace \"/usr/bin/env\" \"/nix/store/arbxkmcgv9h8pjgj95c6d7r86yb77rl5-coreutils-9.1/bin/env\"\ndone\n",
+      "propagatedBuildInputs": "",
+      "propagatedNativeBuildInputs": "",
+      "setOutputFlags": "",
+      "setupHook": "/nix/store/ay9ps6p97mf12nybf9d4r3nyina81b87-setup-hook.sh",
+      "src": "/nix/store/7g1ahlh4arijw4gzggbcjdz00gjpp4b2-node-v18.15.0.tar.xz",
+      "stdenv": "/nix/store/5s1yg5l36wzgy1dj0vv1ibarc4g7vrdr-stdenv-linux",
+      "strictDeps": "",
+      "system": "x86_64-linux",
+      "version": "18.15.0"
+    }
+  }
+}
+```
+Compare this to running the same command in a `nixos/nix` docker container, on the last line you can see it fetches `nodejs` from the binary cache:
+```
+bash-5.1# nix-shell -p nodejs
+these 64 paths will be fetched (135.05 MiB download, 587.74 MiB unpacked):
+...
+copying path '/nix/store/njh6p007ymbmcgas5l7sqqxfmm394zx1-nodejs-18.15.0' from 'https://cache.nixos.org'...
+```
+Here is the derivation that's being used inside the docker container, `nix --extra-experimental-features nix-command show-derivation /nix/store/njh6p007ymbmcgas5l7sqqxfmm394zx1-nodejs-18.15.0`
+```
+{
+  "/nix/store/4gqcynvdkf6r2vknhs56sdjl6fqpcrwi-nodejs-18.15.0.drv": {
+    "outputs": {
+      "libv8": {
+        "path": "/nix/store/60mrflih58pm47h687cqbxvb6igc9nc3-nodejs-18.15.0-libv8"
+      },
+      "out": {
+        "path": "/nix/store/njh6p007ymbmcgas5l7sqqxfmm394zx1-nodejs-18.15.0"
+      }
+    },
+    "inputSrcs": [
+      "/nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh",
+      "/nix/store/ay9ps6p97mf12nybf9d4r3nyina81b87-setup-hook.sh",
+      "/nix/store/cg9pf70w99aa7nbwm08kwchplb6rqshc-revert-arm64-pointer-auth.patch",
+      "/nix/store/cqn0y2wklslppakf9zwrwm6c139mh9dj-disable-darwin-v8-system-instrumentation.patch",
+      "/nix/store/z3xpyq84lw3ij13g0g3khcy136da1g7g-bypass-darwin-xcrun-node16.patch"
+    ],
+    "inputDrvs": {
+      "/nix/store/06z6fgi6pxznzasvyqg8za3rv2bqkgcp-python3-3.10.10.drv": [
+        "out"
+      ],
+      "/nix/store/5l92g2q5ymaii3pz7s36y88madg6rs54-pkg-config-wrapper-0.29.2.drv": [
+        "out"
+      ],
+      "/nix/store/97qra9ndw8pyfi55m2d6898gqr5nk3fq-which-2.21.drv": [
+        "out"
+      ],
+      "/nix/store/fvhxsrg9vbabmyh7xirgcrmfmg31pma2-libuv-1.44.2.drv": [
+        "out"
+      ],
+      "/nix/store/mbw46idlsjk79gx4w91kv7q1sqjx9rzh-openssl-3.0.8.drv": [
+        "dev",
+        "out"
+      ],
+      "/nix/store/p38k93galz1wjbz7icw6plg8gznlbgbm-http-parser-2.9.4.drv": [
+        "out"
+      ],
+      "/nix/store/pc8gk9qcc2jmfsjlrvjx2h0yvlciq82g-icu4c-72.1.drv": [
+        "dev"
+      ],
+      "/nix/store/q0ml0xhn7vlranc9h2gh7kwy357jmr4h-bash-5.2-p15.drv": [
+        "out"
+      ],
+      "/nix/store/w184rg11rf6ridzdxhq6w9jm70706wf0-stdenv-linux.drv": [
+        "out"
+      ],
+      "/nix/store/wfb8f6nsrnfhpw7ya1dwj3k9d4vx6li1-gcc-wrapper-12.2.0.drv": [
+        "out"
+      ],
+      "/nix/store/whrmqngan2zssd4cw9pfzrw686v13cc9-zlib-1.2.13.drv": [
+        "dev",
+        "out"
+      ],
+      "/nix/store/wvkdnjafainbrlmn3kxh3zgvcpypda0k-node-v18.15.0.tar.xz.drv": [
+        "out"
+      ],
+      "/nix/store/xhrw8ihf1s7x971xmhc84i3p2xmxc4hq-coreutils-9.1.drv": [
+        "out"
+      ]
+    },
+    "system": "x86_64-linux",
+    "builder": "/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash",
+    "args": [
+      "-e",
+      "/nix/store/6xg259477c90a229xwmb53pdfkn6ig3g-default-builder.sh"
+    ],
+    "env": {
+      "CC_host": "cc",
+      "CXX_host": "c++",
+      "__structuredAttrs": "",
+      "buildInputs": "/nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2 /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev /nix/store/9fqaqjjjvgk8fcy05319dhpgg7zwhvfx-http-parser-2.9.4 /nix/store/4kzp60197xfqmnz6iqnwx5zk7w24qwk9-icu4c-72.1-dev",
+      "builder": "/nix/store/zlf0f88vj30sc7567b80l52d19pbdmy2-bash-5.2-p15/bin/bash",
+      "cmakeFlags": "",
+      "configureFlags": "--shared-libuv --shared-libuv-libpath=/nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2/lib --shared-openssl --shared-openssl-libpath=/nix/store/ijk9j536zs30kha06rr966gplwxd7fbg-openssl-3.0.8/lib --shared-zlib --shared-zlib-libpath=/nix/store/2ldgh1qis9p4zf8bgsdm7897gw8vv36g-zlib-1.2.13/lib --with-intl=system-icu --without-dtrace",
+      "configurePlatforms": "",
+      "depsBuildBuild": "/nix/store/nlgyw2fv0cm8rkz8qm1jyw78vyif1bl9-gcc-wrapper-12.2.0 /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2 /nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev",
+      "depsBuildBuildPropagated": "",
+      "depsBuildTarget": "",
+      "depsBuildTargetPropagated": "",
+      "depsHostHost": "",
+      "depsHostHostPropagated": "",
+      "depsTargetTarget": "",
+      "depsTargetTargetPropagated": "",
+      "doCheck": "",
+      "doInstallCheck": "",
+      "dontDisableStatic": "1",
+      "enableParallelBuilding": "1",
+      "enableParallelChecking": "1",
+      "enableParallelInstalling": "1",
+      "libv8": "/nix/store/60mrflih58pm47h687cqbxvb6igc9nc3-nodejs-18.15.0-libv8",
+      "mesonFlags": "",
+      "moveToDev": "",
+      "name": "nodejs-18.15.0",
+      "nativeBuildInputs": "/nix/store/41z9sjq6821qbfiqcqz9y67mkjr9d7cs-which-2.21 /nix/store/liawqp5fjqna6gnrpp8rs3x1gfb5fxjj-pkg-config-wrapper-0.29.2 /nix/store/fdqpyj613dr0v1l1lrzqhzay7sk4xg87-python3-3.10.10",
+      "out": "/nix/store/njh6p007ymbmcgas5l7sqqxfmm394zx1-nodejs-18.15.0",
+      "outputs": "out libv8",
+      "patches": "/nix/store/cqn0y2wklslppakf9zwrwm6c139mh9dj-disable-darwin-v8-system-instrumentation.patch /nix/store/z3xpyq84lw3ij13g0g3khcy136da1g7g-bypass-darwin-xcrun-node16.patch /nix/store/cg9pf70w99aa7nbwm08kwchplb6rqshc-revert-arm64-pointer-auth.patch",
+      "pname": "nodejs",
+      "postInstall": "PATH=$out/bin:$PATH patchShebangs $out\n\nmkdir -p $out/share/bash-completion/completions/\nHOME=$TMPDIR $out/bin/npm completion > $out/share/bash-completion/completions/npm\nfor dir in \"$out/lib/node_modules/npm/man/\"*; do\n  mkdir -p $out/share/man/$(basename \"$dir\")\n  for page in \"$dir\"/*; do\n    ln -rs $page $out/share/man/$(basename \"$dir\")\n  done\ndone\n\n\n# install the missing headers for node-gyp\ncp -r /nix/store/wcdi96dabywjdc03kr844plhk8mcsk5s-libuv-1.44.2/include/* /nix/store/8m54v44ggv77z9hc7y0jiyii6r99hw5a-openssl-3.0.8-dev/include/* /nix/store/lf6arf2qj94qs6bkzfl2y75chb7awmx9-zlib-1.2.13-dev/include/* $out/include/node\n\n# assemble a static v8 library and put it in the 'libv8' output\nmkdir -p $libv8/lib\npushd out/Release/obj.target\nfind . -path \"./torque_*/**/*.o\" -or -path \"./v8*/**/*.o\" | sort -u >files\nar -cqs $libv8/lib/libv8.a @files\n\npopd\n\n# copy v8 headers\ncp -r deps/v8/include $libv8/\n\n# create a pkgconfig file for v8\nmajor=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)\nminor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)\npatch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)\nmkdir -p $libv8/lib/pkgconfig\ncat > $libv8/lib/pkgconfig/v8.pc << EOF\nName: v8\nDescription: V8 JavaScript Engine\nVersion: $major.$minor.$patch\nLibs: -L$libv8/lib -lv8 -pthread -licui18n\nCflags: -I$libv8/include\nEOF\n",
+      "postPatch": "patchShebangs .\n\n# fix tests\nfor a in test/parallel/test-child-process-env.js \\\n         test/parallel/test-child-process-exec-env.js \\\n         test/parallel/test-child-process-default-options.js \\\n         test/fixtures/syntax/good_syntax_shebang.js \\\n         test/fixtures/syntax/bad_syntax_shebang.js ; do\n  substituteInPlace $a \\\n    --replace \"/usr/bin/env\" \"/nix/store/arbxkmcgv9h8pjgj95c6d7r86yb77rl5-coreutils-9.1/bin/env\"\ndone\n",
+      "propagatedBuildInputs": "",
+      "propagatedNativeBuildInputs": "",
+      "setOutputFlags": "",
+      "setupHook": "/nix/store/ay9ps6p97mf12nybf9d4r3nyina81b87-setup-hook.sh",
+      "src": "/nix/store/7g1ahlh4arijw4gzggbcjdz00gjpp4b2-node-v18.15.0.tar.xz",
+      "stdenv": "/nix/store/5s1yg5l36wzgy1dj0vv1ibarc4g7vrdr-stdenv-linux",
+      "strictDeps": "",
+      "system": "x86_64-linux",
+      "version": "18.15.0"
+    }
+  }
+}
+```
+From what I can see, the main difference between the two derivations is the version of `nodejs-18.15.0-libv8` that's being used... on my system, I am using a custom one that's been built from source, instead of one from the binary cache?
+
+How do I resolve this?
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.24, NixOS, 23.05 (Stoat), 23.05pre474575.f00994e78cd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos, nixos-hardware"`
+ - channels(aaron): `"home-manager, nixos-23.05pre476152.2362848adf8"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227804
