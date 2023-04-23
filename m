@@ -1,19 +1,19 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: make faust2sc script available
-Date: Sun, 23 Apr 2023 12:36:15 +0000
-Message-ID: <224395.c1519057504@nixpkgs.nixlore.dev>
-In-Reply-To: <224395@nixpkgs.nixlore.dev>
-References: <224395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: support cross compiling
+Date: Sun, 23 Apr 2023 17:15:13 +0000
+Message-ID: <224306.r1396939289@nixpkgs.nixlore.dev>
+In-Reply-To: <224306@nixpkgs.nixlore.dev>
+References: <224306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224395#issuecomment-1519057504
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224306#pullrequestreview-1396939289
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @magnetophon  
+Approved.
 
-i am also still learning how to use flakes. But it was a good exercise to create a test environment to test a faust generated UGen. You can use this repository as described in the readme to test this PR https://github.com/olafklingt/faust2sc_test 
+It builds just fine here but I have no way of testing cross compilation.
 
-if it doesn't work please tell me here or on matrix
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
