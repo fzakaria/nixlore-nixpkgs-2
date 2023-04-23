@@ -1,63 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ttp: 0.9.2 -> 0.9.4
-Date: Sun, 23 Apr 2023 23:11:54 +0000
-Message-ID: <227888.c1519191203@nixpkgs.nixlore.dev>
-In-Reply-To: <227888@nixpkgs.nixlore.dev>
-References: <227888@nixpkgs.nixlore.dev>
+Subject: Re: nodejs builds different on my system, compared to inside a docker container
+Date: Sun, 23 Apr 2023 23:13:55 +0000
+Message-ID: <227804.c1519191616@nixpkgs.nixlore.dev>
+In-Reply-To: <227804@nixpkgs.nixlore.dev>
+References: <227804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227888#issuecomment-1519191203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227804#issuecomment-1519191616
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+As you can see, the docker is running a 21.05 (!!!!) nixpkgs, this is extremely old, unsupported and EOL.
 
-  4 packages failed to build:
-
-- python310Packages.pytest-ansible
-- python310Packages.pytest-ansible.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-
-  38 packages built:
-
-- ansible (python310Packages.ansible-core)
-- ansible-later (python310Packages.ansible-later)
-- ansible-later.dist (python310Packages.ansible-later.dist)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible-lint.dist (python310Packages.ansible-lint.dist)
-- ansible.dist (python310Packages.ansible-core.dist)
-- ansible_2_12
-- ansible_2_12.dist
-- ansible_2_13
-- ansible_2_13.dist
-- kargo
-- kargo.dist
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-compat.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.ansible.dist
-- ttp (python310Packages.ttp)
-- ttp.dist (python310Packages.ttp.dist)
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-core
-- python311Packages.ansible-core.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-later
-- python311Packages.ansible-later.dist
-- python311Packages.ansible-lint
-- python311Packages.ansible-lint.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible.dist
-- python311Packages.ttp
-- python311Packages.ttp.dist
+I don't really use Docker and am not interested into it, but you should probably ping the person building those images and ask for an update, this is problematic.
