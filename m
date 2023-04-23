@@ -1,44 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wrapGAppsHook: don't add superfluous inputs
-Date: Sun, 23 Apr 2023 15:17:34 +0000
-Message-ID: <227825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wrapGAppsHook: don't add superfluous inputs
+Date: Sun, 23 Apr 2023 15:17:35 +0000
+Message-ID: <227825.patch.3fbd18e099f2@nixpkgs.nixlore.dev>
+In-Reply-To: <227825@nixpkgs.nixlore.dev>
+References: <227825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227825/commits/3fbd18e099f2f619ac3240c803bb0c0264479d3d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+As noted in the comments, there's no reason for wrapGAppsHook to
+propagate gtk3 at all, or librsvg as a native build input.  This also
+means we can get rid of wrapGAppsHook4, as it's now identical to
+wrapGAppsHook.
 
-As noted in the comments, there's no reason for wrapGAppsHook to propagate gtk3 at all, or librsvg as a native build input.  This also means we can get rid of wrapGAppsHook4, as it's now identical to wrapGAppsHook.
-
-It's finally time to do this, because I noticed the extra gtk build input was breaking cross compilation of gcr_4.
-
-Draft while I search for build regressions.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's finally time to do this, because I noticed the extra gtk build
+input was breaking cross compilation of gcr_4.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227825
-base-commit: 56009de17dc72b0a6fb2a371ef65a9161cf0cb2b
+ .../setup-hooks/wrap-gapps-hook/default.nix              | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+index 3c5199be3132..0cd457ad2abd 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
+@@ -17,24 +17,15 @@ makeSetupHook {
+   propagatedBuildInputs = [
+     # We use the wrapProgram function.
+     makeWrapper
+-  ] ++ lib.optionals isGraphical [
+-    # TODO: remove this, packages should depend on GTK explicitly.
+-    gtk3
+-
+-    librsvg
+   ];
+ 
+   # depsTargetTargetPropagated will essentially be buildInputs when wrapGAppsHook is placed into nativeBuildInputs
+-  # the librsvg and gtk3 above should be removed but kept to not break anything that implicitly depended on its binaries
+   depsTargetTargetPropagated = assert (lib.assertMsg (!targetPackages ? raw) "wrapGAppsHook must be in nativeBuildInputs"); lib.optionals isGraphical [
+     # librsvg provides a module for gdk-pixbuf to allow rendering
+     # SVG icons. Most icon themes are SVG-based and so are some
+     # graphics in GTK (e.g. cross for closing window in window title bar)
+     # so it is pretty much required for applications using GTK.
+     librsvg
+-
+-    # TODO: remove this, packages should depend on GTK explicitly.
+-    gtk3
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     # It is highly probable that a program will use GSettings,
+     # at minimum through GTK file chooser dialogue.
