@@ -1,41 +1,75 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pianoteq: fixes and upgrade
-Date: Sun, 23 Apr 2023 10:59:41 +0000
-Message-ID: <227777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pianoteq: fix fetchers
+Date: Sun, 23 Apr 2023 10:59:42 +0000
+Message-ID: <227777.patch.0551be29ec26@nixpkgs.nixlore.dev>
+In-Reply-To: <227777@nixpkgs.nixlore.dev>
+References: <227777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227777/commits/0551be29ec2686932854c8e53d1ab2328af39021
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Fix fetchers
-- Upgrade trial versions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227777
-base-commit: 513975ec4b1fc2293ffd48c984f0913817d78626
+ pkgs/applications/audio/pianoteq/default.nix | 38 ++++++++++++--------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+index 55ab6261aa9e..c59a38bebf8f 100644
+--- a/pkgs/applications/audio/pianoteq/default.nix
++++ b/pkgs/applications/audio/pianoteq/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, curl, jq, xorg, alsa-lib, freetype, p7zip, autoPatchelfHook, writeShellScript, zlib, libjack2, makeWrapper }:
++{ lib, stdenv, curl, jq, htmlq, xorg, alsa-lib, freetype, p7zip, autoPatchelfHook, writeShellScript, zlib, libjack2, makeWrapper }:
+ let
+   versionForFile = v: builtins.replaceStrings ["."] [""] v;
+ 
+@@ -93,24 +93,32 @@ let
+     fetchWithCurlScript {
+       inherit name sha256;
+       script = ''
++        html=$(
+           "''${curl[@]}" --silent --request GET \
+             --cookie cookies \
+             --header "accept: */*" \
+-            https://www.modartt.com/ -o /dev/null
++            'https://www.modartt.com/try?file=${name}'
++        )
+ 
+-          json=$(
+-            "''${curl[@]}" --silent --request POST \
+-            --cookie cookies \
+-            --header "modartt-json: request" \
+-            --header "origin: https://www.modartt.com" \
+-            --header "content-type: application/json; charset=UTF-8" \
+-            --header "accept: application/json, text/javascript, */*" \
+-            --data-raw '{"file": "${name}", "get": "url"}' \
+-            https://www.modartt.com/api/0/download
+-          )
+-
+-          url=$(echo $json | ${jq}/bin/jq -r .url)
+-          "''${curl[@]}" --progress-bar --cookie cookies -o $out "$url"
++        signature="$(echo "$html" | ${htmlq}/bin/htmlq '#download-form' --attribute action | cut -f2 -d'&' | cut -f2 -d=)"
++
++        json=$(
++          "''${curl[@]}" --silent --request POST \
++          --cookie cookies \
++          --header "modartt-json: request" \
++          --header "origin: https://www.modartt.com" \
++          --header "content-type: application/json; charset=UTF-8" \
++          --header "accept: application/json, text/javascript, */*" \
++          --data-raw '{"file": "${name}", "get": "url", "signature": "'"$signature"'"}' \
++          https://www.modartt.com/api/0/download
++        )
++
++        url=$(echo $json | ${jq}/bin/jq -r .url)
++        if [ "$url" == "null"  ]; then
++          echo "Could not get download URL, open an issue on https://github.com/NixOS/nixpkgs"
++          return 1
++        fi
++        "''${curl[@]}" --progress-bar --cookie cookies -o $out "$url"
+       '';
+     };
+ 
