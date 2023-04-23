@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.9 -> 0.6.10
-Date: Sun, 23 Apr 2023 13:12:05 +0000
-Message-ID: <226658.c1519064993@nixpkgs.nixlore.dev>
-In-Reply-To: <226658@nixpkgs.nixlore.dev>
-References: <226658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asterisk: drop 16, 19, bump 18.16.0 -> 18.17.1, 20.1.0 -> 20.2.1
+Date: Sun, 23 Apr 2023 14:01:10 +0000
+Message-ID: <227039.c1519074831@nixpkgs.nixlore.dev>
+In-Reply-To: <227039@nixpkgs.nixlore.dev>
+References: <227039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226658#issuecomment-1519064993
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227039#issuecomment-1519074831
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/916
+@risicle fixed
