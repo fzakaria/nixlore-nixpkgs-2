@@ -1,17 +1,16 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: Add required configuration options
-Date: Sun, 23 Apr 2023 12:35:38 +0000
-Message-ID: <227772.c1519057386@nixpkgs.nixlore.dev>
-In-Reply-To: <227772@nixpkgs.nixlore.dev>
-References: <227772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
+Date: Sun, 23 Apr 2023 12:41:30 +0000
+Message-ID: <227785.c1519058544@nixpkgs.nixlore.dev>
+In-Reply-To: <227785@nixpkgs.nixlore.dev>
+References: <227785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227772#issuecomment-1519057386
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1519058544
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service does fail but it probably becomes healthy first. I don't think mautrix supports readiness notifications so IDK what the best option is here. 
-
-Probably the solution is to wait for the log message `mau.init: Startup actions complete in 1.74 seconds, now running forever`. I think when it gets to that point at least the configuration has been parsed.
+Ok, it seems staging 8.6 is broken but fixed upstream as 8.6.1.
+The nix expression asserts that `assert lib.getVersion wineUnstable == patch.version` so I couldn't just add a different version for staging. Disabling the patchset entirely when there is already a fix seems like a waste, so I opted for this temporary workaround.
