@@ -1,20 +1,55 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] jellyfin{,-web}: 10.8.8 -> 10.8.9
-Date: Sun, 23 Apr 2023 17:38:13 +0000
-Message-ID: <227844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin-web: 10.8.8 -> 10.8.9
+Date: Sun, 23 Apr 2023 17:38:14 +0000
+Message-ID: <227844.patch.68fde784d1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <227844@nixpkgs.nixlore.dev>
+References: <227844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227844/commits/68fde784d1c6c2035c5d292a48add46841178f1f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #212236.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 151b86ad6ab7e2161b2da2c599441ac3024422a3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227844
-base-commit: 0602d1c2dc15e8f46f46a19dcd8f03551f831768
+ pkgs/servers/jellyfin/node-deps.nix | 4 ++--
+ pkgs/servers/jellyfin/web.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
+index 73c65f0037ae..ceb53197182e 100644
+--- a/pkgs/servers/jellyfin/node-deps.nix
++++ b/pkgs/servers/jellyfin/node-deps.nix
+@@ -11817,8 +11817,8 @@ let
+   args = {
+     name = "jellyfin-web";
+     packageName = "jellyfin-web";
+-    version = "10.8.8";
+-    src = ../../../../../../../nix/store/bbsfbkaiq91gnf5ffcyh4gl8r9mqlyc4-source;
++    version = "10.8.9";
++    src = ../../../../../../../nix/store/yvn7h8hrydjxiw23fhqj5ya6yilj0d57-source;
+     dependencies = [
+       sources."@ampproject/remapping-2.1.2"
+       (sources."@apideck/better-ajv-errors-0.3.3" // {
+diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
+index bf7c4d25d236..7dbab6683f3e 100644
+--- a/pkgs/servers/jellyfin/web.nix
++++ b/pkgs/servers/jellyfin/web.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jellyfin-web";
+-  version = "10.8.8";
++  version = "10.8.9";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-web";
+     rev = "v${version}";
+-    sha256 = "pIoMpNxRtIvs6bhFEoSlFU8aHZ2CBbHnZaA/FVAkGOI=";
++    sha256 = "hHZ8HVf8fidd5VPs06kB3/BHBHFxoV3fVObBesqfRJo=";
+   };
+ 
+   nativeBuildInputs = [
