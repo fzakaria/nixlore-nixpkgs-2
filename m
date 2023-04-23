@@ -1,31 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: Add required configuration options
-Date: Sun, 23 Apr 2023 11:43:36 +0000
-Message-ID: <227772.c1519044636@nixpkgs.nixlore.dev>
-In-Reply-To: <227772@nixpkgs.nixlore.dev>
-References: <227772@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.10.1_=E2=86=92_4.10.3?=
+Date: Sun, 23 Apr 2023 11:45:07 +0000
+Message-ID: <227778.r1396893542@nixpkgs.nixlore.dev>
+In-Reply-To: <227778@nixpkgs.nixlore.dev>
+References: <227778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227772#issuecomment-1519044636
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227778#pullrequestreview-1396893542
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried
-```nix
-import ./make-test-python.nix ({ lib, ... }: {
-  name = "mautrix-facebook";
+Approved.
 
-  nodes.machine = { pkgs, ... }: {
-    services.mautrix-facebook = {
-      enable = true;
-    };
-  };
+Bundling all the bumps in one go sounds good to me.
 
-  testScript = ''
-    machine.wait_for_unit("mautrix-facebook.service")
-  '';
-})
-```
-But the service does not fail when the configuration is invalid.
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
