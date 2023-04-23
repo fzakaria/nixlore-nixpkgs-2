@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pgx: 0.6.1 -> 0.7.4, keep 0.6.1, add 0.7.1
-Date: Sun, 23 Apr 2023 19:24:53 +0000
-Message-ID: <222173.c1519137989@nixpkgs.nixlore.dev>
-In-Reply-To: <222173@nixpkgs.nixlore.dev>
-References: <222173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: 2.12.1 -> 2.13.0
+Date: Sun, 23 Apr 2023 20:07:07 +0000
+Message-ID: <222213.c1519145456@nixpkgs.nixlore.dev>
+In-Reply-To: <222213@nixpkgs.nixlore.dev>
+References: <222213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222173#issuecomment-1519137989
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222213#issuecomment-1519145456
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regarding the renaming, we could change the package name and add an alias for now.
+Required fix is now on staging, let's just chuck this on there as well.
