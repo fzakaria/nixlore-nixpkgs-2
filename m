@@ -1,27 +1,29 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_headscale:_0.21.0_=E2=86=92_0.22.1?=
-Date: Sun, 23 Apr 2023 11:20:14 +0000
-Message-ID: <227351.rc1174560936@nixpkgs.nixlore.dev>
-In-Reply-To: <227351.rc1174387536@nixpkgs.nixlore.dev>
-References: <227351@nixpkgs.nixlore.dev> <227351.rc1174387536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] budgie: add plugin support, update default settings
+Date: Sun, 23 Apr 2023 12:05:38 +0000
+Message-ID: <227526.rc1174567734@nixpkgs.nixlore.dev>
+In-Reply-To: <227526.patch.043340c046f5@nixpkgs.nixlore.dev>
+References: <227526@nixpkgs.nixlore.dev> <227526.patch.043340c046f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227351#discussion_r1174560936
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227526#discussion_r1174567734
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-> @@ -6,16 +6,16 @@
-> [...]
->      repo = "headscale";
->      rev = "v${version}";
-> -    hash = "sha256-Y4fTCEKK7iRbfijQAvYgXWVa/6TlPikXnqyBI8b990s=";
-> +    sha256 = "sha256-6T4wWuhikanoQGGjVvNJak5yvgcEfhGtOmfLc2xKmms=";
->    };
->  
-> -  vendorHash = "sha256-R183PDeAUnNwNV8iE3b22S5hGPJG8aZQGdENGqcPCw8=";
-> +  vendorSha256 = "sha256-+JxS4Q6rTpdBwms2nkVDY/Kluv2qu2T0BaOIjfeX85M=";
+> diff --git a/pkgs/desktops/budgie/budgie-analogue-clock-applet/default.nix b/pkgs/desktops/budgie/budgie-analogue-clock-applet/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, meson
+> +, ninja
+> +, pkg-config
+> +, vala
+> +, budgie
 
-Please see https://github.com/NixOS/nixpkgs/pull/227783
+We can probably be more specific here (the buildInput needs upd accordingly)
+```suggestion
+, budgie-desktop
+```
