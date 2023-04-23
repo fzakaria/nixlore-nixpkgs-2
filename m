@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.gio & haskellPackages.gtk Fixes
-Date: Sun, 23 Apr 2023 21:01:30 +0000
-Message-ID: <227690.c1519167213@nixpkgs.nixlore.dev>
-In-Reply-To: <227690@nixpkgs.nixlore.dev>
-References: <227690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boatswain: init at 0.3.0
+Date: Sun, 23 Apr 2023 21:10:20 +0000
+Message-ID: <227709.c1519169385@nixpkgs.nixlore.dev>
+In-Reply-To: <227709@nixpkgs.nixlore.dev>
+References: <227709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227690#issuecomment-1519167213
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709#issuecomment-1519169385
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot this earlier, but I have one last change request. The `doJailbreak` does not belong in this file but into configuration-ghc-9.4.x.nix if you move it into a separate override there I will merge this.
+[The CI output](https://github.com/NixOS/nixpkgs/pull/227709/checks?check_run_id=12949713927) show hidapi-libusb is not found.
