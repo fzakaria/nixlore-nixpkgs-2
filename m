@@ -1,40 +1,47 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.lsp-bridge: 20230311.1648 -> 20230424.1642
-Date: Sun, 23 Apr 2023 18:40:42 +0000
-Message-ID: <227856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 20230311.1648 -> 20230424.1642
+Date: Sun, 23 Apr 2023 18:40:43 +0000
+Message-ID: <227856.patch.072de16b78ef@nixpkgs.nixlore.dev>
+In-Reply-To: <227856@nixpkgs.nixlore.dev>
+References: <227856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227856/commits/072de16b78efebb5362277a341e9a5f4a6830754
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to the latest commit on master
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227856
-base-commit: 8c5ec460034ec26ce37dd71e0c4d8fd79b7b48d3
+ .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+index bdfe1ed2c809..a199e841dd7b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+@@ -16,7 +16,7 @@
+ }:
+ 
+ let
+-  rev = "c5dc02f6bd47039c320083b3befac0e569c0efa4";
++  rev = "7e1e6a4c349e720d75c892cd7230b29c35148342";
+   python = python3.withPackages (ps: with ps; [
+     epc
+     orjson
+@@ -26,13 +26,13 @@ let
+ in
+ melpaBuild {
+   pname = "lsp-bridge";
+-  version = "20230311.1648"; # 16:48 UTC
++  version = "20230424.1642"; # 16:42 UTC
+ 
+   src = fetchFromGitHub {
+     owner = "manateelazycat";
+     repo = "lsp-bridge";
+     inherit rev;
+-    sha256 = "sha256-vbSVGPFBjAp4VRbJc6a2W0d2IqOusNa+rk4X6jRcjRI=";
++    sha256 = "sha256-e0XVQpsyjy8HeZN6kLRjnoTpyEefTqstsgydEKlEQ1c=";
+   };
+ 
+   commit = rev;
