@@ -1,40 +1,61 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Xfce updates 2023-04-23
-Date: Sun, 23 Apr 2023 03:38:17 +0000
-Message-ID: <227734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xfce.xfce4-dict: 0.8.4 -> 0.8.5
+Date: Sun, 23 Apr 2023 03:38:18 +0000
+Message-ID: <227734.patch.6537121e53c7@nixpkgs.nixlore.dev>
+In-Reply-To: <227734@nixpkgs.nixlore.dev>
+References: <227734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227734/commits/6537121e53c76c73f8e1aaa65954e998731f2b86
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-![](https://user-images.githubusercontent.com/20080233/233818455-d8fa98f7-6ef3-4cdf-bc6e-9bdd20b1027b.jpg)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/apps/xfce4-dict/-/compare/xfce4-dict-0.8.4...xfce4-dict-0.8.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227734
-base-commit: f879ff3eaf90e404a0a0617be0343e73b70dbbf0
+ .../xfce/applications/xfce4-dict/default.nix  | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+index 989d07a44f65..65431b3917d9 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+@@ -1,11 +1,19 @@
+-{ lib, mkXfceDerivation, automakeAddFlags, gtk3, libxfce4ui, libxfce4util, xfce4-panel }:
++{ lib
++, mkXfceDerivation
++, automakeAddFlags
++, glib
++, gtk3
++, libxfce4ui
++, libxfce4util
++, xfce4-panel
++}:
+ 
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-dict";
+-  version = "0.8.4";
++  version = "0.8.5";
+ 
+-  sha256 = "sha256-UEkHB+i6hkTTjX62GCnr4uiCdZANuffSx2Nb2DF/pT4=";
++  sha256 = "sha256-sU9V2cQUFG5571c7xrVSDCxanAbbnCUg2YLZ2uzoPJ0=";
+ 
+   patches = [ ./configure-gio.patch ];
+ 
+@@ -15,7 +23,13 @@ mkXfceDerivation {
+     automakeAddFlags lib/Makefile.am libdict_la_CFLAGS GIO_CFLAGS
+   '';
+ 
+-  buildInputs = [ gtk3 libxfce4ui libxfce4util xfce4-panel ];
++  buildInputs = [
++    glib
++    gtk3
++    libxfce4ui
++    libxfce4util
++    xfce4-panel
++  ];
+ 
+   meta = with lib; {
+     description = "A Dictionary Client for the Xfce desktop environment";
