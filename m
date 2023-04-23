@@ -1,17 +1,27 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFHSEnv: use bubblewrap by default
-Date: Sun, 23 Apr 2023 21:14:02 +0000
-Message-ID: <225748.c1519170019@nixpkgs.nixlore.dev>
-In-Reply-To: <225748@nixpkgs.nixlore.dev>
-References: <225748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ktop: init at 0.3.5
+Date: Sun, 23 Apr 2023 21:22:56 +0000
+Message-ID: <226032.rc1174654488@nixpkgs.nixlore.dev>
+In-Reply-To: <226032.rc1173158399@nixpkgs.nixlore.dev>
+References: <226032@nixpkgs.nixlore.dev> <226032.rc1173158399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225748#issuecomment-1519170019
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226032#discussion_r1174654488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Aren't we using https://github.com/containers/bubblewrap ?
+> diff --git a/pkgs/applications/networking/cluster/kubectl-ktop/default.nix b/pkgs/applications/networking/cluster/kubectl-ktop/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "-X github.com/vladimirvivien/ktop/buildinfo.Version=v${version}"
+> +    "-X github.com/vladimirvivien/ktop/buildinfo.GitSHA=${src.rev}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/ktop $out/bin/kubectl-ktop
+> +  '';
+> +
 
-oh. you're right. but seems to boil down to the same problem !?
+Then we should create a symlink because it is confusing if upstream docs no longer apply.
