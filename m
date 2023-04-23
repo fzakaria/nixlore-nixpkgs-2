@@ -1,40 +1,68 @@
-From: "ysangkok" <ysangkok@users.noreply.github.com>
+From: "Janus Troelsen" <ysangkok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.packages.ghc961.{aeson,singleton-bool,unliftio-core,lukko,lucid}: Remove unnecessary jailbreaks
-Date: Sun, 23 Apr 2023 19:39:40 +0000
-Message-ID: <227871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.packages.ghc961.{aeson,singleton-bool,unliftio-core,lukko,lucid}: Remove unnecessary jailbreaks
+Date: Sun, 23 Apr 2023 19:39:41 +0000
+Message-ID: <227871.patch.3aa6004a884b@nixpkgs.nixlore.dev>
+In-Reply-To: <227871@nixpkgs.nixlore.dev>
+References: <227871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227871/commits/3aa6004a884b6308f204728fa157e9d2081cd153
 X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These jailbreaks are not necessary, let's remove them such that they don't clutter the code.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227871
-base-commit: 4f3418e4d0e8374423a4ef93fd3b7625b207ba3e
+ .../haskell-modules/configuration-ghc-9.6.x.nix    | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 0cfbc158a370..426a545fab91 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -74,9 +74,7 @@ self: super: {
+   th-abstraction = doDistribute self.th-abstraction_0_5_0_0;
+   th-desugar = doDistribute self.th-desugar_1_15;
+   turtle = doDistribute self.turtle_1_6_1;
+-  # Too strict bounds on ghc-prim and template-haskell
+-  aeson = doDistribute (doJailbreak self.aeson_2_1_2_1);
+-  # Too strict bounds on ghc-prim
++  aeson = doDistribute self.aeson_2_1_2_1;
+   memory = doDistribute self.memory_0_18_0;
+ 
+   ghc-lib = doDistribute self.ghc-lib_9_6_1_20230312;
+@@ -88,23 +86,20 @@ self: super: {
+   # allows base >= 4.18
+   tasty-hedgehog = doDistribute self.tasty-hedgehog_1_4_0_1;
+ 
++  # v0.1.6 forbids base >= 4.18
++  singleton-bool = assert !(self ? singleton-bool_0_1_7) doDistribute super.singleton-bool_0_1_7;
++
+   #
+   # Too strict bounds without upstream fix
+   #
+ 
+   # Forbids transformers >= 0.6
+   quickcheck-classes-base = doJailbreak super.quickcheck-classes-base;
+-  # Forbids base >= 4.18
+-  singleton-bool = doJailbreak super.singleton-bool;
+-  # Forbids base >= 4.18
+-  unliftio-core = doJailbreak super.unliftio-core;
+   # Forbids mtl >= 2.3
+   ChasingBottoms = doJailbreak super.ChasingBottoms;
+   # Forbids base >= 4.18
+   cabal-install-solver = doJailbreak super.cabal-install-solver;
+   cabal-install = doJailbreak super.cabal-install;
+-  # Forbids base >= 4.18
+-  lukko = doJailbreak super.lukko;
+ 
+   # Forbids base >= 4.18, fix proposed: https://github.com/sjakobi/newtype-generics/pull/25
+   newtype-generics = jailbreakForCurrentVersion super.newtype-generics "0.6.2";
+@@ -178,7 +173,6 @@ self: super: {
+   rebase = doJailbreak super.rebase_1_20;
+   rerebase = doJailbreak super.rerebase_1_20;
+   hiedb = dontCheck super.hiedb;
+-  lucid = doJailbreak (dontCheck super.lucid);
+   retrie = dontCheck (super.retrie);
+ 
+   ghc-exactprint = unmarkBroken (addBuildDepends (with self.ghc-exactprint.scope; [
