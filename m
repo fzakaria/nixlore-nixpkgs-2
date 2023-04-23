@@ -1,18 +1,21 @@
-From: "phossil" <phossil@users.noreply.github.com>
+From: "ckt114" <ckt114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFP: Lomiri (Unity8) desktop environment
-Date: Fri, 24 Mar 2023 23:32:18 +0000
-Message-ID: <99090.c1483588304@nixpkgs.nixlore.dev>
-In-Reply-To: <99090@nixpkgs.nixlore.dev>
-References: <99090@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk - install additional components: gcloud components install cloud-build-local
+Date: Sun, 23 Apr 2023 14:16:29 +0000
+Message-ID: <99280.c1519078212@nixpkgs.nixlore.dev>
+In-Reply-To: <99280@nixpkgs.nixlore.dev>
+References: <99280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99090#issuecomment-1483588304
-X-GitHub-Login: phossil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99280#issuecomment-1519078212
+X-GitHub-Login: ckt114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcleng  you can check my flake for reference :)
-[all: move lomiriConfig and miscConfig to new files](https://github.com/phossil/nixfiles/blob/8cfba97f27568dd5791efaa142aa124383f0e439/common/lomiri.nix)
+> FYI this was just added to nixpkgs. You can do the following:
+> 
+> ```nix
+> google-cloud-sdk.withExtraComponents ([google-cloud-sdk.components.cloud-build-local])
+> ```
 
-EDIT: for context i'm still on nixos 22.11
+@xlambein Could you please give the full example how this is used? What file to add this too? Thanks.
