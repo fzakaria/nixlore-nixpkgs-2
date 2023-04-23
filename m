@@ -1,46 +1,53 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] envoy: 1.23.1 -> 1.23.7
-Date: Sun, 23 Apr 2023 20:37:06 +0000
-Message-ID: <227879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy: 1.23.1 -> 1.23.7
+Date: Sun, 23 Apr 2023 20:37:07 +0000
+Message-ID: <227879.patch.721de475367c@nixpkgs.nixlore.dev>
+In-Reply-To: <227879@nixpkgs.nixlore.dev>
+References: <227879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227879/commits/721de475367c7a7ead2a8903602fa621fe7bceae
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-27488
-https://nvd.nist.gov/vuln/detail/CVE-2023-27492
-https://nvd.nist.gov/vuln/detail/CVE-2023-27491
-https://nvd.nist.gov/vuln/detail/CVE-2023-27496
-https://nvd.nist.gov/vuln/detail/CVE-2023-27493
-
-Curiously, bumping master from 1.25.1 -> 1.25.5 fails because the `deps` collection appears to be non-deterministic. So for master we may have to mark it with `knownVulnerabilities`. See #223069
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227879
-base-commit: 72d3a54650b8722933e4c02b1c7d3f5f19b61185
+ pkgs/servers/http/envoy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index ca2c38c0a1a7..80f54265f87a 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -24,8 +24,8 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.23.1";
+-    rev = "edd69583372955fdfa0b8ca3820dd7312c094e46";
++    version = "1.23.7";
++    rev = "0865d3a1ec82b7f55de60f02a668ab2b2b3e3427";
+   };
+ in
+ buildBazelPackage rec {
+@@ -36,7 +36,7 @@ buildBazelPackage rec {
+     owner = "envoyproxy";
+     repo = "envoy";
+     inherit (srcVer) rev;
+-    sha256 = "sha256:157dbmp479xv5507n48yibvlgi2ac0l3sl9rzm28cm9lhzwva3k0";
++    sha256 = "sha256-HWPRWM/VMbqJgruPVw4WNgs4tkrlYKz40YwnHjjgMEg=";
+ 
+     postFetch = ''
+       chmod -R +w $out
+@@ -83,8 +83,8 @@ buildBazelPackage rec {
+ 
+   fetchAttrs = {
+     sha256 = {
+-      x86_64-linux = "10f1lcn8pynqcj2hlz100zbpmawvn0f2hwpcw3m9v6v3fcs2l6pr";
+-      aarch64-linux = "1na7gna9563mm1y7sy34fh64f1kxz151xn26zigbi9amwcpjbav6";
++      x86_64-linux = "sha256-DHRzbJ0iIvIkakclcCmDNM1Hgpn37u6Ssy0QTIQsYWI=";
++      aarch64-linux = "sha256-fuYrJU9mW421yoIZgMlbNbXrUqLL4lGpUR4WlZ1ErXk=";
+     }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+     dontUseCmakeConfigure = true;
+     dontUseGnConfigure = true;
