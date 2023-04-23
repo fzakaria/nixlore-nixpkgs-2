@@ -1,54 +1,38 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jellyfin-web: 10.8.9 -> 10.8.10
-Date: Sun, 23 Apr 2023 16:04:59 +0000
-Message-ID: <227830.patch.36034fbc5176@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jellyfin: 10.8.9 -> 10.8.10
+Date: Sun, 23 Apr 2023 16:05:00 +0000
+Message-ID: <227830.patch.a5cbcee70b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <227830@nixpkgs.nixlore.dev>
 References: <227830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830/commits/36034fbc517692ee203cac218b1dc0658ebfd7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830/commits/a5cbcee70b0a1e3711f41ffcb6b6ab64a22e080a
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jellyfin/node-deps.nix | 4 ++--
- pkgs/servers/jellyfin/web.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/jellyfin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
-index ceb53197182e..3fd20cd256fb 100644
---- a/pkgs/servers/jellyfin/node-deps.nix
-+++ b/pkgs/servers/jellyfin/node-deps.nix
-@@ -11817,8 +11817,8 @@ let
-   args = {
-     name = "jellyfin-web";
-     packageName = "jellyfin-web";
--    version = "10.8.9";
--    src = ../../../../../../../nix/store/yvn7h8hrydjxiw23fhqj5ya6yilj0d57-source;
-+    version = "10.8.10";
-+    src = ../../../../../../../nix/store/l77pzlsdcdhb2lyan89wpw111nvf348l-source;
-     dependencies = [
-       sources."@ampproject/remapping-2.1.2"
-       (sources."@apideck/better-ajv-errors-0.3.3" // {
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index 7dbab6683f3e..92b12c8643a2 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index b7973a8e1d41..9ac59bf72cf7 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -14,13 +14,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "jellyfin-web";
--  version = "10.8.9";
-+  version = "10.8.10";
+ buildDotnetModule rec {
+   pname = "jellyfin";
+-  version = "10.8.9"; # ensure that jellyfin-web has matching version
++  version = "10.8.10"; # ensure that jellyfin-web has matching version
  
    src = fetchFromGitHub {
      owner = "jellyfin";
-     repo = "jellyfin-web";
+     repo = "jellyfin";
      rev = "v${version}";
--    sha256 = "hHZ8HVf8fidd5VPs06kB3/BHBHFxoV3fVObBesqfRJo=";
-+    sha256 = "fJmGiHLwhgd3Ac7ggCbkMu6llob3qN87EpHpCO4K29I=";
+-    sha256 = "kvtC9qtVuewR9W6sq963/tNgZbWSpygpBqcXnHuvX0Q=";
++    sha256 = "uX56TSyi0V0Rs6R3A8QHZrjTIHUZobLYIgG+nZDE3Hg=";
    };
  
-   nativeBuildInputs = [
+   patches = [
