@@ -1,39 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pydsdl: 1.12.1 -> 1.18.0
-Date: Sun, 23 Apr 2023 10:34:56 +0000
-Message-ID: <227770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pydsdl: 1.12.1 -> 1.18.0
+Date: Sun, 23 Apr 2023 10:34:57 +0000
+Message-ID: <227770.patch.ba5d35ba668c@nixpkgs.nixlore.dev>
+In-Reply-To: <227770@nixpkgs.nixlore.dev>
+References: <227770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227770/commits/ba5d35ba668ce07823c4d0ed4c48b3940787233f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/215533602)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227770
-base-commit: f423f57ba63782c3b13af0c3100f7863dc8c1e61
+ .../python-modules/pydsdl/default.nix         | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
+index 00b74059c63d..b3dfed8c6cac 100644
+--- a/pkgs/development/python-modules/pydsdl/default.nix
++++ b/pkgs/development/python-modules/pydsdl/default.nix
+@@ -1,15 +1,21 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
+ 
+  buildPythonPackage rec {
+   pname = "pydsdl";
+-  version = "1.12.1";
+-  disabled = pythonOlder "3.5"; # only python>=3.5 is supported
++  version = "1.18.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "UAVCAN";
++    owner = "OpenCyphal";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-5AwwqduIvLSZk6WcI59frwRKwjniQXfNWWVsy6V6I1E=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-sn7KoJmJbr7Y+N9PAXyhJnts/hW+Gi06nrHj5VIDZMU=";
+   };
+ 
+   # allow for writable directory for darwin
+@@ -17,7 +23,7 @@
+     export HOME=$TMPDIR
+   '';
+ 
+-  # repo doesn't contain tests
++  # Module doesn't contain tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -25,12 +31,17 @@
+   ];
+ 
+   meta = with lib; {
+-    description = "A UAVCAN DSDL compiler frontend implemented in Python";
++    description = "Library to process Cyphal DSDL";
+     longDescription = ''
+-      It supports all DSDL features defined in the UAVCAN specification.
++      PyDSDL is a Cyphal DSDL compiler front-end implemented in Python. It accepts
++      a DSDL namespace at the input and produces a well-annotated abstract syntax
++      tree (AST) at the output, evaluating all constant expressions in the process.
++      All DSDL features defined in the Cyphal Specification are supported. The
++      library should, in theory, work on any platform and with any Python
++      implementation.
+     '';
+-    homepage = "https://uavcan.org";
+-    maintainers = with maintainers; [ wucke13 ];
++    homepage = "https://pydsdl.readthedocs.io/";
+     license = licenses.mit;
++    maintainers = with maintainers; [ wucke13 ];
+   };
+ }
