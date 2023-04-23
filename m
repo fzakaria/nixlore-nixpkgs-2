@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: fix FileChooserDialog with language bindings that uses dlopen
-Date: Sun, 23 Apr 2023 01:37:31 +0000
-Message-ID: <226239.c1518914680@nixpkgs.nixlore.dev>
-In-Reply-To: <226239@nixpkgs.nixlore.dev>
-References: <226239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlterm: Add support for many build configuration variables
+Date: Sun, 23 Apr 2023 02:35:04 +0000
+Message-ID: <226218.rc1174495448@nixpkgs.nixlore.dev>
+In-Reply-To: <226218.rc1170382503@nixpkgs.nixlore.dev>
+References: <226218@nixpkgs.nixlore.dev> <226218.rc1170382503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226239#issuecomment-1518914680
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226218#discussion_r1174495448
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nautilus 44.1 now [requires](https://gitlab.gnome.org/GNOME/nautilus/-/commit/ee1d823737518a28eec51e330564cace3bf5fcd9) gtk 4.10.3, can we just bump gtk4 in master since it has 509 rebuild on x86_64-linux and we have pending [libadwaita bump](//github.com/NixOS/nixpkgs/pull/227702)?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2571,8 +2571,9 @@ with pkgs;
+>  
+>    microcom = callPackage ../applications/terminal-emulators/microcom { };
+>  
+> -  mlterm = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/mlterm {
+> -    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
+> +  mlterm = callPackage ../applications/terminal-emulators/mlterm { };
+
+In other words, a dreaded magic that ~~we~~ I think is too dirty. 
+The typical case of [https://stackoverflow.com/a/778275](temporary-my-ass).
+
+More about it at https://github.com/NixOS/nixpkgs/issues/204303
