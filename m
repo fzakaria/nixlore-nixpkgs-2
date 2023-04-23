@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubexit: Init at 0.3.2
-Date: Sun, 23 Apr 2023 16:12:57 +0000
-Message-ID: <227447.merged.1682266377@nixpkgs.nixlore.dev>
-In-Reply-To: <227447@nixpkgs.nixlore.dev>
-References: <227447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: Fix hwdb conflict handling; build with systemdb-hwdb
+Date: Sun, 23 Apr 2023 17:48:58 +0000
+Message-ID: <227499.r1396943336@nixpkgs.nixlore.dev>
+In-Reply-To: <227499@nixpkgs.nixlore.dev>
+References: <227499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227499#pullrequestreview-1396943336
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073235983970cb0288cef3b6403f10fc6da0d4fe.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
