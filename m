@@ -1,64 +1,42 @@
-From: "Andrew Kvalheim" <Andrew@Kvalhe.im>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] signal-desktop: revert "Allow overriding the spell checker language (#44456)"
-Date: Sun, 23 Apr 2023 10:53:09 +0000
-Message-ID: <227773.patch.e67b541a3a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] signal-desktop: 5.47.0 -> 5.48.0
+Date: Sun, 23 Apr 2023 10:53:10 +0000
+Message-ID: <227773.patch.66eb568b2170@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/e67b541a3a62551e901f15731f4b69da73a7b8aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/66eb568b21703b3948865afd22bb17da65891e32
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9ef1406a9918f3414d081563ba34084c5e187a58.
-
-Signal Desktop removed this functionality when changing spell checkers:
-
-  - signalapp/Signal-Desktop@6a517e4ef94cd76bd31d94ea3aad7af8e1da0360
-  - signalapp/Signal-Desktop@4a8f5db0a49f67426237731245bebdcc75c2a5c0
-
-(cherry picked from commit cb7ddc7f34db03b4fc479df592c85b7176c85db2)
+https://github.com/signalapp/Signal-Desktop/releases/tag/v5.48.0
+(cherry picked from commit 1fc2aa773b8a3054929a8f7527440b9eeaa6e2c8)
 ---
- .../signal-desktop/default.nix                 | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 4bf0aa078883..4674af74a8cc 100644
+index cf30841ac9e7..bb2157c7a0f6 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -5,24 +5,9 @@
- , cups, expat, libuuid, at-spi2-core, libappindicator-gtk3, mesa
- # Runtime dependencies:
- , systemd, libnotify, libdbusmenu, libpulseaudio, xdg-utils
--# Unfortunately this also overwrites the UI language (not just the spell
--# checking language!):
--, hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
--# For a full list of available languages:
--# $ cat pkgs/development/libraries/hunspell/dictionaries.nix | grep "dictFileName =" | awk '{ print $3 }'
- }:
+@@ -24,7 +24,7 @@ let
  
--let
--  customLanguageWrapperArgs = (with lib;
--    let
--      # E.g. "de_DE" -> "de-de" (spellcheckerLanguage -> hunspellDict)
--      spellLangComponents = splitString "_" spellcheckerLanguage;
--      hunspellDict = elemAt spellLangComponents 0 + "-" + toLower (elemAt spellLangComponents 1);
--    in lib.optionalString (spellcheckerLanguage != null) ''
--      --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
--      --set LC_MESSAGES "${spellcheckerLanguage}"'');
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
+ in stdenv.mkDerivation rec {
    pname = "signal-desktop";
-   version = "5.47.0"; # Please backport all updates to the stable channel.
+-  version = "5.47.0"; # Please backport all updates to the stable channel.
++  version = "5.48.0"; # Please backport all updates to the stable channel.
    # All releases have a limited lifetime and "expire" 90 days after the release.
-@@ -122,7 +107,6 @@ in stdenv.mkDerivation rec {
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ] }"
--      ${customLanguageWrapperArgs}
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-     )
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-aQpylo4/pbHP2an1w6DEhRmU3uvntN/tnYhvaWtNGGg=";
++    sha256 = "sha256-SJ3wO3lDEDyKuNuT8sadLfd3AcxB+DR2J5yKlkBUv24=";
+   };
+ 
+   nativeBuildInputs = [
