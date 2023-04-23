@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dmoonfire" <dmoonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: add aarch64-darwin support
-Date: Tue, 18 Apr 2023 18:09:08 +0000
-Message-ID: <203310.merged.1681841348@nixpkgs.nixlore.dev>
-In-Reply-To: <203310@nixpkgs.nixlore.dev>
-References: <203310@nixpkgs.nixlore.dev>
+Subject: Re: Ceph is attempting to use the wrong version of Lua
+Date: Sun, 23 Apr 2023 20:17:55 +0000
+Message-ID: <203298.c1519147433@nixpkgs.nixlore.dev>
+In-Reply-To: <203298@nixpkgs.nixlore.dev>
+References: <203298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203310
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203298#issuecomment-1519147433
+X-GitHub-Login: dmoonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bf5ec5f946c5ac6acb3535c72307b509fb3768a.
+Closed as this has been solved with a top-level alias.
