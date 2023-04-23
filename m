@@ -1,36 +1,239 @@
-From: "thielema" <thielema@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: set LLVM
-Date: Sun, 23 Apr 2023 06:48:01 +0000
-Message-ID: <227424.c1518966040@nixpkgs.nixlore.dev>
-In-Reply-To: <227424@nixpkgs.nixlore.dev>
-References: <227424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Sun, 23 Apr 2023 07:53:53 +0000
+Message-ID: <227420.c1518985061@nixpkgs.nixlore.dev>
+In-Reply-To: <227420@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227424#issuecomment-1518966040
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1518985061
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 227420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-On Sat, 22 Apr 2023, sternenseemann wrote:
+  118 packages failed to build:
 
-> @sternenseemann commented on this pull request.
-> 
-> ____________________________________________________________________________________________________
-> 
-> In pkgs/development/haskell-modules/configuration-common.nix:
-> 
-> > @@ -2621,4 +2621,6 @@ self: super: {
->    # compatability with other gi- packages.
->    # Take another look when gi-webkit2 updates as it may have become compatible with libsoup-3
->    gi-soup = assert versions.major self.gi-webkit2.version == "4"; self.gi-soup_2_4_28;
-> +
-> +  llvm-ffi = super.llvm-ffi.override {LLVM = pkgs.llvmPackages_13.libllvm;};
-> 
-> Does it more sense to use the default LLVM (i.e. self.llvmPackages.libllvm) used for the compiler
-> (maybe just to reduce closure size in some cases)? Seems like llvm-ffi supports multiple versions.
+- blender-hip
+- clang-ocl
+- composable_kernel
+- emscriptenPackages.libxml2
+- emscriptenPackages.libxml2.bin
+- emscriptenPackages.libxml2.dev
+- emscriptenPackages.libxml2.doc
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.xmlmirror.doc
+- faustStk
+- hip (hip-amd)
+- hip.doc (hip-amd.doc)
+- hip-common
+- hip-nvidia
+- hip-nvidia.doc
+- hipblas
+- hipcc
+- hipcub
+- hipfft
+- hipfort
+- hipify
+- hipsolver
+- hipsparse
+- hqplayerd
+- jucipp
+- klee
+- llvmPackages_rocm.clang
+- llvmPackages_rocm.clang-tools-extra
+- llvmPackages_rocm.clang-tools-extra.doc
+- llvmPackages_rocm.clang-tools-extra.info
+- llvmPackages_rocm.clang-tools-extra.man
+- llvmPackages_rocm.clang-unwrapped
+- llvmPackages_rocm.clang-unwrapped.doc
+- llvmPackages_rocm.clang-unwrapped.info
+- llvmPackages_rocm.clang-unwrapped.man
+- llvmPackages_rocm.compiler-rt
+- llvmPackages_rocm.flang
+- llvmPackages_rocm.flang.doc
+- llvmPackages_rocm.flang.info
+- llvmPackages_rocm.flang.man
+- llvmPackages_rocm.libc
+- llvmPackages_rocm.libc.doc
+- llvmPackages_rocm.libc.info
+- llvmPackages_rocm.libc.man
+- llvmPackages_rocm.libclc
+- llvmPackages_rocm.libcxx
+- llvmPackages_rocm.libcxx.doc
+- llvmPackages_rocm.libcxxabi
+- llvmPackages_rocm.libunwind
+- llvmPackages_rocm.libunwind.doc
+- llvmPackages_rocm.lldb
+- llvmPackages_rocm.lldb.doc
+- llvmPackages_rocm.lldb.info
+- llvmPackages_rocm.lldb.man
+- llvmPackages_rocm.mlir
+- llvmPackages_rocm.openmp
+- llvmPackages_rocm.openmp.doc
+- llvmPackages_rocm.openmp.info
+- llvmPackages_rocm.openmp.man
+- llvmPackages_rocm.polly
+- llvmPackages_rocm.polly.doc
+- llvmPackages_rocm.polly.info
+- llvmPackages_rocm.polly.man
+- llvmPackages_rocm.pstl
+- llvmPackages_rocm.rocmClangStdenv
+- magma-hip
+- magnetophonDSP.ConstantDetuneChorus
+- migraphx
+- miopen (miopen-hip)
+- miopen.doc (miopen-hip.doc)
+- miopen-opencl
+- miopen-opencl.doc
+- miopengemm
+- miopengemm.doc
+- python310Packages.openai-triton
+- python310Packages.openai-triton.dist
+- python310Packages.torchWithCuda
+- python310Packages.torchWithCuda.dev
+- python310Packages.torchWithCuda.dist
+- python310Packages.torchWithCuda.lib
+- python310Packages.torchWithRocm
+- python310Packages.torchWithRocm.dev
+- python310Packages.torchWithRocm.dist
+- python310Packages.torchWithRocm.lib
+- python311Packages.openai-triton
+- python311Packages.openai-triton.dist
+- rccl
+- rdc
+- rdc.doc
+- rocalution
+- rocblas
+- rocclr
+- rocdbgapi
+- rocdbgapi.doc
+- rocfft
+- rocm-cmake
+- rocm-comgr
+- rocm-core
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocm-smi
+- rocm-thunk
+- rocminfo
+- rocmlir
+- rocmlir-rock
+- rocmlir.external
+- rocprim
+- rocprofiler
+- rocr-debug-agent
+- rocrand
+- rocsolver
+- rocsparse
+- rocthrust
+- roctracer
+- rocwmma
+- rocwmma.doc
 
-I cannot promise that I always support the version that is chosen by Nix 
-as default for GHC. What versions of GHC and LLVM have you chosen for the 
-next NixOS release?
+  100 packages built:
+
+- Literate
+- binaryen
+- btdu
+- cheesecutter
+- dtools
+- dub
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.json_c.dev
+- emscriptenPackages.zlib
+- faust
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustPhysicalModeling
+- faustlive
+- gtkd
+- guitarix
+- halide
+- kapitonov-plugins-pack
+- ldc
+- lit (python310Packages.lit)
+- lit.dist (python310Packages.lit.dist)
+- lldb
+- lldb.dev
+- lldb.lib
+- lldb_10
+- lldb_10.dev
+- lldb_10.lib
+- lldb_11
+- lldb_11.dev
+- lldb_11.lib
+- lldb_12
+- lldb_12.dev
+- lldb_12.lib
+- lldb_13
+- lldb_13.dev
+- lldb_13.lib
+- lldb_15
+- lldb_15.dev
+- lldb_15.lib
+- lldb_9
+- lldb_9.dev
+- lldb_9.lib
+- llvmPackages_14.openmp
+- llvmPackages_14.openmp.dev
+- llvmPackages_15.lldb-manpages
+- llvmPackages_15.openmp
+- llvmPackages_15.openmp.dev
+- llvmPackages_rocm.bintools
+- llvmPackages_rocm.bintools-unwrapped
+- llvmPackages_rocm.lld
+- llvmPackages_rocm.lld.doc
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- onedrive
+- open-music-kontrollers.mephisto
+- python310Packages.openai-triton-bin
+- python310Packages.openai-triton-bin.dist
+- python310Packages.torch-bin
+- python310Packages.torch-bin.dist
+- python310Packages.torchaudio-bin
+- python310Packages.torchaudio-bin.dist
+- python310Packages.torchvision-bin
+- python310Packages.torchvision-bin.dist
+- python310Packages.trainer
+- python310Packages.trainer.dist
+- python311Packages.lit
+- python311Packages.lit.dist
+- python311Packages.openai-triton-bin
+- python311Packages.openai-triton-bin.dist
+- python311Packages.torch-bin
+- python311Packages.torch-bin.dist
+- python311Packages.torchaudio-bin
+- python311Packages.torchaudio-bin.dist
+- python311Packages.torchvision-bin
+- python311Packages.torchvision-bin.dist
+- rund
+- sambamba
+- tambura
+- tilix
+- tinygo
+- tts
+- tts.dist
+- vscode-extensions.vadimcn.vscode-lldb
+- zrythm
