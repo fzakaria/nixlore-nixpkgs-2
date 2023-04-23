@@ -1,15 +1,19 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add 6 vscode extensions
-Date: Sun, 23 Apr 2023 07:56:18 +0000
-Message-ID: <227581.c1518985527@nixpkgs.nixlore.dev>
-In-Reply-To: <227581@nixpkgs.nixlore.dev>
-References: <227581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.45.2 -> 0.45.4
+Date: Sun, 23 Apr 2023 07:59:05 +0000
+Message-ID: <227732.r1396860787@nixpkgs.nixlore.dev>
+In-Reply-To: <227732@nixpkgs.nixlore.dev>
+References: <227732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227581#issuecomment-1518985527
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227732#pullrequestreview-1396860787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- `make sure code alignment is consistent (the equals signs),`, i not sure if you means the equals signs should be a line or others, if it's what your means, seems it has been reject by `nixpkgs-fmt`
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
