@@ -1,41 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sense-energy: 0.11.1 -> 0.11.2
-Date: Sun, 23 Apr 2023 03:18:45 +0000
-Message-ID: <227733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.sense-energy: 0.11.1 -> 0.11.2
+Date: Sun, 23 Apr 2023 03:18:46 +0000
+Message-ID: <227733.patch.cc3a18251f7f@nixpkgs.nixlore.dev>
+In-Reply-To: <227733@nixpkgs.nixlore.dev>
+References: <227733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227733/commits/cc3a18251f7fcf789f1cc457c7b2074ca79f5b6a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Diff: https://github.com/scottbonline/sense/compare/refs/tags/0.11.1...0.11.2
 
 Changelog: https://github.com/scottbonline/sense/releases/tag/0.11.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227733
-base-commit: e478e9ceec96e9aeac93730be1147cdd63281705
+ .../python-modules/sense-energy/default.nix           | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
+index a0855cd3f0f7..61f1477c7c51 100644
+--- a/pkgs/development/python-modules/sense-energy/default.nix
++++ b/pkgs/development/python-modules/sense-energy/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , aiohttp
++, async-timeout
++, orjson
+ , pythonOlder
+ , requests
+ , websocket-client
+@@ -10,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "sense-energy";
+-  version = "0.11.1";
++  version = "0.11.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,15 +21,18 @@ buildPythonPackage rec {
+     owner = "scottbonline";
+     repo = "sense";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-lfqQelAHh/xJH1jPz3JK32AIEA7ghUP6Mnya2M34V/w=";
++    hash = "sha256-i6XI6hiQTOGHB4KcDgz/MlYAhdEKaElLfNMq2R0fgu8=";
+   };
+ 
+   postPatch = ''
+-    sed -i '/download_url/d' setup.py
++    substituteInPlace setup.py \
++      --replace "{{VERSION_PLACEHOLDER}}" "${version}"
+   '';
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    async-timeout
++    orjson
+     requests
+     websocket-client
+     websockets
