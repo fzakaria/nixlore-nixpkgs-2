@@ -1,29 +1,32 @@
-From: "Isa" <hi@f2k1.de>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: 5.1.2 -> 5.1.3
-Date: Sun, 23 Apr 2023 17:43:48 +0000
-Message-ID: <227846.patch.84c1ae4b0a95@nixpkgs.nixlore.dev>
-In-Reply-To: <227846@nixpkgs.nixlore.dev>
-References: <227846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darling: init at unstable-2023-05-02
+Date: Sun, 23 Apr 2023 17:46:21 +0000
+Message-ID: <227765.rc1174618769@nixpkgs.nixlore.dev>
+In-Reply-To: <227765.patch.29bca808c170@nixpkgs.nixlore.dev>
+References: <227765@nixpkgs.nixlore.dev> <227765.patch.29bca808c170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227846/commits/84c1ae4b0a95b71b18bf4192a61e9cb5fc4bbbff
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227765#discussion_r1174618769
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/darling/default.nix b/pkgs/applications/emulators/darling/default.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    chmod +x src/external/bootstrap_cmds/migcom.tproj/mig.sh
+> +    patchShebangs .
+> +
+> +    sed -i 's|SETUID||g' src/startup/CMakeLists.txt
+> +    sed -i 's|SETGID||g' src/external/basic_cmds/CMakeLists.txt
 
-diff --git a/pkgs/development/libraries/ffmpeg/5.nix b/pkgs/development/libraries/ffmpeg/5.nix
-index 7ff9b1fc2e4c..0aa176bb8d24 100644
---- a/pkgs/development/libraries/ffmpeg/5.nix
-+++ b/pkgs/development/libraries/ffmpeg/5.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix rec {
--  version = "5.1.2";
--  sha256 = "sha256-4jcfwIE0/DgP7ibwkrSm/aPiHIMFn34JNcXkCMx4ceI=";
-+  version = "5.1.3";
-+  sha256 = "sha256-twfJvANLQGO7TiyHPMPqApfHLFUlOGZTTIIGEnjyvuE=";
- }
+```suggestion
+    substituteInPlace src/startup/CMakeLists.txt --replace SETUID ""
+    substituteInPlace src/external/basic_cmds/CMakeLists.txt --replace SETGID ""
+```
+
+`substituteInPlace` warns when the pattern is not found.
