@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "kiberOgur4ik" <kiberOgur4ik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mopidy-jellyfin: 1.0.2 -> 1.0.4
-Date: Sun, 23 Apr 2023 19:17:52 +0000
-Message-ID: <227234.rc1174630480@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 19:26:59 +0000
+Message-ID: <227234.rc1174631559@nixpkgs.nixlore.dev>
 In-Reply-To: <227234.rc1174627504@nixpkgs.nixlore.dev>
 References: <227234@nixpkgs.nixlore.dev> <227234.rc1174627504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227234#discussion_r1174630480
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227234#discussion_r1174631559
+X-GitHub-Login: kiberOgur4ik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  }
 > +
 
-You had two newlines and it just needed to be one newline. Right now it's zero newlines (see the red circle thing in the diff). Does that make sense?
+got it, thanks. I seem to have fixed it
