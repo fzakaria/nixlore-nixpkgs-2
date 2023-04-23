@@ -1,42 +1,105 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangohud: enable tests
-Date: Sun, 23 Apr 2023 17:18:41 +0000
-Message-ID: <227840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangohud: enable tests
+Date: Sun, 23 Apr 2023 17:18:42 +0000
+Message-ID: <227840.patch.d5355161f566@nixpkgs.nixlore.dev>
+In-Reply-To: <227840@nixpkgs.nixlore.dev>
+References: <227840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227840/commits/d5355161f566b1fecfb3c79bb134ec78ac42d999
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enables tests for MangoHud.
-
-I previously thought these tests required a physical AMD GPU, but then realized that there was just some non-determinism (which I fixed upstream in https://github.com/flightlessmango/MangoHud/pull/989).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227840
-base-commit: e78d25df6f1036b3fa76750ed4603dd9d5fe90fc
+ pkgs/tools/graphics/mangohud/default.nix | 30 ++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index af2619f9d18f..5b6e5e8e76de 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchFromGitLab
+ , fetchFromGitHub
+ , fetchurl
+ , substituteAll
+@@ -13,6 +14,7 @@
+ , hwdata
+ , mangohud32
+ , addOpenGLRunpath
++, appstream
+ , glslang
+ , mako
+ , meson
+@@ -32,6 +34,17 @@
+ }:
+ 
+ let
++  # Derived from subprojects/cmocka.wrap
++  cmocka = rec {
++    version = "1.81";
++    src = fetchFromGitLab {
++      owner = "cmocka";
++      repo = "cmocka";
++      rev = "59dc0013f9f29fcf212fe4911c78e734263ce24c";
++      hash = "sha256-IbAZOC0Q60PrKlKVWsgg/PFDV0PLb/yy+Iz/4Iziny0=";
++    };
++  };
++
+   # Derived from subprojects/imgui.wrap
+   imgui = rec {
+     version = "1.81";
+@@ -79,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # Unpack subproject sources
+   postUnpack = ''(
+     cd "$sourceRoot/subprojects"
++    ${lib.optionalString finalAttrs.doCheck ''
++      cp -R --no-preserve=mode,ownership ${cmocka.src} cmocka
++    ''}
+     cp -R --no-preserve=mode,ownership ${imgui.src} imgui-${imgui.version}
+     cp -R --no-preserve=mode,ownership ${vulkan-headers.src} Vulkan-Headers-${vulkan-headers.version}
+   )'';
+@@ -127,7 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dwith_wayland=enabled"
+     "-Duse_system_spdlog=enabled"
+-    "-Dtests=disabled" # Tests require AMD GPU
++    "-Dtests=${if finalAttrs.doCheck then "enabled" else "disabled"}"
+   ] ++ lib.optionals gamescopeSupport [
+     "-Dmangoapp=true"
+     "-Dmangoapp_layer=true"
+@@ -160,6 +176,12 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libXrandr
+   ];
+ 
++  doCheck = true;
++
++  nativeCheckInputs = [
++    appstream
++  ];
++
+   # Support 32bit Vulkan applications by linking in 32bit Vulkan layers
+   # This is needed for the same reason the 32bit preload workaround is needed.
+   postInstall = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+@@ -172,12 +194,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ''}
+   '';
+ 
+-  # Add OpenGL driver path to RUNPATH to support NVIDIA cards
+   postFixup = ''
++    # Add OpenGL driver path to RUNPATH to support NVIDIA cards
+     addOpenGLRunpath "$out/lib/mangohud/libMangoHud.so"
+     ${lib.optionalString gamescopeSupport ''
+       addOpenGLRunpath "$out/bin/mangoapp"
+     ''}
++    ${lib.optionalString finalAttrs.doCheck ''
++      # libcmocka.so is only used for tests
++      rm "$out/lib/libcmocka.so"
++    ''}
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
