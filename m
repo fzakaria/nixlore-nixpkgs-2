@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vscode: bump some extensions
-Date: Sun, 23 Apr 2023 08:30:40 +0000
-Message-ID: <227038.c1518993428@nixpkgs.nixlore.dev>
-In-Reply-To: <227038@nixpkgs.nixlore.dev>
-References: <227038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: enable for all platforms
+Date: Sun, 23 Apr 2023 08:56:36 +0000
+Message-ID: <226845.merged.1682240196@nixpkgs.nixlore.dev>
+In-Reply-To: <226845@nixpkgs.nixlore.dev>
+References: <226845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227038#issuecomment-1518993428
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just one more note about the native `devsense.php.ls`: it would be nice to have `checkPhase` ensure it's a legit working executable, so that it's easier to track regressions later
+Merged into master as d682c40ad7a4faca6ef8d6bba5c605c4c7206e88.
