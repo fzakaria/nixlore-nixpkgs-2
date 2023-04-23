@@ -1,15 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubecm: init at 0.22.1
-Date: Sun, 23 Apr 2023 20:15:57 +0000
-Message-ID: <227826.c1519147087@nixpkgs.nixlore.dev>
-In-Reply-To: <227826@nixpkgs.nixlore.dev>
-References: <227826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: init at unstable-2023-04-23
+Date: Sun, 23 Apr 2023 20:17:14 +0000
+Message-ID: <227834.rc1174637581@nixpkgs.nixlore.dev>
+In-Reply-To: <227834.patch.66504778ce15@nixpkgs.nixlore.dev>
+References: <227834@nixpkgs.nixlore.dev> <227834.patch.66504778ce15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227826#issuecomment-1519147087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227834#discussion_r1174637581
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the hashes.
+> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rye";
+> +  version = "unstable-2023-04-23";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mitsuhiko";
+> +    repo = pname;
+
+```suggestion
+    repo = "rye";
+```
