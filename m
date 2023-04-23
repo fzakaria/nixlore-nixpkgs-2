@@ -1,19 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krane: 3.0.1 -> 3.1.0
-Date: Sun, 23 Apr 2023 18:22:52 +0000
-Message-ID: <227850.c1519126128@nixpkgs.nixlore.dev>
-In-Reply-To: <227850@nixpkgs.nixlore.dev>
-References: <227850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird: 2.0.12 -> 2.13
+Date: Sun, 23 Apr 2023 18:35:07 +0000
+Message-ID: <227828.r1396948199@nixpkgs.nixlore.dev>
+In-Reply-To: <227828@nixpkgs.nixlore.dev>
+References: <227828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227850#issuecomment-1519126128
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227828#pullrequestreview-1396948199
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+lgtm
 
-- krane
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
