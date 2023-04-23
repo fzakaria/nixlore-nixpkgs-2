@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 86Box: init at 3.11
-Date: Sun, 23 Apr 2023 21:39:47 +0000
-Message-ID: <224564.rc1174656806@nixpkgs.nixlore.dev>
-In-Reply-To: <224564.patch.28288bfb69cb@nixpkgs.nixlore.dev>
-References: <224564@nixpkgs.nixlore.dev> <224564.patch.28288bfb69cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] functiontrace: add functiontrace-server dependency
+Date: Sun, 23 Apr 2023 22:06:31 +0000
+Message-ID: <224570.rc1174659680@nixpkgs.nixlore.dev>
+In-Reply-To: <224570.rc1167378495@nixpkgs.nixlore.dev>
+References: <224570@nixpkgs.nixlore.dev> <224570.rc1167378495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224564#discussion_r1174656806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224570#discussion_r1174659680
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
-> @@ -0,0 +1,74 @@
-> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, makeWrapper, freetype, SDL2
-> +, glib, pcre2, openal, rtmidi, fluidsynth, jack2, alsa-lib, qt5, libvncserver
-> +, discord-gamesdk, libpcap
-> +
-> +, enableDynarec ? with stdenv; isx86_32 || isx86_64 || isAarch64 || isAarch32
+> diff --git a/pkgs/development/python-modules/functiontrace/default.nix b/pkgs/development/python-modules/functiontrace/default.nix
+> @@ -15,17 +10,21 @@ buildPythonPackage rec {
+> [...]
+> -    toml
+> -  ];
+> +  nativeBuildInputs = [ setuptools toml ];
+>  
+>    pythonImportsCheck = [ "functiontrace" ];
+>  
+> +  # `functiontrace` needs `functiontrace-server` in its PATH.
+> +  propagatedBuildInputs = [ functiontrace-server ];
 
-```suggestion
-, enableDynarec ? with stdenv; isx86 || isx86 || isAarch
-```
+Yes, like ocfox said.
