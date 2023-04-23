@@ -1,15 +1,37 @@
-From: "everlanes" <everlanes@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Merge pull request #180104 from NixOS/backport-180097-to-release-22.05
-Date: Sun, 23 Apr 2023 10:53:32 +0000
-Message-ID: <227773.patch.5bd221a9d752@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] gnome.gnome-remote-desktop: 42.2 -> 42.3
+Date: Sun, 23 Apr 2023 10:53:33 +0000
+Message-ID: <227773.patch.3f04afbe9250@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/5bd221a9d752102421b161ff5bc274883a30cf51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/3f04afbe92500f98fb9db366043a23ab638da132
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5bd221a9d752102421b161ff5bc274883a30cf51 is a merge and has no patch of its own.]
+(cherry picked from commit 19c31e6b87086271790f8619acc3ac24d5d81352)
+---
+ pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+index 111aa6bfefa5..a72012ca57fd 100644
+--- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+@@ -28,11 +28,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-remote-desktop";
+-  version = "42.2";
++  version = "42.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-wcy82MpwN+9ttz9r8rXdOKM2t9gKKpyY32/4g4eP+dU=";
++    hash = "sha256-opatWPizvawOLg2H2xKpOV5ydwqWDnh/vMG+PwBotkI=";
+   };
+ 
+   nativeBuildInputs = [
