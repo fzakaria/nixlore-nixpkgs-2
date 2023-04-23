@@ -1,124 +1,144 @@
 From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.flask-dramatiq: init at 0.6.0
-Date: Sun, 23 Apr 2023 19:36:46 +0000
-Message-ID: <227869.patch.bec31afea791@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fit-trackee: init at 0.7.15
+Date: Sun, 23 Apr 2023 19:36:47 +0000
+Message-ID: <227869.patch.9478a7ef8220@nixpkgs.nixlore.dev>
 In-Reply-To: <227869@nixpkgs.nixlore.dev>
 References: <227869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869/commits/bec31afea79150165c3952aeb947781b0cd206af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869/commits/9478a7ef8220b0a74dffcca2bdd46c10ae93fd59
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-dramatiq/default.nix | 85 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-dramatiq/default.nix
+ .../geospatial/fit-trackee/default.nix        | 105 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 107 insertions(+)
+ create mode 100644 pkgs/servers/geospatial/fit-trackee/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-dramatiq/default.nix b/pkgs/development/python-modules/flask-dramatiq/default.nix
+diff --git a/pkgs/servers/geospatial/fit-trackee/default.nix b/pkgs/servers/geospatial/fit-trackee/default.nix
 new file mode 100644
-index 000000000000..6f8884516f49
+index 000000000000..c7bc7fbc2e5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-dramatiq/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/servers/geospatial/fit-trackee/default.nix
+@@ -0,0 +1,105 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitLab
-+, poetry-core
-+, dramatiq
-+, flask
-+, requests
-+, pytestCheckHook
-+, flask-migrate
-+, periodiq
++, python3
++, fetchFromGitHub
++, fetchPypi
 +, postgresql
 +, postgresqlTestHook
-+, psycopg2
 +}:
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
++        version = "1.4.49";
++        src = fetchPypi {
++          pname = "SQLAlchemy";
++          inherit version;
++          hash = "sha256-Bv8ly64ww5bEt3N0ZPKn/Deme32kCZk7GCsCTOyArtk=";
++        };
++        # Remove "test/typing" that does not exist
++        disabledTestPaths = [
++          "test/aaa_profiling"
++          "test/ext/mypy"
++        ];
++      });
++    };
++  };
 +
-+buildPythonPackage {
-+  pname = "flask-dramatiq";
-+  version = "0.6.0";
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "fit-trackee";
++  version = "0.7.22";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitLab {
-+    owner = "bersace";
-+    repo = "flask-dramatiq";
-+    rev = "840209e9bf582b4dda468e8bba515f248f3f8534";
-+    hash = "sha256-qjV1zyVzHPXMt+oUeGBdP9XVlbcSz2MF9Zygj543T4w=";
++  src = fetchFromGitHub {
++    owner = "SamR1";
++    repo = "FitTrackee";
++    rev = "v${version}";
++    hash = "sha256-aPQ8jLssN9nx0Bpd/44E3sQi2w0cR8ecG76DJjreeHA=";
 +  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
++      --replace psycopg2-binary psycopg2 \
 +      --replace 'poetry>=0.12' 'poetry-core' \
 +      --replace 'poetry.masonry.api' 'poetry.core.masonry.api'
-+
-+    patchShebangs --build ./example.py
-+
-+    sed -i ./tests/unit/pytest.ini \
-+      -e 's:--cov=flask_dramatiq::' \
-+      -e 's:--cov-report=term-missing::'
 +  '';
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    python3.pkgs.poetry-core
 +  ];
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python.pkgs; [
++    authlib
++    babel
 +    dramatiq
++    flask
++    flask-bcrypt
++    flask-dramatiq
++    flask-limiter
++    flask-migrate
++    gpxpy
++    gunicorn
++    humanize
++    psycopg2
++    pyjwt
++    pyopenssl
++    pytz
++    shortuuid
++    sqlalchemy
++    staticmap
++    ua-parser
++  ] ++ dramatiq.optional-dependencies.redis;
++
++  pythonImportsCheck = [ "fittrackee" ];
++
++  nativeCheckInputs = with python.pkgs; [
++    pytestCheckHook
++    freezegun
++    postgresqlTestHook
++    postgresql
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    flask
-+    requests
-+    flask-migrate
-+    periodiq
-+    postgresql
-+    postgresqlTestHook
-+    psycopg2
-+  ] ++ dramatiq.optional-dependencies.rabbitmq;
++  pytestFlagsArray = [
++    "fittrackee"
++  ];
 +
 +  postgresqlTestSetupPost = ''
-+    substituteInPlace config.py \
-+      --replace 'SQLALCHEMY_DATABASE_URI = f"postgresql://{PGUSER}:{PGPASSWORD}@{PGHOST}/{PGDATABASE}"' \
-+        "SQLALCHEMY_DATABASE_URI = \"postgresql://$PGUSER/$PGDATABASE?host=$PGHOST\""
-+    python3 ./example.py db upgrade
++    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABAS?host=$PGHOST
 +  '';
 +
-+  pytestFlagsArray = [ "-x" "tests/func/" "tests/unit"];
++  postInstall = ''
++    mkdir -p $out/var/share/fittrackee-instance
++  '';
 +
-+  pythonImportsCheck = [ "flask_dramatiq" ];
-+
-+  # Does HTTP requests to localhost
-+  disabledTests = [
-+    "test_fast"
-+    "test_other"
-+  ];
++  preCheck = ''
++    export TMP=$(mktemp -d)
++  '';
 +
 +  meta = with lib; {
-+    description = "Adds Dramatiq support to your Flask application";
-+    homepage = "https://gitlab.com/bersace/flask-dramatiq";
-+    license = licenses.bsd3;
++    description = "Self-hosted outdoor activity tracker :bicyclist";
++    homepage = "https://github.com/SamR1/FitTrackee";
++    changelog = "https://github.com/SamR1/FitTrackee/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ traxys ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e41cfcf3d7f..c55264e87fbb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3941,6 +3941,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 358d79cc695e..a5f1109b4ee7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27708,6 +27708,8 @@ with pkgs;
  
-   flask-cors = callPackage ../development/python-modules/flask-cors { };
+   ### SERVERS / GEOSPATIAL
  
-+  flask-dramatiq = callPackage ../development/python-modules/flask-dramatiq { };
++  fit-trackee = callPackage ../servers/geospatial/fit-trackee { };
 +
-   flask-elastic = callPackage ../development/python-modules/flask-elastic { };
+   geoserver = callPackage ../servers/geospatial/geoserver { };
  
-   flask-expects-json = callPackage ../development/python-modules/flask-expects-json { };
+   mapcache = callPackage ../servers/geospatial/mapcache { };
