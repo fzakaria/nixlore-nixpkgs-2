@@ -1,29 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim: Fix install phase parallelism and harden against future failures
-Date: Sun, 23 Apr 2023 09:58:18 +0000
-Message-ID: <227677.rc1174549128@nixpkgs.nixlore.dev>
-In-Reply-To: <227677.patch.15ebfa7be78d@nixpkgs.nixlore.dev>
-References: <227677@nixpkgs.nixlore.dev> <227677.patch.15ebfa7be78d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: add libappindicator for tray icon
+Date: Sun, 23 Apr 2023 10:16:24 +0000
+Message-ID: <227728.r1396881107@nixpkgs.nixlore.dev>
+In-Reply-To: <227728@nixpkgs.nixlore.dev>
+References: <227728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227677#discussion_r1174549128
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227728#pullrequestreview-1396881107
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
-> @@ -50,6 +50,15 @@ stdenv.mkDerivation {
-> [...]
-> +    # Prevent bugs in the upstream makefile from silently failing and missing outputs.
-> +    # Some of those are build-time requirements for other packages.
-> +    for tool in ex xxd vi view; do
-> +      if [ ! -e "$out/bin/$tool" ]; then
-> +        echo "ERROR: install phase did not install '$tool'."
-> +        exit 1
-> +      fi
-> +    end
+Approved.
 
-```suggestion
-    done
-```
+Hm, looks like that was forgotten from requirements.txt
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
