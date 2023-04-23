@@ -1,53 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.simple-salesforce: add pyjwt as input
-Date: Sun, 23 Apr 2023 12:12:18 +0000
-Message-ID: <227792.patch.37142a9703bb@nixpkgs.nixlore.dev>
-In-Reply-To: <227792@nixpkgs.nixlore.dev>
-References: <227792@nixpkgs.nixlore.dev>
+Subject: Re: nginxModules.lua is broken.
+Date: Sun, 23 Apr 2023 12:13:14 +0000
+Message-ID: <227759.c1519053061@nixpkgs.nixlore.dev>
+In-Reply-To: <227759@nixpkgs.nixlore.dev>
+References: <227759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227792/commits/37142a9703bb1b65b49764d0c21bded2fdb6bfcf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227759#issuecomment-1519053061
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simple-salesforce/default.nix           | 7 +++++++
- 1 file changed, 7 insertions(+)
+I think we need to pull: https://github.com/openresty/lua-resty-core & https://github.com/openresty/lua-resty-lrucache as per the prereqs.
 
-diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
-index 9facb239f4cb..dc080836b737 100644
---- a/pkgs/development/python-modules/simple-salesforce/default.nix
-+++ b/pkgs/development/python-modules/simple-salesforce/default.nix
-@@ -4,6 +4,7 @@
- , authlib
- , requests
- , nose
-+, pyjwt
- , pythonOlder
- , pytz
- , responses
-@@ -26,6 +27,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     authlib
-+    pyjwt
-     requests
-     zeep
-   ];
-@@ -42,9 +44,14 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [
-+    "simple_salesforce"
-+  ];
-+
-   meta = with lib; {
-     description = "A very simple Salesforce.com REST API client for Python";
-     homepage = "https://github.com/simple-salesforce/simple-salesforce";
-+    changelog = "https://github.com/simple-salesforce/simple-salesforce/blob/v${version}/CHANGES";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ costrouc ];
-   };
+```nix
+{
+ httpConfig = let
+      lua-resty-core =  pkgs.fetchFromGitHub {
+        owner = "openresty";
+        repo = "lua-resty-core";
+        rev = "c48e90a8fc9d974d8a6a369e031940cedf473789";
+        sha256 = "obwyxHSot1Lb2c1dNqJor3inPou+UIBrqldbkNBCQQk=";
+      };
+      in
+      ''
+      lua_package_path "${lua-resty-core}/lib/?.lua;;";
+      init_by_lua_block {
+        require "resty.core"
+        collectgarbage("collect")
+      }
+      include /etc/nginx-rtmp/http.conf;
+      '';
+}
+```
+
+I have this and it's complaining about lrucache missing, so I guess that's on the right track.
