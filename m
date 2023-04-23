@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2: 1.6.3 -> 1.6.4
-Date: Sun, 23 Apr 2023 12:42:19 +0000
-Message-ID: <227227.merged.1682253739@nixpkgs.nixlore.dev>
-In-Reply-To: <227227@nixpkgs.nixlore.dev>
-References: <227227@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_headscale:_0.21.0_=E2=86=92_0.22.1?=
+Date: Sun, 23 Apr 2023 13:17:52 +0000
+Message-ID: <227351.rc1174579902@nixpkgs.nixlore.dev>
+In-Reply-To: <227351.rc1174387536@nixpkgs.nixlore.dev>
+References: <227351@nixpkgs.nixlore.dev> <227351.rc1174387536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227351#discussion_r1174579902
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3c1ae1f272e22afedb93c8779fb7c6defcb34f1d.
+> diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
+> @@ -6,16 +6,16 @@
+> [...]
+>      repo = "headscale";
+>      rev = "v${version}";
+> -    hash = "sha256-Y4fTCEKK7iRbfijQAvYgXWVa/6TlPikXnqyBI8b990s=";
+> +    sha256 = "sha256-6T4wWuhikanoQGGjVvNJak5yvgcEfhGtOmfLc2xKmms=";
+>    };
+>  
+> -  vendorHash = "sha256-R183PDeAUnNwNV8iE3b22S5hGPJG8aZQGdENGqcPCw8=";
+> +  vendorSha256 = "sha256-+JxS4Q6rTpdBwms2nkVDY/Kluv2qu2T0BaOIjfeX85M=";
+
+Yeah SRI identified hashes have been growing in use in nixpkgs. Youd have to be on quite an old copy of nix to not support them AFAIK
