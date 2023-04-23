@@ -1,19 +1,16 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.86 -> 0.87
-Date: Sun, 23 Apr 2023 22:25:56 +0000
-Message-ID: <227842.r1396999124@nixpkgs.nixlore.dev>
-In-Reply-To: <227842@nixpkgs.nixlore.dev>
-References: <227842@nixpkgs.nixlore.dev>
+Subject: Re: nodejs builds different on my system, compared to inside a docker container
+Date: Sun, 23 Apr 2023 22:27:32 +0000
+Message-ID: <227804.c1519182763@nixpkgs.nixlore.dev>
+In-Reply-To: <227804@nixpkgs.nixlore.dev>
+References: <227804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227842#pullrequestreview-1396999124
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227804#issuecomment-1519182763
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+Can you check that the nixpkgs version are the same on both systems?
+You mentioned `nixos-23.05pre476152.2362848adf8` check if the nixos/nix image has the same.
