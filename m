@@ -1,24 +1,38 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] cling: update to 0.9
-Date: Wed, 19 Apr 2023 16:14:02 +0000
-Message-ID: <202114.c1515005820@nixpkgs.nixlore.dev>
-In-Reply-To: <202114@nixpkgs.nixlore.dev>
-References: <202114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenvBootstrapTools: native aarch64-darwin build
+Date: Sun, 23 Apr 2023 15:09:14 +0000
+Message-ID: <202347.rc1174597502@nixpkgs.nixlore.dev>
+In-Reply-To: <202347.patch.c3693fbfd5a3@nixpkgs.nixlore.dev>
+References: <202347@nixpkgs.nixlore.dev> <202347.patch.c3693fbfd5a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114#issuecomment-1515005820
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202347#discussion_r1174597502
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the past I've squashed and written the final commit message just before merging @RaitoBezarius. Not sure it would make sense to reformat them quite yet.
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -204,98 +203,42 @@ in rec {
+> [...]
+> +      echo "file tools ${build}/on-server/bootstrap-tools.nar.xz" >> $out/nix-support/hydra-build-products
+>      '';
+>    };
+>  
+>    bootstrapLlvmVersion = llvmPackages.llvm.version;
+>  
+>    bootstrapFiles = {
+> -    sh      = "${build}/on-server/sh";
 
-You're right but it seems that stuff like adding the Jupyter part is not directly related to cling: 0.x -> 0.9. It was mostly to say "all changes that could look separate/atomic commits should be reformatted", but no problem. :)
+```
+nix-repl> :p legacyPackages.x86_64-darwin.freshBootstrapTools.test-pkgs.CoinMP
+error: attribute 'sh' missing
 
-> 
-> I think things are basically working. I was trying to get the new version working with the [xeus-cling](https://github.com/jupyter-xeus/xeus-cling) Jupyter kernel, but ran into problems. I'm not sure if the problems are on the Cling side though.
-> 
-> I'd invite others to try out the branch at this point (any interest @veprbl?)
+       at /nix/store/8ycgcgzaskmw3wcw0kn7v0v1ggwnvbzz-source/pkgs/stdenv/darwin/default.nix:72:15:
 
-Got it!
+           71|     name = "bootstrap-tools";
+           72|     builder = bootstrapFiles.sh; # Not a filename! Attribute 'sh' on bootstrapFiles
+             |               ^
+           73|     args = if localSystem.isAarch64 then [ ./unpack-bootstrap-tools-aarch64.sh ] else [ ./unpack-bootstrap-tools.sh ];
+«derivation
+```
