@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "justinkb" <justinkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: enable for all platforms
-Date: Sun, 23 Apr 2023 04:09:46 +0000
-Message-ID: <226845.c1518938174@nixpkgs.nixlore.dev>
-In-Reply-To: <226845@nixpkgs.nixlore.dev>
-References: <226845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
+Date: Sun, 23 Apr 2023 06:45:19 +0000
+Message-ID: <226627.c1518965578@nixpkgs.nixlore.dev>
+In-Reply-To: <226627@nixpkgs.nixlore.dev>
+References: <226627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226845#issuecomment-1518938174
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627#issuecomment-1518965578
+X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused... `phpunit` is on https://search.https://search.nixos.org/packages?channel=unstable&show=phpunit&from=0&size=50&sort=relevance&type=packages&query=phpunit
+@SuperSandro2000 will this get backported to nixos-unstable too eventually?
