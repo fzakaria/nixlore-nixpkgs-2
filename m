@@ -1,15 +1,16 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipython: Add to top-level
-Date: Tue, 18 Apr 2023 12:50:08 +0000
-Message-ID: <212414.closed.1681822208@nixpkgs.nixlore.dev>
-In-Reply-To: <212414@nixpkgs.nixlore.dev>
-References: <212414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.8.8 -> 10.8.9
+Date: Sun, 23 Apr 2023 17:38:14 +0000
+Message-ID: <212236.c1519118027@nixpkgs.nixlore.dev>
+In-Reply-To: <212236@nixpkgs.nixlore.dev>
+References: <212236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212414
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212236#issuecomment-1519118027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-22.11`:
+- #227844
