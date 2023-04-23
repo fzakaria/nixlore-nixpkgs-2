@@ -1,13 +1,13 @@
-From: "benxiao" <benxiao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Sun, 23 Apr 2023 23:29:29 +0000
-Message-ID: <219815.rc1174670590@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 23:36:49 +0000
+Message-ID: <219815.rc1174671613@nixpkgs.nixlore.dev>
 In-Reply-To: <219815.rc1174656981@nixpkgs.nixlore.dev>
 References: <219815@nixpkgs.nixlore.dev> <219815.rc1174656981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1174670590
-X-GitHub-Login: benxiao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1174671613
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    opencv4
 > +    yapf
 
-even when that pull request is merged, yapf is still needed for runtime given the code.
+yeah true, `Config.dump` still uses it
