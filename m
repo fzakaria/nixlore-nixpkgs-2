@@ -1,116 +1,41 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abaddon: init at 0.1.10
-Date: Sun, 23 Apr 2023 10:57:24 +0000
-Message-ID: <227776.patch.9643042dcfaf@nixpkgs.nixlore.dev>
-In-Reply-To: <227776@nixpkgs.nixlore.dev>
-References: <227776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pianoteq: fixes and upgrade
+Date: Sun, 23 Apr 2023 10:59:41 +0000
+Message-ID: <227777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227776/commits/9643042dcfaf44886752fe5a83ec20464232f91f
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227777
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/abaddon/default.nix    | 77 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/abaddon/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/abaddon/default.nix b/pkgs/applications/networking/instant-messengers/abaddon/default.nix
-new file mode 100644
-index 000000000000..601720345eb4
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/abaddon/default.nix
-@@ -0,0 +1,77 @@
-+{ lib
-+, fetchFromGitHub
-+, stdenv
-+, cmake
-+, copyDesktopItems
-+, makeDesktopItem
-+, makeWrapper
-+, pkg-config
-+, curl
-+, gtkmm3
-+, libhandy
-+, libsecret
-+, nlohmann_json
-+, sqlite
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "abaddon";
-+  version = "0.1.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "uowuo";
-+    repo = "abaddon";
-+    rev = "v${version}";
-+    hash = "sha256-84DrPx0e3pZjg87dHZO4y/z7KfIYNyAibE7/J7oYwXA=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    copyDesktopItems
-+    makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    gtkmm3
-+    libhandy
-+    libsecret
-+    nlohmann_json
-+    sqlite
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/abaddon
-+    cp -r ../res/{css,res} $out/share/abaddon
-+    mkdir $out/bin
-+    cp abaddon $out/bin
-+    wrapProgram $out/bin/abaddon \
-+      --chdir $out/share/abaddon
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = pname;
-+      desktopName = "Abaddon";
-+      genericName = meta.description;
-+      startupWMClass = pname;
-+      categories = [ "Network" "InstantMessaging" ];
-+      mimeTypes = [ "x-scheme-handler/discord" ];
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "A discord client reimplementation, written in C++";
-+    homepage = "https://github.com/uowuo/abaddon";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ genericnerdyusername ];
-+    platforms = lib.intersectLists lib.platforms.x86_64 lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cba86cf44d7f..d49af0fa829c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28779,6 +28779,8 @@ with pkgs;
-     program = "pdfstudioviewer";
-   };
- 
-+  abaddon = callPackage ../applications/networking/instant-messengers/abaddon { };
-+
-   aeolus = callPackage ../applications/audio/aeolus { };
-   aeolus-stops = callPackage ../applications/audio/aeolus/stops.nix { };
- 
+- Fix fetchers
+- Upgrade trial versions
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227777
+base-commit: 513975ec4b1fc2293ffd48c984f0913817d78626
