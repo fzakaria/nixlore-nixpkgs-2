@@ -1,45 +1,31 @@
-From: "figsoda" <figsoda@pm.me>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sic-image-cli: 0.22.0 -> 0.22.1
-Date: Sun, 23 Apr 2023 21:34:06 +0000
-Message-ID: <227882.patch.ada2efde0705@nixpkgs.nixlore.dev>
-In-Reply-To: <227882@nixpkgs.nixlore.dev>
-References: <227882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.combine: wrap all time-dependent commands with faketime
+Date: Sun, 23 Apr 2023 21:35:10 +0000
+Message-ID: <227873.rc1174656331@nixpkgs.nixlore.dev>
+In-Reply-To: <227873.rc1174640967@nixpkgs.nixlore.dev>
+References: <227873@nixpkgs.nixlore.dev> <227873.rc1174640967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227882/commits/ada2efde07053ec6a6adb892193f0fdc8d31e31e
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227873#discussion_r1174656331
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/foresterre/sic/compare/v0.22.0...v0.22.1
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -298,14 +291,17 @@ in (buildEnv {
+> [...]
+>    # MkIV uses its own lookup mechanism and we need to initialize
+>    # caches for it.
+> +  # We use faketime to improve determinism, but the uuid embedded
+> +  # in the cache is still not reproducible.
+>    ''
+>      if [[ -e "$out/bin/mtxrun" ]]; then
+> -      mtxrun --generate
+> +      FORCE_SOURCE_DATE=1 TZ= faketime -f '@1980-01-01 00:00:00 x0.001' mtxrun --generate
 
-Changelog: https://github.com/foresterre/sic/blob/v0.22.1/CHANGELOG.md
----
- pkgs/tools/graphics/sic-image-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/graphics/sic-image-cli/default.nix b/pkgs/tools/graphics/sic-image-cli/default.nix
-index c121cf2406c0..00d7b83c2c25 100644
---- a/pkgs/tools/graphics/sic-image-cli/default.nix
-+++ b/pkgs/tools/graphics/sic-image-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sic-image-cli";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "foresterre";
-     repo = "sic";
-     rev = "v${version}";
--    sha256 = "sha256-ZKxBanCfPBo5k1EI/cJKpHiWF7M1blZdchWy3DMHrnQ=";
-+    sha256 = "sha256-qUhxJw6c1WBJRS1lNg0opux5ePoVlDCLOWUHRCWgkBk=";
-   };
- 
--  cargoSha256 = "sha256-cj9UAPwgj4ZT+ReZWi9hOBNicMBOt9qdveYYF5CFapw=";
-+  cargoSha256 = "sha256-ZhEI6yTOVu1dAIoJhKfE3YiM9QJPnhLd49irmPfNLDM=";
- 
-   nativeBuildInputs = [ installShellFiles nasm ];
- 
+Not generating the context filesystem tree at all doesn't work:
+```
+➜ ./result/bin/context a.tex 
+mtxrun          | unknown script 'context.lua' or 'mtx-context.lua'
+```
