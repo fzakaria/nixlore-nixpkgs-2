@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2023.1.2 -> 2023.4.0
-Date: Sun, 23 Apr 2023 23:14:58 +0000
-Message-ID: <227425.merged.1682291698@nixpkgs.nixlore.dev>
-In-Reply-To: <227425@nixpkgs.nixlore.dev>
-References: <227425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: set LLVM
+Date: Sun, 23 Apr 2023 23:34:47 +0000
+Message-ID: <227424.c1519195466@nixpkgs.nixlore.dev>
+In-Reply-To: <227424@nixpkgs.nixlore.dev>
+References: <227424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227424#issuecomment-1519195466
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 2544a7f2438f0fd6c8147b66cba44e2755603491.
+I have, regenerated haskell packages using the updated script, set llvm to llvm 12 and enabled the cabal flag.
