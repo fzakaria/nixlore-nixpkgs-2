@@ -1,41 +1,15 @@
-From: "WilliButz" <willibutz@posteo.de>
+From: "everlanes" <everlanes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] atlassian-jira: 8.22.2 -> 8.22.4
-Date: Sun, 23 Apr 2023 10:53:31 +0000
-Message-ID: <227773.patch.d95d417ffd1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Merge pull request #180104 from NixOS/backport-180097-to-release-22.05
+Date: Sun, 23 Apr 2023 10:53:32 +0000
+Message-ID: <227773.patch.5bd221a9d752@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/d95d417ffd1af24292988da9b26119ca9570f340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/5bd221a9d752102421b161ff5bc274883a30cf51
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-includes fix for CVE-2022-26135
-
-https://confluence.atlassian.com/jira/jira-server-security-advisory-29nd-june-2022-1142430667.html
-https://confluence.atlassian.com/jirasoftware/issues-resolved-in-8-22-4-1141486890.html
-(cherry picked from commit 50dff7c678cf9f17ae27f6465a21ff366eb18f08)
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index e9d38a41c029..6434a756bcd8 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-jira";
--  version = "8.22.2";
-+  version = "8.22.4";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "sha256-j9JUIK4GOdY9rMLPZcWbjWUh/s2ZkoVEQBNAIqHhdYI=";
-+    sha256 = "sha256-Zog0m8tsx8mDLU1rsW5zhhHgyRmi4JGWuy9DV8yp9nY=";
-   };
- 
-   buildPhase = ''
+[nixlore: commit 5bd221a9d752102421b161ff5bc274883a30cf51 is a merge and has no patch of its own.]
