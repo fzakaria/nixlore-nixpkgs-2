@@ -1,42 +1,79 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fit-trackee: init at 0.7.15
-Date: Sun, 23 Apr 2023 19:36:41 +0000
-Message-ID: <227869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.watchdog-gevent: init at 0.1.1
+Date: Sun, 23 Apr 2023 19:36:42 +0000
+Message-ID: <227869.patch.9cf05b5d6b96@nixpkgs.nixlore.dev>
+In-Reply-To: <227869@nixpkgs.nixlore.dev>
+References: <227869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869/commits/9cf05b5d6b96f4bd069b6f5a996f75ab1d6b90a8
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[FitTrackee](https://samr1.github.io/FitTrackee/) is a web application to track your outdoor activities (workouts) from gpx files and keep your data on your own server.
-
-To package it I had to package a number of its dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227869
-base-commit: a3dacf1dc84dccad702f2b0bd68c901635db0900
+ .../watchdog-gevent/default.nix               | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/watchdog-gevent/default.nix
+
+diff --git a/pkgs/development/python-modules/watchdog-gevent/default.nix b/pkgs/development/python-modules/watchdog-gevent/default.nix
+new file mode 100644
+index 000000000000..e1b812b9612f
+--- /dev/null
++++ b/pkgs/development/python-modules/watchdog-gevent/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, gevent
++, pytestCheckHook
++, watchdog
++}:
++
++buildPythonPackage rec {
++  pname = "watchdog-gevent";
++  version = "0.1.1";
++  format = "setuptools";
++
++  # Need to fetch from github because tests are not present in pypi
++  src = fetchFromGitHub {
++    owner = "Bogdanp";
++    repo = "watchdog_gevent";
++    rev = "v${version}";
++    hash = "sha256-FESm3fNuLmOg2ilI/x8U9LuAimHLnahcTHYzW/nzOVY=";
++  };
++
++  propagatedBuildInputs = [ watchdog gevent ];
++
++  postPatch = ''
++    sed -i setup.cfg \
++      -e 's:--cov watchdog_gevent::' \
++      -e 's:--cov-report html::'
++  '';
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "watchdog_gevent" ];
++
++  meta = with lib; {
++    description = "A gevent-based observer for watchdog";
++    homepage = "https://github.com/Bogdanp/watchdog_gevent";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ traxys ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1004d365de7d..39d04cf68917 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13915,6 +13915,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  watchdog-gevent = callPackage ../development/python-modules/watchdog-gevent { };
++
+   watchfiles = callPackage ../development/python-modules/watchfiles {
+     inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
+   };
