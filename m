@@ -1,39 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-ipmi: fix invalid specifier
-Date: Sun, 23 Apr 2023 10:23:42 +0000
-Message-ID: <227767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-ipmi: fix invalid specifier
+Date: Sun, 23 Apr 2023 10:23:43 +0000
+Message-ID: <227767.patch.b32e668a9cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <227767@nixpkgs.nixlore.dev>
+References: <227767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227767/commits/b32e668a9cc0095a8bc4640ef935f0f550a3b154
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/215590174)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227767
-base-commit: f423f57ba63782c3b13af0c3100f7863dc8c1e61
+ .../python-modules/python-ipmi/default.nix          | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-ipmi/default.nix b/pkgs/development/python-modules/python-ipmi/default.nix
+index 22ccc599ebdb..1f65e5b6e3cc 100644
+--- a/pkgs/development/python-modules/python-ipmi/default.nix
++++ b/pkgs/development/python-modules/python-ipmi/default.nix
+@@ -11,15 +11,22 @@
+ buildPythonPackage rec {
+   pname = "python-ipmi";
+   version = "0.5.4";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "kontron";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-IXEq3d1nXGEndciQw2MJ1Abc0vmEYez+k6aWGSWEzWA=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "version=version," "version='${version}',"
++  '';
++
+   propagatedBuildInputs = [
+     future
+   ];
+@@ -30,7 +37,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "pyipmi" ];
++  pythonImportsCheck = [
++    "pyipmi"
++  ];
+ 
+   meta = with lib; {
+     description = "Python IPMI Library";
