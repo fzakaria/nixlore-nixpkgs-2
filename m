@@ -1,65 +1,122 @@
-From: "Juraj Hercek" <snvizq@hck.sk>
+From: "WeebSorceress" <hello@weebsorceress.anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] freecad: fix crash when selecting color of a solid
-Date: Sun, 23 Apr 2023 10:52:58 +0000
-Message-ID: <227773.patch.8b9c0113c691@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] trackma: init at 0.8.4
+Date: Sun, 23 Apr 2023 10:52:59 +0000
+Message-ID: <227773.patch.52762ed532cd@nixpkgs.nixlore.dev>
 In-Reply-To: <227773@nixpkgs.nixlore.dev>
 References: <227773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/8b9c0113c691db8302aca1deb1488ef3b70f59dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227773/commits/52762ed532cd4a451ac4ba3601ddce9f84f61c6d
 X-GitHub-Login: everlanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeCAD crashes when user wants to select color of a solid with
-following console message (long lines wrapped):
-
-    $ nix run nixpkgs#freecad
-    FreeCAD 0.20, Libs: 0.20RUnknown
-    © Juergen Riegel, Werner Mayer, Yorik van Havre and others 2001-2022
-    FreeCAD is free and open-source software licensed under the terms of
-    LGPL2+ license.
-    FreeCAD wouldn't be possible without FreeCAD community.
-      #####                 ####  ###   ####
-      #                    #      # #   #   #
-      #     ##  #### ####  #     #   #  #   #
-      ####  # # #  # #  #  #     #####  #   #
-      #     #   #### ####  #    #     # #   #
-      #     #   #    #     #    #     # #   #  ##  ##  ##
-      #     #   #### ####   ### #     # ####   ##  ##  ##
-
-    (freecad:19737): GLib-GIO-ERROR **: 14:33:02.511: Settings schema
-    'org.gtk.Settings.ColorChooser' is not installed
-    fish: Job 1, 'nix run nixpkgs#freecad' terminated by signal SIGTRAP
-    (Trace or breakpoint trap)
-
-This patch adds hooks for GApps to relevant places in order to make
-FreeCAD finding the Color Chooser dialog schema effectively preventing
-crash from happening.
-
-(cherry picked from commit 269b50007315c08ebb9a86d778fca2e39ed6ac21)
+(cherry picked from commit a2403ed37f4e8bb2f581b7ad0bb25a9e30fb435a)
 ---
- pkgs/applications/graphics/freecad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/trackma/default.nix | 62 +++++++++++++++++++++++++++++
+ pkgs/tools/misc/trackma/update.sh   |  8 ++++
+ pkgs/top-level/all-packages.nix     |  6 +++
+ 3 files changed, 76 insertions(+)
+ create mode 100644 pkgs/tools/misc/trackma/default.nix
+ create mode 100755 pkgs/tools/misc/trackma/update.sh
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index c05f3502aec3..6c3f6fac3039 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -42,6 +42,7 @@
- , swig
- , vtk
- , wrapQtAppsHook
+diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
+new file mode 100644
+index 000000000000..bebadd5db47f
+--- /dev/null
++++ b/pkgs/tools/misc/trackma/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
 +, wrapGAppsHook
- , xercesc
- , zlib
- }:
-@@ -64,6 +65,7 @@ mkDerivation rec {
-     pyside2-tools
-     gfortran
-     wrapQtAppsHook
-+    wrapGAppsHook
-   ];
++, gobject-introspection
++, glib
++, gtk3
++, withCurses ? false
++, withGtk ? false
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "trackma";
++  version = "0.8.4";
++
++  src = fetchFromGitHub {
++    owner = "z411";
++    repo = "trackma";
++    rev = "v${version}";
++    sha256 = "sha256-drc39ID4WYBQ/L2py57CB5OkQNfRKNigPQW0Lp8GIMc=";
++  };
++
++  nativeBuildInputs = lib.optionals withGtk [ wrapGAppsHook ];
++
++  buildInputs = lib.optionals withGtk [ glib gobject-introspection gtk3 ];
++
++  propagatedBuildInputs = [ python3.pkgs.urllib3  python3.pkgs.dbus-python ]
++    ++ lib.optionals withGtk [ python3.pkgs.pillow python3.pkgs.pygobject3 python3.pkgs.pycairo ]
++    ++ lib.optionals withCurses [ python3.pkgs.urwid ]
++    ++ lib.optionals stdenv.isLinux [ python3.pkgs.pyinotify ];
++
++  # broken with gobject-introspection setup hook, see https://github.com/NixOS/nixpkgs/issues/56943
++  strictDeps = false;
++
++  dontWrapGApps = true; # prevent double wrapping
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "trackma" ];
++
++  # FIXME(trackma-qt): https://github.com/NixOS/nixpkgs/pull/179715#issuecomment-1171371059
++  postDist = ''
++    rm $out/bin/trackma-qt
++    ${lib.optionalString (!withGtk) "rm $out/bin/trackma-gtk"}
++    ${lib.optionalString (!withCurses) "rm $out/bin/trackma-curses"}
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    homepage = "https://github.com/z411/trackma";
++    description = "Open multi-site list manager for Unix-like systems (ex-wMAL)";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ WeebSorceress ];
++  };
++}
+diff --git a/pkgs/tools/misc/trackma/update.sh b/pkgs/tools/misc/trackma/update.sh
+new file mode 100755
+index 000000000000..7ad4a31f185b
+--- /dev/null
++++ b/pkgs/tools/misc/trackma/update.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts
++
++set -eu -o pipefail
++
++version="$(curl --silent "https://api.github.com/repos/z411/trackma/releases" | jq '.[0].tag_name' --raw-output)"
++
++update-source-version trackma "${version:1}"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 561583b56143..937b800b3d31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10984,6 +10984,12 @@ with pkgs;
  
-   buildInputs = [
+   toybox = callPackage ../tools/misc/toybox { };
+ 
++  trackma = callPackage ../tools/misc/trackma { };
++
++  trackma-curses = trackma.override { withCurses = true; };
++
++  trackma-gtk = trackma.override { withGtk = true; };
++
+   tpmmanager = libsForQt5.callPackage ../applications/misc/tpmmanager { };
+ 
+   tpm-quote-tools = callPackage ../tools/security/tpm-quote-tools { };
