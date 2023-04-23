@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtpositioning: init at 5.15.2
-Date: Sun, 23 Apr 2023 15:58:34 +0000
-Message-ID: <223960.merged.1682265514@nixpkgs.nixlore.dev>
-In-Reply-To: <223960@nixpkgs.nixlore.dev>
-References: <223960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] jetbrains: add plugin support
+Date: Sun, 23 Apr 2023 16:33:21 +0000
+Message-ID: <223593.c1519105824@nixpkgs.nixlore.dev>
+In-Reply-To: <223593@nixpkgs.nixlore.dev>
+References: <223593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223593#issuecomment-1519105824
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87378fb42b6816e757d81aab3cd040aab8bf9a73.
+How are you installing the plugin? it works fine on my end. This PR is for declarative plugin support, not plugin support in general. What you're looking for is probably along the lines of `with packages.jetbrains; plugins.addPlugins clion [ "17718" ]`.
