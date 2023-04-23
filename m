@@ -1,41 +1,44 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aaaaxy: 1.3.421 -> 1.3.457
-Date: Sun, 23 Apr 2023 17:20:26 +0000
-Message-ID: <227841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aaaaxy: 1.3.421 -> 1.3.457
+Date: Sun, 23 Apr 2023 17:20:27 +0000
+Message-ID: <227841.patch.a1363863899c@nixpkgs.nixlore.dev>
+In-Reply-To: <227841@nixpkgs.nixlore.dev>
+References: <227841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227841/commits/a1363863899cf7eee38bc6b1d4d38abe81b112fa
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/divVerent/aaaaxy/releases/tag/v1.3.457
-
-Closes #226751.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227841
-base-commit: e78d25df6f1036b3fa76750ed4603dd9d5fe90fc
+ pkgs/games/aaaaxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/aaaaxy/default.nix b/pkgs/games/aaaaxy/default.nix
+index 9a0acc502b95..0da0bed0a3fa 100644
+--- a/pkgs/games/aaaaxy/default.nix
++++ b/pkgs/games/aaaaxy/default.nix
+@@ -17,17 +17,17 @@
+ 
+ buildGoModule rec {
+   pname = "aaaaxy";
+-  version = "1.3.421";
++  version = "1.3.457";
+ 
+   src = fetchFromGitHub {
+     owner = "divVerent";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-MZXnIkOVv49HEkatLEGbIxeJyaiOrh2XLTp5TdvMhk8=";
++    hash = "sha256-PN/Gt2iDOWsbKspyWYKjnX98xF6NQuGVFjlEg3ZZpio=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorHash = "sha256-TPm2X0QERJ5lBfojOAWIS60CeAz+Ps2REFtNIT2zGnY=";
++  vendorHash = "sha256-vI8EyZgjJA89UmqoDuh/H+qQzAKO9pyqpmA8hci9cco=";
+ 
+   buildInputs = [
+     alsa-lib
