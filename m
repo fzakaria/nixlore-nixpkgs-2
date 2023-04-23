@@ -1,39 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.tenacity: 8.2.1 -> 8.2.2
-Date: Sun, 23 Apr 2023 08:50:59 +0000
-Message-ID: <227754.patch.4d3cf98691b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbx: 0.8.8 -> 0.8.11
+Date: Sun, 23 Apr 2023 08:51:00 +0000
+Message-ID: <227754.patch.821628224a1b@nixpkgs.nixlore.dev>
 In-Reply-To: <227754@nixpkgs.nixlore.dev>
 References: <227754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227754/commits/4d3cf98691b3a4ba7fd52669420db81781d9875e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227754/commits/821628224a1b2de1c3aeca002296b27dfeab5fe7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tenacity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/databrickslabs/dbx/compare/refs/tags/v0.8.8...v0.8.11
 
-diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
-index ea3f41f9358d..91017b840359 100644
---- a/pkgs/development/python-modules/tenacity/default.nix
-+++ b/pkgs/development/python-modules/tenacity/default.nix
-@@ -12,14 +12,14 @@
+Changelog: https://github.com/databrickslabs/dbx/blob/v0.8.11/CHANGELOG.md
+---
+ pkgs/applications/misc/dbx/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbx/default.nix b/pkgs/applications/misc/dbx/default.nix
+index 8e627af02872..3c6cb1e78f0f 100644
+--- a/pkgs/applications/misc/dbx/default.nix
++++ b/pkgs/applications/misc/dbx/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "tenacity";
--  version = "8.2.1";
-+  version = "8.2.2";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dbx";
+-  version = "0.8.8";
++  version = "0.8.11";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-x7tLhkJbl3cmp7SZcVQtT2e69yCWWX0oPz/9AfM7kt8=";
-+    hash = "sha256-Q68DeCK9ACkCWHfzstl8xNe7DCmRAAo9WdcVF8XJaeA=";
+   src = fetchFromGitHub {
+     owner = "databrickslabs";
+     repo = "dbx";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-nx6fz+atlnB/KxdznnZArHpyv41cuBDQauG0irq1Zyc=";
++    hash = "sha256-dArR1z3wkGDd3Y1WHK0sLjhuaKHAcsx6cCH2rgVdUGs=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -36,6 +36,7 @@ python3.pkgs.buildPythonApplication rec {
+     requests
+     retry
+     rich
++    tenacity
+     typer
+     watchdog
+   ] ++ typer.optional-dependencies.all;
