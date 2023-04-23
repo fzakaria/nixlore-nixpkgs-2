@@ -1,27 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
-Date: Sun, 23 Apr 2023 19:04:55 +0000
-Message-ID: <226181.rc1174628856@nixpkgs.nixlore.dev>
-In-Reply-To: <226181.patch.b8e9168ca74d@nixpkgs.nixlore.dev>
-References: <226181@nixpkgs.nixlore.dev> <226181.patch.b8e9168ca74d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxext-opengraph: 0.8.1 -> 0.8.2
+Date: Sun, 23 Apr 2023 19:11:52 +0000
+Message-ID: <226488.merged.1682277112@nixpkgs.nixlore.dev>
+In-Reply-To: <226488@nixpkgs.nixlore.dev>
+References: <226488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#discussion_r1174628856
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  buildInputs = [ qtbase ];
-> +
-> +  cmakeFlags = [  ];
-> +
-> +  meta = with lib; {
-> +    description = "C++ Qt API for Libre Graph, a free API for cloud collaboration inspired by the MS Graph API";
-> +    homepage = "https://owncloud.org";
-> +    maintainers = [ maintainers.qknight ];
-
-Don't you want to add yourself as maintainer as well, @hellwolf?
+Merged into master as 026aead7b4d582031b01c7677c7083e20ddc3312.
