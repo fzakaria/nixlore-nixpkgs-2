@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.8.9 -> 10.8.10
-Date: Sun, 23 Apr 2023 16:50:51 +0000
-Message-ID: <227830.merged.1682268651@nixpkgs.nixlore.dev>
-In-Reply-To: <227830@nixpkgs.nixlore.dev>
-References: <227830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: init at unstable-2023-04-23
+Date: Sun, 23 Apr 2023 16:50:57 +0000
+Message-ID: <227834.c1519108924@nixpkgs.nixlore.dev>
+In-Reply-To: <227834@nixpkgs.nixlore.dev>
+References: <227834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227834#issuecomment-1519108924
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e78d25df6f1036b3fa76750ed4603dd9d5fe90fc.
+Result of `nixpkgs-review pr 227834` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- rye
