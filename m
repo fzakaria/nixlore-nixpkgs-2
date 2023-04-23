@@ -1,29 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abaddon: init at 0.1.10
-Date: Sun, 23 Apr 2023 21:10:52 +0000
-Message-ID: <227776.rc1174653003@nixpkgs.nixlore.dev>
-In-Reply-To: <227776.patch.9643042dcfaf@nixpkgs.nixlore.dev>
-References: <227776@nixpkgs.nixlore.dev> <227776.patch.9643042dcfaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Sun, 23 Apr 2023 21:11:23 +0000
+Message-ID: <227868.merged.1682284283@nixpkgs.nixlore.dev>
+In-Reply-To: <227868@nixpkgs.nixlore.dev>
+References: <227868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227776#discussion_r1174653003
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227868
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/abaddon/default.nix b/pkgs/applications/networking/instant-messengers/abaddon/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "abaddon";
-> +  version = "0.1.9";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "uowuo";
-> +    repo = pname;
-
-```suggestion
-    repo = "abaddon";
-```
+Merged into master as d8cb1a53b7b2a8c1f1b8c2864139905d9241f655.
