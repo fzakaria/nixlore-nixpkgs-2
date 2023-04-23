@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sniproxy: 0.6.0 -> 0.6.1
-Date: Sat, 22 Apr 2023 13:14:19 +0000
-Message-ID: <222103.c1518654911@nixpkgs.nixlore.dev>
-In-Reply-To: <222103@nixpkgs.nixlore.dev>
-References: <222103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Extract eglexternalplatform from egl-wayland, remove includedir from egl-wayland pkg-config
+Date: Sun, 23 Apr 2023 10:00:00 +0000
+Message-ID: <222235.c1519018926@nixpkgs.nixlore.dev>
+In-Reply-To: <222235@nixpkgs.nixlore.dev>
+References: <222235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222103#issuecomment-1518654911
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222235#issuecomment-1519018926
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #227614
+Resolved merge conflict.
