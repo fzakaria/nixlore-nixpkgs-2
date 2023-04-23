@@ -1,15 +1,15 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidStudioPackages.stable: 2022.1.1.20 -> 2022.2.1.18
-Date: Sun, 23 Apr 2023 06:45:19 +0000
-Message-ID: <226627.c1518965578@nixpkgs.nixlore.dev>
-In-Reply-To: <226627@nixpkgs.nixlore.dev>
-References: <226627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clair: 4.6.0 -> 4.6.1
+Date: Sun, 23 Apr 2023 06:51:35 +0000
+Message-ID: <226783.c1518966817@nixpkgs.nixlore.dev>
+In-Reply-To: <226783@nixpkgs.nixlore.dev>
+References: <226783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226627#issuecomment-1518965578
-X-GitHub-Login: justinkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226783#issuecomment-1518966817
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 will this get backported to nixos-unstable too eventually?
+The source download never succeeded on Hydra but it did succeed here (r-ryantm, ofborg).  Perhaps upstream amended the tag in the meantime?  https://hydra.nixos.org/build/216777592
