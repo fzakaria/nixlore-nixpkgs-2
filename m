@@ -1,49 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ttp: 0.9.2 -> 0.9.4
-Date: Sun, 23 Apr 2023 22:47:46 +0000
-Message-ID: <227888.patch.670862bf4059@nixpkgs.nixlore.dev>
-In-Reply-To: <227888@nixpkgs.nixlore.dev>
-References: <227888@nixpkgs.nixlore.dev>
+Subject: Re: nodejs builds different on my system, compared to inside a docker container
+Date: Sun, 23 Apr 2023 22:54:12 +0000
+Message-ID: <227804.c1519187006@nixpkgs.nixlore.dev>
+In-Reply-To: <227804@nixpkgs.nixlore.dev>
+References: <227804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227888/commits/670862bf405993fcae1e6de66d262f462de58dc1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227804#issuecomment-1519187006
+X-GitHub-Login: aaronpkelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dmulyalin/ttp/releases/tag/0.9.4
-https://github.com/dmulyalin/ttp/releases/tag/0.9.3
----
- pkgs/development/python-modules/ttp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
-index f350b2e10a54..9fc1c5eff2a1 100644
---- a/pkgs/development/python-modules/ttp/default.nix
-+++ b/pkgs/development/python-modules/ttp/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "ttp";
--  version = "0.9.2";
-+  version = "0.9.4";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "dmulyalin";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-KhQRC4zcLCnYUtQm08wJzb/YwBquOEGR5L0YUmnzheg=";
-+    hash = "sha256-iZJ38NQnofW9awisY5cFBIN1rjXinA6CpJYSCCnNaOY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -102,6 +102,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/dmulyalin/ttp/releases/tag/${version}";
-     description = "Template Text Parser";
-     homepage = "https://github.com/dmulyalin/ttp";
-     license = licenses.mit;
+@RaitoBezarius here's what I get inside the `nixos/nix` docker container
+```
+bash-5.1# nix-shell -p nix-info --run "nix-info -m"
+  - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.24`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
+ I don't know how useful that is, so I tried an alternative approach using `niv`. Here's the version of nixpkgs on my machine:
+```
+$ niv init
+$ niv show
+nixpkgs
+  branch: release-21.05
+  description: Nix Packages collection
+  homepage:
+  owner: NixOS
+  repo: nixpkgs
+  rev: 5f244caea76105b63d826911b2a1563d33ff1cdc
+  sha256: 1xlgynfw9svy7nvh9nkxsxdzncv9hg99gbvbwv3gmrhmzc3sar75
+  type: tarball
+  url: https://github.com/NixOS/nixpkgs/archive/5f244caea76105b63d826911b2a1563d33ff1cdc.tar.gz
+  url_template: https://github.com/<owner>/<repo>/archive/<rev>.tar.gz
+```
+And inside the docker container:
+```
+[nix-shell:/nix/var/nix/profiles/per-user/root/channels/nixpkgs]# niv init
+[nix-shell:/nix/var/nix/profiles/per-user/root/channels/nixpkgs]# niv show
+nixpkgs
+  branch: release-21.05
+  description: Nix Packages collection
+  homepage:
+  owner: NixOS
+  repo: nixpkgs
+  rev: 5f244caea76105b63d826911b2a1563d33ff1cdc
+  sha256: 1xlgynfw9svy7nvh9nkxsxdzncv9hg99gbvbwv3gmrhmzc3sar75
+  type: tarball
+  url: https://github.com/NixOS/nixpkgs/archive/5f244caea76105b63d826911b2a1563d33ff1cdc.tar.gz
+  url_template: https://github.com/<owner>/<repo>/archive/<rev>.tar.gz
+```
