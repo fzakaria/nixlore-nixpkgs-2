@@ -1,15 +1,53 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angelfish: fix build
-Date: Sun, 23 Apr 2023 18:01:38 +0000
-Message-ID: <227847.c1519122352@nixpkgs.nixlore.dev>
-In-Reply-To: <227847@nixpkgs.nixlore.dev>
-References: <227847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
+Date: Sun, 23 Apr 2023 18:02:24 +0000
+Message-ID: <227785.c1519122496@nixpkgs.nixlore.dev>
+In-Reply-To: <227785@nixpkgs.nixlore.dev>
+References: <227785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227847#issuecomment-1519122352
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1519122496
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating all the kde packages!
+Result of `nixpkgs-review pr 227785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  35 packages built:
+
+- exactaudiocopy
+- grapejuice
+- grapejuice.dist
+- pipelight
+- playonlinux
+- q4wine
+- winbox
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- winePackages.fonts (wine64Packages.fonts ,wineWowPackages.fonts)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable)
+- winePackages.minimal
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWowPackages.base (wineWowPackages.stable)
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.minimal
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- wineasio
+- yabridge
+- yabridgectl
