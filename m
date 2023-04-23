@@ -1,43 +1,63 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 32.1.0 -> 32.1.1
-Date: Sun, 23 Apr 2023 23:11:06 +0000
-Message-ID: <227892.patch.6633151db3de@nixpkgs.nixlore.dev>
-In-Reply-To: <227892@nixpkgs.nixlore.dev>
-References: <227892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ttp: 0.9.2 -> 0.9.4
+Date: Sun, 23 Apr 2023 23:11:54 +0000
+Message-ID: <227888.c1519191203@nixpkgs.nixlore.dev>
+In-Reply-To: <227888@nixpkgs.nixlore.dev>
+References: <227888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227892/commits/6633151db3de14c3d2f1762876292e7d1585338a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227888#issuecomment-1519191203
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 227888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index a66f631ae9d3..ee45060ce913 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "palemoon-bin";
--  version = "32.1.0";
-+  version = "32.1.1";
- 
-   src = fetchzip {
-     urls = [
-@@ -27,9 +27,9 @@ stdenv.mkDerivation rec {
-       "https://rm-us.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-     ];
-     hash = if withGTK3 then
--      "sha256-2oKLkQi+NQHhEI1zsWCN8JiSsrVFefSdGcmS7v9gZoI="
-+      "sha256-Kre+F1AE4bC5hAODYjo+S6TUCpKk8KMnYumQWHz+epY="
-     else
--      "sha256-rSQuCCCvTKHcGDHS0VEyMwroZ/zD7RvaW3/K5sXefw4=";
-+      "sha256-LIsep7KsNhsw3zlmgltu6/4qZEWjGQbUmLqHCabSTfg=";
-   };
- 
-   preferLocalBuild = true;
+  4 packages failed to build:
+
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+
+  38 packages built:
+
+- ansible (python310Packages.ansible-core)
+- ansible-later (python310Packages.ansible-later)
+- ansible-later.dist (python310Packages.ansible-later.dist)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible-lint.dist (python310Packages.ansible-lint.dist)
+- ansible.dist (python310Packages.ansible-core.dist)
+- ansible_2_12
+- ansible_2_12.dist
+- ansible_2_13
+- ansible_2_13.dist
+- kargo
+- kargo.dist
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+- python310Packages.ansible.dist
+- ttp (python310Packages.ttp)
+- ttp.dist (python310Packages.ttp.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-later
+- python311Packages.ansible-later.dist
+- python311Packages.ansible-lint
+- python311Packages.ansible-lint.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible.dist
+- python311Packages.ttp
+- python311Packages.ttp.dist
