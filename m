@@ -1,38 +1,42 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin: 10.8.9 -> 10.8.10
-Date: Sun, 23 Apr 2023 16:05:00 +0000
-Message-ID: <227830.patch.a5cbcee70b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <227830@nixpkgs.nixlore.dev>
-References: <227830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Jellyfin 10.8.10
+Date: Sun, 23 Apr 2023 16:08:28 +0000
+Message-ID: <227831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227830/commits/a5cbcee70b0a1e3711f41ffcb6b6ab64a22e080a
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227831
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index b7973a8e1d41..9ac59bf72cf7 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -14,13 +14,13 @@
- 
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.8.9"; # ensure that jellyfin-web has matching version
-+  version = "10.8.10"; # ensure that jellyfin-web has matching version
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    sha256 = "kvtC9qtVuewR9W6sq963/tNgZbWSpygpBqcXnHuvX0Q=";
-+    sha256 = "uX56TSyi0V0Rs6R3A8QHZrjTIHUZobLYIgG+nZDE3Hg=";
-   };
- 
-   patches = [
+Release Notes: https://github.com/jellyfin/jellyfin/releases/tag/v10.8.10
+
+This fixes two critical advisories: GHSA-9p5f-5x8v-x65m and GHSA-89hp-h43h-r5pq so this should be backported
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227831
+base-commit: 87378fb42b6816e757d81aab3cd040aab8bf9a73
