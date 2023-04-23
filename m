@@ -1,22 +1,19 @@
-From: "kiberOgur4ik" <kiberOgur4ik@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-jellyfin: 1.0.2 -> 1.0.4
-Date: Sun, 23 Apr 2023 19:26:59 +0000
-Message-ID: <227234.rc1174631559@nixpkgs.nixlore.dev>
-In-Reply-To: <227234.rc1174627504@nixpkgs.nixlore.dev>
-References: <227234@nixpkgs.nixlore.dev> <227234.rc1174627504@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.9_=E2=86=92_2.1.11?=
+Date: Sun, 23 Apr 2023 20:29:01 +0000
+Message-ID: <227279.r1396959652@nixpkgs.nixlore.dev>
+In-Reply-To: <227279@nixpkgs.nixlore.dev>
+References: <227279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227234#discussion_r1174631559
-X-GitHub-Login: kiberOgur4ik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227279#pullrequestreview-1396959652
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/jellyfin.nix b/pkgs/applications/audio/mopidy/jellyfin.nix
-> @@ -23,3 +23,4 @@ python3Packages.buildPythonApplication rec {
->      maintainers = [ maintainers.pstn ];
->    };
->  }
-> +
+Approved.
 
-got it, thanks. I seem to have fixed it
+LGTM; tested it
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
