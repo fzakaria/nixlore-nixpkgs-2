@@ -1,70 +1,59 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] darling: Install source-built SDK
-Date: Sun, 23 Apr 2023 10:07:59 +0000
-Message-ID: <227765.patch.29bca808c170@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/darling: init
+Date: Sun, 23 Apr 2023 10:08:00 +0000
+Message-ID: <227765.patch.1e39c977f732@nixpkgs.nixlore.dev>
 In-Reply-To: <227765@nixpkgs.nixlore.dev>
 References: <227765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227765/commits/29bca808c17023197030181e2d064ae1a49d97b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227765/commits/1e39c977f7328e016c8a96cd14a15e5c1759dac1
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/darling/default.nix             | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/darling.nix | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 nixos/modules/programs/darling.nix
 
-diff --git a/pkgs/applications/emulators/darling/default.nix b/pkgs/applications/emulators/darling/default.nix
-index 053b82cfedee..988ca7964794 100644
---- a/pkgs/applications/emulators/darling/default.nix
-+++ b/pkgs/applications/emulators/darling/default.nix
-@@ -117,6 +117,7 @@ in stdenv.mkDerivation {
-     hash = "sha256-SOoLaV7wg33qRHPQXkdMvrY++CvoG85kwd6IU6DkYa0=";
-   };
- 
-+  outputs = [ "out" "sdk" ];
- 
-   postPatch = ''
-     # We have to be careful - Patching everything indiscriminately
-@@ -170,6 +171,39 @@ in stdenv.mkDerivation {
-   # Breaks shebangs of Darwin scripts
-   dontPatchShebangs = true;
- 
-+  postInstall = ''
-+    # Install the SDK as a separate output
-+    mkdir -p $sdk
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d933199cf60b..0cfd37d2b6d0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -153,6 +153,7 @@
+   ./programs/cnping.nix
+   ./programs/command-not-found/command-not-found.nix
+   ./programs/criu.nix
++  ./programs/darling.nix
+   ./programs/dconf.nix
+   ./programs/digitalbitbox/default.nix
+   ./programs/dmrconfig.nix
+diff --git a/nixos/modules/programs/darling.nix b/nixos/modules/programs/darling.nix
+new file mode 100644
+index 000000000000..c4e1c73b5c29
+--- /dev/null
++++ b/nixos/modules/programs/darling.nix
+@@ -0,0 +1,21 @@
++{ config, lib, pkgs, ... }:
 +
-+    sdkDir=$(readlink -f ../Developer)
++let
++  cfg = config.programs.darling;
++in {
++  options = {
++    programs.darling = {
++      enable = lib.mkEnableOption (lib.mdDoc "Darling, a Darwin/macOS compatibility layer for Linux");
++      package = lib.mkPackageOptionMD pkgs "darling" {};
++    };
++  };
 +
-+    while read -r path; do
-+      dst="$sdk/Developer/''${path#$sdkDir}"
-+
-+      if [[ -L "$path" ]]; then
-+        target=$(readlink -m "$path")
-+        if [[ -e "$target" && "$target" == "$NIX_BUILD_TOP"* && "$target" != "$sdkDir"* ]]; then
-+          # dereference
-+          cp -r -L "$path" "$dst"
-+        elif [[ -e "$target" ]]; then
-+          # preserve symlink
-+          cp -d "$path" "$dst"
-+        else
-+          # ignore symlink
-+          >&2 echo "Ignoring symlink $path -> $target"
-+        fi
-+      elif [[ -f $path ]]; then
-+        cp "$path" "$dst"
-+      elif [[ -d $path ]]; then
-+        mkdir -p "$dst"
-+      fi
-+    done < <(find $sdkDir)
-+
-+    mkdir -p $sdk/bin
-+    cp src/external/cctools-port/cctools/ld64/src/*-ld $sdk/bin
-+    cp src/external/cctools-port/cctools/ar/*-{ar,ranlib} $sdk/bin
-+  '';
-+
-   postFixup = ''
-     echo "Checking for references to $NIX_STORE in Darling root..."
- 
++  config = lib.mkIf cfg.enable {
++    security.wrappers.darling = {
++      source = lib.getExe cfg.package;
++      owner = "root";
++      group = "root";
++      setuid = true;
++    };
++  };
++}
