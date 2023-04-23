@@ -1,15 +1,17 @@
-From: "0xMRTT" <0xMRTT@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boatswain: init at 0.3.0
-Date: Sun, 23 Apr 2023 21:21:07 +0000
-Message-ID: <227709.c1519171143@nixpkgs.nixlore.dev>
-In-Reply-To: <227709@nixpkgs.nixlore.dev>
-References: <227709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] license-cli: init at 3.0.0
+Date: Sun, 23 Apr 2023 21:21:50 +0000
+Message-ID: <227566.r1396991295@nixpkgs.nixlore.dev>
+In-Reply-To: <227566@nixpkgs.nixlore.dev>
+References: <227566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227709#issuecomment-1519171143
-X-GitHub-Login: 0xMRTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227566#pullrequestreview-1396991295
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Normally, hidapi provide this library...
+Changes requested.
+
+Besides, LGTM
