@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Sun, 23 Apr 2023 13:56:18 +0000
-Message-ID: <206476.rc1174586148@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2023 13:57:09 +0000
+Message-ID: <206476.rc1174586302@nixpkgs.nixlore.dev>
 In-Reply-To: <206476.rc1174585835@nixpkgs.nixlore.dev>
 References: <206476@nixpkgs.nixlore.dev> <206476.rc1174585835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1174586148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1174586302
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            "gitlab.com" => {
 > +                /* let path = &url.path()[1..];
 
-Yep upstream `hosted-git-info` npm package still does not work with gitlab.com so this URL just straight up does not work 🙃
+(this is what the "lmao" on line 270 is referencing)
