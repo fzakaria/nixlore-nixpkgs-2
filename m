@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: angelfish
-Date: Sun, 23 Apr 2023 17:55:37 +0000
-Message-ID: <227824.closed.1682272537@nixpkgs.nixlore.dev>
-In-Reply-To: <227824@nixpkgs.nixlore.dev>
-References: <227824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angelfish: fix build
+Date: Sun, 23 Apr 2023 18:01:38 +0000
+Message-ID: <227847.c1519122352@nixpkgs.nixlore.dev>
+In-Reply-To: <227847@nixpkgs.nixlore.dev>
+References: <227847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227824
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227847#issuecomment-1519122352
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for updating all the kde packages!
