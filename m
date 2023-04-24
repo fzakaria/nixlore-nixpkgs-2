@@ -1,15 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.1.99.878.g1e4ccc6e -> 1.2.9.743.g85d9593d
-Date: Mon, 24 Apr 2023 18:31:05 +0000
-Message-ID: <227975.merged.1682361065@nixpkgs.nixlore.dev>
-In-Reply-To: <227975@nixpkgs.nixlore.dev>
-References: <227975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kavita: init at 0.7.1.4
+Date: Mon, 24 Apr 2023 18:31:28 +0000
+Message-ID: <227890.c1520640783@nixpkgs.nixlore.dev>
+In-Reply-To: <227890@nixpkgs.nixlore.dev>
+References: <227890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227975
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227890#issuecomment-1520640783
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0bced619e2fb808faaec2718ec8b7cdadbf1ba.
+Thanks for the review!
+
+> I patched the webroot as well, can you access it correctly on localhost:5000?
+It might be a problem with my configuration, but I get the following error and the page does not render.
+
+Can confirm it does work, I have using the following `config/appsettings.json`:
+```json
+{
+  "TokenKey": "AaMPA4t6vVslVCfpucZ7FRtuCsplOb5jDOMtNetXtwbbKpD2azj34jyDMzGFtmi2VwCmCFD3CWcHOQ6idf9vkPMy20Kb35Ms\u002BVW7D2Gbcrt1YJS4E32uhDcUML\u002B/MzR8KLOS6HhI0UZvuJlFlEWy5UDo9pBzU2LJVkn\u002B13JpV88=",
+  "Port": 5000
+}
+```
+![image](https://user-images.githubusercontent.com/5727578/234084071-a98f9072-c646-4fe7-b6ae-94ca809892f8.png)
+
+---
+
+Related: The fact that the user has to write appsettings.json manually (and the fact that is mutable) is a pain, but it seems there's no good way to solve it with packaging (this would be in the scope of a NixOS module, I think). Perhaps a patch to upstream adding support for env vars and/or automatically generating the json file would be better.
