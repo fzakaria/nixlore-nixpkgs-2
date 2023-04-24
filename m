@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_gnome-connections:_44.0_=E2=86=92_44.1?=
-Date: Mon, 24 Apr 2023 01:24:30 +0000
-Message-ID: <227906.patch.177bac3fb17c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/5]_gtk-frdp:_unstable-2023-03-03_=E2=86=92_unstable-20?= =?utf-8?q?23-04-14?=
+Date: Mon, 24 Apr 2023 01:24:31 +0000
+Message-ID: <227906.patch.33400e3fea59@nixpkgs.nixlore.dev>
 In-Reply-To: <227906@nixpkgs.nixlore.dev>
 References: <227906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227906/commits/177bac3fb17c3c23f2490f7c46d2f3bd64c99aa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227906/commits/33400e3fea591d51e320cc302e12890ec6f73058
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/connections/-/compare/44.0...44.1
+https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/3f991a22...9af99d95
 ---
- pkgs/desktops/gnome/apps/gnome-connections/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtk-frdp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-connections/default.nix b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-index 13dc7cd9690d..d28b7bb206a6 100644
---- a/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
+index 24f768a678a0..9272d042685c 100644
+--- a/pkgs/development/libraries/gtk-frdp/default.nix
++++ b/pkgs/development/libraries/gtk-frdp/default.nix
+@@ -14,14 +14,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-connections";
--  version = "44.0";
-+  version = "44.1";
+   pname = "gtk-frdp";
+-  version = "unstable-2023-03-03";
++  version = "unstable-2023-04-14";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-NMemu/7Jqaz6nC0tukslFDHNcYdPjwVcX/JvJvQkQZk=";
-+    hash = "sha256-E2otkksHfVzEEAyEWCbUcURCMKFsjawnMhE2gBcaYms=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+-    rev = "3f991a22c025cad3016a7aa55988e51884964050";
+-    sha256 = "jzum4/iU1oSr5t/IrSOLFyZcj38VIL7ooIbfoJZhk+g=";
++    rev = "9af99d95ed532128c1856e7a1bfd0b59dd61a35f";
++    sha256 = "cz4JJ/NKBYBv5bw18BBfwtWtxPWGBmrwSHgTZ1hS3Qk=";
    };
  
    nativeBuildInputs = [
