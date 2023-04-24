@@ -1,27 +1,19 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bedops: fix build on darwin
-Date: Mon, 24 Apr 2023 12:29:49 +0000
-Message-ID: <227939.rc1175213973@nixpkgs.nixlore.dev>
-In-Reply-To: <227939.patch.8d40a0ecaafc@nixpkgs.nixlore.dev>
-References: <227939@nixpkgs.nixlore.dev> <227939.patch.8d40a0ecaafc@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 12:35:43 +0000
+Message-ID: <227939.r1397874972@nixpkgs.nixlore.dev>
+In-Reply-To: <227939@nixpkgs.nixlore.dev>
+References: <227939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939#discussion_r1175213973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939#pullrequestreview-1397874972
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
-> @@ -18,7 +18,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Variable name is different in this makefile
-> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
-> +      --replace "DIST_DIR" "BINDIR"
-> +
-> +    # `mkdir -p $BINDIR` is missing
-> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
-> +      --replace 'mkdir -p ''${OBJ_DIR}' 'mkdir -p ''${OBJ_DIR} ''${BINDIR}'
-> +
+Result of `nixpkgs-review pr 227939` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I think simply doing that in `preInstall` (with a short comment why) would be better.
+  1 package built:
+
+- bedops
