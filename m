@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchvision: 0.14.1 -> 0.15.1
-Date: Mon, 24 Apr 2023 20:52:21 +0000
-Message-ID: <227952.c1520809471@nixpkgs.nixlore.dev>
-In-Reply-To: <227952@nixpkgs.nixlore.dev>
-References: <227952@nixpkgs.nixlore.dev>
+Subject: Re: Reference on `xgcc-*-libgcc` package
+Date: Mon, 24 Apr 2023 20:53:29 +0000
+Message-ID: <227981.c1520810655@nixpkgs.nixlore.dev>
+In-Reply-To: <227981@nixpkgs.nixlore.dev>
+References: <227981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227952#issuecomment-1520809471
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227981#issuecomment-1520810655
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> don't forget to update the hash on line 52!
+> Since #209870, every package which depends on `glibc` has a dependency on `xgcc-*-libgcc`:
 
-Indeed ! Fixed
+Correct.  That is not a bug.
+
+Glibc has required libgcc for over a decade by now; we simply weren't packaging it separately.
