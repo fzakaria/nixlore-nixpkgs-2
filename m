@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openimageio: 2.4.6.1 -> 2.4.10.0
-Date: Mon, 24 Apr 2023 21:45:42 +0000
-Message-ID: <227632.closed.1682372742@nixpkgs.nixlore.dev>
-In-Reply-To: <227632@nixpkgs.nixlore.dev>
-References: <227632@nixpkgs.nixlore.dev>
+Subject: Re: vim: does not build reproducibly
+Date: Mon, 24 Apr 2023 21:48:44 +0000
+Message-ID: <227598.closed.1682372924@nixpkgs.nixlore.dev>
+In-Reply-To: <227598@nixpkgs.nixlore.dev>
+References: <227598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227632
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227598
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
