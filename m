@@ -1,38 +1,60 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bedops: fix build on darwin
-Date: Mon, 24 Apr 2023 10:16:32 +0000
-Message-ID: <227939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bedops: fix build on darwin
+Date: Mon, 24 Apr 2023 10:16:33 +0000
+Message-ID: <227939.patch.8d40a0ecaafc@nixpkgs.nixlore.dev>
+In-Reply-To: <227939@nixpkgs.nixlore.dev>
+References: <227939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939/commits/8d40a0ecaafc620540835651865780cd2f045270
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227939
-base-commit: c5a0b01a9f3ef509759ab534efc1a5378952d3c6
+ .../science/biology/bedops/default.nix         | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
+index bde774c622bd..d455e98264cc 100644
+--- a/pkgs/applications/science/biology/bedops/default.nix
++++ b/pkgs/applications/science/biology/bedops/default.nix
+@@ -18,7 +18,20 @@ stdenv.mkDerivation rec {
+     # We use nixpkgs versions of these libraries
+     rm -r third-party
+     sed -i '/^LIBS/d' system.mk/*
+-    sed -i 's|^LIBRARIES.*$|LIBRARIES = -lbz2 -lz -ljansson|' */*/*/*/Makefile
++    sed -i 's|^LIBRARIES.*$|LIBRARIES = -lbz2 -lz -ljansson|' */*/*/*/Makefile*
++
++    # `make support` installs above libraries
++    substituteInPlace system.mk/* \
++      --replace ": support" ":"
++
++    # Variable name is different in this makefile
++    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
++      --replace "DIST_DIR" "BINDIR"
++
++    # `mkdir -p $BINDIR` is missing
++    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
++      --replace 'mkdir -p ''${OBJ_DIR}' 'mkdir -p ''${OBJ_DIR} ''${BINDIR}'
++
+     substituteInPlace applications/bed/starch/src/Makefile --replace '$(LIBRARIES)' ""
+ 
+     # Function name is different in nixpkgs provided libraries
+@@ -27,7 +40,7 @@ stdenv.mkDerivation rec {
+     done
+ 
+     # Don't force static
+-    for f in */*/*/*/Makefile ; do
++    for f in */*/*/*/Makefile* ; do
+       substituteInPlace $f --replace '-static' ""
+     done
+   '';
+@@ -46,6 +59,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ jbedo ];
+     platforms = platforms.x86_64;
+-    broken = stdenv.isDarwin;
+   };
+ }
