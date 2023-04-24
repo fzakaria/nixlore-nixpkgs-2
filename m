@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ruff-lsp: init at 0.0.24
-Date: Mon, 24 Apr 2023 12:36:22 +0000
-Message-ID: <214720.rc1175220893@nixpkgs.nixlore.dev>
-In-Reply-To: <214720.patch.86fd55beb214@nixpkgs.nixlore.dev>
-References: <214720@nixpkgs.nixlore.dev> <214720.patch.86fd55beb214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] looseversion: init at 1.0.3
+Date: Mon, 24 Apr 2023 16:55:52 +0000
+Message-ID: <214807.merged.1682355352@nixpkgs.nixlore.dev>
+In-Reply-To: <214807@nixpkgs.nixlore.dev>
+References: <214807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214720#discussion_r1175220893
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214807
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ruff-lsp/default.nix b/pkgs/development/python-modules/ruff-lsp/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  ];
-> +
-> +
-> +  nativeCheckInputs = [
-> +    unittestCheckHook
-> +    python-lsp-jsonrpc
-> +    ruff
-> +  ];
-
-And this under `doCheck`.
+Merged into master as 7509871fea118c38e7342551254015f42868b544.
