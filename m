@@ -1,27 +1,26 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivpn-ui: init at 3.10.14
-Date: Mon, 24 Apr 2023 14:16:13 +0000
-Message-ID: <226518.rc1175354318@nixpkgs.nixlore.dev>
-In-Reply-To: <226518.rc1174970246@nixpkgs.nixlore.dev>
-References: <226518@nixpkgs.nixlore.dev> <226518.rc1174970246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
+Date: Mon, 24 Apr 2023 14:22:55 +0000
+Message-ID: <226181.rc1175363996@nixpkgs.nixlore.dev>
+In-Reply-To: <226181.patch.b8e9168ca74d@nixpkgs.nixlore.dev>
+References: <226181@nixpkgs.nixlore.dev> <226181.patch.b8e9168ca74d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518#discussion_r1175354318
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#discussion_r1175363996
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ivpn-ui/default.nix b/pkgs/tools/networking/ivpn-ui/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    mkdir -p $out/bin $out/opt/ivpn-ui $out/share/{applications,/icons/hicolor/scalable/apps}
+> diff --git a/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix b/pkgs/applications/networking/owncloud-client/libre-graph-api-cpp-qt-client.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, mkDerivation
+> +, cmake
+> +, qtbase
+> +}:
 > +
-> +    pushd dist_electron/linux-unpacked
-> +    cp -r locales resources $out/opt/ivpn-ui
-> +    cp ivpn-ui $out/bin
-> +    popd
-> +
-> +    cp ${desktopItem}/share/applications/* $out/share/applications
+> +mkDerivation rec {
 
-done
+This should be stdenv.mkDerivation
