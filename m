@@ -1,40 +1,34 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-daemon: set nixpkgs=${pkgs.path} when in pure eval mode
-Date: Mon, 24 Apr 2023 02:08:34 +0000
-Message-ID: <227910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-daemon: set nixpkgs=${pkgs.path} when in pure eval mode
+Date: Mon, 24 Apr 2023 02:08:35 +0000
+Message-ID: <227910.patch.6a449e31f764@nixpkgs.nixlore.dev>
+In-Reply-To: <227910@nixpkgs.nixlore.dev>
+References: <227910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227910/commits/6a449e31f7645666f9e9a9dcc143595d4df8d62e
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Inspired by a long twitter discussion https://twitter.com/winnypi/status/1650316607237808128
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227910
-base-commit: 729230c170d73fe723be82049b383fbb1bd7e49a
+ nixos/modules/services/misc/nix-daemon.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index f37d197f1621..001d4745a04c 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -369,7 +369,10 @@ in
+ 
+       nixPath = mkOption {
+         type = types.listOf types.str;
+-        default = [
++        default = if lib.inPureEvalMode then [
++          "nixpkgs=${toString pkgs.path}"
++        ]
++        else [
+           "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
+           "nixos-config=/etc/nixos/configuration.nix"
+           "/nix/var/nix/profiles/per-user/root/channels"
