@@ -1,29 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ktop: init at 0.3.5
-Date: Mon, 24 Apr 2023 06:10:09 +0000
-Message-ID: <226032.rc1174825573@nixpkgs.nixlore.dev>
-In-Reply-To: <226032.patch.ad15a6f12ce7@nixpkgs.nixlore.dev>
-References: <226032@nixpkgs.nixlore.dev> <226032.patch.ad15a6f12ce7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocdbgapi: fix build
+Date: Mon, 24 Apr 2023 06:30:42 +0000
+Message-ID: <226052.merged.1682317842@nixpkgs.nixlore.dev>
+In-Reply-To: <226052@nixpkgs.nixlore.dev>
+References: <226052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226032#discussion_r1174825573
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226052
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubectl-ktop/default.nix b/pkgs/applications/networking/cluster/kubectl-ktop/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/vladimirvivien/ktop/buildinfo.Version=v${version}"
-> +    "-X github.com/vladimirvivien/ktop/buildinfo.GitSHA=${src.rev}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/ktop $out/bin/kubectl-ktop
-
-```suggestion
-    ln -s $out/bin/ktop $out/bin/kubectl-ktop
-```
+Merged into master as 49c99ad242326e547e6d7beff43f8078026a1abb.
