@@ -1,15 +1,15 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building singularity container very slow
-Date: Tue, 11 Apr 2023 20:20:34 +0000
-Message-ID: <171551.closed.1681244434@nixpkgs.nixlore.dev>
-In-Reply-To: <171551@nixpkgs.nixlore.dev>
-References: <171551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Move `pam_fprintd.so` after `pam_unix.so`
+Date: Mon, 24 Apr 2023 14:42:07 +0000
+Message-ID: <171140.c1520300951@nixpkgs.nixlore.dev>
+In-Reply-To: <171140@nixpkgs.nixlore.dev>
+References: <171140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171551
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171140#issuecomment-1520300951
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I guess this should be an toggle option as it changes the current behavior without giving the possibility to switch back?
