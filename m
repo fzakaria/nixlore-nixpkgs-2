@@ -1,17 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: add missing throw in alias and cleanup
-Date: Mon, 24 Apr 2023 11:57:01 +0000
-Message-ID: <227942.c1520012733@nixpkgs.nixlore.dev>
-In-Reply-To: <227942@nixpkgs.nixlore.dev>
-References: <227942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Mon, 24 Apr 2023 11:57:44 +0000
+Message-ID: <227753.c1520013717@nixpkgs.nixlore.dev>
+In-Reply-To: <227753@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227942#issuecomment-1520012733
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#issuecomment-1520013717
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how often do we run maintainers/scripts/remove-old-aliases.py?
+I'll need to set aside some time to thoroughly review this. Please don't anticipate my feedback today; I will likely address it on Thursday.
 
-Last run is https://github.com/NixOS/nixpkgs/pull/192681, which is later reverted in https://github.com/NixOS/nixpkgs/pull/196001 I think.
+In the meantime, a quick question that comes to mind is: why not use the `mkExtension` wrapper? (https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/php-packages.nix#L85)
