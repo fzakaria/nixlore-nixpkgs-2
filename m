@@ -1,29 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-auditable-cargo-wrapper: use makeWrapper
-Date: Mon, 24 Apr 2023 19:40:56 +0000
-Message-ID: <227992.rc1175710235@nixpkgs.nixlore.dev>
-In-Reply-To: <227992.rc1175677298@nixpkgs.nixlore.dev>
-References: <227992@nixpkgs.nixlore.dev> <227992.rc1175677298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Mon, 24 Apr 2023 19:42:16 +0000
+Message-ID: <227914.rc1175711336@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1175238146@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1175238146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227992#discussion_r1175710235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1175711336
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-> @@ -1,10 +1,13 @@
+> diff --git a/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix b/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix
+> @@ -0,0 +1,40 @@
 > [...]
->      mainProgram = "cargo";
->    };
-> -}
-> +} ''
-> +  mkdir -p $out/bin
-> +  makeWrapper ${cargo}/bin/cargo $out/bin/cargo \
-> +      --set CARGO_AUDITABLE_IGNORE_UNSUPPORTED 1 \
-> +      --prefix PATH : ${lib.makeBinPath [ cargo cargo-auditable ]}
+> +    sha256 = "1kn8mpx104ij9gxifl10dbyalizyn3ifszj5i3msidvr5k7ciay1";
+> +  };
+> +
+> +  stage0-posix-x86-src = builtins.fetchTarball {
+> +    url = "https://github.com/oriansj/stage0-posix-x86/archive/56e6b8df3e95f4bc04f8b420a4cd8c82c70b9efa.tar.gz";
+> +    sha256 = "0fih58js6kpflbx9bkl3ikpmbxljlfpg36s78dnaiy6nim36aw7d";
+> +  };
+> +}
 
->  Use 2 spaces of indentation per indentation level in Nix expressions, 4 spaces in shell scripts. 
-
-I've always read this is meaning 4 spaces inside shell scripts inside Nix expressions, but I suppose the other reading is valid.
+Nope, because it's not available in restricted evaluation.
