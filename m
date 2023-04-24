@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bachrc" <bachrc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell: 8.0.32 -> 8.0.33
-Date: Mon, 24 Apr 2023 09:16:20 +0000
-Message-ID: <226842.c1519697036@nixpkgs.nixlore.dev>
-In-Reply-To: <226842@nixpkgs.nixlore.dev>
-References: <226842@nixpkgs.nixlore.dev>
+Subject: Re: Insomnia: can't run with `libstdc++.so.6: cannot open shared object file: No such file or directory` error
+Date: Mon, 24 Apr 2023 09:24:52 +0000
+Message-ID: <226838.c1519710754@nixpkgs.nixlore.dev>
+In-Reply-To: <226838@nixpkgs.nixlore.dev>
+References: <226838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226842#issuecomment-1519697036
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226838#issuecomment-1519710754
+X-GitHub-Login: bachrc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2124
+Not at all, first time insomnia user, I had a bad timing
