@@ -1,93 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pyqt/5.x.nix: fix cross
-Date: Mon, 24 Apr 2023 00:26:27 +0000
-Message-ID: <227902.patch.09177d2bdacc@nixpkgs.nixlore.dev>
-In-Reply-To: <227902@nixpkgs.nixlore.dev>
-References: <227902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: 7.0.0 -> 8.0.0
+Date: Mon, 24 Apr 2023 00:27:13 +0000
+Message-ID: <227903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227902/commits/09177d2bdacc7be1bf26a1316257448759e0cb27
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227903
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to get PyQt5 to cross compile with this commit.
----
- pkgs/development/python-modules/pyqt/5.x.nix | 37 ++++++++++++++++++--
- 1 file changed, 35 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 6bb268d21995..de33f61ef9aa 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -19,6 +19,7 @@
- , withLocation ? false
- , withSerialPort ? false
- , withTools ? false
-+, pkgsBuildTarget
- }:
- 
- buildPythonPackage rec {
-@@ -55,6 +56,37 @@ buildPythonPackage rec {
-     minimum-macos-version = "11.0"
-   '' + ''
-     EOF
-+  ''
-+
-+  # pyqt-builder tries to compile *and run* these programs.  This
-+  # is really sad because the only thing they do is print out a
-+  # flag based on whether or not some compile-time symbol was
-+  # defined.  This could all be done without having to *execute*
-+  # cross-compiled programs!
-+  #
-+  # Here is the complete list of things checked:
-+  #
-+  # QT_NO_PRINTDIALOG                                                           => PyQt_PrintDialog
-+  # QT_NO_PRINTER                                                               => PyQt_Printer
-+  # QT_NO_PRINTPREVIEWDIALOG                                                    => PyQt_PrintPreviewDialog
-+  # QT_NO_PRINTPREVIEWWIDGET                                                    => PyQt_PrintPreviewWidget
-+  # QT_NO_SSL                                                                   => PyQt_SSL
-+  # QT_SHARED || QT_DLL                                                         => shared (otherwise static)
-+  # QT_NO_PROCESS                                                               => PyQt_Process
-+  # QT_NO_FPU || Q_PROCESSOR_ARM || Q_OS_WINCE                                  => PyQt_qreal_double
-+  # sizeof (qreal) != sizeof (double)                                           => PyQt_qreal_double
-+  # !Q_COMPILER_CONSTEXPR !Q_COMPILER_UNIFORM_INIT                              => PyQt_CONSTEXPR
-+  # QT_NO_ACCESSIBILITY                                                         => PyQt_Accessibility
-+  # QT_NO_OPENGL                                                                => PyQt_OpenGL PyQt_Desktop_OpenGL
-+  # defined(QT_OPENGL_ES) || defined(QT_OPENGL_ES_2) || defined(QT_OPENGL_ES_3) => PyQt_Desktop_OpenGL
-+  # QT_NO_RAWFONT                                                               => PyQt_RawFont
-+  # QT_NO_SESSIONMANAGER                                                        => PyQt_SessionManager
-+  #
-+  + lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) ''
-+    rm config-tests/cfgtest_QtCore.cpp
-+    rm config-tests/cfgtest_QtGui.cpp
-+    rm config-tests/cfgtest_QtNetwork.cpp
-+    rm config-tests/cfgtest_QtPrintSupport.cpp
-   '';
- 
-   enableParallelBuilding = true;
-@@ -72,12 +104,13 @@ buildPythonPackage rec {
- 
-   dontWrapQtApps = true;
- 
--  nativeBuildInputs = with libsForQt5; [
-+  nativeBuildInputs = (with libsForQt5; [
-     pkg-config
-     qmake
-     setuptools
-     lndir
-     sip
-+  ]) ++ (with pkgsBuildTarget.targetPackages.libsForQt5; [
-     qtbase
-     qtsvg
-     qtdeclarative
-@@ -90,7 +123,7 @@ buildPythonPackage rec {
-     ++ lib.optional withLocation qtlocation
-     ++ lib.optional withSerialPort qtserialport
-     ++ lib.optional withTools qttools
--  ;
-+  );
- 
-   buildInputs = with libsForQt5; [
-     dbus
+- https://github.com/bytecodealliance/wasmtime/releases/tag/v8.0.0
+- https://github.com/bytecodealliance/wasmtime/blob/main/RELEASES.md#800
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227903
+base-commit: be4c8aaaa5179216dcd2424c0a3c397ac8b54c22
