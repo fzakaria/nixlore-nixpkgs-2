@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Mon, 24 Apr 2023 14:20:54 +0000
-Message-ID: <227914.c1520257730@nixpkgs.nixlore.dev>
-In-Reply-To: <227914@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nostr-rs-relay: init at 0.8.9
+Date: Mon, 24 Apr 2023 14:27:45 +0000
+Message-ID: <227946.rc1175371571@nixpkgs.nixlore.dev>
+In-Reply-To: <227946.patch.bb28ce2edac5@nixpkgs.nixlore.dev>
+References: <227946@nixpkgs.nixlore.dev> <227946.patch.bb28ce2edac5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1520257730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227946#discussion_r1175371571
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The biggest problem I see with this is, that we must make it maintainable. There need to be good comments explaining why things were done like they were done and helping others fix future problems.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7809,6 +7809,11 @@
+>      githubId = 2469618;
+>      name = "Junji Hashimoto";
+>    };
+> +  jurraca = {
+> +    email = "julienu@pm.me";
+> +    github = "jurraca";
+
+`githubId` is required.
