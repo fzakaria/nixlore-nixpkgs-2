@@ -1,66 +1,56 @@
 From: "Jordan Isaacs" <mail@jdisaacs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] virustotal-api: init at 1.1.11
-Date: Mon, 24 Apr 2023 19:49:56 +0000
-Message-ID: <228005.patch.9ada5fb1f043@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pecli: init at v0.1.4
+Date: Mon, 24 Apr 2023 19:49:57 +0000
+Message-ID: <228005.patch.9febc4b94931@nixpkgs.nixlore.dev>
 In-Reply-To: <228005@nixpkgs.nixlore.dev>
 References: <228005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228005/commits/9ada5fb1f043f6864852e571c04afbac87f23e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228005/commits/9febc4b94931da463cb2680a56e216c2c19605cd
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/virustotal-api/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/virustotal-api/default.nix
+ pkgs/development/tools/misc/pecli/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/pecli/default.nix
 
-diff --git a/pkgs/development/python-modules/virustotal-api/default.nix b/pkgs/development/python-modules/virustotal-api/default.nix
+diff --git a/pkgs/development/tools/misc/pecli/default.nix b/pkgs/development/tools/misc/pecli/default.nix
 new file mode 100644
-index 000000000000..c2963f61da04
+index 000000000000..f41a47369472
 --- /dev/null
-+++ b/pkgs/development/python-modules/virustotal-api/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, requests
-+}:
++++ b/pkgs/development/tools/misc/pecli/default.nix
+@@ -0,0 +1,19 @@
++{ lib, python3 }:
 +
-+buildPythonPackage rec {
-+  pname = "virustotal-api";
-+  version = "1.1.11";
++python3.pkgs.buildPythonApplication rec {
++  pname = "pecli";
++  version = "0.1.4";
 +
-+  src = fetchPypi {
++  src = python3.pkgs.fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-nx14OoSOkop4qhaDcmRcaJnLvWuIiVHh1jNeW4feHD0=";
++    hash = "sha256-+BVMBqAFfveJy9I9KeoNJpWv8U3OJOzuyyy+cIl5WoA=";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = with python3.pkgs; [ pefile yara-python python-magic virustotal-api ipython ];
 +
-+  # Tests are not in pypi
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://pypi.org/project/virustotal-api";
-+    description = "Virus Total Public/Private/Intel API (deprecated)";
-+    maintainer = with lib.maintainers; [ jordanisaacs ];
++  meta = with lib; {
++    homepage = "https://github.com/Te-k/pecli";
++    maintainers = with lib.maintainers; [ jordanisaacs ];
 +    license = lib.licenses.mit;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 267ceb9b8586..da20569761be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12133,6 +12133,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c5cae91ff1c..ccda81cff895 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39137,4 +39137,6 @@ with pkgs;
+   resgate = callPackage ../servers/resgate { };
  
-   virtualenvwrapper = callPackage ../development/python-modules/virtualenvwrapper { };
- 
-+  virustotal-api = callPackage ../development/python-modules/virustotal-api { };
+   oversteer = callPackage ../applications/misc/oversteer { };
 +
-   visitor = callPackage ../development/python-modules/visitor { };
- 
-   vispy = callPackage ../development/python-modules/vispy { };
++  pecli = callPackage ../development/tools/misc/pecli { };
+ }
