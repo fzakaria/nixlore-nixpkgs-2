@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owl-compositor: fix pname conflict with owl
-Date: Mon, 24 Apr 2023 17:55:46 +0000
-Message-ID: <227955.merged.1682358946@nixpkgs.nixlore.dev>
-In-Reply-To: <227955@nixpkgs.nixlore.dev>
-References: <227955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.20.2 -> 0.21.1
+Date: Mon, 24 Apr 2023 17:58:01 +0000
+Message-ID: <227836.r1398541705@nixpkgs.nixlore.dev>
+In-Reply-To: <227836@nixpkgs.nixlore.dev>
+References: <227836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227955
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227836#pullrequestreview-1398541705
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af26893fab4bd12248a5cde9bdf60f9778af0a0c.
+Approved.
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
