@@ -1,46 +1,42 @@
-From: "Sebastian Ullrich" <sebasti@nullri.ch>
+From: "esceral" <esceral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elan: use LLVM toolchain like upstream
-Date: Mon, 24 Apr 2023 15:03:00 +0000
-Message-ID: <227969.patch.9d821b551bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <227969@nixpkgs.nixlore.dev>
-References: <227969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raysession: Add bash to buildInputs
+Date: Mon, 24 Apr 2023 15:07:54 +0000
+Message-ID: <227970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227969/commits/9d821b551bfbc9d17dd06c05fd7d82e1b1e55ea2
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227970
+X-GitHub-Login: esceral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/elan/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Needed since all executables are bash scripts that need their shebang patched.
 
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index fb040bbf884b..ffd3ba77afc7 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, runCommand, patchelf, makeWrapper, pkg-config, curl, runtimeShell
--, openssl, zlib, fetchFromGitHub, rustPlatform, libiconv }:
-+, openssl, zlib, fetchFromGitHub, rustPlatform, libiconv, llvmPackages_15 }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "elan";
-@@ -25,11 +25,11 @@ rustPlatform.buildRustPackage rec {
-   patches = lib.optionals stdenv.isLinux [
-     # Run patchelf on the downloaded binaries.
-     # This is necessary because Lean 4 is now dynamically linked.
--    (runCommand "0001-dynamically-patchelf-binaries.patch" {
--        CC = stdenv.cc;
--        cc = "${stdenv.cc}/bin/cc";
--        ar = "${stdenv.cc}/bin/ar";
--        patchelf = patchelf;
-+    (runCommand "0001-dynamically-patchelf-binaries.patch" rec {
-+        CC = llvmPackages_15.clangUseLLVM;
-+        cc = "${CC}/bin/cc";
-+        ar = "${CC}/bin/ar";
-+        inherit patchelf;
-         shell = runtimeShell;
-       } ''
-      export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
+###### Description of changes
+
+See above.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227970
+base-commit: 3b2220d44874e8802e4228ab25c74e20d9441072
