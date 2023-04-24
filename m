@@ -1,20 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "tillkruss" <tillkruss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 7.0.0 -> 8.0.0
-Date: Mon, 24 Apr 2023 00:35:22 +0000
-Message-ID: <227903.c1519213567@nixpkgs.nixlore.dev>
-In-Reply-To: <227903@nixpkgs.nixlore.dev>
-References: <227903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Mon, 24 Apr 2023 00:50:08 +0000
+Message-ID: <227753.rc1174692233@nixpkgs.nixlore.dev>
+In-Reply-To: <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev> <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227903#issuecomment-1519213567
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1174692233
+X-GitHub-Login: tillkruss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  else
+> +    "") + ''
+> +    sed -i "s/00000000-0000-0000-0000-000000000000/aced680f-30e9-40cc-a868-390ead14ba0c/" $out/lib/php/extensions/relay.so
+> +    chmod -w $out/lib/php/extensions/relay.so
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Next-gen PHP redis extension";
 
-  2 packages built:
-
-- wasmtime
-- wasmtime.dev
+```suggestion
+    description = "Next-generation Redis extension for PHP";
+```
