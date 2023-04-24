@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins: add sdkman-for-fish
-Date: Mon, 24 Apr 2023 14:10:43 +0000
-Message-ID: <227125.c1520235161@nixpkgs.nixlore.dev>
-In-Reply-To: <227125@nixpkgs.nixlore.dev>
-References: <227125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Elisp updates
+Date: Mon, 24 Apr 2023 15:04:23 +0000
+Message-ID: <227531.c1520352140@nixpkgs.nixlore.dev>
+In-Reply-To: <227531@nixpkgs.nixlore.dev>
+References: <227531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227125#issuecomment-1520235161
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227531#issuecomment-1520352140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please squash the commits to "maintainers: add giorgiga" and "fishPlugins: add sdkman-for-fish"?
+I wonder how it happens that a src fetch regresses by this PR.
+https://hydra.nixos.org/build/217072074
