@@ -1,33 +1,21 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable CR50 TPM found on chromebooks
-Date: Mon, 24 Apr 2023 02:35:36 +0000
-Message-ID: <227912.patch.423bb91f838c@nixpkgs.nixlore.dev>
-In-Reply-To: <227912@nixpkgs.nixlore.dev>
-References: <227912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kavita: init at 0.7.1.4
+Date: Mon, 24 Apr 2023 02:41:29 +0000
+Message-ID: <227890.r1397115478@nixpkgs.nixlore.dev>
+In-Reply-To: <227890@nixpkgs.nixlore.dev>
+References: <227890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227912/commits/423bb91f838cfb48ecf9df26b6bcd2691de7a423
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227890#pullrequestreview-1397115478
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Along with other ChromeOS related configs, this change
-enables TPM support for Chromebook/Chromebox devices.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index bee04112ad60..a3ac6ea28463 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1023,6 +1023,8 @@ let
-       CROS_EC_ISHTP = module;
- 
-       CROS_KBD_LED_BACKLIGHT = module;
-+
-+      TCG_TIS_SPI_CR50 = whenAtLeast "5.5" yes;
-     } // optionalAttrs (versionAtLeast version "5.4" && stdenv.hostPlatform.system == "x86_64-linux") {
-       CHROMEOS_LAPTOP = module;
-       CHROMEOS_PSTORE = module;
+I was just working on it this weekend as well.
+I patched the webroot as well, can you access it correctly on localhost:5000?
+It might be a problem with my configuration, but I get the following error and the page does not render.
+> [Kavita] [2023-04-24 11:22:46.825 +09:00  15] [Information] Serilog.AspNetCore.RequestLoggingMiddleware HTTP GET /vendor.ef326e5fdd0e4330.js responded 404 in 1.1174 ms
+[Kavita] [2023-04-24 11:22:46.825 +09:00  20] [Information] Serilog.AspNetCore.RequestLoggingMiddleware HTTP GET /scripts.59e1023c9d0c2c5d.js responded 404 in 1.1389 ms
+[Kavita] [2023-04-24 11:22:46.825 +09:00  14] [Information] Serilog.AspNetCore.RequestLoggingMiddleware HTTP GET /polyfills.2e10543d68f21de9.js responded 404 in 1.1803 ms
+[Kavita] [2023-04-24 11:22:46.825 +09:00  7] [Information] Serilog.AspNetCore.RequestLoggingMiddleware HTTP GET /main.a2701703b282d128.js responded 404 in 1.1109 ms
