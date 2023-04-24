@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: big closure size of gdb due to multitarget
-Date: Mon, 24 Apr 2023 11:53:59 +0000
-Message-ID: <203962.closed.1682337239@nixpkgs.nixlore.dev>
-In-Reply-To: <203962@nixpkgs.nixlore.dev>
-References: <203962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: rewrite to build native image instead of downloading
+Date: Mon, 24 Apr 2023 19:36:56 +0000
+Message-ID: <203844.closed.1682365016@nixpkgs.nixlore.dev>
+In-Reply-To: <203844@nixpkgs.nixlore.dev>
+References: <203844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203962
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203844
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
