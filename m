@@ -1,34 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vkleen" <vkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ttp-templates: 0.3.4 -> 0.3.5
-Date: Mon, 24 Apr 2023 22:19:24 +0000
-Message-ID: <228041.patch.11d5f170ad71@nixpkgs.nixlore.dev>
-In-Reply-To: <228041@nixpkgs.nixlore.dev>
-References: <228041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: strip kernel to avoid reference cycles
+Date: Mon, 24 Apr 2023 22:21:51 +0000
+Message-ID: <228018.c1520902958@nixpkgs.nixlore.dev>
+In-Reply-To: <228018@nixpkgs.nixlore.dev>
+References: <228018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228041/commits/11d5f170ad714021b82c62e64666d3eb47d679af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228018#issuecomment-1520902958
+X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dmulyalin/ttp_templates/compare/refs/tags/0.3.4...0.3.5
+It turns out that I can't actually get the PowerPC zImage to boot with kexec. Sorry for the half-baked suggestion... Unfortunately, for reasons that I don't understand, doing the same stripping on `vmlinux` as you're doing for MIPS doesn't seem to be enough to get rid of cyclic references.
 
-Changelog: https://github.com/dmulyalin/ttp_templates/releases/tag/0.3.5
----
- pkgs/development/python-modules/ttp-templates/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/ttp-templates/default.nix b/pkgs/development/python-modules/ttp-templates/default.nix
-index 364041704d55..77acc320fe85 100644
---- a/pkgs/development/python-modules/ttp-templates/default.nix
-+++ b/pkgs/development/python-modules/ttp-templates/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "ttp-templates";
--  version = "0.3.4";
-+  version = "0.3.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
+Stupid workaround: the linux kernel build produces a `vmlinux.strip.gz`; if we set the platform kernel target to that instead of `vmlinux`, this might sidestep the issue.
