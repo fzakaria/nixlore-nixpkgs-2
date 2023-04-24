@@ -1,40 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qt5.qtbase: fix cross
-Date: Mon, 24 Apr 2023 00:23:01 +0000
-Message-ID: <227900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qt-5/modules/qtbase.nix: omit --host and --build configureFlags
+Date: Mon, 24 Apr 2023 00:23:02 +0000
+Message-ID: <227900.patch.c9b4998cc954@nixpkgs.nixlore.dev>
+In-Reply-To: <227900@nixpkgs.nixlore.dev>
+References: <227900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227900/commits/c9b4998cc9545fa9f968ec29a8a05350dc0e2ed4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+QT's configure script doesn't understand these, so let's not pass them.
 
-This commit fixes builds of `pkgsCross.*.qt5.qtbase` by adding the buildPlatform compiler to depsBuildBuild.  The `qtbase` build machinery expects to find it in the $PATH in unprefixed form.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227900
-base-commit: 1d9c23174992536b9b8bb0fa0bde461b5dcd18de
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index de73bcbe2772..edcab1e9c11f 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -208,6 +208,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # To prevent these failures, we need to override PostgreSQL detection.
+   PSQL_LIBS = lib.optionalString (postgresql != null) "-L${postgresql.lib}/lib -lpq";
+ 
++  # do not pass --host and --build to configureFlags as QT's configure script doesn't understand them
++  configurePlatforms = [ ];
+   # TODO Remove obsolete and useless flags once the build will be totally mastered
+   configureFlags = [
+     "-plugindir $(out)/$(qtPluginPrefix)"
