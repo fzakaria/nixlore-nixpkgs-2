@@ -1,31 +1,19 @@
-From: "tillkruss" <tillkruss@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
-Date: Mon, 24 Apr 2023 16:41:46 +0000
-Message-ID: <227753.rc1175544258@nixpkgs.nixlore.dev>
-In-Reply-To: <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
-References: <227753@nixpkgs.nixlore.dev> <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers-list: Add ElvishJerricco's matrix ID.
+Date: Mon, 24 Apr 2023 16:44:03 +0000
+Message-ID: <227979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1175544258
-X-GitHub-Login: tillkruss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227979
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  else
-> +    "") + ''
-> +    sed -i "s/00000000-0000-0000-0000-000000000000/aced680f-30e9-40cc-a868-390ead14ba0c/" $out/lib/php/extensions/relay.so
-> +    chmod -w $out/lib/php/extensions/relay.so
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Next-generation redis extension for PHP";
+###### Description of changes
 
-It's a brand/noun.
+Added my matrix id
 
-```suggestion
-    description = "Next-generation Redis extension for PHP";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227979
+base-commit: 8dd0f0a459b206fc4209570f6b7ce44ae66f264e
