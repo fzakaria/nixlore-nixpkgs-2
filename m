@@ -1,17 +1,27 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins: add sdkman-for-fish
-Date: Mon, 24 Apr 2023 11:50:30 +0000
-Message-ID: <227125.c1520002173@nixpkgs.nixlore.dev>
-In-Reply-To: <227125@nixpkgs.nixlore.dev>
-References: <227125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tillitis-{gateware,firmware,qemu}: init at 23.03.1
+Date: Mon, 24 Apr 2023 12:43:54 +0000
+Message-ID: <227404.rc1175229040@nixpkgs.nixlore.dev>
+In-Reply-To: <227404.patch.ac84126b8cb0@nixpkgs.nixlore.dev>
+References: <227404@nixpkgs.nixlore.dev> <227404.patch.ac84126b8cb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227125#issuecomment-1520002173
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227404#discussion_r1175229040
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About the tests from upstream, is it by policy that they must be run?
+> diff --git a/pkgs/misc/tillitis/firmware-usb2serial.nix b/pkgs/misc/tillitis/firmware-usb2serial.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  hardeningDisable = [ "all" ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  buildInputs = [
+> +    sdcc
+> +  ];
 
-I mean, it's not like those are integration tests that should be run to ensure that the project builds/works when its dependencies are provided by nix (there are no dependencies)
+not nativeBuildInputs?
