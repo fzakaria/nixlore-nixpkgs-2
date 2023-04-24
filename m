@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Waelwindows" <Waelwindows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openimageio: 2.4.6.1 -> 2.4.10.0
-Date: Mon, 24 Apr 2023 21:45:27 +0000
-Message-ID: <227986.c1520871249@nixpkgs.nixlore.dev>
-In-Reply-To: <227986@nixpkgs.nixlore.dev>
-References: <227986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: Add Darwin support
+Date: Mon, 24 Apr 2023 21:46:31 +0000
+Message-ID: <228027.c1520872489@nixpkgs.nixlore.dev>
+In-Reply-To: <228027@nixpkgs.nixlore.dev>
+References: <228027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227986#issuecomment-1520871249
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228027#issuecomment-1520872489
+X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact could you cherry-pick my https://github.com/NixOS/nixpkgs/pull/227632/commits/990a9d2e71e6b40f75bbee667aebbebe37a20a27 into this to kill two birds with one stone?
+> > The application has the correct icon running on the dock, but has incorrect name. Perhaps this should be filed to upstream?
+> 
+> I assume this is due to the Python wrapper in nixpkgs, and has nothing to do with upstream.
+
+That's probably true as upstream still recommends users to run `tauon` from `python` directly
