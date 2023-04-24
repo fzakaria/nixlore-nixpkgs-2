@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bedops: fix build on darwin
-Date: Mon, 24 Apr 2023 13:08:21 +0000
-Message-ID: <227939.rc1175259585@nixpkgs.nixlore.dev>
-In-Reply-To: <227939.rc1175213973@nixpkgs.nixlore.dev>
-References: <227939@nixpkgs.nixlore.dev> <227939.rc1175213973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: 0.2.1 -> 0.2.2
+Date: Mon, 24 Apr 2023 13:20:38 +0000
+Message-ID: <227820.merged.1682342438@nixpkgs.nixlore.dev>
+In-Reply-To: <227820@nixpkgs.nixlore.dev>
+References: <227820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939#discussion_r1175259585
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227820
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
-> @@ -18,7 +18,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Variable name is different in this makefile
-> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
-> +      --replace "DIST_DIR" "BINDIR"
-> +
-> +    # `mkdir -p $BINDIR` is missing
-> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
-> +      --replace 'mkdir -p ''${OBJ_DIR}' 'mkdir -p ''${OBJ_DIR} ''${BINDIR}'
-> +
-
-I need this `BINDIR` at build time, not at install time. Otherwise, `sort-bed` fails to build.
+Merged into master as 0bed3720b0dc815ca8affa1f027466b9badbae0f.
