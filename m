@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.137 -> 2.1.140
-Date: Fri, 21 Apr 2023 11:53:20 +0000
-Message-ID: <206043.c1517708482@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 11:39:59 +0000
+Message-ID: <206043.c1519982927@nixpkgs.nixlore.dev>
 In-Reply-To: <206043@nixpkgs.nixlore.dev>
 References: <206043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206043#issuecomment-1517708482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206043#issuecomment-1519982927
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python310Packages.pex is: Python library and tool for gener
 
 meta.homepage for python310Packages.pex is: https://github.com/pantsbuild/pex
 
-meta.changelog for python310Packages.pex is: https://github.com/pantsbuild/pex/releases/tag/v2.1.133
+meta.changelog for python310Packages.pex is: https://github.com/pantsbuild/pex/releases/tag/v2.1.134
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -32,8 +32,8 @@ meta.changelog for python310Packages.pex is: https://github.com/pantsbuild/pex/r
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.1.133 with grep in /nix/store/phk4dcg1byyrpclg5pv0bbi6rgir2ihd-python3.10-pex-2.1.133
-- found 2.1.133 in filename of file in /nix/store/phk4dcg1byyrpclg5pv0bbi6rgir2ihd-python3.10-pex-2.1.133
+- found 2.1.134 with grep in /nix/store/4yxjn20qn43w9mfzijnk3p1nmryi2lkc-python3.10-pex-2.1.134
+- found 2.1.134 in filename of file in /nix/store/4yxjn20qn43w9mfzijnk3p1nmryi2lkc-python3.10-pex-2.1.134
 
 ---
 
@@ -52,7 +52,7 @@ python311Packages.pex
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/phk4dcg1byyrpclg5pv0bbi6rgir2ihd-python3.10-pex-2.1.133 \
+nix-store -r /nix/store/4yxjn20qn43w9mfzijnk3p1nmryi2lkc-python3.10-pex-2.1.134 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -64,12 +64,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python310Packages.pex https://github.com/r-ryantm/nixpkgs/archive/b941fe866b1fb4eb8329e75e1634c97fddb666d4.tar.gz
+nix-build -A python310Packages.pex https://github.com/r-ryantm/nixpkgs/archive/1b3d0310a67a2938da5e593ca13ec25b0256998f.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/phk4dcg1byyrpclg5pv0bbi6rgir2ihd-python3.10-pex-2.1.133
-ls -la /nix/store/phk4dcg1byyrpclg5pv0bbi6rgir2ihd-python3.10-pex-2.1.133/bin
+ls -la /nix/store/4yxjn20qn43w9mfzijnk3p1nmryi2lkc-python3.10-pex-2.1.134
+ls -la /nix/store/4yxjn20qn43w9mfzijnk3p1nmryi2lkc-python3.10-pex-2.1.134/bin
 ```
 ---
 
