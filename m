@@ -1,17 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graph-easy: change pname to graph-easy
-Date: Mon, 24 Apr 2023 17:09:00 +0000
-Message-ID: <227938.r1398468580@nixpkgs.nixlore.dev>
-In-Reply-To: <227938@nixpkgs.nixlore.dev>
-References: <227938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchvision: 0.14.1 -> 0.15.1
+Date: Mon, 24 Apr 2023 17:09:09 +0000
+Message-ID: <227952.r1398470510@nixpkgs.nixlore.dev>
+In-Reply-To: <227952@nixpkgs.nixlore.dev>
+References: <227952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227938#pullrequestreview-1398468580
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227952#pullrequestreview-1398470510
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-Instead you might want to add an appropriate `meta.mainProgram`.
+don't forget to update the hash on line 52!
