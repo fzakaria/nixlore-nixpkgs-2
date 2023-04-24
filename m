@@ -1,15 +1,29 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
-Date: Mon, 17 Apr 2023 18:35:06 +0000
-Message-ID: <202935.c1511886194@nixpkgs.nixlore.dev>
-In-Reply-To: <202935@nixpkgs.nixlore.dev>
-References: <202935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] loupe: init at unstable-2023-03-14
+Date: Mon, 24 Apr 2023 22:50:44 +0000
+Message-ID: <202692.rc1175846013@nixpkgs.nixlore.dev>
+In-Reply-To: <202692.patch.47cbfbb6d761@nixpkgs.nixlore.dev>
+References: <202692@nixpkgs.nixlore.dev> <202692.patch.47cbfbb6d761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#issuecomment-1511886194
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692#discussion_r1175846013
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, this should be due to 4329de1, I'll rebase on master then make a fix for it. Thanks for the catch!
+> diff --git a/pkgs/applications/graphics/loupe/default.nix b/pkgs/applications/graphics/loupe/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +, shared-mime-info
+> +, libheif
+> +, libxml2
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "loupe";
+> +  version = "unstable-2023-03-14";
+
+```suggestion
+  version = "44.0";
+```
