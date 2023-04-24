@@ -1,12 +1,12 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] kexpand: add missing throw in alias
-Date: Mon, 24 Apr 2023 11:25:21 +0000
-Message-ID: <227942.patch.a6b9a1e5c75b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] alibayatana-indicator-gtk2: add missing throw in alias
+Date: Mon, 24 Apr 2023 11:25:22 +0000
+Message-ID: <227942.patch.6196f9de5e50@nixpkgs.nixlore.dev>
 In-Reply-To: <227942@nixpkgs.nixlore.dev>
 References: <227942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227942/commits/a6b9a1e5c75b6e47695ab85ffab371ca275adec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227942/commits/6196f9de5e504f3f55adb4d82241f7e78eb2bde8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a2bead6ca689..f5c7bfad339e 100644
+index f5c7bfad339e..85030c94348a 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -782,7 +782,7 @@ mapAliases ({
-   keepnote = throw "keepnote has been removed from nixpkgs, as it is stuck on python2"; # Added 2022-01-01
-   kerberos = libkrb5; # moved from top-level 2021-03-14
-   kexectools = kexec-tools; # Added 2021-09-03
--  kexpand = "kexpand awless has been dropped due to the lack of maintanence from upstream since 2017"; # Added 2022-06-01
-+  kexpand = throw "kexpand awless has been dropped due to the lack of maintanence from upstream since 2017"; # Added 2022-06-01
-   keybase-go = throw "'keybase-go' has been renamed to/replaced by 'keybase'"; # Converted to throw 2022-02-22
-   keysmith = libsForQt5.kdeGear.keysmith; # Added 2021-07-14
-   kgx = gnome-console; # Added 2022-02-19
+@@ -814,7 +814,7 @@ mapAliases ({
+   letsencrypt = throw "'letsencrypt' has been renamed to/replaced by 'certbot'"; # Converted to throw 2022-02-22
+   libGL_driver = throw "'libGL_driver' has been renamed to/replaced by 'mesa.drivers'"; # Converted to throw 2022-02-22
+   libaudit = throw "'libaudit' has been renamed to/replaced by 'audit'"; # Converted to throw 2022-02-22
+-  libayatana-indicator-gtk2 = "'libayatana-indicator-gtk2' has been removed from nixpkgs, as gtk2 is deprecated"; # Added 2022-10-18
++  libayatana-indicator-gtk2 = throw "'libayatana-indicator-gtk2' has been removed from nixpkgs, as gtk2 is deprecated"; # Added 2022-10-18
+   libayatana-indicator-gtk3 = libayatana-indicator; # Added 2022-10-18
+   libayatana-appindicator-gtk2 = "'libayatana-appindicator-gtk2' has been removed from nixpkgs, as gtk2 is deprecated"; # Added 2022-10-18
+   libayatana-appindicator-gtk3 = libayatana-appindicator; # Added 2022-10-18
