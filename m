@@ -1,73 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchvision: 0.14.1 -> 0.15.1
-Date: Mon, 24 Apr 2023 22:44:00 +0000
-Message-ID: <227952.c1520917428@nixpkgs.nixlore.dev>
-In-Reply-To: <227952@nixpkgs.nixlore.dev>
-References: <227952@nixpkgs.nixlore.dev>
+Subject: System can not shut down with Plasma on Wayland
+Date: Mon, 24 Apr 2023 22:47:43 +0000
+Message-ID: <228045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227952#issuecomment-1520917428
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228045
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+My system cannot shutdown when running Plasma via a Wayland session. When shutting down or rebooting, it will instead infinitely wait for "A stop job is running for X11 Server" with no time limit. This does not occur when running plasma in an X11 session
 
-  12 packages failed to build:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start a Plasma session via Wayland
+2. `sudo reboot` or shut down via graphical menu
+3. Infinite hang of display-manager.service on shutdown
 
-- python310Packages.arviz
-- python310Packages.arviz.dist
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.elegy
-- python310Packages.elegy.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pywick
-- python310Packages.pywick.dist
-- python310Packages.timm
-- python310Packages.timm.dist
+### Expected behavior
+The system shut down correctly, no matter if I am running via Wayland or X11.
 
-  40 packages built:
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-- easyocr (python310Packages.easyocr)
-- easyocr.dist (python310Packages.easyocr.dist)
-- khoj
-- khoj.dist
-- larynx-train (python310Packages.larynx-train)
-- larynx-train.dist (python310Packages.larynx-train.dist)
-- python310Packages.boxx
-- python310Packages.boxx.dist
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
-- python310Packages.clip
-- python310Packages.clip.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.ffcv
-- python310Packages.ffcv.dist
-- python310Packages.grad-cam
-- python310Packages.grad-cam.dist
-- python310Packages.pytorch-lightning
-- python310Packages.pytorch-lightning.dist
-- python310Packages.pytorch-metric-learning
-- python310Packages.pytorch-metric-learning.dist
-- python310Packages.pytorch-pfn-extras
-- python310Packages.pytorch-pfn-extras.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.tensorboardx
-- python310Packages.tensorboardx.dist
-- python310Packages.torch-tb-profiler
-- python310Packages.torch-tb-profiler.dist
-- python310Packages.torchinfo
-- python310Packages.torchinfo.dist
-- python310Packages.torchvision
-- python310Packages.torchvision.dist
-- python310Packages.trainer
-- python310Packages.trainer.dist
-- python310Packages.zcs
-- python310Packages.zcs.dist
-- tts
-- tts.dist
+### Additional context
+I'm running on relatively new hardware with a Ryzen 9 7900X as the primary GPU and an RX 7900 XTX via DRI_PRIME offloading on the modesetting drivers. Relevant parts:
+
+```nix
+  boot = {
+    kernelPackages = pkgs.linuxKernel.packages.linux_6_2;
+    kernelParams = [
+      "amdgpu.sg_display=0"
+      "amd_iommu=on"
+      "iommu=pt"
+    ];
+  };
+
+  services = {
+    xserver.videoDrivers = [ "modesetting" "fbdev" ];
+    #xserver.videoDrivers = [ "amdgpu" ];
+  };
+
+  hardware = {
+    enableRedistributableFirmware = true;
+    opengl = {
+      driSupport = true;
+      driSupport32Bit = true;
+      extraPackages = with pkgs; [
+        amdvlk
+        rocm-opencl-icd
+        rocm-opencl-runtime
+      ];
+      extraPackages32 = with pkgs; [
+        driversi686Linux.amdvlk
+      ];
+    };
+  };
+```
+
+### Notify maintainers
+
+@abbradar @ttuegel 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.12, NixOS, 23.05 (Stoat), 23.05.20230423.e78d25d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228045
