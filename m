@@ -1,32 +1,15 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust-hypervisor-firmware: fix build
-Date: Mon, 24 Apr 2023 22:11:42 +0000
-Message-ID: <228038.patch.78c48eccca3c@nixpkgs.nixlore.dev>
-In-Reply-To: <228038@nixpkgs.nixlore.dev>
-References: <228038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.boot.kernel: warn about requiredKernelConfig limitations
+Date: Mon, 24 Apr 2023 22:12:21 +0000
+Message-ID: <228000.c1520896228@nixpkgs.nixlore.dev>
+In-Reply-To: <228000@nixpkgs.nixlore.dev>
+References: <228000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228038/commits/78c48eccca3cc9340f93f87102e97cddde226cab
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228000#issuecomment-1520896228
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/rust-hypervisor-firmware/default.nix        | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-index 42cc3ab07a88..1d2e702883cd 100644
---- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-+++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-@@ -41,6 +41,9 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
- 
-+  # lld: error: unknown argument '-Wl,--undefined=AUDITABLE_VERSION_INFO'
-+  auditable = false;
-+
-   RUSTC_BOOTSTRAP = 1;
- 
-   nativeBuildInputs = [
+I dreamt at some point of being able to check the kernel config against requiredKernelConfig and requiredKernelConfig being loaded from analyzing the installed derivations but options change names between kernel releases (sometimes) and this is hard to check anyway between programs requiring an option as module etc.  It would still be valuable IMO in the "meta" attribute of derivations.
