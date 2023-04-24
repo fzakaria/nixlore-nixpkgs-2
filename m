@@ -1,48 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [22.11] bzip3: 1.2.1 -> 1.3.0
-Date: Mon, 24 Apr 2023 21:25:18 +0000
-Message-ID: <228026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bzip3: 1.2.1 -> 1.2.2
+Date: Mon, 24 Apr 2023 21:25:19 +0000
+Message-ID: <228026.patch.e51c744432a8@nixpkgs.nixlore.dev>
+In-Reply-To: <228026@nixpkgs.nixlore.dev>
+References: <228026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228026/commits/e51c744432a8390677c0eeb1f064a26cfd2a93e2
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-29421
-https://nvd.nist.gov/vuln/detail/CVE-2023-29420
-https://nvd.nist.gov/vuln/detail/CVE-2023-29419
-https://nvd.nist.gov/vuln/detail/CVE-2023-29418
-https://nvd.nist.gov/vuln/detail/CVE-2023-29417
-https://nvd.nist.gov/vuln/detail/CVE-2023-29416
-https://nvd.nist.gov/vuln/detail/CVE-2023-29415
-
-Almost all changes between 1.2.1 and 1.3.0 are security-related.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/kspalaiologos/bzip3/releases/tag/1.2.2
+(cherry picked from commit ae46fb3cb6b7ea0ba49f58e5d31970d0d49720c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228026
-base-commit: 72ef7239c3a2a25047aae977b2302802b44cbf8c
+ pkgs/tools/compression/bzip3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/bzip3/default.nix b/pkgs/tools/compression/bzip3/default.nix
+index c34414fa706c..55ef5309d57d 100644
+--- a/pkgs/tools/compression/bzip3/default.nix
++++ b/pkgs/tools/compression/bzip3/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bzip3";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   outputs = [ "bin" "dev" "out" ];
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     owner = "kspalaiologos";
+     repo = "bzip3";
+     rev = version;
+-    hash = "sha256-RzlDubT+nczIlUcwnZ5PsO5s3Op7WLRuiMBRBasuEFI=";
++    hash = "sha256-B59Z7+5SFjt/UgppNtdUtzw96y+EVglHoKzq9Il9ud8=";
+   };
+ 
+   postPatch = ''
