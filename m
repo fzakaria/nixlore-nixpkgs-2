@@ -1,37 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] plasma5Packages.kinit: refactor
-Date: Mon, 24 Apr 2023 20:31:56 +0000
-Message-ID: <228016.patch.ae0a6be287d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] libsForQt5.maui-core: restrict platforms
+Date: Mon, 24 Apr 2023 20:31:57 +0000
+Message-ID: <228016.patch.50058841dbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <228016@nixpkgs.nixlore.dev>
 References: <228016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016/commits/ae0a6be287d7550a4940cd32716f1ea937acd141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016/commits/50058841dbdca5eed17cb378857214b0b7f32f64
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kde-frameworks/kinit/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/maui-core/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kinit/default.nix b/pkgs/development/libraries/kde-frameworks/kinit/default.nix
-index 9acd56f324cb..1f2620c5664d 100644
---- a/pkgs/development/libraries/kde-frameworks/kinit/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kinit/default.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, writeScript,
-+  mkDerivation, lib, stdenv, writeScript,
-   extra-cmake-modules, kdoctools,
-   kconfig, kcrash, ki18n, kio, kparts, kservice, kwindowsystem, plasma-framework
- }:
-@@ -21,6 +21,7 @@ mkDerivation {
-   CXXFLAGS = [
-     ''-DNIXPKGS_KF5_KIOCORE=\"${getLib kio}/lib/libKF5KIOCore.so.5\"''
-     ''-DNIXPKGS_KF5_PARTS=\"${getLib kparts}/lib/libKF5Parts.so.5\"''
-+  ] ++ lib.optionals stdenv.isLinux [
-     ''-DNIXPKGS_KF5_PLASMA=\"${getLib plasma-framework}/lib/libKF5Plasma.so.5\"''
-   ];
-   setupHook = writeScript "setup-hook.sh" ''
+diff --git a/pkgs/development/libraries/maui-core/default.nix b/pkgs/development/libraries/maui-core/default.nix
+index 4b9491ed9c32..8d6a81b93ffd 100644
+--- a/pkgs/development/libraries/maui-core/default.nix
++++ b/pkgs/development/libraries/maui-core/default.nix
+@@ -39,6 +39,7 @@ mkDerivation rec {
+     # Missing license information https://github.com/Nitrux/maui-core/issues/1
+     license = licenses.unfree;
+     maintainers = with maintainers; [ onny ];
++    platforms = platforms.linux;
+   };
+ 
+ }
