@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/traefik: add environmentFiles option
-Date: Mon, 24 Apr 2023 12:40:18 +0000
-Message-ID: <219602.c1520082619@nixpkgs.nixlore.dev>
-In-Reply-To: <219602@nixpkgs.nixlore.dev>
-References: <219602@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 19:39:57 +0000
+Message-ID: <219602.rc1175709435@nixpkgs.nixlore.dev>
+In-Reply-To: <219602.patch.d568766fc751@nixpkgs.nixlore.dev>
+References: <219602@nixpkgs.nixlore.dev> <219602.patch.d568766fc751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219602#issuecomment-1520082619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219602#discussion_r1175709435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -48,6 +48,11 @@ let
+>      ''
+>    else
+>      cfg.staticConfigFile;
+> +
+> +  finalStaticConfigFile =
+> +    if cfg.environmentFiles == []
+> +    then staticConfigFile
+> +    else "/var/run/traefik/config.toml";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2125
+```suggestion
+    else "/etc/traefik/config.toml";
+```
+or just /run, nixos is not using /var/run
