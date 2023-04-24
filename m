@@ -1,40 +1,59 @@
-From: "justinkb" <justinkb@users.noreply.github.com>
+From: "Paul Mulders" <justinkb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdm service module: make /run/gdm/.config/monitors.xml configurable
-Date: Mon, 24 Apr 2023 14:14:32 +0000
-Message-ID: <227963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdm service module: make /run/gdm/.config/monitors.xml configurable
+Date: Mon, 24 Apr 2023 14:14:33 +0000
+Message-ID: <227963.patch.bacb85b22b55@nixpkgs.nixlore.dev>
+In-Reply-To: <227963@nixpkgs.nixlore.dev>
+References: <227963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227963/commits/bacb85b22b55532430afadb5f7c2a9c05c95e2dd
 X-GitHub-Login: justinkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With this change, users can for example copy over their $HOME/.config/monitors.xml configuration, for example as created by gnome-control-center's display applet, so that their monitor setup, such as positions and scaling and refresh rates in the gdm screen are the same as when logged in.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227963
-base-commit: 4a5817c44a62c415ce3ec24ff832d12108805012
+ .../services/x11/display-managers/gdm.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index f8f82bda3fa4..ccf754847a32 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -32,6 +32,10 @@ let
+     load-module module-position-event-sounds
+   '';
+ 
++  monitorsXmlFile = if cfg.gdm.monitorsXml != null then
++                    pkgs.writeText "monitors.xml" cfg.gdm.monitorsXml
++                    else null;
++
+   defaultSessionName = config.services.xserver.displayManager.defaultSession;
+ 
+   setSessionScript = pkgs.callPackage ./account-service-util.nix { };
+@@ -109,6 +113,16 @@ in
+         '';
+       };
+ 
++      monitorsXml = mkOption {
++        default = null;
++        type = types.nullOr types.lines;
++        description = lib.mdDoc ''
++          Contents of {file}`.config/monitors.xml` inside {file}`/run/gdm`.
++          This is typically used to specify the same monitor configuration as
++          has been created by a desktop manager display configuration program.
++        '';
++      };
++
+     };
+ 
+   };
+@@ -162,6 +176,8 @@ in
+ 
+     systemd.tmpfiles.rules = [
+       "d /run/gdm/.config 0711 gdm gdm"
++    ] ++ optionals (monitorsXmlFile != null) [
++      "L+ /run/gdm/.config/${monitorsXmlFile.name} - - - - ${monitorsXmlFile}"
+     ] ++ optionals config.hardware.pulseaudio.enable [
+       "d /run/gdm/.config/pulse 0711 gdm gdm"
+       "L+ /run/gdm/.config/pulse/${pulseConfig.name} - - - - ${pulseConfig}"
