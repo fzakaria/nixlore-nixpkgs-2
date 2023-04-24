@@ -1,27 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Sun, 23 Apr 2023 13:57:09 +0000
-Message-ID: <206476.rc1174586302@nixpkgs.nixlore.dev>
-In-Reply-To: <206476.rc1174585835@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev> <206476.rc1174585835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.awk-language-server: init at 0.9.4
+Date: Mon, 24 Apr 2023 06:20:56 +0000
+Message-ID: <206058.c1519453389@nixpkgs.nixlore.dev>
+In-Reply-To: <206058@nixpkgs.nixlore.dev>
+References: <206058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1174586302
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206058#issuecomment-1519453389
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
-> @@ -0,0 +1,370 @@
-> [...]
-> +                    Url::parse(&format!(
-> +                        "https://bitbucket.org/{user}/{project}/get/{commit}.tar.gz"
-> +                    ))
-> +                    .ok()?,
-> +                )
-> +            }
-> +            "gitlab.com" => {
-> +                /* let path = &url.path()[1..];
+@natsukium Thanks for the hint, I gave it a quick try but ran into various Nix packaging issues. I managed to build it locally though using the following sequence of commands:
 
-(this is what the "lmao" on line 270 is referencing)
+```bash
+npm install
+tsc
+node2nix
+nix-build 
+```
+This is good enough for now since I don't need awk very often, but if someone wants to add this to a derivation please share your results :)
