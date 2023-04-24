@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osl: 1.11.17.0 -> 1.12.11.0
-Date: Sun, 23 Apr 2023 22:37:48 +0000
-Message-ID: <225645.merged.1682289468@nixpkgs.nixlore.dev>
-In-Reply-To: <225645@nixpkgs.nixlore.dev>
-References: <225645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bx-py-utils: 76 -> 78
+Date: Mon, 24 Apr 2023 00:38:55 +0000
+Message-ID: <225939.c1519218000@nixpkgs.nixlore.dev>
+In-Reply-To: <225939@nixpkgs.nixlore.dev>
+References: <225939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225939#issuecomment-1519218000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ad436f9a3ee28ecb8f73723b201d0d84b6366b.
+Result of `nixpkgs-review pr 225939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- home-assistant-component-tests.abode
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+
+  4 packages built:
+
+- python310Packages.bx-py-utils
+- python310Packages.bx-py-utils.dist
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
