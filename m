@@ -1,17 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vector
-Date: Mon, 24 Apr 2023 00:00:29 +0000
-Message-ID: <227896.c1519200910@nixpkgs.nixlore.dev>
-In-Reply-To: <227896@nixpkgs.nixlore.dev>
-References: <227896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyqt5: add enableVerbose?false
+Date: Mon, 24 Apr 2023 00:01:37 +0000
+Message-ID: <227898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227896#issuecomment-1519200910
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227898
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a rust compiler issue last week giving them the details.
-My plan for this is to try again to see if the error persists with rust 1.69 (that should land on master in about 2-3 weeks).
-I unfortunately don't have any workaround for this one.
+###### Description of changes
+
+The build logs from PyQT5 are quite verbose; it's nice to trim them down so all you see is the errors.  This commit adds an option which does that.  It also adds "-w" to `NIX_CFLAGS_COMPILE` in non-verbose builds, because newer compilers keep piling on the warnings and Qt5 isn't getting updates.
+
+Gee I wish this package could use more than one core when building.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227898
+base-commit: 3da3074f5cbd215eb509d107c10dec9693b525b1
