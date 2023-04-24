@@ -1,32 +1,40 @@
-From: "Cynthia Fox" <cyntheticfox@gh0st.sh>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: Add `cyntheticfox` key fingerprint
-Date: Mon, 24 Apr 2023 23:27:54 +0000
-Message-ID: <228049.patch.a541b37190bd@nixpkgs.nixlore.dev>
-In-Reply-To: <228049@nixpkgs.nixlore.dev>
-References: <228049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-lock: 8.0.3 -> 9.0.0
+Date: Mon, 24 Apr 2023 23:32:26 +0000
+Message-ID: <228050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228049/commits/a541b37190bdb1a5b4c9bc1bd091cd9448109462
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228050
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Changelog: https://github.com/rustsec/rustsec/blob/cargo-lock/v9.0.0/cargo-lock/CHANGELOG.md
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 66c7f3c95594..11b283925fab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3307,6 +3307,9 @@
-     email = "cyntheticfox@gh0st.sh";
-     github = "cyntheticfox";
-     githubId = 17628961;
-+    keys = [{
-+      fingerprint = "73C1 C5DF 51E7 BB92 85E9  A262 5960 278C E235 F821";
-+    }];
-     matrix = "@houstdav000:gh0st.ems.host";
-     name = "Cynthia Fox";
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228050
+base-commit: de91114b6178d85db143d846228edd1d5c1e19d6
