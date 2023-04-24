@@ -1,15 +1,25 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: set nixpkgs=${pkgs.path} when in pure eval mode
-Date: Mon, 24 Apr 2023 17:46:08 +0000
-Message-ID: <227910.c1520583326@nixpkgs.nixlore.dev>
-In-Reply-To: <227910@nixpkgs.nixlore.dev>
-References: <227910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: 4.8.1 -> 4.8.2
+Date: Mon, 24 Apr 2023 17:51:41 +0000
+Message-ID: <227921.c1520589544@nixpkgs.nixlore.dev>
+In-Reply-To: <227921@nixpkgs.nixlore.dev>
+References: <227921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227910#issuecomment-1520583326
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227921#issuecomment-1520589544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Toggling default options based on `pure-eval` option introduces more impurity. Note that `pure-eval` is an option configurable in `nix.conf`, override-able in command line, and is not tied with flake at all.
+Result of `nixpkgs-review pr 227921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- home-assistant-component-tests.unifiprotect
+- python310Packages.pyunifiprotect
+- python310Packages.pyunifiprotect.dist
+- python311Packages.pyunifiprotect
+- python311Packages.pyunifiprotect.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
