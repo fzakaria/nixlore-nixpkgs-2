@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neomutt: 20220429 -> 20230407
-Date: Mon, 24 Apr 2023 11:37:53 +0000
-Message-ID: <222716.c1519977772@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 11:39:02 +0000
+Message-ID: <222716.c1519980611@nixpkgs.nixlore.dev>
 In-Reply-To: <222716@nixpkgs.nixlore.dev>
 References: <222716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222716#issuecomment-1519977772
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222716#issuecomment-1519980611
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rught, tl;dr still segfaulting for me when opening large maildirs.
+How large is large for you, @Ma27? 🙂
