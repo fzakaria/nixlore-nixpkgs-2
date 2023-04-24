@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: init at 1.7.1
-Date: Sun, 23 Apr 2023 23:36:49 +0000
-Message-ID: <219815.rc1174671613@nixpkgs.nixlore.dev>
-In-Reply-To: <219815.rc1174656981@nixpkgs.nixlore.dev>
-References: <219815@nixpkgs.nixlore.dev> <219815.rc1174656981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add environmentFiles option
+Date: Mon, 24 Apr 2023 12:40:18 +0000
+Message-ID: <219602.c1520082619@nixpkgs.nixlore.dev>
+In-Reply-To: <219602@nixpkgs.nixlore.dev>
+References: <219602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219815#discussion_r1174671613
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219602#issuecomment-1520082619
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mmcv/default.nix b/pkgs/development/python-modules/mmcv/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  buildInputs = [ torch ] ++ lib.optionals cudaSupport [ cuda-redist ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook torchvision lmdb onnx onnxruntime scipy pyturbojpeg tifffile ];
-> +
-> +  propagatedBuildInputs = [
-> +    torch
-> +    opencv4
-> +    yapf
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-yeah true, `Config.dump` still uses it
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2125
