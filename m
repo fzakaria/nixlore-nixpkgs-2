@@ -1,19 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graph-easy: change pname to graph-easy
-Date: Mon, 24 Apr 2023 12:58:59 +0000
-Message-ID: <227938.r1397935743@nixpkgs.nixlore.dev>
-In-Reply-To: <227938@nixpkgs.nixlore.dev>
-References: <227938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: fix build on darwin
+Date: Mon, 24 Apr 2023 12:59:38 +0000
+Message-ID: <227939.rc1175248813@nixpkgs.nixlore.dev>
+In-Reply-To: <227939.rc1175213973@nixpkgs.nixlore.dev>
+References: <227939@nixpkgs.nixlore.dev> <227939.rc1175213973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227938#pullrequestreview-1397935743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939#discussion_r1175248813
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
+> @@ -18,7 +18,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Variable name is different in this makefile
+> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
+> +      --replace "DIST_DIR" "BINDIR"
+> +
+> +    # `mkdir -p $BINDIR` is missing
+> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
+> +      --replace 'mkdir -p ''${OBJ_DIR}' 'mkdir -p ''${OBJ_DIR} ''${BINDIR}'
+> +
 
-Ran `nix run github:viperML/nixpkgs/graph-easy#graph-easy -- --help`
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+I meant to simply run `mkdir` in `preInstall` rather than patching the build.
