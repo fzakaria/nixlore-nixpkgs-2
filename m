@@ -1,32 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] river-tag-overlay: unmark broken on aarch64
-Date: Mon, 24 Apr 2023 20:30:58 +0000
-Message-ID: <228015.patch.f70cb60ec815@nixpkgs.nixlore.dev>
-In-Reply-To: <228015@nixpkgs.nixlore.dev>
-References: <228015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: fix ledger devices support
+Date: Mon, 24 Apr 2023 20:31:13 +0000
+Message-ID: <227894.c1520788036@nixpkgs.nixlore.dev>
+In-Reply-To: <227894@nixpkgs.nixlore.dev>
+References: <227894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228015/commits/f70cb60ec815439c1a62c0db9dd318b5d17c8a18
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227894#issuecomment-1520788036
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package didn't build on aarch64 when it was added, but now it
-does.  In the meantime we bumped the default GCC on aarch64, so
-presumably that fixed it.
----
- pkgs/applications/misc/river-tag-overlay/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> now applied other suggestions as well.
 
-diff --git a/pkgs/applications/misc/river-tag-overlay/default.nix b/pkgs/applications/misc/river-tag-overlay/default.nix
-index 0cec751a199c..902f6e816148 100644
---- a/pkgs/applications/misc/river-tag-overlay/default.nix
-+++ b/pkgs/applications/misc/river-tag-overlay/default.nix
-@@ -35,6 +35,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ edrex ];
-     platforms = platforms.linux;
--    broken = stdenv.isAarch64;
-   };
- }
+Great, thanks! Merged
