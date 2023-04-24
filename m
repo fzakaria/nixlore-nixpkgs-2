@@ -1,42 +1,58 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 4.3.4 -> 4.4.0
-Date: Mon, 24 Apr 2023 20:47:04 +0000
-Message-ID: <228019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 4.3.4 -> 4.4.0
+Date: Mon, 24 Apr 2023 20:47:05 +0000
+Message-ID: <228019.patch.5d391228f62e@nixpkgs.nixlore.dev>
+In-Reply-To: <228019@nixpkgs.nixlore.dev>
+References: <228019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228019/commits/5d391228f62ece322441ac73b15e20185fbd9672
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- version update
-- changelog: https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
-- cc @divanorama for testing
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228019
-base-commit: 9b6a3205fc06aaad642afcf95d7136fff66f6133
+ pkgs/applications/misc/electrum/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index ca8001760a2d..760a34ed3dd9 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -11,7 +11,7 @@
+ }:
+ 
+ let
+-  version = "4.3.4";
++  version = "4.4.0";
+ 
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.0"
+@@ -28,7 +28,7 @@ let
+     owner = "spesmilo";
+     repo = "electrum";
+     rev = version;
+-    sha256 = "sha256-0xYGTCk+Sk7LP+E9r2Y7UJZsfbobLe6Yb+x5ZRCN40Y=";
++    sha256 = "sha256-lXMz0U7zgtCApBCGZcpOHvLcyOeGG0yJE/gr7Gv+yBQ=";
+ 
+     postFetch = ''
+       mv $out ./all
+@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "sha256-+Z4NZK/unFN6mxCuMleHBxAoD+U1PzVk3/ZnZRmOOxo=";
++    sha256 = "sha256-SHV+fCDhfgIh7s8L7eDbKj8bkHSVm7J2PPQ4CQpp6cI=";
+   };
+ 
+   postUnpack = ''
+@@ -84,7 +84,7 @@ python3.pkgs.buildPythonApplication {
+   postPatch = ''
+     # make compatible with protobuf4 by easing dependencies ...
+     substituteInPlace ./contrib/requirements/requirements.txt \
+-      --replace "protobuf>=3.12,<4" "protobuf>=3.12"
++      --replace "protobuf>=3.20,<4" "protobuf>=3.20"
+     # ... and regenerating the paymentrequest_pb2.py file
+     protoc --python_out=. electrum/paymentrequest.proto
+ 
