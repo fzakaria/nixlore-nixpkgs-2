@@ -1,29 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] qelectrotech: mark as broken on darwin
-Date: Mon, 24 Apr 2023 20:31:59 +0000
-Message-ID: <228016.patch.b78be66ad12f@nixpkgs.nixlore.dev>
-In-Reply-To: <228016@nixpkgs.nixlore.dev>
-References: <228016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Mon, 24 Apr 2023 20:35:30 +0000
+Message-ID: <227753.rc1175757729@nixpkgs.nixlore.dev>
+In-Reply-To: <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev> <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016/commits/b78be66ad12f2b7b74497e14b977b2347f1e7e10
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1175757729
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qelectrotech/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +          (nameValuePair "libzstd.1.dylib" zstd)
+> +          (nameValuePair "liblz4.1.dylib" lz4)
+> +        ]);
+> +    in
+> +    ''
+> +      install_name_tool${args} $out/lib/php/extensions/relay.so
+> +    ''
+> +  else
 
-diff --git a/pkgs/applications/misc/qelectrotech/default.nix b/pkgs/applications/misc/qelectrotech/default.nix
-index 038fe11763d6..3b97a69de226 100644
---- a/pkgs/applications/misc/qelectrotech/default.nix
-+++ b/pkgs/applications/misc/qelectrotech/default.nix
-@@ -73,5 +73,6 @@ mkDerivation rec {
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ yvesf ];
-     platforms = qtbase.meta.platforms;
-+    broken = stdenv.isDarwin;
-   };
- }
+Won’t `fixDarwinDylibNames` be enough?
