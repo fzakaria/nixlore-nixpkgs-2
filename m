@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux (powerpc)
-Date: Mon, 24 Apr 2023 20:41:58 +0000
-Message-ID: <224694.c1520799089@nixpkgs.nixlore.dev>
-In-Reply-To: <224694@nixpkgs.nixlore.dev>
-References: <224694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: improve reproducibility
+Date: Mon, 24 Apr 2023 21:49:48 +0000
+Message-ID: <224855.c1520875893@nixpkgs.nixlore.dev>
+In-Reply-To: <224855@nixpkgs.nixlore.dev>
+References: <224855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224694#issuecomment-1520799089
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224855#issuecomment-1520875893
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/228018
+Closing in favour of #227873
