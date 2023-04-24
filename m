@@ -1,27 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
-Date: Sat, 22 Apr 2023 21:48:51 +0000
-Message-ID: <216230.rc1174468628@nixpkgs.nixlore.dev>
-In-Reply-To: <216230.rc1174465484@nixpkgs.nixlore.dev>
-References: <216230@nixpkgs.nixlore.dev> <216230.rc1174465484@nixpkgs.nixlore.dev>
+Subject: Re: Mesa: failed to load iris driver due to glibc
+Date: Mon, 24 Apr 2023 18:04:41 +0000
+Message-ID: <216361.c1520606781@nixpkgs.nixlore.dev>
+In-Reply-To: <216361@nixpkgs.nixlore.dev>
+References: <216361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#discussion_r1174468628
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1520606781
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +in
-> +{
-> +  options = {
-> +    services.consul-template.instances = commonOptions { pkgName = "consul-template"; };
-> +    services.vault-agent.instances = commonOptions { pkgName = "vault"; flavour = "vault-agent"; };
-> +  };
-> +
-> +  config = mkMerge (map
+Hit the same issue running mpv on laptop, `steam-run mpv` works fine, but what's the proper fix for this?
+```
+libEGL warning: MESA-LOADER: failed to open iris: /nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5k9x8dnwiq0h5czikpax6rbal547k24z-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
 
-this is going to be legal because the map is over a constant list and not dependent on `config` itself. the map results themselves have a `mkIf` at their top level that does not introduce a dependency either.
+libEGL warning: MESA-LOADER: failed to open swrast: /nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5k9x8dnwiq0h5czikpax6rbal547k24z-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+
+libEGL warning: MESA-LOADER: failed to open iris: /nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5k9x8dnwiq0h5czikpax6rbal547k24z-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast: /nix/store/8bmp6r3a0xfha3wj36phlc47clh9w81l-glibc-2.35-224/lib/libc.so.6: version `GLIBC_2.36' not found (required by /nix/store/5k9x8dnwiq0h5czikpax6rbal547k24z-llvm-15.0.7-lib/lib/libLLVM-15.so) (search paths /run/opengl-driver/lib/dri, suffix _dri)
+
+```
