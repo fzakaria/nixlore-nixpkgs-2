@@ -1,15 +1,23 @@
-From: "soloturn" <soloturn@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
-Date: Sat, 22 Apr 2023 05:58:25 +0000
-Message-ID: <199563.c1518524626@nixpkgs.nixlore.dev>
-In-Reply-To: <199563@nixpkgs.nixlore.dev>
-References: <199563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
+Date: Mon, 24 Apr 2023 20:42:50 +0000
+Message-ID: <200020.c1520799998@nixpkgs.nixlore.dev>
+In-Reply-To: <200020@nixpkgs.nixlore.dev>
+References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1518524626
-X-GitHub-Login: soloturn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1520799998
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wsx-udscbt would you mind putting nix files in nix repositories, instead of upstream? there are one million linux flavours, and putting the files in upstream repositories is a maintenance nightmare. one example: cosmic epoch does not require meson any more. the nix files still refer to meson as nobody knows how to deal with nix files, and you as well have no time to maintain them.
+Finally took time to fix those conflict. Here are the test I did (and that I’ll likely do again on next update):
+
+displaying portrait list of a monster
+displaying the animated sprite of a monster (check wan and skytemple-rust)
+test fetching extra sprite data from the server (the loup icon in sprite, test graphql and network)
+displaying the graphical stat (test HTML rendering)
+testing decoding and saving a script (test ExplorerScript)
+testing starting the debugger (test py-desmume)
+apply ASM patch (test armips)
