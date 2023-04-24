@@ -1,53 +1,39 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix: 1.4.2 -> 1.3.3
-Date: Mon, 24 Apr 2023 16:24:15 +0000
-Message-ID: <227976.patch.2b9ec87c4e43@nixpkgs.nixlore.dev>
-In-Reply-To: <227976@nixpkgs.nixlore.dev>
-References: <227976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmodeler: 1.0.2 -> 1.0.3
+Date: Mon, 24 Apr 2023 16:25:25 +0000
+Message-ID: <227977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227976/commits/2b9ec87c4e4380a420923a2610289bc9444ee132
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227977
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverts back to 1.3.3 until a regression has been addressed.
----
- pkgs/development/haskell-modules/configuration-nix.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                        | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+###### Description of changes
+pgmodeler v1.0.3 [was released today](https://github.com/pgmodeler/pgmodeler/releases/tag/v1.0.3)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index bf5fe55584ce..7ef090770635 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -988,11 +988,13 @@ self: super: builtins.intersectAttrs super {
-     hnix-store-core = super.hnix-store-core_0_6_1_0;
-   });
- 
--  cachix_1_3_3 = super.cachix_1_3_3.override {
-+  cachix_1_3_3 = overrideCabal (drv: {
-+    hydraPlatforms = pkgs.lib.platforms.all;
-+  }) (super.cachix_1_3_3.override {
-     nix = self.hercules-ci-cnix-store.nixPackage;
-     fsnotify = dontCheck super.fsnotify_0_4_1_0;
-     hnix-store-core = super.hnix-store-core_0_6_1_0;
--  };
-+  });
- 
-   hercules-ci-agent = super.hercules-ci-agent.override { nix = self.hercules-ci-cnix-store.passthru.nixPackage; };
-   hercules-ci-cnix-expr = addTestToolDepend pkgs.git (super.hercules-ci-cnix-expr.override { nix = self.hercules-ci-cnix-store.passthru.nixPackage; });
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 186ed846f2dc..14d76fb0f30d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19542,7 +19542,7 @@ with pkgs;
-   c-blosc = callPackage ../development/libraries/c-blosc { };
- 
-   # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
--  cachix = haskell.lib.justStaticExecutables haskellPackages.cachix;
-+  cachix = haskell.lib.justStaticExecutables haskellPackages.cachix_1_3_3;
- 
-   calcium = callPackage ../development/libraries/calcium { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227977
+base-commit: 8dd0f0a459b206fc4209570f6b7ce44ae66f264e
