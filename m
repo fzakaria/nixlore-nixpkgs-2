@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildLuaPackage: enable __structuredAttrs rocks
-Date: Mon, 24 Apr 2023 15:37:37 +0000
-Message-ID: <224553.c1520406180@nixpkgs.nixlore.dev>
-In-Reply-To: <224553@nixpkgs.nixlore.dev>
-References: <224553@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 15:44:07 +0000
+Message-ID: <224553.rc1175479193@nixpkgs.nixlore.dev>
+In-Reply-To: <224553.rc1175464593@nixpkgs.nixlore.dev>
+References: <224553@nixpkgs.nixlore.dev> <224553.rc1175464593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224553#issuecomment-1520406180
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224553#discussion_r1175479193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes but it can still be used, just differently until I fix the call (and it is not used within nixpkgs)
+> diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+> @@ -205,16 +201,14 @@ let
+>  
+>    passthru = {
+>      inherit lua; # The lua interpreter
+> -    inherit externalDeps;
+> -    inherit luarocks_content;
+> -  } // passthru;
+> +  };
+
+also env is important to preserve too
