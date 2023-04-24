@@ -1,33 +1,32 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-auditable-cargo-wrapper: Use writeScriptBin with runtimeShell instead of writeShellScriptBin
-Date: Mon, 24 Apr 2023 22:11:41 +0000
-Message-ID: <228038.patch.6125152d7c33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rust-hypervisor-firmware: fix build
+Date: Mon, 24 Apr 2023 22:11:42 +0000
+Message-ID: <228038.patch.78c48eccca3c@nixpkgs.nixlore.dev>
 In-Reply-To: <228038@nixpkgs.nixlore.dev>
 References: <228038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228038/commits/6125152d7c3363a23807b70ec221985c14daeaa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228038/commits/78c48eccca3cc9340f93f87102e97cddde226cab
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to fix cross-compiling.
 ---
- .../compilers/rust/cargo-auditable-cargo-wrapper.nix         | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../virtualization/rust-hypervisor-firmware/default.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-index b50097d5e66b..8933b54d177e 100644
---- a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-@@ -1,6 +1,7 @@
--{ lib, writeShellScriptBin, cargo, cargo-auditable }:
-+{ lib, buildPackages, writeScriptBin, cargo, cargo-auditable }:
+diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+index 42cc3ab07a88..1d2e702883cd 100644
+--- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
++++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+@@ -41,6 +41,9 @@ rustPlatform.buildRustPackage rec {
  
--(writeShellScriptBin "cargo" ''
-+(writeScriptBin "cargo" ''
-+  #!${buildPackages.runtimeShell} -e
-   export PATH="${lib.makeBinPath [ cargo cargo-auditable ]}:$PATH"
-   CARGO_AUDITABLE_IGNORE_UNSUPPORTED=1 exec cargo auditable "$@"
- '') // {
+   cargoSha256 = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
+ 
++  # lld: error: unknown argument '-Wl,--undefined=AUDITABLE_VERSION_INFO'
++  auditable = false;
++
+   RUSTC_BOOTSTRAP = 1;
+ 
+   nativeBuildInputs = [
