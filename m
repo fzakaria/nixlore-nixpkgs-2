@@ -1,27 +1,21 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bootspec: adopt the merged RFC-0125
-Date: Mon, 24 Apr 2023 13:22:34 +0000
-Message-ID: <224489.rc1175277506@nixpkgs.nixlore.dev>
-In-Reply-To: <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
-References: <224489@nixpkgs.nixlore.dev> <224489.patch.29533cdf4939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildLuaPackage: enable __structuredAttrs rocks
+Date: Mon, 24 Apr 2023 13:51:15 +0000
+Message-ID: <224553.c1520200216@nixpkgs.nixlore.dev>
+In-Reply-To: <224553@nixpkgs.nixlore.dev>
+References: <224553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224489#discussion_r1175277506
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224553#issuecomment-1520200216
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-> @@ -79,9 +75,16 @@ let
-> [...]
-> +    enableValidation = lib.mkEnableOption (lib.mdDoc ''the validation of bootspec documents for each build.
-> +      This will introduce Go in the build-time closure as we are relying on [Cuelang](https://cuelang.org/) for schema validation.
-> +      Enable this option if you want to ascertain that your documents are correct.
-> +      ''
-> +    );
->  
->      extensions = lib.mkOption {
-> +      # FIXME(RaitoBezarius): this is not enough to validate: extensions."osRelease" = drv; those are picked up by cue validation.
+This seems to have broken a lot in `buildLuarocksPackage`?
 
-Is this something that can reasonably be fixed...? Maybe it should just be a `NOTE` or something.
+1. if a `meta` attr isn't passed, it now fails evaluation with `error: attribute 'meta' missing`
+2. `passthru` from attrs [is now ignored/overwritten if passed](https://github.com/NixOS/nixpkgs/commit/30a70671f49dbb61abb66a5755398919f81d2d25#diff-55d16b1622e6d8b5d3b387b6553d5141e2639048f6754c1bc6b9fa2f032736f6L210).
+3. basically any attrs assigned in the builder now overwrite any passed via `attrs` inputs (including [buildInputs](https://github.com/NixOS/nixpkgs/commit/30a70671f49dbb61abb66a5755398919f81d2d25#diff-55d16b1622e6d8b5d3b387b6553d5141e2639048f6754c1bc6b9fa2f032736f6L119))
+
+I [started trying to fix/revert some of this](https://github.com/NixOS/nixpkgs/compare/master...arcnmx:buildLuaPackage-meta) but I kept discovering more problems and gave up. I think this needs more attention before merging?
