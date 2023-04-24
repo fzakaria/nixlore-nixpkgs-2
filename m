@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: tweak update script; winePackages.stable: 8.0 -> 8.0.1, winePackages.{unstable,staging}: 8.5 -> 8.7
-Date: Mon, 24 Apr 2023 21:00:19 +0000
-Message-ID: <227785.c1520818701@nixpkgs.nixlore.dev>
-In-Reply-To: <227785@nixpkgs.nixlore.dev>
-References: <227785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] plasma5Packages: restrict platforms
+Date: Mon, 24 Apr 2023 21:01:31 +0000
+Message-ID: <228016.c1520820194@nixpkgs.nixlore.dev>
+In-Reply-To: <228016@nixpkgs.nixlore.dev>
+References: <228016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227785#issuecomment-1520818701
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016#issuecomment-1520820194
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stripped the unstable/staging updates for now; chances are the problem resolves itself (in 8.7) at the end of the week and a separate PR can be made then. The update script should correctly update gecko then as well.
+Thanks! I'm marking the platforms according to https://api.kde.org/frameworks/. I'm now only marking BluezQt, ModemManagerQt and NetworkManagerQt as Linux-only, and the other frameworks in this PR Linux+FreeBSD-only.
