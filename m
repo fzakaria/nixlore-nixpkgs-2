@@ -1,22 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/stdenv/meta.chapter.md: explain difference between broken and badPlatforms
-Date: Mon, 24 Apr 2023 06:27:39 +0000
-Message-ID: <225272.c1519459096@nixpkgs.nixlore.dev>
-In-Reply-To: <225272@nixpkgs.nixlore.dev>
-References: <225272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ungoogled-chromium,chromium+llvm: use versionhistory.googleapis.com over omahaproxy.appspot.com, fix various update script issues
+Date: Mon, 24 Apr 2023 06:29:04 +0000
+Message-ID: <225281.rc1174838098@nixpkgs.nixlore.dev>
+In-Reply-To: <225281.rc1172974193@nixpkgs.nixlore.dev>
+References: <225281@nixpkgs.nixlore.dev> <225281.rc1172974193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225272#issuecomment-1519459096
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225281#discussion_r1174838098
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  a more helpful comment would have been "please remember to squash before merging".
+> diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
+> @@ -90,28 +90,32 @@ def get_channel_dependencies(version):
+> [...]
+>  
+>  
+> -def get_latest_ungoogled_chromium_tag():
+> -    """Returns the latest ungoogled-chromium tag using the GitHub API."""
+> -    api_tag_url = 'https://api.github.com/repos/Eloston/ungoogled-chromium/tags?per_page=1'
+> +def get_latest_ungoogled_chromium_tag(linux_stable_versions):
+> +    """Returns the latest ungoogled-chromium tag for linux using the GitHub API."""
+> +    api_tag_url = 'https://api.github.com/repos/ungoogled-software/ungoogled-chromium/tags'
 
-It is easier for everyone if the PR is rebased and kept in a mergable state as people forget to squash.
-
-Also sometimes squash should be avoided anyway:
-
-> https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#writing-good-commit-messages
-> Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit. This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with git push --force-with-lease.
+So you want an optional flag that passes a github api token to the program?
