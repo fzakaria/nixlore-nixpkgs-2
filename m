@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nmh: init at 1.7.1
-Date: Mon, 24 Apr 2023 04:17:10 +0000
-Message-ID: <208848.c1519362804@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 05:10:10 +0000
+Message-ID: <208848.c1519392927@nixpkgs.nixlore.dev>
 In-Reply-To: <208848@nixpkgs.nixlore.dev>
 References: <208848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208848#issuecomment-1519362804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208848#issuecomment-1519392927
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
