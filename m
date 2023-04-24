@@ -1,33 +1,31 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: System can not shut down with Plasma on Wayland
-Date: Mon, 24 Apr 2023 22:47:43 +0000
-Message-ID: <228045@nixpkgs.nixlore.dev>
+Subject: Suspended system wakes up immediately
+Date: Mon, 24 Apr 2023 22:52:53 +0000
+Message-ID: <228046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228046
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-My system cannot shutdown when running Plasma via a Wayland session. When shutting down or rebooting, it will instead infinitely wait for "A stop job is running for X11 Server" with no time limit. This does not occur when running plasma in an X11 session
+When suspending the my system, it wakes up immediately after only a few seconds.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Start a Plasma session via Wayland
-2. `sudo reboot` or shut down via graphical menu
-3. Infinite hang of display-manager.service on shutdown
+1. `systemctl suspend` or via graphical interface in Plasma
+2. Immediate wake up from suspend
 
 ### Expected behavior
-The system shut down correctly, no matter if I am running via Wayland or X11.
+Suspend to RAM should work without unexpected wakeup.
 
 ### Screenshots
 If applicable, add screenshots to help explain your problem.
 
 ### Additional context
 I'm running on relatively new hardware with a Ryzen 9 7900X as the primary GPU and an RX 7900 XTX via DRI_PRIME offloading on the modesetting drivers. Relevant parts:
-
 ```nix
   boot = {
     kernelPackages = pkgs.linuxKernel.packages.linux_6_2;
@@ -59,14 +57,12 @@ I'm running on relatively new hardware with a Ryzen 9 7900X as the primary GPU a
     };
   };
 ```
+This may be related to https://wiki.archlinux.org/title/Power_management/Suspend_and_hibernate#Instantaneous_wakeups_from_suspend (Kernel 6.2 and a new Ryzen 9 7900X) but the workaround from the Arch wiki does not apply on my system (there is no i2c device with `wakeup`).
 
 ### Notify maintainers
 
-@abbradar @ttuegel 
-
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
@@ -78,4 +74,4 @@ Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/228045
+GitHub: https://github.com/NixOS/nixpkgs/issues/228046
