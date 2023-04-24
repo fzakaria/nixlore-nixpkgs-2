@@ -1,30 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] libsForQt5.maui-core: restrict platforms
-Date: Mon, 24 Apr 2023 20:31:57 +0000
-Message-ID: <228016.patch.50058841dbdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] drawpile: mark as broken on darwin
+Date: Mon, 24 Apr 2023 20:31:58 +0000
+Message-ID: <228016.patch.9f74a9f9ccd9@nixpkgs.nixlore.dev>
 In-Reply-To: <228016@nixpkgs.nixlore.dev>
 References: <228016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016/commits/50058841dbdca5eed17cb378857214b0b7f32f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016/commits/9f74a9f9ccd9ed327eba0dd4568187662c9df718
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/maui-core/default.nix | 1 +
+ pkgs/applications/graphics/drawpile/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/maui-core/default.nix b/pkgs/development/libraries/maui-core/default.nix
-index 4b9491ed9c32..8d6a81b93ffd 100644
---- a/pkgs/development/libraries/maui-core/default.nix
-+++ b/pkgs/development/libraries/maui-core/default.nix
-@@ -39,6 +39,7 @@ mkDerivation rec {
-     # Missing license information https://github.com/Nitrux/maui-core/issues/1
-     license = licenses.unfree;
-     maintainers = with maintainers; [ onny ];
-+    platforms = platforms.linux;
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+index 76409860ffa9..ea07e2314217 100644
+--- a/pkgs/applications/graphics/drawpile/default.nix
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -103,6 +103,7 @@ in mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
    };
- 
  }
+ 
