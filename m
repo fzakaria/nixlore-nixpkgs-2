@@ -1,17 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
-Date: Mon, 24 Apr 2023 10:46:38 +0000
-Message-ID: <226181.c1519890637@nixpkgs.nixlore.dev>
-In-Reply-To: <226181@nixpkgs.nixlore.dev>
-References: <226181@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 10:46:57 +0000
+Message-ID: <226181.rc1175110336@nixpkgs.nixlore.dev>
+In-Reply-To: <226181.rc1175089001@nixpkgs.nixlore.dev>
+References: <226181@nixpkgs.nixlore.dev> <226181.rc1175089001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#issuecomment-1519890637
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#discussion_r1175110336
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does the "needs_merge" work, is it automated process? It should take me 5 minutes to fix these issues.
+> diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+> @@ -1,16 +1,32 @@
+> [...]
+> +  libregraph = callPackage ./libre-graph-api-cpp-qt-client.nix { };
+> +
+> +  src = (fetchFromGitHub {
+> +    owner = "owncloud";
+> +    repo = "client";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-39tpvzlTy3KRxg8DzCQW2VnsaLqJ+dNQRur2TqRZytE=";
+> +  });
 
-I actually don't know, but it's definitely not (fully) automated. I think it's just an easy way for others to find PRs that have already been reviewed.
+done
