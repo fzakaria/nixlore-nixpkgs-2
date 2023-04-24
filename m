@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.mauiPackages: 2.2.1 -> 2.2.2
-Date: Sun, 23 Apr 2023 23:08:24 +0000
-Message-ID: <219099.merged.1682291304@nixpkgs.nixlore.dev>
-In-Reply-To: <219099@nixpkgs.nixlore.dev>
-References: <219099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy-ui: unpin nodejs-14_x
+Date: Mon, 24 Apr 2023 02:25:33 +0000
+Message-ID: <219484.closed.1682303133@nixpkgs.nixlore.dev>
+In-Reply-To: <219484@nixpkgs.nixlore.dev>
+References: <219484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219099
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219484
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2d51541a37678ad4e870f75326b6e68daf3b3c7.
+Closed without merging.
