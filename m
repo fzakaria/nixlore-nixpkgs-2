@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] looseversion: init at 1.0.3
-Date: Mon, 24 Apr 2023 16:55:52 +0000
-Message-ID: <214807.merged.1682355352@nixpkgs.nixlore.dev>
-In-Reply-To: <214807@nixpkgs.nixlore.dev>
-References: <214807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkYarnPackage: fix uncopied resolutions field
+Date: Mon, 24 Apr 2023 21:53:54 +0000
+Message-ID: <214952.c1520879468@nixpkgs.nixlore.dev>
+In-Reply-To: <214952@nixpkgs.nixlore.dev>
+References: <214952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214807
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1520879468
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7509871fea118c38e7342551254015f42868b544.
+@SuperSandro2000, any objection to me going ahead and merging this? It looks good to me now and nixpkgs-review still looks good
