@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/smokeping: fix smokeping symbolic links
-Date: Mon, 24 Apr 2023 13:58:43 +0000
-Message-ID: <227203.rc1175328565@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 13:59:16 +0000
+Message-ID: <227203.rc1175329390@nixpkgs.nixlore.dev>
 In-Reply-To: <227203.rc1175327606@nixpkgs.nixlore.dev>
 References: <227203@nixpkgs.nixlore.dev> <227203.rc1175327606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227203#discussion_r1175328565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227203#discussion_r1175329390
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > -        ln -sf ${cgiHome} ${smokepingHome}/smokeping.fcgi
 > +        rm -f ${smokepingHome}/css && ln -sf ${cfg.package}/htdocs/css ${smokepingHome}/css
 
-Ah, I see in the description, I'm uncertain this is the right fix though.
+Ideally, `ln -sf` should be able to recreate the symlinks, the origin of the read-only filesystem seems to be somewhere else and I'm not sure why `rm` works.
+Maybe it's a permission at creation time issue?
