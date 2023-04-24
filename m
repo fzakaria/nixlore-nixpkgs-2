@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipmon: init at unstable-2022-08-28
-Date: Mon, 24 Apr 2023 09:25:13 +0000
-Message-ID: <226444.closed.1682328313@nixpkgs.nixlore.dev>
-In-Reply-To: <226444@nixpkgs.nixlore.dev>
-References: <226444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owncloud-client: 2.11.0.8354 -> 3.2.1
+Date: Mon, 24 Apr 2023 10:08:18 +0000
+Message-ID: <226181.c1519836041@nixpkgs.nixlore.dev>
+In-Reply-To: <226181@nixpkgs.nixlore.dev>
+References: <226181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226444
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226181#issuecomment-1519836041
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Regarding the update check, I found this:
+https://github.com/owncloud/client/issues/10537#issuecomment-1447965096
