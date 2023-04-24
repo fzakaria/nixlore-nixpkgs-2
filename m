@@ -1,33 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Mon, 24 Apr 2023 14:52:08 +0000
-Message-ID: <227914.rc1175407125@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.rc1174987092@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.rc1174987092@nixpkgs.nixlore.dev>
+Subject: Nix cannot build aarch64-darwin Haskell binaries that don't require a nix store
+Date: Mon, 24 Apr 2023 14:54:19 +0000
+Message-ID: <227966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1175407125
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227966
+X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix b/pkgs/os-specific/linux/trusting-trust/tinycc/default.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +, mkKaemDerivation
-> +, fetchurl
-> +, callPackage
-> +, mes
-> +}:
-> +let
-> +  version = "unstable-2023-04-20";
-> +  src = builtins.fetchTarball {
+### Describe the bug
 
-> Isn't fetchTarball specifically forbidden because it allows no hash
+When you download the ghc compiler with something like ghcup and compile a binary from aarch64-darwin, it produces a binary that links to normal apple system libraries.
 
-We can make sure we're using it with a hash, in this special case, if there's no other option.
+Replicating this common use case doesn't seem possible on Nix due to the lack of truly static libraries on darwin.
 
-> and because of `This function is not available if restricted evaluation mode is enabled.`
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-That one might be problematic.  It might be worth asking the Nix devs what the best way to do this would be.  Otherwise, maybe we can fetch a NAR with `<nix/fetchurl.nix>`.
+```
+$ nix build nixpkgs#pkgsStatic.shellcheck --print-out-paths
+$ otool -L /path/to/that/shellcheck
+... dynamic links into nix store aarch64-darwin users without nix won't have ...
+```
+
+### Expected behavior
+
+For `pkgsStatic.shellcheck` or Haskell programs using `pkgsStatic.haskell.packages.ghcx` to run on aarch64-darwin because they produce binaries that don't link into the nix store.
+
+### Notify maintainers
+
+@cdepillabout @angerman @sternenseemann 
+
+### Metadata
+Apple m1 that is aarch64-darwin
+
+TODO get actual nix-info output:
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/227966
