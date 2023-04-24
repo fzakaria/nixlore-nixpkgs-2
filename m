@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.docformatter: 1.6.2 -> 1.6.3
-Date: Mon, 24 Apr 2023 18:35:18 +0000
-Message-ID: <227995.patch.1551a82b814c@nixpkgs.nixlore.dev>
-In-Reply-To: <227995@nixpkgs.nixlore.dev>
-References: <227995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Mon, 24 Apr 2023 18:39:42 +0000
+Message-ID: <227753.rc1175656846@nixpkgs.nixlore.dev>
+In-Reply-To: <227753.rc1175627818@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev> <227753.rc1175627818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227995/commits/1551a82b814c3ac764b4b47855d039162f884455
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1175656846
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/docformatter/compare/refs/tags/v1.6.2...v1.6.3
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +      };
+> +    };
+> +    "x86_64-darwin" = {
+> +      platform = "darwin-x86-64";
+> +      hashes = {
+> +        "8.0" = "0bqgb8wlfjpx9pdh2arx7dhlrx6mfnyid0kf8jyv48afqcgbjqny";
+> +        "8.1" = "0mj663ghwq0zkiqbjgb4g08jcijjz24c055rns36b5kgaf4sjvfd";
+> +        "8.2" = "1i1bk3yiw3dk8p3yf11g7g90bfyb7r31f58c7bhn6vqkdw6r4prm";
 
-Changelog: https://github.com/PyCQA/docformatter/blob/refs/tags/v1.6.3/CHANGELOG.md
----
- pkgs/development/python-modules/docformatter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-index 11958148d879..611801078943 100644
---- a/pkgs/development/python-modules/docformatter/default.nix
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "docformatter";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fQm+eMA1p7uCVgQ3Hbm3UY1mhROsThtgkjRRPg3XcsI=";
-+    hash = "sha256-MyrLzEVuNsAZCnRXWDGK7jFAu8woZUSrN6ml1yiadF0=";
-   };
- 
-   patches = [
+Yes, darwin x86_64 of relay does not exist
