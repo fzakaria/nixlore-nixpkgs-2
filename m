@@ -1,22 +1,31 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "tillkruss" <tillkruss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Arianna
-Date: Mon, 24 Apr 2023 16:37:41 +0000
-Message-ID: <227816.rc1175540016@nixpkgs.nixlore.dev>
-In-Reply-To: <227816.rc1174637213@nixpkgs.nixlore.dev>
-References: <227816@nixpkgs.nixlore.dev> <227816.rc1174637213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.relay: init at 0.6.3
+Date: Mon, 24 Apr 2023 16:41:46 +0000
+Message-ID: <227753.rc1175544258@nixpkgs.nixlore.dev>
+In-Reply-To: <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
+References: <227753@nixpkgs.nixlore.dev> <227753.patch.c554c3519745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227816#discussion_r1175540016
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227753#discussion_r1175544258
+X-GitHub-Login: tillkruss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28916,6 +28916,8 @@ with pkgs;
->  
->    argo-rollouts = callPackage ../applications/networking/cluster/argo-rollouts { };
->  
-> +  arianna = libsForQt5.callPackage ../applications/misc/arianna { };
+> diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  else
+> +    "") + ''
+> +    sed -i "s/00000000-0000-0000-0000-000000000000/aced680f-30e9-40cc-a868-390ead14ba0c/" $out/lib/php/extensions/relay.so
+> +    chmod -w $out/lib/php/extensions/relay.so
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Next-generation redis extension for PHP";
 
-Not at the moment. It depends on many kde frameworks packages which haven't been ported to Qt6 yet (baloo, kfilemetadata, kirigami-addons, etc.).
+It's a brand/noun.
+
+```suggestion
+    description = "Next-generation Redis extension for PHP";
+```
