@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] neomutt: 20220429 -> 20230407
-Date: Mon, 24 Apr 2023 11:39:02 +0000
-Message-ID: <222716.c1519980611@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 11:50:01 +0000
+Message-ID: <222716.c1520001359@nixpkgs.nixlore.dev>
 In-Reply-To: <222716@nixpkgs.nixlore.dev>
 References: <222716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222716#issuecomment-1519980611
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222716#issuecomment-1520001359
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How large is large for you, @Ma27? 🙂
+If we know about "very large mailboxes" size, we could probably try to create a test for "large mailboxes".
