@@ -1,63 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmtp: fix cross
-Date: Mon, 24 Apr 2023 20:35:47 +0000
-Message-ID: <228017.patch.1dbfe290ee2a@nixpkgs.nixlore.dev>
-In-Reply-To: <228017@nixpkgs.nixlore.dev>
-References: <228017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 1.13.0 -> 1.14.0
+Date: Mon, 24 Apr 2023 20:40:11 +0000
+Message-ID: <228011.rc1175761582@nixpkgs.nixlore.dev>
+In-Reply-To: <228011.patch.7ab531a186a6@nixpkgs.nixlore.dev>
+References: <228011@nixpkgs.nixlore.dev> <228011.patch.7ab531a186a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228017/commits/1dbfe290ee2a50d8a54e06ab4f664a59b476e864
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228011#discussion_r1175761582
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmtp/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+> @@ -17,19 +17,27 @@
+> [...]
+> +        version = "4.1.8";
+> +        src = oldAttrs.src.override {
+> +          inherit version;
+> +          hash = "sha256-QyU/S0osOhaUzVLTUXhHJxk0yE29Bgyg6CqfkOVp2rM=";
+> +        };
+> +
+> +        doCheck = false;
+> +      });
 
-diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
-index 4ca15f01a6d3..ff6f889ee3e9 100644
---- a/pkgs/development/libraries/libmtp/default.nix
-+++ b/pkgs/development/libraries/libmtp/default.nix
-@@ -2,12 +2,14 @@
- , autoconf
- , automake
- , fetchFromGitHub
-+, fetchpatch
- , gettext
- , lib
- , libiconv
- , libtool
- , libusb1
- , pkg-config
-+, buildPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,6 +23,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-/tyCoEW/rCLfZH2HhA3Nxuij9d/ZJgsfyP4fLlfyNRA=";
-   };
- 
-+  patches = [
-+    # Backport cross fix.
-+    (fetchpatch {
-+      url = "https://github.com/libmtp/libmtp/commit/467fa26e6b14c0884b15cf6d191de97e5513fe05.patch";
-+      sha256 = "2DrRrdcguJ9su4LxtT6YOjer8gUTxIoHVpk+6M9P4cg=";
-+    })
-+  ];
-+
-   outputs = [ "bin" "dev" "out" ];
- 
-   nativeBuildInputs = [
-@@ -41,6 +51,10 @@ stdenv.mkDerivation rec {
- 
-   configurePlatforms = [ "build" "host" ];
- 
-+  makeFlags = lib.optionals (stdenv.isLinux && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    "MTP_HOTPLUG=${buildPackages.libmtp}/bin/mtp-hotplug"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+Any problems with Django 4.2?
