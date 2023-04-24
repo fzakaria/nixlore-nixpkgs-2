@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: input methods do not work
-Date: Wed, 15 Mar 2023 08:44:55 +0000
-Message-ID: <147989.reopened.1678869895@nixpkgs.nixlore.dev>
-In-Reply-To: <147989@nixpkgs.nixlore.dev>
-References: <147989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.dataspell: init at 2022.3.1
+Date: Mon, 24 Apr 2023 08:12:52 +0000
+Message-ID: <148037.c1519597973@nixpkgs.nixlore.dev>
+In-Reply-To: <148037@nixpkgs.nixlore.dev>
+References: <148037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147989
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148037#issuecomment-1519597973
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I can confirm it works in aarch64 Darwin, if that helps :)
