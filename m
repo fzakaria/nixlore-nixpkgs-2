@@ -1,142 +1,137 @@
 From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/35] minimal-bootstrap.nyacc: init at 1.00.2, split from mes
-Date: Mon, 24 Apr 2023 05:08:12 +0000
-Message-ID: <227914.patch.760ab354879a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/35] minimal-bootstrap: remove confusing fetchtarball abstraction
+Date: Mon, 24 Apr 2023 05:08:13 +0000
+Message-ID: <227914.patch.a4caff6ea407@nixpkgs.nixlore.dev>
 In-Reply-To: <227914@nixpkgs.nixlore.dev>
 References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914/commits/760ab354879a78636074e1940f9a18fe18278592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914/commits/a4caff6ea407bf21a8b4e921ad6af736e1f9577e
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  1 +
- .../linux/minimal-bootstrap/mes/default.nix   | 25 ++++++------
- .../linux/minimal-bootstrap/mes/nyacc.nix     | 39 +++++++++++++++++++
- 3 files changed, 51 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
+ .../linux/minimal-bootstrap/default.nix       |  2 +-
+ .../stage0-posix/default.nix                  |  2 +-
+ .../minimal-bootstrap/stage0-posix/utils.nix  | 20 -------------------
+ .../tinycc/bootstrappable.nix                 | 12 ++++++++---
+ .../minimal-bootstrap/tinycc/default.nix      | 12 ++++++++---
+ 5 files changed, 20 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index ff24faeb635d..459321cb0da2 100644
+index 459321cb0da2..4195397700e2 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -14,6 +14,7 @@ lib.makeScope newScope (self: with self; {
- 
-   inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra writeTextFile writeText runCommand fetchtarball;
- 
-+  nyacc = callPackage ./mes/nyacc.nix { };
-   mes = callPackage ./mes { };
- 
-   tinycc-with-mes-libc = callPackage ./tinycc/default.nix { };
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-index d2aabba2736c..f851f77ca0db 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-@@ -8,12 +8,13 @@
- { lib
- , runCommand
- , fetchurl
--, fetchtarball
- , writeText
- , m2libc
- , mescc-tools
-+, nyacc
- }:
- let
-+  pname = "mes";
-   version = "0.24.2";
-   ARCH = "x86";
- 
-@@ -22,20 +23,18 @@ let
-     sha256 = "0vp8v88zszh1imm3dvdfi3m8cywshdj7xcrsq4cgmss69s2y1nkx";
+@@ -12,7 +12,7 @@ lib.makeScope newScope (self: with self; {
+     inherit system;
    };
  
--  nyaccVersion = "1.00.2";
--  nyaccModules = (fetchtarball {
--    url = "mirror://savannah/nyacc/nyacc-${nyaccVersion}.tar.gz";
--    sha256 = "065ksalfllbdrzl12dz9d9dcxrv97wqxblslngsc6kajvnvlyvpk";
--  }) + "/nyacc-${nyaccVersion}";
+-  inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra writeTextFile writeText runCommand fetchtarball;
++  inherit (callPackage ./stage0-posix { }) kaem m2libc mescc-tools mescc-tools-extra writeTextFile writeText runCommand;
+ 
+   nyacc = callPackage ./mes/nyacc.nix { };
+   mes = callPackage ./mes { };
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+index 5f33264e2b22..b8d79bde939b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+@@ -32,5 +32,5 @@ lib.makeScope newScope (self: with self; {
+ 
+   mescc-tools-extra = callPackage ./mescc-tools-extra { };
+ 
+-  inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText runCommand fetchtarball;
++  inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText runCommand;
+ })
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
+index c2b0c753a93a..bf3d34b96b0a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
+@@ -80,24 +80,4 @@ rec {
+       PATH = lib.makeBinPath ((env.nativeBuildInputs or []) ++ [ kaem mescc-tools mescc-tools-extra ]);
+     } // (builtins.removeAttrs env [ "nativeBuildInputs" ]));
+ 
+-  # Fetch and unpack a .tar.gz file. Does not strip top-level directory
+-  fetchtarball =
+-    { url
+-      # Unlike fetchzip, this hash is of the tarball and not the decompressed output
+-    , sha256
+-    , name ? baseNameOf (toString url)
+-    , postFetch ? ""
+-    }:
+-    let
+-      tarball = fetchurl { inherit url sha256; };
+-    in
+-    runCommand name {} ''
+-      cd ''${TMP}
+-      ungz --file ${tarball} --output tmp.tar
+-      mkdir ''${out}
+-      cd ''${out}
+-      untar --file ''${TMP}/tmp.tar
 -
-   config_h = builtins.toFile "config.h" ''
-     #undef SYSTEM_LIBC
-     #define MES_VERSION "${version}"
-   '';
- in
--(runCommand "mes-${version}" {
--  pname = "mes";
--  inherit version;
-+runCommand "${pname}-${version}" {
-+  inherit pname version;
-+
-+  passthru = {
-+    mesPrefix = "/share/mes-${version}";
-+  };
-+
-   meta = with lib; {
-     description = "Scheme interpreter and C compiler for bootstrapping";
-     homepage = "https://www.gnu.org/software/mes";
-@@ -74,7 +73,7 @@ in
-   rm x86_defs.M1
+-      ${postFetch}
+-    '';
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+index c218e7432271..7db7049fcab9 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+@@ -9,7 +9,7 @@
  
-   # Remove environment impurities
--  __GUILE_LOAD_PATH="\"''${MES_PREFIX}/mes/module:''${MES_PREFIX}/module:${nyaccModules}/module\""
-+  __GUILE_LOAD_PATH="\"''${MES_PREFIX}/mes/module:''${MES_PREFIX}/module:${nyacc.guilePath}\""
-   boot0_scm=mes/module/mes/boot-0.scm
-   guile_mes=mes/module/mes/guile.mes
-   replace --file ''${boot0_scm} --output ''${boot0_scm} --match-on "(getenv \"GUILE_LOAD_PATH\")" --replace-with ''${__GUILE_LOAD_PATH}
-@@ -309,6 +308,4 @@ in
- 
-   # Link everything into new mes executable
-   ''${out}/bin/mes-m2 -e main ''${out}/bin/mescc.scm -- --base-address 0x08048000 -L ''${MES_PREFIX}/lib -nostdlib -o ''${out}/bin/mes -L . crt1.o builtins.o cc.o core.o display.o eval-apply.o gc.o globals.o hash.o lib.o math.o mes.o module.o posix.o reader.o stack.o string.o struct.o symbol.o vector.o -lc -lmescc
--'') // {
--  mesPrefix = "/share/mes-${version}";
--}
-+''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
-new file mode 100644
-index 000000000000..7a196fd5ef99
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, runCommand
+ { lib
+ , runCommand
+-, fetchtarball
 +, fetchurl
-+, nyacc
-+}:
-+let
-+  pname = "nyacc";
-+  # NYACC is a tightly coupled dependency of mes. This version is known to work
-+  # with mes 0.24.2.
-+  # https://git.savannah.gnu.org/cgit/mes.git/tree/INSTALL?h=v0.24.2&id=7562330ec746f09b4060d3081e3377fb7083897d#n31
-+  version = "1.00.2";
-+
-+  src = fetchurl {
-+    url = "mirror://savannah/nyacc/nyacc-${version}.tar.gz";
-+    sha256 = "065ksalfllbdrzl12dz9d9dcxrv97wqxblslngsc6kajvnvlyvpk";
+ , mes
+ , buildTinyccN
+ , mes-libc
+@@ -17,10 +17,16 @@
+ let
+   version = "unstable-2023-04-20";
+   rev = "80114c4da6b17fbaabb399cc29f427e368309bc8";
+-  src = (fetchtarball {
++  tarball = fetchurl {
+     url = "https://gitlab.com/janneke/tinycc/-/archive/${rev}/tinycc-${rev}.tar.gz";
+     sha256 = "1a0cw9a62qc76qqn5sjmp3xrbbvsz2dxrw21lrnx9q0s74mwaxbq";
+-  }) + "/tinycc-${rev}";
 +  };
-+in
-+runCommand "${pname}-${version}" {
-+  inherit pname version;
-+
-+  passthru.guilePath = "${nyacc}/share/${pname}-${version}/module";
-+
-+  meta = with lib; {
-+    description = "Modules for generating parsers and lexical analyzers";
-+    longDescription = ''
-+      Not Yet Another Compiler Compiler is a set of guile modules for
-+      generating computer language parsers and lexical analyzers.
-+    '';
-+    homepage = "https://savannah.nongnu.org/projects/nyacc";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ emilytrau ];
-+    platforms = platforms.all;
++  src = (runCommand "tinycc-bootstrappable-${version}-source" {} ''
++    ungz --file ${tarball} --output tinycc.tar
++    mkdir -p ''${out}
++    cd ''${out}
++    untar --file ''${NIX_BUILD_TOP}/tinycc.tar
++  '') + "/tinycc-${rev}";
+ 
+   meta = with lib; {
+     description = "Tiny C Compiler's bootstrappable fork";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
+index 12e876ec4362..2a3bd2a337e5 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
+@@ -6,16 +6,22 @@
+ 
+ { lib
+ , runCommand
+-, fetchtarball
++, fetchurl
+ , callPackage
+ , mes
+ }:
+ let
+   version = "unstable-2023-04-20";
+-  src = (fetchtarball {
++  tarball = fetchurl {
+     url = "https://repo.or.cz/tinycc.git/snapshot/86f3d8e33105435946383aee52487b5ddf918140.tar.gz";
+     sha256 = "11idrvbwfgj1d03crv994mpbbbyg63j1k64lw1gjy7mkiifw2xap";
+-  }) + "/tinycc-86f3d8e";
 +  };
-+} ''
-+  ungz --file ${src} --output nyacc.tar
-+  mkdir -p ''${out}/share
-+  cd ''${out}/share
-+  untar --file ''${NIX_BUILD_TOP}/nyacc.tar
-+''
++  src = (runCommand "tinycc-${version}-source" {} ''
++    ungz --file ${tarball} --output tinycc.tar
++    mkdir -p ''${out}
++    cd ''${out}
++    untar --file ''${NIX_BUILD_TOP}/tinycc.tar
++  '') + "/tinycc-86f3d8e";
+ 
+   meta = with lib; {
+     description = "Small, fast, and embeddable C compiler and interpreter";
