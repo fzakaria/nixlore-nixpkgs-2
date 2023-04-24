@@ -1,26 +1,27 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildLuaPackage: enable __structuredAttrs rocks
-Date: Mon, 24 Apr 2023 16:03:27 +0000
-Message-ID: <224553.rc1175502684@nixpkgs.nixlore.dev>
-In-Reply-To: <224553.patch.30a70671f49d@nixpkgs.nixlore.dev>
-References: <224553@nixpkgs.nixlore.dev> <224553.patch.30a70671f49d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtdatavis3d: init module
+Date: Mon, 24 Apr 2023 16:23:48 +0000
+Message-ID: <224356.rc1175525844@nixpkgs.nixlore.dev>
+In-Reply-To: <224356.rc1174664565@nixpkgs.nixlore.dev>
+References: <224356@nixpkgs.nixlore.dev> <224356.rc1174664565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224553#discussion_r1175502684
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224356#discussion_r1175525844
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
-> @@ -167,7 +167,7 @@ let
->      wrapLuaPrograms
->    '' + attrs.postFixup or "";
->  
-> -  installPhase = attrs.installPhase or ''
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -202,11 +203,11 @@ let
+> [...]
+>        env = callPackage ../qt-env.nix {};
+>        full = env "qt-full-${qtbase.version}" ([
+> -        qt3d qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
+> -        qtimageformats qtlocation qtmultimedia qtquickcontrols qtquickcontrols2
+> -        qtscript qtsensors qtserialport qtsvg qttools qttranslations
+> -        qtvirtualkeyboard qtwebchannel qtwebengine qtwebkit qtwebsockets
+> -        qtwebview qtx11extras qtxmlpatterns qtlottie
+> +        qt3d qtcharts qtconnectivity qtdatavis3d qtdeclarative qtdoc
 
-> I am sorry if this broke your workflow but the fixes are trivial in comparison
-
-I understand it's an impactful/breaking change to the builder in general, the only part I really take issue with here is that no care or attention was given to preserving input attrs.
-
-The lines with `or`/`++`/`//` like this one (and all the others: meta, passthru, buildInputs, installPhase, checkPhase, etc) were removed while they could've just been left as-is - this leaves the function incorrect and less flexible than it was before, for no benefit or change. It's just silly to remove lines unrelated to your changes that serve a purpose :disappointed:
+I can't judge about "full or not", but I undid the reflow to reduce the diff.
