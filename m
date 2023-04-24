@@ -1,15 +1,16 @@
-From: "camoles" <camoles@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv.emulateApp is bringing very old revisions of android images
-Date: Mon, 24 Apr 2023 12:15:03 +0000
-Message-ID: <226133.c1520046354@nixpkgs.nixlore.dev>
-In-Reply-To: <226133@nixpkgs.nixlore.dev>
-References: <226133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arianna: init at 1.0.0
+Date: Mon, 24 Apr 2023 12:25:33 +0000
+Message-ID: <226105.c1520061338@nixpkgs.nixlore.dev>
+In-Reply-To: <226105@nixpkgs.nixlore.dev>
+References: <226105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226133#issuecomment-1520046354
-X-GitHub-Login: camoles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226105#issuecomment-1520061338
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @hadilq! One additional detail, watching the logs when I am using the android emulator, I suspect that the newest, correct version of the image is *also* being fetched, but apparently not being used. To give some more context, the reason I even noticed this bug in the first place was because in api level 26, that old image breaks some of my app automated tests, and the breakage doesn't happen with the image revision downloaded by Android Studio.
+Hmm, the icons & thumbnails are still missing for me.
+It seems that everything else works, though. I can open & read ebooks without problems.
