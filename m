@@ -1,27 +1,17 @@
-From: "rvarago" <rvarago@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ravedude: init at 0.1.5
-Date: Mon, 24 Apr 2023 14:11:23 +0000
-Message-ID: <227627.rc1175347213@nixpkgs.nixlore.dev>
-In-Reply-To: <227627.rc1174653538@nixpkgs.nixlore.dev>
-References: <227627@nixpkgs.nixlore.dev> <227627.rc1174653538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.18.0 -> 1.19.0
+Date: Mon, 24 Apr 2023 15:06:57 +0000
+Message-ID: <227653.c1520356948@nixpkgs.nixlore.dev>
+In-Reply-To: <227653@nixpkgs.nixlore.dev>
+References: <227653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227627#discussion_r1175347213
-X-GitHub-Login: rvarago
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227653#issuecomment-1520356948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/ravedude/default.nix b/pkgs/development/tools/rust/ravedude/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "0.1.5";
-> +
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    sha256 = "wcY9fvfIn1pWMAh5FI/QFl18CV2xjmRGSwwoRfGvujo=";
-> +  };
-> +
-> +  cargoSha256 = "AOIrB0FRagbA2+JEURF41d+th0AbR++U5WKCcZmh4Os=";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-[Ditto](https://github.com/NixOS/nixpkgs/pull/227627#discussion_r1175346621), thanks.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2128
