@@ -1,27 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages.mkDerivation: New `intermediates` output
-Date: Mon, 24 Apr 2023 17:12:09 +0000
-Message-ID: <213817.rc1175575330@nixpkgs.nixlore.dev>
-In-Reply-To: <213817.rc1174786158@nixpkgs.nixlore.dev>
-References: <213817@nixpkgs.nixlore.dev> <213817.rc1174786158@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 17:14:31 +0000
+Message-ID: <213817.c1520545981@nixpkgs.nixlore.dev>
+In-Reply-To: <213817@nixpkgs.nixlore.dev>
+References: <213817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213817#discussion_r1175575330
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213817#issuecomment-1520545981
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/haskell/incremental/default.nix b/pkgs/test/haskell/incremental/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  #
-> +  # GHC will then naturally pick up and reuse these products, making this build
-> +  # complete much more quickly than the previous one.
-> +  turtle-incremental-build = overrideCabal (drv: {
-> +    previousIntermediates = turtle-full-build-with-incremental-output.intermediates;
-> +  }) turtle;
-> +in
-> +  turtle-incremental-build
+I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
 
-Done. Can you check that I added the maintainers correctly?
+Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
