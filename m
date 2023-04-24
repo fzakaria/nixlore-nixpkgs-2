@@ -1,55 +1,93 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] qt5: use depsTargetTargetPropagated for self.qtbase.dev
-Date: Mon, 24 Apr 2023 00:26:26 +0000
-Message-ID: <227902.patch.9fa609c68312@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pyqt/5.x.nix: fix cross
+Date: Mon, 24 Apr 2023 00:26:27 +0000
+Message-ID: <227902.patch.09177d2bdacc@nixpkgs.nixlore.dev>
 In-Reply-To: <227902@nixpkgs.nixlore.dev>
 References: <227902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227902/commits/9fa609c683121b0d98dc574acdea13d9d9a6abf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227902/commits/09177d2bdacc7be1bf26a1316257448759e0cb27
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, two different copies of qtbase to wind up in the
-buildInputs for cross compiled builds, leading to this sort of
-breakage for PyQt:
-
-```
-Error: detected mismatched Qt dependencies:
-     /nix/store/8g7xc01pj6y569qfyf5ccfbs5dr87wwq-qtbase-aarch64-unknown-linux-gnu-5.15.9-dev
-     /nix/store/w19n5gzlx4fv63a3dn5965s661nhakv9-qtbase-5.15.9-dev
-```
+I was able to get PyQt5 to cross compile with this commit.
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 2 +-
- pkgs/development/libraries/qt-5/qtModule.nix     | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyqt/5.x.nix | 37 ++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 753be7aa1ffa..206691f607a3 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -318,7 +318,7 @@ let
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 6bb268d21995..de33f61ef9aa 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -19,6 +19,7 @@
+ , withLocation ? false
+ , withSerialPort ? false
+ , withTools ? false
++, pkgsBuildTarget
+ }:
  
-       qmake = makeSetupHook {
-         name = "qmake-hook";
--        propagatedBuildInputs = [ self.qtbase.dev ];
-+        depsTargetTargetPropagated = [ self.qtbase.dev ];
-         substitutions = {
-           inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index 4e434b11055f..67e2abfd0adb 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -18,7 +18,8 @@ mkDerivation (args // {
-   inherit pname version src;
-   patches = (args.patches or []) ++ (patches.${pname} or []);
- 
--  nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ perl self.qmake ];
-+  nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ perl self.qmake self.qtbase.dev ];
+ buildPythonPackage rec {
+@@ -55,6 +56,37 @@ buildPythonPackage rec {
+     minimum-macos-version = "11.0"
+   '' + ''
+     EOF
++  ''
 +
-   propagatedBuildInputs = args.qtInputs ++ (args.propagatedBuildInputs or []);
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
++  # pyqt-builder tries to compile *and run* these programs.  This
++  # is really sad because the only thing they do is print out a
++  # flag based on whether or not some compile-time symbol was
++  # defined.  This could all be done without having to *execute*
++  # cross-compiled programs!
++  #
++  # Here is the complete list of things checked:
++  #
++  # QT_NO_PRINTDIALOG                                                           => PyQt_PrintDialog
++  # QT_NO_PRINTER                                                               => PyQt_Printer
++  # QT_NO_PRINTPREVIEWDIALOG                                                    => PyQt_PrintPreviewDialog
++  # QT_NO_PRINTPREVIEWWIDGET                                                    => PyQt_PrintPreviewWidget
++  # QT_NO_SSL                                                                   => PyQt_SSL
++  # QT_SHARED || QT_DLL                                                         => shared (otherwise static)
++  # QT_NO_PROCESS                                                               => PyQt_Process
++  # QT_NO_FPU || Q_PROCESSOR_ARM || Q_OS_WINCE                                  => PyQt_qreal_double
++  # sizeof (qreal) != sizeof (double)                                           => PyQt_qreal_double
++  # !Q_COMPILER_CONSTEXPR !Q_COMPILER_UNIFORM_INIT                              => PyQt_CONSTEXPR
++  # QT_NO_ACCESSIBILITY                                                         => PyQt_Accessibility
++  # QT_NO_OPENGL                                                                => PyQt_OpenGL PyQt_Desktop_OpenGL
++  # defined(QT_OPENGL_ES) || defined(QT_OPENGL_ES_2) || defined(QT_OPENGL_ES_3) => PyQt_Desktop_OpenGL
++  # QT_NO_RAWFONT                                                               => PyQt_RawFont
++  # QT_NO_SESSIONMANAGER                                                        => PyQt_SessionManager
++  #
++  + lib.optionalString (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) ''
++    rm config-tests/cfgtest_QtCore.cpp
++    rm config-tests/cfgtest_QtGui.cpp
++    rm config-tests/cfgtest_QtNetwork.cpp
++    rm config-tests/cfgtest_QtPrintSupport.cpp
+   '';
  
+   enableParallelBuilding = true;
+@@ -72,12 +104,13 @@ buildPythonPackage rec {
+ 
+   dontWrapQtApps = true;
+ 
+-  nativeBuildInputs = with libsForQt5; [
++  nativeBuildInputs = (with libsForQt5; [
+     pkg-config
+     qmake
+     setuptools
+     lndir
+     sip
++  ]) ++ (with pkgsBuildTarget.targetPackages.libsForQt5; [
+     qtbase
+     qtsvg
+     qtdeclarative
+@@ -90,7 +123,7 @@ buildPythonPackage rec {
+     ++ lib.optional withLocation qtlocation
+     ++ lib.optional withSerialPort qtserialport
+     ++ lib.optional withTools qttools
+-  ;
++  );
+ 
+   buildInputs = with libsForQt5; [
+     dbus
