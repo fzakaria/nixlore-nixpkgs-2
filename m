@@ -1,94 +1,476 @@
 From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/35] minimal-bootstrap.tinycc: refactor mes-libc into separate file
-Date: Mon, 24 Apr 2023 05:08:04 +0000
-Message-ID: <227914.patch.dc11b48d10e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/35] minimal-bootstrap: add meta attributes
+Date: Mon, 24 Apr 2023 05:08:05 +0000
+Message-ID: <227914.patch.59e11ad4e4c4@nixpkgs.nixlore.dev>
 In-Reply-To: <227914@nixpkgs.nixlore.dev>
 References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914/commits/dc11b48d10e9fc012820359f79e1cf4305874efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914/commits/59e11ad4e4c4f825cf5080dc30d30d7e185cda81
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/tinycc/bootstrappable.nix |  6 +++---
- .../linux/minimal-bootstrap/tinycc/default.nix        | 11 +++++------
- .../linux/minimal-bootstrap/tinycc/mes-libc.kaem      | 10 ++++++++++
- 3 files changed, 18 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes-libc.kaem
+ .../linux/minimal-bootstrap/mes/default.nix   | 15 +++++++--
+ .../stage0-posix/default.nix                  | 21 ++++++++-----
+ .../minimal-bootstrap/stage0-posix/hex0.nix   | 31 ++++++++++---------
+ .../stage0-posix/kaem-minimal.nix             | 28 +++++++++--------
+ .../mescc-tools-extra/default.nix             | 14 +++++++--
+ .../stage0-posix/mescc-tools/default.nix      | 15 ++++++---
+ .../stage0-posix/stage0-posix-x86.nix         | 20 +++++++++---
+ .../minimal-bootstrap/stage0-posix/utils.nix  | 21 ++++++++++++-
+ .../tinycc/bootstrappable.nix                 | 18 ++++++++---
+ .../minimal-bootstrap/tinycc/default.nix      | 19 +++++++++---
+ 10 files changed, 143 insertions(+), 59 deletions(-)
 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+index 02d069b1ece9..d40014b8f70e 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+@@ -5,7 +5,8 @@
+ #
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ 
+-{ runCommand
++{ lib
++, runCommand
+ , fetchurl
+ , fetchtarball
+ , writeText
+@@ -27,7 +28,17 @@ let
+     sha256 = "065ksalfllbdrzl12dz9d9dcxrv97wqxblslngsc6kajvnvlyvpk";
+   }) + "/nyacc-${nyaccVersion}";
+ in
+-(runCommand "mes-${version}" {} ''
++(runCommand "mes-${version}" {
++  pname = "mes";
++  inherit version;
++  meta = with lib; {
++    description = "Scheme interpreter and C compiler for bootstrapping";
++    homepage = "https://www.gnu.org/software/mes";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
++} ''
+   # Unpack source
+   ungz --file ${src} --output mes.tar
+   mkdir ''${out} ''${out}/bin ''${out}/share
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+index 99df9d706191..212e224c8b89 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/default.nix
+@@ -28,12 +28,11 @@ lib.makeScope newScope (self: with self; {
+   inherit (callPackage ./stage0-posix-x86.nix { }) blood-elf-0 hex2 kaem-unwrapped M1 M2;
+ 
+   mkKaemDerivation0 = args@{
+-    name,
+     script,
+     ...
+   }:
+-    derivation ({
+-      inherit system name;
++    derivationWithMeta ({
++      inherit system;
+       builder = kaem-unwrapped;
+       args = [
+         "--verbose"
+@@ -47,24 +46,32 @@ lib.makeScope newScope (self: with self; {
+       BLOOD_FLAG = " ";
+       BASE_ADDRESS = "0x8048000";
+       ENDIAN_FLAG = "--little-endian";
+-    } // (builtins.removeAttrs args [ "name" "script" ]));
++    } // (builtins.removeAttrs args [ "script" ]));
+ 
+   mescc-tools = callPackage ./mescc-tools { };
+ 
+   mescc-tools-extra = callPackage ./mescc-tools-extra { };
+ 
+-  inherit (callPackage ./utils.nix { }) writeTextFile writeText runCommand fetchtarball;
++  inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText runCommand fetchtarball;
+ 
+   # Now that mescc-tools-extra is available we can install kaem at /bin/kaem
+   # to make it findable in environments
+   kaem = mkKaemDerivation0 {
+-    name = "kaem-${version}";
++    pname = "kaem";
+     script = builtins.toFile "kaem-wrapper.kaem" ''
+       mkdir -p ''${out}/bin
+       cp ''${kaem-unwrapped} ''${out}/bin/kaem
+       chmod 555 ''${out}/bin/kaem
+     '';
+     PATH = lib.makeBinPath [ mescc-tools-extra ];
+-    inherit kaem-unwrapped;
++    inherit version kaem-unwrapped;
++
++    meta = with lib; {
++      description = "Minimal build tool for running scripts on systems that lack any shell";
++      homepage = "https://github.com/oriansj/mescc-tools";
++      license = licenses.gpl3Plus;
++      maintainers = with maintainers; [ emilytrau ];
++      platforms = [ "i686-linux" ];
++    };
+   };
+ })
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
+index 37a387e26e89..84d4823a4afd 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
+@@ -1,22 +1,23 @@
+-{ system
++{ lib
++, derivationWithMeta
++, system
+ , src
+ , version
+ }:
+-let
+-  throwSystem = throw "Unsupported system: ${system}";
+-  arch = {
+-    i686-linux = "x86";
+-  }.${system} or throwSystem;
+-
+-  seed = "${src}/bootstrap-seeds/POSIX/${arch}/hex0-seed";
+-  source = "${src}/bootstrap-seeds/POSIX/${arch}/hex0_${arch}.hex0";
+-in
+-derivation {
+-  inherit system;
+-  name = "hex0-${version}";
+-  builder = seed;
++derivationWithMeta {
++  inherit system version;
++  pname = "hex0";
++  builder = "${src}/bootstrap-seeds/POSIX/x86/hex0-seed";
+   args = [
+-    source
++    "${src}/bootstrap-seeds/POSIX/x86/hex0_x86.hex0"
+     (placeholder "out")
+   ];
++
++  meta = with lib; {
++    description = "Minimal assembler for bootstrapping";
++    homepage = "https://github.com/oriansj/stage0-posix";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem-minimal.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem-minimal.nix
+index 0e3fe9f6b819..9561226ea3f3 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem-minimal.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/kaem-minimal.nix
+@@ -1,23 +1,25 @@
+-{ system
++{ lib
++, derivationWithMeta
++, system
+ , src
+ , hex0
+ , version
+ }:
+-let
+-  throwSystem = throw "Unsupported system: ${system}";
+-  arch = {
+-    i686-linux = "x86";
+-  }.${system} or throwSystem;
+-
+-  source = "${src}/bootstrap-seeds/POSIX/${arch}/kaem-minimal.hex0";
+-in
+-derivation {
+-  inherit system;
+-  name = "kaem-minimal-${version}";
++derivationWithMeta {
++  inherit system version;
++  pname = "kaem-minimal";
+   builder = hex0;
+   args = [
+-    source
++    "${src}/bootstrap-seeds/POSIX/x86/kaem-minimal.hex0"
+     (placeholder "out")
+   ];
++
++  meta = with lib; {
++    description = "First stage minimal scriptable build tool for bootstrapping";
++    homepage = "https://github.com/oriansj/stage0-posix";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
+ }
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
+index fdb080a33113..adde0428f238 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-extra/default.nix
+@@ -1,11 +1,19 @@
+-{ mkKaemDerivation0
++{ lib
++, mkKaemDerivation0
+ , src
+ , mescc-tools
+ , version
+ }:
+ mkKaemDerivation0 {
+-  name = "mescc-tools-extra-${version}";
++  inherit version src mescc-tools;
++  pname = "mescc-tools-extra";
+   script = ./build.kaem;
+ 
+-  inherit src mescc-tools;
++  meta = with lib; {
++    description = "Collection of tools written for use in bootstrapping";
++    homepage = "https://github.com/oriansj/mescc-tools-extra";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
+index d2b97bff862f..6ec55941890b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools/default.nix
+@@ -13,7 +13,7 @@ let
+   # We need a few tools from mescc-tools-extra to assemble the output folder
+   buildMesccToolsExtraUtil = name:
+     mkKaemDerivation0 {
+-      name = "mescc-tools-extra-${name}-${version}";
++      pname = "mescc-tools-extra-${name}";
+       script = builtins.toFile "build-${name}.kaem" ''
+         ''${M2} --architecture ''${ARCH} \
+           -f ''${m2libc}/sys/types.h \
+@@ -48,7 +48,7 @@ let
+           --base-address ''${BASE_ADDRESS} \
+           -o ''${out}
+       '';
+-      inherit M1 M2 blood-elf-0 hex2 m2libc src;
++      inherit version M1 M2 blood-elf-0 hex2 m2libc src;
+     };
+   mkdir = buildMesccToolsExtraUtil "mkdir";
+   cp = buildMesccToolsExtraUtil "cp";
+@@ -56,8 +56,15 @@ let
+   replace = buildMesccToolsExtraUtil "replace";
+ in
+ mkKaemDerivation0 {
+-  name = "mescc-tools-${version}";
++  pname = "mescc-tools";
+   script = ./build.kaem;
++  inherit version M1 M2 blood-elf-0 hex2 mkdir cp chmod replace m2libc src;
+ 
+-  inherit M1 M2 blood-elf-0 hex2 mkdir cp chmod replace m2libc src;
++  meta = with lib; {
++    description = "Collection of tools written for use in bootstrapping";
++    homepage = "https://github.com/oriansj/mescc-tools";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
+ }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
+index 917518958f41..ab831cb5ac7e 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/stage0-posix-x86.nix
+@@ -27,7 +27,9 @@
+ # Warning all binaries prior to the use of blood-elf will not be readable by
+ # Objdump, you may need to use ndism or gdb to view the assembly in the binary.
+ 
+-{ system
++{ lib
++, derivationWithMeta
++, system
+ , hex0
+ , m2libc
+ , src
+@@ -36,10 +38,18 @@
+ rec {
+   out = placeholder "out";
+ 
+-  run = pname: builder: args: derivation {
+-    inherit system builder args;
+-    name = "${pname}-${version}";
+-  };
++  run = pname: builder: args:
++    derivationWithMeta {
++      inherit system pname version builder args;
++
++      meta = with lib; {
++        description = "Collection of tools written for use in bootstrapping";
++        homepage = "https://github.com/oriansj/stage0-posix";
++        license = licenses.gpl3Plus;
++        maintainers = with maintainers; [ emilytrau ];
++        platforms = [ "i686-linux" ];
++      };
++    };
+ 
+   ################################
+   # Phase-1 Build hex1 from hex0 #
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
+index b24b8ffdf5c0..e66cd5b5ad46 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/utils.nix
+@@ -1,5 +1,7 @@
+ { lib
++, stdenv
+ , system
++, callPackage
+ , mkKaemDerivation0
+ , fetchurl
+ , kaem
+@@ -7,7 +9,24 @@
+ , mescc-tools-extra
+ }:
+ 
++let
++  checkMeta = callPackage ../../../../stdenv/generic/check-meta.nix {
++    inherit (stdenv) hostPlatform;
++  };
++in
+ rec {
++  derivationWithMeta = attrs:
++    let
++      validity = checkMeta { inherit attrs; };
++      inherit (validity) meta;
++    in
++    lib.extendDerivation
++      validity.handled
++      { inherit meta; }
++      (derivation ({
++        inherit (meta) name;
++      } // (builtins.removeAttrs attrs [ "meta" ])));
++
+   writeTextFile =
+     { name # the name of the derivation
+     , text
+@@ -36,7 +55,7 @@ rec {
+   writeText = name: text: writeTextFile {inherit name text;};
+ 
+   runCommand = name: env: buildCommand:
+-    derivation ({
++    derivationWithMeta ({
+       inherit name system;
+ 
+       builder = "${kaem}/bin/kaem";
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
-index 0b495430913e..6fca288148d2 100644
+index 6fca288148d2..c218e7432271 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
-@@ -12,7 +12,7 @@
- , fetchtarball
- , mes
- , buildTinyccN
--, unified-libc
-+, mes-libc
- }:
- let
-   version = "unstable-2023-04-20";
-@@ -72,8 +72,8 @@ let
-     ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${out}/lib/crti.o lib/linux/x86-mes-gcc/crti.c
+@@ -22,6 +22,14 @@ let
+     sha256 = "1a0cw9a62qc76qqn5sjmp3xrbbvsz2dxrw21lrnx9q0s74mwaxbq";
+   }) + "/tinycc-${rev}";
  
-     # libc+gcc.a
--    ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/unified-libc.o ${unified-libc}
--    ''${out}/bin/tcc -ar cr ''${out}/lib/libc.a ''${TMPDIR}/unified-libc.o
-+    ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/mes-libc.o ${mes-libc}
-+    ''${out}/bin/tcc -ar cr ''${out}/lib/libc.a ''${TMPDIR}/mes-libc.o
++  meta = with lib; {
++    description = "Tiny C Compiler's bootstrappable fork";
++    homepage = "https://gitlab.com/janneke/tinycc";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
++
+   mes-tcc = runCommand "mes-tcc-${version}" {} ''
+     # Create config.h
+     catm config.h
+@@ -89,7 +97,7 @@ let
  
-     # libtcc1.a
-     ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/libtcc1.o lib/libtcc1.c
+   boot0-tcc = buildTinyccN {
+     pname = "boot0-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = mes-tcc;
+     buildOptions = [
+       "-D HAVE_LONG_LONG_STUB=1"
+@@ -102,7 +110,7 @@ let
+ 
+   boot1-tcc = buildTinyccN {
+     pname = "boot1-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot0-tcc;
+     buildOptions = [
+       "-D HAVE_BITFIELD=1"
+@@ -116,7 +124,7 @@ let
+ 
+   boot2-tcc = buildTinyccN {
+     pname = "boot2-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot1-tcc;
+     buildOptions = [
+       "-D HAVE_BITFIELD=1"
+@@ -132,7 +140,7 @@ let
+ 
+   boot3-tcc = buildTinyccN {
+     pname = "boot3-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot2-tcc;
+     buildOptions = [
+       "-D HAVE_BITFIELD=1"
+@@ -148,7 +156,7 @@ let
+ 
+   boot4-tcc = buildTinyccN {
+     pname = "boot4-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot3-tcc;
+     buildOptions = [
+       "-D HAVE_BITFIELD=1"
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
-index 3930e4758434..34af572db155 100644
+index 34af572db155..12e876ec4362 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/default.nix
-@@ -17,9 +17,8 @@ let
+@@ -17,23 +17,34 @@ let
      sha256 = "11idrvbwfgj1d03crv994mpbbbyg63j1k64lw1gjy7mkiifw2xap";
    }) + "/tinycc-86f3d8e";
  
--  unified-libc = runCommand "mes-unified-libc.c" {} ''
--    cd ${mes}${mes.mesPrefix}/lib
--    catm ''${out} ctype/isalnum.c ctype/isalpha.c ctype/isascii.c ctype/iscntrl.c ctype/isdigit.c ctype/isgraph.c ctype/islower.c ctype/isnumber.c ctype/isprint.c ctype/ispunct.c ctype/isspace.c ctype/isupper.c ctype/isxdigit.c ctype/tolower.c ctype/toupper.c dirent/closedir.c dirent/__getdirentries.c dirent/opendir.c dirent/readdir.c linux/access.c linux/brk.c linux/chdir.c linux/chmod.c linux/clock_gettime.c linux/close.c linux/dup2.c linux/dup.c linux/execve.c linux/fcntl.c linux/fork.c linux/fsync.c linux/fstat.c linux/_getcwd.c linux/getdents.c linux/getegid.c linux/geteuid.c linux/getgid.c linux/getpid.c linux/getppid.c linux/getrusage.c linux/gettimeofday.c linux/getuid.c linux/ioctl.c linux/ioctl3.c linux/kill.c linux/link.c linux/lseek.c linux/lstat.c linux/malloc.c linux/mkdir.c linux/mknod.c linux/nanosleep.c linux/_open3.c linux/pipe.c linux/_read.c linux/readlink.c linux/rename.c linux/rmdir.c linux/setgid.c linux/settimer.c linux/setuid.c linux/signal.c linux/sigprogmask.c linux/symlink.c linux/stat.c linux/time.c linux/unlink.c linux/waitpid.c linux/x86-mes-gcc/_exit.c linux/x86-mes-gcc/syscall.c linux/x86-mes-gcc/_write.c math/ceil.c math/fabs.c math/floor.c mes/abtod.c mes/abtol.c mes/__assert_fail.c mes/assert_msg.c mes/__buffered_read.c mes/cast.c mes/dtoab.c mes/eputc.c mes/eputs.c mes/fdgetc.c mes/fdgets.c mes/fdputc.c mes/fdputs.c mes/fdungetc.c mes/globals.c mes/itoa.c mes/ltoab.c mes/ltoa.c mes/__mes_debug.c mes/mes_open.c mes/ntoab.c mes/oputc.c mes/oputs.c mes/search-path.c mes/ultoa.c mes/utoa.c posix/alarm.c posix/buffered-read.c posix/execl.c posix/execlp.c posix/execv.c posix/execvp.c posix/getcwd.c posix/getenv.c posix/isatty.c posix/mktemp.c posix/open.c posix/raise.c posix/sbrk.c posix/setenv.c posix/sleep.c posix/unsetenv.c posix/wait.c posix/write.c stdio/clearerr.c stdio/fclose.c stdio/fdopen.c stdio/feof.c stdio/ferror.c stdio/fflush.c stdio/fgetc.c stdio/fgets.c stdio/fileno.c stdio/fopen.c stdio/fprintf.c stdio/fputc.c stdio/fputs.c stdio/fread.c stdio/freopen.c stdio/fscanf.c stdio/fseek.c stdio/ftell.c stdio/fwrite.c stdio/getc.c stdio/getchar.c stdio/perror.c stdio/printf.c stdio/putc.c stdio/putchar.c stdio/remove.c stdio/snprintf.c stdio/sprintf.c stdio/sscanf.c stdio/ungetc.c stdio/vfprintf.c stdio/vfscanf.c stdio/vprintf.c stdio/vsnprintf.c stdio/vsprintf.c stdio/vsscanf.c stdlib/abort.c stdlib/abs.c stdlib/alloca.c stdlib/atexit.c stdlib/atof.c stdlib/atoi.c stdlib/atol.c stdlib/calloc.c stdlib/__exit.c stdlib/exit.c stdlib/free.c stdlib/mbstowcs.c stdlib/puts.c stdlib/qsort.c stdlib/realloc.c stdlib/strtod.c stdlib/strtof.c stdlib/strtol.c stdlib/strtold.c stdlib/strtoll.c stdlib/strtoul.c stdlib/strtoull.c string/bcmp.c string/bcopy.c string/bzero.c string/index.c string/memchr.c string/memcmp.c string/memcpy.c string/memmem.c string/memmove.c string/memset.c string/rindex.c string/strcat.c string/strchr.c string/strcmp.c string/strcpy.c string/strcspn.c string/strdup.c string/strerror.c string/strlen.c string/strlwr.c string/strncat.c string/strncmp.c string/strncpy.c string/strpbrk.c string/strrchr.c string/strspn.c string/strstr.c string/strupr.c stub/atan2.c stub/bsearch.c stub/chown.c stub/__cleanup.c stub/cos.c stub/ctime.c stub/exp.c stub/fpurge.c stub/freadahead.c stub/frexp.c stub/getgrgid.c stub/getgrnam.c stub/getlogin.c stub/getpgid.c stub/getpgrp.c stub/getpwnam.c stub/getpwuid.c stub/gmtime.c stub/ldexp.c stub/localtime.c stub/log.c stub/mktime.c stub/modf.c stub/mprotect.c stub/pclose.c stub/popen.c stub/pow.c stub/rand.c stub/rewind.c stub/setbuf.c stub/setgrent.c stub/setlocale.c stub/setvbuf.c stub/sigaction.c stub/sigaddset.c stub/sigblock.c stub/sigdelset.c stub/sigemptyset.c stub/sigsetmask.c stub/sin.c stub/sys_siglist.c stub/system.c stub/sqrt.c stub/strftime.c stub/times.c stub/ttyname.c stub/umask.c stub/utime.c x86-mes-gcc/setjmp.c
-+  mes-libc = runCommand "mes-libc-${version}.c" { MES_PREFIX = "${mes}${mes.mesPrefix}"; } ''
-+    kaem --verbose --strict --file ${./mes-libc.kaem}
++  meta = with lib; {
++    description = "Small, fast, and embeddable C compiler and interpreter";
++    homepage = "https://repo.or.cz/w/tinycc.git";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = [ "i686-linux" ];
++  };
++
+   mes-libc = runCommand "mes-libc-${version}.c" { MES_PREFIX = "${mes}${mes.mesPrefix}"; } ''
+     kaem --verbose --strict --file ${./mes-libc.kaem}
    '';
  
    buildTinyccN = {
-@@ -72,13 +71,13 @@ let
-       ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${out}/lib/crti.o lib/linux/x86-mes-gcc/crti.c
-       ''${out}/bin/tcc -c -D TCC_TARGET_I386=1 ${libtccOptions} -o ''${TMPDIR}/libtcc1.o ${src}/lib/libtcc1.c
-       ''${out}/bin/tcc -ar cr ''${out}/lib/libtcc1.a ''${TMPDIR}/libtcc1.o
--      ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/unified-libc.o ${unified-libc}
--      ''${out}/bin/tcc -ar cr ''${out}/lib/libc.a ''${TMPDIR}/unified-libc.o
-+      ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/mes-libc.o ${mes-libc}
-+      ''${out}/bin/tcc -ar cr ''${out}/lib/libc.a ''${TMPDIR}/mes-libc.o
-       ''${out}/bin/tcc -c -D HAVE_CONFIG_H=1 -I include -I include/linux/x86 -o ''${TMPDIR}/getopt.o lib/posix/getopt.c
-       ''${out}/bin/tcc -ar cr ''${out}/lib/libgetopt.a ''${TMPDIR}/getopt.o
-     '';
+     pname,
+-    src,
+     version,
++    src,
+     prev,
+     buildOptions,
+     libtccBuildOptions,
++    meta
+   }:
+     let
+       options = lib.strings.concatStringsSep " " buildOptions;
+       libtccOptions = lib.strings.concatStringsSep " " libtccBuildOptions;
+     in
+-    runCommand "${pname}-${version}" {} ''
++    runCommand "${pname}-${version}" {
++      inherit pname version meta;
++    } ''
+       catm config.h
+       mkdir -p ''${out}/bin ''${out}/lib
+       ${prev}/bin/tcc \
+@@ -87,7 +98,7 @@ let
  
--  boot4-tcc = callPackage ./bootstrappable.nix { inherit buildTinyccN unified-libc; };
-+  boot4-tcc = callPackage ./bootstrappable.nix { inherit buildTinyccN mes-libc; };
+   boot5-tcc = buildTinyccN {
+     pname = "boot5-tcc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot4-tcc;
+     buildOptions = [
+       "-D HAVE_BITFIELD=1"
+@@ -109,7 +120,7 @@ let
  
-   tccdefs = runCommand "tccdefs-${version}" {} ''
-     mkdir ''${out}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes-libc.kaem b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes-libc.kaem
-new file mode 100644
-index 000000000000..68835d5d92d1
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes-libc.kaem
-@@ -0,0 +1,10 @@
-+# Adapted from https://github.com/fosslinux/live-bootstrap/blob/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/tcc-0.9.27/tcc-0.9.27.kaem
-+#
-+# SPDX-FileCopyrightText: 2021-22 fosslinux <fosslinux@aussies.space>
-+# SPDX-FileCopyrightText: 2021 Andrius Štikonas <andrius@stikonas.eu>
-+#
-+# SPDX-License-Identifier: GPL-3.0-or-later
-+
-+# Concatenate all source files into a convenient bundle
-+cd ${MES_PREFIX}/lib
-+catm ${out} ctype/isalnum.c ctype/isalpha.c ctype/isascii.c ctype/iscntrl.c ctype/isdigit.c ctype/isgraph.c ctype/islower.c ctype/isnumber.c ctype/isprint.c ctype/ispunct.c ctype/isspace.c ctype/isupper.c ctype/isxdigit.c ctype/tolower.c ctype/toupper.c dirent/closedir.c dirent/__getdirentries.c dirent/opendir.c dirent/readdir.c linux/access.c linux/brk.c linux/chdir.c linux/chmod.c linux/clock_gettime.c linux/close.c linux/dup2.c linux/dup.c linux/execve.c linux/fcntl.c linux/fork.c linux/fsync.c linux/fstat.c linux/_getcwd.c linux/getdents.c linux/getegid.c linux/geteuid.c linux/getgid.c linux/getpid.c linux/getppid.c linux/getrusage.c linux/gettimeofday.c linux/getuid.c linux/ioctl.c linux/ioctl3.c linux/kill.c linux/link.c linux/lseek.c linux/lstat.c linux/malloc.c linux/mkdir.c linux/mknod.c linux/nanosleep.c linux/_open3.c linux/pipe.c linux/_read.c linux/readlink.c linux/rename.c linux/rmdir.c linux/setgid.c linux/settimer.c linux/setuid.c linux/signal.c linux/sigprogmask.c linux/symlink.c linux/stat.c linux/time.c linux/unlink.c linux/waitpid.c linux/x86-mes-gcc/_exit.c linux/x86-mes-gcc/syscall.c linux/x86-mes-gcc/_write.c math/ceil.c math/fabs.c math/floor.c mes/abtod.c mes/abtol.c mes/__assert_fail.c mes/assert_msg.c mes/__buffered_read.c mes/cast.c mes/dtoab.c mes/eputc.c mes/eputs.c mes/fdgetc.c mes/fdgets.c mes/fdputc.c mes/fdputs.c mes/fdungetc.c mes/globals.c mes/itoa.c mes/ltoab.c mes/ltoa.c mes/__mes_debug.c mes/mes_open.c mes/ntoab.c mes/oputc.c mes/oputs.c mes/search-path.c mes/ultoa.c mes/utoa.c posix/alarm.c posix/buffered-read.c posix/execl.c posix/execlp.c posix/execv.c posix/execvp.c posix/getcwd.c posix/getenv.c posix/isatty.c posix/mktemp.c posix/open.c posix/raise.c posix/sbrk.c posix/setenv.c posix/sleep.c posix/unsetenv.c posix/wait.c posix/write.c stdio/clearerr.c stdio/fclose.c stdio/fdopen.c stdio/feof.c stdio/ferror.c stdio/fflush.c stdio/fgetc.c stdio/fgets.c stdio/fileno.c stdio/fopen.c stdio/fprintf.c stdio/fputc.c stdio/fputs.c stdio/fread.c stdio/freopen.c stdio/fscanf.c stdio/fseek.c stdio/ftell.c stdio/fwrite.c stdio/getc.c stdio/getchar.c stdio/perror.c stdio/printf.c stdio/putc.c stdio/putchar.c stdio/remove.c stdio/snprintf.c stdio/sprintf.c stdio/sscanf.c stdio/ungetc.c stdio/vfprintf.c stdio/vfscanf.c stdio/vprintf.c stdio/vsnprintf.c stdio/vsprintf.c stdio/vsscanf.c stdlib/abort.c stdlib/abs.c stdlib/alloca.c stdlib/atexit.c stdlib/atof.c stdlib/atoi.c stdlib/atol.c stdlib/calloc.c stdlib/__exit.c stdlib/exit.c stdlib/free.c stdlib/mbstowcs.c stdlib/puts.c stdlib/qsort.c stdlib/realloc.c stdlib/strtod.c stdlib/strtof.c stdlib/strtol.c stdlib/strtold.c stdlib/strtoll.c stdlib/strtoul.c stdlib/strtoull.c string/bcmp.c string/bcopy.c string/bzero.c string/index.c string/memchr.c string/memcmp.c string/memcpy.c string/memmem.c string/memmove.c string/memset.c string/rindex.c string/strcat.c string/strchr.c string/strcmp.c string/strcpy.c string/strcspn.c string/strdup.c string/strerror.c string/strlen.c string/strlwr.c string/strncat.c string/strncmp.c string/strncpy.c string/strpbrk.c string/strrchr.c string/strspn.c string/strstr.c string/strupr.c stub/atan2.c stub/bsearch.c stub/chown.c stub/__cleanup.c stub/cos.c stub/ctime.c stub/exp.c stub/fpurge.c stub/freadahead.c stub/frexp.c stub/getgrgid.c stub/getgrnam.c stub/getlogin.c stub/getpgid.c stub/getpgrp.c stub/getpwnam.c stub/getpwuid.c stub/gmtime.c stub/ldexp.c stub/localtime.c stub/log.c stub/mktime.c stub/modf.c stub/mprotect.c stub/pclose.c stub/popen.c stub/pow.c stub/rand.c stub/rewind.c stub/setbuf.c stub/setgrent.c stub/setlocale.c stub/setvbuf.c stub/sigaction.c stub/sigaddset.c stub/sigblock.c stub/sigdelset.c stub/sigemptyset.c stub/sigsetmask.c stub/sin.c stub/sys_siglist.c stub/system.c stub/sqrt.c stub/strftime.c stub/times.c stub/ttyname.c stub/umask.c stub/utime.c x86-mes-gcc/setjmp.c
+   tinycc-with-mes-libc = buildTinyccN {
+     pname = "tinycc-with-mes-libc";
+-    inherit src version;
++    inherit src version meta;
+     prev = boot5-tcc;
+     buildOptions = [
+       "-std=c99"
