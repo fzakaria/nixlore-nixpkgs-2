@@ -1,20 +1,27 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "turlando" <turlando@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: build with Qt6
-Date: Mon, 24 Apr 2023 05:36:04 +0000
-Message-ID: <227301.c1519411515@nixpkgs.nixlore.dev>
-In-Reply-To: <227301@nixpkgs.nixlore.dev>
-References: <227301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: init at 0.17.5
+Date: Mon, 24 Apr 2023 06:28:14 +0000
+Message-ID: <227059.rc1174837579@nixpkgs.nixlore.dev>
+In-Reply-To: <227059.patch.018192cda203@nixpkgs.nixlore.dev>
+References: <227059@nixpkgs.nixlore.dev> <227059.patch.018192cda203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227301#issuecomment-1519411515
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227059#discussion_r1174837579
+X-GitHub-Login: turlando
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @SuperSandro2000 Can you please review and let me know whether adding support for Qt6 like this is alright? Per default qownnotes would still be built using Qt5.
-> 
-> Why do we need both options? If qt6 just works, we can only offer that.
+> diff --git a/pkgs/servers/web-apps/slskd/default.nix b/pkgs/servers/web-apps/slskd/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "slskd";
+> +    repo = "slskd";
+> +    rev = version;
+> +    sha256 = "sha256-iIM29ZI3M9etbw4yzin+4f4cGHIt5qjIl7uzsTUCBc4=";
+> +  };
+> +
+> +  runtimeDeps = [ mono ];
 
-Yeah, I was asking the same in https://github.com/NixOS/nixpkgs/pull/227301#discussion_r1173386878.
-Would there be an advantage in keeping both, e.g. Better integration or disk space?
+Is this required? It builds and runs without this in my tests. I was building against 22.11 though, not master.
