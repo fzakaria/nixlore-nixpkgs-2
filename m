@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vector
-Date: Mon, 24 Apr 2023 01:51:42 +0000
-Message-ID: <227896.c1519265133@nixpkgs.nixlore.dev>
-In-Reply-To: <227896@nixpkgs.nixlore.dev>
-References: <227896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/acme: fix options type
+Date: Mon, 24 Apr 2023 02:01:45 +0000
+Message-ID: <227909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227896#issuecomment-1519265133
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227909
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/225778, unfortunately it didn't get in the same staging cycle, but it should be fixed in the next cycle as @happysalada said
+Bot-based backport to `release-22.11`, triggered by a label in #227232.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/227909
+base-commit: 4c6748b4ce2d76b4e7a9897ea7abc3c513144baa
