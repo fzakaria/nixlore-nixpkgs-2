@@ -1,19 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: (cross) invoke ungoogled-chromium via buildPackages
-Date: Mon, 24 Apr 2023 08:05:11 +0000
-Message-ID: <227710.c1519585031@nixpkgs.nixlore.dev>
-In-Reply-To: <227710@nixpkgs.nixlore.dev>
-References: <227710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 4.7.1 -> 4.8.0
+Date: Mon, 24 Apr 2023 08:11:33 +0000
+Message-ID: <227608.c1519595806@nixpkgs.nixlore.dev>
+In-Reply-To: <227608@nixpkgs.nixlore.dev>
+References: <227608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227710#issuecomment-1519585031
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227608#issuecomment-1519595806
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification and great work! Cross-compilation (aarch64) will become increasingly more important.
-
-> So basically it's trying to execute the aarch64 python binary on your build machine (which is not aarch64).
-
-Yeah, that's what I thought but just wanted to make sure I got it :)
+Looks like we are in exactly the same situation as https://github.com/telegramdesktop/tdesktop/issues/24953
