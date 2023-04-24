@@ -1,40 +1,38 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminator: 2.1.2 -> 2.1.3
-Date: Mon, 24 Apr 2023 14:49:29 +0000
-Message-ID: <227965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminator: 2.1.2 -> 2.1.3
+Date: Mon, 24 Apr 2023 14:49:30 +0000
+Message-ID: <227965.patch.8b46e0a58333@nixpkgs.nixlore.dev>
+In-Reply-To: <227965@nixpkgs.nixlore.dev>
+References: <227965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227965/commits/8b46e0a5833381aed6f1e70c115a58f0ed03b1b3
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/gnome-terminator/terminator/releases/tag/v2.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/227965
-base-commit: 8dd0f0a459b206fc4209570f6b7ce44ae66f264e
+ pkgs/applications/terminal-emulators/terminator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
+index 54c9f9467636..4dee206be28d 100644
+--- a/pkgs/applications/terminal-emulators/terminator/default.nix
++++ b/pkgs/applications/terminal-emulators/terminator/default.nix
+@@ -14,13 +14,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "terminator";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gnome-terminator";
+     repo = "terminator";
+     rev = "v${version}";
+-    hash = "sha256-dN9+6VGIdIyY52nm2BMONeb+WV7UGL68frjnHRxRzTU=";
++    hash = "sha256-Kx0z9oheA7Ihgsyg6zgPcGFMrqlXoIpQcL/dMqPB2qA=";
+   };
+ 
+   nativeBuildInputs = [
