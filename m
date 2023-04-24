@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-7 -> 7.1.1-8
-Date: Mon, 24 Apr 2023 00:59:35 +0000
-Message-ID: <227711.c1519230232@nixpkgs.nixlore.dev>
-In-Reply-To: <227711@nixpkgs.nixlore.dev>
-References: <227711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapysdr: fix cross
+Date: Mon, 24 Apr 2023 01:05:46 +0000
+Message-ID: <227676.merged.1682298346@nixpkgs.nixlore.dev>
+In-Reply-To: <227676@nixpkgs.nixlore.dev>
+References: <227676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227711#issuecomment-1519230232
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227676
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #227904
+Merged into master as 4ace8e6dc72dd660c256b0c8a3f9a86c97b79a19.
