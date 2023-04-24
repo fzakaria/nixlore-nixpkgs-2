@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/stdenv/meta.chapter.md: explain difference between broken and badPlatforms
-Date: Mon, 24 Apr 2023 05:16:44 +0000
-Message-ID: <225272.c1519398402@nixpkgs.nixlore.dev>
-In-Reply-To: <225272@nixpkgs.nixlore.dev>
-References: <225272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/stdenv/meta.chapter.md: document meta.badPlatforms
+Date: Mon, 24 Apr 2023 05:21:03 +0000
+Message-ID: <225276.rc1174785908@nixpkgs.nixlore.dev>
+In-Reply-To: <225276.rc1166083676@nixpkgs.nixlore.dev>
+References: <225276@nixpkgs.nixlore.dev> <225276.rc1166083676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225272#issuecomment-1519398402
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225276#discussion_r1174785908
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same in https://github.com/NixOS/nixpkgs/pull/208848/commits.
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -86,6 +86,17 @@ meta.platforms = lib.platforms.linux;
+> [...]
+> +The list of Nix platform types on which the package is known not to be buildable.  Hydra will never create prebuilt binaries for these platform types, even if they are in `meta.platforms`.  In general it is preferable to set `meta.platforms = lib.platforms.all` and then exclude any platforms on which the package is known not to build.  For example, a package which requires dynamic linking and cannot be linked statically could use this:
+> +
+> +```nix
+> +meta.platforms = lib.platforms.all;
+> +meta.badPlatforms = [ lib.systems.inspect.patterns.isStatic ];
+> +```
+> +
+> +The `lib.meta.availableOn` function can be used to test whether or not a package is available (i.e. buildable) on a given platform.  Some packages use this to automatically detect the maximum set of features with which they can be built.  For example, `systemd` requires dynamic linking, and has a `meta.badPlatforms` setting similar to the one above.  Packages which can be built with or without `systemd` support will use `lib.meta.availableOn` to detect whether or not `systemd` is available on the `hostPlatform` for which they are being built; if it is not available (e.g. due to a statically-linked host platform like `pkgsStatic`) this support will be disabled by default.
+
+d9e11f91d6b760c6ceebe06fc47a80c42bdd89fc
