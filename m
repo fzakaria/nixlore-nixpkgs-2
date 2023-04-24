@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deltachat-desktop: 1.36.3 -> 1.36.4
-Date: Mon, 24 Apr 2023 22:27:23 +0000
-Message-ID: <227454.rc1175834485@nixpkgs.nixlore.dev>
-In-Reply-To: <227454.patch.c6902b86521c@nixpkgs.nixlore.dev>
-References: <227454@nixpkgs.nixlore.dev> <227454.patch.c6902b86521c@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2023 22:29:09 +0000
+Message-ID: <227454.rc1175835323@nixpkgs.nixlore.dev>
+In-Reply-To: <227454.rc1175834485@nixpkgs.nixlore.dev>
+References: <227454@nixpkgs.nixlore.dev> <227454.rc1175834485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227454#discussion_r1175834485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227454#discussion_r1175835323
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,14 @@ Content-Transfer-Encoding: 8bit
 >        repo = "deltachat-core-rust";
 >        rev = version;
 
-Did this actually build at the time this was merged?
+(Let me know if I'm just doing a dumb. Here was the output from the build in nixpkgs-review:)
 
-It looks like upstream revs here are `v${version}` https://github.com/deltachat/deltachat-core-rust/releases/tag/v1.112.8 and this fetch 404's locally for me (noticed while nixpkgs-review'ing another PR)
+```
+trying https://github.com/deltachat/deltachat-core-rust/archive/1.112.8.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0    14    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download source from any mirror
+```
