@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.yalexs: 1.3.0 -> 1.3.2
-Date: Mon, 24 Apr 2023 23:06:56 +0000
-Message-ID: <228036.c1520935018@nixpkgs.nixlore.dev>
-In-Reply-To: <228036@nixpkgs.nixlore.dev>
-References: <228036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openimageio: 2.4.6.1 -> 2.4.10.0
+Date: Mon, 24 Apr 2023 23:13:55 +0000
+Message-ID: <227986.r1398928357@nixpkgs.nixlore.dev>
+In-Reply-To: <227986@nixpkgs.nixlore.dev>
+References: <227986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228036#issuecomment-1520935018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227986#pullrequestreview-1398928357
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+`nixpkgs-review` reveals no new failures on macos 10.15 & nixos x86_64
 
-- home-assistant-component-tests.august
-- python310Packages.yalexs
-- python310Packages.yalexs.dist
-- python311Packages.yalexs
-- python311Packages.yalexs.dist
+Reviewed-by: risicle <risicle@users.noreply.github.com>
