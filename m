@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Mon, 24 Apr 2023 12:51:09 +0000
-Message-ID: <227914.rc1175238146@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.patch.d0594d2f4230@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.patch.d0594d2f4230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: fix build on darwin
+Date: Mon, 24 Apr 2023 12:53:12 +0000
+Message-ID: <227939.rc1175240574@nixpkgs.nixlore.dev>
+In-Reply-To: <227939.rc1175213973@nixpkgs.nixlore.dev>
+References: <227939@nixpkgs.nixlore.dev> <227939.rc1175213973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1175238146
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227939#discussion_r1175240574
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix b/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/applications/science/biology/bedops/default.nix b/pkgs/applications/science/biology/bedops/default.nix
+> @@ -18,7 +18,19 @@ stdenv.mkDerivation rec {
 > [...]
-> +    sha256 = "1kn8mpx104ij9gxifl10dbyalizyn3ifszj5i3msidvr5k7ciay1";
-> +  };
+> +    # Variable name is different in this makefile
+> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
+> +      --replace "DIST_DIR" "BINDIR"
 > +
-> +  stage0-posix-x86-src = builtins.fetchTarball {
-> +    url = "https://github.com/oriansj/stage0-posix-x86/archive/56e6b8df3e95f4bc04f8b420a4cd8c82c70b9efa.tar.gz";
-> +    sha256 = "0fih58js6kpflbx9bkl3ikpmbxljlfpg36s78dnaiy6nim36aw7d";
-> +  };
-> +}
+> +    # `mkdir -p $BINDIR` is missing
+> +    substituteInPlace applications/bed/sort-bed/src/Makefile.darwin \
+> +      --replace 'mkdir -p ''${OBJ_DIR}' 'mkdir -p ''${OBJ_DIR} ''${BINDIR}'
+> +
 
-These are all included in https://github.com/oriansj/stage0's submodules. Why not pin that repo in a single fetchgit?
+I think that `preBuild` is the correct phase to use, as this process is necessary before to the actual build.
