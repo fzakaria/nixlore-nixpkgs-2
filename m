@@ -1,48 +1,38 @@
-From: =?utf-8?q?Batuhan_Apayd=C4=B1n?= <batuhan.apaydin@trendyol.com>
+From: "developer-guy" <developer-guy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 2.0.1 -> 2.0.2
-Date: Mon, 24 Apr 2023 20:05:52 +0000
-Message-ID: <228006.patch.53655d967acd@nixpkgs.nixlore.dev>
-In-Reply-To: <228006@nixpkgs.nixlore.dev>
-References: <228006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apko: 0.4.0 -> 0.8.0
+Date: Mon, 24 Apr 2023 20:12:01 +0000
+Message-ID: <228007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228006/commits/53655d967acd13807a32988637d3f394ad910189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228007
 X-GitHub-Login: developer-guy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Batuhan Apaydın <batuhan.apaydin@trendyol.com>
----
- pkgs/tools/security/cosign/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index 5997d5eb33cd..5193e3af4c8d 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -13,13 +13,13 @@
- }:
- buildGoModule rec {
-   pname = "cosign";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-x03I86WJT+dLToeGzIaPrLJK0G7siVZuJHjE1WjZao0=";
-+    hash = "sha256-jJHLCN9hEQy4ijFm6g2E9WvTT43kvPhdRW1aczvEcFs=";
-   };
- 
-   buildInputs =
-@@ -28,7 +28,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
- 
--  vendorHash = "sha256-eTyFIuq9G9/0t5ePZNsBpKJ/lcUU0ryqzg6i+nqbHc4=";
-+  vendorHash = "sha256-X5CY8U3IgxWD3zpb1f9R9Xk/25x1zxfYXkvXbelFBQc=";
- 
-   subPackages = [
-     "cmd/cosign"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228007
+base-commit: 36ed883c9e9f979d578ecd52af5f341f35006cce
