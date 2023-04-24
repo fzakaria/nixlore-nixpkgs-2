@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm service module: make /run/gdm/.config/monitors.xml configurable
-Date: Mon, 24 Apr 2023 14:15:40 +0000
-Message-ID: <227963.c1520244441@nixpkgs.nixlore.dev>
-In-Reply-To: <227963@nixpkgs.nixlore.dev>
-References: <227963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Mon, 24 Apr 2023 14:20:54 +0000
+Message-ID: <227914.c1520257730@nixpkgs.nixlore.dev>
+In-Reply-To: <227914@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227963#issuecomment-1520244441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#issuecomment-1520257730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2126
+The biggest problem I see with this is, that we must make it maintainable. There need to be good comments explaining why things were done like they were done and helping others fix future problems.
