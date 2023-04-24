@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beautifulsoup4: fix cross
-Date: Mon, 24 Apr 2023 13:34:21 +0000
-Message-ID: <226121.merged.1682343261@nixpkgs.nixlore.dev>
-In-Reply-To: <226121@nixpkgs.nixlore.dev>
-References: <226121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn-ui: init at 3.10.14
+Date: Mon, 24 Apr 2023 14:16:13 +0000
+Message-ID: <226518.rc1175354318@nixpkgs.nixlore.dev>
+In-Reply-To: <226518.rc1174970246@nixpkgs.nixlore.dev>
+References: <226518@nixpkgs.nixlore.dev> <226518.rc1174970246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226121
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226518#discussion_r1175354318
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3fdd1cce55a1fd36737e6c30e696ae2eabfd8c6.
+> diff --git a/pkgs/tools/networking/ivpn-ui/default.nix b/pkgs/tools/networking/ivpn-ui/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    mkdir -p $out/bin $out/opt/ivpn-ui $out/share/{applications,/icons/hicolor/scalable/apps}
+> +
+> +    pushd dist_electron/linux-unpacked
+> +    cp -r locales resources $out/opt/ivpn-ui
+> +    cp ivpn-ui $out/bin
+> +    popd
+> +
+> +    cp ${desktopItem}/share/applications/* $out/share/applications
+
+done
