@@ -1,29 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
-Date: Mon, 24 Apr 2023 17:07:28 +0000
-Message-ID: <227914.rc1175570947@nixpkgs.nixlore.dev>
-In-Reply-To: <227914.rc1175238146@nixpkgs.nixlore.dev>
-References: <227914@nixpkgs.nixlore.dev> <227914.rc1175238146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graph-easy: change pname to graph-easy
+Date: Mon, 24 Apr 2023 17:07:47 +0000
+Message-ID: <227938.rc1175571207@nixpkgs.nixlore.dev>
+In-Reply-To: <227938.patch.cc782a953dc2@nixpkgs.nixlore.dev>
+References: <227938@nixpkgs.nixlore.dev> <227938.patch.cc782a953dc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1175570947
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227938#discussion_r1175571207
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix b/pkgs/os-specific/linux/trusting-trust/stage0-posix/sources.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    sha256 = "1kn8mpx104ij9gxifl10dbyalizyn3ifszj5i3msidvr5k7ciay1";
-> +  };
-> +
-> +  stage0-posix-x86-src = builtins.fetchTarball {
-> +    url = "https://github.com/oriansj/stage0-posix-x86/archive/56e6b8df3e95f4bc04f8b420a4cd8c82c70b9efa.tar.gz";
-> +    sha256 = "0fih58js6kpflbx9bkl3ikpmbxljlfpg36s78dnaiy6nim36aw7d";
-> +  };
-> +}
+> diff --git a/pkgs/tools/graphics/graph-easy/default.nix b/pkgs/tools/graphics/graph-easy/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, perlPackages, fetchurl }:
+>  
+>  perlPackages.buildPerlPackage {
+> -  pname = "Graph-Easy";
+> +  pname = "graph-easy";
 
-That's a very good point.
+```suggestion
+  pname = "Graph-Easy";
+```
 
-We can't use `builtins.fetchGit` either, can we?
+This seems to be their self-spelling and in line with other perl packages.
