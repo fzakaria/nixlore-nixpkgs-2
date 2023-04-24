@@ -1,47 +1,57 @@
-From: "Waelwindows" <Waelwindows@users.noreply.github.com>
+From: "waelwindows" <waelwindows9922@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tauon: Add Darwin support
-Date: Mon, 24 Apr 2023 21:32:41 +0000
-Message-ID: <228027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauon: Add Darwin support
+Date: Mon, 24 Apr 2023 21:32:42 +0000
+Message-ID: <228027.patch.b9ba5d3e7e09@nixpkgs.nixlore.dev>
+In-Reply-To: <228027@nixpkgs.nixlore.dev>
+References: <228027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228027/commits/b9ba5d3e7e0933ac709b249e45d0e6791372dd27
 X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add support for building on darwin platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Note that upstream does not yet fully support Darwin. See https://github.com/Taiko2k/TauonMusicBox/issues/577#
-Application runs as expected, although the produced artifact isn't a `.app` which is the standard in Darwin.
-
-The application has the correct icon running on the dock, but has incorrect name. Perhaps this should be filed to upstream?
-
-https://user-images.githubusercontent.com/5228243/234121483-01f851f6-73e5-4ed2-9eb2-d515de9f6bbc.png
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228027
-base-commit: f49b350c8c7ca3392aa5dd838e047bd8fbeef70a
+ pkgs/applications/audio/tauon/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+index 427c1e9e5dca..a75110c15da6 100644
+--- a/pkgs/applications/audio/tauon/default.nix
++++ b/pkgs/applications/audio/tauon/default.nix
+@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+ 
+     patchShebangs compile-phazor.sh
+ 
++    substituteInPlace compile-phazor.sh --replace 'gcc' '${stdenv.cc.targetPrefix}cc'
++
+     substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+   '';
+ 
+@@ -95,7 +97,6 @@ stdenv.mkDerivation rec {
+     natsort
+     pillow
+     plexapi
+-    pulsectl
+     pycairo
+     pychromecast
+     pylast
+@@ -105,7 +106,8 @@ stdenv.mkDerivation rec {
+     requests
+     send2trash
+     setproctitle
+-  ] ++ lib.optional withDiscordRPC pypresence;
++  ] ++ lib.optional withDiscordRPC pypresence
++    ++ lib.optional stdenv.isLinux pulsectl;
+ 
+   makeWrapperArgs = [
+     "--prefix PATH : ${lib.makeBinPath [ffmpeg]}"
+@@ -134,6 +136,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/Taiko2k/TauonMusicBox/releases/tag/v${version}";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jansol ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
