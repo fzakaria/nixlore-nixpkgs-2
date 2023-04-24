@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix cannot build aarch64-darwin Haskell binaries that don't require a nix store
-Date: Mon, 24 Apr 2023 14:56:22 +0000
-Message-ID: <227966.c1520337671@nixpkgs.nixlore.dev>
-In-Reply-To: <227966@nixpkgs.nixlore.dev>
-References: <227966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_1: init at 12.1.1; cudnn: don't break cudaPackages
+Date: Mon, 24 Apr 2023 14:59:30 +0000
+Message-ID: <227962.c1520343126@nixpkgs.nixlore.dev>
+In-Reply-To: <227962@nixpkgs.nixlore.dev>
+References: <227962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227966#issuecomment-1520337671
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227962#issuecomment-1520343126
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-anyone-distributing-aarch64-darwin-haskell-binaries-sucessfully/27548/2
+Result of `nixpkgs-review pr 227962 --extra-nixpkgs-config '{ cudaSupport = true; cudaCapabilities = [ "8.9" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
