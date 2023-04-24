@@ -1,55 +1,48 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qt5: use depsTargetTargetPropagated for self.qtbase.dev
-Date: Mon, 24 Apr 2023 00:24:43 +0000
-Message-ID: <227901.patch.7988fc950093@nixpkgs.nixlore.dev>
-In-Reply-To: <227901@nixpkgs.nixlore.dev>
-References: <227901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pyqt/5.x.nix: fix cross
+Date: Mon, 24 Apr 2023 00:26:22 +0000
+Message-ID: <227902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227901/commits/7988fc9500930ba7ea023216affbed85280d203a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227902
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, two different copies of qtbase to wind up in the
-buildInputs for cross compiled builds, leading to this sort of
-breakage for PyQt:
+###### Description of changes
 
-```
-Error: detected mismatched Qt dependencies:
-     /nix/store/8g7xc01pj6y569qfyf5ccfbs5dr87wwq-qtbase-aarch64-unknown-linux-gnu-5.15.9-dev
-     /nix/store/w19n5gzlx4fv63a3dn5965s661nhakv9-qtbase-5.15.9-dev
-```
+I am able to build `pkgsCross.aarch64-multiplatform.python3Packages.pyqt5` with this PR.
+
+Includes:
+
+- https://github.com/NixOS/nixpkgs/pull/220518
+- https://github.com/NixOS/nixpkgs/pull/227900
+- https://github.com/NixOS/nixpkgs/pull/227901
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I was able to get PyQt5 to cross compile with this commit.
+
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 2 +-
- pkgs/development/libraries/qt-5/qtModule.nix     | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 753be7aa1ffa..206691f607a3 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -318,7 +318,7 @@ let
- 
-       qmake = makeSetupHook {
-         name = "qmake-hook";
--        propagatedBuildInputs = [ self.qtbase.dev ];
-+        depsTargetTargetPropagated = [ self.qtbase.dev ];
-         substitutions = {
-           inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index 4e434b11055f..67e2abfd0adb 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -18,7 +18,8 @@ mkDerivation (args // {
-   inherit pname version src;
-   patches = (args.patches or []) ++ (patches.${pname} or []);
- 
--  nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ perl self.qmake ];
-+  nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ perl self.qmake self.qtbase.dev ];
-+
-   propagatedBuildInputs = args.qtInputs ++ (args.propagatedBuildInputs or []);
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/227902
+base-commit: f78d3749625eeb10c89cf727caa24ce21caa5362
