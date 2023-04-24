@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost182: init at 1.82.0
-Date: Mon, 24 Apr 2023 20:19:03 +0000
-Message-ID: <227057.rc1175743549@nixpkgs.nixlore.dev>
-In-Reply-To: <227057.rc1175739515@nixpkgs.nixlore.dev>
-References: <227057@nixpkgs.nixlore.dev> <227057.rc1175739515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witness: 0.1.12 -> 0.1.13
+Date: Mon, 24 Apr 2023 20:27:04 +0000
+Message-ID: <227369.c1520783684@nixpkgs.nixlore.dev>
+In-Reply-To: <227369@nixpkgs.nixlore.dev>
+References: <227369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227057#discussion_r1175743549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227369#issuecomment-1520783684
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
-> @@ -39,6 +39,8 @@ stdenv.mkDerivation {
->    postPatch = ''
+x86_64 darwin is the only one failing with `root_test.go:41: unexpected error: failed to create output file: open /tmp/outfile.txt: permission denied`
 
-I prefer to keep patches as general as possible, so I'm not encouraging this.
+not sure why as I'd expect them all to fail
