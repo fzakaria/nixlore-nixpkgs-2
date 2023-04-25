@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: 2.3 -> 2.3.1
-Date: Tue, 25 Apr 2023 09:23:34 +0000
-Message-ID: <228070.merged.1682414614@nixpkgs.nixlore.dev>
-In-Reply-To: <228070@nixpkgs.nixlore.dev>
-References: <228070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-firestore: 2.10.1 -> 2.11.0
+Date: Tue, 25 Apr 2023 09:31:02 +0000
+Message-ID: <228091.r1399511002@nixpkgs.nixlore.dev>
+In-Reply-To: <228091@nixpkgs.nixlore.dev>
+References: <228091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228070
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228091#pullrequestreview-1399511002
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c6cb4cabd84351cbc2dbc2dec4f5636a75f543a.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
