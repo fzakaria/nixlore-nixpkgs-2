@@ -1,15 +1,19 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bird-lg: unstable-2022-05-08 -> 1.2.0
-Date: Tue, 25 Apr 2023 08:51:57 +0000
-Message-ID: <226148.c1521417383@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 09:29:55 +0000
+Message-ID: <226148.r1399508972@nixpkgs.nixlore.dev>
 In-Reply-To: <226148@nixpkgs.nixlore.dev>
 References: <226148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226148#issuecomment-1521417383
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226148#pullrequestreview-1399508972
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! Thanks for the merge @yu-re-ka :)
+Approved.
+
+Looks good to me ! :+1:
+
+Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
