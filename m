@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "LongerHV" <LongerHV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
-Date: Tue, 25 Apr 2023 19:22:07 +0000
-Message-ID: <227916.rc1176945462@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 19:31:48 +0000
+Message-ID: <227916.rc1176953930@nixpkgs.nixlore.dev>
 In-Reply-To: <227916.rc1176914600@nixpkgs.nixlore.dev>
 References: <227916@nixpkgs.nixlore.dev> <227916.rc1176914600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1176945462
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#discussion_r1176953930
+X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Group = "lldap";
 > +        DynamicUser = true;
 
-Care to elaborate?
-Because I do use `DynamicUser` with `EnvironmentFile`s in quite a few places without any issues.
+I am not sure how `DynamicUser` handles a home directory. We need to make sure that `sqlite` database is persisted, since it is the default.
