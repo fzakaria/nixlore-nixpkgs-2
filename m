@@ -1,121 +1,102 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTest: remove hostname limitations
-Date: Tue, 25 Apr 2023 08:52:47 +0000
-Message-ID: <228111.patch.d6e84a4574a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests: extra-python-packages -> nixos-test-driver/extra-python-packages
+Date: Tue, 25 Apr 2023 08:52:48 +0000
+Message-ID: <228111.patch.3ec3d283c5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <228111@nixpkgs.nixlore.dev>
 References: <228111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228111/commits/d6e84a4574a200de63e8fe86ef8574b507fd366e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228111/commits/3ec3d283c5c21567b2c1242fc6d3516d4ebb6e5b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Categorizing the tests for the test driver helps with testing the test driver.
 ---
- .../writing-nixos-tests.section.md            |  5 +++
- nixos/lib/test-driver/test_driver/driver.py   |  7 ++++-
- nixos/lib/testing/driver.nix                  | 31 +++++++------------
- 3 files changed, 22 insertions(+), 21 deletions(-)
+ .../developing-the-test-driver.chapter.md           |  2 ++
+ nixos/tests/all-tests.nix                           |  9 ++++++++-
+ nixos/tests/extra-python-packages.nix               | 13 -------------
+ .../nixos-test-driver/extra-python-packages.nix     | 13 +++++++++++++
+ 4 files changed, 23 insertions(+), 14 deletions(-)
+ delete mode 100644 nixos/tests/extra-python-packages.nix
+ create mode 100644 nixos/tests/nixos-test-driver/extra-python-packages.nix
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 3de46fda3df6..486a4b64a262 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -130,6 +130,11 @@ starting them in parallel:
- start_all()
- ```
+diff --git a/nixos/doc/manual/development/developing-the-test-driver.chapter.md b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+index 4b70fe00af47..d64574fa62aa 100644
+--- a/nixos/doc/manual/development/developing-the-test-driver.chapter.md
++++ b/nixos/doc/manual/development/developing-the-test-driver.chapter.md
+@@ -25,6 +25,8 @@ These include `pkgs.nixosTest`, `testing-python.nix` and `make-test-python.nix`.
  
-+If the hostname of a node contains characters that can't be used in a
-+Python variable name, those characters will be replaced with
-+underscores in the variable name, so `nodes.machine-a` will be exposed
-+to Python as `machine_a`.
+ ## Testing changes to the test framework {#sec-test-the-test-framework}
+ 
++We currently have limited unit tests for the framework itself. You may run these with `nix-build -A nixosTests.nixos-test-driver`.
 +
- ## Machine objects {#ssec-machine-objects}
+ When making significant changes to the test framework, we run the tests on Hydra, to avoid disrupting the larger NixOS project.
  
- The following methods are available on machine objects:
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index ad52f365737c..ea6ba4b65b56 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -2,6 +2,7 @@ from contextlib import contextmanager
- from pathlib import Path
- from typing import Any, Dict, Iterator, List, Union, Optional, Callable, ContextManager
- import os
-+import re
- import tempfile
+ For this, we use the `python-test-refactoring` branch in the `NixOS/nixpkgs` repository, and its [corresponding Hydra jobset](https://hydra.nixos.org/jobset/nixos/python-test-refactoring).
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 715fe7e51e0f..9257fc607fc9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -66,6 +66,14 @@ let
+     ;
  
- from test_driver.logger import rootlog
-@@ -28,6 +29,10 @@ def get_tmp_dir() -> Path:
-     return tmp_dir
- 
- 
-+def pythonize_name(name: str) -> str:
-+    return re.sub(r"^[^A-z_]|[^A-z0-9_]", "_", name)
+ in {
 +
++  # Testing the test driver
++  nixos-test-driver = {
++    extra-python-packages = handleTest ./nixos-test-driver/extra-python-packages.nix {};
++  };
 +
- class Driver:
-     """A handle to the driver that sets up the environment
-     and runs the tests"""
-@@ -113,7 +118,7 @@ class Driver:
-             polling_condition=self.polling_condition,
-             Machine=Machine,  # for typing
-         )
--        machine_symbols = {m.name: m for m in self.machines}
-+        machine_symbols = {pythonize_name(m.name): m for m in self.machines}
-         # If there's exactly one machine, make it available under the name
-         # "machine", even if it's not called that.
-         if len(self.machines) == 1:
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index fb181c1d7e9a..25759a91dda3 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -21,29 +21,20 @@ let
-     in
-     nodesList ++ lib.optional (lib.length nodesList == 1 && !lib.elem "machine" nodesList) "machine";
- 
--  # TODO: This is an implementation error and needs fixing
--  # the testing famework cannot legitimately restrict hostnames further
--  # beyond RFC1035
--  invalidNodeNames = lib.filter
--    (node: builtins.match "^[A-z_]([A-z0-9_]+)?$" node == null)
--    nodeHostNames;
-+  pythonizeName = name:
-+    let
-+      head = lib.substring 0 1 name;
-+      tail = lib.substring 1 (-1) name;
-+    in
-+      (if builtins.match "[A-z_]" head == null then "_" else head) +
-+      lib.stringAsChars (c: if builtins.match "[A-z0-9_]" c == null then "_" else c) tail;
- 
-   uniqueVlans = lib.unique (builtins.concatLists vlans);
-   vlanNames = map (i: "vlan${toString i}: VLan;") uniqueVlans;
--  machineNames = map (name: "${name}: Machine;") nodeHostNames;
-+  pythonizedNames = map pythonizeName nodeHostNames;
-+  machineNames = map (name: "${name}: Machine;") pythonizedNames;
- 
--  withChecks =
--    if lib.length invalidNodeNames > 0 then
--      throw ''
--        Cannot create machines out of (${lib.concatStringsSep ", " invalidNodeNames})!
--        All machines are referenced as python variables in the testing framework which will break the
--        script when special characters are used.
++  # NixOS vm tests and non-vm unit tests
++
+   _3proxy = runTest ./3proxy.nix;
+   aaaaxy = runTest ./aaaaxy.nix;
+   acme = runTest ./acme.nix;
+@@ -218,7 +226,6 @@ in {
+   etcd-cluster = handleTestOn ["x86_64-linux"] ./etcd-cluster.nix {};
+   etebase-server = handleTest ./etebase-server.nix {};
+   etesync-dav = handleTest ./etesync-dav.nix {};
+-  extra-python-packages = handleTest ./extra-python-packages.nix {};
+   evcc = handleTest ./evcc.nix {};
+   fancontrol = handleTest ./fancontrol.nix {};
+   fcitx5 = handleTest ./fcitx5 {};
+diff --git a/nixos/tests/extra-python-packages.nix b/nixos/tests/extra-python-packages.nix
+deleted file mode 100644
+index 7a48077cf98b..000000000000
+--- a/nixos/tests/extra-python-packages.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-import ./make-test-python.nix ({ ... }:
+-  {
+-    name = "extra-python-packages";
 -
--        This is an IMPLEMENTATION ERROR and needs to be fixed. Meanwhile,
--        please stick to alphanumeric chars and underscores as separation.
--      ''
--    else
--      lib.warnIf config.skipLint "Linting is disabled";
-+  withChecks = lib.warnIf config.skipLint "Linting is disabled";
- 
-   driver =
-     hostPkgs.runCommand "nixos-test-driver-${config.name}"
-@@ -87,7 +78,7 @@ let
-         ${testDriver}/bin/generate-driver-symbols
-         ${lib.optionalString (!config.skipLint) ''
-           PYFLAKES_BUILTINS="$(
--            echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeHostNames)},
-+            echo -n ${lib.escapeShellArg (lib.concatStringsSep "," pythonizedNames)},
-             < ${lib.escapeShellArg "driver-symbols"}
-           )" ${hostPkgs.python3Packages.pyflakes}/bin/pyflakes $out/test-script
-         ''}
+-    extraPythonPackages = p: [ p.numpy ];
+-
+-    nodes = { };
+-
+-    testScript = ''
+-      import numpy as np
+-      assert str(np.zeros(4) == "array([0., 0., 0., 0.])")
+-    '';
+-  })
+diff --git a/nixos/tests/nixos-test-driver/extra-python-packages.nix b/nixos/tests/nixos-test-driver/extra-python-packages.nix
+new file mode 100644
+index 000000000000..1146bedd996f
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/extra-python-packages.nix
+@@ -0,0 +1,13 @@
++import ../make-test-python.nix ({ ... }:
++  {
++    name = "extra-python-packages";
++
++    extraPythonPackages = p: [ p.numpy ];
++
++    nodes = { };
++
++    testScript = ''
++      import numpy as np
++      assert str(np.zeros(4) == "array([0., 0., 0., 0.])")
++    '';
++  })
