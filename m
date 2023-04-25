@@ -1,40 +1,71 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "Lux" <lux@lux.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanosaur,nanosaur2,otto-matic: namespace data dir
-Date: Tue, 25 Apr 2023 20:21:14 +0000
-Message-ID: <228189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanosaur,nanosaur2,otto-matic: namespace data dir
+Date: Tue, 25 Apr 2023 20:21:15 +0000
+Message-ID: <228189.patch.cf72ca0e0e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <228189@nixpkgs.nixlore.dev>
+References: <228189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228189/commits/cf72ca0e0e3d74525ec30ca285f977a6be384f0e
 X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The data dir was installed directly to $out, resulting in conflicts
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228189
-base-commit: 3164bee589452c31d92756b257c904356a0f87e9
+ pkgs/games/nanosaur/default.nix   | 6 ++++--
+ pkgs/games/nanosaur2/default.nix  | 6 ++++--
+ pkgs/games/otto-matic/default.nix | 6 ++++--
+ 3 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/nanosaur/default.nix b/pkgs/games/nanosaur/default.nix
+index 45f695edf9f7..5460d3d87e02 100644
+--- a/pkgs/games/nanosaur/default.nix
++++ b/pkgs/games/nanosaur/default.nix
+@@ -25,8 +25,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p "$out/bin"
+-    mv Nanosaur Data ReadMe.txt "$out/"
+-    makeWrapper $out/Nanosaur $out/bin/Nanosaur --chdir "$out"
++    mkdir -p "$out/share/Nanosaur"
++    mv Data ReadMe.txt "$out/share/Nanosaur/"
++    install -Dm755 {.,$out/bin}/Nanosaur
++    wrapProgram $out/bin/Nanosaur --chdir "$out/share/Nanosaur"
+     install -Dm644 $src/packaging/nanosaur.desktop $out/share/applications/nanosaur.desktop
+     install -Dm644 $src/packaging/nanosaur-desktopicon.png $out/share/pixmaps/nanosaur-desktopicon.png
+     runHook postInstall
+diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
+index 28ea13ebff3c..423d40e71c6c 100644
+--- a/pkgs/games/nanosaur2/default.nix
++++ b/pkgs/games/nanosaur2/default.nix
+@@ -25,8 +25,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p "$out/bin"
+-    mv Nanosaur2 Data ReadMe.txt "$out/"
+-    makeWrapper $out/Nanosaur2 $out/bin/Nanosaur2 --chdir "$out"
++    mkdir -p "$out/share/Nanosaur2"
++    mv Data ReadMe.txt "$out/share/Nanosaur2/"
++    install -Dm755 {.,$out/bin}/Nanosaur2
++    wrapProgram $out/bin/Nanosaur2 --chdir "$out/share/Nanosaur2"
+     install -Dm644 $src/packaging/nanosaur2.desktop $out/share/applications/nanosaur2.desktop
+     install -Dm644 $src/packaging/nanosaur2-desktopicon.png $out/share/pixmaps/nanosaur2-desktopicon.png
+     runHook postInstall
+diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
+index 7f066b743af6..800b97b2b86e 100644
+--- a/pkgs/games/otto-matic/default.nix
++++ b/pkgs/games/otto-matic/default.nix
+@@ -27,8 +27,10 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir -p "$out/bin"
+-    mv OttoMatic Data ReadMe.txt "$out/"
+-    makeWrapper $out/OttoMatic $out/bin/OttoMatic --chdir "$out"
++    mkdir -p "$out/share/OttoMatic"
++    mv Data ReadMe.txt "$out/share/OttoMatic/"
++    install -Dm755 {.,$out/bin}/OttoMatic
++    wrapProgram $out/bin/OttoMatic --chdir "$out/share/OttoMatic"
+     install -Dm644 $src/packaging/io.jor.ottomatic.desktop $out/share/applications/io.jor.ottomatic.desktop
+     install -Dm644 $src/packaging/io.jor.ottomatic.png $out/share/pixmaps/io.jor.ottomatic.png
+     runHook postInstall
