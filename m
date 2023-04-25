@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinc-client: init at 18.2.7
-Date: Tue, 25 Apr 2023 20:44:12 +0000
-Message-ID: <226898.c1522391522@nixpkgs.nixlore.dev>
-In-Reply-To: <226898@nixpkgs.nixlore.dev>
-References: <226898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinc-auditor: init at 5.21.29
+Date: Tue, 25 Apr 2023 20:44:13 +0000
+Message-ID: <226893.c1522391544@nixpkgs.nixlore.dev>
+In-Reply-To: <226893@nixpkgs.nixlore.dev>
+References: <226893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226898#issuecomment-1522391522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226893#issuecomment-1522391544
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
