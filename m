@@ -1,29 +1,15 @@
-From: "BKSalman" <BKSalman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ytdlp-gui: init at 0.2.5
-Date: Tue, 25 Apr 2023 20:12:56 +0000
-Message-ID: <224140.rc1176991585@nixpkgs.nixlore.dev>
-In-Reply-To: <224140.rc1176892087@nixpkgs.nixlore.dev>
-References: <224140@nixpkgs.nixlore.dev> <224140.rc1176892087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: fix build with libxcrypt and use autoPatchelfHook
+Date: Tue, 25 Apr 2023 22:27:14 +0000
+Message-ID: <224539.merged.1682461634@nixpkgs.nixlore.dev>
+In-Reply-To: <224539@nixpkgs.nixlore.dev>
+References: <224539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#discussion_r1176991585
-X-GitHub-Login: BKSalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224539
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ytdlp-gui/default.nix b/pkgs/applications/misc/ytdlp-gui/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    done
-> +    install -Dm644 "$src/data/applications/ytdlp-gui.desktop" -t "$out/share/applications/"
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/ytdlp-gui \
-> +      --prefix PATH : ${lib.makeBinPath [ pkgs.gnome.zenity pkgs.libsForQt5.kdialog]}\
-> +      --suffix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath buildInputs}
-
-> Can we use patchelf instead?
-
-how would the syntax be? haven't used it before :thinking:
+Merged into master as 8c5e16581c55b60d0cf1f3958e3f8454689a140f.
