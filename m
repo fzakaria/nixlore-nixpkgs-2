@@ -1,32 +1,35 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "Erno Hopearuoho" <erno.hopearuoho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luksroot: fix issue when yubikey is detached during boot process
-Date: Tue, 25 Apr 2023 14:00:16 +0000
-Message-ID: <228144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luksroot: fix issue when yubikey is detached during boot process Fixes #228141, which describes an issue where detaching Yubikey during the boot process causes cryptsetup to write empty passphrase instead of the challenge-response salt stored on the boot drive.
+Date: Tue, 25 Apr 2023 14:00:17 +0000
+Message-ID: <228144.patch.cd1642cff8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <228144@nixpkgs.nixlore.dev>
+References: <228144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228144/commits/cd1642cff8dc52eb94ceb8003b12efcc45c83368
 X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #228141, which describes an issue where detaching Yubikey during the boot process causes cryptsetup to write empty passphrase instead of the challenge-response salt stored on the boot drive.
-
-###### Description of changes
-
-#228141 contains detailed description of the issue. Basically when using `boot.initrd.luks.devices.<name>.yubikey.storage.path` there's a multiple second long process, between Yubikey calls. If the key is removed between these two calls, multiple variables are left empty due to failing calls, finally resulting in `luksChangeKey` writing empty passphrase to the device, which breaks expected functionality of `luksroot`. This fix simply checks for the returned variable from the second call, making sure that it has been populated before continuing. If the variable is empty, a warning message is displayed that the salt hasn't been rotated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228144
-base-commit: 05a8a32f6093d278975e27c0075530fc377a09e8
+ nixos/modules/system/boot/luksroot.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index b8f36538e70f..65539b5075c2 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -351,6 +351,12 @@ let
+ 
+         new_response="$(ykchalresp -${toString dev.yubikey.slot} -x $new_challenge 2>/dev/null)"
+ 
++        if [ -z "$new_response" ]; then
++            echo "Warning: Unable to generate new challenge response, current challenge persists!"
++            umount /crypt-storage
++            return
++        fi
++
+         if [ ! -z "$k_user" ]; then
+             new_k_luks="$(echo -n $k_user | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $new_iterations $new_response | rbtohex)"
+         else
