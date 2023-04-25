@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: fix cross
-Date: Tue, 25 Apr 2023 09:22:37 +0000
-Message-ID: <228003.r1399496350@nixpkgs.nixlore.dev>
-In-Reply-To: <228003@nixpkgs.nixlore.dev>
-References: <228003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.192 -> 2.3.199
+Date: Tue, 25 Apr 2023 09:47:50 +0000
+Message-ID: <228029.merged.1682416070@nixpkgs.nixlore.dev>
+In-Reply-To: <228029@nixpkgs.nixlore.dev>
+References: <228029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228003#pullrequestreview-1399496350
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228029
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Merged into master as 5f211aa025719af71ee916c52d88ca954f8ecb69.
