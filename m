@@ -1,48 +1,54 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcl: unpin vtk
-Date: Tue, 25 Apr 2023 21:52:59 +0000
-Message-ID: <228210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcl: unpin vtk
+Date: Tue, 25 Apr 2023 21:53:00 +0000
+Message-ID: <228210.patch.a7decb253ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <228210@nixpkgs.nixlore.dev>
+References: <228210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228210/commits/a7decb253ca1ec0173cfc4425fb405059bd65ca6
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unpin `vtk` from `vtk_8`, working towards `vtk_8` removal.
-
-Results of `nixpkgs-review` on x86_64-NixOS:
-
-```
-2 packages built:
-cloudcompare pcl
-
-```
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228210
-base-commit: dc4fdd6e653c62a5195d2678b0bdae826d56f8e2
+ pkgs/development/libraries/pcl/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pcl/default.nix b/pkgs/development/libraries/pcl/default.nix
+index fbc84ce8351d..635422fd9b99 100644
+--- a/pkgs/development/libraries/pcl/default.nix
++++ b/pkgs/development/libraries/pcl/default.nix
+@@ -6,7 +6,7 @@
+ , qhull
+ , flann
+ , boost
+-, vtk_8
++, vtk
+ , eigen
+ , pkg-config
+ , qtbase
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     libpng
+     libtiff
+     qhull
+-    vtk_8
++    vtk
+   ];
+ 
+   cmakeFlags = lib.optionals stdenv.isDarwin [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c936794323c8..241594933526 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11478,7 +11478,7 @@ with pkgs;
+   rocket = libsForQt5.callPackage ../tools/graphics/rocket { };
+ 
+   rtabmap = libsForQt5.callPackage ../applications/video/rtabmap/default.nix {
+-    pcl = pcl.override { vtk_8 = vtk_8_withQt5; };
++    pcl = pcl.override { vtk = vtk_8_withQt5; };
+   };
+ 
+   rtaudio = callPackage ../development/libraries/audio/rtaudio {
