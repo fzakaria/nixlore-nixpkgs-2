@@ -1,15 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkYarnPackage: fix uncopied resolutions field
-Date: Mon, 24 Apr 2023 21:53:54 +0000
-Message-ID: <214952.c1520879468@nixpkgs.nixlore.dev>
-In-Reply-To: <214952@nixpkgs.nixlore.dev>
-References: <214952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmerfem: 9.0 -> unstable-2023-02-03
+Date: Tue, 25 Apr 2023 01:38:09 +0000
+Message-ID: <214654.rc1175929107@nixpkgs.nixlore.dev>
+In-Reply-To: <214654.patch.3a39edac8022@nixpkgs.nixlore.dev>
+References: <214654@nixpkgs.nixlore.dev> <214654.patch.3a39edac8022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214952#issuecomment-1520879468
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214654#discussion_r1175929107
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, any objection to me going ahead and merging this? It looks good to me now and nixpkgs-review still looks good
+> diff --git a/pkgs/applications/science/physics/elmerfem/default.nix b/pkgs/applications/science/physics/elmerfem/default.nix
+> @@ -29,19 +29,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    preConfigure = ''
+>      patchShebangs ./
+>    '';
+>  
+> -  patches = [
+> -    ./patches/0001-fix-import-of-QPainterPath.patch
+> -    ./patches/0002-fem-rename-loopvars-to-avoid-redefinition.patch
+> -    ./patches/0003-ignore-qwt_compat.patch
+
+If these patches aren't needed anymore, please remove them
