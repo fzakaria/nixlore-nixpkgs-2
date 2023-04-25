@@ -1,15 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "tebowy" <tebowy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.12 -> 6.3.13
-Date: Tue, 25 Apr 2023 07:07:46 +0000
-Message-ID: <228032.c1521261449@nixpkgs.nixlore.dev>
-In-Reply-To: <228032@nixpkgs.nixlore.dev>
-References: <228032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: 3.1.6 -> 3.1.7
+Date: Tue, 25 Apr 2023 07:51:17 +0000
+Message-ID: <227937.c1521324140@nixpkgs.nixlore.dev>
+In-Reply-To: <227937@nixpkgs.nixlore.dev>
+References: <227937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228032#issuecomment-1521261449
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227937#issuecomment-1521324140
+X-GitHub-Login: tebowy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, just wanted to say thanks for keeping this package up-to-date !
+> Could ofborg automatically make a pr to backport this when it gets merged?
+
+Yes, but someone with commit rights would need to use the backport flag.
