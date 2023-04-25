@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.42.2 -> 1.42.6
-Date: Tue, 25 Apr 2023 09:56:47 +0000
-Message-ID: <227809.merged.1682416607@nixpkgs.nixlore.dev>
-In-Reply-To: <227809@nixpkgs.nixlore.dev>
-References: <227809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.forecast-solar: 2.3.0 -> 3.0.0
+Date: Tue, 25 Apr 2023 09:59:33 +0000
+Message-ID: <227875.r1399567783@nixpkgs.nixlore.dev>
+In-Reply-To: <227875@nixpkgs.nixlore.dev>
+References: <227875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227809
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227875#pullrequestreview-1399567783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3f15fa73ddf15fa66cc4f80cda4c5afb356306b.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
