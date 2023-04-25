@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoll-shim: unstable-2023-02-05 -> 0.0.20230411
-Date: Tue, 25 Apr 2023 06:12:28 +0000
-Message-ID: <228028.merged.1682403148@nixpkgs.nixlore.dev>
-In-Reply-To: <228028@nixpkgs.nixlore.dev>
-References: <228028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: begin work on 256b bootstrap i.e. Trusting Trust
+Date: Tue, 25 Apr 2023 06:17:13 +0000
+Message-ID: <227914.rc1176050155@nixpkgs.nixlore.dev>
+In-Reply-To: <227914.rc1175010172@nixpkgs.nixlore.dev>
+References: <227914@nixpkgs.nixlore.dev> <227914.rc1175010172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228028
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227914#discussion_r1176050155
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2e676d8cd4d5d3f27bf9c2f2bd52cf2098b1a3f.
+> diff --git a/pkgs/os-specific/linux/trusting-trust/stage0-posix/hex0.nix b/pkgs/os-specific/linux/trusting-trust/stage0-posix/hex0.nix
+> @@ -0,0 +1,14 @@
+> +{ runBareCommand
+> +, system
+> +, bootstrap-seeds-src
+> +}:
+> +let
+> +  throwSystem = throw "Unsupported system: ${system}";
+
+What would be the best way to get the `system` value?
