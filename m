@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.10.1_=E2=86=92_4.10.3?=
-Date: Tue, 25 Apr 2023 08:12:31 +0000
-Message-ID: <227778.merged.1682410351@nixpkgs.nixlore.dev>
-In-Reply-To: <227778@nixpkgs.nixlore.dev>
-References: <227778@nixpkgs.nixlore.dev>
+Subject: Re: Reference on `xgcc-*-libgcc` package
+Date: Tue, 25 Apr 2023 08:16:19 +0000
+Message-ID: <227981.c1521364509@nixpkgs.nixlore.dev>
+In-Reply-To: <227981@nixpkgs.nixlore.dev>
+References: <227981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227778
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/227981#issuecomment-1521364509
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d632aea26f57d458ce347fb8b729345675ed81f.
+Are you looking for: `glibc.libgcc`?
