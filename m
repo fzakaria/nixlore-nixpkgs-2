@@ -1,39 +1,50 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] texlive.combine: expose font directory via passthru
-Date: Tue, 25 Apr 2023 20:46:52 +0000
-Message-ID: <228196.patch.c5403f4505d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests.texlive: also test xelatex in the opentype font test
+Date: Tue, 25 Apr 2023 20:46:53 +0000
+Message-ID: <228196.patch.f2644470f9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <228196@nixpkgs.nixlore.dev>
 References: <228196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228196/commits/c5403f4505d77de2510cae3b7fc4b6cffed6c309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228196/commits/f2644470f9fb29bff1f677fe469e68468100f807
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is for example useful for ncluding the texlive font directory in the
-`fonts.fonts` NixOS option.
 ---
- pkgs/tools/typesetting/tex/texlive/combine.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/test/texlive/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 22f644d9cb09..8bf807a140b6 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -82,8 +82,12 @@ in (buildEnv {
-   nativeBuildInputs = [ makeWrapper libfaketime perl bin.texlinks ];
-   buildInputs = pkgList.extraInputs;
+diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+index cbfa0c45e8fc..91a894906cc7 100644
+--- a/pkgs/test/texlive/default.nix
++++ b/pkgs/test/texlive/default.nix
+@@ -11,11 +11,11 @@
+     diff -u "''${nixpkgsTlpdbNix}" "''${tlpdbNix}" | tee "$out/tlpdb.nix.patch"
+   '';
  
--  # This is set primarily to help find-tarballs.nix to do its job
--  passthru.packages = pkgList.all;
-+  passthru = {
-+    # This is set primarily to help find-tarballs.nix to do its job
-+    packages = pkgList.all;
-+    # useful for inclusion in the `fonts.fonts` nixos option or for use in devshells
-+    fonts = "${texmfroot}/texmf-dist/fonts";
-+  };
+-  luaotfload-fonts = runCommand "texlive-test-lualatex" {
++  opentype-fonts = runCommand "texlive-test-opentype" {
+     nativeBuildInputs = [
+       (with texlive; combine { inherit scheme-medium libertinus-fonts; })
+     ];
+-    input = builtins.toFile "lualatex-testfile.tex" ''
++    input = builtins.toFile "opentype-testfile.tex" ''
+       \documentclass{article}
+       \usepackage{fontspec}
+       \setmainfont{Libertinus Serif}
+@@ -26,7 +26,13 @@
+   }
+   ''
+     export HOME="$(mktemp -d)"
++    # We use the same testfile to test two completely different
++    # font discovery mechanisms, both of which were once broken:
++    #  - lualatex uses its own luaotfload script (#220228)
++    #  - xelatex uses fontconfig (#228196)
++    # both of the following two commands need to succeed.
+     lualatex -halt-on-error "$input"
++    xelatex -halt-on-error "$input"
+     echo success > $out
+   '';
  
-   postBuild = ''
-     TEXMFROOT="${texmfroot}"
