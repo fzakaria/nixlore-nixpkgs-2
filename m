@@ -1,40 +1,32 @@
 From: "Max Hausch" <max.hausch@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] anydesk: 6.2.0 -> 6.2.1
-Date: Tue, 25 Apr 2023 17:49:04 +0000
-Message-ID: <228168.patch.868bc940f8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] anydesk: Fix url handler
+Date: Tue, 25 Apr 2023 17:49:05 +0000
+Message-ID: <228168.patch.8c6e26668796@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/868bc940f8daa7addefa29c6bd9f8e336bb447c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/8c6e266687965a8c12aa5e2a4cb9f1dab6fcecc5
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9a12cd4dc4b279ffd624bfeff866c14849318e4)
+(cherry picked from commit 262b22f0e23481b4f582d9cd69771c855df8e5a4)
 ---
- pkgs/applications/networking/remote/anydesk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/remote/anydesk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index 7d7009e02431..53457db2935f 100644
+index 53457db2935f..8b6a694467f2 100644
 --- a/pkgs/applications/networking/remote/anydesk/default.nix
 +++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -18,14 +18,14 @@ let
+@@ -8,7 +8,7 @@ let
  
- in stdenv.mkDerivation rec {
-   pname = "anydesk";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://download.anydesk.com/linux/${pname}-${version}-amd64.tar.gz"
-       "https://download.anydesk.com/linux/generic-linux/${pname}-${version}-amd64.tar.gz"
-     ];
--    sha256 = "k85nQH2FWyEXDgB+Pd4yStfNCjkiIGE2vA/YTXLaK4o=";
-+    hash = "sha256-lqfe0hROza/zgcNOSe7jJ1yqqsAIR+kav153g3BsmJw=";
-   };
- 
-   passthru = {
+   desktopItem = makeDesktopItem {
+     name = "AnyDesk";
+-    exec = "@out@/bin/anydesk";
++    exec = "@out@/bin/anydesk %u";
+     icon = "anydesk";
+     desktopName = "AnyDesk";
+     genericName = description;
