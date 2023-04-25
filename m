@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix build on aarch64-darwin
-Date: Tue, 25 Apr 2023 16:15:30 +0000
-Message-ID: <228151.merged.1682439330@nixpkgs.nixlore.dev>
-In-Reply-To: <228151@nixpkgs.nixlore.dev>
-References: <228151@nixpkgs.nixlore.dev>
+Subject: Re: budgie-desktop crashes when searching in budgie menu
+Date: Tue, 25 Apr 2023 16:17:13 +0000
+Message-ID: <228142.c1522071629@nixpkgs.nixlore.dev>
+In-Reply-To: <228142@nixpkgs.nixlore.dev>
+References: <228142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228151
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228142#issuecomment-1522071629
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e6990a4a6a0bd7ec5d35766c912e6b4eab513855.
+I am still here (for now) :laughing: but this runs normally for me as well 
+
+```
+** Message: 00:12:15.294: Application.vala:26: result: 10
+```
+
+(hmmm can we really guarantee "if I can trigger the desktop crash, then using same vala same laptop same setup we can trigger a crash with some different program"?)
