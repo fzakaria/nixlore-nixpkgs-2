@@ -1,32 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizip-ng: 3.0.9 -> 3.0.10
+Subject: [PATCH 0/1] [Backport release-22.11] palemoon: 32.1.0 -> 32.1.1
 Date: Tue, 25 Apr 2023 21:18:19 +0000
-Message-ID: <228069.c1522430430@nixpkgs.nixlore.dev>
-In-Reply-To: <228069@nixpkgs.nixlore.dev>
-References: <228069@nixpkgs.nixlore.dev>
+Message-ID: <228202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228069#issuecomment-1522430430
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228069` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #227891.
 
-  3 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- olive-editor
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
-
-  8 packages built:
-
-- dolphin-emu
-- embree
-- minizip-ng
-- opencolorio
-- openimageio
-- openimageio.bin
-- openimageio.dev
-- openimageio.doc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228202
+base-commit: ec6fde6f0a6398f1d1fdd63ac518dce49bf44f3d
