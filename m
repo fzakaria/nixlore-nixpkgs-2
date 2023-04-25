@@ -1,68 +1,106 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python311Packages.opentypespec: init at 1.9.1
-Date: Tue, 25 Apr 2023 07:49:49 +0000
-Message-ID: <228099.patch.a08c20f482d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] python311Packages.font-v: init at 2.1.0
+Date: Tue, 25 Apr 2023 07:49:50 +0000
+Message-ID: <228099.patch.8a17e333735d@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/a08c20f482d885f85c13c18436bb17be81953bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/8a17e333735d06cfbe74b1470945c55c080ee17d
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/opentypespec/default.nix   | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentypespec/default.nix
+ .../python-modules/font-v/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/font-v/default.nix
 
-diff --git a/pkgs/development/python-modules/opentypespec/default.nix b/pkgs/development/python-modules/opentypespec/default.nix
+diff --git a/pkgs/development/python-modules/font-v/default.nix b/pkgs/development/python-modules/font-v/default.nix
 new file mode 100644
-index 000000000000..c4bf0cde2c97
+index 000000000000..8a43dd52adea
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentypespec/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/font-v/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, unittestCheckHook
++, fetchFromGitHub
++, fonttools
++, git
++, gitpython
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opentypespec";
-+  version = "1.9.1";
++  pname = "font-v";
++  version = "2.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-fOEHmtlCkFhn1jyIA+CsHIfud7x3PPb7UWQsnrVyDqY=";
++  # PyPI source tarballs omit tests, fetch from Github instead
++  src = fetchFromGitHub {
++    owner = "source-foundry";
++    repo = "font-v";
++    rev = "v${version}";
++    hash = "sha256-ceASyYcNul5aWPAPGajCQrqsQ3bN1sE+nMbCbj7f35w=";
 +  };
++
++  propagatedBuildInputs = [
++    fonttools
++    gitpython
++  ];
 +
 +  doCheck = true;
 +  nativeCheckInputs = [
-+    unittestCheckHook
++    git
++    pytestCheckHook
 +  ];
-+  unittestFlagsArray = [ "-s" "test" "-v" ];
++  preCheck = ''
++    # Many tests assume they are running from a git checkout, although they
++    # don't care which one. Create a dummy git repo to satisfy the tests:
++    git init -b main
++    git config user.email test@example.invalid
++    git config user.name Test
++    git commit --allow-empty --message 'Dummy commit for tests'
++  '';
++  disabledTests = [
++    # These tests assume they are actually running from a font-v git checkout,
++    # so just skip them:
++    "test_utilities_get_gitrootpath_function"
++  ];
 +
 +  meta = with lib; {
-+    description = "Python library for OpenType specification metadata";
-+    homepage = "https://github.com/simoncozens/opentypespec-py";
-+    license = licenses.asl20;
++    description = "Python utility for manipulating font version headers";
++    homepage = "https://github.com/source-foundry/font-v";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
 +}
 +
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61a3157a37c9..8dcdcdc6baf4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1806,6 +1806,8 @@ with pkgs;
+ 
+   ethq = callPackage ../os-specific/linux/ethq { };
+ 
++  font-v = with python3Packages; toPythonApplication font-v;
++
+   weidu = callPackage ../tools/games/weidu { };
+ 
+   weylus = callPackage ../applications/graphics/weylus  {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5127c7f17d2..869236aedd14 100644
+index 869236aedd14..6b1fc1da26cb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8641,6 +8641,8 @@ self: super: with self; {
+@@ -4192,6 +4192,8 @@ self: super: with self; {
  
-   opentsne = callPackage ../development/python-modules/opentsne { };
+   fontmake = callPackage ../development/python-modules/fontmake { };
  
-+  opentypespec = callPackage ../development/python-modules/opentypespec { };
++  font-v = callPackage ../development/python-modules/font-v { };
 +
-   openvino = callPackage ../development/python-modules/openvino {
-     openvino-native = pkgs.openvino.override {
-       inherit python;
+   skia-pathops = callPackage ../development/python-modules/skia-pathops {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
+   };
