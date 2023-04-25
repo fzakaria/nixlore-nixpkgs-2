@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frigate: init at 0.12.0
-Date: Sat, 22 Apr 2023 13:26:50 +0000
-Message-ID: <214428.c1518657478@nixpkgs.nixlore.dev>
-In-Reply-To: <214428@nixpkgs.nixlore.dev>
-References: <214428@nixpkgs.nixlore.dev>
+Subject: Re: readelf: Error: /lib64/libtbb.so: Failed to read file header
+Date: Tue, 25 Apr 2023 18:08:39 +0000
+Message-ID: <214287.c1522205333@nixpkgs.nixlore.dev>
+In-Reply-To: <214287@nixpkgs.nixlore.dev>
+References: <214287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214428#issuecomment-1518657478
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214287#issuecomment-1522205333
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an initial version for the nginx config. The tests can now run frigate, and it fails to find the camera, that doesn't exist. Would be cool if we could find something to mock the rtmp stream, if anyone knows anything in that field.
+Blender 3.5 from Steam uses this library and it crashes after start with the message "File too short"
+
+On my system it's an ASCII file with the following content:
+
+```
+INPUT (libtbb.so.2)
+```
+
+Looks like a special format that the dynamic loader in steam-run maybe doesn't understand.
+
+PS: Running 23.05.20230422.6c43a34
