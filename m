@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_amazon-ssm-agent_3.0.755.0_=E2=86=92_3.2.81?= =?utf-8?q?5.0?=
-Date: Tue, 25 Apr 2023 21:20:02 +0000
-Message-ID: <226907.c1522432230@nixpkgs.nixlore.dev>
-In-Reply-To: <226907@nixpkgs.nixlore.dev>
-References: <226907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: init
+Date: Tue, 25 Apr 2023 22:38:14 +0000
+Message-ID: <226584.c1522508062@nixpkgs.nixlore.dev>
+In-Reply-To: <226584@nixpkgs.nixlore.dev>
+References: <226584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226907#issuecomment-1522432230
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226584#issuecomment-1522508062
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we applied the patch for CVE-2022-29527 in #204876, the security issue should be mitigated.
-
-An upgrade would be nice, I do not remember why but it was not trivial.
+Rats. Of course once you merge it I find an issue. The order of the sections in the ini file matters with stargazer. So the order they're listed in in the user's confiug needs to be preserved. @AndersonTorres any ideas? I assume that means routes needs to be a list instead of a set.
