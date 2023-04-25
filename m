@@ -1,33 +1,18 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtmultimedia: fix build on aarch64-darwin
-Date: Tue, 25 Apr 2023 14:45:06 +0000
-Message-ID: <228151.patch.112480ffc583@nixpkgs.nixlore.dev>
-In-Reply-To: <228151@nixpkgs.nixlore.dev>
-References: <228151@nixpkgs.nixlore.dev>
+Subject: Re: budgie-desktop crashes when searching in budgie menu
+Date: Tue, 25 Apr 2023 14:45:18 +0000
+Message-ID: <228142.c1521918145@nixpkgs.nixlore.dev>
+In-Reply-To: <228142@nixpkgs.nixlore.dev>
+References: <228142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228151/commits/112480ffc5832399905e0d36bc9fe371bea241a8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228142#issuecomment-1521918145
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtmultimedia.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+And now I am on 45d0a21ce60a3a7b9a80a514b17496bd40d01a96, which has glib 2.74 (830de34f05ba01959cec62a6e47e91547b07fc66 has 2.76). This is going to be weird because with G_SLICE=always-malloc I also cannot reproduce the crash (budgie-desktop 10.7.1), so probably not related to the slice allocator.
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-index 5372def8aea1..cb012ee8bef7 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-@@ -26,8 +26,8 @@ qtModule {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libunwind orc ]
-     ++ lib.optionals stdenv.isLinux [ libpulseaudio elfutils alsa-lib wayland ];
--  propagatedBuildInputs = [ gstreamer gst-plugins-base gst-plugins-good gst-libav ]
--    ++ lib.optionals stdenv.isLinux [ gst-vaapi ]
-+  propagatedBuildInputs =
-+    lib.optionals stdenv.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
-     ++ lib.optionals stdenv.isDarwin [ VideoToolbox ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin
+
+Edit: and it's vala 0.56.4 on 45d0a21ce60a3a7b9a80a514b17496bd40d01a96 (no crash) and 0.56.6 on 830de34f05ba01959cec62a6e47e91547b07fc66 (crash)
