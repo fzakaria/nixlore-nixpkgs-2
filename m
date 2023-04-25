@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.yalexs: 1.3.0 -> 1.3.2
-Date: Tue, 25 Apr 2023 01:33:09 +0000
-Message-ID: <228036.r1399002466@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 01:33:15 +0000
+Message-ID: <228036.merged.1682386395@nixpkgs.nixlore.dev>
 In-Reply-To: <228036@nixpkgs.nixlore.dev>
 References: <228036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228036#pullrequestreview-1399002466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228036
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 571f0a6d49a0d511c6f16a3b59eb15e7d3a467ab.
