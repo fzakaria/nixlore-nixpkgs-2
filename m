@@ -1,21 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeshark: 39.5 -> 40.0
-Date: Tue, 25 Apr 2023 01:05:25 +0000
-Message-ID: <227996.r1398989409@nixpkgs.nixlore.dev>
-In-Reply-To: <227996@nixpkgs.nixlore.dev>
-References: <227996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx-redux: init at 0093bea292920f1d1c3eb7515026b4153fe2e926
+Date: Tue, 25 Apr 2023 01:07:44 +0000
+Message-ID: <227972.c1521020590@nixpkgs.nixlore.dev>
+In-Reply-To: <227972@nixpkgs.nixlore.dev>
+References: <227972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227996#pullrequestreview-1398989409
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227972#issuecomment-1521020590
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>Runs well, except the sound which doesn't work for me (NixOS). I will address with follow-up commits when I figure it out.
 
-Diff and Ofborg LGTM.
-
-Thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+I've managed to fix the sound so that's included now. Only PA/ALSA though, I guess there should be flags enabling all the backends or something.
