@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix(banana-accounting): multiple issues
-Date: Mon, 24 Apr 2023 12:33:51 +0000
-Message-ID: <221820.merged.1682339631@nixpkgs.nixlore.dev>
-In-Reply-To: <221820@nixpkgs.nixlore.dev>
-References: <221820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Microsoft Intune
+Date: Tue, 25 Apr 2023 04:57:15 +0000
+Message-ID: <221628.c1521152711@nixpkgs.nixlore.dev>
+In-Reply-To: <221628@nixpkgs.nixlore.dev>
+References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221820
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1521152711
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c2712dbf09d21f5e76e15170235fd62bf9e1cf4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2129
