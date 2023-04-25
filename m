@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
-Date: Tue, 11 Apr 2023 19:39:56 +0000
-Message-ID: <190921.c1503991650@nixpkgs.nixlore.dev>
-In-Reply-To: <190921@nixpkgs.nixlore.dev>
-References: <190921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird-lg: fix proxy service script
+Date: Tue, 25 Apr 2023 08:55:59 +0000
+Message-ID: <190901.c1521422630@nixpkgs.nixlore.dev>
+In-Reply-To: <190901@nixpkgs.nixlore.dev>
+References: <190901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1503991650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190901#issuecomment-1521422630
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a quick rebase.
-Lets hope that fixes the eval error.
-
-edit: it doesn't. Can you please id into this? I'll try to keep a look out for this PR in my notifications.
+Oh, I've totally overlooked this when doing #226169. Sorry! But with that one merged, I think this can be closed. But thank you anyways for this PR.
