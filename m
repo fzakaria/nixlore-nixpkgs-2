@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.platforms.loongarch64: init
-Date: Tue, 25 Apr 2023 09:16:40 +0000
-Message-ID: <227560.rc1176240072@nixpkgs.nixlore.dev>
-In-Reply-To: <227560.patch.edcad332d938@nixpkgs.nixlore.dev>
-References: <227560@nixpkgs.nixlore.dev> <227560.patch.edcad332d938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 3.31.1 -> 3.31.2
+Date: Tue, 25 Apr 2023 09:18:24 +0000
+Message-ID: <227674.merged.1682414304@nixpkgs.nixlore.dev>
+In-Reply-To: <227674@nixpkgs.nixlore.dev>
+References: <227674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227560#discussion_r1176240072
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227674
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -90,6 +90,10 @@ rec {
->      config = "mipsel-unknown-linux-gnu";
->    } // platforms.fuloong2f_n32;
->  
-> +  loongarch64-linux = {
-
-```suggestion
-  loongarch64 = {
-```
+Merged into master as 015aa01ba8ef3b5e6f017e0f5545dc848acc67d9.
