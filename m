@@ -1,87 +1,69 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] python311Packages.gflanguages: init at 0.5.10
-Date: Tue, 25 Apr 2023 07:49:41 +0000
-Message-ID: <228099.patch.16fc4bb760b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] opentype-sanitizer: init at 9.1.0
+Date: Tue, 25 Apr 2023 07:49:42 +0000
+Message-ID: <228099.patch.4b7e6a634143@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/16fc4bb760b4156c1544c468b0f94ad683668bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/4b7e6a634143459bb379d8060fc914716405ea1a
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gflanguages/default.nix    | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/gflanguages/default.nix
+ .../by-name/op/opentype-sanitizer/package.nix | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/op/opentype-sanitizer/package.nix
 
-diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
+diff --git a/pkgs/by-name/op/opentype-sanitizer/package.nix b/pkgs/by-name/op/opentype-sanitizer/package.nix
 new file mode 100644
-index 000000000000..baaeeb6c9339
+index 000000000000..2e7e7e62180e
 --- /dev/null
-+++ b/pkgs/development/python-modules/gflanguages/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/op/opentype-sanitizer/package.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, protobuf
-+, setuptools-scm
-+, pythonRelaxDepsHook
-+, pytestCheckHook
-+, uharfbuzz
-+, youseedee
++, stdenv
++, fetchFromGitHub
++, freetype
++, gtest
++, lz4
++, meson
++, ninja
++, pkg-config
++, woff2
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "gflanguages";
-+  version = "0.5.10";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "opentype-sanitizer";
++  version = "9.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-JVeI7TlJjbKCa+gGmjylbNiEhX3qmpbLXiH3VpFqgXc=";
++  src = fetchFromGitHub {
++    owner = "khaledhosny";
++    repo = "ots";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-gsNMPNPcfHyOgjJnIrJ5tLYHbCfIfTowEhcaGOUPb2Q=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    protobuf
++  buildInputs = [
++    freetype
++    gtest
++    lz4
++    woff2
 +  ];
 +  nativeBuildInputs = [
-+    setuptools-scm
++    meson
++    ninja
++    pkg-config
 +  ];
 +
 +  doCheck = true;
-+  nativeCheckInputs = [
-+    pythonRelaxDepsHook
-+    pytestCheckHook
-+    uharfbuzz
-+    youseedee
-+  ];
-+
-+  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
-+  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
-+  # so we need to use protobuf 4 here as well to avoid a conflict
-+  # in the closure of fontbakery. It seems to be compatible enough.
-+  pythonRelaxDeps = [ "protobuf" ];
 +
 +  meta = with lib; {
-+    description = "Python library for Google Fonts language metadata";
-+    homepage = "https://github.com/googlefonts/lang";
-+    license = licenses.asl20;
++    description = "Sanitizing parser for OpenType fonts";
++    homepage = "https://github.com/khaledhosny/ots";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b3cd957528c..78c11a9dd6e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4477,6 +4477,8 @@ self: super: with self; {
- 
-   gflags = callPackage ../development/python-modules/gflags { };
- 
-+  gflanguages = callPackage ../development/python-modules/gflanguages { };
-+
-   ghapi = callPackage ../development/python-modules/ghapi { };
- 
-   ghdiff = callPackage ../development/python-modules/ghdiff { };
++})
