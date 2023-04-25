@@ -1,55 +1,92 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.nipype: unbreak
-Date: Tue, 25 Apr 2023 18:08:32 +0000
-Message-ID: <228171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pybids: 0.15.5 -> 0.15.6; unbreak
+Date: Tue, 25 Apr 2023 18:08:33 +0000
+Message-ID: <228171.patch.daa0521a3140@nixpkgs.nixlore.dev>
+In-Reply-To: <228171@nixpkgs.nixlore.dev>
+References: <228171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228171/commits/daa0521a3140ccc8310913844f0087e05b96654b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.pybids: 0.15.5 -> 0.15.6; unbreak
-
-###### Description of changes
-
-Unbreak PyBIDS, Nipype, and Heudiconv.
-
-Results of `nixpkgs-review` on x86_64-NixOS:
-
-```
-2 packages failed to build:
-python311Packages.heudiconv python311Packages.heudiconv.dist
-
-10 packages built:
-python310Packages.heudiconv python310Packages.heudiconv.dist python310Packages.nipype python310Packages.nipype.dist python310Packages.pybids python310Packages.pybids.dist python311Packages.nipype python311Packages.nipype.dist python311Packages.pybids python311Packages.pybids.dist
-```
-
-Failures are due to unrelated `python311Packages.pylibjpeg-libjpeg` build failure.
-
-###### Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228171
-base-commit: 5167d6f405c450221daf839c02393a81145490b5
+ .../python-modules/pybids/default.nix         | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 862cff1b8daf..33660d9165e8 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -1,6 +1,8 @@
+ { buildPythonPackage
+ , lib
+ , fetchPypi
++, fetchpatch
++, formulaic
+ , click
+ , num2words
+ , numpy
+@@ -11,19 +13,36 @@
+ , bids-validator
+ , sqlalchemy
+ , pytestCheckHook
++, versioneer
++, pythonRelaxDepsHook
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.15.5";
++  version = "0.15.6";
+   pname = "pybids";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ryIiWpFoh0KSmyLI4LDn+EkXEYwDIr8/A7opoZJ+bo4=";
++    hash = "sha256-OjWW08tyVDHkF0X3Pa+10HYD/7Gysp5DkEt9LaVxsdM=";
+   };
+ 
++  patches = [
++    # remove after next release
++    (fetchpatch {
++      name = "fix-pybids-sqlalchemy-dep";
++      url = "https://github.com/bids-standard/pybids/commit/5f008dfc282394ef94a68d47dba37ceead9eac9a.patch";
++      hash = "sha256-gx6w35XqDBZ8cTGHeY/mz2xNQqza9E5z8bRJR7mbPcg=";
++      excludes = [ "pyproject.toml" ];  # not in PyPI dist
++    })
++  ];
++
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  pythonRelaxDeps = [ "sqlalchemy" ];
++
+   propagatedBuildInputs = [
+     click
++    formulaic
+     num2words
+     numpy
+     scipy
+@@ -32,18 +51,18 @@ buildPythonPackage rec {
+     patsy
+     bids-validator
+     sqlalchemy
++    versioneer
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+   pythonImportsCheck = [ "bids" ];
++  # looks for missing data:
++  disabledTests = [ "test_config_filename" ];
+ 
+   meta = with lib; {
+     description = "Python tools for querying and manipulating BIDS datasets";
+     homepage = "https://github.com/bids-standard/pybids";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+-    # Doesn't support sqlalchemy >=1.4
+-    # See https://github.com/bids-standard/pybids/issues/680
+-    broken = true;
+   };
+ }
