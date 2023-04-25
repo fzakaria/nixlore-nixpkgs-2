@@ -1,17 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtcreator-qt6: 9.0.2 -> 10.0.0
-Date: Tue, 25 Apr 2023 06:16:23 +0000
-Message-ID: <225306.r1399196841@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 10:37:01 +0000
+Message-ID: <225306.merged.1682419021@nixpkgs.nixlore.dev>
 In-Reply-To: <225306@nixpkgs.nixlore.dev>
 References: <225306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225306#pullrequestreview-1399196841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225306
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as aab374c6b01a0efed109a6ace314a1db3d2fb159.
