@@ -1,79 +1,78 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] python311Packages.beziers: init at 0.5.0
-Date: Tue, 25 Apr 2023 07:49:34 +0000
-Message-ID: <228099.patch.15da12857e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] python311Packages.glyphtools: init at 0.8.0
+Date: Tue, 25 Apr 2023 07:49:35 +0000
+Message-ID: <228099.patch.1e0460a07291@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/15da12857e2b710b6d0f9eb8cfa8c988519989a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/1e0460a072919439562c528758067e4d925dcdc2
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/beziers/default.nix        | 40 +++++++++++++++++++
+ .../python-modules/glyphtools/default.nix     | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/beziers/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glyphtools/default.nix
 
-diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
+diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
 new file mode 100644
-index 000000000000..0bfb5eeb29ee
+index 000000000000..f186863459a7
 --- /dev/null
-+++ b/pkgs/development/python-modules/beziers/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/glyphtools/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, dotmap
-+, matplotlib
-+, pyclipper
-+, unittestCheckHook
++, fetchPypi
++, beziers
++, glyphslib
++, numpy
++, setuptoolsCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "beziers";
-+  version = "0.5.0";
++  pname = "glyphtools";
++  version = "0.8.0";
 +
-+  # PyPI doesn't have a proper source tarball, fetch from Github instead
-+  src = fetchFromGitHub {
-+    owner = "simoncozens";
-+    repo = "beziers.py";
-+    rev = "v${version}";
-+    hash = "sha256-4014u7s47Tfdpa2Q9hKAoHg7Ebcs1/DVW5TpEmoh2bc=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-PXwXHWMJbsi6ZtN+daaXAnlw3gV5DFAhyRxdBa7UP+M=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyclipper
++    beziers
++    glyphslib
++    numpy
 +  ];
 +
++  # A unit test suite does exist, but it only contains a dummy test that
++  # doesn't test anything. It does import the module though so we still run it.
 +  doCheck = true;
 +  nativeCheckInputs = [
-+    dotmap
-+    matplotlib
-+    unittestCheckHook
++    # Upstream apparently prefers the deprecated setuptools 'test' command.
++    setuptoolsCheckHook
 +  ];
-+  unittestFlagsArray = [ "-s" "test" "-v" ];
 +
 +  meta = with lib; {
-+    description = "Python library for manipulating Bezier curves and paths in fonts";
-+    homepage = "https://github.com/simoncozens/beziers.py";
-+    license = licenses.mit;
++    description = "Python library for extracting information from font glyphs";
++    homepage = "https://github.com/simoncozens/glyphtools";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71dbaca69113..9d4bdde6f608 100644
+index 9d4bdde6f608..18b4daa4bcc8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1422,6 +1422,8 @@ self: super: with self; {
+@@ -4204,6 +4204,8 @@ self: super: with self; {
  
-   betterproto = callPackage ../development/python-modules/betterproto { };
+   glyphslib = callPackage ../development/python-modules/glyphslib { };
  
-+  beziers = callPackage ../development/python-modules/beziers { };
++  glyphtools = callPackage ../development/python-modules/glyphtools { };
 +
-   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
+   foobot-async = callPackage ../development/python-modules/foobot-async { };
  
-   bidict = callPackage ../development/python-modules/bidict { };
+   foolscap = callPackage ../development/python-modules/foolscap { };
