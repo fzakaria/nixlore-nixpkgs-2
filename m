@@ -1,38 +1,35 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trufflehog: fix version
-Date: Tue, 25 Apr 2023 14:57:45 +0000
-Message-ID: <228152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trufflehog: fix version
+Date: Tue, 25 Apr 2023 14:57:46 +0000
+Message-ID: <228152.patch.d921f57b57ba@nixpkgs.nixlore.dev>
+In-Reply-To: <228152@nixpkgs.nixlore.dev>
+References: <228152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228152/commits/d921f57b57ba0026f96001498c3c0a9f713630a6
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228152
-base-commit: 91b4b3e6c6fcef2e470b0c5b5c58f8da0ee1157f
+ pkgs/tools/security/trufflehog/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
+index eac792ea8040..fc678bda23a0 100644
+--- a/pkgs/tools/security/trufflehog/default.nix
++++ b/pkgs/tools/security/trufflehog/default.nix
+@@ -16,6 +16,12 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-NnYQGbG4R/Ar0goOtymuohHO36t3UQhjg53ufneCFxQ=";
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=${version}"
++  ];
++
+   # Test cases run git clone and require network access
+   doCheck = false;
+ 
