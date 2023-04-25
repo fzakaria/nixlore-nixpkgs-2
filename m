@@ -1,85 +1,44 @@
-From: "linsui" <linsui555@gmail.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jami: 20230313.0 -> 20230323.0
-Date: Tue, 25 Apr 2023 07:36:29 +0000
-Message-ID: <228098.patch.c9031e998a73@nixpkgs.nixlore.dev>
-In-Reply-To: <228098@nixpkgs.nixlore.dev>
-References: <228098@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] fontbakery: init at 0.10.40
+Date: Tue, 25 Apr 2023 07:49:31 +0000
+Message-ID: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228098/commits/c9031e998a73e01c3849023a8758e2ef961e9c2a
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/jami/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index 2872eb739e42..d7b0a675bb52 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -5,7 +5,7 @@
- , gitUpdater
- , ffmpeg_5
- 
--# for daemon
-+  # for daemon
- , autoreconfHook
- , perl # for pod2man
- , alsa-lib
-@@ -33,7 +33,7 @@
- , webrtc-audio-processing
- , zlib
- 
--# for client
-+  # for client
- , cmake
- , networkmanager # for libnm
- , python3
-@@ -46,16 +46,17 @@
- , qrencode
- , qtmultimedia
- , qtnetworkauth
-+, qtpositioning
- , qtsvg
- , qtwebengine
- , qtwebchannel
- , withWebengine ? true
- 
--# for pjsip
-+  # for pjsip
- , fetchFromGitHub
- , pjsip
- 
--# for opendht
-+  # for opendht
- , opendht
- }:
- 
-@@ -64,14 +65,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "jami";
--  version = "20230313.0";
-+  version = "20230323.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.jami.net";
-     owner = "savoirfairelinux";
-     repo = "jami-client-qt";
-     rev = "stable/${version}";
--    hash = "sha256-3kZ4nn6x1xsXWybyuaY9W07tEM6LFvLL4QtDRPRmob4=";
-+    hash = "sha256-X8iIT8UtI2Vq0Ne5e2ahSPN4g7QLZGnq3SZV/NY+1pY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -169,6 +170,7 @@ stdenv.mkDerivation rec {
-     qtnetworkauth
-     qtdeclarative
-     qtmultimedia
-+    qtpositioning
-     qtsvg
-     qtwebchannel
-   ] ++ lib.optionals withWebengine [
+[Font Bakery](https://github.com/googlefonts/fontbakery) is a command-line tool for checking the quality of font projects.
+
+It's used for example in the build process for the Inter font family.
+
+This PR also includes a number of new Python packages which are dependencies of fontbakery.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- ~[ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
+- [x] Tested, as applicable:
+  - ~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - ~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~
+  - ~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - ~[ ] (Package updates) Added a release notes entry if the change is major or breaking~
+  - ~[ ] (Module updates) Added a release notes entry if the change is significant~
+  - ~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228099
+base-commit: 48d38a834f33f45ab5cf6fd67b177b68cfaf6723
