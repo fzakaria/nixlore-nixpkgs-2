@@ -1,100 +1,52 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages: hook deps to next offset
-Date: Tue, 25 Apr 2023 13:35:18 +0000
-Message-ID: <228139.patch.9bd2b9eb2ff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.wrapPython: hostHost is still correct
+Date: Tue, 25 Apr 2023 13:35:19 +0000
+Message-ID: <228139.patch.ae2008fcd3d9@nixpkgs.nixlore.dev>
 In-Reply-To: <228139@nixpkgs.nixlore.dev>
 References: <228139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139/commits/9bd2b9eb2ff7efeb30175230e5e0a10e2481b522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228139/commits/ae2008fcd3d9dcb436edf079d031c8ba47892e26
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes
+`wrap-python.nix`
 
 ```
-python3.12-packaging> /nix/store/wk4c4cjrrssz3vrq3pxh04wmzd3d93y6-python-runtime-deps-check-hook.sh/nix-support/setup-hook: line 11: /nix/store/vc4xlrlswjpwfjcd1f018ykpdd3rla8i-python3-aarch64-unknown-linux-gnu-3.12.5/bin/python3.12: cannot execute binary file: Exec format error
+passthru = {
+  python1 = python;
+};
 ```
 
-`.override` discards splicing
+```
+nix-repl> p = lib.elemAt pkgsCross.aarch64-multiplatform.flashfocus.nativeBuildInputs 1
+
+nix-repl> p.python1.__spliced
+{
+  buildBuild = «derivation /nix/store/5k1b6g2qgy2a7kiis6snyidzryz6bljl-python3-3.12.5.drv»;
+  buildHost = «derivation /nix/store/5k1b6g2qgy2a7kiis6snyidzryz6bljl-python3-3.12.5.drv»;
+  buildTarget = «derivation /nix/store/5k1b6g2qgy2a7kiis6snyidzryz6bljl-python3-3.12.5.drv»;
+  hostHost = «derivation /nix/store/iqjs63kixgafzs41jkc8m8gizvjwl1lh-python3-aarch64-unknown-linux-gnu-3.12.5.drv»;
+  hostTarget = «derivation /nix/store/5k1b6g2qgy2a7kiis6snyidzryz6bljl-python3-3.12.5.drv»;
+}
+
+```
 ---
- pkgs/development/interpreters/python/hooks/default.nix | 10 +++++-----
- .../interpreters/python/mk-python-derivation.nix       |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/interpreters/python/wrap-python.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index eed2ca01f3cd..f6e20973437c 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -3,7 +3,7 @@ self: dontUse: with self;
- let
-   inherit (python) pythonOnBuildForHost;
-   inherit (pkgs) runCommand;
--  pythonInterpreter = pythonOnBuildForHost.interpreter;
-+  pythonInterpreter = python.interpreter;
-   pythonSitePackages = python.sitePackages;
-   pythonCheckInterpreter = python.interpreter;
-   setuppy = ../run_setup.py;
-@@ -74,7 +74,7 @@ in {
-         inherit pythonOnBuildForHost;
-       };
-     } ./pypa-build-hook.sh) {
--      inherit (pythonOnBuildForHost.pkgs) build;
-+      inherit build;
-     };
- 
-   pipInstallHook = callPackage ({ makePythonHook, pip }:
-@@ -94,7 +94,7 @@ in {
-         inherit pythonInterpreter pythonSitePackages;
-       };
-     } ./pypa-install-hook.sh) {
--      inherit (pythonOnBuildForHost.pkgs) installer;
-+      inherit installer;
-     };
- 
-   pytestCheckHook = callPackage ({ makePythonHook, pytest }:
-@@ -242,9 +242,9 @@ in {
-   sphinxHook = callPackage ({ makePythonHook, installShellFiles }:
-     makePythonHook {
-       name = "python${python.pythonVersion}-sphinx-hook";
--      propagatedBuildInputs = [ pythonOnBuildForHost.pkgs.sphinx installShellFiles ];
-+      propagatedBuildInputs = [ sphinx installShellFiles ];
-       substitutions = {
--        sphinxBuild = "${pythonOnBuildForHost.pkgs.sphinx}/bin/sphinx-build";
-+        sphinxBuild = "${sphinx}/bin/sphinx-build";
-       };
-     } ./sphinx-hook.sh) {};
- }
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index d75fea0eaef1..0088900a5477 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -262,7 +262,7 @@ let
-       setuptoolsBuildHook
-     ] ++ optionals (format' == "pyproject") [(
-       if isBootstrapPackage then
--        pypaBuildHook.override {
-+        python.pythonOnBuildForHost.pkgs.pypaBuildHook.override {
-           inherit (python.pythonOnBuildForHost.pkgs.bootstrap) build;
-           wheel = null;
-         }
-@@ -270,7 +270,7 @@ let
-         pypaBuildHook
-     ) (
-       if isBootstrapPackage then
--        pythonRuntimeDepsCheckHook.override {
-+        python.pythonOnBuildForHost.pkgs.pythonRuntimeDepsCheckHook.override {
-           inherit (python.pythonOnBuildForHost.pkgs.bootstrap) packaging;
-         }
-       else
-@@ -281,7 +281,7 @@ let
-       eggUnpackHook eggBuildHook eggInstallHook
-     ] ++ optionals (format' != "other") [(
-       if isBootstrapInstallPackage then
--        pypaInstallHook.override {
-+        python.pythonOnBuildForHost.pkgs.pypaInstallHook.override {
-           inherit (python.pythonOnBuildForHost.pkgs.bootstrap) installer;
-         }
-       else
+diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+index 3233fac3ddb7..d938eedcb487 100644
+--- a/pkgs/development/interpreters/python/wrap-python.nix
++++ b/pkgs/development/interpreters/python/wrap-python.nix
+@@ -9,7 +9,7 @@ makePythonHook {
+       substitutions.sitePackages = python.sitePackages;
+       substitutions.executable = python.interpreter;
+       substitutions.python = python.pythonOnBuildForHost;
+-      substitutions.pythonHost = python.__spliced.targetTarget or python;
++      substitutions.pythonHost = python.__spliced.hostHost or python;
+       substitutions.magicalSedExpression = let
+         # Looks weird? Of course, it's between single quoted shell strings.
+         # NOTE: Order DOES matter here, so single character quotes need to be
