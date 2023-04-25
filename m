@@ -1,15 +1,16 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
-Date: Tue, 25 Apr 2023 12:33:06 +0000
-Message-ID: <227401.c1521712146@nixpkgs.nixlore.dev>
-In-Reply-To: <227401@nixpkgs.nixlore.dev>
-References: <227401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.torch-bin: 1.13.1 -> 2.0.0
+Date: Tue, 25 Apr 2023 12:55:02 +0000
+Message-ID: <227420.c1521742392@nixpkgs.nixlore.dev>
+In-Reply-To: <227420@nixpkgs.nixlore.dev>
+References: <227420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401#issuecomment-1521712146
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227420#issuecomment-1521742392
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On extra thing I'd just like to mention for the record, with changes like these the meaning of `services.maddy.config` is moving more and more to a meaning I'd expect from `extraConfig`. Since more and more settings are configured in a Non-overridable manner based on the settings, while `config` suggest full configurability. This is currently only applicable to a very limited number of settings, so I'm fine with it. But if more and more settings are moved to structured settings (which I'm fully in favor of), I believe `config` will need to be renamed to `extraConfig` at some point (or also implement the structured and literal config dualism known from nginx).
+The previous version worked without manipulating the library path, so I'm concerned about unnecessary modifications.
+I'll see what updated tomorrow.
