@@ -1,17 +1,15 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins: add sdkman-for-fish
-Date: Tue, 25 Apr 2023 20:51:21 +0000
-Message-ID: <227125.c1522399059@nixpkgs.nixlore.dev>
-In-Reply-To: <227125@nixpkgs.nixlore.dev>
-References: <227125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80Extensions.blackfire: 1.86.6 -> 1.86.8
+Date: Tue, 25 Apr 2023 20:56:15 +0000
+Message-ID: <227400.merged.1682456175@nixpkgs.nixlore.dev>
+In-Reply-To: <227400@nixpkgs.nixlore.dev>
+References: <227400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227125#issuecomment-1522399059
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227400
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p fish fishPlugins.sdkman-for-fish -I nixpkgs=. --run fish`  just uses the `sdkman-for-fish` from my `~/.config/fish` ... but trying a different plugin doesn't seem to get me anywhere either (I tried `z` which I have not installed and the `z` command was not available inside nix-shell).
-
-Testing before it's available in unstable seems to be way above my current nix skills.
+Merged into master as 2ab9e17d2d287e53608e0b79adb1f34e6681fe55.
