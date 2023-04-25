@@ -1,15 +1,40 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Max Hausch" <max.hausch@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge pull request #225570 from risicle/ris-owslib-0.28.1-r22.11
-Date: Tue, 25 Apr 2023 17:49:03 +0000
-Message-ID: <228168.patch.c611fab7ece8@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] anydesk: 6.2.0 -> 6.2.1
+Date: Tue, 25 Apr 2023 17:49:04 +0000
+Message-ID: <228168.patch.868bc940f8da@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/c611fab7ece8aa2e50e8a0d7d8e66ddd94c90c39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/868bc940f8daa7addefa29c6bd9f8e336bb447c1
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c611fab7ece8aa2e50e8a0d7d8e66ddd94c90c39 is a merge and has no patch of its own.]
+(cherry picked from commit f9a12cd4dc4b279ffd624bfeff866c14849318e4)
+---
+ pkgs/applications/networking/remote/anydesk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
+index 7d7009e02431..53457db2935f 100644
+--- a/pkgs/applications/networking/remote/anydesk/default.nix
++++ b/pkgs/applications/networking/remote/anydesk/default.nix
+@@ -18,14 +18,14 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "anydesk";
+-  version = "6.2.0";
++  version = "6.2.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://download.anydesk.com/linux/${pname}-${version}-amd64.tar.gz"
+       "https://download.anydesk.com/linux/generic-linux/${pname}-${version}-amd64.tar.gz"
+     ];
+-    sha256 = "k85nQH2FWyEXDgB+Pd4yStfNCjkiIGE2vA/YTXLaK4o=";
++    hash = "sha256-lqfe0hROza/zgcNOSe7jJ1yqqsAIR+kav153g3BsmJw=";
+   };
+ 
+   passthru = {
