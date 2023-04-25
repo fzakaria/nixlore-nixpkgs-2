@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.warpinator: 1.4.5 -> 1.6.1
-Date: Tue, 25 Apr 2023 05:31:42 +0000
-Message-ID: <228083.c1521174940@nixpkgs.nixlore.dev>
-In-Reply-To: <228083@nixpkgs.nixlore.dev>
-References: <228083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 0.40.5 -> 0.40.6
+Date: Tue, 25 Apr 2023 05:34:04 +0000
+Message-ID: <228066.merged.1682400844@nixpkgs.nixlore.dev>
+In-Reply-To: <228066@nixpkgs.nixlore.dev>
+References: <228066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228083#issuecomment-1521174940
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228066
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into the bubblewrap mode - [linuxmint/warpinator#173](//github.com/linuxmint/warpinator/issues/173) and needs some patching I think
+Merged into master as 4e13ca416ece27ec5a5ed658b64d7949dd3ec0dd.
