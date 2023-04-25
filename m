@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.17.1 -> 1.17.2
-Date: Tue, 25 Apr 2023 14:10:13 +0000
-Message-ID: <228105.r1400015368@nixpkgs.nixlore.dev>
-In-Reply-To: <228105@nixpkgs.nixlore.dev>
-References: <228105@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: Detaching yubikey during the process removes the passphrase
+Date: Tue, 25 Apr 2023 14:11:47 +0000
+Message-ID: <228141.c1521862698@nixpkgs.nixlore.dev>
+In-Reply-To: <228141@nixpkgs.nixlore.dev>
+References: <228141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228105#pullrequestreview-1400015368
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228141#issuecomment-1521862698
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and Ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Unfortunately, I don't own Yubikeys and I am not interested in their hardware, but I am interested into more generic hardware keys support. Though, this piece of code is too much tailored for Yubikeys.
