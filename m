@@ -1,43 +1,51 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corerad: 1.2.1 -> 1.2.2
-Date: Tue, 25 Apr 2023 18:13:17 +0000
-Message-ID: <228172.patch.c3a60a4ece65@nixpkgs.nixlore.dev>
-In-Reply-To: <228172@nixpkgs.nixlore.dev>
-References: <228172@nixpkgs.nixlore.dev>
+Subject: [regression] Using `prev.*Platform` in overlays causes infinite recursion in `nixpkgs-unstable`
+Date: Tue, 25 Apr 2023 18:18:55 +0000
+Message-ID: <228173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228172/commits/c3a60a4ece65217f54b52f3a507dee80a2fa2ebf
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228173
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mdlayher/corerad/blob/main/CHANGELOG.md#v122
----
- pkgs/tools/networking/corerad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Using `prev.*Platform` in overlays causes infinite recursion in `nixpkgs-unstable`, but works fine on "channel" branches
 
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-index 47187961ffe7..bf24bba428a1 100644
---- a/pkgs/tools/networking/corerad/default.nix
-+++ b/pkgs/tools/networking/corerad/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "corerad";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "mdlayher";
-     repo = "corerad";
-     rev = "v${version}";
--    sha256 = "sha256-JhdR1UKHnzXIUoe1shb3IZne3q198NLwRROEYuKsnW4=";
-+    sha256 = "sha256-cBP4jJhnIx+UwcbuQ3xbpImkLX4jSnsyvwfOEs31On4=";
-   };
- 
--  vendorSha256 = "sha256-w15dRxIBzDN5i4RNEDuSfCHHb4wc4fw1B2wjlTk40iE=";
-+  vendorSha256 = "sha256-RkwfHjWu40AW+7zLc+sY5p2nyy3YPHk5sjt6foC103k=";
- 
-   # Since the tarball pulled from GitHub doesn't contain git tag information,
-   # we fetch the expected tag's timestamp from a file in the root of the
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use e.g. `prev.hostPlatform.isLinux` to conditionally override a package in an overlay
+2. Observe infinite recursion on 2362848adf8def2866fabbffc50462e929d7fffb
+3. Switch to a "channel", e.g. 29c07054efdbbb8719e8e5487c86878215b7205a from `nixpkgs-22.11-darwin`
+4. Observe success
+
+Here's a reproducer https://github.com/rvolosatovs/nixpkgs-overlay-regression (try `nix flake check`)
+
+E.g.:
+```
+$ nix flake check github:rvolosatovs/nixpkgs-overlay-regression
+error: infinite recursion encountered
+
+       at /nix/store/22z4n4mxs2vz3l3lg41dz3mgnq1d4wxs-source/pkgs/top-level/aliases.nix:20:6:
+
+           19|
+           20| with self;
+             |      ^
+           21|
+(use '--show-trace' to show detailed location information)
+```
+
+```
+$ nix flake check --override-input nixpkgs 'github:NixOS/nixpkgs/nixpkgs-22.11-darwin' github:rvolosatovs/nixpkgs-overlay-regression
+warning: not writing modified lock file of flake 'github:rvolosatovs/nixpkgs-overlay-regression':
+• Updated input 'nixpkgs':
+    'github:nixos/nixpkgs/2362848adf8def2866fabbffc50462e929d7fffb' (2023-04-21)
+  → 'github:NixOS/nixpkgs/29c07054efdbbb8719e8e5487c86878215b7205a' (2023-04-25)
+trace: this causes an infinite recursion on `nixpkgs-unstable`
+```
+### Expected behavior
+Success, just like on "channel" branches (see second example above)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228173
