@@ -1,71 +1,40 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.nixos-test-driver.node-name: init
-Date: Tue, 25 Apr 2023 08:52:49 +0000
-Message-ID: <228111.patch.e207f4a116a6@nixpkgs.nixlore.dev>
-In-Reply-To: <228111@nixpkgs.nixlore.dev>
-References: <228111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evcc: 0.116.3 -> 0.116.4
+Date: Tue, 25 Apr 2023 08:55:17 +0000
+Message-ID: <228112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228111/commits/e207f4a116a64ee5468cd04d4311d5dc0b1e618e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228112
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                   |  1 +
- nixos/tests/nixos-test-driver/node-name.nix | 33 +++++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 nixos/tests/nixos-test-driver/node-name.nix
+https://github.com/evcc-io/evcc/releases/tag/0.116.4
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9257fc607fc9..2f0a6a8f6927 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -70,6 +70,7 @@ in {
-   # Testing the test driver
-   nixos-test-driver = {
-     extra-python-packages = handleTest ./nixos-test-driver/extra-python-packages.nix {};
-+    node-name = runTest ./nixos-test-driver/node-name.nix;
-   };
- 
-   # NixOS vm tests and non-vm unit tests
-diff --git a/nixos/tests/nixos-test-driver/node-name.nix b/nixos/tests/nixos-test-driver/node-name.nix
-new file mode 100644
-index 000000000000..31386813a516
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/node-name.nix
-@@ -0,0 +1,33 @@
-+{
-+  name = "nixos-test-driver.node-name";
-+  nodes = {
-+    "ok" = { };
-+
-+    # Valid node name, but not a great host name.
-+    "one_two" = { };
-+
-+    # Valid node name, good host name
-+    "a-b" = { };
-+
-+    # TODO: would be nice to test these eval failures
-+    # Not allowed by lib/testing/network.nix (yet?)
-+    # "foo.bar" = { };
-+    # Not allowed.
-+    # "not ok" = { }; # not ok
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    with subtest("python vars exist and machines are reachable through test backdoor"):
-+      ok.succeed("true")
-+      one_two.succeed("true")
-+      a_b.succeed("true")
-+
-+    with subtest("hostname is derived from the node name"):
-+      ok.succeed("hostname | tee /dev/stderr | grep '^ok$'")
-+      one_two.succeed("hostname | tee /dev/stderr | grep '^onetwo$'")
-+      a_b.succeed("hostname | tee /dev/stderr | grep '^a-b$'")
-+
-+  '';
-+}
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228112
+base-commit: 776ffe1518e700744072d9724c3b3d8ba22864b0
