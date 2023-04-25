@@ -1,24 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: Add tls option
-Date: Tue, 25 Apr 2023 10:55:37 +0000
-Message-ID: <227401.rc1176348116@nixpkgs.nixlore.dev>
-In-Reply-To: <227401.patch.616ba4ae5cad@nixpkgs.nixlore.dev>
-References: <227401@nixpkgs.nixlore.dev> <227401.patch.616ba4ae5cad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flock: 0.2.3 -> 0.4.0
+Date: Tue, 25 Apr 2023 11:00:37 +0000
+Message-ID: <227221.c1521594662@nixpkgs.nixlore.dev>
+In-Reply-To: <227221@nixpkgs.nixlore.dev>
+References: <227221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227401#discussion_r1176348116
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227221#issuecomment-1521594662
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
-> @@ -215,6 +214,39 @@ in {
->          '';
->        };
->  
-> +      tls = {
-> +        loader = mkOption {
-> +          type = types.enum [ "file" "off" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe a `null` or `false` to disable tls config generation could work? (See comment down below for context)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2134
