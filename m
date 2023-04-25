@@ -1,15 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.33.2 -> 4.33.3
-Date: Tue, 25 Apr 2023 06:57:20 +0000
-Message-ID: <228074.merged.1682405840@nixpkgs.nixlore.dev>
-In-Reply-To: <228074@nixpkgs.nixlore.dev>
-References: <228074@nixpkgs.nixlore.dev>
+Subject: Package request: onnxruntime-gpu
+Date: Tue, 25 Apr 2023 07:06:12 +0000
+Message-ID: <228093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228074
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228093
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abdbf67a29e2985aa4ef669d8cf7a0de06d5b799.
+**Project description**
+
+ONNX Runtime: cross-platform, high performance ML inferencing and training accelerator .
+
+Onnxruntime is already packaged. I would like to have the version with gpu support to be able to package obs-backgroundremoval with gpu support (https://github.com/royshil/obs-backgroundremoval/pull/253).
+
+Related: https://github.com/NixOS/nixpkgs/issues/93830
+
+@jonringer @puffnfresh @ck3d @cbourjau @zhaofengli 
+
+**Metadata**
+
+* homepage URL: https://onnxruntime.ai/
+* source URL: https://github.com/microsoft/onnxruntime/
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228093
