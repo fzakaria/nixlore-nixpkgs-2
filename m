@@ -1,15 +1,16 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "szaffarano" <szaffarano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2023.2.4 -> 2023.3.5
-Date: Tue, 25 Apr 2023 13:55:41 +0000
-Message-ID: <225522.merged.1682430941@nixpkgs.nixlore.dev>
-In-Reply-To: <225522@nixpkgs.nixlore.dev>
-References: <225522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buku: 4.7 -> 4.8
+Date: Tue, 25 Apr 2023 15:17:33 +0000
+Message-ID: <225293.c1521976554@nixpkgs.nixlore.dev>
+In-Reply-To: <225293@nixpkgs.nixlore.dev>
+References: <225293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225522
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225293#issuecomment-1521976554
+X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a8a32f6093d278975e27c0075530fc377a09e8.
+Hi @thiagokokada please could you re-approve the PR if you consider the amended commit is fine?
+Thanks
