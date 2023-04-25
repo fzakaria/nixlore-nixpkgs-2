@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules: add serverspec, specinfra, sfl, net-telnet
+Subject: Re: [PATCH 0/1] serverspec: init at 2.42.2
 Date: Tue, 25 Apr 2023 20:44:14 +0000
-Message-ID: <226851.c1522391581@nixpkgs.nixlore.dev>
-In-Reply-To: <226851@nixpkgs.nixlore.dev>
-References: <226851@nixpkgs.nixlore.dev>
+Message-ID: <226890.c1522391558@nixpkgs.nixlore.dev>
+In-Reply-To: <226890@nixpkgs.nixlore.dev>
+References: <226890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226851#issuecomment-1522391581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226890#issuecomment-1522391558
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
