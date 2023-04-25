@@ -1,40 +1,79 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-melt: init at 0.1.2
-Date: Tue, 25 Apr 2023 22:57:56 +0000
-Message-ID: <228222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-melt: init at 0.1.2
+Date: Tue, 25 Apr 2023 22:57:57 +0000
+Message-ID: <228222.patch.a6e90dec5f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <228222@nixpkgs.nixlore.dev>
+References: <228222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228222/commits/a6e90dec5f7dd9b6a4a24bd2218d3487163a7cd7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/nix-community/nix-melt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228222
-base-commit: 7a32a141db568abde9bc389845949dc2a454dfd3
+ pkgs/tools/nix/nix-melt/default.nix | 40 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/tools/nix/nix-melt/default.nix
+
+diff --git a/pkgs/tools/nix/nix-melt/default.nix b/pkgs/tools/nix/nix-melt/default.nix
+new file mode 100644
+index 000000000000..3a0b15c8c97f
+--- /dev/null
++++ b/pkgs/tools/nix/nix-melt/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nix-melt";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "nix-community";
++    repo = "nix-melt";
++    rev = "v${version}";
++    hash = "sha256-5V9sPbBb9t4B6yiLrYF+hx6YokGDH6+UsVQBhgqxMbY=";
++  };
++
++  cargoHash = "sha256-yBoaLqynvYC9ebC0zjd2FmSSd53xzn4ralihtCFubAw=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  env = {
++    GEN_ARTIFACTS = "artifacts";
++  };
++
++  postInstall = ''
++    installManPage artifacts/nix-melt.1
++    installShellCompletion artifacts/nix-melt.{bash,fish} --zsh artifacts/_nix-melt
++  '';
++
++  meta = with lib; {
++    description = "A ranger-like flake.lock viewer";
++    homepage = "https://github.com/nix-community/nix-melt";
++    changelog = "https://github.com/nix-community/nix-melt/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58c1f902185a..e132b9953161 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38858,6 +38858,8 @@ with pkgs;
+ 
+   nix-linter = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-linter);
+ 
++  nix-melt = callPackage ../tools/nix/nix-melt { };
++
+   nixos-option = callPackage ../tools/nix/nixos-option { nix = nixVersions.nix_2_3; };
+ 
+   nix-pin = callPackage ../tools/package-management/nix-pin { };
