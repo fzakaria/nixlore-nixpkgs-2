@@ -1,32 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.mkDerivation: New `intermediates` output
-Date: Tue, 25 Apr 2023 10:01:32 +0000
-Message-ID: <227985.rc1176292953@nixpkgs.nixlore.dev>
-In-Reply-To: <227985.patch.77b857ffc9c5@nixpkgs.nixlore.dev>
-References: <227985@nixpkgs.nixlore.dev> <227985.patch.77b857ffc9c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.55.0->2.57.0
+Date: Tue, 25 Apr 2023 11:12:15 +0000
+Message-ID: <227884.merged.1682421135@nixpkgs.nixlore.dev>
+In-Reply-To: <227884@nixpkgs.nixlore.dev>
+References: <227884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227985#discussion_r1176292953
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227884
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -534,6 +534,15 @@ with lib.maintainers; {
-> [...]
->  
-> +  mercury = {
-> +    members = [
-> +      _9999years
-> +      Gabriella439
-> +    ];
-> +    scope = "mercury.com engineers working on Haskell.";
-> +    shortName = "Mercury";
-
-For consistency with the other company teams.
-
-```suggestion
-    scope = "Group registry for packages maintained by Mercury";
-    shortName = "Mercury Employees";
-```
+Merged into master as 52cb19f80383e0760a280aae4d0a19b11239b59b.
