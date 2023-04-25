@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 2.14.3 -> 2.15.0
-Date: Tue, 25 Apr 2023 01:58:09 +0000
-Message-ID: <227933.merged.1682387889@nixpkgs.nixlore.dev>
-In-Reply-To: <227933@nixpkgs.nixlore.dev>
-References: <227933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmodeler: 1.0.2 -> 1.0.3
+Date: Tue, 25 Apr 2023 02:00:31 +0000
+Message-ID: <227977.r1399018863@nixpkgs.nixlore.dev>
+In-Reply-To: <227977@nixpkgs.nixlore.dev>
+References: <227977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227977#pullrequestreview-1399018863
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4d0942b19d99d344a1feae42655b4c241bafb68.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
