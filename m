@@ -1,89 +1,94 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python311Packages.fontfeatures: init at 1.8.0
-Date: Tue, 25 Apr 2023 07:49:37 +0000
-Message-ID: <228099.patch.60553f445ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] python311Packages.babelfont: init at 3.0.1
+Date: Tue, 25 Apr 2023 07:49:38 +0000
+Message-ID: <228099.patch.a65c860ec5df@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/60553f445ae56b9e05a05a02a34324c165d8712e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/a65c860ec5df7aa41d506756504556bdad98c504
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fontfeatures/default.nix   | 50 +++++++++++++++++++
+ .../python-modules/babelfont/default.nix      | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/fontfeatures/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/babelfont/default.nix
 
-diff --git a/pkgs/development/python-modules/fontfeatures/default.nix b/pkgs/development/python-modules/fontfeatures/default.nix
+diff --git a/pkgs/development/python-modules/babelfont/default.nix b/pkgs/development/python-modules/babelfont/default.nix
 new file mode 100644
-index 000000000000..2ea5247d38c8
+index 000000000000..4cd3e809a890
 --- /dev/null
-+++ b/pkgs/development/python-modules/fontfeatures/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/babelfont/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, beziers
++, fetchFromGitHub
++, cu2qu
++, defcon
++, fontfeatures
 +, fonttools
-+, fs
-+, glyphtools
-+, lxml
++, glyphslib
++, openstep-plist
++, orjson
++, poetry-core
 +, pytestCheckHook
-+, youseedee
++, ufoLib2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fontfeatures";
-+  version = "1.8.0";
++  pname = "babelfont";
++  version = "3.0.1";
 +
-+  src = fetchPypi {
-+    pname = "fontFeatures";
-+    inherit version;
-+    hash = "sha256-XLJD91IyUUjeSqdhWFfIqv9yISPcbU4bgRvXETSHOiY=";
++  # PyPI source tarballs omit tests, fetch from Github instead
++  src = fetchFromGitHub {
++    owner = "simoncozens";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-1DHcJDVaCgIAODyf5UUrXej8x3ySD4+6/KtxuF2yFV4=";
 +  };
 +
++  pyproject = true;
++
 +  propagatedBuildInputs = [
-+    beziers
++    cu2qu
++    fontfeatures
 +    fonttools
-+    fs
-+    glyphtools
-+    lxml
-+    youseedee
++    glyphslib
++    openstep-plist
++    orjson
++    ufoLib2
++  ];
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
 +  doCheck = true;
 +  nativeCheckInputs = [
++    defcon
 +    pytestCheckHook
-+  ];
-+  disabledTestPaths = [
-+    # These tests require babelfont but we have to leave it out and skip them
-+    # to break the cyclic dependency with babelfont.
-+    "tests/test_shaping_generic.py"
-+    "tests/test_shaping_harfbuzz.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python library for compiling OpenType font features";
-+    homepage = "https://github.com/simoncozens/fontFeatures";
++    description = "Python library to load, examine, and save fonts in a variety of formats";
++    homepage = "https://github.com/simoncozens/babelfont";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7eedc88faada..dbb8561a02a6 100644
+index dbb8561a02a6..aa413a8499cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4169,6 +4169,8 @@ self: super: with self; {
+@@ -1253,6 +1253,8 @@ self: super: with self; {
  
-   fontawesomefree = callPackage ../development/python-modules/fontawesomefree { };
+   babelfish = callPackage ../development/python-modules/babelfish { };
  
-+  fontfeatures = callPackage ../development/python-modules/fontfeatures { };
++  babelfont = callPackage ../development/python-modules/babelfont { };
 +
-   fontforge = toPythonModule (pkgs.fontforge.override {
-     withPython = true;
-     inherit python;
+   babelgladeextractor = callPackage ../development/python-modules/babelgladeextractor { };
+ 
+   bambi = callPackage ../development/python-modules/bambi { };
