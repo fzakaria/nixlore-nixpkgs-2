@@ -1,15 +1,15 @@
-From: "mjsir911" <mjsir911@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package php-with-extensions-7.3.25 be without phpize,and no php-dev package
-Date: Sat, 22 Apr 2023 22:18:18 +0000
-Message-ID: <110826.c1518883826@nixpkgs.nixlore.dev>
-In-Reply-To: <110826@nixpkgs.nixlore.dev>
-References: <110826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.darling: fix build on case-insensitive filesystems
+Date: Tue, 25 Apr 2023 20:28:54 +0000
+Message-ID: <110685.closed.1682454534@nixpkgs.nixlore.dev>
+In-Reply-To: <110685@nixpkgs.nixlore.dev>
+References: <110685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110826#issuecomment-1518883826
-X-GitHub-Login: mjsir911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110685
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still suffering from this
+Closed without merging.
