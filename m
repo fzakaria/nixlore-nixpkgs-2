@@ -1,17 +1,17 @@
-From: "BKSalman" <BKSalman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ytdlp-gui: init at 0.2.5
-Date: Tue, 25 Apr 2023 09:03:43 +0000
-Message-ID: <224140.c1521434023@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 09:07:37 +0000
+Message-ID: <224140.c1521439889@nixpkgs.nixlore.dev>
 In-Reply-To: <224140@nixpkgs.nixlore.dev>
 References: <224140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#issuecomment-1521434023
-X-GitHub-Login: BKSalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#issuecomment-1521439889
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I fixed it :) !
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2132
