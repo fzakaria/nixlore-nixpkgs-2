@@ -1,23 +1,24 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "wsx-udscbt" <wsx-udscbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
-Date: Mon, 24 Apr 2023 20:42:50 +0000
-Message-ID: <200020.c1520799998@nixpkgs.nixlore.dev>
-In-Reply-To: <200020@nixpkgs.nixlore.dev>
-References: <200020@nixpkgs.nixlore.dev>
+Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
+Date: Tue, 25 Apr 2023 04:15:36 +0000
+Message-ID: <199563.c1521132598@nixpkgs.nixlore.dev>
+In-Reply-To: <199563@nixpkgs.nixlore.dev>
+References: <199563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1520799998
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1521132598
+X-GitHub-Login: wsx-udscbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally took time to fix those conflict. Here are the test I did (and that I’ll likely do again on next update):
+> @wsx-udscbt would you mind putting nix files in nix repositories, instead of upstream?
 
-displaying portrait list of a monster
-displaying the animated sprite of a monster (check wan and skytemple-rust)
-test fetching extra sprite data from the server (the loup icon in sprite, test graphql and network)
-displaying the graphical stat (test HTML rendering)
-testing decoding and saving a script (test ExplorerScript)
-testing starting the debugger (test py-desmume)
-apply ASM patch (test armips)
+Having the nix flakes upstream not only helps with packaging, but also helps with setting up a quick development environment for Nix users to hack on the project. The cosmic-comp repo also has a CI running with the Nix flakes.
+Additionally, I believe the way I packaged cosmic (by using crane) is not the preferred way for Rust packages in nixpkgs, and moving them directly here may get rejected.
+
+>  cosmic epoch does not require meson any more. the nix files still refer to meson as nobody knows how to deal with nix files, and you as well have no time to maintain them.
+
+Thanks for pointing out the issue, and I do notice some changes in the build process of cosmic epoch sub-repos leading to unsuccessful builds.
+But I think the best way to address this is to fix the Nix flakes upstream, and setup CI in more repos to monitor the build status better.
+Admittedly I don't have much time around, but I'll try to address this in the future.
