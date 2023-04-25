@@ -1,23 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-hypervisor-firmware: fix build
-Date: Tue, 25 Apr 2023 01:04:12 +0000
-Message-ID: <228038.rc1175917266@nixpkgs.nixlore.dev>
-In-Reply-To: <228038.patch.78c48eccca3c@nixpkgs.nixlore.dev>
-References: <228038@nixpkgs.nixlore.dev> <228038.patch.78c48eccca3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeshark: 39.5 -> 40.0
+Date: Tue, 25 Apr 2023 01:05:25 +0000
+Message-ID: <227996.r1398989409@nixpkgs.nixlore.dev>
+In-Reply-To: <227996@nixpkgs.nixlore.dev>
+References: <227996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228038#discussion_r1175917266
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227996#pullrequestreview-1398989409
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
-> @@ -41,6 +41,9 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "sha256-edi6/Md6KebKM3wHArZe1htUCg0/BqMVZKA4xEH25GI=";
->  
-> +  # lld: error: unknown argument '-Wl,--undefined=AUDITABLE_VERSION_INFO'
-> +  auditable = false;
+Approved.
 
-this seems to still be needed, sorry for the confusion, but you can omit the other commit
+Diff and Ofborg LGTM.
+
+Thanks bot!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
