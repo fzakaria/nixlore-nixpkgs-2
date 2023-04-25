@@ -1,34 +1,19 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qemu: vmnet networking needs elevated permissions on darwin
-Date: Mon, 24 Apr 2023 15:27:53 +0000
-Message-ID: <121903.c1520391500@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 00:39:52 +0000
+Message-ID: <121903.c1521005680@nixpkgs.nixlore.dev>
 In-Reply-To: <121903@nixpkgs.nixlore.dev>
 References: <121903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-1520391500
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903#issuecomment-1521005680
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layday @lloeki Is this still an issue? If so is there a different way for me to test? I'm tinkering with MacOS codesigning and entitlements issues in other projects and would be happy to try to help.
+@n8henrie - my impression is that qemu from nixpkgs now has working HVF support on aarch64-darwin due to the `sigtool` fixes that @thefloweringash and I collaborated on.
 
-```console
-$ /run/current-system/sw/bin/qemu-system-aarch64 -accel help
-Accelerators supported in QEMU binary:
-hvf
-tcg
-```
+Beyond that I am unaware of anyone pursuing the fancier networking entitlements that @lloeki requested.
 
-```
-$ nix run nixpkgs#nix-info -- -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.4.0, macOS 13.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.3`
- - channels(n8henrie): `"darwin, nixpkgs-22.11"`
- - channels(root): `""`
- - nixpkgs: `/Users/n8henrie/.nix-defexpr/channels/nixpkgs`
-```
+If this accurately describes the overall state of things then my only further suggestion is that, documentation-wise, either this issue should be marked fixed and a new one opened for those remaining improvements or that this issue be left open (and possibly retitled) to better reflect the remaining work that could reasonably be done here.
