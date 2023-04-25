@@ -1,19 +1,29 @@
-From: "ingon" <ingon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest ansible fails to run with "unsupported locale setting"
-Date: Tue, 25 Apr 2023 12:26:21 +0000
-Message-ID: <223151.c1521702680@nixpkgs.nixlore.dev>
-In-Reply-To: <223151@nixpkgs.nixlore.dev>
-References: <223151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: build qtdoc and some clear up
+Date: Tue, 25 Apr 2023 18:39:01 +0000
+Message-ID: <223271.rc1176894543@nixpkgs.nixlore.dev>
+In-Reply-To: <223271.patch.a0402498c24a@nixpkgs.nixlore.dev>
+References: <223271@nixpkgs.nixlore.dev> <223271.patch.a0402498c24a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223151#issuecomment-1521702680
-X-GitHub-Login: ingon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223271#discussion_r1176894543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@casty8 I just added 
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtdoc.nix b/pkgs/development/libraries/qt-6/modules/qtdoc.nix
+> @@ -1,9 +1,27 @@
+> [...]
+> +, qtbase
+> +, qttools
+>  }:
+>  
+>  qtModule {
+>    pname = "qtdoc";
+> +  # avoid fix-qt-builtin-paths hook substitute QT_INSTALL_DOCS to qtdoc's path
+> +  prePatch = ''
+
+```suggestion
+  postPatch = ''
 ```
-          LC_ALL="C.UTF-8";
-```
-to my flake's `devShell` and moved on. Haven't had the time to come back and research what's the issue properly.
