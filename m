@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chef-cli: init at 18.2.7
-Date: Tue, 25 Apr 2023 20:44:10 +0000
-Message-ID: <226957.c1522391478@nixpkgs.nixlore.dev>
-In-Reply-To: <226957@nixpkgs.nixlore.dev>
-References: <226957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspec: init at 5.21.29
+Date: Tue, 25 Apr 2023 20:44:11 +0000
+Message-ID: <226933.c1522391499@nixpkgs.nixlore.dev>
+In-Reply-To: <226933@nixpkgs.nixlore.dev>
+References: <226933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226957#issuecomment-1522391478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226933#issuecomment-1522391499
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
