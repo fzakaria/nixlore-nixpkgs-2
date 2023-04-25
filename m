@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] librewolf-unwrapped: 112.0.1-1 -> 112.0.1-2
-Date: Tue, 25 Apr 2023 21:15:11 +0000
-Message-ID: <228200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 112.0.1-1 -> 112.0.1-2
+Date: Tue, 25 Apr 2023 21:15:12 +0000
+Message-ID: <228200.patch.250949c2cdf7@nixpkgs.nixlore.dev>
+In-Reply-To: <228200@nixpkgs.nixlore.dev>
+References: <228200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228200/commits/250949c2cdf7df59a8503967e78c8d1feea30aa1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #227547.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f510a301579a0c7beb953c53dd682f92ee73535e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228200
-base-commit: ec6fde6f0a6398f1d1fdd63ac518dce49bf44f3d
+ pkgs/applications/networking/browsers/librewolf/src.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 472bbbe27142..a84b2a038ae7 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,8 +1,8 @@
+ {
+-  "packageVersion": "112.0.1-1",
++  "packageVersion": "112.0.1-2",
+   "source": {
+-    "rev": "112.0.1-1",
+-    "sha256": "0bk3idpl11n4gwk8rgfi2pilwx9n56s8dpp7y599h17mlrsw8az4"
++    "rev": "112.0.1-2",
++    "sha256": "1pm4ilc2zx6qx3qqjl7ypl51mcfwq22abi850kq7l3pznb2z0ljw"
+   },
+   "firefox": {
+     "version": "112.0.1",
