@@ -1,39 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kbibtex: 0.9.3.2 -> 0.10.0
-Date: Tue, 25 Apr 2023 23:38:43 +0000
-Message-ID: <228229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kbibtex: 0.9.3.2 -> 0.10.0
+Date: Tue, 25 Apr 2023 23:38:44 +0000
+Message-ID: <228229.patch.7dccfdf38e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <228229@nixpkgs.nixlore.dev>
+References: <228229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228229/commits/7dccfdf38e9cb76fb845b5372f18eb8da011de82
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Changelog: https://invent.kde.org/office/kbibtex/-/raw/v0.10.0/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228229
-base-commit: 64a2fcb824b6451a56c3cbced5c180689b8e55f9
+ pkgs/applications/office/kbibtex/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/kbibtex/default.nix b/pkgs/applications/office/kbibtex/default.nix
+index 8e799917304e..1b80627b222e 100644
+--- a/pkgs/applications/office/kbibtex/default.nix
++++ b/pkgs/applications/office/kbibtex/default.nix
+@@ -8,6 +8,7 @@
+ , qtxmlpatterns
+ , qtwebengine
+ , qca-qt5
++, qtnetworkauth
+ # KDE
+ , ki18n
+ , kxmlgui
+@@ -28,13 +29,13 @@
+ 
+ mkDerivation rec {
+   pname = "kbibtex";
+-  version = "0.9.3.2";
++  version = "0.10.0";
+ 
+   src = let
+     majorMinorPatch = lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+   in fetchurl {
+     url = "mirror://kde/stable/KBibTeX/${majorMinorPatch}/kbibtex-${version}.tar.xz";
+-    hash = "sha256-BzPCTKMiMnzz2S+jbk4ZbEudyJX5EaTDVY59te/AxFc=";
++    hash = "sha256-sSeyQKfNd8U4YZ3IgqOZs8bM13oEQopJevkG8U0JuMQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +47,7 @@ mkDerivation rec {
+     qtxmlpatterns
+     qtwebengine
+     qca-qt5
++    qtnetworkauth
+     # TODO qtoauth
+     ki18n
+     kxmlgui
