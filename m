@@ -1,28 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "badele" <badele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-gvm: 23.4.0 -> 23.4.1
-Date: Tue, 25 Apr 2023 21:38:17 +0000
-Message-ID: <228194.c1522454368@nixpkgs.nixlore.dev>
-In-Reply-To: <228194@nixpkgs.nixlore.dev>
-References: <228194@nixpkgs.nixlore.dev>
+Subject: smokeping cannot restart
+Date: Tue, 25 Apr 2023 21:40:20 +0000
+Message-ID: <228207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228194#issuecomment-1522454368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228207
+X-GitHub-Login: badele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  10 packages built:
+When we reloading the smokeping systemd service, we receive the error message "ln: failed to create symbolic link '/var/lib/smokeping/css/css': Read-only file system", because the preStart section can't recreate symbolic links"
 
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python310Packages.gvm-tools)
-- gvm-tools.dist (python310Packages.gvm-tools.dist)
-- python310Packages.python-gvm
-- python310Packages.python-gvm.dist
-- python311Packages.gvm-tools
-- python311Packages.gvm-tools.dist
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`systemctl restart smokeping`
+
+### Expected behavior
+The **smokeping** restart correctely without error
+
+### Screenshots
+```console
+ln: failed to create symbolic link '/var/lib/smokeping/css/css': Read-only file system
+```
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info
+copying path '/nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05.20230420.1dc2054`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228207
