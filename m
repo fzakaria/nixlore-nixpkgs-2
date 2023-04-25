@@ -1,44 +1,85 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] fontbakery: init at 0.10.40
-Date: Tue, 25 Apr 2023 07:49:31 +0000
-Message-ID: <228099@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] python311Packages.axisregistry: init at 0.4.5
+Date: Tue, 25 Apr 2023 07:49:32 +0000
+Message-ID: <228099.patch.6a1727ac06e3@nixpkgs.nixlore.dev>
+In-Reply-To: <228099@nixpkgs.nixlore.dev>
+References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/6a1727ac06e32a4570ea3a4c63a51510cf24efbe
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Font Bakery](https://github.com/googlefonts/fontbakery) is a command-line tool for checking the quality of font projects.
-
-It's used for example in the build process for the Inter font family.
-
-This PR also includes a number of new Python packages which are dependencies of fontbakery.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- ~[ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
-- [x] Tested, as applicable:
-  - ~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - ~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~
-  - ~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - ~[ ] (Package updates) Added a release notes entry if the change is major or breaking~
-  - ~[ ] (Module updates) Added a release notes entry if the change is significant~
-  - ~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228099
-base-commit: 48d38a834f33f45ab5cf6fd67b177b68cfaf6723
+ .../python-modules/axisregistry/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/axisregistry/default.nix
+
+diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
+new file mode 100644
+index 000000000000..5fba9f0f02dc
+--- /dev/null
++++ b/pkgs/development/python-modules/axisregistry/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fonttools
++, protobuf
++, pythonRelaxDepsHook
++, pytestCheckHook
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "axisregistry";
++  version = "0.4.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-elQUcl6Zh/3xXLduFKbiXZ6uQsDE8C6M3QnTEwaJlaA=";
++  };
++
++  propagatedBuildInputs = [
++    fonttools
++    protobuf
++  ];
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
++  doCheck = true;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
++  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
++  # so we need to use protobuf 4 here as well to avoid a conflict
++  # in the closure of fontbakery. It seems to be compatible enough.
++  pythonRelaxDeps = [ "protobuf" ];
++
++  meta = with lib; {
++    description = "Google Fonts registry of OpenType variation axis tags";
++    homepage = "https://github.com/googlefonts/axisregistry";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ danc86 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b40753d04196..da541f2c8e77 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -999,6 +999,8 @@ self: super: with self; {
+ 
+   axis = callPackage ../development/python-modules/axis { };
+ 
++  axisregistry = callPackage ../development/python-modules/axisregistry { };
++
+   azure-appconfiguration = callPackage ../development/python-modules/azure-appconfiguration { };
+ 
+   azure-applicationinsights = callPackage ../development/python-modules/azure-applicationinsights { };
