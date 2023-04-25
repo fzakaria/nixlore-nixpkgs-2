@@ -1,47 +1,54 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] restic: 0.15.1 -> 0.15.2
-Date: Tue, 25 Apr 2023 04:42:42 +0000
-Message-ID: <228077.patch.71a17b258198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] restique: unstable-2021-05-03 -> unstable-2022-11-29
+Date: Tue, 25 Apr 2023 04:42:43 +0000
+Message-ID: <228077.patch.32d1f3c1c322@nixpkgs.nixlore.dev>
 In-Reply-To: <228077@nixpkgs.nixlore.dev>
 References: <228077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228077/commits/71a17b258198cc1baa2f3137c53f1a2e53ebe514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228077/commits/32d1f3c1c32203a5c39cf70b1ce0faf6312fe520
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/restic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/backup/restique/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index 71756025196c..b60ea95302b6 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/backup/restique/default.nix b/pkgs/applications/backup/restique/default.nix
+index 744379f213da..6bc2ea8caf94 100644
+--- a/pkgs/applications/backup/restique/default.nix
++++ b/pkgs/applications/backup/restique/default.nix
+@@ -4,19 +4,20 @@
+ , cmake
+ , libsecret
+ , qtkeychain
++, qttools
+ , restic
+ }:
  
- buildGoModule rec {
-   pname = "restic";
--  version = "0.15.1";
-+  version = "0.15.2";
+ mkDerivation rec {
+   pname = "restique";
+-  version = "unstable-2021-05-03";
++  version = "unstable-2022-11-29";
  
-   src = fetchFromGitHub {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    hash = "sha256-KdPslVJHH+xdUuFfmLZumP2lHzkDrrAvpDaj38SuP8o=";
-+    hash = "sha256-YJBHk/B8+q5f0k5i5hpucsJK4T/cRu9Jv7+O6vlT64Q=";
+   src = fetchFromGitea {
+     domain = "git.srcbox.net";
+     owner = "stefan";
+     repo = "restique";
+-    rev = "f83ea63c2e2f2a41e845f54c7fe2c391a528a121";
+-    sha256 = "0j1qihv7hd90xkfm4ksv74q6m7cq781fbdnc3l4spcd7h2p8lh0z";
++    rev = "906b0b1726c26988c910baea9665f540c37c99c4";
++    hash = "sha256-EYoADtYX+gm8T3/3gxTtdFOFGJf2rXryiTu8NIO0Ez4=";
    };
  
-   patches = [
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     ./0001-Skip-testing-restore-with-permission-failure.patch
+   nativeBuildInputs = [
+@@ -26,6 +27,7 @@ mkDerivation rec {
+   buildInputs = [
+     libsecret
+     qtkeychain
++    qttools
    ];
  
--  vendorHash = "sha256-oetaCiXWEBUEf382l4sjO0SCPxkoh+bMTgIf/qJTQms=";
-+  vendorHash = "sha256-GWFaCfiE8Ph2uBTBI0E47pH+EJsMsMr1NDuaIGvyXRM=";
- 
-   subPackages = [ "cmd/restic" ];
- 
+   qtWrapperArgs = [
