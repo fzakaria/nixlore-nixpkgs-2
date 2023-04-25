@@ -1,15 +1,40 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge release-22.11 into staging-next-22.11
-Date: Tue, 25 Apr 2023 17:49:27 +0000
-Message-ID: <228168.patch.1a6dbfecaade@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] linux: 5.15.106 -> 5.15.107
+Date: Tue, 25 Apr 2023 17:49:28 +0000
+Message-ID: <228168.patch.5e9b86ee2773@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/1a6dbfecaadefcebd243dc1df1298343c6c653a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/5e9b86ee2773117fd6c593121d043cd5068ae687
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1a6dbfecaadefcebd243dc1df1298343c6c653a6 is a merge and has no patch of its own.]
+(cherry picked from commit 9b414a82f99667788e9ef6b97af0156c631b2e70)
+---
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index 617b03a3472a..c1cf3d3c0ea8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.15.106";
++  version = "5.15.107";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1r4g7ipcmj7k9dpwd5p2kd0f3iidnzl6z9g2cq4mfcw0h97r7rl4";
++    sha256 = "1a5gqpxmzls5mp4a0cw10ldrps4pvbn19nzfri91ys25j1v0wdqr";
+   };
+ } // (args.argsOverride or { }))
