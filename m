@@ -1,57 +1,57 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] python311Packages.dehinter: init at 4.0.0
-Date: Tue, 25 Apr 2023 07:49:51 +0000
-Message-ID: <228099.patch.456062045de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] python311Packages.vharfbuzz: init at 0.2.0
+Date: Tue, 25 Apr 2023 07:49:52 +0000
+Message-ID: <228099.patch.b64e37642b92@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/456062045de4cda786a00132c45cb0d6619e63fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/b64e37642b92fc283bd81d4736dcb826094ee8eb
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dehinter/default.nix       | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/dehinter/default.nix
+ .../python-modules/vharfbuzz/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vharfbuzz/default.nix
 
-diff --git a/pkgs/development/python-modules/dehinter/default.nix b/pkgs/development/python-modules/dehinter/default.nix
+diff --git a/pkgs/development/python-modules/vharfbuzz/default.nix b/pkgs/development/python-modules/vharfbuzz/default.nix
 new file mode 100644
-index 000000000000..30eae7942765
+index 000000000000..fb953a0e7be7
 --- /dev/null
-+++ b/pkgs/development/python-modules/dehinter/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/vharfbuzz/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +, fonttools
-+, pytestCheckHook
++, pythonImportsCheckHook
++, uharfbuzz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dehinter";
-+  version = "4.0.0";
++  pname = "vharfbuzz";
++  version = "0.2.0";
 +
-+  # PyPI source tarballs omit tests, fetch from Github instead
-+  src = fetchFromGitHub {
-+    owner = "source-foundry";
-+    repo = "dehinter";
-+    rev = "v${version}";
-+    hash = "sha256-l988SW6OWKXzJK0WGAJZR/QDFvgnSir+5TwMMvFcOxg=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-uDX2fYqxV4wmAAIMfA3dBohWmq1N0VurSTEFOjSRpmY=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    fonttools
++    uharfbuzz
++  ];
++  nativeBuildInputs = [
++    pythonImportsCheckHook
 +  ];
 +
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # Package has no tests.
++  doCheck = false;
++  pythonImportsCheck = [ "vharfbuzz" ];
 +
 +  meta = with lib; {
 +    description = "Utility for removing hinting data from TrueType and OpenType fonts";
@@ -61,29 +61,16 @@ index 000000000000..30eae7942765
 +  };
 +}
 +
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8dcdcdc6baf4..533b5fbd99b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1766,6 +1766,8 @@ with pkgs;
- 
-   davinci-resolve-studio = callPackage ../applications/video/davinci-resolve { studioVariant = true; };
- 
-+  dehinter = with python3Packages; toPythonApplication dehinter;
-+
-   dolbybcsoftwaredecode = callPackage ../applications/audio/dolbybcsoftwaredecode { };
- 
-   donkey = callPackage ../tools/security/donkey { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b1fc1da26cb..d4d20634c636 100644
+index d4d20634c636..be62369c35ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2736,6 +2736,8 @@ self: super: with self; {
+@@ -15569,6 +15569,8 @@ self: super: with self; {
  
-   defusedxml = callPackage ../development/python-modules/defusedxml { };
+   vg = callPackage ../development/python-modules/vg { };
  
-+  dehinter = callPackage ../development/python-modules/dehinter { };
++  vharfbuzz = callPackage ../development/python-modules/vharfbuzz { };
 +
-   deid = callPackage ../development/python-modules/deid { };
+   videocr = callPackage ../development/python-modules/videocr { };
  
-   delegator-py = callPackage ../development/python-modules/delegator-py { };
+   vidstab = callPackage ../development/python-modules/vidstab { };
