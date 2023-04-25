@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tim-tx" <tim-tx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb-zed: 0.10.0 -> 0.10.1
-Date: Tue, 25 Apr 2023 19:42:06 +0000
-Message-ID: <228183.patch.15da64d45eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <228183@nixpkgs.nixlore.dev>
-References: <228183@nixpkgs.nixlore.dev>
+Subject: Re: i2pd module options map to outdated configuration, has no extraConfig or configFile option
+Date: Tue, 25 Apr 2023 19:43:15 +0000
+Message-ID: <228182.c1522324869@nixpkgs.nixlore.dev>
+In-Reply-To: <228182@nixpkgs.nixlore.dev>
+References: <228182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228183/commits/15da64d45eb71fb06b24d61e09cd1a9e1837c581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228182#issuecomment-1522324869
+X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/spicedb/zed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As a workaround you could write your own config with `pkgs.writeText` and set `systemd.services.i2pd.serviceConfig.ExecStart` to include that config.
 
-diff --git a/pkgs/servers/spicedb/zed.nix b/pkgs/servers/spicedb/zed.nix
-index 6f13caff076f..b0bb58d9190c 100644
---- a/pkgs/servers/spicedb/zed.nix
-+++ b/pkgs/servers/spicedb/zed.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "zed";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "zed";
-     rev = "v${version}";
--    hash = "sha256-kmbZ0fi7rbJUsMREOH+IxHIDfZ2qy+AD8Px9pu4eSxM=";
-+    hash = "sha256-hSm8k4QnUDaKNOX7f019nDwWijrqljZ3X0g7hE1TdsY=";
-   };
- 
--  vendorHash = "sha256-4Y/98VEZWjk2k4UPtGEumOMbjjR4V1OnPvj5mxuX/DQ=";
-+  vendorHash = "sha256-aRXlyj8QHGsynSc09Earwz6eihRW3bu21+OTtiWPCCg=";
- 
-   meta = with lib; {
-     description = "Command line for managing SpiceDB";
+Also, the NixOS i2pd module does a manual mapping to an INI file with a few sectionless ("global") parameters. The module could more efficiently use freeform settings and `pkgs.formats.ini`, except `pkgs.formats.ini` does not currently support writing an INI file with sectionless "global" parameters. PR #228051 adds global parameter support to `pkgs.formats.ini` which I have used locally to convert the module to freeform type options.
