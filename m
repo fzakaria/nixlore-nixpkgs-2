@@ -1,38 +1,32 @@
-From: "figsoda" <figsoda@pm.me>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jacoco: 0.8.9 -> 0.8.10
-Date: Tue, 25 Apr 2023 13:59:51 +0000
-Message-ID: <228143.patch.9bd46f94889d@nixpkgs.nixlore.dev>
-In-Reply-To: <228143@nixpkgs.nixlore.dev>
-References: <228143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luksroot: fix issue when yubikey is detached during boot process
+Date: Tue, 25 Apr 2023 14:00:16 +0000
+Message-ID: <228144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228143/commits/9bd46f94889d783dc2e5c408d8cb18480b30bb4e
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228144
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.jacoco.org/jacoco/trunk/doc/changes.html
----
- pkgs/development/tools/analysis/jacoco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #228141, which describes an issue where detaching Yubikey during the boot process causes cryptsetup to write empty passphrase instead of the challenge-response salt stored on the boot drive.
 
-diff --git a/pkgs/development/tools/analysis/jacoco/default.nix b/pkgs/development/tools/analysis/jacoco/default.nix
-index 4fbef4a25950..0bca6ee15fa5 100644
---- a/pkgs/development/tools/analysis/jacoco/default.nix
-+++ b/pkgs/development/tools/analysis/jacoco/default.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jacoco";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchzip {
-     url = "https://search.maven.org/remotecontent?filepath=org/jacoco/jacoco/${version}/jacoco-${version}.zip";
-     stripRoot = false;
--    sha256 = "sha256-gxe3HoOAj4u6k7hBDe6r9uPj4xSt1wFNPVzhM9YAEMI=";
-+    sha256 = "sha256-V8I3DXoeUPNxAe7z/ISGa5UQAyLJN7RKXlD0FOw92Oo=";
-   };
- 
-   outputs = [ "out" "doc" ];
+###### Description of changes
+
+#228141 contains detailed description of the issue. Basically when using `boot.initrd.luks.devices.<name>.yubikey.storage.path` there's a multiple second long process, between Yubikey calls. If the key is removed between these two calls, multiple variables are left empty due to failing calls, finally resulting in `luksChangeKey` writing empty passphrase to the device, which breaks expected functionality of `luksroot`. This fix simply checks for the returned variable from the second call, making sure that it has been populated before continuing. If the variable is empty, a warning message is displayed that the salt hasn't been rotated.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228144
+base-commit: 05a8a32f6093d278975e27c0075530fc377a09e8
