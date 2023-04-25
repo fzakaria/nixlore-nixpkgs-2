@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coin-utils: 2.11.6 -> 2.11.8
-Date: Tue, 25 Apr 2023 21:20:07 +0000
-Message-ID: <227594.merged.1682457607@nixpkgs.nixlore.dev>
-In-Reply-To: <227594@nixpkgs.nixlore.dev>
-References: <227594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] links2: 2.28 -> 2.29
+Date: Tue, 25 Apr 2023 21:22:09 +0000
+Message-ID: <227605.merged.1682457729@nixpkgs.nixlore.dev>
+In-Reply-To: <227605@nixpkgs.nixlore.dev>
+References: <227605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227605
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e454169c68b73f921311eb8fc71c9dea1d5ba06.
+Merged into master as 7254a775022b21242ab0a54a0b3091c03560612f.
