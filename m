@@ -1,40 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openslp: Mark known vulnerable
-Date: Tue, 25 Apr 2023 16:56:47 +0000
-Message-ID: <228163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plasma5Packages.kio-extras: Remove openslp dependency
+Date: Tue, 25 Apr 2023 16:56:48 +0000
+Message-ID: <228163.patch.e5741f779154@nixpkgs.nixlore.dev>
+In-Reply-To: <228163@nixpkgs.nixlore.dev>
+References: <228163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228163/commits/e5741f7791548b49654f26300a8128450edabd66
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2023-29552 affects the [SLP protocol](https://en.wikipedia.org/wiki/Service_Location_Protocol) as implemented in the openslp library. The only consumer was kio-extras, but only because we didn't prune the dependency years ago.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Has not been a depedency since it was removed upstream in 2017.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228163
-base-commit: 5167d6f405c450221daf839c02393a81145490b5
+ pkgs/applications/kde/kio-extras.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index d9e8cf889491..cb2ccbb22c18 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -3,7 +3,7 @@
+   exiv2, kactivities, kactivities-stats, karchive, kbookmarks, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kdsoap, kguiaddons, kdnssd, kiconthemes, ki18n, kio,
+   khtml, kpty, syntax-highlighting, libmtp, libssh, openexr, libtirpc,
+-  ilmbase, openslp, phonon, qtsvg, samba, solid, gperf, taglib
++  ilmbase, phonon, qtsvg, samba, solid, gperf, taglib
+ }:
+ 
+ mkDerivation {
+@@ -16,7 +16,7 @@ mkDerivation {
+   buildInputs = [
+     exiv2 kactivities kactivities-stats karchive kbookmarks kconfig kconfigwidgets kcoreaddons
+     kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio khtml
+-    kpty syntax-highlighting libmtp libssh openexr libtirpc openslp
++    kpty syntax-highlighting libmtp libssh openexr libtirpc
+     phonon qtsvg samba solid gperf taglib
+   ];
+ 
