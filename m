@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayland: 1.21.0 -> 1.22.0
-Date: Tue, 25 Apr 2023 10:57:30 +0000
-Message-ID: <226283.c1521589996@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 11:11:58 +0000
+Message-ID: <226283.c1521610013@nixpkgs.nixlore.dev>
 In-Reply-To: <226283@nixpkgs.nixlore.dev>
 References: <226283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226283#issuecomment-1521589996
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226283#issuecomment-1521610013
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox 112.0.2 is already on master.
+@ofborg build sway
