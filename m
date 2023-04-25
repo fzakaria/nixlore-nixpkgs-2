@@ -1,40 +1,30 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cross bootstrap stdenvs: fix build
-Date: Tue, 25 Apr 2023 12:21:01 +0000
-Message-ID: <228130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cross bootstrap stdenvs: fix build
+Date: Tue, 25 Apr 2023 12:21:02 +0000
+Message-ID: <228130.patch.9c74123e9265@nixpkgs.nixlore.dev>
+In-Reply-To: <228130@nixpkgs.nixlore.dev>
+References: <228130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228130/commits/9c74123e9265137dc7f23b6bd46ad3e2608531e7
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-All arches in `nix-build pkgs/top-level/release-cross.nix -A bootstrapTools.[arch].build --arg supportedSystems '[builtins.currentSystem]'`, with the exception of `mips64el-linux-gnuabin32`, should build  now
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228130
-base-commit: e7e169ca03eaebec80fb9c6ff811d4835ae67aef
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 091130ebf93a..8e6c5be40b98 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -162,6 +162,7 @@ in with pkgs; rec {
+         # These needed for cross but not native tools because the stdenv
+         # GCC has certain things built in statically. See
+         # pkgs/stdenv/linux/default.nix for the details.
++        rm $out/lib/libisl*.so*
+         cp -d ${isl_0_20.out}/lib/libisl*.so* $out/lib
+ 
+       '' + lib.optionalString (stdenv.hostPlatform.isRiscV) ''
