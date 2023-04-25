@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoPatchelfHook does not understand dlopen()
-Date: Mon, 24 Apr 2023 20:57:55 +0000
-Message-ID: <225963.c1520815364@nixpkgs.nixlore.dev>
-In-Reply-To: <225963@nixpkgs.nixlore.dev>
-References: <225963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gp-saml-gui: init at version 0.1
+Date: Tue, 25 Apr 2023 08:04:38 +0000
+Message-ID: <225888.c1521346205@nixpkgs.nixlore.dev>
+In-Reply-To: <225888@nixpkgs.nixlore.dev>
+References: <225888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225963#issuecomment-1520815364
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225888#issuecomment-1521346205
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not aware of anyone looking at these two so far, and Hydra still shows them as broken (on `staging-next`).
+Thanks for the help!
