@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vtm: 0.9.8v -> 0.9.9f
-Date: Fri, 21 Apr 2023 23:24:26 +0000
-Message-ID: <221941.c1518419428@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 15:48:19 +0000
+Message-ID: <221941.c1522030600@nixpkgs.nixlore.dev>
 In-Reply-To: <221941@nixpkgs.nixlore.dev>
 References: <221941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221941#issuecomment-1518419428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221941#issuecomment-1522030600
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for vtm is: https://vtm.netxs.online/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/netxs-group/vtm/releases/tag/v0.9.9c)
+- [Release on GitHub](https://github.com/netxs-group/vtm/releases/tag/v0.9.9e)
 
-- [Compare changes on GitHub](https://github.com/netxs-group/vtm/compare/v0.9.8v...v0.9.9c)
+- [Compare changes on GitHub](https://github.com/netxs-group/vtm/compare/v0.9.8v...v0.9.9e)
 
 ###### Impact
 
@@ -34,8 +34,8 @@ meta.homepage for vtm is: https://vtm.netxs.online/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.9.9c with grep in /nix/store/6va6xi72wjqnax19xpqznlgqxdyjz8mg-vtm-0.9.9c
-- found 0.9.9c in filename of file in /nix/store/6va6xi72wjqnax19xpqznlgqxdyjz8mg-vtm-0.9.9c
+- found 0.9.9e with grep in /nix/store/062cklbg3zimhy23ib3z1mmiw9fxm622-vtm-0.9.9e
+- found 0.9.9e in filename of file in /nix/store/062cklbg3zimhy23ib3z1mmiw9fxm622-vtm-0.9.9e
 
 ---
 
@@ -53,7 +53,7 @@ vtm
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/6va6xi72wjqnax19xpqznlgqxdyjz8mg-vtm-0.9.9c \
+nix-store -r /nix/store/062cklbg3zimhy23ib3z1mmiw9fxm622-vtm-0.9.9e \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -65,12 +65,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A vtm https://github.com/r-ryantm/nixpkgs/archive/658bb9fdb6371899f58702b14dee2cd9cee0aa0b.tar.gz
+nix-build -A vtm https://github.com/r-ryantm/nixpkgs/archive/d2da778f62509a3739922b3eb0e71e4f4c15208f.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6va6xi72wjqnax19xpqznlgqxdyjz8mg-vtm-0.9.9c
-ls -la /nix/store/6va6xi72wjqnax19xpqznlgqxdyjz8mg-vtm-0.9.9c/bin
+ls -la /nix/store/062cklbg3zimhy23ib3z1mmiw9fxm622-vtm-0.9.9e
+ls -la /nix/store/062cklbg3zimhy23ib3z1mmiw9fxm622-vtm-0.9.9e/bin
 ```
 ---
 
