@@ -1,81 +1,55 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sparrow: fix .desktop file
-Date: Tue, 25 Apr 2023 17:58:30 +0000
-Message-ID: <228170.patch.66241e703365@nixpkgs.nixlore.dev>
-In-Reply-To: <228170@nixpkgs.nixlore.dev>
-References: <228170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.nipype: unbreak
+Date: Tue, 25 Apr 2023 18:08:32 +0000
+Message-ID: <228171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228170/commits/66241e7033654ce8cc17ab6e27b07596ae1953ba
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228171
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/sparrow/default.nix | 15 ++++++++-------
- pkgs/applications/blockchains/sparrow/fhsenv.nix  |  4 ++--
- 2 files changed, 10 insertions(+), 9 deletions(-)
+python310Packages.pybids: 0.15.5 -> 0.15.6; unbreak
 
-diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
-index 101870a0fc84..6b1639102dd8 100644
---- a/pkgs/applications/blockchains/sparrow/default.nix
-+++ b/pkgs/applications/blockchains/sparrow/default.nix
-@@ -168,9 +168,9 @@ stdenv.mkDerivation rec {
- 
-   desktopItems = [
-     (makeDesktopItem {
--      name = "Sparrow";
--      exec = pname;
--      icon = pname;
-+      name = "sparrow-desktop";
-+      exec = "sparrow-desktop";
-+      icon = "sparrow-desktop";
-       desktopName = "Sparrow Bitcoin Wallet";
-       genericName = "Bitcoin Wallet";
-       categories = [ "Finance" "Network" ];
-@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
-       for n in 16 24 32 48 64 96 128 256; do
-         size=$n"x"$n
-         mkdir -p $out/hicolor/$size/apps
--        convert lib/Sparrow.png -resize $size $out/hicolor/$size/apps/sparrow.png
-+        convert lib/Sparrow.png -resize $size $out/hicolor/$size/apps/sparrow-desktop.png
-         done;
-     '';
-   };
-@@ -198,9 +198,9 @@ stdenv.mkDerivation rec {
- 
-     mkdir -p $out/bin $out
-     ln -s ${sparrow-modules}/modules $out/lib
--    install -D -m 777 ${launcher} $out/bin/sparrow
--    substituteAllInPlace $out/bin/sparrow
--    substituteInPlace $out/bin/sparrow --subst-var-by jdkModules ${jdk-modules}
-+    install -D -m 777 ${launcher} $out/bin/sparrow-desktop
-+    substituteAllInPlace $out/bin/sparrow-desktop
-+    substituteInPlace $out/bin/sparrow-desktop --subst-var-by jdkModules ${jdk-modules}
- 
-     mkdir -p $out/share/icons
-     ln -s ${sparrow-icons}/hicolor $out/share/icons
-@@ -223,5 +223,6 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ emmanuelrosa _1000101 ];
-     platforms = [ "x86_64-linux" ];
-+    mainProgram = "sparrow-desktop";
-   };
- }
-diff --git a/pkgs/applications/blockchains/sparrow/fhsenv.nix b/pkgs/applications/blockchains/sparrow/fhsenv.nix
-index ae14e6e4a591..26bf9da0b85d 100644
---- a/pkgs/applications/blockchains/sparrow/fhsenv.nix
-+++ b/pkgs/applications/blockchains/sparrow/fhsenv.nix
-@@ -4,9 +4,9 @@
- }:
- 
- buildFHSEnv {
--  name = "sparrow";
-+  name = "sparrow-desktop";
- 
--  runScript = "${sparrow-unwrapped}/bin/sparrow";
-+  runScript = "${sparrow-unwrapped}/bin/sparrow-desktop";
- 
-   targetPkgs = pkgs: with pkgs; [
-     sparrow-unwrapped
+###### Description of changes
+
+Unbreak PyBIDS, Nipype, and Heudiconv.
+
+Results of `nixpkgs-review` on x86_64-NixOS:
+
+```
+2 packages failed to build:
+python311Packages.heudiconv python311Packages.heudiconv.dist
+
+10 packages built:
+python310Packages.heudiconv python310Packages.heudiconv.dist python310Packages.nipype python310Packages.nipype.dist python310Packages.pybids python310Packages.pybids.dist python311Packages.nipype python311Packages.nipype.dist python311Packages.pybids python311Packages.pybids.dist
+```
+
+Failures are due to unrelated `python311Packages.pylibjpeg-libjpeg` build failure.
+
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228171
+base-commit: 5167d6f405c450221daf839c02393a81145490b5
