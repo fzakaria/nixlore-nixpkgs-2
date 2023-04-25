@@ -1,79 +1,55 @@
-From: "figsoda" <figsoda@pm.me>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-melt: init at 0.1.2
-Date: Tue, 25 Apr 2023 22:57:57 +0000
-Message-ID: <228222.patch.a6e90dec5f7d@nixpkgs.nixlore.dev>
-In-Reply-To: <228222@nixpkgs.nixlore.dev>
-References: <228222@nixpkgs.nixlore.dev>
+Subject: Bug - RaySession fails to start
+Date: Tue, 25 Apr 2023 22:59:06 +0000
+Message-ID: <228223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228222/commits/a6e90dec5f7dd9b6a4a24bd2218d3487163a7cd7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228223
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nix-melt/default.nix | 40 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/nix/nix-melt/default.nix
+### Describe the bug
+The new package for [raysession](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/raysession/default.nix) fails to start due to an error involving Qt. I have reproduced this behavior on two different computers.
 
-diff --git a/pkgs/tools/nix/nix-melt/default.nix b/pkgs/tools/nix/nix-melt/default.nix
-new file mode 100644
-index 000000000000..3a0b15c8c97f
---- /dev/null
-+++ b/pkgs/tools/nix/nix-melt/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nix-melt";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = "nix-melt";
-+    rev = "v${version}";
-+    hash = "sha256-5V9sPbBb9t4B6yiLrYF+hx6YokGDH6+UsVQBhgqxMbY=";
-+  };
-+
-+  cargoHash = "sha256-yBoaLqynvYC9ebC0zjd2FmSSd53xzn4ralihtCFubAw=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  env = {
-+    GEN_ARTIFACTS = "artifacts";
-+  };
-+
-+  postInstall = ''
-+    installManPage artifacts/nix-melt.1
-+    installShellCompletion artifacts/nix-melt.{bash,fish} --zsh artifacts/_nix-melt
-+  '';
-+
-+  meta = with lib; {
-+    description = "A ranger-like flake.lock viewer";
-+    homepage = "https://github.com/nix-community/nix-melt";
-+    changelog = "https://github.com/nix-community/nix-melt/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58c1f902185a..e132b9953161 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38858,6 +38858,8 @@ with pkgs;
- 
-   nix-linter = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-linter);
- 
-+  nix-melt = callPackage ../tools/nix/nix-melt { };
-+
-   nixos-option = callPackage ../tools/nix/nixos-option { nix = nixVersions.nix_2_3; };
- 
-   nix-pin = callPackage ../tools/package-management/nix-pin { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add raysession to system configuration
+2. Open raysession
+
+Raysession does not open, and produces an error in the terminal.
+
+### The Error
+
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+zsh: IOT instruction (core dumped)  raysession
+```
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@orivej
+
+### Metadata
+Output of `nix-shell -p nix-info --run "nix-info -m"`.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.25, NixOS, 23.05 (Stoat), 23.05.20230422.6c43a34`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(user): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228223
