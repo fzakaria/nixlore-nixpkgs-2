@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] juicefs: 1.0.2 -> 1.0.3
-Date: Tue, 25 Apr 2023 17:49:24 +0000
-Message-ID: <228168.patch.180b462e8c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ldb: 2.6.1 -> 2.6.2
+Date: Tue, 25 Apr 2023 17:49:25 +0000
+Message-ID: <228168.patch.031f6ffea1a4@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/180b462e8c347030c5f3c726f19859ae8afc0702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/031f6ffea1a49f33e860a6ffdad5d2e412fbaa1c
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac5cd4e1bb469df17a2a1293e101116a7ae79790)
+(cherry picked from commit b4ea70f759178f7a93a0a939bce9cdfc91a00f26)
 ---
- pkgs/tools/filesystems/juicefs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ldb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/juicefs/default.nix b/pkgs/tools/filesystems/juicefs/default.nix
-index 7418e858b20c..193bc25fbc91 100644
---- a/pkgs/tools/filesystems/juicefs/default.nix
-+++ b/pkgs/tools/filesystems/juicefs/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index bdd630103e37..646a99863dc1 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -17,11 +17,11 @@
  
- buildGoModule rec {
-   pname = "juicefs";
--  version = "1.0.2";
-+  version = "1.0.3";
+ stdenv.mkDerivation rec {
+   pname = "ldb";
+-  version = "2.6.1";
++  version = "2.6.2";
  
-   src = fetchFromGitHub {
-     owner = "juicedata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JxN8p/935k+mWkGNSKrI7jCTxcGs5TcUXcmkDjwnzZg=";
-+    sha256 = "sha256-zGVOodjNPH/vCIBEjXo3MTg8McybakMv7tg0Y9ahasU=";
+   src = fetchurl {
+     url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-RnQD9334Z4LDlluxdUQLqi7XUan+uVYBlL2MBr8XNsk=";
++    hash = "sha256-XLxjw1KTwjSzn5S6n/yonW0HiSXX+QIfgIZz3t8tkl4=";
    };
  
--  vendorSha256 = "sha256-rYyzy6UQQu8q+ei4GAEEq+JPhAAUvHcRpIzNts150OA=";
-+  vendorSha256 = "sha256-YzFGqn9r06TEMiKuuUbUkoacFpsAOPopX9MNB4mlTIM=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   outputs = [ "out" "dev" ];
