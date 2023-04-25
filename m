@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] plasma5Packages: restrict platforms
-Date: Tue, 25 Apr 2023 06:46:57 +0000
-Message-ID: <228016.c1521238042@nixpkgs.nixlore.dev>
-In-Reply-To: <228016@nixpkgs.nixlore.dev>
-References: <228016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.combine: wrap all time-dependent commands with faketime
+Date: Tue, 25 Apr 2023 07:02:08 +0000
+Message-ID: <227873.r1399254711@nixpkgs.nixlore.dev>
+In-Reply-To: <227873@nixpkgs.nixlore.dev>
+References: <227873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228016#issuecomment-1521238042
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227873#pullrequestreview-1399254711
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libsForQt5.phonon` has been marked as broken, so this PR does not trigger new builds.
+This should target `staging`, though, right? (https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-staging-branch)
