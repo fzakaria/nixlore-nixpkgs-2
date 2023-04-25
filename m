@@ -1,55 +1,84 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bug - RaySession fails to start
-Date: Tue, 25 Apr 2023 22:59:06 +0000
-Message-ID: <228223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_legacy470: 470.161.03 -> 470.182.03
+Date: Tue, 25 Apr 2023 23:00:41 +0000
+Message-ID: <228218.c1522522731@nixpkgs.nixlore.dev>
+In-Reply-To: <228218@nixpkgs.nixlore.dev>
+References: <228218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228223
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228218#issuecomment-1522522731
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The new package for [raysession](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/raysession/default.nix) fails to start due to an error involving Qt. I have reproduced this behavior on two different computers.
+Result of `nixpkgs-review pr 228218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add raysession to system configuration
-2. Open raysession
+  3 packages failed to build:
 
-Raysession does not open, and produces an error in the terminal.
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.lib32
 
-### The Error
+  60 packages built:
 
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-zsh: IOT instruction (core dumped)  raysession
-```
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@orivej
-
-### Metadata
-Output of `nix-shell -p nix-info --run "nix-info -m"`.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.25, NixOS, 23.05 (Stoat), 23.05.20230422.6c43a34`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(user): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/228223
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_6_2.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_2.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_2.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_3.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32
