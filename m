@@ -1,19 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdfstudio2022
-Date: Mon, 24 Apr 2023 13:29:39 +0000
-Message-ID: <221513.c1520164219@nixpkgs.nixlore.dev>
-In-Reply-To: <221513@nixpkgs.nixlore.dev>
-References: <221513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: drop assert that build is on Linux
+Date: Tue, 25 Apr 2023 12:52:23 +0000
+Message-ID: <221166.c1521738866@nixpkgs.nixlore.dev>
+In-Reply-To: <221166@nixpkgs.nixlore.dev>
+References: <221166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221513#issuecomment-1520164219
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221166#issuecomment-1521738866
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package had been silently marked as broken. From what I can see, the developers now only provide a deb file for the latest version, see https://kbpdfstudio.qoppa.com/deb-package-installer-for-pdf-studio/
-
-The deb link is https://download.qoppa.com/pdfstudio/PDFStudio_linux64.deb
-
-I guess we should update the link instead of marking the package broken.
+Ok. I am giving up for now.
