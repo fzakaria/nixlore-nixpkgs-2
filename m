@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bacon: 2.7.0 -> 2.8.1
-Date: Tue, 25 Apr 2023 11:42:42 +0000
-Message-ID: <228127.patch.7e0476043014@nixpkgs.nixlore.dev>
-In-Reply-To: <228127@nixpkgs.nixlore.dev>
-References: <228127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mailchecker: 5.0.8 -> 5.0.9
+Date: Tue, 25 Apr 2023 11:43:47 +0000
+Message-ID: <228123.c1521647792@nixpkgs.nixlore.dev>
+In-Reply-To: <228123@nixpkgs.nixlore.dev>
+References: <228123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228127/commits/7e0476043014bfe97937084cde8c3f3c4c0554a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228123#issuecomment-1521647792
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bacon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 228123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/bacon/default.nix b/pkgs/development/tools/bacon/default.nix
-index 2372788a884a..0b994d80bbaa 100644
---- a/pkgs/development/tools/bacon/default.nix
-+++ b/pkgs/development/tools/bacon/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bacon";
--  version = "2.7.0";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qN1Jpv6hoIKVGGQXzon8P0O12YlIB7Dam1UxXL3TQrY=";
-+    hash = "sha256-3LoqG7t2InDBrfOk0vve/6C5Vjifq5L+Tt8ulMGuASg=";
-   };
- 
--  cargoHash = "sha256-253j34Kxzsfe5UeiWRdV+2P0rbnTYig18cZ25HVKX+8=";
-+  cargoHash = "sha256-k41hF7qhT9Y7IBp7rzpRP9pTIf1ZQsEyslaHmss+NhE=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+  4 packages failed to build:
+
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+
+  8 packages built:
+
+- python310Packages.mailchecker
+- python310Packages.mailchecker.dist
+- python310Packages.python-benedict
+- python310Packages.python-benedict.dist
+- python311Packages.mailchecker
+- python311Packages.mailchecker.dist
+- python311Packages.python-benedict
+- python311Packages.python-benedict.dist
