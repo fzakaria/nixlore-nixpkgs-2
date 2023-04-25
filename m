@@ -1,40 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.python-rapidjson: 1.9 -> 1.10
-Date: Tue, 25 Apr 2023 17:52:09 +0000
-Message-ID: <228169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.python-rapidjson: 1.9 -> 1.10
+Date: Tue, 25 Apr 2023 17:52:10 +0000
+Message-ID: <228169.patch.c927a4cfed58@nixpkgs.nixlore.dev>
+In-Reply-To: <228169@nixpkgs.nixlore.dev>
+References: <228169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228169/commits/c927a4cfed58c0d5bb1bcde4cd7782b2b9e96151
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 Changelog: https://github.com/python-rapidjson/python-rapidjson/blob/v1.10/CHANGES.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228169
-base-commit: 5167d6f405c450221daf839c02393a81145490b5
+ .../python-modules/python-rapidjson/default.nix     | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
+index 9cb3baf0663d..8e1e0c5e6036 100644
+--- a/pkgs/development/python-modules/python-rapidjson/default.nix
++++ b/pkgs/development/python-modules/python-rapidjson/default.nix
+@@ -12,12 +12,12 @@
+ 
+ let
+   rapidjson' = rapidjson.overrideAttrs (old: {
+-    version = "unstable-2022-05-24";
++    version = "unstable-2023-03-06";
+     src = fetchFromGitHub {
+       owner = "Tencent";
+       repo = "rapidjson";
+-      rev = "232389d4f1012dddec4ef84861face2d2ba85709";
+-      hash = "sha256-RLvDcInUa8E8DRA4U/oXEE8+TZ0SDXXDU/oWvpfDWjw=";
++      rev = "083f359f5c36198accc2b9360ce1e32a333231d9";
++      hash = "sha256-8O5KwZcvoEkpE+O0Twn2CKHjV2AYh8qnSaBofoWEBs8=";
+     };
+     patches = [
+       (fetchpatch {
+@@ -30,13 +30,15 @@ let
+     cmakeFlags = old.cmakeFlags ++ [ "-DCMAKE_CTEST_ARGUMENTS=-E;valgrind_unittest" ];
+   });
+ in buildPythonPackage rec {
+-  version = "1.9";
++  version = "1.10";
+   pname = "python-rapidjson";
+   disabled = pythonOlder "3.7";
+ 
++  format = "setuptools";
++
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vn01HHES2sYIEzoj9g6VOVZo0JgaB/QDf2Pg6Ir88Bo=";
++    hash = "sha256-rP7L9e25HscqIKEl3n9WuML2Fh7/TGU4LI7mokhNNUA=";
+   };
+ 
+   setupPyBuildFlags = [
+@@ -53,6 +55,7 @@ in buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/python-rapidjson/python-rapidjson/blob/v${version}/CHANGES.rst";
+     homepage = "https://github.com/python-rapidjson/python-rapidjson";
+     description = "Python wrapper around rapidjson";
+     license = licenses.mit;
