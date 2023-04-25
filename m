@@ -1,51 +1,48 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python311Packages.rstr: init at 3.2.2
-Date: Tue, 25 Apr 2023 07:49:46 +0000
-Message-ID: <228099.patch.b3f0566e9ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python311Packages.sre-yield: init at 1.2
+Date: Tue, 25 Apr 2023 07:49:47 +0000
+Message-ID: <228099.patch.5b36e3394f02@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/b3f0566e9ce17c4d8fc687d63cb0bb92b8a1b133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/5b36e3394f0270903fe579a012044b89967703b0
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rstr/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/rstr/default.nix
+ .../python-modules/sre-yield/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sre-yield/default.nix
 
-diff --git a/pkgs/development/python-modules/rstr/default.nix b/pkgs/development/python-modules/rstr/default.nix
+diff --git a/pkgs/development/python-modules/sre-yield/default.nix b/pkgs/development/python-modules/sre-yield/default.nix
 new file mode 100644
-index 000000000000..3c80a274ceaf
+index 000000000000..91e6904b5772
 --- /dev/null
-+++ b/pkgs/development/python-modules/rstr/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/sre-yield/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
-+, setuptools-scm
 +, unittestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rstr";
-+  version = "3.2.2";
++  pname = "sre-yield";
++  version = "1.2";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-xKVk1N+0Ry2THRRcQ9HPGteMJFkhQud1W4hmF57qwBI=";
++    pname = "sre_yield";
++    inherit version;
++    hash = "sha256-6U8aKjy6//4dzRXB1U5AGhUX4FKqZMfTFk+I3HYde4o=";
 +  };
-+
-+  pyproject = true;
 +
 +  nativeBuildInputs = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  doCheck = true;
@@ -54,23 +51,23 @@ index 000000000000..3c80a274ceaf
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python library to generate random strings";
-+    homepage = "https://github.com/leapfrogonline/rstr";
-+    license = licenses.bsd3;
++    description = "Python library to efficiently generate all values that can match a given regular expression";
++    homepage = "https://github.com/sre-yield/sre-yield";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
 +}
 +
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5e43f670026..f1d11484b8a6 100644
+index f1d11484b8a6..72f48771e525 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12553,6 +12553,8 @@ self: super: with self; {
+@@ -13499,6 +13499,8 @@ self: super: with self; {
  
-   rstcheck-core = callPackage ../development/python-modules/rstcheck-core { };
+   squarify = callPackage ../development/python-modules/squarify { };
  
-+  rstr = callPackage ../development/python-modules/rstr { };
++  sre-yield = callPackage ../development/python-modules/sre-yield { };
 +
-   rtmidi-python = callPackage ../development/python-modules/rtmidi-python {
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreAudio CoreMIDI CoreServices;
-   };
+   srp = callPackage ../development/python-modules/srp { };
+ 
+   srpenergy = callPackage ../development/python-modules/srpenergy { };
