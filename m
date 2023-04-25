@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttdl: 3.7.1 -> 3.8.0
-Date: Tue, 25 Apr 2023 02:22:43 +0000
-Message-ID: <228053.merged.1682389363@nixpkgs.nixlore.dev>
-In-Reply-To: <228053@nixpkgs.nixlore.dev>
-References: <228053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: add missing throw in alias and cleanup
+Date: Tue, 25 Apr 2023 02:25:38 +0000
+Message-ID: <227942.merged.1682389538@nixpkgs.nixlore.dev>
+In-Reply-To: <227942@nixpkgs.nixlore.dev>
+References: <227942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228053
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227942
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fde8651e3985eec56ee1a929b6d3b7cc9afeef61.
+Merged into master as 8cf9808495936e1665f89d5183066d3939cc01dc.
