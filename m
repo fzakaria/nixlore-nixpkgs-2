@@ -1,42 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.27.0 -> 2.28.0
-Date: Tue, 25 Apr 2023 21:27:02 +0000
-Message-ID: <228204.patch.0ed0b222b2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <228204@nixpkgs.nixlore.dev>
-References: <228204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 6.2 -> 6.3
+Date: Tue, 25 Apr 2023 21:30:26 +0000
+Message-ID: <228097.c1522445498@nixpkgs.nixlore.dev>
+In-Reply-To: <228097@nixpkgs.nixlore.dev>
+References: <228097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228204/commits/0ed0b222b2ce96b68ed4425916ab464205e9fc29
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228097#issuecomment-1522445498
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Built my system successfully with it.
 
-diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index a01dc126cdad..2f79120759ca 100644
---- a/pkgs/applications/version-management/gh/default.nix
-+++ b/pkgs/applications/version-management/gh/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.27.0";
-+  version = "2.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-WjKHV/GfoPFRTKUJy7ht1H6zbt+EqJk6e9ysjaAkelw=";
-+    hash = "sha256-FceyGNQwA6SFg97FtX4ATlevpLzG/FPVSoKBznWIfC8=";
-   };
- 
--  vendorHash = "sha256-+8/cA0UxyVu7nyLhHYBWmn8Vs0O/EYepqTAOVU4gwt4=";
-+  vendorHash = "sha256-iTPdOolvWINUSSYiPZAwn5ZF44x/x1tIWnKUHAn8ITA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Also built successfully a few direct reverse dependencies: `apparmor-bin-utils apparmor-parser apparmor-utils audit autofs5 ceph ceph-dev dbus-broker duperemove envoy gfxtablet glibcInfo glibcLocales glibcLocalesUtf8 glibc_memusage input-utils jujuutils klibc libapparmor libceph librseq linuxptp multipath-tools musl mythtv nbd oprofile sc-controller steamcontroller systemd systemdMinimal systemdStage1 systemdStage1Network trafficserver uclibc uclibc-ng udev`
