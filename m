@@ -1,108 +1,229 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] python311Packages.shaperglot: init at 0.3.1
-Date: Tue, 25 Apr 2023 07:49:53 +0000
-Message-ID: <228099.patch.6b673ad6eb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] fontbakery: init at 0.10.40
+Date: Tue, 25 Apr 2023 07:49:54 +0000
+Message-ID: <228099.patch.9ef74b5fc467@nixpkgs.nixlore.dev>
 In-Reply-To: <228099@nixpkgs.nixlore.dev>
 References: <228099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/6b673ad6eb90a07b276fe5f06843b0dee3993de4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228099/commits/9ef74b5fc46758c1daa8e2a5c5d05ecf9625e07a
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shaperglot/default.nix     | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/shaperglot/default.nix
+ .../python-modules/fontbakery/default.nix     | 146 ++++++++++++++++++
+ .../python-modules/fontbakery/tests.nix       |  22 +++
+ pkgs/top-level/all-packages.nix               |   2 +
+ pkgs/top-level/python-packages.nix            |   2 +
+ 4 files changed, 172 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fontbakery/default.nix
+ create mode 100644 pkgs/development/python-modules/fontbakery/tests.nix
 
-diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
+diff --git a/pkgs/development/python-modules/fontbakery/default.nix b/pkgs/development/python-modules/fontbakery/default.nix
 new file mode 100644
-index 000000000000..f1ea7e5a723a
+index 000000000000..b824ca990b8a
 --- /dev/null
-+++ b/pkgs/development/python-modules/shaperglot/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/fontbakery/default.nix
+@@ -0,0 +1,146 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, callPackage
++, fetchpatch
++, fetchPypi
++, axisregistry
++, babelfont
++, beautifulsoup4
++, beziers
++, cmarkgfm
++, collidoscope
++, defcon
++, dehinter
++, fonttools
++, font-v
++, freetype-py
 +, gflanguages
-+, num2words
-+, poetry-core
++, git
++, glyphsets
++, lxml
++, installShellFiles
++, munkres
++, opentypespec
++, ots-python
++, packaging
++, pip-api
 +, protobuf
 +, pytestCheckHook
-+, strictyaml
-+, termcolor
++, pytest-xdist
++, pythonRelaxDepsHook
++, pyyaml
++, requests
++, requests-mock
++, rich
++, setuptools-scm
++, shaperglot
++, stringbrewer
++, toml
++, unicodedata2
 +, ufo2ft
++, ufolint
 +, vharfbuzz
-+, youseedee
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "shaperglot";
-+  version = "0.3.1";
++  pname = "fontbakery";
++  version = "0.10.4";
 +
-+  # PyPI source tarballs omit tests, fetch from Github instead
-+  src = fetchFromGitHub {
-+    owner = "googlefonts";
-+    repo = "shaperglot";
-+    rev = "v${version}";
-+    hash = "sha256-29MzD42rgh+7n/0kjqKGDxXPnUEvj/xxEIKWZg03pxw=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Ye/TMGvURxSU2yoohwYbSo5RvrmbHKdMnFNj2lUvtMk=";
 +  };
 +
-+  pyproject = true;
++  patches = [
++    # Mock HTTP requests in tests (note we still have to skip some below)
++    # https://github.com/googlefonts/fontbakery/pull/4124
++    (fetchpatch {
++      url = "https://github.com/fonttools/fontbakery/pull/4124.patch";
++      hash = "sha256-NXuC2+TtxpHYMdd0t+cF0FJ3lrh4exP5yxspEasKKd0=";
++    })
++  ];
 +
 +  propagatedBuildInputs = [
++    axisregistry
++    babelfont
++    beautifulsoup4
++    beziers
++    cmarkgfm
++    collidoscope
++    defcon
++    dehinter
++    fonttools
++    font-v
++    freetype-py
 +    gflanguages
-+    num2words
++    glyphsets
++    lxml
++    munkres
++    ots-python
++    opentypespec
++    packaging
++    pip-api
 +    protobuf
-+    strictyaml
-+    termcolor
-+    ufo2ft
++    pyyaml
++    requests
++    rich
++    shaperglot
++    stringbrewer
++    toml
++    ufolint
++    unicodedata2
 +    vharfbuzz
-+    youseedee
++    ufo2ft
 +  ];
 +  nativeBuildInputs = [
-+    poetry-core
++    installShellFiles
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
++  pythonRelaxDeps = [
++    "collidoscope"
++    "protobuf"
++    "vharfbuzz"
 +  ];
 +
 +  doCheck = true;
 +  nativeCheckInputs = [
++    git
 +    pytestCheckHook
++    pytest-xdist
++    requests-mock
++    ufolint
++  ];
++  preCheck = ''
++    # Let the tests invoke 'fontbakery' command.
++    export PATH="$out/bin:$PATH"
++    # font-v tests assume they are running from a git checkout, although they
++    # don't care which one. Create a dummy git repo to satisfy the tests:
++    git init -b main
++    git config user.email test@example.invalid
++    git config user.name Test
++    git commit --allow-empty --message 'Dummy commit for tests'
++  '';
++  disabledTests = [
++    # These require network access:
++    "test_check_vertical_metrics_regressions"
++    "test_check_cjk_vertical_metrics_regressions"
++    "test_check_fontbakery_version_live_apis"
 +  ];
 +
++  postInstall = ''
++    installShellCompletion --bash --name fontbakery \
++      snippets/fontbakery.bash-completion
++  '';
++
++  passthru.tests.simple = callPackage ./tests.nix { };
++
 +  meta = with lib; {
-+    description = "Tool to test OpenType fonts for language support";
-+    homepage = "https://github.com/googlefonts/shaperglot";
++    description = "Tool for checking the quality of font projects";
++    homepage = "https://github.com/googlefonts/fontbakery";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ danc86 ];
 +  };
 +}
++
+diff --git a/pkgs/development/python-modules/fontbakery/tests.nix b/pkgs/development/python-modules/fontbakery/tests.nix
+new file mode 100644
+index 000000000000..4725b1fee3e3
+--- /dev/null
++++ b/pkgs/development/python-modules/fontbakery/tests.nix
+@@ -0,0 +1,22 @@
++{ runCommand
++, fontbakery
++}:
++
++let
++  inherit (fontbakery) pname version src;
++in
++
++runCommand "${pname}-tests" { meta.timeout = 5; } ''
++  # Check the version matches what we packaged.
++  ${fontbakery}/bin/fontbakery --version | grep -q "${version}"
++
++  # Can it list its own subcommands?
++  ${fontbakery}/bin/fontbakery --list-subcommands >>$out
++
++  # Unpack src to get some test fonts.
++  tar -xzf ${src} --strip-components=1 ${pname}-${version}/data/test
++
++  # Run some font checks.
++  ${fontbakery}/bin/fontbakery check-ufo-sources --no-progress --no-colors data/test/test.ufo >>$out
++  # TODO add more
++''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 533b5fbd99b8..ce9f1ee73d44 100644
+index ce9f1ee73d44..e2d097457b0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2028,6 +2028,8 @@ with pkgs;
+@@ -1810,6 +1810,8 @@ with pkgs;
  
-   sgrep = callPackage ../tools/text/sgrep { };
+   font-v = with python3Packages; toPythonApplication font-v;
  
-+  shaperglot = with python3Packages; toPythonApplication shaperglot;
++  fontbakery = with python3Packages; toPythonApplication fontbakery;
 +
-   shell-genie = callPackage  ../applications/misc/shell-genie { };
+   weidu = callPackage ../tools/games/weidu { };
  
-   sloth = callPackage ../tools/misc/sloth { };
+   weylus = callPackage ../applications/graphics/weylus  {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be62369c35ee..20e676d49542 100644
+index 20e676d49542..03a2f6ea818e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12919,6 +12919,8 @@ self: super: with self; {
+@@ -4177,6 +4177,8 @@ self: super: with self; {
  
-   shapely = callPackage ../development/python-modules/shapely { };
+   fontawesomefree = callPackage ../development/python-modules/fontawesomefree { };
  
-+  shaperglot = callPackage ../development/python-modules/shaperglot { };
++  fontbakery = callPackage ../development/python-modules/fontbakery { };
 +
-   sharedmem = callPackage ../development/python-modules/sharedmem { };
+   fontfeatures = callPackage ../development/python-modules/fontfeatures { };
  
-   sharkiq = callPackage ../development/python-modules/sharkiq { };
+   fontforge = toPythonModule (pkgs.fontforge.override {
