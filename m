@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: failed to load iris driver due to glibc
-Date: Mon, 24 Apr 2023 18:18:16 +0000
-Message-ID: <216361.c1520625506@nixpkgs.nixlore.dev>
-In-Reply-To: <216361@nixpkgs.nixlore.dev>
-References: <216361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/{consul-template,vault-agent}: init
+Date: Tue, 25 Apr 2023 14:02:48 +0000
+Message-ID: <216230.c1521846599@nixpkgs.nixlore.dev>
+In-Reply-To: <216230@nixpkgs.nixlore.dev>
+References: <216230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216361#issuecomment-1520625506
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216230#issuecomment-1521846599
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think most people are running into this "just" because they're using a (sufficiently) different commit for their NixOS and their steam.  (or forgot to pull 32-bit drivers into OS, but I think that causes different message)
-
-A "proper" fix, i.e. making even mismatching version work seems even getting further away.  Upstream mesa is going towards more strict version matching than before.
+@tcheronneau gave me write access to their nixpkgs fork, so I could push two basic nixos VM tests :)
