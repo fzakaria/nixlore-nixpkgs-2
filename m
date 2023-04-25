@@ -1,48 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] libwebp: fix MFSA-TMP-2023-0001
-Date: Tue, 25 Apr 2023 17:48:47 +0000
-Message-ID: <228168.patch.3829697eb963@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] snapper: fix "type=oneshot" error in snapper-boot.service
+Date: Tue, 25 Apr 2023 17:48:48 +0000
+Message-ID: <228168.patch.9d2009c98c51@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/3829697eb96362328f40feffc348027572b0372d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/9d2009c98c5155b9aba15d22a29c62c8e5367b67
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
-no CVE id or other identifier has been assigned
-
-(cherry picked from commit 3d8710643d31d820709b79be37750a863aef34ad)
+(cherry picked from commit 7a6c0bb4687b5e135e759bd7bc9d15b8f3b97030)
 ---
- pkgs/development/libraries/libwebp/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ nixos/modules/services/misc/snapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
-index 13ad9eb29c2e..add03b7e3828 100644
---- a/pkgs/development/libraries/libwebp/default.nix
-+++ b/pkgs/development/libraries/libwebp/default.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
-+, fetchpatch
- , threadingSupport ? true # multi-threading
- , openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
- , pngSupport ? true, libpng # PNG image format
-@@ -36,6 +37,15 @@ stdenv.mkDerivation rec {
-     hash   = "sha256-XX6qOWlIl8TqOQMiGpmmDVKwQnM1taG6lrqq1ZFVk5s=";
-   };
- 
-+  patches = [
-+    # https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
-+    (fetchpatch {
-+      url = "https://github.com/webmproject/libwebp/commit/a486d800b60d0af4cc0836bf7ed8f21e12974129.patch";
-+      name = "fix-msfa-tmp-2023-0001.patch";
-+      hash = "sha256-TRKXpNkYVzftBw09mX+WeQRhRoOzBgXFTNZBzSdCKvc=";
-+    })
-+  ];
-+
-   configureFlags = [
-     (lib.enableFeature threadingSupport "threading")
-     (lib.enableFeature openglSupport "gl")
+diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+index cfdfa2830ce9..30ed30e7a8fa 100644
+--- a/nixos/modules/services/misc/snapper.nix
++++ b/nixos/modules/services/misc/snapper.nix
+@@ -175,7 +175,7 @@ in
+       description = "Take snapper snapshot of root on boot";
+       inherit documentation;
+       serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
+-      serviceConfig.type = "oneshot";
++      serviceConfig.Type = "oneshot";
+       requires = [ "local-fs.target" ];
+       wantedBy = [ "multi-user.target" ];
+       unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
