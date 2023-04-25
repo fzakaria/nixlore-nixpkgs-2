@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stanc: 2.31.0 -> 2.32.0
-Date: Tue, 25 Apr 2023 04:41:14 +0000
-Message-ID: <228076.patch.4f03a5e34a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <228076@nixpkgs.nixlore.dev>
-References: <228076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] restic: 0.15.1 -> 0.15.2
+Date: Tue, 25 Apr 2023 04:42:41 +0000
+Message-ID: <228077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228076/commits/4f03a5e34a0f8b92b276f072241580b218647a03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228077
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/stanc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/stanc/default.nix b/pkgs/development/compilers/stanc/default.nix
-index b4d0c5e68230..3b35e3d214c1 100644
---- a/pkgs/development/compilers/stanc/default.nix
-+++ b/pkgs/development/compilers/stanc/default.nix
-@@ -5,7 +5,7 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "stanc";
--  version = "2.31.0";
-+  version = "2.32.0";
- 
-   minimalOCamlVersion = "4.12";
- 
-@@ -13,7 +13,7 @@ ocamlPackages.buildDunePackage rec {
-     owner = "stan-dev";
-     repo = "stanc3";
-     rev = "v${version}";
--    hash = "sha256-5GOyKVt3LHN1D6UysOZT8isVQLKexwEcK0rwI45dDcg=";
-+    hash = "sha256-DZJb5Zcfki6vev1n+9zyokQTxEounCvTeYyH4BvSTZ0=";
-   };
- 
-   # Error: This expression has type [ `Use_Sys_unix ]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228077
+base-commit: 50dc8c78599e2b15ab6f34be40ac4548bdd8cecd
