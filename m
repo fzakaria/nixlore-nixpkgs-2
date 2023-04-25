@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ytdlp-gui: init at 0.2.5
-Date: Tue, 25 Apr 2023 18:37:36 +0000
-Message-ID: <224140.rc1176892696@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2023 18:37:57 +0000
+Message-ID: <224140.rc1176893012@nixpkgs.nixlore.dev>
 In-Reply-To: <224140.patch.c972ea25686f@nixpkgs.nixlore.dev>
 References: <224140@nixpkgs.nixlore.dev> <224140.patch.c972ea25686f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#discussion_r1176892696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224140#discussion_r1176893012
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/ytdlp-gui/default.nix b/pkgs/applications/misc/ytdlp-gui/default.nix
 > @@ -0,0 +1,63 @@
-> [...]
-> +    xorg.libXcursor
-> +    xorg.libXrandr
-> +    xorg.libXi
-> +    xorg.libX11
-> +  ];
-> +
-> +  postInstall = ''
-> +    for _size in "16x16" "32x32" "48x48" "64x64" "128x128" "256x256"; do
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, pkgs
 
 ```suggestion
-    for _size in 16x16 32x32 48x48 64x64 128x128 256x256; do
 ```
+please list the packages to better support cross out of the box
