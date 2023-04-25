@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails due to wg-quick
-Date: Tue, 25 Apr 2023 09:54:44 +0000
-Message-ID: <228055.c1521507303@nixpkgs.nixlore.dev>
-In-Reply-To: <228055@nixpkgs.nixlore.dev>
-References: <228055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: 1.42.2 -> 1.42.6
+Date: Tue, 25 Apr 2023 09:56:47 +0000
+Message-ID: <227809.merged.1682416607@nixpkgs.nixlore.dev>
+In-Reply-To: <227809@nixpkgs.nixlore.dev>
+References: <227809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228055#issuecomment-1521507303
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227809
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, the service's ExecStop calls `wg-quick down`, which should remove the interface. Can you confirm that it runs when you rebuild?
+Merged into master as f3f15fa73ddf15fa66cc4f80cda4c5afb356306b.
