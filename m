@@ -1,41 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] firefox-esr-102-unwrapped: 102.9.0esr -> 102.10.0esr
-Date: Tue, 25 Apr 2023 17:48:46 +0000
-Message-ID: <228168.patch.5a4582dba12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] libwebp: fix MFSA-TMP-2023-0001
+Date: Tue, 25 Apr 2023 17:48:47 +0000
+Message-ID: <228168.patch.3829697eb963@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/5a4582dba12da5707c8cd48ee015e2bda5950868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/3829697eb96362328f40feffc348027572b0372d
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.10.0/releasenotes/
+see https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
+no CVE id or other identifier has been assigned
 
-Fixes: CVE-2023-29533, CVE-2023-29535, CVE-2023-29536, CVE-2023-29539,
-       CVE-2023-29541, CVE-2023-1945, CVE-2023-29548, CVE-2023-29550
-(cherry picked from commit 07c4c8394957fc3fe37294320c3cf2a4f75737b5)
+(cherry picked from commit 3d8710643d31d820709b79be37750a863aef34ad)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libwebp/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 1ab9a10cea20..d28751c6ebfa 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -29,11 +29,11 @@ rec {
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index 13ad9eb29c2e..add03b7e3828 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, libtool
++, fetchpatch
+ , threadingSupport ? true # multi-threading
+ , openglSupport ? false, freeglut, libGL, libGLU # OpenGL (required for vwebp)
+ , pngSupport ? true, libpng # PNG image format
+@@ -36,6 +37,15 @@ stdenv.mkDerivation rec {
+     hash   = "sha256-XX6qOWlIl8TqOQMiGpmmDVKwQnM1taG6lrqq1ZFVk5s=";
+   };
  
-   firefox-esr-102 = buildMozillaMach rec {
-     pname = "firefox-esr-102";
--    version = "102.9.0esr";
-+    version = "102.10.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3923212ce4b7d1f589129025961ff1b380b8aaf1dd074674f3bd63cf14e9a44ff051bda556b7796c25634e153de00ce62243ece15a520f63dd0791a19b2a6685";
-+      sha512 = "f2b53c35bdd22a3de6f32699b832babcbf499667197c02dd50cf0b6cd956e0f4471f420938c2ab72f0a0686ed99fe74e3184afe9b5f7169130879b8f8fd99f0b";
-     };
- 
-     meta = {
++  patches = [
++    # https://www.mozilla.org/en-US/security/advisories/mfsa2023-13/#MFSA-TMP-2023-0001
++    (fetchpatch {
++      url = "https://github.com/webmproject/libwebp/commit/a486d800b60d0af4cc0836bf7ed8f21e12974129.patch";
++      name = "fix-msfa-tmp-2023-0001.patch";
++      hash = "sha256-TRKXpNkYVzftBw09mX+WeQRhRoOzBgXFTNZBzSdCKvc=";
++    })
++  ];
++
+   configureFlags = [
+     (lib.enableFeature threadingSupport "threading")
+     (lib.enableFeature openglSupport "gl")
