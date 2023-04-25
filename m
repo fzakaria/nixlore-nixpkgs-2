@@ -1,40 +1,49 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xvfb-run: use a minimal xserver build
-Date: Tue, 25 Apr 2023 07:09:27 +0000
-Message-ID: <228094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xvfb-run: use a minimal xserver build
+Date: Tue, 25 Apr 2023 07:09:28 +0000
+Message-ID: <228094.patch.5c0aa8190905@nixpkgs.nixlore.dev>
+In-Reply-To: <228094@nixpkgs.nixlore.dev>
+References: <228094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228094/commits/5c0aa8190905e4945c407d258d0a3fb369a65def
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should get us in the range of 500 rebuilds for Mesa, which is easily mergeable into master. Hype.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This should get us in the range of 500 rebuilds for Mesa,
+which is easily mergeable into master. Hype.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228094
-base-commit: d0ea36ece469a71a909ebff90777c2f7a49478bb
+ pkgs/top-level/all-packages.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70b4042528ab..897168c28c96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13976,7 +13976,23 @@ with pkgs;
+ 
+   xxv = callPackage ../tools/misc/xxv { };
+ 
+-  xvfb-run = callPackage ../tools/misc/xvfb-run { inherit (texFunctions) fontsConf; };
++  xvfb-run = callPackage ../tools/misc/xvfb-run {
++    inherit (texFunctions) fontsConf;
++
++    # xvfb-run is used by a bunch of things to run tests
++    # and doesn't support hardware accelerated rendering
++    # so remove it from the rebuild heavy path for mesa
++    xorgserver = xorg.xorgserver.overrideAttrs(old: {
++      buildInputs = lib.filter (pkg: lib.getName pkg != "mesa") old.buildInputs;
++      configureFlags = old.configureFlags ++ [
++        "--disable-glamor"
++        "--disable-glx"
++        "--disable-dri"
++        "--disable-dri2"
++        "--disable-dri3"
++      ];
++    });
++  };
+ 
+   xvkbd = callPackage ../tools/X11/xvkbd { };
+ 
