@@ -1,40 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] thunderbird-unwrapped: 102.9.1 -> 102.10.0
-Date: Tue, 25 Apr 2023 17:48:58 +0000
-Message-ID: <228168.patch.f719dc5c7e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python310: 3.10.9 -> 3.10.10
+Date: Tue, 25 Apr 2023 17:48:59 +0000
+Message-ID: <228168.patch.684619a5cb42@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/f719dc5c7e305954f787aca812b7dc673e24c7dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/684619a5cb42c4e19bc0de318abc2981e8cd847e
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/102.10.0/releasenotes/
-(cherry picked from commit 9e37d6c90b49df3b65bddef1f055e274afb7f5fa)
+https://docs.python.org/release/3.10.10/whatsnew/changelog.html
+(cherry picked from commit f228b9368b4c65775eb25dbb866fd5bba2ad3800)
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index df05b4782e62..8ce49b7f8b8d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -5,13 +5,13 @@ rec {
- 
-   thunderbird-102 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "102.9.1";
-+    version = "102.10.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "0a4aa344387d19ab6e8e70a08f27ea0e47e74f90e8cf47545870b7ef30b08babfae9be229b13bee31b6797c45683859ba54ecbc0d1e31c40f780851ae0c0a84b";
-+      sha512 = "08d7908cbef48cffac2fbab857f8aceb9a7abd7c72d5e9c9dae8d3a3871846b6f0cf562c5b646ad27a0d79ac04b8605b123c5e1929f92afee4501344d1fbc5cf";
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index cd64e65d29ec..d760ebf567d2 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -130,10 +130,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "10";
+-        patch = "9";
++        patch = "10";
+         suffix = "";
+       };
+-      sha256 = "sha256-WuA+MIJgFkuro5kh/bTb+ObQPYI1qTnUWCsz8LXkaoM=";
++      sha256 = "sha256-BBnpCFv1G3pnIAmz9Q2/GFms3xi6cl0OwZqlyFA/DqM=";
      };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+   };
+ 
