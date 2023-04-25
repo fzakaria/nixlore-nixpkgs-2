@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-22.11] ldtk: 1.1.3 -> 1.3.0
-Date: Tue, 18 Apr 2023 18:05:42 +0000
-Message-ID: <210675.c1513591787@nixpkgs.nixlore.dev>
-In-Reply-To: <210675@nixpkgs.nixlore.dev>
-References: <210675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irrd: init at 4.2.6
+Date: Tue, 25 Apr 2023 08:45:11 +0000
+Message-ID: <210565.c1521408644@nixpkgs.nixlore.dev>
+In-Reply-To: <210565@nixpkgs.nixlore.dev>
+References: <210565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210675#issuecomment-1513591787
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210565#issuecomment-1521408644
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2097
+Afaik we are waiting for the next release to drop, which will [natively use poetry](https://github.com/irrdnet/irrd/commit/34ce09ce33c2c46b7f2ad362ac2bf8c9942d968f)
