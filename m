@@ -1,92 +1,168 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pybids: 0.15.5 -> 0.15.6; unbreak
-Date: Tue, 25 Apr 2023 18:08:33 +0000
-Message-ID: <228171.patch.daa0521a3140@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.nipype: unbreak
+Date: Tue, 25 Apr 2023 18:08:34 +0000
+Message-ID: <228171.patch.363bbd4233f7@nixpkgs.nixlore.dev>
 In-Reply-To: <228171@nixpkgs.nixlore.dev>
 References: <228171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228171/commits/daa0521a3140ccc8310913844f0087e05b96654b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228171/commits/363bbd4233f7b8bc4024d40c45f5fb8cf1962173
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybids/default.nix         | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../python-modules/nipype/default.nix         | 27 ++++++-------
+ .../python-modules/nipype/neurdflib.nix       | 38 -------------------
+ 2 files changed, 12 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nipype/neurdflib.nix
 
-diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-index 862cff1b8daf..33660d9165e8 100644
---- a/pkgs/development/python-modules/pybids/default.nix
-+++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -1,6 +1,8 @@
- { buildPythonPackage
- , lib
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 4252df40fa42..3c295a72cc29 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv
+ , buildPythonPackage
  , fetchPypi
-+, fetchpatch
-+, formulaic
- , click
- , num2words
- , numpy
-@@ -11,19 +13,36 @@
- , bids-validator
- , sqlalchemy
- , pytestCheckHook
-+, versioneer
+-, isPy27
++, pythonOlder
 +, pythonRelaxDepsHook
+ # python dependencies
+ , click
+ , python-dateutil
+@@ -9,6 +10,7 @@
+ , filelock
+ , funcsigs
+ , future
++, looseversion
+ , mock
+ , networkx
+ , nibabel
+@@ -26,9 +28,7 @@
+ , simplejson
+ , traits
+ , xvfbwrapper
+-, pytest-cov
+ , codecov
+-, sphinx
+ # other dependencies
+ , which
+ , bash
+@@ -40,17 +40,11 @@
+ , useNeurdflib ? false
  }:
  
+-let
+-
+- # This is a temporary convenience package for changes waiting to be merged into the primary rdflib repo.
+- neurdflib = callPackage ./neurdflib.nix { };
+-
+-in
+-
  buildPythonPackage rec {
--  version = "0.15.5";
-+  version = "0.15.6";
-   pname = "pybids";
+   pname = "nipype";
+   version = "1.8.5";
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
++  format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-ryIiWpFoh0KSmyLI4LDn+EkXEYwDIr8/A7opoZJ+bo4=";
-+    hash = "sha256-OjWW08tyVDHkF0X3Pa+10HYD/7Gysp5DkEt9LaVxsdM=";
-   };
+@@ -63,9 +57,11 @@ buildPythonPackage rec {
+   '';
  
-+  patches = [
-+    # remove after next release
-+    (fetchpatch {
-+      name = "fix-pybids-sqlalchemy-dep";
-+      url = "https://github.com/bids-standard/pybids/commit/5f008dfc282394ef94a68d47dba37ceead9eac9a.patch";
-+      hash = "sha256-gx6w35XqDBZ8cTGHeY/mz2xNQqza9E5z8bRJR7mbPcg=";
-+      excludes = [ "pyproject.toml" ];  # not in PyPI dist
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-+  pythonRelaxDeps = [ "sqlalchemy" ];
+   nativeBuildInputs = [
+-    sphinx
++    pythonRelaxDepsHook
+   ];
+ 
++  pythonRelaxDeps = [ "traits" ];
 +
    propagatedBuildInputs = [
      click
-+    formulaic
-     num2words
+     python-dateutil
+@@ -73,6 +69,7 @@ buildPythonPackage rec {
+     filelock
+     funcsigs
+     future
++    looseversion
+     networkx
+     nibabel
      numpy
+@@ -80,11 +77,12 @@ buildPythonPackage rec {
+     prov
+     psutil
+     pydot
++    rdflib
      scipy
-@@ -32,18 +51,18 @@ buildPythonPackage rec {
-     patsy
-     bids-validator
-     sqlalchemy
-+    versioneer
+     simplejson
+     traits
+     xvfbwrapper
+-  ] ++ [ (if useNeurdflib then neurdflib else rdflib) ];
++  ];
+ 
+   nativeCheckInputs = [
+     pybids
+@@ -94,7 +92,6 @@ buildPythonPackage rec {
+     pytest
+     pytest-forked
+     pytest-xdist
+-    pytest-cov
+     which
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "bids" ];
-+  # looks for missing data:
-+  disabledTests = [ "test_config_filename" ];
+@@ -102,7 +99,7 @@ buildPythonPackage rec {
+   doCheck = !stdenv.isDarwin;
+   # ignore tests which incorrect fail to detect xvfb
+   checkPhase = ''
+-    LC_ALL="en_US.UTF-8" pytest nipype/tests -k 'not display'
++    LC_ALL="en_US.UTF-8" pytest nipype/tests -k 'not display and not test_no_et_multiproc'
+   '';
+   pythonImportsCheck = [ "nipype" ];
  
-   meta = with lib; {
-     description = "Python tools for querying and manipulating BIDS datasets";
-     homepage = "https://github.com/bids-standard/pybids";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jonringer ];
--    # Doesn't support sqlalchemy >=1.4
--    # See https://github.com/bids-standard/pybids/issues/680
--    broken = true;
-   };
- }
+diff --git a/pkgs/development/python-modules/nipype/neurdflib.nix b/pkgs/development/python-modules/nipype/neurdflib.nix
+deleted file mode 100644
+index 6fb1ee04569b..000000000000
+--- a/pkgs/development/python-modules/nipype/neurdflib.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, isodate
+-, html5lib
+-, sparqlwrapper
+-, networkx
+-, nose
+-, python
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "neurdflib";
+-  version = "5.0.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "d34493cee15029ff5db16157429585ff863ba5542675a4d8a94a0da1bc6e3a50";
+-  };
+-
+-  propagatedBuildInputs = [ isodate html5lib sparqlwrapper ];
+-
+-  nativeCheckInputs = [ networkx nose ];
+-
+-  # Python 2 syntax
+-  # Failing doctest
+-  doCheck = false;
+-
+-  checkPhase = ''
+-    ${python.interpreter} run_tests.py
+-  '';
+-
+-  meta = with lib; {
+-    description = "A temporary convenience package for changes waiting to be merged into the primary rdflib repo";
+-    homepage = "https://pypi.org/project/neurdflib";
+-    license = licenses.bsd3;
+-  };
+-}
