@@ -1,32 +1,15 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] snapper: fix "type=oneshot" error in snapper-boot.service
-Date: Tue, 25 Apr 2023 17:48:48 +0000
-Message-ID: <228168.patch.9d2009c98c51@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge pull request #225818 from NixOS/backport-211044-to-release-22.11
+Date: Tue, 25 Apr 2023 17:48:49 +0000
+Message-ID: <228168.patch.d0679631be83@nixpkgs.nixlore.dev>
 In-Reply-To: <228168@nixpkgs.nixlore.dev>
 References: <228168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/9d2009c98c5155b9aba15d22a29c62c8e5367b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228168/commits/d0679631be83d7511c4af4216db9d3ef3f5b0c23
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a6c0bb4687b5e135e759bd7bc9d15b8f3b97030)
----
- nixos/modules/services/misc/snapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index cfdfa2830ce9..30ed30e7a8fa 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -175,7 +175,7 @@ in
-       description = "Take snapper snapshot of root on boot";
-       inherit documentation;
-       serviceConfig.ExecStart = "${pkgs.snapper}/bin/snapper --config root create --cleanup-algorithm number --description boot";
--      serviceConfig.type = "oneshot";
-+      serviceConfig.Type = "oneshot";
-       requires = [ "local-fs.target" ];
-       wantedBy = [ "multi-user.target" ];
-       unitConfig.ConditionPathExists = "/etc/snapper/configs/root";
+[nixlore: commit d0679631be83d7511c4af4216db9d3ef3f5b0c23 is a merge and has no patch of its own.]
