@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lldap: init at 0.4.3; nixos/lldap: init; nixosTests.lldap: init
-Date: Tue, 25 Apr 2023 17:50:05 +0000
-Message-ID: <227916.c1522182975@nixpkgs.nixlore.dev>
-In-Reply-To: <227916@nixpkgs.nixlore.dev>
-References: <227916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_1: init at 12.1.1; cudnn: don't break cudaPackages
+Date: Tue, 25 Apr 2023 18:07:28 +0000
+Message-ID: <227962.c1522204047@nixpkgs.nixlore.dev>
+In-Reply-To: <227962@nixpkgs.nixlore.dev>
+References: <227962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227916#issuecomment-1522182975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227962#issuecomment-1522204047
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2135
+Result of `nixpkgs-review pr 227962 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
