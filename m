@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 12.0.1 -> 12.2.0
-Date: Tue, 25 Apr 2023 20:52:21 +0000
-Message-ID: <226577.merged.1682455941@nixpkgs.nixlore.dev>
-In-Reply-To: <226577@nixpkgs.nixlore.dev>
-References: <226577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_amazon-ssm-agent_3.0.755.0_=E2=86=92_3.2.81?= =?utf-8?q?5.0?=
+Date: Tue, 25 Apr 2023 21:20:02 +0000
+Message-ID: <226907.c1522432230@nixpkgs.nixlore.dev>
+In-Reply-To: <226907@nixpkgs.nixlore.dev>
+References: <226907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226577
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226907#issuecomment-1522432230
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f92c94f99275a54f9d74a1f9d23a18dd04eaeb5.
+Note that we applied the patch for CVE-2022-29527 in #204876, the security issue should be mitigated.
+
+An upgrade would be nice, I do not remember why but it was not trivial.
