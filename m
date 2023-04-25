@@ -1,45 +1,69 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: enable wayland
-Date: Tue, 25 Apr 2023 02:21:06 +0000
-Message-ID: <228061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: enable wayland
+Date: Tue, 25 Apr 2023 02:21:07 +0000
+Message-ID: <228061.patch.427de9f36422@nixpkgs.nixlore.dev>
+In-Reply-To: <228061@nixpkgs.nixlore.dev>
+References: <228061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228061/commits/427de9f3642218089d2f6c1d92880b6c5c9f623b
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enables Wayland support for Blender, not sure how to make dynload work, so marking as a draft for now.
-
-When using the cmakeFlag `"-DWITH_GHOST_WAYLAND_DYNLOAD=ON"` it will fail at runtime like
-```
-[matthew@nixos:~/git/nixcfg]$ blender
-Unable to find 'libwayland-client.so'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228061
-base-commit: 638fec5b1f91344174ffe0a8121e6f4ec2ab1528
+ pkgs/applications/misc/blender/default.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index df783bdbba5b..8b51e1319061 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -14,6 +14,14 @@
+ , potrace
+ , openxr-loader
+ , embree, gmp, libharu
++, libdecor
++, pkg-config
++, libxkbcommon
++#, waylandpp
++, wayland-scanner
++, wayland-protocols
++, wayland
++, libffi
+ }:
+ 
+ let
+@@ -36,7 +44,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+-  nativeBuildInputs = [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev ]
++  nativeBuildInputs = [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev pkg-config wayland-scanner ]
+     ++ lib.optionals cudaSupport [ addOpenGLRunpath ];
+   buildInputs =
+     [ boost ffmpeg gettext glew ilmbase
+@@ -50,6 +58,12 @@ stdenv.mkDerivation rec {
+       potrace
+       libharu
+       libepoxy
++      libdecor
++#      waylandpp
++      wayland
++      wayland-protocols
++      libffi
++      libxkbcommon
+     ]
+     ++ lib.optionals (!stdenv.isAarch64) [
+       openimagedenoise
+@@ -98,6 +112,9 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags =
+     [
++      "-DWITH_GHOST_WAYLAND=ON"
++#      "-DWITH_GHOST_WAYLAND_LIBDECOR=ON"
++      "-DWITH_GHOST_WAYLAND_DYNLOAD=OFF"
+       "-DWITH_ALEMBIC=ON"
+       # Blender supplies its own FindAlembic.cmake (incompatible with the Alembic-supplied config file)
+       "-DALEMBIC_INCLUDE_DIR=${lib.getDev alembic}/include"
