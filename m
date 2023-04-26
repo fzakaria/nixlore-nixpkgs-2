@@ -1,40 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remove python2 from datadog service
-Date: Wed, 26 Apr 2023 11:52:28 +0000
-Message-ID: <228312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remove python2 from datadog service
+Date: Wed, 26 Apr 2023 11:52:29 +0000
+Message-ID: <228312.patch.5d90d7ad6cad@nixpkgs.nixlore.dev>
+In-Reply-To: <228312@nixpkgs.nixlore.dev>
+References: <228312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228312/commits/5d90d7ad6cad53f1663f6c7da9054c6440e4647d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-For some reason the datadog systemd service imported python2, which triggered the "unsecure package" warning from nixpkgs, even though the datadog-agent package defaults to python3. Removing this mention doesn't seem to impact the good working of the process (running with it for a day and I still  get metrics/logs).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228312
-base-commit: 7851415cf37f5b3106d04df4d5d4c474feda8752
+ nixos/modules/services/monitoring/datadog-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index 15deef18b60f..58a0faed962c 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -235,7 +235,7 @@ in {
+ 
+     systemd.services = let
+       makeService = attrs: recursiveUpdate {
+-        path = [ datadogPkg pkgs.python pkgs.sysstat pkgs.procps pkgs.iproute2 ];
++        path = [ datadogPkg pkgs.sysstat pkgs.procps pkgs.iproute2 ];
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           User = "datadog";
