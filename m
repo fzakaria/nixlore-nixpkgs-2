@@ -1,19 +1,25 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230424-1 -> 20230426
-Date: Wed, 26 Apr 2023 17:48:33 +0000
-Message-ID: <228357.c1523821849@nixpkgs.nixlore.dev>
-In-Reply-To: <228357@nixpkgs.nixlore.dev>
-References: <228357@nixpkgs.nixlore.dev>
+Subject: unexpected interaction between python.withPackages and Python applications in nix-shell/nix develop
+Date: Wed, 26 Apr 2023 17:48:41 +0000
+Message-ID: <228362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228357#issuecomment-1523821849
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228362
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228357` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+The application Python leaks out onto $PATH:
+```
+$ nix-shell -p 'python310.withPackages (ps: with ps; [ pandas ])' which --pure
+[nix-shell]$ which python3
+/nix/store/xinwvh0r443zqys86hqs7sp5sbg5fzl5-python3-3.10.10-env/bin/python3
+^D
+$ nix-shell -p 'python310.withPackages (ps: with ps; [ pandas ])' snakemake which --pure
+[nix-shell]$ which python3
+/nix/store/syz2y6j53y5hpzbs7l0965zwxshi8iyl-python3-3.10.10/bin/python3
+```
 
-  1 package built:
-
-- signalbackup-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228362
