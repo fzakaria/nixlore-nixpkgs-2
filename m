@@ -1,25 +1,48 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: pull in missing libgcc.so dependency
-Date: Wed, 26 Apr 2023 07:12:29 +0000
-Message-ID: <228219.c1522901845@nixpkgs.nixlore.dev>
-In-Reply-To: <228219@nixpkgs.nixlore.dev>
-References: <228219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenvBootstrapTools: drop no-longer-needed, now-broken cross clause
+Date: Wed, 26 Apr 2023 07:17:34 +0000
+Message-ID: <228281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228219#issuecomment-1522901845
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228281
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The link failure itself looks like a `dmd` problem in locating correct `libstdc++`:
+
+###### Description of changes
+
+The comment stating that "GCC has certain things built in statically" is no longer true as of https://github.com/NixOS/nixpkgs/pull/209870.  Moreover, as pointed out in https://github.com/NixOS/nixpkgs/pull/228130 this optionalString block no longer builds for pkgsCross.*.freshBootstrapTools.
+
+###### Things done
+
+Tested with:
 
 ```
-Test 'runnable_cxx/cppa.d' failed. The logged output:
-g++ -m64 -c runnable_cxx/extra-files/cppb.cpp -o test_results/runnable_cxx/cppb.cpp.o -std=c++11
-/build/dmd/generated/linux/release/64/dmd -conf= -m64 -Irunnable_cxx -checkaction=C  -fPIC -L-lstdc++ -L--no-demangle  -odtest_results/runnable_cxx -oftest_results/runnable_cxx/cppa_0  runnable_cxx/cppa.d test_results/runnable_cxx/cppb.cpp.o 
-/nix/store/f4qnwzv6y0nq8lix33jr5ykkyybs6fxf-binutils-2.40/bin/ld: test_results/runnable_cxx/cppa_0.o: in function `_ZNSaIiE10deallocateEPim':
-runnable_cxx/cppa.d:(.text._ZNSaIiE10deallocateEPim[_ZNSaIiE10deallocateEPim]+0x5): undefined reference to `_ZN9__gnu_cxx13new_allocatorIiE10deallocateEPim'
-collect2: error: ld returned 1 exit status
-Error: linker exited with status 1
+nix build --impure \
+  --expr 'with import ./pkgs/top-level/release-cross.nix { supportedSystems = [builtins.currentSystem]; }; builtins.mapAttrs (k: v: v.build) bootstrapTools'
 ```
+
+
+- For platform(s)
+- [x] aarch64
+- [x] aarch64-musl
+- [x] armv5tel
+- [x] armv6l
+- [x] armv6l-musl
+- [x] armv7l
+- [x] mips64el-linux-gnuabi64
+- [ ] mips64el-linux-gnuabin32 (testing fix: https://github.com/NixOS/nixpkgs/pull/228296)
+- [x] mipsel-linux-gnu
+- [x] pogoplug4
+- [x] powerpc64
+- [x] powerpc64-musl
+- [x] powerpc64le
+- [x] powerpc64le-musl
+- [x] riscv64
+- [x] x86_64-musl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/228281
+base-commit: 60a494b48147e96536b93803c0bbb9394cb95727
