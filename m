@@ -1,33 +1,22 @@
-From: "squalus" <squalus@squalus.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: enable pgo
-Date: Wed, 26 Apr 2023 17:48:54 +0000
-Message-ID: <228363.patch.58d5fd15effe@nixpkgs.nixlore.dev>
-In-Reply-To: <228363@nixpkgs.nixlore.dev>
-References: <228363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.mkdocs-swagger-ui-tag: 0.5.2 -> 0.6.1
+Date: Wed, 26 Apr 2023 17:56:31 +0000
+Message-ID: <228290.c1523830796@nixpkgs.nixlore.dev>
+In-Reply-To: <228290@nixpkgs.nixlore.dev>
+References: <228290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228363/commits/58d5fd15effe829d9fc4cc5f1cc66d12bb961ab9
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228290#issuecomment-1523830796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Librewolf no longer hangs in the profile phase when pgo is enabled
+Result of `nixpkgs-review pr 228290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes #167065
----
- pkgs/applications/networking/browsers/librewolf/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+  4 packages built:
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
-index b4068d5acfc2..4dde2d57d7e0 100644
---- a/pkgs/applications/networking/browsers/librewolf/default.nix
-+++ b/pkgs/applications/networking/browsers/librewolf/default.nix
-@@ -29,7 +29,6 @@ in
- }).override {
-   crashreporterSupport = false;
-   enableOfficialBranding = false;
--  pgoSupport = false; # Profiling gets stuck and doesn't terminate.
- }).overrideAttrs (prev: {
-   MOZ_REQUIRE_SIGNING = "";
- })
+- python310Packages.mkdocs-swagger-ui-tag
+- python310Packages.mkdocs-swagger-ui-tag.dist
+- python311Packages.mkdocs-swagger-ui-tag
+- python311Packages.mkdocs-swagger-ui-tag.dist
