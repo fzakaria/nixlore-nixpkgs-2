@@ -1,43 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvBootstrapTools: drop no-longer-needed, now-broken cross clause
-Date: Wed, 26 Apr 2023 07:17:35 +0000
-Message-ID: <228281.patch.38f41a27b4ea@nixpkgs.nixlore.dev>
-In-Reply-To: <228281@nixpkgs.nixlore.dev>
-References: <228281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] fluffychat: 1.10.0 -> 1.11.0, build from source
+Date: Wed, 26 Apr 2023 07:21:09 +0000
+Message-ID: <228282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228281/commits/38f41a27b4eadf2eaf0e9913f266bc6a49a3cdaf
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228282
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment stating that "GCC has certain things built in
-statically" is no longer true as of
-https://github.com/NixOS/nixpkgs/pull/209870.  Moreover, as pointed
-out in https://github.com/NixOS/nixpkgs/pull/228130 this
-optionalString block no longer builds for
-pkgsCross.*.freshBootstrapTools.
+###### Description of changes
 
-It is safe to drop this clause now.
+This builds Fluffychat from source code instead of patching the prebuilt binary.
+It builds on the infrastructure added in #201027 to configure the build environment for native dependencies.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 091130ebf93a..d6815093d457 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -158,12 +158,6 @@ in with pkgs; rec {
-         cp -d ${libmpc.out}/lib/libmpc*.so* $out/lib
-         cp -d ${zlib.out}/lib/libz.so* $out/lib
- 
--      '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--        # These needed for cross but not native tools because the stdenv
--        # GCC has certain things built in statically. See
--        # pkgs/stdenv/linux/default.nix for the details.
--        cp -d ${isl_0_20.out}/lib/libisl*.so* $out/lib
--
-       '' + lib.optionalString (stdenv.hostPlatform.isRiscV) ''
-         # libatomic is required on RiscV platform for C/C++ atomics and pthread
-         # even though they may be translated into native instructions.
+GitHub: https://github.com/NixOS/nixpkgs/pull/228282
+base-commit: 60a494b48147e96536b93803c0bbb9394cb95727
