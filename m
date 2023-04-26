@@ -1,79 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smbmap: init at unstable-2023-03-29
-Date: Wed, 26 Apr 2023 17:45:45 +0000
-Message-ID: <228360.patch.58d57ff12a99@nixpkgs.nixlore.dev>
-In-Reply-To: <228360@nixpkgs.nixlore.dev>
-References: <228360@nixpkgs.nixlore.dev>
+Subject: Build failure: Conan 2.0 (`nixos-unstable`)
+Date: Wed, 26 Apr 2023 17:46:54 +0000
+Message-ID: <228361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228360/commits/58d57ff12a996958e17964d06b829b51a4ae2c9a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228361
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/smbmap/default.nix | 40 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/security/smbmap/default.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/security/smbmap/default.nix b/pkgs/tools/security/smbmap/default.nix
-new file mode 100644
-index 000000000000..a32503083638
---- /dev/null
-+++ b/pkgs/tools/security/smbmap/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "smbmap";
-+  version = "unstable-2023-03-29";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "ShawnDEvans";
-+    repo = "smbmap";
-+    rev = "ce60773320e11b2ecd1ce1b5ab2a62d43d4a4423";
-+    hash = "sha256-4DdiICH3B7x8Wr5CcqiuhCHPv6W/5bT5MGdXkyE0OKA=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    impacket
-+    pyasn1
-+    pycrypto
-+    configparser
-+    termcolor
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "smbmap"
-+  ];
-+
-+  meta = with lib; {
-+    description = "SMB enumeration tool";
-+    homepage = "https://github.com/ShawnDEvans/smbmap";
-+    changelog = "https://github.com/ShawnDEvans/smbmap/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96a42f49ceed..4ef38d3ef10b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1625,6 +1625,8 @@ with pkgs;
- 
-   sorted-grep = callPackage ../tools/text/sorted-grep { };
- 
-+  smbmap = callPackage ../tools/security/smbmap { };
-+
-   smbscan = callPackage ../tools/security/smbscan { };
- 
-   spectre-cli = callPackage ../tools/security/spectre-cli { };
+Steps to reproduce the behavior:
+1. Use the following `flake.nix` to create a shell with `conan`
+```nix
+{
+	inputs = {
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+		flake-utils.url = "github:numtide/flake-utils";
+	};
+
+	outputs = { self, nixpkgs, flake-utils }:
+		flake-utils.lib.eachDefaultSystem (system:
+		let
+			pkgs = import nixpkgs { inherit system; };
+
+			build_libs = with pkgs; [
+				conan
+			];
+		in
+		{
+
+			devShells.default = pkgs.mkShell {
+				packages = build_libs;
+			};
+		});
+}
+```
+The `flake.lock` revision for nixpkgs is c8018361fa1d1650ee8d4b96294783cf564e8a7f
+
+### Build log
+
+https://gist.github.com/JonBoyleCoding/5e8361d3af042b508cdbd286fc3e5185
+```console
+       > =========================== short test summary info ============================
+       > FAILED conans/test/integration/command_v2/list_test.py::TestListPrefs::test_list_pkg_ids[True] - AssertionError: assert 'default\n  z...os: Windows\n' == 'default\n  z...  ...
+       > FAILED conans/test/integration/command_v2/list_test.py::TestListPrefs::test_list_pkg_ids_all_rrevs[True] - AssertionError: assert 'default\n  z...os: Windows\n' == 'default\n  z...  ...
+       > FAILED conans/test/integration/command_v2/list_test.py::TestListPrefs::test_list_latest_prevs[True] - AssertionError: assert 'default\n  z...os: Windows\n' == 'default\n  z...  ...
+       > FAILED conans/test/integration/command_v2/list_test.py::TestListPrefs::test_list_all_prevs[True] - AssertionError: assert 'default\n  z...os: Windows\n' == 'default\n  z...  ...
+```
+### Notify maintainers
+
+@HaoZeke
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.108, NixOS, 22.11 (Raccoon), 22.11.3889.f5364316e31`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - channels(jonathan): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/228361
