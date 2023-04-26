@@ -1,61 +1,22 @@
-From: "Eduard Bachmakov" <eduarrrd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/43] nixos/sddm + nixos/plasma5: switch PAM service to `login`.
-Date: Wed, 26 Apr 2023 21:06:05 +0000
-Message-ID: <228399.patch.363f3c54df7d@nixpkgs.nixlore.dev>
-In-Reply-To: <228399@nixpkgs.nixlore.dev>
-References: <228399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-config: 2.2.7 -> 2.2.8
+Date: Wed, 26 Apr 2023 21:06:10 +0000
+Message-ID: <228397.c1524046091@nixpkgs.nixlore.dev>
+In-Reply-To: <228397@nixpkgs.nixlore.dev>
+References: <228397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/363f3c54df7d913bd8daaeed567a58464f334212
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228397#issuecomment-1524046091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDM and LightDM are already using this approach. It also allows us to
-enable Kwallet integration more globally without generating stray PAM
-services.
+Result of `nixpkgs-review pr 228397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The default configuration of login service includes both options sddm
-was setting explicitly.
+  4 packages built:
 
-(cherry picked from commit 45a6488f9c18c57e05c248a3cd5722be114e9952)
----
- .../modules/services/x11/desktop-managers/plasma5.nix  |  2 +-
- nixos/modules/services/x11/display-managers/sddm.nix   | 10 ++++++----
- 2 files changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 3d09f63cc6c6..aafda0357865 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -439,7 +439,7 @@ in
- 
-       security.pam.services.kde = { allowNullPassword = true; };
- 
--      security.pam.services.sddm.enableKwallet = true;
-+      security.pam.services.login.enableKwallet = true;
- 
-       systemd.user.services = {
-         plasma-early-setup = mkIf cfg.runUsingSystemd {
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index e86a18ff618e..884b61bed0f1 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -215,10 +215,12 @@ in
-     };
- 
-     security.pam.services = {
--      sddm = {
--        allowNullPassword = true;
--        startSession = true;
--      };
-+      sddm.text = ''
-+        auth      substack      login
-+        account   include       login
-+        password  substack      login
-+        session   include       login
-+      '';
- 
-       sddm-greeter.text = ''
-         auth     required       pam_succeed_if.so audit quiet_success user = sddm
+- python310Packages.aliyun-python-sdk-config
+- python310Packages.aliyun-python-sdk-config.dist
+- python311Packages.aliyun-python-sdk-config
+- python311Packages.aliyun-python-sdk-config.dist
