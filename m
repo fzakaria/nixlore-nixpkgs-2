@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osi: 0.108.7 -> 0.108.8
-Date: Wed, 26 Apr 2023 21:50:12 +0000
-Message-ID: <228294.merged.1682545812@nixpkgs.nixlore.dev>
-In-Reply-To: <228294@nixpkgs.nixlore.dev>
-References: <228294@nixpkgs.nixlore.dev>
+Subject: Re: SIGSEGV in digiKam 7.9.0
+Date: Wed, 26 Apr 2023 21:52:50 +0000
+Message-ID: <228380.c1524089885@nixpkgs.nixlore.dev>
+In-Reply-To: <228380@nixpkgs.nixlore.dev>
+References: <228380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228294
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228380#issuecomment-1524089885
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a124220c58677864ea5108fd12a338de98af58d.
+Even after upgrade the issue remains.
+
+```
+digikam --version                                                               984ms  Wed 26 Apr 2023 03:52:09 PM CST
+digikam 7.10.0
+fish: Job 1, 'digikam --version' terminated by signal SIGSEGV (Address boundary error)
+```
