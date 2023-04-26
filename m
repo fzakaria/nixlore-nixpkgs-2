@@ -1,19 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 23.3.4 -> 23.4.2
-Date: Wed, 26 Apr 2023 16:00:53 +0000
-Message-ID: <228327.c1523669661@nixpkgs.nixlore.dev>
-In-Reply-To: <228327@nixpkgs.nixlore.dev>
-References: <228327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-source-clone: init at 0.1.3
+Date: Wed, 26 Apr 2023 16:01:12 +0000
+Message-ID: <228287.r1402325336@nixpkgs.nixlore.dev>
+In-Reply-To: <228287@nixpkgs.nixlore.dev>
+References: <228287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228327#issuecomment-1523669661
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228287#pullrequestreview-1402325336
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 228327` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+LGTM.
+
+Result of `nixpkgs-review pr 228287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- linkerd_edge
+- obs-studio-plugins.obs-source-clone
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
