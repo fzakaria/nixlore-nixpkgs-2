@@ -1,47 +1,60 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: unpin vtk
-Date: Wed, 26 Apr 2023 04:10:46 +0000
-Message-ID: <228259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdcm: unpin vtk
+Date: Wed, 26 Apr 2023 04:10:47 +0000
+Message-ID: <228259.patch.e196ca505d28@nixpkgs.nixlore.dev>
+In-Reply-To: <228259@nixpkgs.nixlore.dev>
+References: <228259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228259/commits/e196ca505d28035227fb69b2d955a1b3d4333373
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unpin VTK so we can eventually remove VTK 8.
-
-###### Things done
-
-Results of `nixpkgs-review` on x86_64-NixOS:
-
-```
-8 packages built:
-gdcm octavePackages.dicom python310Packages.dicom2nifti python310Packages.dicom2nifti.dist python310Packages.gdcm python311Packages.dicom2nifti python311Packages.dicom2nifti.dist python311Packages.gdcm
-```
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/228259
-base-commit: afc3c6398ba32eedd11c5292cd8227665cab17be
+ pkgs/development/libraries/gdcm/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index d21fd2501960..3cf934843010 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , cmake
+ , enableVTK ? true
+-, vtk_8
++, vtk
+ , ApplicationServices
+ , Cocoa
+ , enablePython ? false
+@@ -18,13 +18,17 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "malaterre";
+     repo = "GDCM";
+-    rev = "v${version}";
+-    sha256 = "sha256-BmUJCqCGt+BvVpLG4bzCH4lsqmhWHU0gbOIU2CCIMGU=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-BmUJCqCGt+BvVpLG4bzCH4lsqmhWHU0gbOIU2CCIMGU=";
+   };
+ 
+   cmakeFlags = [
+     "-DGDCM_BUILD_APPLICATIONS=ON"
+     "-DGDCM_BUILD_SHARED_LIBS=ON"
++    # hack around usual "`RUNTIME_DESTINATION` must not be an absolute path" issue:
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+   ] ++ lib.optionals enableVTK [
+     "-DGDCM_USE_VTK=ON"
+   ] ++ lib.optionals enablePython [
+@@ -35,7 +39,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = lib.optionals enableVTK [
+-    vtk_8
++    vtk
+   ] ++ lib.optionals stdenv.isDarwin [
+     ApplicationServices
+     Cocoa
