@@ -1,41 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/43] discord-ptb: 0.0.41 -> 0.0.42
-Date: Wed, 26 Apr 2023 21:05:27 +0000
-Message-ID: <228399.patch.ad36428837b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/43] matrix-synapse: 1.81.0 -> 1.82.0
+Date: Wed, 26 Apr 2023 21:05:28 +0000
+Message-ID: <228399.patch.ff292d771639@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/ad36428837b8c566fe0bdb0ddd019bd780179675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/ff292d7716399d58a08188d2c285d097825eaf5d
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9ee8a268c2424c4261fed32b5e0b564876bc0c6)
+https://github.com/matrix-org/synapse/releases/tag/v1.82.0
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+(cherry picked from commit 20d084405356248e71f62b79a6c67901e5a7ab98)
 ---
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 9027ea02445e..441b15e519f7 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.26";
--    ptb = "0.0.41";
-+    ptb = "0.0.42";
-     canary = "0.0.151";
-   } else {
-     stable = "0.0.273";
-@@ -18,7 +18,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        sha256 = "AhiZXgkXG/lroG7XAgcvJ7r5PSvzMFhamsxB1cXJOak=";
-+        sha256 = "ZAMyAqyFEBJeTUqQzr5wK+BOFGURqhoHL8w2hJvL0vI=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 00772a70dbca..92cae18208c7 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -11,20 +11,20 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.81.0";
++  version = "1.82.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-zOpjJSzQNgWQy52GjwR1zy3oaMRTxP92T3hNaYhmcCs=";
++    hash = "sha256-j2lsdLYN5LqnIevUkD85i1XNIJa/Vpc1NHhIf2djlis=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-s/zq8VGBdIQu/Q/2gJrLFtZJ+lsTyK+2fr9RYhBTbKA=";
++    hash = "sha256-iEPfYZd8RWlG5z8BbzESD9O0QV60EBiIIaxm9skt8Uc=";
+   };
+ 
+   postPatch = ''
