@@ -1,49 +1,32 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/43] matrix-synapse: 1.81.0 -> 1.82.0
-Date: Wed, 26 Apr 2023 21:05:28 +0000
-Message-ID: <228399.patch.ff292d771639@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/43] nixos/grafana-image-renderer: fix setting name
+Date: Wed, 26 Apr 2023 21:05:29 +0000
+Message-ID: <228399.patch.cfa6399052fe@nixpkgs.nixlore.dev>
 In-Reply-To: <228399@nixpkgs.nixlore.dev>
 References: <228399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/ff292d7716399d58a08188d2c285d097825eaf5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228399/commits/cfa6399052fe185c6615a6af27e483224fa62259
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.82.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit 20d084405356248e71f62b79a6c67901e5a7ab98)
+(cherry picked from commit 8f172ed10a376e5611c173e293510dbe946aab4b)
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/monitoring/grafana-image-renderer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 00772a70dbca..92cae18208c7 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -11,20 +11,20 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.81.0";
-+  version = "1.82.0";
-   format = "pyproject";
+diff --git a/nixos/modules/services/monitoring/grafana-image-renderer.nix b/nixos/modules/services/monitoring/grafana-image-renderer.nix
+index 7ea17b07567c..36258866646a 100644
+--- a/nixos/modules/services/monitoring/grafana-image-renderer.nix
++++ b/nixos/modules/services/monitoring/grafana-image-renderer.nix
+@@ -107,7 +107,7 @@ in {
+     ];
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-zOpjJSzQNgWQy52GjwR1zy3oaMRTxP92T3hNaYhmcCs=";
-+    hash = "sha256-j2lsdLYN5LqnIevUkD85i1XNIJa/Vpc1NHhIf2djlis=";
-   };
+     services.grafana.settings.rendering = mkIf cfg.provisionGrafana {
+-      url = "http://localhost:${toString cfg.settings.service.port}/render";
++      server_url = "http://localhost:${toString cfg.settings.service.port}/render";
+       callback_url = "http://localhost:${toString config.services.grafana.settings.server.http_port}";
+     };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-s/zq8VGBdIQu/Q/2gJrLFtZJ+lsTyK+2fr9RYhBTbKA=";
-+    hash = "sha256-iEPfYZd8RWlG5z8BbzESD9O0QV60EBiIIaxm9skt8Uc=";
-   };
- 
-   postPatch = ''
