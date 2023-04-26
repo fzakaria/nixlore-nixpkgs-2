@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xen:_mark_EOL_=E2=89=A4_4.15,_add_known_CVEs_in?= =?utf-8?q?_nixpkgs?=
-Date: Wed, 26 Apr 2023 14:13:19 +0000
-Message-ID: <228308.merged.1682518399@nixpkgs.nixlore.dev>
-In-Reply-To: <228308@nixpkgs.nixlore.dev>
-References: <228308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundationdb71: 7.1.26 -> 7.1.30
+Date: Wed, 26 Apr 2023 14:21:02 +0000
+Message-ID: <228323.merged.1682518862@nixpkgs.nixlore.dev>
+In-Reply-To: <228323@nixpkgs.nixlore.dev>
+References: <228323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228323
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82110288bfaf728035e0edaf49259748072665e1.
+Merged into master as 1443d143c16851431eb51c1f5ffd49388d104b2c.
