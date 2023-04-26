@@ -1,31 +1,15 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_xanmod: add shawn8901 as maintainer
-Date: Wed, 26 Apr 2023 18:25:59 +0000
-Message-ID: <228367.patch.33a4803b3c02@nixpkgs.nixlore.dev>
-In-Reply-To: <228367@nixpkgs.nixlore.dev>
-References: <228367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-address: init at 0.4.0
+Date: Wed, 26 Apr 2023 18:29:42 +0000
+Message-ID: <228258.merged.1682533782@nixpkgs.nixlore.dev>
+In-Reply-To: <228258@nixpkgs.nixlore.dev>
+References: <228258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228367/commits/33a4803b3c023d0ffaf5b7a91097934950b57f67
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228258
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 5fbce0534cf0..360daf0a4658 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -52,7 +52,7 @@ let
- 
-     extraMeta = {
-       branch = lib.versions.majorMinor version;
--      maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault atemu ];
-+      maintainers = with lib.maintainers; [ fortuneteller2k lovesegfault atemu shawn8901 ];
-       description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
-       broken = stdenv.isAarch64;
-     };
+Merged into master as cafe134dbcf4b063c8cf8857745b5b7fad426452.
